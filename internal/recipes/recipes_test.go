@@ -555,6 +555,103 @@ func TestZshRecipeTricksRank(t *testing.T) {
 	}
 }
 
+func TestLinuxRecipeTricksRank(t *testing.T) {
+	entries, err := Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := search.New(&index.Index{Entries: entries}, nil, "linux", "bash")
+
+	tests := []struct {
+		query string
+		want  string
+	}{
+		{"show the environment variables of a process", "/proc/{{pid}}/environ"},
+		{"show the working directory of a process", "/proc/{{pid}}/cwd"},
+		{"show the executable path of a process", "/proc/{{pid}}/exe"},
+		{"list the file descriptors of a process", "/proc/{{pid}}/fd"},
+		{"show the resource limits of a process", "/proc/{{pid}}/limits"},
+		{"show the io statistics of a process", "/proc/{{pid}}/io"},
+		{"show the status of a process", "/proc/{{pid}}/status"},
+		{"wait for a process to finish", "tail --pid"},
+		{"list the child processes of a process", "pgrep -P"},
+		{"show how long a process has been running", "etime"},
+		{"show the number of threads in a process", "nlwp"},
+		{"find files modified in the last 30 minutes", "-mmin"},
+		{"find files changed in the last 30 minutes", "-cmin"},
+		{"find files accessed in the last 30 minutes", "-amin"},
+		{"find files owned by no user", "-nouser"},
+		{"find files owned by no group", "-nogroup"},
+		{"find symlinks pointing to a directory", "-lname"},
+		{"show a path relative to another directory", "--relative-to"},
+		{"show the mount tree", "findmnt --tree"},
+		{"show the filesystem type of a path", "FSTYPE"},
+		{"show the mount options of a path", "OPTIONS"},
+		{"show mount entries from fstab", "--fstab"},
+		{"show mounts as json", "findmnt --json"},
+		{"show a mount by its source device", "findmnt -S"},
+		{"monitor mount and unmount events", "--poll"},
+		{"create a ram disk", "mount -t tmpfs"},
+		{"show mounted filesystems as a table", "mount | column -t"},
+		{"show filesystems that are more than 80 percent full", "$5+0 > {{count}}"},
+		{"show total disk space across all filesystems", "df -h --total"},
+		{"show the inode number of a file", "stat -c '%i"},
+		{"show block devices as key value pairs", "lsblk -P"},
+		{"show full device paths for block devices", "lsblk -p"},
+		{"create and enable a swap file", "mkswap"},
+		{"show the io scheduler for a disk", "queue/scheduler"},
+		{"set the io scheduler for a disk", "tee /sys/block"},
+		{"show the kernel boot parameters", "/proc/cmdline"},
+		{"show the current cpu frequency of each core", "cpu MHz"},
+		{"check whether a file contains a string with grep", "grep -q"},
+		{"list files that do not contain a pattern", "grep -rL"},
+		{"extract text after a pattern with grep pcre", "grep -oP"},
+		{"sort months chronologically", "sort -M"},
+		{"check whether a json string is valid", "jq -e"},
+		{"merge two json objects", "jq -s"},
+		{"convert json to tsv", "@tsv"},
+		{"show all local ip addresses", "hostname -I"},
+		{"show the ssh configuration for a host", "ssh -G"},
+		{"show the ssh host key fingerprint with ssh-keyscan", "ssh-keyscan"},
+		{"show the last shutdown times", "last -x"},
+		{"create a detached gpg signature for a file", "--detach-sign"},
+		{"verify a certificate against a ca bundle", "openssl verify"},
+		{"show the operating system release information", "/etc/os-release"},
+		{"show the gpu model and its kernel driver", "lspci"},
+		{"show the current cpu governor", "scaling_governor"},
+		{"set the cpu governor to performance", "echo performance"},
+		{"show the password of a saved wifi network", "802-11-wireless-security.psk"},
+		{"show when a domain registration expires", "whois"},
+		{"retry a failed request", "--retry"},
+		{"set a timeout for a request", "--connect-timeout"},
+		{"send a json body with curl", "curl --json"},
+		{"trust a custom ca certificate", "--cacert"},
+		{"download a file using the server's filename", "curl -OJ"},
+		{"skip files that already exist", "wget -nc"},
+		{"search the journal for a pattern", "journalctl -g"},
+		{"rotate the system journal", "--rotate"},
+		{"limit the journal to a maximum size", "--vacuum-size"},
+		{"show the journal as json", "journalctl -o json"},
+		{"show the current user's journal", "journalctl --user"},
+		{"verify a systemd unit file", "systemd-analyze verify"},
+		{"run a command after a delay with systemd", "--on-active"},
+		{"run a command in a memory limited scope", "MemoryMax"},
+		{"show the main pid of a service", "MainPID"},
+		{"keep user services running after logout", "enable-linger"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.query, func(t *testing.T) {
+			results := s.Search(tt.query, 1)
+			if len(results) == 0 {
+				t.Fatalf("Search(%q) returned no results", tt.query)
+			}
+			if got := results[0].Entry.Command; !strings.Contains(got, tt.want) {
+				t.Errorf("Search(%q) top = %q, want it to contain %q", tt.query, got, tt.want)
+			}
+		})
+	}
+}
+
 func TestFingerprintIsStable(t *testing.T) {
 	first := Fingerprint()
 	if len(first) != 16 {

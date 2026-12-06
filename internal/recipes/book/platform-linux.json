@@ -328,5 +328,437 @@
     "description": "Show system calls with stack traces",
     "command": "sudo strace -k -p {{pid}}",
     "keywords": ["trace", "syscalls", "stack", "process", "debug", "strace"]
+  },
+  {
+    "title": "process",
+    "description": "Show the environment variables of a process",
+    "command": "tr '\\0' '\\n' < /proc/{{pid}}/environ",
+    "keywords": ["process", "environment", "variables", "environ", "running", "debug"]
+  },
+  {
+    "title": "process",
+    "description": "Show the working directory of a process",
+    "command": "readlink /proc/{{pid}}/cwd",
+    "keywords": ["process", "working", "directory", "cwd", "proc"]
+  },
+  {
+    "title": "process",
+    "description": "Show the executable path of a process",
+    "command": "readlink /proc/{{pid}}/exe",
+    "keywords": ["process", "executable", "path", "exe", "proc"]
+  },
+  {
+    "title": "process",
+    "description": "List the file descriptors of a process",
+    "command": "ls -l /proc/{{pid}}/fd",
+    "keywords": ["process", "file", "descriptors", "fd", "proc", "open"]
+  },
+  {
+    "title": "process",
+    "description": "Show the resource limits of a process",
+    "command": "cat /proc/{{pid}}/limits",
+    "keywords": ["process", "resource", "limits", "ulimit", "proc"]
+  },
+  {
+    "title": "process",
+    "description": "Show the I/O statistics of a process",
+    "command": "cat /proc/{{pid}}/io",
+    "keywords": ["process", "io", "input", "output", "statistics", "proc"]
+  },
+  {
+    "title": "process",
+    "description": "Show the status of a process",
+    "command": "cat /proc/{{pid}}/status",
+    "keywords": ["process", "status", "memory", "state", "proc"]
+  },
+  {
+    "title": "tail",
+    "description": "Wait for a process to finish",
+    "command": "tail --pid={{pid}} -f /dev/null",
+    "keywords": ["wait", "process", "finish", "exit", "pid", "tail"]
+  },
+  {
+    "title": "pgrep",
+    "description": "List the child processes of a process",
+    "command": "pgrep -P {{pid}}",
+    "keywords": ["process", "children", "child", "pgrep", "pid"]
+  },
+  {
+    "title": "ps",
+    "description": "Show how long a process has been running",
+    "command": "ps -o etime= -p {{pid}}",
+    "keywords": ["process", "elapsed", "running", "time", "duration", "etime"]
+  },
+  {
+    "title": "ps",
+    "description": "Show the number of threads in a process",
+    "command": "ps -o nlwp= -p {{pid}}",
+    "keywords": ["process", "threads", "thread", "count", "nlwp"]
+  },
+  {
+    "title": "find",
+    "description": "Find files modified in the last N minutes",
+    "command": "find {{path}} -type f -mmin -{{minutes}}",
+    "keywords": ["find", "files", "modified", "minutes", "recent", "mmin"]
+  },
+  {
+    "title": "find",
+    "description": "Find files changed in the last N minutes",
+    "command": "find {{path}} -type f -cmin -{{minutes}}",
+    "keywords": ["find", "files", "changed", "minutes", "recent", "cmin"]
+  },
+  {
+    "title": "find",
+    "description": "Find files accessed in the last N minutes",
+    "command": "find {{path}} -type f -amin -{{minutes}}",
+    "keywords": ["find", "files", "accessed", "minutes", "recent", "amin"]
+  },
+  {
+    "title": "find",
+    "description": "Find files owned by no user",
+    "command": "find {{path}} -nouser",
+    "keywords": ["find", "files", "owner", "user", "orphan", "nouser"]
+  },
+  {
+    "title": "find",
+    "description": "Find files owned by no group",
+    "command": "find {{path}} -nogroup",
+    "keywords": ["find", "files", "group", "owner", "orphan", "nogroup"]
+  },
+  {
+    "title": "find",
+    "description": "Find symbolic links pointing to a target",
+    "command": "find {{path}} -lname '{{pattern}}'",
+    "keywords": ["find", "symbolic", "links", "symlink", "target", "lname"]
+  },
+  {
+    "title": "realpath",
+    "description": "Show a path relative to another directory",
+    "command": "realpath --relative-to={{path}} {{destination}}",
+    "keywords": ["path", "relative", "realpath", "directory", "absolute"]
+  },
+  {
+    "title": "findmnt",
+    "description": "Show the mount tree",
+    "command": "findmnt --tree",
+    "keywords": ["mount", "tree", "filesystems", "findmnt", "hierarchy"]
+  },
+  {
+    "title": "findmnt",
+    "description": "Show the filesystem type of a path",
+    "command": "findmnt -n -o FSTYPE -T {{path}}",
+    "keywords": ["filesystem", "type", "findmnt", "path"]
+  },
+  {
+    "title": "findmnt",
+    "description": "Show the mount options of a path",
+    "command": "findmnt -n -o OPTIONS -T {{path}}",
+    "keywords": ["mount", "options", "findmnt", "path"]
+  },
+  {
+    "title": "findmnt",
+    "description": "Show mount entries from fstab",
+    "command": "findmnt --fstab",
+    "keywords": ["mount", "fstab", "entries", "findmnt", "boot"]
+  },
+  {
+    "title": "findmnt",
+    "description": "Show mounted filesystems as JSON",
+    "command": "findmnt --json",
+    "keywords": ["mount", "filesystems", "json", "findmnt", "structured"]
+  },
+  {
+    "title": "findmnt",
+    "description": "Show a mount by its source device",
+    "command": "findmnt -S {{device}}",
+    "keywords": ["mount", "source", "device", "findmnt", "find"]
+  },
+  {
+    "title": "findmnt",
+    "description": "Monitor mount and unmount events",
+    "command": "findmnt --poll",
+    "keywords": ["mount", "unmount", "monitor", "events", "findmnt", "poll"]
+  },
+  {
+    "title": "mount",
+    "description": "Create a RAM disk",
+    "command": "sudo mount -t tmpfs -o size={{size}} tmpfs {{destination}}",
+    "keywords": ["ram", "disk", "tmpfs", "mount", "memory", "temporary"]
+  },
+  {
+    "title": "mount",
+    "description": "Show mounted filesystems as a table",
+    "command": "mount | column -t",
+    "keywords": ["mount", "filesystems", "table", "columns", "list"]
+  },
+  {
+    "title": "df",
+    "description": "Show filesystems above a usage percentage",
+    "command": "df -h | awk '$5+0 > {{count}}'",
+    "keywords": ["filesystem", "disk", "full", "usage", "threshold", "alert"]
+  },
+  {
+    "title": "df",
+    "description": "Show total disk space across all filesystems",
+    "command": "df -h --total",
+    "keywords": ["disk", "space", "total", "filesystems", "usage"]
+  },
+  {
+    "title": "stat",
+    "description": "Show the inode number of a file",
+    "command": "stat -c '%i %n' {{path}}",
+    "keywords": ["stat", "inode", "number", "file"]
+  },
+  {
+    "title": "lsblk",
+    "description": "Show block devices as key value pairs",
+    "command": "lsblk -P",
+    "keywords": ["lsblk", "block", "devices", "key", "value", "pairs", "script"]
+  },
+  {
+    "title": "lsblk",
+    "description": "Show full device paths for block devices",
+    "command": "lsblk -p",
+    "keywords": ["lsblk", "block", "devices", "paths", "full"]
+  },
+  {
+    "title": "mkswap",
+    "description": "Create and enable a swap file",
+    "command": "sudo fallocate -l {{size}} {{path}} && sudo chmod 600 {{path}} && sudo mkswap {{path}} && sudo swapon {{path}}",
+    "keywords": ["create", "enable", "swap", "file", "memory", "fallocate"]
+  },
+  {
+    "title": "disk",
+    "description": "Show the I/O scheduler for a disk",
+    "command": "cat /sys/block/{{device}}/queue/scheduler",
+    "keywords": ["io", "scheduler", "disk", "queue", "performance"]
+  },
+  {
+    "title": "disk",
+    "description": "Set the I/O scheduler for a disk",
+    "command": "echo {{scheduler}} | sudo tee /sys/block/{{device}}/queue/scheduler",
+    "keywords": ["set", "io", "scheduler", "disk", "performance"]
+  },
+  {
+    "title": "kernel",
+    "description": "Show the kernel boot parameters",
+    "command": "cat /proc/cmdline",
+    "keywords": ["kernel", "boot", "parameters", "cmdline", "proc"]
+  },
+  {
+    "title": "cpu",
+    "description": "Show the current CPU frequency of all cores",
+    "command": "grep 'cpu MHz' /proc/cpuinfo",
+    "keywords": ["cpu", "frequency", "mhz", "cores", "all", "proc", "cpuinfo"]
+  },
+  {
+    "title": "grep",
+    "description": "Check whether a file contains a string",
+    "command": "grep -q -- '{{pattern}}' {{path}} && echo found",
+    "keywords": ["check", "file", "contains", "string", "grep", "quiet"]
+  },
+  {
+    "title": "grep",
+    "description": "List files that do not contain a pattern",
+    "command": "grep -rL -- '{{pattern}}' {{path}}",
+    "keywords": ["list", "files", "not", "containing", "missing", "pattern", "grep"]
+  },
+  {
+    "title": "grep",
+    "description": "Extract text after a pattern with grep PCRE",
+    "command": "grep -oP '{{pattern}}' {{path}}",
+    "keywords": ["extract", "match", "pcre", "regex", "lookbehind", "grep"]
+  },
+  {
+    "title": "sort",
+    "description": "Sort months chronologically",
+    "command": "sort -M {{path}}",
+    "keywords": ["sort", "months", "chronological", "date", "calendar"]
+  },
+  {
+    "title": "jq",
+    "description": "Check whether a JSON string is valid",
+    "command": "printf '%s' '{{json}}' | jq -e 'type' >/dev/null && echo valid",
+    "keywords": ["check", "validate", "json", "string", "syntax", "jq"]
+  },
+  {
+    "title": "jq",
+    "description": "Merge two JSON objects",
+    "command": "jq -s '.[0] * .[1]' {{path}} {{destination}}",
+    "keywords": ["merge", "combine", "json", "objects", "jq"]
+  },
+  {
+    "title": "jq",
+    "description": "Convert a JSON array of arrays to TSV",
+    "command": "jq -r '.[] | @tsv' {{path}}",
+    "keywords": ["convert", "json", "array", "tsv", "table", "jq"]
+  },
+  {
+    "title": "hostname",
+    "description": "Show all local IP addresses",
+    "command": "hostname -I",
+    "keywords": ["show", "local", "ip", "addresses", "network", "hostname"]
+  },
+  {
+    "title": "ssh",
+    "description": "Show the SSH configuration for a host",
+    "command": "ssh -G {{host}}",
+    "keywords": ["ssh", "configuration", "config", "host", "options"]
+  },
+  {
+    "title": "ssh-keyscan",
+    "description": "Show the SSH host key fingerprint of a server",
+    "command": "ssh-keyscan {{host}} 2>/dev/null | ssh-keygen -lf -",
+    "keywords": ["ssh", "host", "key", "fingerprint", "server", "keyscan"]
+  },
+  {
+    "title": "last",
+    "description": "Show the last shutdown times",
+    "command": "last -x | grep shutdown | head -n 5",
+    "keywords": ["show", "last", "shutdown", "times", "history", "boot"]
+  },
+  {
+    "title": "gpg",
+    "description": "Create a detached GPG signature for a file",
+    "command": "gpg --detach-sign {{path}}",
+    "keywords": ["create", "detached", "sign", "signature", "gpg", "file"]
+  },
+  {
+    "title": "openssl",
+    "description": "Verify a certificate against a CA bundle",
+    "command": "openssl verify -CAfile {{ca}} {{cert}}",
+    "keywords": ["verify", "certificate", "ca", "bundle", "openssl", "tls"]
+  },
+  {
+    "title": "os",
+    "description": "Show the operating system release information",
+    "command": "cat /etc/os-release",
+    "keywords": ["show", "operating", "system", "release", "version", "distro", "os"]
+  },
+  {
+    "title": "lspci",
+    "description": "Show the GPU model and its kernel driver",
+    "command": "lspci -nnk | grep -A 3 -i 'vga\\|3d'",
+    "keywords": ["show", "gpu", "graphics", "model", "driver", "lspci"]
+  },
+  {
+    "title": "cpu",
+    "description": "Show the current CPU governor",
+    "command": "cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor",
+    "keywords": ["show", "current", "cpu", "governor", "frequency", "scaling"]
+  },
+  {
+    "title": "cpu",
+    "description": "Set the CPU governor to performance",
+    "command": "echo performance | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor",
+    "keywords": ["set", "cpu", "governor", "performance", "frequency", "scaling"]
+  },
+  {
+    "title": "nmcli",
+    "description": "Show the password of a saved Wi-Fi network",
+    "command": "sudo nmcli -s -g 802-11-wireless-security.psk connection show {{name}}",
+    "keywords": ["show", "password", "saved", "wifi", "network", "nmcli"]
+  },
+  {
+    "title": "whois",
+    "description": "Show when a domain registration expires",
+    "command": "whois {{host}} | grep -i 'expiry\\|expiration'",
+    "keywords": ["show", "domain", "registration", "expires", "expiry", "whois"]
+  },
+  {
+    "title": "curl",
+    "description": "Retry a failed request",
+    "command": "curl --retry 3 --retry-delay 2 -O {{url}}",
+    "keywords": ["retry", "failed", "request", "download", "curl", "network"]
+  },
+  {
+    "title": "curl",
+    "description": "Set a timeout for a request",
+    "command": "curl --connect-timeout 5 --max-time 30 -O {{url}}",
+    "keywords": ["set", "timeout", "request", "connect", "curl", "network"]
+  },
+  {
+    "title": "curl",
+    "description": "Send a JSON body with curl",
+    "command": "curl --json '{{json}}' {{url}}",
+    "keywords": ["send", "json", "body", "post", "request", "curl"]
+  },
+  {
+    "title": "curl",
+    "description": "Trust a custom CA certificate",
+    "command": "curl --cacert {{path}} {{url}}",
+    "keywords": ["trust", "custom", "ca", "certificate", "tls", "curl"]
+  },
+  {
+    "title": "curl",
+    "description": "Download a file using the server's filename",
+    "command": "curl -OJ {{url}}",
+    "keywords": ["download", "file", "server", "filename", "content-disposition", "curl"]
+  },
+  {
+    "title": "wget",
+    "description": "Skip files that already exist",
+    "command": "wget -nc {{url}}",
+    "keywords": ["skip", "existing", "files", "download", "no-clobber", "wget"]
+  },
+  {
+    "title": "journalctl",
+    "description": "Search the journal for a pattern",
+    "command": "journalctl -g '{{pattern}}'",
+    "keywords": ["search", "journal", "pattern", "grep", "logs", "systemd"]
+  },
+  {
+    "title": "journalctl",
+    "description": "Rotate the system journal",
+    "command": "sudo journalctl --rotate",
+    "keywords": ["rotate", "journal", "logs", "systemd"]
+  },
+  {
+    "title": "journalctl",
+    "description": "Limit the journal to a maximum size",
+    "command": "sudo journalctl --vacuum-size={{size}}",
+    "keywords": ["limit", "journal", "maximum", "size", "vacuum", "systemd"]
+  },
+  {
+    "title": "journalctl",
+    "description": "Show the journal as JSON",
+    "command": "journalctl -o json",
+    "keywords": ["show", "journal", "json", "logs", "structured", "systemd"]
+  },
+  {
+    "title": "journalctl",
+    "description": "Show the current user's journal",
+    "command": "journalctl --user",
+    "keywords": ["show", "user", "journal", "logs", "systemd"]
+  },
+  {
+    "title": "systemd-analyze",
+    "description": "Verify a systemd unit file",
+    "command": "systemd-analyze verify {{path}}",
+    "keywords": ["verify", "check", "systemd", "unit", "file", "syntax"]
+  },
+  {
+    "title": "systemd-run",
+    "description": "Run a command after a delay with systemd",
+    "command": "systemd-run --user --on-active={{time}} {{command}}",
+    "keywords": ["run", "command", "delay", "timer", "schedule", "systemd"]
+  },
+  {
+    "title": "systemd-run",
+    "description": "Run a command in a memory-limited scope",
+    "command": "systemd-run --user --scope -p MemoryMax={{size}} {{command}}",
+    "keywords": ["run", "command", "memory", "limit", "scope", "systemd"]
+  },
+  {
+    "title": "systemctl",
+    "description": "Show the main PID of a service",
+    "command": "systemctl show -p MainPID --value {{service}}",
+    "keywords": ["show", "main", "pid", "service", "systemd"]
+  },
+  {
+    "title": "loginctl",
+    "description": "Keep the current user's services running after logout",
+    "command": "sudo loginctl enable-linger $USER",
+    "keywords": ["keep", "current", "user", "services", "running", "logout", "linger", "loginctl"]
   }
 ]
