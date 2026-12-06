@@ -87,6 +87,16 @@ func TestWindowsRecipesRankShellRequests(t *testing.T) {
 	}
 }
 
+func TestFingerprintIsStable(t *testing.T) {
+	first := Fingerprint()
+	if len(first) != 16 {
+		t.Fatalf("Fingerprint() = %q, want 16 hex characters", first)
+	}
+	if second := Fingerprint(); second != first {
+		t.Errorf("Fingerprint() = %q, then %q, want a stable value", first, second)
+	}
+}
+
 func TestImageRotationDirections(t *testing.T) {
 	entries, err := Load()
 	if err != nil {
