@@ -11,8 +11,8 @@ docker ps -q | xargs -r docker inspect -f '{{.Config.Hostname}}'
 $ how "find files larger than 100mb"
 find {{path}} -type f -size +100M
 
-$ how "undo the last git commit but keep changes"
-git reset --soft HEAD~1
+$ how exiftool rename to modified date
+exiftool '-filename<DateTimeOriginal' -d %Y-%m-%d_%H-%M-%S%%lc.%%e {{path/to/directory}} -r -ext jpg
 ```
 
 It works well as a shell widget: type a description on the command line, press
