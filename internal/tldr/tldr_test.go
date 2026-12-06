@@ -33,7 +33,7 @@ func TestParsePage(t *testing.T) {
 	if first.Title != "tar" {
 		t.Errorf("Title = %q", first.Title)
 	}
-	if first.Description != "[c]reate an archive and write it to a [f]ile:" {
+	if first.Description != "create an archive and write it to a file:" {
 		t.Errorf("Description = %q", first.Description)
 	}
 	if first.Command != "tar cf {{path/to/target.tar}} {{path/to/file1 path/to/file2 ...}}" {
@@ -102,6 +102,22 @@ func TestReadCommandHandlesWrappedLines(t *testing.T) {
 	}
 	if next != 4 {
 		t.Errorf("next = %d, want 4", next)
+	}
+}
+
+func TestCleanDescription(t *testing.T) {
+	tests := []struct {
+		in   string
+		want string
+	}{
+		{"[c]reate an archive and write it to a [f]ile:", "create an archive and write it to a file:"},
+		{"E[x]tract a compressed archive:", "Extract a compressed archive:"},
+		{"Set rights using the octal notation [OPTION]:", "Set rights using the octal notation [OPTION]:"},
+	}
+	for _, tt := range tests {
+		if got := cleanDescription(tt.in); got != tt.want {
+			t.Errorf("cleanDescription(%q) = %q, want %q", tt.in, got, tt.want)
+		}
 	}
 }
 

@@ -9,6 +9,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
 
 	"github.com/chapmanjacobd/how/internal/index"
@@ -127,6 +128,15 @@ func pagePath(name string) (platform, file string, ok bool) {
 	return "", "", false
 }
 
+var emphasisRE = regexp.MustCompile(`\[([A-Za-z])\]`)
+
+// cleanDescription removes tldr's single-letter emphasis markers, so
+// "[c]reate a [f]ile" is indexed as "create a file" rather than split into
+// "c reate f ile" tokens.
+func cleanDescription(text string) string {
+	return emphasisRE.ReplaceAllString(text, "$1")
+}
+
 func parsePage(platform, file, content string) []index.Entry {
 	lines := splitLines(content)
 	var title string
@@ -148,7 +158,7 @@ func parsePage(platform, file, content string) []index.Entry {
 		if !strings.HasPrefix(line, "- ") {
 			continue
 		}
-		description := strings.TrimSpace(line[2:])
+		description := cleanDescription(strings.TrimSpace(line[2:]))
 		if description == "" {
 			continue
 		}
