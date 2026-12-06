@@ -41,14 +41,19 @@ type values struct {
 	user     string
 }
 
-// Fill replaces placeholders that can be filled confidently. Unknown
-// placeholders are left in place so the user can edit them.
+// Fill replaces placeholders that can be filled confidently for a POSIX shell.
+// Use FillForShell when the target shell is known.
 func Fill(command, query string) string {
-	v := extract(query)
-	return replacePlaceholders(command, query, v)
+	return FillForShell(command, query, "")
 }
 
-func replacePlaceholders(command, query string, v values) string {
+// FillForShell replaces placeholders using the quoting rules of shellName.
+func FillForShell(command, query, shellName string) string {
+	v := extract(query)
+	return replacePlaceholders(command, query, v, styleForShell(shellName))
+}
+
+func replacePlaceholders(command, query string, v values, style quoteStyle) string {
 	var out strings.Builder
 	for i := 0; i < len(command); {
 		start := strings.Index(command[i:], "{{")
@@ -80,7 +85,7 @@ func replacePlaceholders(command, query string, v values) string {
 			if isOptionKey(key) {
 				out.WriteString(replacement)
 			} else {
-				out.WriteString(quoteForContext(command, start, replacement))
+				out.WriteString(quoteForContext(command, start, replacement, style))
 			}
 		} else {
 			out.WriteString(command[start : end+2])
@@ -361,50 +366,146 @@ func removeURLHosts(hosts, urls []string) []string {
 	return out
 }
 
+type quoteStyle uint8
+
+const (
+	quotePOSIX quoteStyle = iota
+	quotePowerShell
+	quoteCmd
+)
+
+func styleForShell(name string) quoteStyle {
+	switch strings.ToLower(strings.TrimSpace(name)) {
+	case "powershell", "pwsh", "ps1":
+		return quotePowerShell
+	case "cmd", "cmd.exe":
+		return quoteCmd
+	default:
+		return quotePOSIX
+	}
+}
+
 // quoteForContext quotes value for the shell context that contains the
 // placeholder at pos. Placeholders inside double quotes are escaped so they
 // cannot expand variables or commands; placeholders inside single quotes use
-// the standard close/escape/close sequence.
-func quoteForContext(command string, pos int, value string) string {
-	switch quoteAt(command, pos) {
+// the shell's standard close/escape/close sequence.
+func quoteForContext(command string, pos int, value string, style quoteStyle) string {
+	switch quoteAt(command, pos, style) {
 	case '\'':
-		return strings.ReplaceAll(value, "'", `'\''`)
+		switch style {
+		case quotePowerShell:
+			return strings.ReplaceAll(value, "'", "''")
+		case quoteCmd:
+			// cmd.exe does not treat single quotes as quoting.
+			return value
+		default:
+			return strings.ReplaceAll(value, "'", `'\''`)
+		}
 	case '"':
-		return escapeDoubleQuoted(value)
+		return escapeDoubleQuoted(value, style)
 	default:
-		return ShellQuote(value)
+		return ShellQuoteFor(styleName(style), value)
+	}
+}
+
+func styleName(style quoteStyle) string {
+	switch style {
+	case quotePowerShell:
+		return "powershell"
+	case quoteCmd:
+		return "cmd"
+	default:
+		return ""
 	}
 }
 
 // quoteAt returns the quote character that is open at pos, or 0.
-func quoteAt(command string, pos int) byte {
+func quoteAt(command string, pos int, style quoteStyle) byte {
 	quote := byte(0)
 	for i := 0; i < pos && i < len(command); i++ {
 		c := command[i]
-		switch {
-		case quote == '\'':
-			if c == '\'' {
-				quote = 0
+		switch style {
+		case quotePowerShell:
+			switch quote {
+			case '\'':
+				if c == '\'' {
+					if i+1 < len(command) && command[i+1] == '\'' {
+						i++
+						continue
+					}
+					quote = 0
+				}
+			case '"':
+				if c == '`' && i+1 < len(command) {
+					i++
+				} else if c == '"' {
+					quote = 0
+				}
+			default:
+				if c == '`' && i+1 < len(command) {
+					i++
+				} else if c == '\'' || c == '"' {
+					quote = c
+				}
 			}
-		case quote == '"':
-			if c == '\\' && i+1 < len(command) {
+		case quoteCmd:
+			// cmd.exe only quotes with double quotes; a caret escapes the
+			// next character outside them.
+			switch quote {
+			case '"':
+				if c == '"' {
+					quote = 0
+				}
+			default:
+				if c == '^' && i+1 < len(command) {
+					i++
+				} else if c == '"' {
+					quote = c
+				}
+			}
+		default:
+			switch {
+			case quote == '\'':
+				if c == '\'' {
+					quote = 0
+				}
+			case quote == '"':
+				if c == '\\' && i+1 < len(command) {
+					i++
+				} else if c == '"' {
+					quote = 0
+				}
+			case c == '\\' && i+1 < len(command):
 				i++
-			} else if c == '"' {
-				quote = 0
+			case c == '\'' || c == '"':
+				quote = c
 			}
-		case c == '\\' && i+1 < len(command):
-			i++
-		case c == '\'' || c == '"':
-			quote = c
 		}
 	}
 	return quote
 }
 
-func escapeDoubleQuoted(value string) string {
+func escapeDoubleQuoted(value string, style quoteStyle) string {
 	var b strings.Builder
 	b.Grow(len(value))
 	for _, r := range value {
+		switch style {
+		case quotePowerShell:
+			switch r {
+			case '`', '$', '"':
+				b.WriteByte('`')
+			}
+			b.WriteRune(r)
+			continue
+		case quoteCmd:
+			// Inside double quotes cmd.exe treats &, |, <, and > literally.
+			// The backslash escape keeps a literal quote for most programs.
+			if r == '"' {
+				b.WriteByte('\\')
+			}
+			b.WriteRune(r)
+			continue
+		}
 		switch r {
 		case '\\', '"', '$', '`':
 			b.WriteByte('\\')
@@ -417,7 +518,18 @@ func escapeDoubleQuoted(value string) string {
 // ShellQuote quotes value for a POSIX shell when it contains unsafe
 // characters.
 func ShellQuote(value string) string {
+	return ShellQuoteFor("", value)
+}
+
+// ShellQuoteFor quotes value using the rules of the target shell. PowerShell
+// escapes a single quote inside a single-quoted string by doubling it, while
+// cmd.exe uses double quotes.
+func ShellQuoteFor(shellName, value string) string {
+	style := styleForShell(shellName)
 	if value == "" {
+		if style == quoteCmd {
+			return `""`
+		}
 		return "''"
 	}
 	safe := true
@@ -430,5 +542,12 @@ func ShellQuote(value string) string {
 	if safe {
 		return value
 	}
-	return "'" + strings.ReplaceAll(value, "'", `'\''`) + "'"
+	switch style {
+	case quotePowerShell:
+		return "'" + strings.ReplaceAll(value, "'", "''") + "'"
+	case quoteCmd:
+		return `"` + strings.ReplaceAll(value, `"`, `\"`) + `"`
+	default:
+		return "'" + strings.ReplaceAll(value, "'", `'\''`) + "'"
+	}
 }

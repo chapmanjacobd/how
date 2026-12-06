@@ -157,6 +157,68 @@ func TestFill(t *testing.T) {
 	}
 }
 
+func TestFillForShellPowerShell(t *testing.T) {
+	tests := []struct {
+		name    string
+		shell   string
+		command string
+		query   string
+		want    string
+	}{
+		{
+			name:    "url is single quoted",
+			shell:   "powershell",
+			command: "Invoke-WebRequest -Uri {{url}} -OutFile {{destination}}",
+			query:   "download https://example.com/a?x=1",
+			want:    "Invoke-WebRequest -Uri 'https://example.com/a?x=1' -OutFile {{destination}}",
+		},
+		{
+			name:    "single quotes are doubled",
+			shell:   "powershell",
+			command: `Select-String -Pattern '{{pattern}}' {{path}}`,
+			query:   `search for "it's fine"`,
+			want:    `Select-String -Pattern 'it''s fine' {{path}}`,
+		},
+		{
+			name:    "top-level single quotes are doubled",
+			shell:   "pwsh",
+			command: "Write-Output {{pattern}}",
+			query:   `search for "it's fine"`,
+			want:    `Write-Output 'it''s fine'`,
+		},
+		{
+			name:    "subexpressions are escaped inside double quotes",
+			shell:   "ps1",
+			command: `Write-Output "{{pattern}}"`,
+			query:   `search for "$(touch /tmp/pwned)"`,
+			want:    "Write-Output \"`$(touch /tmp/pwned)\"",
+		},
+		{
+			name:    "unsafe values are quoted",
+			shell:   "powershell",
+			command: "Write-Output {{pattern}}",
+			query:   `search for "foo bar"`,
+			want:    "Write-Output 'foo bar'",
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := FillForShell(tt.command, tt.query, tt.shell); got != tt.want {
+				t.Errorf("FillForShell(%q, %q, %q) = %q, want %q", tt.command, tt.query, tt.shell, got, tt.want)
+			}
+		})
+	}
+}
+
+func TestFillForShellCmd(t *testing.T) {
+	command := "curl -o {{destination}} {{url}}"
+	query := "download https://example.com/a?x=1&y=2"
+	want := `curl -o {{destination}} "https://example.com/a?x=1&y=2"`
+	if got := FillForShell(command, query, "cmd"); got != want {
+		t.Errorf("FillForShell(%q, %q, cmd) = %q, want %q", command, query, got, want)
+	}
+}
+
 func TestShellQuote(t *testing.T) {
 	tests := []struct{ in, want string }{
 		{"simple", "simple"},
@@ -169,6 +231,35 @@ func TestShellQuote(t *testing.T) {
 	for _, tt := range tests {
 		if got := ShellQuote(tt.in); got != tt.want {
 			t.Errorf("ShellQuote(%q) = %q, want %q", tt.in, got, tt.want)
+		}
+	}
+}
+
+func TestShellQuoteForPowerShell(t *testing.T) {
+	tests := []struct{ in, want string }{
+		{"simple", "simple"},
+		{"foo bar", "'foo bar'"},
+		{"it's", `'it''s'`},
+		{"", "''"},
+	}
+	for _, tt := range tests {
+		if got := ShellQuoteFor("powershell", tt.in); got != tt.want {
+			t.Errorf("ShellQuoteFor(%q) = %q, want %q", tt.in, got, tt.want)
+		}
+	}
+}
+
+func TestShellQuoteForCmd(t *testing.T) {
+	tests := []struct{ in, want string }{
+		{"simple", "simple"},
+		{"foo bar", `"foo bar"`},
+		{"it's", `"it's"`},
+		{"https://example.com/a?x=1&y=2", `"https://example.com/a?x=1&y=2"`},
+		{"", `""`},
+	}
+	for _, tt := range tests {
+		if got := ShellQuoteFor("cmd", tt.in); got != tt.want {
+			t.Errorf("ShellQuoteFor(%q) = %q, want %q", tt.in, got, tt.want)
 		}
 	}
 }

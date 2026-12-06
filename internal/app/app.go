@@ -300,7 +300,7 @@ func (a *App) Search(ctx context.Context, opts SearchOptions) ([]search.Result, 
 		return nil, errors.New("no matching command")
 	}
 	for i := range results {
-		command := fill.Fill(results[i].Entry.Command, opts.Query)
+		command := fill.FillForShell(results[i].Entry.Command, opts.Query, shellName)
 		if generated, ok := compose.Command(opts.Query, index.Entry{Command: command}); ok {
 			command = generated
 			results[i].Generated = true
