@@ -1,39 +1,59 @@
-// Package xdg resolves the XDG base directories used by how.
+// Package xdg resolves the config, data, and cache directories used by how.
 package xdg
 
 import (
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 )
 
-// Paths holds the XDG base directories for the current user.
+// Paths holds the base directories for the current user.
 type Paths struct {
 	ConfigHome string
 	DataHome   string
 	CacheHome  string
 }
 
-// FromEnv resolves the XDG base directories from the environment, falling
-// back to the locations recommended by the XDG Base Directory Specification.
-// Relative values are ignored, as the specification requires.
+// FromEnv resolves the base directories from the environment. XDG variables
+// win when they are absolute. Windows falls back to %APPDATA% for config and
+// %LOCALAPPDATA% for data and cache; other systems use the locations
+// recommended by the XDG Base Directory Specification.
 func FromEnv() Paths {
 	home, err := os.UserHomeDir()
 	if err != nil || home == "" {
 		home = "."
 	}
+	return fromEnv(runtime.GOOS, home, os.Getenv)
+}
 
+func fromEnv(goos, home string, getenv func(string) string) Paths {
+	if goos == "windows" {
+		roaming := getenv("APPDATA")
+		if roaming == "" {
+			roaming = filepath.Join(home, "AppData", "Roaming")
+		}
+		local := getenv("LOCALAPPDATA")
+		if local == "" {
+			local = filepath.Join(home, "AppData", "Local")
+		}
+		return Paths{
+			ConfigHome: envPath("XDG_CONFIG_HOME", roaming, getenv),
+			DataHome:   envPath("XDG_DATA_HOME", local, getenv),
+			CacheHome:  envPath("XDG_CACHE_HOME", local, getenv),
+		}
+	}
 	return Paths{
-		ConfigHome: envPath("XDG_CONFIG_HOME", filepath.Join(home, ".config")),
-		DataHome:   envPath("XDG_DATA_HOME", filepath.Join(home, ".local", "share")),
-		CacheHome:  envPath("XDG_CACHE_HOME", filepath.Join(home, ".cache")),
+		ConfigHome: envPath("XDG_CONFIG_HOME", filepath.Join(home, ".config"), getenv),
+		DataHome:   envPath("XDG_DATA_HOME", filepath.Join(home, ".local", "share"), getenv),
+		CacheHome:  envPath("XDG_CACHE_HOME", filepath.Join(home, ".cache"), getenv),
 	}
 }
 
-func envPath(name, fallback string) string {
-	value := os.Getenv(name)
+func envPath(name, fallback string, getenv func(string) string) string {
+	value := getenv(name)
 	if value == "" || !filepath.IsAbs(value) {
-		return fallback
+		return filepath.Clean(fallback)
 	}
 	return filepath.Clean(value)
 }
