@@ -97,3 +97,49 @@ func TestRmdirIsNotOfferedForNonEmptyRemoval(t *testing.T) {
 		t.Errorf("top = %q, want the recursive remove", results[0].Entry.Command)
 	}
 }
+
+// TestRecipesHandleExtendedRequests pins a sample of the recipes adapted from
+// public TIL collections and the common tools they cover.
+func TestRecipesHandleExtendedRequests(t *testing.T) {
+	entries, err := recipes.Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := New(&index.Index{Entries: entries}, nil, "linux", "bash")
+
+	tests := []struct {
+		query string
+		want  string
+	}{
+		{"create a pull request", "gh pr create --fill"},
+		{"clone a github wiki", "git clone https://github.com/{{owner}}/{{repo}}.wiki.git"},
+		{"find the commit that introduced a bug", "git bisect start"},
+		{"clone without downloading lfs files", "GIT_LFS_SKIP_SMUDGE=1 git clone"},
+		{"query a parquet file", "duckdb -c \"SELECT * FROM '{{path}}' LIMIT 10;\""},
+		{"convert parquet to json", "FORMAT JSON"},
+		{"convert csv to parquet", "FORMAT PARQUET"},
+		{"query a csv file directly with sql", "sqlite3 :memory:"},
+		{"insert a csv into sqlite with sqlite-utils", "sqlite-utils insert"},
+		{"list cloud run services", "gcloud run services list"},
+		{"upload files to a google cloud bucket", "gsutil cp"},
+		{"deploy a docker image to fly", "flyctl deploy"},
+		{"create a searchable pdf from an image", "tesseract {{path}} {{destination}} -l eng pdf"},
+		{"convert shapefile to geojson", "ogr2ogr -f GeoJSON"},
+		{"find files that start with a bom", "rg --multiline"},
+		{"convert git log to json", "git log --pretty=format"},
+		{"read a password from 1password", "op item get"},
+		{"compare two archives", "pkgdiff"},
+		{"run a python script with inline dependencies", "uv run --script"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.query, func(t *testing.T) {
+			results := s.Search(tt.query, 1)
+			if len(results) == 0 {
+				t.Fatalf("Search(%q) returned no results", tt.query)
+			}
+			if got := results[0].Entry.Command; !strings.Contains(got, tt.want) {
+				t.Errorf("Search(%q) = %q, want it to contain %q", tt.query, got, tt.want)
+			}
+		})
+	}
+}

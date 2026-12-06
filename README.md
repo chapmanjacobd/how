@@ -132,9 +132,11 @@ nothing is downloaded for this step.
 
 The index is compiled from the [tldr-pages](https://github.com/tldr-pages/tldr)
 and [cheat/cheatsheets](https://github.com/cheat/cheatsheets) snapshots pinned
-in `internal/manifest/manifest.go`, plus the recipes in
-`internal/recipes/recipes.json`. Commands that appear in more than one source
-are indexed once, with tldr taking precedence over cheat.
+in `internal/manifest/manifest.go`, plus the curated recipes in
+`internal/recipes/recipes.json`. Some recipes are adapted from public TIL
+collections such as [simonw/til](https://github.com/simonw/til) and
+[woodruffw/til](https://github.com/woodruffw/til). Commands that appear in more
+than one source are indexed once, with tldr taking precedence over cheat.
 
 ## Usage
 

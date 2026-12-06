@@ -13175,5 +13175,2012 @@
       "zip",
       "cmd"
     ]
+  },
+  {
+    "title": "git",
+    "description": "Create a tarball of a Git repository",
+    "command": "git archive --format=tar.gz --prefix={{name}}/ -o {{destination}} HEAD",
+    "keywords": [
+      "archive",
+      "export",
+      "tarball",
+      "snapshot",
+      "release",
+      "source"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Create a tarball of a branch or commit",
+    "command": "git archive --format=tar.gz --prefix={{name}}/ -o {{destination}} {{commit}}",
+    "keywords": [
+      "archive",
+      "export",
+      "tarball",
+      "branch",
+      "commit",
+      "release"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Bisect commits to find the one that introduced a bug",
+    "command": "git bisect start {{bad}} {{good}}",
+    "keywords": [
+      "bisect",
+      "bug",
+      "regression",
+      "binary",
+      "search",
+      "commit"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Run a command automatically during a bisect",
+    "command": "git bisect run {{command}}",
+    "keywords": [
+      "bisect",
+      "test",
+      "bug",
+      "regression",
+      "automate",
+      "command"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Mark the current commit as good during a bisect",
+    "command": "git bisect good",
+    "keywords": [
+      "bisect",
+      "good",
+      "commit",
+      "mark"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Mark the current commit as bad during a bisect",
+    "command": "git bisect bad",
+    "keywords": [
+      "bisect",
+      "bad",
+      "commit",
+      "mark"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "End a bisect and return to the original branch",
+    "command": "git bisect reset",
+    "keywords": [
+      "bisect",
+      "reset",
+      "stop",
+      "end",
+      "branch"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Clone a repository without downloading Git LFS files",
+    "command": "GIT_LFS_SKIP_SMUDGE=1 git clone {{url}}",
+    "platform": "unix",
+    "shell": "posix",
+    "keywords": [
+      "clone",
+      "lfs",
+      "large",
+      "files",
+      "skip",
+      "download"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "List Git LFS files with their sizes",
+    "command": "git lfs ls-files -s",
+    "keywords": [
+      "lfs",
+      "large",
+      "files",
+      "size",
+      "list",
+      "storage"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Keep only specific paths in the repository history",
+    "command": "git filter-repo --path {{path}}",
+    "keywords": [
+      "filter-repo",
+      "history",
+      "paths",
+      "extract",
+      "rewrite",
+      "subset"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Remove a path from the repository history",
+    "command": "git filter-repo --path {{path}} --invert-paths",
+    "keywords": [
+      "filter-repo",
+      "history",
+      "remove",
+      "delete",
+      "rewrite",
+      "secrets"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Set commit dates to match author dates",
+    "command": "git filter-repo --commit-callback 'commit.committer_date = commit.author_date' --force",
+    "keywords": [
+      "filter-repo",
+      "dates",
+      "committer",
+      "author",
+      "rewrite",
+      "history"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Show author and commit dates for each commit",
+    "command": "git log --pretty=format:'%h - %an, %ad : Committer Date: %cd'",
+    "keywords": [
+      "log",
+      "dates",
+      "author",
+      "committer",
+      "history",
+      "show"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Clone a GitHub wiki",
+    "command": "git clone https://github.com/{{owner}}/{{repo}}.wiki.git",
+    "keywords": [
+      "wiki",
+      "clone",
+      "github",
+      "documentation",
+      "history"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Show commits between two tags",
+    "command": "git log --oneline {{old}}..{{new}}",
+    "keywords": [
+      "log",
+      "commits",
+      "tags",
+      "between",
+      "range",
+      "changelog"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Clone only a single branch",
+    "command": "git clone --branch {{name}} --single-branch {{url}}",
+    "keywords": [
+      "clone",
+      "branch",
+      "single",
+      "shallow",
+      "download"
+    ]
+  },
+  {
+    "title": "gh",
+    "description": "List open pull requests",
+    "command": "gh pr list",
+    "keywords": [
+      "github",
+      "pull",
+      "requests",
+      "prs",
+      "list",
+      "open"
+    ]
+  },
+  {
+    "title": "gh",
+    "description": "View a pull request",
+    "command": "gh pr view {{number}}",
+    "keywords": [
+      "github",
+      "pull",
+      "request",
+      "pr",
+      "view",
+      "show"
+    ]
+  },
+  {
+    "title": "gh",
+    "description": "Check out a pull request locally",
+    "command": "gh pr checkout {{number}}",
+    "keywords": [
+      "github",
+      "pull",
+      "request",
+      "pr",
+      "checkout",
+      "branch"
+    ]
+  },
+  {
+    "title": "gh",
+    "description": "Create a pull request from the current branch",
+    "command": "gh pr create --fill",
+    "keywords": [
+      "github",
+      "pull",
+      "request",
+      "pr",
+      "create",
+      "branch"
+    ]
+  },
+  {
+    "title": "gh",
+    "description": "Merge a pull request with a squash commit",
+    "command": "gh pr merge {{number}} --squash",
+    "keywords": [
+      "github",
+      "pull",
+      "request",
+      "pr",
+      "merge",
+      "squash"
+    ]
+  },
+  {
+    "title": "gh",
+    "description": "List open issues",
+    "command": "gh issue list",
+    "keywords": [
+      "github",
+      "issues",
+      "list",
+      "open"
+    ]
+  },
+  {
+    "title": "gh",
+    "description": "View an issue",
+    "command": "gh issue view {{number}}",
+    "keywords": [
+      "github",
+      "issue",
+      "view",
+      "show"
+    ]
+  },
+  {
+    "title": "gh",
+    "description": "Create an issue",
+    "command": "gh issue create --title '{{pattern}}'",
+    "keywords": [
+      "github",
+      "issue",
+      "create",
+      "new",
+      "title"
+    ]
+  },
+  {
+    "title": "gh",
+    "description": "List workflow runs",
+    "command": "gh run list",
+    "keywords": [
+      "github",
+      "actions",
+      "workflow",
+      "runs",
+      "list",
+      "ci"
+    ]
+  },
+  {
+    "title": "gh",
+    "description": "Watch a workflow run",
+    "command": "gh run watch {{run}}",
+    "keywords": [
+      "github",
+      "actions",
+      "workflow",
+      "run",
+      "watch",
+      "logs"
+    ]
+  },
+  {
+    "title": "gh",
+    "description": "Rerun failed jobs in a workflow",
+    "command": "gh run rerun {{run}} --failed",
+    "keywords": [
+      "github",
+      "actions",
+      "workflow",
+      "rerun",
+      "failed",
+      "ci"
+    ]
+  },
+  {
+    "title": "gh",
+    "description": "Download artifacts from a workflow run",
+    "command": "gh run download {{run}}",
+    "keywords": [
+      "github",
+      "actions",
+      "workflow",
+      "artifacts",
+      "download",
+      "ci"
+    ]
+  },
+  {
+    "title": "gh",
+    "description": "List releases",
+    "command": "gh release list",
+    "keywords": [
+      "github",
+      "releases",
+      "list",
+      "tags",
+      "versions"
+    ]
+  },
+  {
+    "title": "gh",
+    "description": "Create a release with generated notes",
+    "command": "gh release create {{tag}} --generate-notes",
+    "keywords": [
+      "github",
+      "release",
+      "create",
+      "notes",
+      "tag",
+      "publish"
+    ]
+  },
+  {
+    "title": "gh",
+    "description": "Download release assets",
+    "command": "gh release download {{tag}}",
+    "keywords": [
+      "github",
+      "release",
+      "download",
+      "assets",
+      "tag"
+    ]
+  },
+  {
+    "title": "gh",
+    "description": "Clone a GitHub repository",
+    "command": "gh repo clone {{repo}}",
+    "keywords": [
+      "github",
+      "repository",
+      "repo",
+      "clone",
+      "download"
+    ]
+  },
+  {
+    "title": "gh",
+    "description": "Create a public GitHub repository",
+    "command": "gh repo create {{name}} --public",
+    "keywords": [
+      "github",
+      "repository",
+      "repo",
+      "create",
+      "public",
+      "new"
+    ]
+  },
+  {
+    "title": "gh",
+    "description": "Fork a repository and clone it",
+    "command": "gh repo fork {{repo}} --clone",
+    "keywords": [
+      "github",
+      "repository",
+      "repo",
+      "fork",
+      "clone"
+    ]
+  },
+  {
+    "title": "gh",
+    "description": "Open the repository in a browser",
+    "command": "gh browse",
+    "keywords": [
+      "github",
+      "repository",
+      "browser",
+      "open",
+      "web"
+    ]
+  },
+  {
+    "title": "gh",
+    "description": "Open a file in the repository on GitHub",
+    "command": "gh browse {{path}}",
+    "keywords": [
+      "github",
+      "file",
+      "browser",
+      "open",
+      "web",
+      "blame"
+    ]
+  },
+  {
+    "title": "gh",
+    "description": "Search GitHub code",
+    "command": "gh search code '{{pattern}}'",
+    "keywords": [
+      "github",
+      "search",
+      "code",
+      "find",
+      "repository"
+    ]
+  },
+  {
+    "title": "gh",
+    "description": "Search GitHub repositories",
+    "command": "gh search repos '{{pattern}}'",
+    "keywords": [
+      "github",
+      "search",
+      "repositories",
+      "repos",
+      "find"
+    ]
+  },
+  {
+    "title": "gh",
+    "description": "List gists",
+    "command": "gh gist list",
+    "keywords": [
+      "github",
+      "gists",
+      "list",
+      "snippets"
+    ]
+  },
+  {
+    "title": "gh",
+    "description": "Create a gist from a file",
+    "command": "gh gist create {{path}}",
+    "keywords": [
+      "github",
+      "gist",
+      "create",
+      "snippet",
+      "share"
+    ]
+  },
+  {
+    "title": "gh",
+    "description": "Edit a gist",
+    "command": "gh gist edit {{id}}",
+    "keywords": [
+      "github",
+      "gist",
+      "edit",
+      "update",
+      "snippet"
+    ]
+  },
+  {
+    "title": "gh",
+    "description": "List GitHub Actions secrets",
+    "command": "gh secret list",
+    "keywords": [
+      "github",
+      "actions",
+      "secrets",
+      "list",
+      "ci"
+    ]
+  },
+  {
+    "title": "gh",
+    "description": "Set a GitHub Actions secret",
+    "command": "gh secret set {{name}} --body '{{pattern}}'",
+    "keywords": [
+      "github",
+      "actions",
+      "secret",
+      "set",
+      "create",
+      "ci"
+    ]
+  },
+  {
+    "title": "curl",
+    "description": "List releases from a GitHub repository as JSON",
+    "command": "curl -s https://api.github.com/repos/{{owner}}/{{repo}}/releases",
+    "keywords": [
+      "github",
+      "api",
+      "releases",
+      "json",
+      "list",
+      "versions"
+    ]
+  },
+  {
+    "title": "curl",
+    "description": "Show release notes for a GitHub repository",
+    "command": "curl -s https://api.github.com/repos/{{owner}}/{{repo}}/releases | jq -r '.[] | \"## \" + .name + \"\\n\\n\" + .body'",
+    "keywords": [
+      "github",
+      "api",
+      "releases",
+      "notes",
+      "changelog",
+      "jq"
+    ]
+  },
+  {
+    "title": "curl",
+    "description": "Show the latest release tag from GitHub",
+    "command": "curl -s https://api.github.com/repos/{{owner}}/{{repo}}/releases/latest | jq -r .tag_name",
+    "keywords": [
+      "github",
+      "api",
+      "release",
+      "latest",
+      "tag",
+      "version"
+    ]
+  },
+  {
+    "title": "curl",
+    "description": "Show a GitHub repository's stars and forks",
+    "command": "curl -s https://api.github.com/repos/{{owner}}/{{repo}} | jq '{stars: .stargazers_count, forks: .forks_count}'",
+    "keywords": [
+      "github",
+      "api",
+      "repository",
+      "stars",
+      "forks",
+      "stats"
+    ]
+  },
+  {
+    "title": "curl",
+    "description": "Download all OSV vulnerability data for an ecosystem",
+    "command": "curl -o {{destination}} 'https://osv-vulnerabilities.storage.googleapis.com/{{ecosystem}}/all.zip'",
+    "keywords": [
+      "osv",
+      "vulnerabilities",
+      "security",
+      "download",
+      "ecosystem",
+      "advisories"
+    ]
+  },
+  {
+    "title": "jq",
+    "description": "Convert git log output to JSON",
+    "command": "git log --pretty=format:'%H%x00%an <%ae>%x00%ad%x00%s%x00' | jq -R -s '[split(\"\\n\")[:-1] | map(split(\"\\u0000\")) | .[] | {commit: .[0], author: .[1], date: .[2], message: .[3]}]'",
+    "keywords": [
+      "git",
+      "log",
+      "json",
+      "convert",
+      "commits",
+      "history"
+    ]
+  },
+  {
+    "title": "jq",
+    "description": "Flatten a nested JSON object",
+    "command": "jq '[leaf_paths as $path | {key: $path | join(\"_\"), value: getpath($path)}] | from_entries' {{path}}",
+    "keywords": [
+      "flatten",
+      "nested",
+      "json",
+      "object",
+      "keys"
+    ]
+  },
+  {
+    "title": "jq",
+    "description": "Extract nested objects recursively with jq",
+    "command": "jq '[recurse(.children[]) | del(.children)]' {{path}}",
+    "keywords": [
+      "recurse",
+      "nested",
+      "json",
+      "children",
+      "flatten",
+      "tree"
+    ]
+  },
+  {
+    "title": "jq",
+    "description": "Turn an array of arrays into objects",
+    "command": "jq '[.[] | {id: .[0], name: .[1], category: .[2], latitude: .[3], longitude: .[4]}]' {{path}}",
+    "keywords": [
+      "array",
+      "convert",
+      "objects",
+      "json",
+      "columns",
+      "rows"
+    ]
+  },
+  {
+    "title": "jq",
+    "description": "Convert a JSON array to newline-delimited JSON",
+    "command": "jq -c '.[]' {{path}}",
+    "keywords": [
+      "json",
+      "array",
+      "newline",
+      "ndjson",
+      "stream",
+      "convert"
+    ]
+  },
+  {
+    "title": "jq",
+    "description": "Stream a JSON array as individual objects",
+    "command": "jq -cn --stream 'fromstream(1|truncate_stream(inputs))' {{path}}",
+    "keywords": [
+      "stream",
+      "json",
+      "array",
+      "objects",
+      "ndjson"
+    ]
+  },
+  {
+    "title": "sqlite3",
+    "description": "Query a CSV file directly with SQL",
+    "command": "sqlite3 :memory: -cmd '.import -csv {{csv}} {{name}}' 'SELECT * FROM {{name}} LIMIT 10;'",
+    "keywords": [
+      "query",
+      "csv",
+      "sql",
+      "sqlite",
+      "memory",
+      "import"
+    ]
+  },
+  {
+    "title": "sqlite3",
+    "description": "Enable WAL mode on a SQLite database",
+    "command": "sqlite3 {{path}} 'PRAGMA journal_mode=WAL;'",
+    "keywords": [
+      "wal",
+      "journal",
+      "mode",
+      "enable",
+      "sqlite",
+      "concurrency"
+    ]
+  },
+  {
+    "title": "sqlite3",
+    "description": "Disable WAL mode on a SQLite database",
+    "command": "sqlite3 {{path}} 'PRAGMA journal_mode=DELETE;'",
+    "keywords": [
+      "wal",
+      "journal",
+      "mode",
+      "disable",
+      "sqlite",
+      "rollback"
+    ]
+  },
+  {
+    "title": "sqlite3",
+    "description": "Show the size of a SQLite database in bytes",
+    "command": "sqlite3 {{path}} 'SELECT page_size * page_count FROM pragma_page_count(), pragma_page_size();'",
+    "keywords": [
+      "size",
+      "bytes",
+      "database",
+      "sqlite",
+      "pages",
+      "storage"
+    ]
+  },
+  {
+    "title": "sqlite3",
+    "description": "List every column in every SQLite table",
+    "command": "sqlite3 {{path}} \"SELECT m.name AS table_name, p.name AS column_name FROM sqlite_master m JOIN pragma_table_info(m.name) p WHERE m.type = 'table' ORDER BY m.name, p.cid;\"",
+    "keywords": [
+      "columns",
+      "tables",
+      "schema",
+      "sqlite",
+      "list",
+      "metadata"
+    ]
+  },
+  {
+    "title": "sqlite3",
+    "description": "Copy a SQLite database to a new file",
+    "command": "sqlite3 {{path}} \"VACUUM INTO '{{destination}}';\"",
+    "keywords": [
+      "copy",
+      "backup",
+      "vacuum",
+      "sqlite",
+      "database",
+      "clone"
+    ]
+  },
+  {
+    "title": "sqlite3",
+    "description": "Show the query plan for a SQLite statement",
+    "command": "sqlite3 {{path}} 'EXPLAIN QUERY PLAN SELECT * FROM {{name}};'",
+    "keywords": [
+      "query",
+      "plan",
+      "explain",
+      "sqlite",
+      "performance",
+      "index"
+    ]
+  },
+  {
+    "title": "sqlite3",
+    "description": "Query a SQLite table as JSON",
+    "command": "sqlite3 -json {{path}} 'SELECT * FROM {{name}} LIMIT 10;'",
+    "keywords": [
+      "query",
+      "json",
+      "sqlite",
+      "export",
+      "table",
+      "preview"
+    ]
+  },
+  {
+    "title": "sqlite3",
+    "description": "Query a SQLite table as a Markdown table",
+    "command": "sqlite3 -cmd '.mode markdown' {{path}} 'SELECT * FROM {{name}} LIMIT 10;'",
+    "keywords": [
+      "query",
+      "markdown",
+      "table",
+      "sqlite",
+      "export",
+      "format"
+    ]
+  },
+  {
+    "title": "sqlite-utils",
+    "description": "Insert a CSV file into SQLite",
+    "command": "sqlite-utils insert {{path}} {{name}} {{csv}} --csv",
+    "keywords": [
+      "insert",
+      "import",
+      "csv",
+      "sqlite",
+      "database",
+      "table"
+    ]
+  },
+  {
+    "title": "sqlite-utils",
+    "description": "Insert JSON into SQLite",
+    "command": "sqlite-utils insert {{path}} {{name}} {{json}}",
+    "keywords": [
+      "insert",
+      "import",
+      "json",
+      "sqlite",
+      "database",
+      "table"
+    ]
+  },
+  {
+    "title": "sqlite-utils",
+    "description": "Insert newline-delimited JSON into SQLite",
+    "command": "sqlite-utils insert {{path}} {{name}} {{json}} --nl",
+    "keywords": [
+      "insert",
+      "import",
+      "json",
+      "ndjson",
+      "sqlite",
+      "stream"
+    ]
+  },
+  {
+    "title": "sqlite-utils",
+    "description": "Query a SQLite database",
+    "command": "sqlite-utils {{path}} 'SELECT * FROM {{name}} LIMIT 10'",
+    "keywords": [
+      "query",
+      "sqlite",
+      "database",
+      "select",
+      "rows",
+      "preview"
+    ]
+  },
+  {
+    "title": "sqlite-utils",
+    "description": "List tables in a SQLite database",
+    "command": "sqlite-utils tables {{path}}",
+    "keywords": [
+      "list",
+      "tables",
+      "sqlite",
+      "database",
+      "schema"
+    ]
+  },
+  {
+    "title": "sqlite-utils",
+    "description": "Show the schema of a SQLite database",
+    "command": "sqlite-utils schema {{path}}",
+    "keywords": [
+      "show",
+      "schema",
+      "sqlite",
+      "database",
+      "tables",
+      "sql"
+    ]
+  },
+  {
+    "title": "sqlite-utils",
+    "description": "Enable WAL mode with sqlite-utils",
+    "command": "sqlite-utils enable-wal {{path}}",
+    "keywords": [
+      "wal",
+      "journal",
+      "enable",
+      "sqlite",
+      "concurrency"
+    ]
+  },
+  {
+    "title": "sqlite-utils",
+    "description": "Disable WAL mode with sqlite-utils",
+    "command": "sqlite-utils disable-wal {{path}}",
+    "keywords": [
+      "wal",
+      "journal",
+      "disable",
+      "sqlite",
+      "rollback"
+    ]
+  },
+  {
+    "title": "sqlite-utils",
+    "description": "Optimize and vacuum a SQLite database",
+    "command": "sqlite-utils optimize {{path}}",
+    "keywords": [
+      "optimize",
+      "vacuum",
+      "compact",
+      "sqlite",
+      "database",
+      "shrink"
+    ]
+  },
+  {
+    "title": "sqlite-utils",
+    "description": "Create an index on a SQLite column",
+    "command": "sqlite-utils create-index {{path}} {{name}} {{column}}",
+    "keywords": [
+      "create",
+      "index",
+      "sqlite",
+      "column",
+      "query",
+      "performance"
+    ]
+  },
+  {
+    "title": "sqlite-utils",
+    "description": "Change the type of a SQLite column",
+    "command": "sqlite-utils transform {{path}} {{name}} --type {{column}} integer",
+    "keywords": [
+      "transform",
+      "type",
+      "column",
+      "sqlite",
+      "integer",
+      "schema"
+    ]
+  },
+  {
+    "title": "sqlite-utils",
+    "description": "Add a column to a SQLite table",
+    "command": "sqlite-utils add-column {{path}} {{name}} {{column}} text",
+    "keywords": [
+      "add",
+      "column",
+      "sqlite",
+      "table",
+      "schema"
+    ]
+  },
+  {
+    "title": "sqlite-utils",
+    "description": "Query a CSV file in memory with sqlite-utils",
+    "command": "sqlite-utils memory {{csv}} 'SELECT * FROM {{name}} LIMIT 10'",
+    "keywords": [
+      "query",
+      "csv",
+      "memory",
+      "sqlite",
+      "sql",
+      "temporary"
+    ]
+  },
+  {
+    "title": "duckdb",
+    "description": "Query a Parquet file",
+    "command": "duckdb -c \"SELECT * FROM '{{path}}' LIMIT 10;\"",
+    "keywords": [
+      "query",
+      "parquet",
+      "duckdb",
+      "data",
+      "preview",
+      "sql"
+    ]
+  },
+  {
+    "title": "duckdb",
+    "description": "Convert Parquet to JSON",
+    "command": "duckdb -c \"COPY (SELECT * FROM '{{path}}') TO '{{destination}}' (FORMAT JSON);\"",
+    "keywords": [
+      "convert",
+      "parquet",
+      "json",
+      "export",
+      "duckdb",
+      "data"
+    ]
+  },
+  {
+    "title": "duckdb",
+    "description": "Convert CSV to Parquet",
+    "command": "duckdb -c \"COPY (SELECT * FROM read_csv_auto('{{csv}}')) TO '{{destination}}' (FORMAT PARQUET);\"",
+    "keywords": [
+      "convert",
+      "csv",
+      "parquet",
+      "export",
+      "duckdb",
+      "compress"
+    ]
+  },
+  {
+    "title": "duckdb",
+    "description": "Query a remote Parquet file over HTTPS",
+    "command": "duckdb -c \"SELECT * FROM read_parquet('{{url}}');\"",
+    "keywords": [
+      "query",
+      "remote",
+      "parquet",
+      "https",
+      "duckdb",
+      "url"
+    ]
+  },
+  {
+    "title": "duckdb",
+    "description": "Show Parquet file metadata",
+    "command": "duckdb -c \"SELECT * FROM parquet_metadata('{{path}}');\"",
+    "keywords": [
+      "parquet",
+      "metadata",
+      "schema",
+      "duckdb",
+      "inspect",
+      "columns"
+    ]
+  },
+  {
+    "title": "duckdb",
+    "description": "Query a directory of Parquet files",
+    "command": "duckdb -c \"SELECT * FROM read_parquet('{{path}}/*.parquet');\"",
+    "keywords": [
+      "query",
+      "parquet",
+      "directory",
+      "glob",
+      "duckdb",
+      "data"
+    ]
+  },
+  {
+    "title": "duckdb",
+    "description": "Describe the schema of a Parquet file",
+    "command": "duckdb -c \"DESCRIBE SELECT * FROM '{{path}}';\"",
+    "keywords": [
+      "describe",
+      "schema",
+      "parquet",
+      "duckdb",
+      "columns",
+      "types"
+    ]
+  },
+  {
+    "title": "duckdb",
+    "description": "Count the rows in a Parquet file",
+    "command": "duckdb -c \"SELECT count(*) FROM '{{path}}';\"",
+    "keywords": [
+      "count",
+      "rows",
+      "parquet",
+      "duckdb",
+      "records"
+    ]
+  },
+  {
+    "title": "duckdb",
+    "description": "Export query results from DuckDB to CSV",
+    "command": "duckdb -c \"COPY (SELECT * FROM '{{path}}') TO '{{destination}}' (FORMAT CSV, HEADER);\"",
+    "keywords": [
+      "export",
+      "csv",
+      "duckdb",
+      "query",
+      "convert",
+      "data"
+    ]
+  },
+  {
+    "title": "pg_dump",
+    "description": "Show the schema of a PostgreSQL database",
+    "command": "pg_dump -s {{name}} > {{destination}}",
+    "keywords": [
+      "schema",
+      "dump",
+      "postgresql",
+      "database",
+      "structure",
+      "pg_dump",
+      "postgres"
+    ]
+  },
+  {
+    "title": "psql",
+    "description": "List tables in a PostgreSQL database",
+    "command": "psql {{name}} -c '\\dt'",
+    "keywords": [
+      "list",
+      "tables",
+      "postgresql",
+      "database",
+      "psql",
+      "postgres"
+    ]
+  },
+  {
+    "title": "psql",
+    "description": "Describe a PostgreSQL table",
+    "command": "psql {{name}} -c '\\d {{table}}'",
+    "keywords": [
+      "describe",
+      "table",
+      "postgresql",
+      "database",
+      "psql",
+      "columns",
+      "postgres"
+    ]
+  },
+  {
+    "title": "psql",
+    "description": "Grant read-only access to a PostgreSQL table",
+    "command": "psql {{name}} -c 'GRANT SELECT ON {{table}} TO {{user}};'",
+    "keywords": [
+      "grant",
+      "read",
+      "only",
+      "access",
+      "postgresql",
+      "permissions",
+      "postgres"
+    ]
+  },
+  {
+    "title": "psql",
+    "description": "Filter a PostgreSQL query by a comma-separated list",
+    "command": "psql {{name}} -c \"SELECT * FROM {{table}} WHERE {{column}} IN (SELECT unnest(regexp_split_to_array('{{pattern}}', ',')));\"",
+    "keywords": [
+      "filter",
+      "query",
+      "list",
+      "comma",
+      "postgresql",
+      "unnest",
+      "postgres"
+    ]
+  },
+  {
+    "title": "heroku",
+    "description": "Pull a Heroku database to local PostgreSQL",
+    "command": "heroku pg:pull {{database}} {{name}} --app {{app}}",
+    "keywords": [
+      "heroku",
+      "postgresql",
+      "database",
+      "pull",
+      "backup",
+      "restore"
+    ]
+  },
+  {
+    "title": "heroku",
+    "description": "Run a command on a Heroku app",
+    "command": "heroku run {{command}} -a {{app}}",
+    "keywords": [
+      "heroku",
+      "run",
+      "command",
+      "app",
+      "remote",
+      "console"
+    ]
+  },
+  {
+    "title": "heroku",
+    "description": "List Heroku config variables",
+    "command": "heroku config -a {{app}}",
+    "keywords": [
+      "heroku",
+      "config",
+      "environment",
+      "variables",
+      "app",
+      "list"
+    ]
+  },
+  {
+    "title": "heroku",
+    "description": "Show Heroku logs",
+    "command": "heroku logs --tail -a {{app}}",
+    "keywords": [
+      "heroku",
+      "logs",
+      "tail",
+      "app",
+      "debug"
+    ]
+  },
+  {
+    "title": "heroku",
+    "description": "Open a PostgreSQL prompt on Heroku",
+    "command": "heroku pg:psql {{database}} --app {{app}}",
+    "keywords": [
+      "heroku",
+      "postgresql",
+      "psql",
+      "database",
+      "prompt",
+      "app"
+    ]
+  },
+  {
+    "title": "gcloud",
+    "description": "List Cloud Run services",
+    "command": "gcloud run services list --platform=managed",
+    "keywords": [
+      "gcloud",
+      "cloud",
+      "run",
+      "services",
+      "list",
+      "google"
+    ]
+  },
+  {
+    "title": "gcloud",
+    "description": "List Cloud Run service names and regions as CSV",
+    "command": "gcloud run services list --platform=managed --format='csv(SERVICE,REGION)'",
+    "keywords": [
+      "gcloud",
+      "cloud",
+      "run",
+      "services",
+      "csv",
+      "regions"
+    ]
+  },
+  {
+    "title": "gcloud",
+    "description": "List Google Cloud logs",
+    "command": "gcloud logging logs list",
+    "keywords": [
+      "gcloud",
+      "logging",
+      "logs",
+      "list",
+      "google",
+      "cloud"
+    ]
+  },
+  {
+    "title": "gcloud",
+    "description": "Tail Cloud Run request logs as JSON",
+    "command": "gcloud alpha logging tail projects/{{project}}/logs/run.googleapis.com%2Frequests --format=json",
+    "keywords": [
+      "gcloud",
+      "logging",
+      "tail",
+      "cloud",
+      "run",
+      "requests"
+    ]
+  },
+  {
+    "title": "gcloud",
+    "description": "List authenticated Google Cloud accounts",
+    "command": "gcloud auth list",
+    "keywords": [
+      "gcloud",
+      "auth",
+      "accounts",
+      "list",
+      "google",
+      "login"
+    ]
+  },
+  {
+    "title": "gcloud",
+    "description": "Switch the active Google Cloud account",
+    "command": "gcloud config set account {{email}}",
+    "keywords": [
+      "gcloud",
+      "config",
+      "account",
+      "switch",
+      "google",
+      "login"
+    ]
+  },
+  {
+    "title": "gsutil",
+    "description": "Create a Google Cloud Storage bucket",
+    "command": "gsutil mb gs://{{name}}/",
+    "keywords": [
+      "gsutil",
+      "bucket",
+      "create",
+      "storage",
+      "google",
+      "cloud"
+    ]
+  },
+  {
+    "title": "gsutil",
+    "description": "Upload files to a Google Cloud Storage bucket",
+    "command": "gsutil cp {{path}} gs://{{name}}/",
+    "keywords": [
+      "gsutil",
+      "upload",
+      "copy",
+      "bucket",
+      "storage",
+      "google"
+    ]
+  },
+  {
+    "title": "gsutil",
+    "description": "Make a Google Cloud Storage bucket public",
+    "command": "gsutil iam ch allUsers:objectViewer gs://{{name}}",
+    "keywords": [
+      "gsutil",
+      "bucket",
+      "public",
+      "permissions",
+      "storage",
+      "google"
+    ]
+  },
+  {
+    "title": "gsutil",
+    "description": "List a Google Cloud Storage bucket with sizes",
+    "command": "gsutil ls -l gs://{{name}}/",
+    "keywords": [
+      "gsutil",
+      "bucket",
+      "list",
+      "sizes",
+      "storage",
+      "google"
+    ]
+  },
+  {
+    "title": "flyctl",
+    "description": "Create a Fly.io app",
+    "command": "flyctl apps create {{name}}",
+    "keywords": [
+      "fly",
+      "flyctl",
+      "app",
+      "create",
+      "deploy",
+      "hosting"
+    ]
+  },
+  {
+    "title": "flyctl",
+    "description": "List private IP addresses for a Fly.io app",
+    "command": "flyctl ips private -a {{name}}",
+    "keywords": [
+      "fly",
+      "flyctl",
+      "ip",
+      "private",
+      "address",
+      "network"
+    ]
+  },
+  {
+    "title": "flyctl",
+    "description": "Open a shell in a Fly.io app",
+    "command": "flyctl ssh console -a {{name}}",
+    "keywords": [
+      "fly",
+      "flyctl",
+      "ssh",
+      "shell",
+      "console",
+      "remote"
+    ]
+  },
+  {
+    "title": "flyctl",
+    "description": "Deploy a Docker image to Fly.io",
+    "command": "flyctl deploy --app {{name}} --image {{image}}",
+    "keywords": [
+      "fly",
+      "flyctl",
+      "deploy",
+      "docker",
+      "image",
+      "hosting"
+    ]
+  },
+  {
+    "title": "flyctl",
+    "description": "Set a secret on a Fly.io app",
+    "command": "flyctl secrets set {{key}}={{value}} -a {{name}}",
+    "keywords": [
+      "fly",
+      "flyctl",
+      "secret",
+      "environment",
+      "variable",
+      "app"
+    ]
+  },
+  {
+    "title": "flyctl",
+    "description": "Log Docker in to the Fly.io registry",
+    "command": "flyctl auth docker",
+    "keywords": [
+      "fly",
+      "flyctl",
+      "docker",
+      "registry",
+      "auth",
+      "login"
+    ]
+  },
+  {
+    "title": "flyctl",
+    "description": "Show logs for a Fly.io app",
+    "command": "flyctl logs -a {{name}}",
+    "keywords": [
+      "fly",
+      "flyctl",
+      "logs",
+      "app",
+      "debug",
+      "tail"
+    ]
+  },
+  {
+    "title": "sips",
+    "description": "Convert a WebP image to PNG on macOS",
+    "command": "sips -s format png {{path}} --out {{destination}}",
+    "platform": "osx",
+    "keywords": [
+      "convert",
+      "webp",
+      "png",
+      "image",
+      "macos",
+      "sips",
+      "mac"
+    ]
+  },
+  {
+    "title": "sips",
+    "description": "Convert an image to JPEG on macOS",
+    "command": "sips -s format jpeg {{path}} --out {{destination}}",
+    "platform": "osx",
+    "keywords": [
+      "convert",
+      "jpeg",
+      "jpg",
+      "image",
+      "macos",
+      "sips",
+      "mac"
+    ]
+  },
+  {
+    "title": "sips",
+    "description": "Resize an image on macOS",
+    "command": "sips --resampleWidth 1920 {{path}} --out {{destination}}",
+    "platform": "osx",
+    "keywords": [
+      "resize",
+      "image",
+      "width",
+      "macos",
+      "sips",
+      "mac"
+    ]
+  },
+  {
+    "title": "sips",
+    "description": "Show the dimensions of an image on macOS",
+    "command": "sips -g pixelWidth -g pixelHeight {{path}}",
+    "platform": "osx",
+    "keywords": [
+      "show",
+      "dimensions",
+      "image",
+      "size",
+      "macos",
+      "sips",
+      "mac"
+    ]
+  },
+  {
+    "title": "mdfind",
+    "description": "Find files by name with Spotlight",
+    "command": "mdfind 'kMDItemDisplayName == \"{{pattern}}\"'",
+    "platform": "osx",
+    "keywords": [
+      "find",
+      "search",
+      "files",
+      "name",
+      "spotlight",
+      "macos",
+      "mac"
+    ]
+  },
+  {
+    "title": "mdfind",
+    "description": "Find the largest SQLite files on macOS",
+    "command": "mdfind 'kMDItemDisplayName == *.sqlite' -0 | xargs -0 stat -f '%z %N' | sort -nr | head -n 20",
+    "platform": "osx",
+    "keywords": [
+      "find",
+      "largest",
+      "sqlite",
+      "files",
+      "spotlight",
+      "macos",
+      "mac"
+    ]
+  },
+  {
+    "title": "fs_usage",
+    "description": "Trace filesystem calls made by a process on macOS",
+    "command": "sudo fs_usage -f pathname {{pid}}",
+    "platform": "osx",
+    "keywords": [
+      "trace",
+      "filesystem",
+      "process",
+      "open",
+      "macos",
+      "fs_usage"
+    ]
+  },
+  {
+    "title": "safaridriver",
+    "description": "Enable Safari WebDriver support",
+    "command": "safaridriver --enable",
+    "platform": "osx",
+    "keywords": [
+      "safari",
+      "webdriver",
+      "selenium",
+      "browser",
+      "automation",
+      "macos"
+    ]
+  },
+  {
+    "title": "op",
+    "description": "List 1Password vaults",
+    "command": "op vault list",
+    "keywords": [
+      "1password",
+      "vault",
+      "list",
+      "secrets",
+      "passwords",
+      "op"
+    ]
+  },
+  {
+    "title": "op",
+    "description": "Find a 1Password item by name",
+    "command": "op item list | grep '{{pattern}}'",
+    "platform": "unix",
+    "keywords": [
+      "1password",
+      "item",
+      "find",
+      "search",
+      "secrets",
+      "op"
+    ]
+  },
+  {
+    "title": "op",
+    "description": "Read a password from 1Password",
+    "command": "op item get '{{name}}' --fields password",
+    "keywords": [
+      "1password",
+      "item",
+      "password",
+      "get",
+      "secret",
+      "op"
+    ]
+  },
+  {
+    "title": "op",
+    "description": "Load a 1Password secret into an environment variable",
+    "command": "export {{name}}=$(op item get '{{item}}' --fields password | jq -r)",
+    "platform": "unix",
+    "shell": "posix",
+    "keywords": [
+      "1password",
+      "secret",
+      "environment",
+      "variable",
+      "export",
+      "op"
+    ]
+  },
+  {
+    "title": "dcraw",
+    "description": "Convert ORF raw photos to JPEG",
+    "command": "dcraw -c {{path}} | magick -quality 90 - {{destination}}",
+    "platform": "unix",
+    "keywords": [
+      "convert",
+      "orf",
+      "raw",
+      "jpeg",
+      "photo",
+      "dcraw"
+    ]
+  },
+  {
+    "title": "tesseract",
+    "description": "Create a searchable PDF from an image",
+    "command": "tesseract {{path}} {{destination}} -l eng pdf",
+    "keywords": [
+      "ocr",
+      "pdf",
+      "searchable",
+      "image",
+      "text",
+      "tesseract"
+    ]
+  },
+  {
+    "title": "tesseract",
+    "description": "Extract text from an image into a file",
+    "command": "tesseract {{path}} {{destination}} -l eng txt",
+    "keywords": [
+      "ocr",
+      "text",
+      "image",
+      "extract",
+      "file",
+      "tesseract"
+    ]
+  },
+  {
+    "title": "magick",
+    "description": "Set a GIF to loop forever",
+    "command": "magick {{path}} -loop 0 {{destination}}",
+    "keywords": [
+      "gif",
+      "loop",
+      "repeat",
+      "animation",
+      "magick"
+    ]
+  },
+  {
+    "title": "mogrify",
+    "description": "Optimize an animated GIF in place",
+    "command": "mogrify -layers optimize -fuzz 7% {{path}}",
+    "keywords": [
+      "gif",
+      "optimize",
+      "compress",
+      "animation",
+      "mogrify"
+    ]
+  },
+  {
+    "title": "gifsicle",
+    "description": "Compress an animated GIF with fewer colors",
+    "command": "gifsicle -O3 --colors 128 --lossy -o {{destination}} {{path}}",
+    "keywords": [
+      "gif",
+      "compress",
+      "optimize",
+      "colors",
+      "size",
+      "gifsicle"
+    ]
+  },
+  {
+    "title": "pngquant",
+    "description": "Reduce a PNG to a limited color palette",
+    "command": "pngquant --quality 20-50 {{path}}",
+    "keywords": [
+      "png",
+      "compress",
+      "colors",
+      "quantize",
+      "size",
+      "pngquant"
+    ]
+  },
+  {
+    "title": "oxipng",
+    "description": "Optimize a PNG losslessly with oxipng",
+    "command": "oxipng -o 3 -i 0 --strip safe {{path}}",
+    "keywords": [
+      "png",
+      "optimize",
+      "compress",
+      "lossless",
+      "size",
+      "oxipng"
+    ]
+  },
+  {
+    "title": "yt-dlp",
+    "description": "Download only part of a YouTube video",
+    "command": "yt-dlp --download-sections '*{{start}}-{{end}}' -f 'bestvideo+bestaudio' {{url}}",
+    "keywords": [
+      "download",
+      "partial",
+      "section",
+      "clip",
+      "youtube",
+      "yt-dlp",
+      "part",
+      "portion"
+    ]
+  },
+  {
+    "title": "ogrinfo",
+    "description": "Show information about a GIS file",
+    "command": "ogrinfo -so -al {{path}}",
+    "keywords": [
+      "gis",
+      "vector",
+      "info",
+      "metadata",
+      "shapefile",
+      "ogrinfo"
+    ]
+  },
+  {
+    "title": "ogrinfo",
+    "description": "Run SQL against a GIS file",
+    "command": "ogrinfo {{path}} -sql 'SELECT * FROM {{name}} LIMIT 10' -geom=NO -q",
+    "keywords": [
+      "gis",
+      "sql",
+      "query",
+      "vector",
+      "layers",
+      "ogrinfo"
+    ]
+  },
+  {
+    "title": "ogr2ogr",
+    "description": "Convert a vector GIS file to GeoJSON",
+    "command": "ogr2ogr -f GeoJSON {{destination}} {{path}}",
+    "keywords": [
+      "gis",
+      "convert",
+      "geojson",
+      "shapefile",
+      "vector",
+      "ogr2ogr"
+    ]
+  },
+  {
+    "title": "ogr2ogr",
+    "description": "Convert GeoJSON to a Shapefile",
+    "command": "ogr2ogr -f 'ESRI Shapefile' {{destination}} {{path}}",
+    "keywords": [
+      "gis",
+      "convert",
+      "shapefile",
+      "geojson",
+      "vector",
+      "ogr2ogr"
+    ]
+  },
+  {
+    "title": "gdalinfo",
+    "description": "Show raster metadata with GDAL",
+    "command": "gdalinfo {{path}}",
+    "keywords": [
+      "gis",
+      "raster",
+      "metadata",
+      "info",
+      "geotiff",
+      "gdalinfo"
+    ]
+  },
+  {
+    "title": "rg",
+    "description": "Find files that start with a UTF-8 BOM",
+    "command": "rg --multiline --encoding none '^(?-u:\\xEF\\xBB\\xBF)' --glob '{{glob}}' {{path}}",
+    "platform": "unix",
+    "keywords": [
+      "find",
+      "bom",
+      "utf8",
+      "encoding",
+      "bytes",
+      "ripgrep"
+    ]
+  },
+  {
+    "title": "iconv",
+    "description": "Convert a file from UTF-16 to UTF-8",
+    "command": "iconv -f UTF-16LE -t UTF-8 {{path}} > {{destination}}",
+    "platform": "unix",
+    "keywords": [
+      "convert",
+      "encoding",
+      "utf16",
+      "utf8",
+      "file",
+      "iconv"
+    ]
+  },
+  {
+    "title": "iconv",
+    "description": "Remove invalid UTF-8 characters from a file",
+    "command": "iconv -f utf-8 -t utf-8 -c {{path}} -o {{destination}}",
+    "platform": "unix",
+    "keywords": [
+      "remove",
+      "invalid",
+      "utf8",
+      "encoding",
+      "clean",
+      "iconv"
+    ]
+  },
+  {
+    "title": "iconv",
+    "description": "List available text encodings",
+    "command": "iconv -l | grep -i '{{pattern}}'",
+    "platform": "unix",
+    "keywords": [
+      "list",
+      "encodings",
+      "search",
+      "charset",
+      "iconv"
+    ]
+  },
+  {
+    "title": "hexdump",
+    "description": "Show a file as hexadecimal and ASCII",
+    "command": "hexdump -C {{path}}",
+    "platform": "unix",
+    "keywords": [
+      "hex",
+      "hexdump",
+      "ascii",
+      "bytes",
+      "inspect",
+      "binary"
+    ]
+  },
+  {
+    "title": "strace",
+    "description": "Show system calls made by a running process",
+    "command": "sudo strace -p {{pid}}",
+    "platform": "linux",
+    "keywords": [
+      "trace",
+      "syscalls",
+      "process",
+      "debug",
+      "linux",
+      "strace"
+    ]
+  },
+  {
+    "title": "strace",
+    "description": "Summarize system calls made by a running process",
+    "command": "sudo strace -c -p {{pid}}",
+    "platform": "linux",
+    "keywords": [
+      "trace",
+      "syscalls",
+      "summary",
+      "process",
+      "debug",
+      "strace"
+    ]
+  },
+  {
+    "title": "strace",
+    "description": "Show system calls with stack traces",
+    "command": "sudo strace -k -p {{pid}}",
+    "platform": "linux",
+    "keywords": [
+      "trace",
+      "syscalls",
+      "stack",
+      "process",
+      "debug",
+      "strace"
+    ]
+  },
+  {
+    "title": "shopt",
+    "description": "Make unmatched globs expand to nothing in bash",
+    "command": "shopt -s nullglob",
+    "shell": "bash",
+    "keywords": [
+      "glob",
+      "nullglob",
+      "wildcard",
+      "bash",
+      "shell",
+      "option"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Add a prefix to every line",
+    "command": "awk '{print \"-f \" $0}' {{path}}",
+    "platform": "unix",
+    "keywords": [
+      "prefix",
+      "line",
+      "add",
+      "awk",
+      "text",
+      "transform"
+    ]
+  },
+  {
+    "title": "pkgdiff",
+    "description": "Compare the contents of two archives",
+    "command": "pkgdiff {{path}} {{destination}}",
+    "platform": "unix",
+    "keywords": [
+      "compare",
+      "diff",
+      "archive",
+      "zip",
+      "tarball",
+      "pkgdiff"
+    ]
+  },
+  {
+    "title": "MALLOC_PERTURB_",
+    "description": "Fill newly allocated memory to catch uninitialized reads",
+    "command": "MALLOC_PERTURB_=127 {{command}}",
+    "platform": "linux",
+    "shell": "posix",
+    "keywords": [
+      "malloc",
+      "memory",
+      "uninitialized",
+      "debug",
+      "perturb",
+      "glibc"
+    ]
+  },
+  {
+    "title": "MallocPreScribble",
+    "description": "Fill newly allocated memory on macOS to catch uninitialized reads",
+    "command": "MallocPreScribble=1 {{command}}",
+    "platform": "osx",
+    "shell": "posix",
+    "keywords": [
+      "malloc",
+      "memory",
+      "uninitialized",
+      "debug",
+      "scribble",
+      "macos"
+    ]
+  },
+  {
+    "title": "pytest",
+    "description": "Run pytest serially by turning off xdist workers",
+    "command": "pytest -n 0",
+    "keywords": [
+      "pytest",
+      "xdist",
+      "parallel",
+      "serial",
+      "workers",
+      "disable"
+    ]
+  },
+  {
+    "title": "tox",
+    "description": "Run tox environments by label",
+    "command": "tox -m {{name}}",
+    "keywords": [
+      "tox",
+      "label",
+      "environments",
+      "test",
+      "run",
+      "matrix"
+    ]
+  },
+  {
+    "title": "uv",
+    "description": "Run a Python script with inline dependencies",
+    "command": "uv run --script {{path}}",
+    "keywords": [
+      "uv",
+      "python",
+      "script",
+      "inline",
+      "dependencies",
+      "run"
+    ]
   }
 ]

@@ -26,7 +26,7 @@ var actionFamilyWords = map[string][]string{
 	"upload":   {"upload", "push"},
 	"connect":  {"connect", "ssh", "login"},
 	"mount":    {"mount", "unmount"},
-	"inspect":  {"list", "show", "display", "print", "view", "see", "find", "search", "check", "inspect", "status", "count", "info"},
+	"inspect":  {"list", "show", "display", "print", "view", "preview", "see", "find", "search", "check", "inspect", "status", "count", "info"},
 }
 
 var actionWordFamily = func() map[string]string {
@@ -67,18 +67,35 @@ func queryAction(query string) string {
 	return inspect
 }
 
-// actionAffinity reports how closely an entry's own words match the query's
-// action family. It is used as a tie-breaker: the calibrated score saturates
-// at 1.0, so many strong matches share the same score and table order would
-// otherwise decide between "list containers" and "stop containers".
+// actionAffinity reports how closely an entry's own action matches the
+// query's action family. The leading verb in the description is the entry's
+// action: "Preview which files would be deleted" is an inspection command,
+// even though it mentions deletion later. A later mention still earns partial
+// credit so commands such as "find and delete empty directories" are not
+// penalised for opening with an inspection verb.
 func actionAffinity(action string, view *entryView) float64 {
 	if action == "" {
 		return 0
 	}
-	for _, word := range actionFamilyWords[action] {
-		if textContainsWord(view.all, word) {
+	firstFamily := ""
+	for _, word := range wordList(view.description) {
+		family := actionWordFamily[word]
+		if family == "" {
+			family = actionWordFamily[stem(word)]
+		}
+		if family == "" {
+			continue
+		}
+		if firstFamily == "" {
+			firstFamily = family
+		}
+		if family != action {
+			continue
+		}
+		if firstFamily == action {
 			return 1
 		}
+		return 0.5
 	}
 	return 0
 }
