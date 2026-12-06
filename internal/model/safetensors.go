@@ -4,6 +4,7 @@ import (
 	"encoding/binary"
 	"encoding/json"
 	"fmt"
+	"io"
 	"math"
 	"os"
 )
@@ -16,22 +17,40 @@ type tensorInfo struct {
 
 // LoadEmbeddingMatrix reads the first embedding matrix from a safetensors
 // file. Model2Vec exports store it under "embeddings"; a few converters use
-// "0" or "embedding.weight".
+// "0" or "embedding.weight". The tensor is decoded in chunks so the whole
+// file does not have to sit in memory alongside the float32 matrix.
 func LoadEmbeddingMatrix(path string) (rows, dim int, values []float32, err error) {
-	data, err := os.ReadFile(path)
+	f, err := os.Open(path)
 	if err != nil {
 		return 0, 0, nil, err
 	}
-	if len(data) < 8 {
+	defer func() {
+		if closeErr := f.Close(); closeErr != nil && err == nil {
+			err = closeErr
+		}
+	}()
+
+	fileInfo, err := f.Stat()
+	if err != nil {
+		return 0, 0, nil, err
+	}
+	size := fileInfo.Size()
+	if size < 8 {
 		return 0, 0, nil, fmt.Errorf("%s: file is too short for safetensors", path)
 	}
 
-	headerLen := binary.LittleEndian.Uint64(data[:8])
-	if headerLen > uint64(len(data)-8) {
+	var prefix [8]byte
+	if _, err := io.ReadFull(f, prefix[:]); err != nil {
+		return 0, 0, nil, fmt.Errorf("%s: read safetensors header length: %w", path, err)
+	}
+	headerLen := binary.LittleEndian.Uint64(prefix[:])
+	if headerLen == 0 || headerLen > uint64(size-8) {
 		return 0, 0, nil, fmt.Errorf("%s: invalid safetensors header length %d", path, headerLen)
 	}
-	header := data[8 : 8+headerLen]
-	payload := data[8+headerLen:]
+	header := make([]byte, int(headerLen))
+	if _, err := io.ReadFull(f, header); err != nil {
+		return 0, 0, nil, fmt.Errorf("%s: read safetensors header: %w", path, err)
+	}
 
 	var raw map[string]json.RawMessage
 	if err := json.Unmarshal(header, &raw); err != nil {
@@ -52,11 +71,14 @@ func LoadEmbeddingMatrix(path string) (rows, dim int, values []float32, err erro
 	}
 	rows, dim = info.Shape[0], info.Shape[1]
 	start, end := info.DataOffsets[0], info.DataOffsets[1]
-	if start < 0 || end < start || end > len(payload) {
+	payloadOffset := int64(8) + int64(headerLen)
+	payloadSize := size - payloadOffset
+	if start < 0 || end < start || int64(end) > payloadSize {
 		return 0, 0, nil, fmt.Errorf("%s: tensor offsets [%d,%d) are outside the data section", path, start, end)
 	}
 
-	values, err = decodeTensor(info.Dtype, payload[start:end])
+	section := io.NewSectionReader(f, payloadOffset+int64(start), int64(end-start))
+	values, err = decodeTensor(section, info.Dtype, end-start)
 	if err != nil {
 		return 0, 0, nil, fmt.Errorf("%s: %w", path, err)
 	}
@@ -66,53 +88,52 @@ func LoadEmbeddingMatrix(path string) (rows, dim int, values []float32, err erro
 	return rows, dim, values, nil
 }
 
-func decodeTensor(dtype string, data []byte) ([]float32, error) {
+func decodeTensor(r io.Reader, dtype string, length int) ([]float32, error) {
 	switch dtype {
 	case "F32":
-		if len(data)%4 != 0 {
-			return nil, fmt.Errorf("F32 tensor length %d is not a multiple of 4", len(data))
-		}
-		out := make([]float32, len(data)/4)
-		for i := range out {
-			out[i] = math.Float32frombits(binary.LittleEndian.Uint32(data[i*4:]))
-		}
-		return out, nil
+		return decodeChunks(r, dtype, length, 4, func(b []byte) float32 {
+			return math.Float32frombits(binary.LittleEndian.Uint32(b))
+		})
 	case "F64":
-		if len(data)%8 != 0 {
-			return nil, fmt.Errorf("F64 tensor length %d is not a multiple of 8", len(data))
-		}
-		out := make([]float32, len(data)/8)
-		for i := range out {
-			out[i] = float32(math.Float64frombits(binary.LittleEndian.Uint64(data[i*8:])))
-		}
-		return out, nil
+		return decodeChunks(r, dtype, length, 8, func(b []byte) float32 {
+			return float32(math.Float64frombits(binary.LittleEndian.Uint64(b)))
+		})
 	case "F16":
-		if len(data)%2 != 0 {
-			return nil, fmt.Errorf("F16 tensor length %d is not a multiple of 2", len(data))
-		}
-		out := make([]float32, len(data)/2)
-		for i := range out {
-			out[i] = float16ToFloat32(binary.LittleEndian.Uint16(data[i*2:]))
-		}
-		return out, nil
+		return decodeChunks(r, dtype, length, 2, func(b []byte) float32 {
+			return float16ToFloat32(binary.LittleEndian.Uint16(b))
+		})
 	case "BF16":
-		if len(data)%2 != 0 {
-			return nil, fmt.Errorf("BF16 tensor length %d is not a multiple of 2", len(data))
-		}
-		out := make([]float32, len(data)/2)
-		for i := range out {
-			out[i] = math.Float32frombits(uint32(binary.LittleEndian.Uint16(data[i*2:])) << 16)
-		}
-		return out, nil
+		return decodeChunks(r, dtype, length, 2, func(b []byte) float32 {
+			return math.Float32frombits(uint32(binary.LittleEndian.Uint16(b)) << 16)
+		})
 	case "I8":
-		out := make([]float32, len(data))
-		for i, v := range data {
-			out[i] = float32(int8(v))
-		}
-		return out, nil
+		return decodeChunks(r, dtype, length, 1, func(b []byte) float32 {
+			return float32(int8(b[0]))
+		})
 	default:
 		return nil, fmt.Errorf("unsupported safetensors dtype %q", dtype)
 	}
+}
+
+func decodeChunks(r io.Reader, dtype string, length, elemSize int, convert func([]byte) float32) ([]float32, error) {
+	if length%elemSize != 0 {
+		return nil, fmt.Errorf("%s tensor length %d is not a multiple of %d", dtype, length, elemSize)
+	}
+	out := make([]float32, length/elemSize)
+	const chunkBytes = 64 << 10
+	buf := make([]byte, chunkBytes-chunkBytes%elemSize)
+	for offset := 0; offset < len(out); {
+		count := min(len(out)-offset, len(buf)/elemSize)
+		chunk := buf[:count*elemSize]
+		if _, err := io.ReadFull(r, chunk); err != nil {
+			return nil, err
+		}
+		for i := 0; i < count; i++ {
+			out[offset+i] = convert(chunk[i*elemSize:])
+		}
+		offset += count
+	}
+	return out, nil
 }
 
 func float16ToFloat32(h uint16) float32 {

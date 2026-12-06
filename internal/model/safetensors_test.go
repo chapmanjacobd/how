@@ -80,6 +80,46 @@ func TestLoadEmbeddingMatrixReadsF16(t *testing.T) {
 	}
 }
 
+func TestLoadEmbeddingMatrixReadsAcrossChunkBoundary(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "model.safetensors")
+	const dim = 20000
+	want := make([]float32, dim)
+	for i := range want {
+		want[i] = float32(i)
+	}
+	raw := f32Bytes(want)
+	header := map[string]any{
+		"embeddings": map[string]any{
+			"dtype":        "F32",
+			"shape":        []int{1, dim},
+			"data_offsets": []int{0, len(raw)},
+		},
+	}
+	data, err := encodeSafetensors(header, raw)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(path, data, 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	rows, gotDim, got, err := LoadEmbeddingMatrix(path)
+	if err != nil {
+		t.Fatalf("LoadEmbeddingMatrix() error = %v", err)
+	}
+	if rows != 1 || gotDim != dim {
+		t.Fatalf("shape = %d x %d, want 1 x %d", rows, gotDim, dim)
+	}
+	if len(got) != dim {
+		t.Fatalf("len(values) = %d, want %d", len(got), dim)
+	}
+	for _, i := range []int{0, 8191, 8192, dim - 1} {
+		if got[i] != want[i] {
+			t.Errorf("values[%d] = %v, want %v", i, got[i], want[i])
+		}
+	}
+}
+
 func TestFloat16InfinityIsNotNaN(t *testing.T) {
 	got := float16ToFloat32(0x7C00)
 	if !math.IsInf(float64(got), 1) {
