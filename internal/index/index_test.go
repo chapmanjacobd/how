@@ -109,6 +109,49 @@ func TestSaveLoadRoundTrip(t *testing.T) {
 	if got, want := loaded.Similarity([]float32{1, 0}, 0), idx.Similarity([]float32{1, 0}, 0); got != want {
 		t.Errorf("loaded similarity = %v, want %v", got, want)
 	}
+
+	metadata, err := LoadMetadata(path)
+	if err != nil {
+		t.Fatalf("LoadMetadata() error = %v", err)
+	}
+	if metadata.Count() != 1 || metadata.Dim != 2 {
+		t.Fatalf("metadata shape = %d x %d", metadata.Count(), metadata.Dim)
+	}
+	if len(metadata.Vectors) != 0 {
+		t.Errorf("metadata vectors = %d, want 0", len(metadata.Vectors))
+	}
+	if !reflect.DeepEqual(metadata.Entries[0], entries[0]) {
+		t.Errorf("metadata entry = %+v, want %+v", metadata.Entries[0], entries[0])
+	}
+	if got := metadata.Similarity([]float32{1, 0}, 0); got != 0 {
+		t.Errorf("metadata similarity = %v, want 0", got)
+	}
+}
+
+func TestLoadRejectsTruncatedVectorSection(t *testing.T) {
+	entries := []Entry{{Title: "tar", Description: "create an archive", Command: "tar czf out.tar.gz dir"}}
+	idx, err := Build(entries, fakeEmbedder{dim: 2}, "test")
+	if err != nil {
+		t.Fatal(err)
+	}
+	path := filepath.Join(t.TempDir(), "index.idx")
+	if err := idx.Save(path); err != nil {
+		t.Fatal(err)
+	}
+	info, err := os.Stat(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Truncate(path, info.Size()-1); err != nil {
+		t.Fatal(err)
+	}
+
+	if _, err := Load(path); err == nil {
+		t.Error("Load() error = nil, want a size error")
+	}
+	if _, err := LoadMetadata(path); err == nil {
+		t.Error("LoadMetadata() error = nil, want a size error")
+	}
 }
 
 func TestBuildRequiresModel(t *testing.T) {

@@ -3,7 +3,9 @@
 package index
 
 import (
+	"bytes"
 	"compress/gzip"
+	"encoding/binary"
 	"encoding/gob"
 	"fmt"
 	"io"
@@ -16,12 +18,18 @@ import (
 )
 
 const (
-	magic         = "HOWIDX3\n"
-	FormatVersion = 3
+	magic         = "HOWIDX4\n"
+	FormatVersion = 4
 	// MetricCosine is the only similarity metric stored in an index. Vectors
 	// are normalized before quantization, so a dot product with a normalized
 	// query is the cosine similarity.
 	MetricCosine = "cosine"
+
+	// The file is magic, a uint64 header length, a gzip-compressed gob header,
+	// then the raw int8 vectors. Keeping vectors out of the gzip stream lets a
+	// lexical query skip them and avoids spending CPU on incompressible data.
+	headerLengthSize = 8
+	maxHeaderSize    = 64 << 20
 )
 
 // Entry is one reference command.
@@ -196,6 +204,21 @@ func (idx *Index) Save(path string) error {
 		return err
 	}
 
+	var header bytes.Buffer
+	gz := gzip.NewWriter(&header)
+	metadata := *idx
+	metadata.Vectors = nil
+	if err := gob.NewEncoder(gz).Encode(&metadata); err != nil {
+		_ = gz.Close()
+		return err
+	}
+	if err := gz.Close(); err != nil {
+		return err
+	}
+	if header.Len() > maxHeaderSize {
+		return fmt.Errorf("index header is %d bytes, limit %d", header.Len(), maxHeaderSize)
+	}
+
 	tmp, err := os.CreateTemp(filepath.Dir(path), ".how-index-*")
 	if err != nil {
 		return err
@@ -209,15 +232,29 @@ func (idx *Index) Save(path string) error {
 		_ = tmp.Close()
 		return err
 	}
-	gz := gzip.NewWriter(tmp)
-	if err := gob.NewEncoder(gz).Encode(idx); err != nil {
-		_ = gz.Close()
+	var size [headerLengthSize]byte
+	binary.LittleEndian.PutUint64(size[:], uint64(header.Len()))
+	if _, err := tmp.Write(size[:]); err != nil {
 		_ = tmp.Close()
 		return err
 	}
-	if err := gz.Close(); err != nil {
+	if _, err := tmp.Write(header.Bytes()); err != nil {
 		_ = tmp.Close()
 		return err
+	}
+
+	const chunkSize = 64 << 10
+	buf := make([]byte, chunkSize)
+	for offset := 0; offset < len(idx.Vectors); {
+		n := min(chunkSize, len(idx.Vectors)-offset)
+		for i := 0; i < n; i++ {
+			buf[i] = byte(idx.Vectors[offset+i])
+		}
+		if _, err := tmp.Write(buf[:n]); err != nil {
+			_ = tmp.Close()
+			return err
+		}
+		offset += n
 	}
 	if err := tmp.Close(); err != nil {
 		return err
@@ -225,9 +262,18 @@ func (idx *Index) Save(path string) error {
 	return os.Rename(tmpName, path)
 }
 
-// Load reads a compiled index from path. It streams the file instead of
-// reading it whole, which keeps peak memory down for large vector sections.
-func Load(path string) (idx *Index, err error) {
+// Load reads a compiled index from path, including its vector section.
+func Load(path string) (*Index, error) {
+	return load(path, true)
+}
+
+// LoadMetadata reads everything except the vector section. Lexical searches
+// and status commands only need this part.
+func LoadMetadata(path string) (*Index, error) {
+	return load(path, false)
+}
+
+func load(path string, withVectors bool) (idx *Index, err error) {
 	f, err := os.Open(path)
 	if err != nil {
 		return nil, err
@@ -238,26 +284,62 @@ func Load(path string) (idx *Index, err error) {
 		}
 	}()
 
-	header := make([]byte, len(magic))
+	prefix := make([]byte, len(magic)+headerLengthSize)
+	if _, err := io.ReadFull(f, prefix); err != nil {
+		return nil, fmt.Errorf("%s: not a how index", path)
+	}
+	if string(prefix[:len(magic)]) != magic {
+		return nil, fmt.Errorf("%s: not a how index", path)
+	}
+	headerLen := binary.LittleEndian.Uint64(prefix[len(magic):])
+	if headerLen == 0 || headerLen > maxHeaderSize {
+		return nil, fmt.Errorf("%s: invalid index header length %d", path, headerLen)
+	}
+
+	header := make([]byte, headerLen)
 	if _, err := io.ReadFull(f, header); err != nil {
-		return nil, fmt.Errorf("%s: not a how index", path)
+		return nil, fmt.Errorf("%s: read index header: %w", path, err)
 	}
-	if string(header) != magic {
-		return nil, fmt.Errorf("%s: not a how index", path)
-	}
-	gz, err := gzip.NewReader(f)
+	gz, err := gzip.NewReader(bytes.NewReader(header))
 	if err != nil {
 		return nil, fmt.Errorf("%s: %w", path, err)
 	}
-	defer func() {
-		if closeErr := gz.Close(); closeErr != nil && err == nil {
-			err = closeErr
-		}
-	}()
-
 	var parsed Index
-	if err := gob.NewDecoder(gz).Decode(&parsed); err != nil {
-		return nil, fmt.Errorf("%s: decode index: %w", path, err)
+	decodeErr := gob.NewDecoder(gz).Decode(&parsed)
+	closeErr := gz.Close()
+	if decodeErr != nil {
+		return nil, fmt.Errorf("%s: decode index: %w", path, decodeErr)
+	}
+	if closeErr != nil {
+		return nil, fmt.Errorf("%s: %w", path, closeErr)
+	}
+	if err := parsed.validateMetadata(); err != nil {
+		return nil, fmt.Errorf("%s: %w", path, err)
+	}
+
+	vectorCount := int64(parsed.Count()) * int64(parsed.Dim)
+	if vectorCount < 0 || vectorCount > int64(^uint(0)>>1) {
+		return nil, fmt.Errorf("%s: index vector section is too large", path)
+	}
+	vectorOffset := int64(len(magic)+headerLengthSize) + int64(headerLen)
+	info, err := f.Stat()
+	if err != nil {
+		return nil, err
+	}
+	if want := vectorOffset + vectorCount; info.Size() != want {
+		return nil, fmt.Errorf("%s: index size %d, want %d", path, info.Size(), want)
+	}
+	if !withVectors {
+		return &parsed, nil
+	}
+
+	raw := make([]byte, vectorCount)
+	if _, err := io.ReadFull(f, raw); err != nil {
+		return nil, fmt.Errorf("%s: read index vectors: %w", path, err)
+	}
+	parsed.Vectors = make([]int8, len(raw))
+	for i, b := range raw {
+		parsed.Vectors[i] = int8(b)
 	}
 	if err := parsed.validate(); err != nil {
 		return nil, fmt.Errorf("%s: %w", path, err)
@@ -265,7 +347,7 @@ func Load(path string) (idx *Index, err error) {
 	return &parsed, nil
 }
 
-func (idx *Index) validate() error {
+func (idx *Index) validateCommon() error {
 	if idx.Version != FormatVersion {
 		return fmt.Errorf("index format version %d, want %d", idx.Version, FormatVersion)
 	}
@@ -275,11 +357,28 @@ func (idx *Index) validate() error {
 	if idx.Metric != MetricCosine {
 		return fmt.Errorf("index metric %q, want %q", idx.Metric, MetricCosine)
 	}
-	if len(idx.Vectors) != idx.Count()*idx.Dim {
-		return fmt.Errorf("index has %d vectors, want %d", len(idx.Vectors), idx.Count()*idx.Dim)
-	}
 	if len(idx.Scales) != idx.Count() {
 		return fmt.Errorf("index has %d scales, want %d", len(idx.Scales), idx.Count())
+	}
+	return nil
+}
+
+func (idx *Index) validateMetadata() error {
+	if err := idx.validateCommon(); err != nil {
+		return err
+	}
+	if len(idx.Vectors) != 0 {
+		return fmt.Errorf("index header contains %d vectors", len(idx.Vectors))
+	}
+	return nil
+}
+
+func (idx *Index) validate() error {
+	if err := idx.validateCommon(); err != nil {
+		return err
+	}
+	if len(idx.Vectors) != idx.Count()*idx.Dim {
+		return fmt.Errorf("index has %d vectors, want %d", len(idx.Vectors), idx.Count()*idx.Dim)
 	}
 	return nil
 }
@@ -292,6 +391,9 @@ func (idx *Index) Similarity(query []float32, i int) float64 {
 		return 0
 	}
 	base := i * idx.Dim
+	if base+idx.Dim > len(idx.Vectors) {
+		return 0
+	}
 	var dot, querySquares float32
 	for j, q := range query {
 		dot += q * float32(idx.Vectors[base+j])

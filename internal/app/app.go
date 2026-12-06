@@ -88,7 +88,12 @@ func (a *App) EnsureModel(ctx context.Context, force bool) (*model.Model, error)
 func (a *App) EnsureIndex(ctx context.Context, m *model.Model, force bool, tldrDir, cheatDir string) (*index.Index, error) {
 	path := a.IndexFile()
 	if !force && tldrDir == "" && cheatDir == "" {
-		if idx, err := index.Load(path); err == nil && indexUsable(idx, m) {
+		loadIndex := index.Load
+		if m == nil {
+			// Lexical searches and status commands do not read vectors.
+			loadIndex = index.LoadMetadata
+		}
+		if idx, err := loadIndex(path); err == nil && indexUsable(idx, m) {
 			a.pruneCaches(path, true)
 			return idx, nil
 		}
@@ -323,7 +328,7 @@ func (a *App) Doctor() string {
 	add("model dir:     %s\n", modelDir)
 	add("index:         %s\n", cachedLabel(indexCached))
 	add("index file:    %s\n", indexFile)
-	if idx, err := index.Load(indexFile); err == nil {
+	if idx, err := index.LoadMetadata(indexFile); err == nil {
 		add("index entries: %d\n", idx.Count())
 		add("index source:  %s\n", idx.Source)
 		add("index built:   %s\n", idx.BuiltAt.UTC().Format(time.RFC3339))
