@@ -68,6 +68,60 @@ func TestEnsureRejectsBadChecksum(t *testing.T) {
 	}
 }
 
+func TestEnsureRedownloadsWhenCachedFileSizeDiffers(t *testing.T) {
+	body := []byte("hello, how")
+	sum := sha256.Sum256(body)
+	var requests atomic.Int32
+
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		requests.Add(1)
+		if _, err := w.Write(body); err != nil {
+			t.Errorf("write body: %v", err)
+		}
+	}))
+	defer server.Close()
+
+	dir := t.TempDir()
+	file := File{
+		Name:   "data.txt",
+		URL:    server.URL,
+		SHA256: hex.EncodeToString(sum[:]),
+		Size:   int64(len(body)),
+	}
+	d := New()
+	path, err := d.Ensure(context.Background(), dir, file, false)
+	if err != nil {
+		t.Fatalf("Ensure() error = %v", err)
+	}
+	if err := os.Truncate(path, 3); err != nil {
+		t.Fatal(err)
+	}
+
+	if _, err := d.Ensure(context.Background(), dir, file, false); err != nil {
+		t.Fatalf("second Ensure() error = %v", err)
+	}
+	if requests.Load() != 2 {
+		t.Errorf("requests = %d, want 2 after a truncated cached file", requests.Load())
+	}
+	got, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(got) != string(body) {
+		t.Errorf("cached content = %q, want %q", got, body)
+	}
+}
+
+func TestNewConfiguresResponseHeaderTimeout(t *testing.T) {
+	transport, ok := New().Client.Transport.(*http.Transport)
+	if !ok {
+		t.Fatalf("Client.Transport = %T, want *http.Transport", New().Client.Transport)
+	}
+	if transport.ResponseHeaderTimeout <= 0 {
+		t.Errorf("ResponseHeaderTimeout = %v, want a positive timeout", transport.ResponseHeaderTimeout)
+	}
+}
+
 func TestEnsureForceRedownloads(t *testing.T) {
 	var requests atomic.Int32
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

@@ -7,6 +7,7 @@ import (
 	"encoding/hex"
 	"fmt"
 	"io"
+	"net"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -33,10 +34,22 @@ type Downloader struct {
 	UserAgent string
 }
 
-// New returns a downloader with sensible defaults.
+// New returns a downloader with sensible defaults. The total download may take
+// as long as the transfer needs, but connection setup and response headers
+// must arrive promptly so a stalled server cannot hang the first run forever.
 func New() *Downloader {
+	transport := &http.Transport{
+		Proxy:                 http.ProxyFromEnvironment,
+		DialContext:           (&net.Dialer{Timeout: 30 * time.Second, KeepAlive: 30 * time.Second}).DialContext,
+		ForceAttemptHTTP2:     true,
+		MaxIdleConns:          100,
+		IdleConnTimeout:       90 * time.Second,
+		TLSHandshakeTimeout:   15 * time.Second,
+		ExpectContinueTimeout: 1 * time.Second,
+		ResponseHeaderTimeout: 30 * time.Second,
+	}
 	return &Downloader{
-		Client:    &http.Client{Timeout: 0},
+		Client:    &http.Client{Transport: transport},
 		UserAgent: "how/1.0",
 	}
 }
@@ -53,7 +66,7 @@ func (d *Downloader) Ensure(ctx context.Context, dir string, file File, force bo
 	marker := dest + ".sha256"
 
 	if !force {
-		if ok, err := verifyCached(dest, marker, file.SHA256); err == nil && ok {
+		if ok, err := verifyCached(dest, marker, file); err == nil && ok {
 			return dest, nil
 		}
 	}
@@ -66,21 +79,27 @@ func (d *Downloader) Ensure(ctx context.Context, dir string, file File, force bo
 	return dest, nil
 }
 
-func verifyCached(dest, marker, want string) (bool, error) {
-	if _, err := os.Stat(dest); err != nil {
+func verifyCached(dest, marker string, file File) (bool, error) {
+	info, err := os.Stat(dest)
+	if err != nil {
 		return false, err
 	}
+	if file.Size > 0 && info.Size() != file.Size {
+		// A valid marker next to a truncated file would otherwise prevent the
+		// model or archive from ever healing itself.
+		return false, nil
+	}
 	if data, err := os.ReadFile(marker); err == nil {
-		return strings.TrimSpace(string(data)) == want, nil
+		return strings.TrimSpace(string(data)) == file.SHA256, nil
 	}
 	hash, err := hashFile(dest)
 	if err != nil {
 		return false, err
 	}
-	if hash != want {
+	if hash != file.SHA256 {
 		return false, nil
 	}
-	if err := os.WriteFile(marker, []byte(want+"\n"), 0o644); err != nil {
+	if err := os.WriteFile(marker, []byte(file.SHA256+"\n"), 0o644); err != nil {
 		return false, err
 	}
 	return true, nil
