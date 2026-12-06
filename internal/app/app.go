@@ -89,6 +89,7 @@ func (a *App) EnsureIndex(ctx context.Context, m *model.Model, force bool, tldrD
 	path := a.IndexFile()
 	if !force && tldrDir == "" && cheatDir == "" {
 		if idx, err := index.Load(path); err == nil && indexUsable(idx, m) {
+			a.pruneCaches(path, true)
 			return idx, nil
 		}
 	}
@@ -160,6 +161,7 @@ func (a *App) EnsureIndex(ctx context.Context, m *model.Model, force bool, tldrD
 	if err := idx.Save(path); err != nil {
 		return nil, err
 	}
+	a.pruneCaches(path, tldrDir == "" && cheatDir == "")
 	return idx, nil
 }
 
