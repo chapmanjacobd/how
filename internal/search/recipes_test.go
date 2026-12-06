@@ -56,3 +56,147 @@ func TestRecipesRankCommonRequests(t *testing.T) {
 		})
 	}
 }
+
+func TestRecipesRankAdditionalRequests(t *testing.T) {
+	entries, err := recipes.Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := New(&index.Index{Entries: entries}, nil, "linux")
+
+	tests := []struct {
+		query string
+		want  string
+	}{
+		{"show a directory tree", "tree -L 2"},
+		{"find directories by name", "-type d -name"},
+		{"find files by name ignoring case", "-iname"},
+		{"find empty files", "-type f -empty"},
+		{"find broken symbolic links", "-xtype l"},
+		{"count files in a directory", "find {{path}} -type f | wc -l"},
+		{"list files with details", "ls -lah"},
+		{"kill the process on port 8080", "fuser -k"},
+		{"make a file private", "chmod 600"},
+		{"change the owner of a directory recursively", "chown -R"},
+		{"find world-writable files", "-perm -o+w"},
+		{"show file size in bytes", "stat -c '%s %n'"},
+		{"create a tar.zst archive", "tar --zstd -cf"},
+		{"extract a tar.zst archive", "tar --zstd -xf"},
+		{"create a password protected zip", "zip -er"},
+		{"split a file into 100mb parts", "split -b 100M"},
+		{"join split file parts", "cat {{path}}*"},
+		{"compress a file with zstd", "zstd -T0"},
+		{"decompress a zstd file", "unzstd"},
+		{"list all git branches", "git branch -a"},
+		{"rename the current git branch", "git branch -m"},
+		{"unstage a file", "git restore --staged"},
+		{"preview untracked files", "git clean -nd"},
+		{"delete untracked files", "git clean -fd"},
+		{"show the changes in a commit", "git show"},
+		{"fetch all remotes and prune", "git fetch --all --prune"},
+		{"pull with rebase", "git pull --rebase"},
+		{"change the git remote url", "git remote set-url"},
+		{"show git history for all branches", "git log --oneline --graph --all"},
+		{"build a docker image", "docker build -t"},
+		{"run a temporary docker container", "docker run --rm -it"},
+		{"stop all docker containers", "docker stop $(docker ps -q)"},
+		{"remove unused docker images", "docker image prune -a"},
+		{"show docker container resource usage", "docker stats"},
+		{"inspect a docker container", "docker inspect"},
+		{"show the last hour of docker logs", "docker logs --since 1h"},
+		{"restart docker compose services", "docker compose restart"},
+		{"pull a docker image", "docker pull"},
+		{"remove a docker container", "docker rm"},
+		{"remove a docker image", "docker rmi"},
+		{"restart a docker container", "docker restart"},
+		{"show processes in a docker container", "docker top"},
+		{"docker port for a container", "docker port"},
+		{"start a systemd service", "systemctl start"},
+		{"stop a systemd service", "systemctl stop"},
+		{"enable a service at boot", "systemctl enable"},
+		{"disable a service at boot", "systemctl disable"},
+		{"list failed systemd services", "list-units --failed"},
+		{"follow the logs of a service", "journalctl -u"},
+		{"show journal errors since boot", "journalctl -p err -b"},
+		{"reload systemd unit files", "daemon-reload"},
+		{"list disks with filesystem types", "lsblk -f"},
+		{"show disk smart health", "smartctl -a"},
+		{"show swap usage", "swapon --show"},
+		{"list allowed sudo commands", "sudo -l"},
+		{"add a user to a group", "usermod -aG"},
+		{"delete a user and their home directory", "userdel -r"},
+		{"show recent logins", "last -n 20"},
+		{"list nearby wifi networks", "nmcli device wifi list"},
+		{"forward a remote port to localhost", "ssh -L"},
+		{"create a socks proxy over ssh", "ssh -D"},
+		{"copy a directory to a remote host", "scp -r"},
+		{"listen on a port with netcat", "nc -l"},
+		{"follow redirects and show headers", "curl -IL"},
+		{"check if a url is reachable", "wget --spider"},
+		{"mirror a website for offline viewing", "wget -r -np -k"},
+		{"mirror a directory and delete extra files", "rsync -av --delete"},
+		{"convert a video to mp3", "libmp3lame"},
+		{"compress a video", "ffmpeg -i {{path}} -c:v libx264 -crf 28"},
+		{"resize a video to 1080p", "scale=-2:1080"},
+		{"extract a frame from a video", "ffmpeg -ss 00:00:05"},
+		{"extract one frame per second", "fps=1"},
+		{"remove audio from a video", "-an -c:v copy"},
+		{"rotate a video 90 degrees", "transpose=1"},
+		{"join video files", "ffmpeg -f concat"},
+		{"burn subtitles into a video", "subtitles="},
+		{"show video duration", "format=duration"},
+		{"show video resolution", "stream=width,height"},
+		{"check audio codec", "stream=codec_name"},
+		{"strip metadata from an image", "magick {{path}} -strip"},
+		{"create an image thumbnail", "magick {{path}} -thumbnail"},
+		{"rotate an image 90 degrees", "magick {{path}} -rotate 90"},
+		{"convert an image to grayscale", "-colorspace Gray"},
+		{"add a watermark to an image", "-annotate"},
+		{"create a gif from images", "magick -delay"},
+		{"remove all exif metadata", "exiftool -all="},
+		{"rename photos by date taken", "exiftool '-filename<DateTimeOriginal'"},
+		{"extract text from a pdf", "pdftotext"},
+		{"convert markdown to pdf", "pandoc {{path}} -o"},
+		{"download a video", "yt-dlp {{url}}"},
+		{"download audio from a video", "yt-dlp -x --audio-format mp3"},
+		{"start a local web server", "python -m http.server"},
+		{"serve a directory on the network", "--bind 0.0.0.0"},
+		{"save python packages to requirements", "pip freeze"},
+		{"install python packages from requirements", "pip install -r requirements.txt"},
+		{"rerun failed tests", "pytest --lf"},
+		{"stop tests at first failure", "pytest -x"},
+		{"start the npm dev server", "npm run dev"},
+		{"run npm tests", "npm test"},
+		{"build npm project for production", "npm run build"},
+		{"run rust tests", "cargo test"},
+		{"run a rust project", "cargo run"},
+		{"check go source", "go vet"},
+		{"run go tests with coverage", "go test -cover"},
+		{"list json keys", "jq 'keys'"},
+		{"count json elements", "jq 'length'"},
+		{"print json array items", "jq -r '.[]'"},
+		{"convert json to yaml", "yq -P"},
+		{"convert yaml to json", "yq -o=json"},
+		{"display csv as a table", "column -s, -t"},
+		{"add a prefix to every line", "sed 's/^/"},
+		{"add a suffix to every line", "sed 's/$/"},
+		{"remove trailing whitespace", "[[:space:]]*$"},
+		{"base64 encode a string", "| base64"},
+		{"base64 decode a string", "| base64 -d"},
+		{"search shell history", "history | grep"},
+		{"convert unix timestamp to date", "date -d @"},
+		{"generate a random number", "shuf -i 1-100"},
+		{"flip a coin", "shuf -e heads tails"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.query, func(t *testing.T) {
+			results := s.Search(tt.query, 1)
+			if len(results) == 0 {
+				t.Fatalf("Search(%q) returned no results", tt.query)
+			}
+			if !strings.Contains(results[0].Entry.Command, tt.want) {
+				t.Errorf("Search(%q) top = %q, want it to contain %q", tt.query, results[0].Entry.Command, tt.want)
+			}
+		})
+	}
+}
