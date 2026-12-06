@@ -8,6 +8,35 @@ import (
 	"github.com/chapmanjacobd/how/internal/recipes"
 )
 
+func TestRecipesRankPlainFileAndRepositoryRequests(t *testing.T) {
+	entries, err := recipes.Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := New(&index.Index{Entries: entries}, nil, "linux")
+
+	tests := []struct {
+		query string
+		want  string
+	}{
+		{"delete a file", "rm {{path}}"},
+		{"delete a directory", "rm -r {{path}}"},
+		{"list files in a directory", "ls {{path}}"},
+		{"init a git repo", "git init {{path}}"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.query, func(t *testing.T) {
+			results := s.Search(tt.query, 1)
+			if len(results) == 0 {
+				t.Fatalf("Search(%q) returned no results", tt.query)
+			}
+			if results[0].Entry.Command != tt.want {
+				t.Errorf("Search(%q) top = %q, want %q", tt.query, results[0].Entry.Command, tt.want)
+			}
+		})
+	}
+}
+
 func TestRecipesRankCommonRequests(t *testing.T) {
 	entries, err := recipes.Load()
 	if err != nil {

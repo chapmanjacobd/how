@@ -114,6 +114,18 @@
   },
   {
     "title": "ls",
+    "description": "List files in a directory",
+    "command": "ls {{path}}",
+    "keywords": [
+      "list",
+      "files",
+      "directory",
+      "folder",
+      "contents"
+    ]
+  },
+  {
+    "title": "ls",
     "description": "List files recursively",
     "command": "find {{path}} -maxdepth 2 -type f",
     "keywords": [
@@ -143,6 +155,29 @@
       "empty",
       "directory",
       "folder"
+    ]
+  },
+  {
+    "title": "rm",
+    "description": "Delete a file",
+    "command": "rm {{path}}",
+    "keywords": [
+      "remove",
+      "delete",
+      "file"
+    ]
+  },
+  {
+    "title": "rm",
+    "description": "Delete a directory and its contents",
+    "command": "rm -r {{path}}",
+    "keywords": [
+      "remove",
+      "delete",
+      "directory",
+      "folder",
+      "recursive",
+      "contents"
     ]
   },
   {
@@ -1242,6 +1277,19 @@
       "address",
       "external",
       "network"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Initialize a new Git repository",
+    "command": "git init {{path}}",
+    "keywords": [
+      "init",
+      "initialize",
+      "new",
+      "repository",
+      "repo",
+      "git"
     ]
   },
   {
