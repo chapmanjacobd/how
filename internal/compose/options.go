@@ -1,10 +1,12 @@
 package compose
 
 import (
+	"context"
 	"regexp"
 	"strings"
 
 	"github.com/chapmanjacobd/how/internal/docs"
+	"github.com/chapmanjacobd/how/internal/xdg"
 )
 
 // optionTarget is one requested modifier and the words to look for in local
@@ -15,7 +17,7 @@ type optionTarget struct {
 	descriptions bool
 }
 
-func optionAugment(query, command string) (string, bool) {
+func optionAugment(ctx context.Context, paths xdg.Paths, query, command string) (string, bool) {
 	targets := optionTargets(query)
 	if len(targets) == 0 {
 		return "", false
@@ -25,7 +27,7 @@ func optionAugment(query, command string) (string, bool) {
 		return "", false
 	}
 
-	doc, err := docs.Lookup(path.base, path.sub)
+	doc, err := docs.Lookup(ctx, paths, path.base, path.sub)
 	if err != nil || doc == nil {
 		return "", false
 	}

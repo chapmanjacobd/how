@@ -1,8 +1,12 @@
 package docs
 
 import (
+	"context"
+	"errors"
 	"os/exec"
 	"testing"
+
+	"github.com/chapmanjacobd/how/internal/xdg"
 )
 
 func TestParseMan(t *testing.T) {
@@ -120,11 +124,20 @@ func TestParseZshDetectsValueOptions(t *testing.T) {
 	}
 }
 
+func TestLookupRejectsCanceledContext(t *testing.T) {
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+
+	if _, err := Lookup(ctx, xdg.FromEnv(), "ls", ""); !errors.Is(err, context.Canceled) {
+		t.Errorf("Lookup() error = %v, want context.Canceled", err)
+	}
+}
+
 func TestLookupRealManPage(t *testing.T) {
 	if _, err := exec.LookPath("man"); err != nil {
 		t.Skip("man is not installed")
 	}
-	doc, err := Lookup("ls", "")
+	doc, err := Lookup(context.Background(), xdg.FromEnv(), "ls", "")
 	if err != nil {
 		t.Skipf("man page for ls unavailable: %v", err)
 	}

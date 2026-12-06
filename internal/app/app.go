@@ -289,7 +289,7 @@ func (a *App) Search(ctx context.Context, opts SearchOptions) ([]search.Result, 
 			command = generated
 			results[i].Generated = true
 		}
-		if generated, ok := compose.Options(opts.Query, command); ok {
+		if generated, ok := compose.Options(ctx, a.Paths, opts.Query, command); ok {
 			command = generated
 			results[i].Generated = true
 		}

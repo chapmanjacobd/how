@@ -4,12 +4,14 @@
 package docs
 
 import (
+	"context"
 	"errors"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"regexp"
 	"strings"
+	"time"
 
 	"github.com/chapmanjacobd/how/internal/xdg"
 )
@@ -33,7 +35,16 @@ type Docs struct {
 }
 
 // Lookup finds documentation for base, optionally qualified by sub.
-func Lookup(base, sub string) (*Docs, error) {
+func Lookup(ctx context.Context, paths xdg.Paths, base, sub string) (*Docs, error) {
+	if ctx == nil {
+		ctx = context.Background()
+	}
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+	ctx, cancel := context.WithTimeout(ctx, 10*time.Second)
+	defer cancel()
+
 	base = strings.TrimSpace(base)
 	if base == "" || strings.ContainsAny(base, `/\`) {
 		return nil, ErrNotFound
@@ -45,14 +56,14 @@ func Lookup(base, sub string) (*Docs, error) {
 	}
 
 	for _, name := range names {
-		doc, err := lookupMan(name)
+		doc, err := lookupMan(ctx, name)
 		if err == nil && len(doc.Options) > 0 {
 			return doc, nil
 		}
 	}
 
 	for _, name := range names {
-		if doc, err := lookupCompletions(name); err == nil && len(doc.Options) > 0 {
+		if doc, err := lookupCompletions(paths, name); err == nil && len(doc.Options) > 0 {
 			return doc, nil
 		}
 	}
@@ -75,11 +86,11 @@ func looksLikeSubcommand(sub string) bool {
 	return true
 }
 
-func lookupMan(name string) (*Docs, error) {
-	if manPath(name) == "" {
+func lookupMan(ctx context.Context, name string) (*Docs, error) {
+	if manPath(ctx, name) == "" {
 		return nil, ErrNotFound
 	}
-	text, err := renderMan(name)
+	text, err := renderMan(ctx, name)
 	if err != nil {
 		return nil, err
 	}
@@ -90,12 +101,12 @@ func lookupMan(name string) (*Docs, error) {
 	return &Docs{Name: name, Options: options}, nil
 }
 
-func manPath(name string) string {
+func manPath(ctx context.Context, name string) string {
 	path, err := exec.LookPath("man")
 	if err != nil {
 		return ""
 	}
-	cmd := exec.Command(path, "-w", name)
+	cmd := exec.CommandContext(ctx, path, "-w", name)
 	cmd.Env = append(os.Environ(), "LC_ALL=C", "LANG=C")
 	out, err := cmd.Output()
 	if err != nil {
@@ -112,12 +123,12 @@ func manPath(name string) string {
 	return line
 }
 
-func renderMan(name string) (string, error) {
+func renderMan(ctx context.Context, name string) (string, error) {
 	path, err := exec.LookPath("man")
 	if err != nil {
 		return "", err
 	}
-	cmd := exec.Command(path, "-P", "cat", name)
+	cmd := exec.CommandContext(ctx, path, "-P", "cat", name)
 	cmd.Env = append(os.Environ(),
 		"LC_ALL=C",
 		"LANG=C",
@@ -395,9 +406,9 @@ func ParseBash(text string) []Option {
 	return dedupeOptions(options)
 }
 
-func lookupCompletions(base string) (*Docs, error) {
+func lookupCompletions(paths xdg.Paths, base string) (*Docs, error) {
 	var options []Option
-	for _, path := range completionFiles(base) {
+	for _, path := range completionFiles(paths, base) {
 		data, err := os.ReadFile(path)
 		if err != nil {
 			continue
@@ -425,8 +436,7 @@ func lookupCompletions(base string) (*Docs, error) {
 	return &Docs{Name: base, Options: dedupeOptions(options), FromCompletion: true}, nil
 }
 
-func completionFiles(base string) []string {
-	paths := xdg.FromEnv()
+func completionFiles(paths xdg.Paths, base string) []string {
 	candidates := []string{
 		filepath.Join(paths.DataHome, "fish", "vendor_completions.d", base+".fish"),
 		filepath.Join(paths.ConfigHome, "fish", "completions", base+".fish"),

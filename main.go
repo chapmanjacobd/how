@@ -20,6 +20,10 @@ func main() {
 	go func() {
 		if sig, ok := <-signals; ok {
 			received <- sig
+			// Restore the default action so a second interrupt can terminate
+			// work that does not observe the context, such as a stuck man or
+			// filesystem read.
+			signal.Stop(signals)
 			cancel()
 		}
 	}()

@@ -4,10 +4,12 @@
 package compose
 
 import (
+	"context"
 	"regexp"
 	"strings"
 
 	"github.com/chapmanjacobd/how/internal/index"
+	"github.com/chapmanjacobd/how/internal/xdg"
 )
 
 // Command returns a composed command when the request adds a modifier that
@@ -20,8 +22,8 @@ func Command(query string, entry index.Entry) (string, bool) {
 // Options adds documented boolean flags to a command. It runs after
 // placeholder filling so options already present in a tldr template are
 // recognized and not added twice.
-func Options(query, command string) (string, bool) {
-	return optionAugment(query, command)
+func Options(ctx context.Context, paths xdg.Paths, query, command string) (string, bool) {
+	return optionAugment(ctx, paths, query, command)
 }
 
 var (
