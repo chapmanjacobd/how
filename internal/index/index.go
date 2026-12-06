@@ -16,8 +16,8 @@ import (
 )
 
 const (
-	magic         = "HOWIDX1\n"
-	FormatVersion = 1
+	magic         = "HOWIDX2\n"
+	FormatVersion = 2
 )
 
 // Entry is one reference command.
