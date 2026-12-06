@@ -1,0 +1,126 @@
+package tldr
+
+import (
+	"archive/tar"
+	"bytes"
+	"compress/gzip"
+	"reflect"
+	"testing"
+)
+
+const samplePage = `# tar
+
+> Archiving utility.
+> More information: <https://www.gnu.org/software/tar/>.
+
+- [c]reate an archive and write it to a [f]ile:
+
+` + "`tar cf {{path/to/target.tar}} {{path/to/file1 path/to/file2 ...}}`" + `
+
+- E[x]tract a (compressed) archive [f]ile into the target directory:
+
+` + "`tar xf {{path/to/source.tar.ext}} {{[-C|--directory]}} {{path/to/directory}}`" + `
+`
+
+func TestParsePage(t *testing.T) {
+	entries := parsePage("common", "tar.md", samplePage)
+	if len(entries) != 2 {
+		t.Fatalf("len(entries) = %d, want 2", len(entries))
+	}
+
+	first := entries[0]
+	if first.Title != "tar" {
+		t.Errorf("Title = %q", first.Title)
+	}
+	if first.Description != "[c]reate an archive and write it to a [f]ile:" {
+		t.Errorf("Description = %q", first.Description)
+	}
+	if first.Command != "tar cf {{path/to/target.tar}} {{path/to/file1 path/to/file2 ...}}" {
+		t.Errorf("Command = %q", first.Command)
+	}
+	if first.Platform != "common" {
+		t.Errorf("Platform = %q", first.Platform)
+	}
+	if first.Source != "https://github.com/tldr-pages/tldr/blob/main/pages/common/tar.md" {
+		t.Errorf("Source = %q", first.Source)
+	}
+}
+
+func TestEntriesFromArchiveFiltersPlatforms(t *testing.T) {
+	var buf bytes.Buffer
+	gz := gzip.NewWriter(&buf)
+	tw := tar.NewWriter(gz)
+	for _, name := range []string{
+		"tldr-deadbeef/pages/common/tar.md",
+		"tldr-deadbeef/pages/linux/ls.md",
+		"tldr-deadbeef/pages/osx/ls.md",
+		"tldr-deadbeef/README.md",
+	} {
+		body := samplePage
+		if name == "tldr-deadbeef/README.md" {
+			body = "not a page"
+		}
+		if err := tw.WriteHeader(&tar.Header{Name: name, Mode: 0o644, Size: int64(len(body)), Typeflag: tar.TypeReg}); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := tw.Write([]byte(body)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := tw.Close(); err != nil {
+		t.Fatal(err)
+	}
+	if err := gz.Close(); err != nil {
+		t.Fatal(err)
+	}
+
+	entries, err := EntriesFromArchive(&buf, []string{"common", "linux"})
+	if err != nil {
+		t.Fatalf("EntriesFromArchive() error = %v", err)
+	}
+	var got []string
+	for _, e := range entries {
+		got = append(got, e.Platform+"/"+e.Title)
+	}
+	want := []string{"common/tar", "common/tar", "linux/tar", "linux/tar"}
+	if !reflect.DeepEqual(got, want) {
+		t.Errorf("entries = %v, want %v", got, want)
+	}
+}
+
+func TestReadCommandHandlesWrappedLines(t *testing.T) {
+	lines := []string{
+		"- example:",
+		"",
+		"`echo one",
+		"two`",
+	}
+	command, next := readCommand(lines, 1)
+	if command != "echo one two" {
+		t.Errorf("command = %q", command)
+	}
+	if next != 4 {
+		t.Errorf("next = %d, want 4", next)
+	}
+}
+
+func TestPagePath(t *testing.T) {
+	tests := []struct {
+		name     string
+		platform string
+		file     string
+		ok       bool
+	}{
+		{"tldr-main/pages/common/tar.md", "common", "tar.md", true},
+		{"tldr-main/pages/linux/ls.md", "linux", "ls.md", true},
+		{"tldr-main/README.md", "", "", false},
+		{"tldr-main/pages/common/nested/tar.md", "", "", false},
+	}
+	for _, tt := range tests {
+		platform, file, ok := pagePath(tt.name)
+		if platform != tt.platform || file != tt.file || ok != tt.ok {
+			t.Errorf("pagePath(%q) = (%q, %q, %v), want (%q, %q, %v)",
+				tt.name, platform, file, ok, tt.platform, tt.file, tt.ok)
+		}
+	}
+}

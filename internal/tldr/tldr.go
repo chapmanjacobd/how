@@ -1,0 +1,207 @@
+// Package tldr parses tldr-pages markdown into command reference entries.
+package tldr
+
+import (
+	"archive/tar"
+	"bufio"
+	"compress/gzip"
+	"fmt"
+	"io"
+	"os"
+	"path/filepath"
+	"strings"
+
+	"github.com/xk/how/internal/index"
+)
+
+// EntriesFromArchive reads a tldr source archive (tar.gz) and returns entries
+// for the requested platforms.
+func EntriesFromArchive(r io.Reader, platforms []string) ([]index.Entry, error) {
+	gz, err := gzip.NewReader(r)
+	if err != nil {
+		return nil, err
+	}
+	defer gz.Close()
+
+	allowed := platformSet(platforms)
+	var entries []index.Entry
+	tr := tar.NewReader(gz)
+	for {
+		hdr, err := tr.Next()
+		if err == io.EOF {
+			break
+		}
+		if err != nil {
+			return nil, err
+		}
+		if hdr.Typeflag != tar.TypeReg {
+			continue
+		}
+		platform, file, ok := pagePath(hdr.Name)
+		if !ok || !allowed[platform] {
+			continue
+		}
+		data, err := io.ReadAll(io.LimitReader(tr, 2<<20))
+		if err != nil {
+			return nil, err
+		}
+		entries = append(entries, parsePage(platform, file, string(data))...)
+	}
+	return entries, nil
+}
+
+// EntriesFromDir reads a checked-out tldr repository or a pages directory.
+func EntriesFromDir(root string, platforms []string) ([]index.Entry, error) {
+	pagesDir := root
+	if _, err := os.Stat(filepath.Join(root, "pages")); err == nil {
+		pagesDir = filepath.Join(root, "pages")
+	}
+
+	allowed := platformSet(platforms)
+	var entries []index.Entry
+	for platform := range allowed {
+		dir := filepath.Join(pagesDir, platform)
+		files, err := os.ReadDir(dir)
+		if os.IsNotExist(err) {
+			continue
+		}
+		if err != nil {
+			return nil, err
+		}
+		for _, file := range files {
+			if file.IsDir() || !strings.HasSuffix(file.Name(), ".md") {
+				continue
+			}
+			data, err := os.ReadFile(filepath.Join(dir, file.Name()))
+			if err != nil {
+				return nil, err
+			}
+			entries = append(entries, parsePage(platform, file.Name(), string(data))...)
+		}
+	}
+	return entries, nil
+}
+
+func platformSet(platforms []string) map[string]bool {
+	if len(platforms) == 0 {
+		platforms = []string{"common"}
+	}
+	set := make(map[string]bool, len(platforms))
+	for _, p := range platforms {
+		if p != "" && p != "auto" {
+			set[p] = true
+		}
+	}
+	if len(set) == 0 {
+		set["common"] = true
+	}
+	return set
+}
+
+func pagePath(name string) (platform, file string, ok bool) {
+	parts := strings.Split(strings.TrimPrefix(name, "./"), "/")
+	for i := 0; i+2 < len(parts); i++ {
+		if parts[i] != "pages" {
+			continue
+		}
+		platform = parts[i+1]
+		file = parts[i+2]
+		if platform == "" || file == "" || !strings.HasSuffix(file, ".md") || i+3 != len(parts) {
+			return "", "", false
+		}
+		return platform, file, true
+	}
+	return "", "", false
+}
+
+func parsePage(platform, file, content string) []index.Entry {
+	lines := splitLines(content)
+	var title string
+	var summary []string
+	source := "https://github.com/tldr-pages/tldr/blob/main/pages/" + platform + "/" + file
+
+	for _, line := range lines {
+		if strings.HasPrefix(line, "# ") {
+			title = strings.TrimSpace(line[2:])
+			break
+		}
+	}
+	if title == "" {
+		return nil
+	}
+	for _, line := range lines {
+		if strings.HasPrefix(line, "> ") {
+			summary = append(summary, strings.TrimSpace(line[2:]))
+		}
+	}
+
+	var entries []index.Entry
+	for i := 0; i < len(lines); i++ {
+		line := strings.TrimSpace(lines[i])
+		if !strings.HasPrefix(line, "- ") {
+			continue
+		}
+		description := strings.TrimSpace(line[2:])
+		if description == "" {
+			continue
+		}
+		command, next := readCommand(lines, i+1)
+		if command == "" {
+			continue
+		}
+		entries = append(entries, index.Entry{
+			Title:       title,
+			Description: description,
+			Command:     command,
+			Platform:    platform,
+			Source:      source,
+		})
+		i = next - 1
+	}
+	return entries
+}
+
+func readCommand(lines []string, start int) (string, int) {
+	i := start
+	for i < len(lines) && strings.TrimSpace(lines[i]) == "" {
+		i++
+	}
+	if i >= len(lines) || !strings.HasPrefix(strings.TrimSpace(lines[i]), "`") {
+		return "", start
+	}
+
+	var parts []string
+	for i < len(lines) {
+		line := strings.TrimSpace(lines[i])
+		parts = append(parts, line)
+		i++
+		if strings.HasSuffix(line, "`") && len(parts) > 0 {
+			break
+		}
+	}
+	command := strings.Join(parts, " ")
+	command = strings.TrimPrefix(command, "`")
+	command = strings.TrimSuffix(command, "`")
+	command = strings.Join(strings.Fields(command), " ")
+	return command, i
+}
+
+func splitLines(content string) []string {
+	var lines []string
+	scanner := bufio.NewScanner(strings.NewReader(content))
+	scanner.Buffer(make([]byte, 64*1024), 512*1024)
+	for scanner.Scan() {
+		lines = append(lines, scanner.Text())
+	}
+	return lines
+}
+
+// ValidatePage checks whether file looks like a tldr page. It is used by the
+// test suite and the index builder to report obviously broken input.
+func ValidatePage(content string) error {
+	lines := splitLines(content)
+	if len(lines) == 0 || !strings.HasPrefix(lines[0], "# ") {
+		return fmt.Errorf("missing page title")
+	}
+	return nil
+}

@@ -1,0 +1,92 @@
+package search
+
+import (
+	"testing"
+
+	"github.com/xk/how/internal/index"
+)
+
+func testEntries() []index.Entry {
+	return []index.Entry{
+		{Title: "tar", Description: "Create an archive from a directory", Command: "tar czf archive.tar.gz directory", Platform: "common"},
+		{Title: "tar", Description: "Extract an archive into a directory", Command: "tar xf archive.tar.gz -C directory", Platform: "common"},
+		{Title: "ffmpeg", Description: "Convert a video to MP4", Command: "ffmpeg -i input.avi output.mp4", Platform: "common"},
+		{Title: "ffmpeg", Description: "Extract audio from a video", Command: "ffmpeg -i video.mp4 -vn audio.mp3", Platform: "common"},
+		{Title: "tail", Description: "Follow the contents of a log file", Command: "tail -f path/to/file.log", Platform: "common"},
+		{Title: "du", Description: "Show the size of a directory", Command: "du -sh path/to/directory", Platform: "common"},
+		{Title: "docker", Description: "List all containers", Command: "docker ps -a", Platform: "common"},
+		{Title: "git reset", Description: "Undo the last commit keeping changes", Command: "git reset HEAD~1", Platform: "common"},
+		{Title: "ls", Description: "List files in long format", Command: "ls -l", Platform: "linux"},
+		{Title: "pbcopy", Description: "Copy text to the clipboard", Command: "pbcopy < file", Platform: "osx"},
+	}
+}
+
+func newTestSearcher(recipe bool) *Searcher {
+	return New([]Source{{
+		Name:   "test",
+		Index:  &index.Index{Entries: testEntries()},
+		Recipe: recipe,
+	}}, nil, "linux")
+}
+
+func TestSearchRanksLexicalMatches(t *testing.T) {
+	s := newTestSearcher(false)
+	tests := []struct {
+		name  string
+		query string
+		want  string
+	}{
+		{"archive", "create a tar archive from a directory", "tar czf archive.tar.gz directory"},
+		{"extract", "extract a tar archive into a directory", "tar xf archive.tar.gz -C directory"},
+		{"follow", "follow a log file", "tail -f path/to/file.log"},
+		{"size", "show the size of a folder", "du -sh path/to/directory"},
+		{"docker", "list docker containers", "docker ps -a"},
+		{"undo", "undo the last git commit keeping changes", "git reset HEAD~1"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			results := s.Search(tt.query, 1)
+			if len(results) == 0 {
+				t.Fatalf("Search(%q) returned no results", tt.query)
+			}
+			if results[0].Entry.Command != tt.want {
+				t.Errorf("Search(%q) top = %q, want %q", tt.query, results[0].Entry.Command, tt.want)
+			}
+		})
+	}
+}
+
+func TestSearchFiltersPlatform(t *testing.T) {
+	s := newTestSearcher(false)
+	results := s.Search("copy text to the clipboard", 5)
+	for _, result := range results {
+		if result.Entry.Platform == "osx" {
+			t.Fatalf("linux search returned osx entry: %+v", result.Entry)
+		}
+	}
+
+	osx := New([]Source{{Name: "test", Index: &index.Index{Entries: testEntries()}}}, nil, "osx")
+	results = osx.Search("copy text to the clipboard", 1)
+	if len(results) == 0 || results[0].Entry.Platform != "osx" {
+		t.Fatalf("osx search top = %+v", results)
+	}
+}
+
+func TestSearchDeduplicatesCommands(t *testing.T) {
+	entries := []index.Entry{
+		{Title: "a", Description: "show disk usage", Command: "du -sh .", Platform: "common"},
+		{Title: "b", Description: "show disk usage", Command: "du -sh .", Platform: "common"},
+	}
+	s := New([]Source{{Name: "test", Index: &index.Index{Entries: entries}}}, nil, "linux")
+	results := s.Search("show disk usage", 5)
+	if len(results) != 1 {
+		t.Errorf("len(results) = %d, want 1", len(results))
+	}
+}
+
+func TestSearchEmptyQuery(t *testing.T) {
+	s := newTestSearcher(false)
+	if results := s.Search("   ", 3); len(results) != 0 {
+		t.Errorf("Search(empty) = %v, want none", results)
+	}
+}

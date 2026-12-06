@@ -1,0 +1,91 @@
+package index
+
+import (
+	"math"
+	"os"
+	"path/filepath"
+	"reflect"
+	"testing"
+)
+
+type fakeEmbedder struct {
+	dim  int
+	vecs map[string][]float32
+}
+
+func (f fakeEmbedder) Dim() int { return f.dim }
+
+func (f fakeEmbedder) EmbedInto(text string, out []float32) {
+	for i := range out {
+		out[i] = 0
+	}
+	vec, ok := f.vecs[text]
+	if !ok {
+		vec = []float32{1, 0}
+	}
+	copy(out, vec)
+}
+
+func TestBuildQuantizesAndStoresSimilarity(t *testing.T) {
+	entries := []Entry{
+		{Title: "video", Description: "convert", Command: "ffmpeg -i a.mp4 b.mp4"},
+		{Title: "audio", Description: "extract", Command: "ffmpeg -i a.mp4 a.mp3"},
+	}
+	embedder := fakeEmbedder{dim: 2, vecs: map[string][]float32{
+		embeddingText(entries[0]): {1, 0},
+		embeddingText(entries[1]): {0, 1},
+	}}
+
+	idx, err := Build(entries, embedder, "test")
+	if err != nil {
+		t.Fatalf("Build() error = %v", err)
+	}
+	if idx.Count() != 2 || idx.Dim != 2 {
+		t.Fatalf("index shape = %d entries x %d dim", idx.Count(), idx.Dim)
+	}
+
+	if got := idx.Similarity([]float32{1, 0}, 0); math.Abs(got-1) > 1e-6 {
+		t.Errorf("Similarity(video, video) = %v, want 1", got)
+	}
+	if got := idx.Similarity([]float32{1, 0}, 1); math.Abs(got) > 1e-6 {
+		t.Errorf("Similarity(video, audio) = %v, want 0", got)
+	}
+}
+
+func TestSaveLoadRoundTrip(t *testing.T) {
+	entries := []Entry{
+		{Title: "tar", Description: "create an archive", Command: "tar czf out.tar.gz dir", Platform: "common", Source: "test"},
+	}
+	idx, err := Build(entries, fakeEmbedder{dim: 2}, "test")
+	if err != nil {
+		t.Fatal(err)
+	}
+	path := filepath.Join(t.TempDir(), "index.idx")
+	if err := idx.Save(path); err != nil {
+		t.Fatalf("Save() error = %v", err)
+	}
+
+	loaded, err := Load(path)
+	if err != nil {
+		t.Fatalf("Load() error = %v", err)
+	}
+	if loaded.Count() != 1 || loaded.Dim != 2 {
+		t.Fatalf("loaded shape = %d x %d", loaded.Count(), loaded.Dim)
+	}
+	if !reflect.DeepEqual(loaded.Entries[0], entries[0]) {
+		t.Errorf("loaded entry = %+v, want %+v", loaded.Entries[0], entries[0])
+	}
+	if got, want := loaded.Similarity([]float32{1, 0}, 0), idx.Similarity([]float32{1, 0}, 0); got != want {
+		t.Errorf("loaded similarity = %v, want %v", got, want)
+	}
+}
+
+func TestLoadRejectsForeignFile(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "index.idx")
+	if err := os.WriteFile(path, []byte("not an index"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := Load(path); err == nil {
+		t.Fatal("Load() error = nil, want error")
+	}
+}

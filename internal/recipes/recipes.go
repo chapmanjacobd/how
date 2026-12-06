@@ -1,0 +1,37 @@
+// Package recipes embeds the curated command reference table that supplements
+// the tldr pages.
+package recipes
+
+import (
+	"embed"
+	"encoding/json"
+	"fmt"
+
+	"github.com/xk/how/internal/index"
+)
+
+//go:embed recipes.json
+var files embed.FS
+
+// Load returns the built-in recipes.
+func Load() ([]index.Entry, error) {
+	data, err := files.ReadFile("recipes.json")
+	if err != nil {
+		return nil, err
+	}
+	var entries []index.Entry
+	if err := json.Unmarshal(data, &entries); err != nil {
+		return nil, fmt.Errorf("parse recipes.json: %w", err)
+	}
+	for i := range entries {
+		entries[i].Recipe = true
+		if entries[i].Platform == "" {
+			entries[i].Platform = "common"
+		}
+		entries[i].Source = "how recipe book"
+		if entries[i].Title == "" || entries[i].Description == "" || entries[i].Command == "" {
+			return nil, fmt.Errorf("recipe %d is missing a title, description, or command", i)
+		}
+	}
+	return entries, nil
+}
