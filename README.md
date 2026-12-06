@@ -245,6 +245,11 @@ how index --cheat DIR    # build from a local cheat/cheatsheets checkout instead
 how doctor               # show paths, model/index status, and versions
 ```
 
+A local `--tldr` or `--cheat` build replaces the cached index that queries use.
+Run `how index --rebuild` to return to the pinned snapshots. An explicitly
+requested local directory must contain pages or sheets; an empty or missing
+directory is an error rather than a silently incomplete index.
+
 ## XDG paths
 
 | Purpose | Default |

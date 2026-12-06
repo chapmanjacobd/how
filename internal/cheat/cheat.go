@@ -6,6 +6,7 @@ import (
 	"archive/tar"
 	"bufio"
 	"compress/gzip"
+	"fmt"
 	"io"
 	"io/fs"
 	"os"
@@ -87,6 +88,9 @@ func EntriesFromDir(root string) ([]index.Entry, error) {
 	})
 	if err != nil {
 		return nil, err
+	}
+	if len(entries) == 0 {
+		return nil, fmt.Errorf("no cheat sheets found under %s", root)
 	}
 	return entries, nil
 }

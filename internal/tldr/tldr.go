@@ -5,6 +5,7 @@ import (
 	"archive/tar"
 	"bufio"
 	"compress/gzip"
+	"fmt"
 	"io"
 	"os"
 	"path/filepath"
@@ -58,6 +59,13 @@ func EntriesFromDir(root string, platforms []string) ([]index.Entry, error) {
 	if _, err := os.Stat(filepath.Join(root, "pages")); err == nil {
 		pagesDir = filepath.Join(root, "pages")
 	}
+	info, err := os.Stat(pagesDir)
+	if err != nil {
+		return nil, fmt.Errorf("tldr pages: %w", err)
+	}
+	if !info.IsDir() {
+		return nil, fmt.Errorf("tldr pages %s is not a directory", pagesDir)
+	}
 
 	allowed := platformSet(platforms)
 	var entries []index.Entry
@@ -80,6 +88,9 @@ func EntriesFromDir(root string, platforms []string) ([]index.Entry, error) {
 			}
 			entries = append(entries, parsePage(platform, file.Name(), string(data))...)
 		}
+	}
+	if len(entries) == 0 {
+		return nil, fmt.Errorf("no tldr pages found under %s", pagesDir)
 	}
 	return entries, nil
 }

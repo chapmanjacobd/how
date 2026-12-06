@@ -4,6 +4,7 @@ import (
 	"archive/tar"
 	"bytes"
 	"compress/gzip"
+	"path/filepath"
 	"reflect"
 	"testing"
 )
@@ -101,6 +102,27 @@ func TestReadCommandHandlesWrappedLines(t *testing.T) {
 	}
 	if next != 4 {
 		t.Errorf("next = %d, want 4", next)
+	}
+}
+
+func TestEntriesFromDirRejectsMissingOrEmptyRoot(t *testing.T) {
+	tests := []struct {
+		name string
+		root string
+	}{
+		{"missing", filepath.Join(t.TempDir(), "missing")},
+		{"empty", t.TempDir()},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			entries, err := EntriesFromDir(tt.root, []string{"common"})
+			if err == nil {
+				t.Errorf("EntriesFromDir(%q) error = nil, want an error", tt.root)
+			}
+			if len(entries) != 0 {
+				t.Errorf("EntriesFromDir(%q) = %d entries, want none", tt.root, len(entries))
+			}
+		})
 	}
 }
 
