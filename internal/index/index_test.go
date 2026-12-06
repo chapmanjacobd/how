@@ -52,6 +52,37 @@ func TestBuildQuantizesAndStoresSimilarity(t *testing.T) {
 	}
 }
 
+func TestBuildNormalizesVectorsForCosineSimilarity(t *testing.T) {
+	entries := []Entry{
+		{Title: "horizontal", Description: "first", Command: "cmd a"},
+		{Title: "diagonal", Description: "second", Command: "cmd b"},
+	}
+	embedder := fakeEmbedder{dim: 2, vecs: map[string][]float32{
+		embeddingText(entries[0]): {3, 0},
+		embeddingText(entries[1]): {1, 1},
+	}}
+	idx, err := Build(entries, embedder, "test")
+	if err != nil {
+		t.Fatalf("Build() error = %v", err)
+	}
+	if idx.Metric != MetricCosine {
+		t.Errorf("Metric = %q, want %q", idx.Metric, MetricCosine)
+	}
+
+	// A [3 4] query has length 5. Against [1 0] the cosine is 3/5; against
+	// the normalized [1 1] vector it is 7/(5*sqrt(2)).
+	query := []float32{3, 4}
+	if got, want := idx.Similarity(query, 0), 0.6; math.Abs(got-want) > 1e-4 {
+		t.Errorf("Similarity([3 4], horizontal) = %v, want %v", got, want)
+	}
+	if got, want := idx.Similarity(query, 1), 7/(5*math.Sqrt2); math.Abs(got-want) > 1e-4 {
+		t.Errorf("Similarity([3 4], diagonal) = %v, want %v", got, want)
+	}
+	if got := idx.Similarity([]float32{0, 0}, 0); got != 0 {
+		t.Errorf("Similarity(zero query) = %v, want 0", got)
+	}
+}
+
 func TestSaveLoadRoundTrip(t *testing.T) {
 	entries := []Entry{
 		{Title: "tar", Description: "create an archive", Command: "tar czf out.tar.gz dir", Platform: "common", Source: "test"},

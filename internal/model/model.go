@@ -3,6 +3,8 @@
 package model
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"math"
@@ -69,14 +71,21 @@ func LoadDir(dir string) (*Model, error) {
 }
 
 // Fingerprint identifies the model files that produced an embedding index.
-// It uses size and modification time so changing a model in place rebuilds
-// the index without hashing the whole matrix.
+// Downloaded model files carry a .sha256 marker, so pinned models are
+// identified by content and survive re-downloads or copies that change
+// modification times. Custom models without markers fall back to size and
+// modification time.
 func (m *Model) Fingerprint() string { return m.fingerprint }
 
 func fileFingerprint(dir string, names ...string) string {
 	var b strings.Builder
 	for _, name := range names {
-		info, err := os.Stat(filepath.Join(dir, name))
+		path := filepath.Join(dir, name)
+		if sum := readSHA256Marker(path + ".sha256"); sum != "" {
+			fmt.Fprintf(&b, "%s:sha256:%s;", name, sum)
+			continue
+		}
+		info, err := os.Stat(path)
 		if err != nil {
 			b.WriteString(name + ":missing;")
 			continue
@@ -84,6 +93,21 @@ func fileFingerprint(dir string, names ...string) string {
 		fmt.Fprintf(&b, "%s:%d:%d;", name, info.Size(), info.ModTime().UnixNano())
 	}
 	return b.String()
+}
+
+func readSHA256Marker(path string) string {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return ""
+	}
+	sum := strings.ToLower(strings.TrimSpace(string(data)))
+	if len(sum) != sha256.Size*2 {
+		return ""
+	}
+	if _, err := hex.DecodeString(sum); err != nil {
+		return ""
+	}
+	return sum
 }
 
 // Dim returns the embedding dimension.

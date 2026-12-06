@@ -3,10 +3,10 @@
 package index
 
 import (
-	"bytes"
 	"compress/gzip"
 	"encoding/gob"
 	"fmt"
+	"io"
 	"math"
 	"os"
 	"path/filepath"
@@ -16,8 +16,12 @@ import (
 )
 
 const (
-	magic         = "HOWIDX2\n"
-	FormatVersion = 2
+	magic         = "HOWIDX3\n"
+	FormatVersion = 3
+	// MetricCosine is the only similarity metric stored in an index. Vectors
+	// are normalized before quantization, so a dot product with a normalized
+	// query is the cosine similarity.
+	MetricCosine = "cosine"
 )
 
 // Entry is one reference command.
@@ -37,9 +41,11 @@ type Index struct {
 	Source  string
 	BuiltAt time.Time
 	Dim     int
+	Metric  string
 	Entries []Entry
 	// Vectors holds Count()*Dim signed 8-bit values. Each vector is scaled by
-	// the matching entry in Scales before use.
+	// the matching entry in Scales before use. Vectors are normalized before
+	// quantization, so MetricCosine applies to every index.
 	Vectors []int8
 	Scales  []float32
 	// ModelFingerprint identifies the embedding model that produced Vectors.
@@ -109,6 +115,7 @@ func Build(entries []Entry, m Embedder, source string) (*Index, error) {
 		Source:  source,
 		BuiltAt: time.Now().UTC(),
 		Dim:     dim,
+		Metric:  MetricCosine,
 		Entries: append([]Entry(nil), entries...),
 		Vectors: make([]int8, 0, len(entries)*dim),
 		Scales:  make([]float32, 0, len(entries)),
@@ -120,11 +127,28 @@ func Build(entries []Entry, m Embedder, source string) (*Index, error) {
 	vec := make([]float32, dim)
 	for _, entry := range entries {
 		m.EmbedInto(embeddingText(entry), vec)
+		normalize(vec)
 		q, scale := quantize(vec)
 		idx.Vectors = append(idx.Vectors, q...)
 		idx.Scales = append(idx.Scales, scale)
 	}
 	return idx, nil
+}
+
+// normalize scales vec to unit length. A zero vector is left unchanged; it
+// cannot match anything and keeps a zero scale.
+func normalize(vec []float32) {
+	var sumSquares float64
+	for _, v := range vec {
+		sumSquares += float64(v) * float64(v)
+	}
+	if sumSquares == 0 {
+		return
+	}
+	inv := float32(1 / math.Sqrt(sumSquares))
+	for i := range vec {
+		vec[i] *= inv
+	}
 }
 
 func embeddingText(entry Entry) string {
@@ -201,16 +225,27 @@ func (idx *Index) Save(path string) error {
 	return os.Rename(tmpName, path)
 }
 
-// Load reads a compiled index from path.
+// Load reads a compiled index from path. It streams the file instead of
+// reading it whole, which keeps peak memory down for large vector sections.
 func Load(path string) (idx *Index, err error) {
-	data, err := os.ReadFile(path)
+	f, err := os.Open(path)
 	if err != nil {
 		return nil, err
 	}
-	if len(data) < len(magic) || string(data[:len(magic)]) != magic {
+	defer func() {
+		if closeErr := f.Close(); closeErr != nil && err == nil {
+			err = closeErr
+		}
+	}()
+
+	header := make([]byte, len(magic))
+	if _, err := io.ReadFull(f, header); err != nil {
 		return nil, fmt.Errorf("%s: not a how index", path)
 	}
-	gz, err := gzip.NewReader(bytes.NewReader(data[len(magic):]))
+	if string(header) != magic {
+		return nil, fmt.Errorf("%s: not a how index", path)
+	}
+	gz, err := gzip.NewReader(f)
 	if err != nil {
 		return nil, fmt.Errorf("%s: %w", path, err)
 	}
@@ -237,6 +272,9 @@ func (idx *Index) validate() error {
 	if idx.Dim <= 0 {
 		return fmt.Errorf("index dimension %d", idx.Dim)
 	}
+	if idx.Metric != MetricCosine {
+		return fmt.Errorf("index metric %q, want %q", idx.Metric, MetricCosine)
+	}
 	if len(idx.Vectors) != idx.Count()*idx.Dim {
 		return fmt.Errorf("index has %d vectors, want %d", len(idx.Vectors), idx.Count()*idx.Dim)
 	}
@@ -246,17 +284,21 @@ func (idx *Index) validate() error {
 	return nil
 }
 
-// Similarity returns the cosine-like score between query and entry i. The
-// stored vectors were normalized before quantization, so the dot product is
-// the cosine similarity up to quantization error.
+// Similarity returns the cosine similarity between query and entry i. Stored
+// vectors are normalized before quantization, so the dot product only needs
+// the query length as a divisor.
 func (idx *Index) Similarity(query []float32, i int) float64 {
 	if idx.Dim <= 0 || i < 0 || i >= idx.Count() || len(query) != idx.Dim {
 		return 0
 	}
 	base := i * idx.Dim
-	var dot float64
+	var dot, querySquares float32
 	for j, q := range query {
-		dot += float64(q) * float64(idx.Vectors[base+j])
+		dot += q * float32(idx.Vectors[base+j])
+		querySquares += q * q
 	}
-	return dot * float64(idx.Scales[i])
+	if querySquares == 0 {
+		return 0
+	}
+	return float64(dot*idx.Scales[i]) / math.Sqrt(float64(querySquares))
 }

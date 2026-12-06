@@ -2,8 +2,11 @@ package model
 
 import (
 	"math"
+	"os"
 	"path/filepath"
+	"strings"
 	"testing"
+	"time"
 )
 
 func TestEmbedMeanPoolsAndNormalizes(t *testing.T) {
@@ -61,6 +64,38 @@ func TestEmbedEmptyTextIsZeroVector(t *testing.T) {
 		if v != 0 {
 			t.Errorf("got[%d] = %v, want 0", i, v)
 		}
+	}
+}
+
+func TestFingerprintUsesChecksumMarkers(t *testing.T) {
+	dir := t.TempDir()
+	names := []string{"model.safetensors", "tokenizer.json", "config.json"}
+	for _, name := range names {
+		if err := os.WriteFile(filepath.Join(dir, name), []byte("weights"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(dir, name+".sha256"), []byte(strings.Repeat("a", 64)+"\n"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	first := fileFingerprint(dir, names...)
+	old := time.Now().Add(-time.Hour)
+	for _, name := range names {
+		path := filepath.Join(dir, name)
+		if err := os.Chtimes(path, old, old); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if got := fileFingerprint(dir, names...); got != first {
+		t.Errorf("fingerprint changed when only mtimes changed:\n got %s\nwant %s", got, first)
+	}
+
+	if err := os.WriteFile(filepath.Join(dir, "model.safetensors.sha256"), []byte(strings.Repeat("b", 64)+"\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if got := fileFingerprint(dir, names...); got == first {
+		t.Error("fingerprint did not change when a model checksum changed")
 	}
 }
 
