@@ -760,5 +760,305 @@
     "description": "Keep the current user's services running after logout",
     "command": "sudo loginctl enable-linger $USER",
     "keywords": ["keep", "current", "user", "services", "running", "logout", "linger", "loginctl"]
+  },
+  {
+    "title": "dnf",
+    "description": "Enable the RPM Fusion repositories on Fedora",
+    "command": "sudo dnf install https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm",
+    "keywords": ["enable", "rpmfusion", "codecs", "multimedia", "fedora", "repository", "dnf"]
+  },
+  {
+    "title": "dnf",
+    "description": "Replace Fedora Mesa drivers with the freeworld codec versions",
+    "command": "sudo dnf swap mesa-va-drivers mesa-va-drivers-freeworld && sudo dnf swap mesa-vdpau-drivers mesa-vdpau-drivers-freeworld",
+    "keywords": ["replace", "mesa", "vaapi", "vdpau", "codecs", "video", "acceleration", "fedora", "dnf"]
+  },
+  {
+    "title": "dnf",
+    "description": "Install Fedora multimedia codecs",
+    "command": "sudo dnf install gstreamer1-plugins-{bad-\\*,good-\\*,base} gstreamer1-plugin-openh264 gstreamer1-libav lame\\* --exclude=lame-devel",
+    "keywords": ["install", "codecs", "multimedia", "gstreamer", "video", "audio", "fedora", "dnf"]
+  },
+  {
+    "title": "dnf",
+    "description": "Install a Fedora package group",
+    "command": "sudo dnf group install {{group}}",
+    "keywords": ["install", "group", "package", "fedora", "dnf"]
+  },
+  {
+    "title": "dnf",
+    "description": "Remove a package with dnf",
+    "command": "sudo dnf remove {{package}}",
+    "keywords": ["remove", "uninstall", "delete", "package", "dnf", "fedora"]
+  },
+  {
+    "title": "dnf",
+    "description": "Remove unused Fedora packages",
+    "command": "sudo dnf autoremove",
+    "keywords": ["remove", "unused", "orphaned", "packages", "cleanup", "dnf", "fedora"]
+  },
+  {
+    "title": "dnf",
+    "description": "Search for a Fedora package",
+    "command": "sudo dnf search {{package}}",
+    "keywords": ["search", "find", "package", "dnf", "fedora"]
+  },
+  {
+    "title": "dnf",
+    "description": "Show recent dnf transactions",
+    "command": "sudo dnf history",
+    "keywords": ["show", "history", "transactions", "packages", "dnf", "fedora"]
+  },
+  {
+    "title": "dnf",
+    "description": "Install a package from a URL with dnf",
+    "command": "sudo dnf install {{url}}",
+    "keywords": ["install", "package", "url", "rpm", "dnf", "fedora"]
+  },
+  {
+    "title": "dnf",
+    "description": "Enable automatic Fedora updates",
+    "command": "sudo systemctl enable --now dnf5-automatic.timer",
+    "keywords": ["enable", "automatic", "updates", "timer", "systemd", "dnf", "fedora"]
+  },
+  {
+    "title": "rpm",
+    "description": "List installed RPM packages",
+    "command": "rpm -qa | sort",
+    "keywords": ["list", "installed", "rpm", "packages", "fedora", "opensuse", "suse"]
+  },
+  {
+    "title": "restorecon",
+    "description": "Restore SELinux contexts in the home directory",
+    "command": "sudo restorecon -vR ~",
+    "keywords": ["restore", "selinux", "context", "home", "permissions", "fedora"]
+  },
+  {
+    "title": "zypper",
+    "description": "Refresh openSUSE repositories",
+    "command": "sudo zypper refresh",
+    "keywords": ["refresh", "update", "repositories", "zypper", "opensuse", "suse"]
+  },
+  {
+    "title": "zypper",
+    "description": "Update all openSUSE packages",
+    "command": "sudo zypper dist-upgrade",
+    "keywords": ["update", "upgrade", "all", "packages", "zypper", "opensuse", "suse"]
+  },
+  {
+    "title": "zypper",
+    "description": "Update openSUSE packages from the Packman repository",
+    "command": "sudo zypper dist-upgrade --from packman --allow-vendor-change",
+    "keywords": ["packman", "codecs", "multimedia", "upgrade", "vendor", "change", "zypper", "opensuse", "suse"]
+  },
+  {
+    "title": "zypper",
+    "description": "Install openSUSE multimedia codecs from Packman",
+    "command": "sudo zypper install --from packman ffmpeg gstreamer-plugins-{good,bad,ugly,libav} libavcodec-full vlc-codecs",
+    "keywords": ["install", "codecs", "multimedia", "ffmpeg", "packman", "zypper", "opensuse", "suse"]
+  },
+  {
+    "title": "zypper",
+    "description": "Install a package with zypper",
+    "command": "sudo zypper install {{package}}",
+    "keywords": ["install", "package", "zypper", "opensuse", "suse"]
+  },
+  {
+    "title": "zypper",
+    "description": "Remove a package with zypper",
+    "command": "sudo zypper remove {{package}}",
+    "keywords": ["remove", "uninstall", "delete", "package", "zypper", "opensuse", "suse"]
+  },
+  {
+    "title": "zypper",
+    "description": "Search for an openSUSE package",
+    "command": "sudo zypper search {{package}}",
+    "keywords": ["search", "find", "package", "zypper", "opensuse", "suse"]
+  },
+  {
+    "title": "zypper",
+    "description": "Add an openSUSE package repository",
+    "command": "sudo zypper addrepo {{url}} {{name}}",
+    "keywords": ["add", "repository", "repo", "zypper", "opensuse", "suse"]
+  },
+  {
+    "title": "zypper",
+    "description": "Install a package from a URL with zypper",
+    "command": "sudo zypper install {{url}}",
+    "keywords": ["install", "package", "url", "rpm", "zypper", "opensuse", "suse"]
+  },
+  {
+    "title": "gpg",
+    "description": "Add an apt repository signing key",
+    "command": "curl -fsSL {{url}} | sudo gpg --dearmor -o /etc/apt/keyrings/{{name}}.gpg",
+    "keywords": ["add", "apt", "repository", "signing", "key", "gpg", "debian", "ubuntu"]
+  },
+  {
+    "title": "tee",
+    "description": "Write an apt repository source list entry",
+    "command": "echo \"deb [signed-by=/etc/apt/keyrings/{{name}}.gpg] {{url}} * *\" | sudo tee /etc/apt/sources.list.d/{{name}}.list",
+    "keywords": ["add", "apt", "repository", "source", "list", "signed", "debian", "ubuntu"]
+  },
+  {
+    "title": "apt",
+    "description": "Remove unused Debian packages",
+    "command": "sudo apt autoremove",
+    "keywords": ["remove", "unused", "orphaned", "packages", "cleanup", "apt", "debian", "ubuntu"]
+  },
+  {
+    "title": "apt",
+    "description": "List installed apt packages",
+    "command": "apt list --installed",
+    "keywords": ["list", "installed", "packages", "apt", "debian", "ubuntu"]
+  },
+  {
+    "title": "apt",
+    "description": "Show the installed and available versions of a package",
+    "command": "apt policy {{package}}",
+    "keywords": ["show", "version", "installed", "available", "package", "apt", "debian", "ubuntu"]
+  },
+  {
+    "title": "apt",
+    "description": "Remove a package and its configuration with apt",
+    "command": "sudo apt purge {{package}}",
+    "keywords": ["remove", "purge", "delete", "package", "config", "apt", "debian", "ubuntu"]
+  },
+  {
+    "title": "apt",
+    "description": "Install a local deb package",
+    "command": "sudo apt install {{path}}",
+    "keywords": ["install", "local", "deb", "package", "file", "apt", "debian", "ubuntu"]
+  },
+  {
+    "title": "apt-mark",
+    "description": "Hold a Debian package at its current version",
+    "command": "sudo apt-mark hold {{package}}",
+    "keywords": ["hold", "pin", "version", "package", "apt", "debian", "ubuntu"]
+  },
+  {
+    "title": "apt-mark",
+    "description": "Unhold a Debian package",
+    "command": "sudo apt-mark unhold {{package}}",
+    "keywords": ["unhold", "unpin", "version", "package", "apt", "debian", "ubuntu"]
+  },
+  {
+    "title": "systemctl",
+    "description": "Mask sleep, suspend, and hibernation targets",
+    "command": "sudo systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target",
+    "keywords": ["disable", "mask", "sleep", "suspend", "hibernate", "systemd", "server"]
+  },
+  {
+    "title": "systemctl",
+    "description": "Enable the SSD TRIM timer",
+    "command": "sudo systemctl enable --now fstrim.timer",
+    "keywords": ["enable", "trim", "ssd", "fstrim", "timer", "systemd"]
+  },
+  {
+    "title": "systemctl",
+    "description": "Disable the audit journal socket",
+    "command": "sudo systemctl disable --now systemd-journald-audit.socket",
+    "keywords": ["disable", "audit", "journal", "logs", "socket", "systemd"]
+  },
+  {
+    "title": "systemctl",
+    "description": "Mask systemd-oomd and enable earlyoom",
+    "command": "sudo systemctl mask systemd-oomd && sudo systemctl enable --now earlyoom",
+    "keywords": ["replace", "mask", "oom", "memory", "earlyoom", "systemd"]
+  },
+  {
+    "title": "systemctl",
+    "description": "Boot to a text console by default",
+    "command": "sudo systemctl set-default multi-user.target",
+    "keywords": ["boot", "text", "console", "multi-user", "target", "systemd", "server"]
+  },
+  {
+    "title": "systemctl",
+    "description": "Boot to the graphical desktop by default",
+    "command": "sudo systemctl set-default graphical.target",
+    "keywords": ["boot", "graphical", "desktop", "target", "systemd"]
+  },
+  {
+    "title": "localectl",
+    "description": "Set the console keyboard layout",
+    "command": "sudo localectl set-keymap {{keymap}}",
+    "keywords": ["set", "keyboard", "layout", "keymap", "console", "localectl"]
+  },
+  {
+    "title": "chsh",
+    "description": "Switch the login shell to fish",
+    "command": "chsh -s \"$(command -v fish)\"",
+    "keywords": ["switch", "login", "shell", "fish", "chsh"]
+  },
+  {
+    "title": "firewall-cmd",
+    "description": "Allow an interface in the trusted firewalld zone",
+    "command": "sudo firewall-cmd --permanent --zone=trusted --add-interface={{interface}} && sudo firewall-cmd --reload",
+    "keywords": ["allow", "interface", "trusted", "zone", "firewall", "firewalld", "fedora"]
+  },
+  {
+    "title": "firewall-cmd",
+    "description": "List the active firewalld rules",
+    "command": "sudo firewall-cmd --list-all",
+    "keywords": ["list", "active", "rules", "zones", "firewall", "firewalld"]
+  },
+  {
+    "title": "flatpak",
+    "description": "Add the Flathub repository",
+    "command": "flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo",
+    "keywords": ["add", "flathub", "repository", "flatpak", "apps"]
+  },
+  {
+    "title": "flatpak",
+    "description": "Remove the Fedora flatpak repository",
+    "command": "flatpak remote-delete fedora",
+    "keywords": ["remove", "delete", "fedora", "repository", "flatpak"]
+  },
+  {
+    "title": "flatpak",
+    "description": "Install a Flatpak application for the current user",
+    "command": "flatpak install --user -y flathub {{package}}",
+    "keywords": ["install", "user", "application", "flatpak", "flathub"]
+  },
+  {
+    "title": "rpm-ostree",
+    "description": "Install a package on an immutable Fedora system",
+    "command": "sudo rpm-ostree install {{package}}",
+    "keywords": ["install", "package", "immutable", "fedora", "silverblue", "rpm-ostree"]
+  },
+  {
+    "title": "rpm-ostree",
+    "description": "Upgrade an immutable Fedora system",
+    "command": "sudo rpm-ostree upgrade",
+    "keywords": ["update", "upgrade", "immutable", "fedora", "silverblue", "rpm-ostree"]
+  },
+  {
+    "title": "rpm-ostree",
+    "description": "Apply a pending rpm-ostree deployment without rebooting",
+    "command": "sudo rpm-ostree apply-live",
+    "keywords": ["apply", "live", "deployment", "reboot", "rpm-ostree"]
+  },
+  {
+    "title": "distrobox",
+    "description": "Create a distrobox container",
+    "command": "distrobox create --name {{name}} --additional-packages \"{{packages}}\"",
+    "keywords": ["create", "container", "distrobox", "packages"]
+  },
+  {
+    "title": "distrobox",
+    "description": "Enter a distrobox container",
+    "command": "distrobox enter {{name}}",
+    "keywords": ["enter", "container", "distrobox", "shell"]
+  },
+  {
+    "title": "fwupdmgr",
+    "description": "Install firmware updates",
+    "command": "sudo fwupdmgr refresh --force && sudo fwupdmgr get-updates && sudo fwupdmgr update",
+    "keywords": ["install", "update", "firmware", "bios", "uefi", "fwupd"]
+  },
+  {
+    "title": "mkdir",
+    "description": "Create the SSH control directory for connection multiplexing",
+    "command": "mkdir -p ~/.ssh/control",
+    "keywords": ["create", "ssh", "control", "directory", "multiplexing"]
   }
 ]
