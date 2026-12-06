@@ -8,20 +8,22 @@ import (
 )
 
 var (
-	urlRE       = regexp.MustCompile(`https?://[^\s"'` + "`" + `]+`)
-	ipRE        = regexp.MustCompile(`\b(?:\d{1,3}\.){3}\d{1,3}\b`)
-	hostRE      = regexp.MustCompile(`(?i)\b[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*\.(?:com|org|net|io|dev|app|co|edu|gov|info|xyz|local|internal|test|example)\b`)
-	portRE      = regexp.MustCompile(`(?i)\b(?:port\s+|:)(\d{1,5})\b`)
-	quotedRE    = regexp.MustCompile(`"([^"]*)"|'([^']*)'`)
-	daysRE      = regexp.MustCompile(`(?i)\b(\d+)\s*(?:days?|d)\b`)
-	sizeRE      = regexp.MustCompile(`(?i)\b(\d+(?:\.\d+)?)\s*([kmgt]i?b?|bytes?)\b`)
-	replaceRE   = regexp.MustCompile(`(?i)\breplace\s+(.+?)\s+with\s+(.+?)(?:\s+in\s+|$)`)
-	renameRE    = regexp.MustCompile(`(?i)\brename\s+(.+?)\s+to\s+(.+?)(?:\s+in\s+|$)`)
-	renameExtRE = regexp.MustCompile(`(?i)\brename\s+(?:all\s+)?(?:\*?\.?)([a-z0-9]+)\s+files?\s+(?:to|as)\s+(?:\*?\.?)([a-z0-9]+)\b`)
-	patternRE   = regexp.MustCompile(`(?i)\b(?:search|grep|find)\s+for\s+(.+?)(?:\s+in\s+|$)`)
-	userRE      = regexp.MustCompile(`(?i)\b(?:as|user)\s+([a-z_][a-z0-9_-]*)\b`)
-	packageRE   = regexp.MustCompile(`(?i)\b(?:install|package|pkg)\s+(?:the\s+)?(?:package\s+)?([a-z0-9][a-z0-9_.@/+:-]*)`)
-	numberRE    = regexp.MustCompile(`\b\d+(?:\.\d+)?\b`)
+	urlRE        = regexp.MustCompile(`https?://[^\s"'` + "`" + `]+`)
+	ipRE         = regexp.MustCompile(`\b(?:\d{1,3}\.){3}\d{1,3}\b`)
+	hostRE       = regexp.MustCompile(`(?i)\b[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*\.(?:com|org|net|io|dev|app|co|edu|gov|info|xyz|local|internal|test|example)\b`)
+	portRE       = regexp.MustCompile(`(?i)\b(?:port\s+|:)(\d{1,5})\b`)
+	quotedRE     = regexp.MustCompile(`"([^"]*)"|'([^']*)'`)
+	daysRE       = regexp.MustCompile(`(?i)\b(\d+)\s*(?:days?|d)\b`)
+	sizeRE       = regexp.MustCompile(`(?i)\b(\d+(?:\.\d+)?)\s*([kmgt]i?b?|bytes?)\b`)
+	replaceRE    = regexp.MustCompile(`(?i)\breplace\s+(.+?)\s+with\s+(.+?)(?:\s+in\s+|$)`)
+	renameRE     = regexp.MustCompile(`(?i)\brename\s+(.+?)\s+to\s+(.+?)(?:\s+in\s+|$)`)
+	renameExtRE  = regexp.MustCompile(`(?i)\brename\s+(?:all\s+)?(?:\*?\.?)([a-z0-9]+)\s+files?\s+(?:to|as)\s+(?:\*?\.?)([a-z0-9]+)\b`)
+	patternRE    = regexp.MustCompile(`(?i)\b(?:search|grep|find)\s+for\s+(.+?)(?:\s+in\s+|$)`)
+	userRE       = regexp.MustCompile(`(?i)\b(?:as|user)\s+(?:named\s+|called\s+)?([a-z_][a-z0-9_-]*)\b`)
+	serviceRE    = regexp.MustCompile(`(?i)\b(?:restart|start|stop|reload|enable|disable|status)\s+(?:the\s+)?([a-z0-9][a-z0-9_.@-]*)\b`)
+	serviceLogRE = regexp.MustCompile(`(?i)\b(?:logs?|journal)\s+(?:for|of)\s+([a-z0-9][a-z0-9_.@-]*)\b`)
+	packageRE    = regexp.MustCompile(`(?i)\b(?:install|package|pkg)\s+(?:the\s+)?(?:package\s+)?([a-z0-9][a-z0-9_.@/+:-]*)`)
+	numberRE     = regexp.MustCompile(`\b\d+(?:\.\d+)?\b`)
 )
 
 type values struct {
@@ -39,6 +41,7 @@ type values struct {
 	newExt   string
 	pattern  string
 	user     string
+	service  string
 }
 
 // Fill replaces placeholders that can be filled confidently for a POSIX shell.
@@ -153,8 +156,12 @@ func replacementFor(key, query string, v values) (string, bool) {
 			return v.pattern, true
 		}
 		return first(v.quoted)
+	case containsAny(lower, "service", "unit"):
+		return v.service, v.service != ""
 	case containsAny(lower, "username", "user", "login"):
 		return v.user, v.user != ""
+	case lower == "mode" || strings.Contains(lower, "_mode"):
+		return first(v.numbers)
 	case containsAny(lower, "count", "number", "num", "lines"):
 		return first(v.numbers)
 	default:
@@ -289,8 +296,11 @@ func extract(query string) values {
 		v.pattern = v.quoted[0]
 	}
 	if match := userRE.FindStringSubmatch(query); len(match) == 2 {
-		v.user = match[1]
+		if !userStopWords[strings.ToLower(match[1])] {
+			v.user = match[1]
+		}
 	}
+	v.service = extractService(query)
 	for _, match := range packageRE.FindAllStringSubmatch(query, -1) {
 		name := strings.Trim(match[1], ".,;")
 		if !packageStopWords[strings.ToLower(name)] {
@@ -305,6 +315,45 @@ var packageStopWords = map[string]bool{
 	"a": true, "an": true, "the": true, "python": true, "node": true, "nodejs": true,
 	"go": true, "golang": true, "rust": true, "java": true, "ruby": true, "php": true,
 	"javascript": true, "typescript": true, "package": true, "packages": true,
+}
+
+// userStopWords are words that can follow "user" in ordinary prose but are not
+// account names. Without this filter "add a user to a group" fills {{user}}
+// with "to".
+var userStopWords = map[string]bool{
+	"a": true, "an": true, "the": true, "to": true, "for": true, "in": true,
+	"into": true, "from": true, "with": true, "without": true, "on": true,
+	"at": true, "by": true, "and": true, "or": true, "this": true, "that": true,
+	"my": true, "our": true, "your": true, "their": true, "his": true, "her": true,
+	"its": true, "group": true, "groups": true, "permission": true, "permissions": true,
+	"account": true, "accounts": true,
+}
+
+// extractService returns the concrete service or unit named by a query such as
+// "restart nginx" or "follow logs for postgresql". Generic words such as "a"
+// and "service" are ignored so the placeholder stays for the user to fill in.
+func extractService(query string) string {
+	for _, re := range []*regexp.Regexp{serviceRE, serviceLogRE} {
+		match := re.FindStringSubmatch(query)
+		if len(match) != 2 {
+			continue
+		}
+		name := strings.ToLower(match[1])
+		if serviceStopWords[name] {
+			continue
+		}
+		return match[1]
+	}
+	return ""
+}
+
+var serviceStopWords = map[string]bool{
+	"a": true, "an": true, "the": true, "all": true, "any": true, "each": true,
+	"every": true, "my": true, "our": true, "your": true, "this": true, "that": true,
+	"service": true, "services": true, "unit": true, "units": true,
+	"process": true, "processes": true, "container": true, "containers": true,
+	"command": true, "commands": true, "program": true, "programs": true,
+	"running": true, "failed": true, "system": true,
 }
 
 func normalizeSize(number, unit string) string {

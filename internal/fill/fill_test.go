@@ -34,6 +34,12 @@ func TestFill(t *testing.T) {
 			want:    "find . -type f -size +100M",
 		},
 		{
+			name:    "file mode",
+			command: "chmod {{mode}} {{path}}",
+			query:   "change file permissions to 755",
+			want:    "chmod 755 {{path}}",
+		},
+		{
 			name:    "days",
 			command: "find . -type f -mtime -{{days}}",
 			query:   "list files modified in the last 7 days",
@@ -50,6 +56,36 @@ func TestFill(t *testing.T) {
 			command: "ssh {{username}}@{{remote_host}}",
 			query:   "connect to example.com as root",
 			want:    "ssh root@example.com",
+		},
+		{
+			name:    "preposition is not a username",
+			command: "sudo usermod -aG {{group}} {{user}}",
+			query:   "add a user to a group",
+			want:    "sudo usermod -aG {{group}} {{user}}",
+		},
+		{
+			name:    "username after user",
+			command: "sudo usermod -aG {{group}} {{user}}",
+			query:   "create user alice",
+			want:    "sudo usermod -aG {{group}} alice",
+		},
+		{
+			name:    "service after an action",
+			command: "sudo systemctl restart {{service}}",
+			query:   "restart nginx",
+			want:    "sudo systemctl restart nginx",
+		},
+		{
+			name:    "service after a log phrase",
+			command: "journalctl -u {{service}} -f",
+			query:   "follow logs for postgresql",
+			want:    "journalctl -u postgresql -f",
+		},
+		{
+			name:    "generic service word stays a placeholder",
+			command: "sudo systemctl stop {{service}}",
+			query:   "stop a service",
+			want:    "sudo systemctl stop {{service}}",
 		},
 		{
 			name:    "long option preferred",

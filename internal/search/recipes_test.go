@@ -270,7 +270,7 @@ func TestRecipesRankCommonShellCommands(t *testing.T) {
 		{"create a large empty file", "fallocate -l"},
 		{"create a gpt partition table", "mklabel gpt"},
 		{"enable a network interface", "ifconfig {{interface}} up"},
-		{"start a service with an init script", "service {{name}} start"},
+		{"start a service with an init script", "service {{service}} start"},
 		{"run a command at a specific time", "| at {{time}}"},
 		{"write a message to the system log", "logger"},
 		{"hide the terminal cursor", "tput civis"},

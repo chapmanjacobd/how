@@ -1023,7 +1023,7 @@
   {
     "title": "systemctl",
     "description": "Show the status of a service",
-    "command": "systemctl status {{name}}",
+    "command": "systemctl status {{service}}",
     "platform": "linux",
     "keywords": [
       "status",
@@ -1035,7 +1035,7 @@
   {
     "title": "systemctl",
     "description": "Restart a service",
-    "command": "sudo systemctl restart {{name}}",
+    "command": "sudo systemctl restart {{service}}",
     "platform": "unix",
     "keywords": [
       "restart",
@@ -2887,7 +2887,7 @@
   {
     "title": "systemctl",
     "description": "Start a service",
-    "command": "sudo systemctl start {{name}}",
+    "command": "sudo systemctl start {{service}}",
     "platform": "unix",
     "keywords": [
       "start",
@@ -2898,7 +2898,7 @@
   {
     "title": "systemctl",
     "description": "Stop a service",
-    "command": "sudo systemctl stop {{name}}",
+    "command": "sudo systemctl stop {{service}}",
     "platform": "unix",
     "keywords": [
       "stop",
@@ -2909,7 +2909,7 @@
   {
     "title": "systemctl",
     "description": "Start a service automatically at boot",
-    "command": "sudo systemctl enable {{name}}",
+    "command": "sudo systemctl enable {{service}}",
     "platform": "unix",
     "keywords": [
       "enable",
@@ -2922,7 +2922,7 @@
   {
     "title": "systemctl",
     "description": "Stop a service from starting at boot",
-    "command": "sudo systemctl disable {{name}}",
+    "command": "sudo systemctl disable {{service}}",
     "platform": "unix",
     "keywords": [
       "disable",
@@ -2947,7 +2947,7 @@
   {
     "title": "journalctl",
     "description": "Follow the logs of a service",
-    "command": "journalctl -u {{name}} -f",
+    "command": "journalctl -u {{service}} -f",
     "platform": "linux",
     "keywords": [
       "follow",
@@ -7874,7 +7874,7 @@
   {
     "title": "journalctl",
     "description": "Show service logs since the last boot",
-    "command": "journalctl -u {{name}} -b",
+    "command": "journalctl -u {{service}} -b",
     "platform": "linux",
     "keywords": [
       "service",
@@ -7927,7 +7927,7 @@
   {
     "title": "systemctl",
     "description": "Reload a service",
-    "command": "sudo systemctl reload {{name}}",
+    "command": "sudo systemctl reload {{service}}",
     "platform": "unix",
     "keywords": [
       "reload",
@@ -7939,7 +7939,7 @@
   {
     "title": "systemctl",
     "description": "Check whether a service is active",
-    "command": "systemctl is-enabled {{name}}",
+    "command": "systemctl is-enabled {{service}}",
     "platform": "linux",
     "keywords": [
       "check",
@@ -7953,7 +7953,7 @@
   {
     "title": "systemctl",
     "description": "Check whether a service is running",
-    "command": "systemctl is-active {{name}}",
+    "command": "systemctl is-active {{service}}",
     "platform": "linux",
     "keywords": [
       "check",
@@ -7966,7 +7966,7 @@
   {
     "title": "systemctl",
     "description": "Show service dependencies",
-    "command": "systemctl list-dependencies {{name}}",
+    "command": "systemctl list-dependencies {{service}}",
     "platform": "linux",
     "keywords": [
       "show",
@@ -11827,7 +11827,7 @@
   {
     "title": "service",
     "description": "Start a service using an init script",
-    "command": "sudo service {{name}} start",
+    "command": "sudo service {{service}} start",
     "platform": "unix",
     "keywords": [
       "start",
