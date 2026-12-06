@@ -988,5 +988,53 @@
     "description": "Set the terminal window title",
     "command": "function fish_title; echo '{{title}}'; end",
     "keywords": ["set", "terminal", "window", "title", "fish"]
+  },
+  {
+    "title": "fisher",
+    "description": "Install a fish plugin with fisher",
+    "command": "fisher install {{plugin}}",
+    "keywords": ["install", "fish", "plugin", "fisher"]
+  },
+  {
+    "title": "fisher",
+    "description": "Update installed fish plugins",
+    "command": "fisher update",
+    "keywords": ["update", "upgrade", "fish", "plugins", "fisher"]
+  },
+  {
+    "title": "fisher",
+    "description": "List installed fish plugins",
+    "command": "fisher list",
+    "keywords": ["list", "installed", "fish", "plugins", "fisher"]
+  },
+  {
+    "title": "fisher",
+    "description": "Remove a fish plugin with fisher",
+    "command": "fisher remove {{plugin}}",
+    "keywords": ["remove", "uninstall", "fish", "plugin", "fisher"]
+  },
+  {
+    "title": "zoxide",
+    "description": "Enable zoxide directory jumping in fish",
+    "command": "zoxide init fish | source",
+    "keywords": ["enable", "zoxide", "directory", "jumping", "init", "fish"]
+  },
+  {
+    "title": "starship",
+    "description": "Enable the starship prompt in fish",
+    "command": "starship init fish | source",
+    "keywords": ["enable", "starship", "prompt", "init", "fish"]
+  },
+  {
+    "title": "direnv",
+    "description": "Enable direnv in fish",
+    "command": "direnv hook fish | source",
+    "keywords": ["enable", "direnv", "hook", "environment", "fish"]
+  },
+  {
+    "title": "atuin",
+    "description": "Enable atuin history search in fish",
+    "command": "atuin init fish | source",
+    "keywords": ["enable", "atuin", "history", "search", "init", "fish"]
   }
 ]

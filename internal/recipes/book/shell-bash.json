@@ -3,654 +3,1424 @@
     "title": "source",
     "description": "Reload the shell configuration",
     "command": "source ~/.bashrc",
-    "keywords": ["reload", "shell", "config", "bashrc", "profile"]
+    "keywords": [
+      "reload",
+      "shell",
+      "config",
+      "bashrc",
+      "profile"
+    ]
   },
   {
     "title": "shopt",
     "description": "Enable recursive globbing in bash",
     "command": "shopt -s globstar",
-    "keywords": ["enable", "recursive", "globstar", "glob", "bash", "shell"]
+    "keywords": [
+      "enable",
+      "recursive",
+      "globstar",
+      "glob",
+      "bash",
+      "shell"
+    ]
   },
   {
     "title": "history",
     "description": "Delete a command from bash history by number",
     "command": "history -d {{count}}",
-    "keywords": ["delete", "remove", "history", "bash", "command", "number"]
+    "keywords": [
+      "delete",
+      "remove",
+      "history",
+      "bash",
+      "command",
+      "number"
+    ]
   },
   {
     "title": "compgen",
     "description": "List bash commands matching a pattern",
     "command": "compgen -c | grep {{pattern}}",
-    "keywords": ["list", "commands", "bash", "compgen", "search"]
+    "keywords": [
+      "list",
+      "commands",
+      "bash",
+      "compgen",
+      "search"
+    ]
   },
   {
     "title": "declare",
     "description": "Show a bash variable's value and attributes",
     "command": "declare -p {{name}}",
-    "keywords": ["show", "variable", "value", "attributes", "bash", "declare"]
+    "keywords": [
+      "show",
+      "variable",
+      "value",
+      "attributes",
+      "bash",
+      "declare"
+    ]
   },
   {
     "title": "bind",
     "description": "Show bash key bindings matching a pattern",
     "command": "bind -P | grep {{pattern}}",
-    "keywords": ["show", "key", "bindings", "bash", "bind", "search"]
+    "keywords": [
+      "show",
+      "key",
+      "bindings",
+      "bash",
+      "bind",
+      "search"
+    ]
   },
   {
     "title": "shopt",
     "description": "Make unmatched globs expand to nothing in bash",
     "command": "shopt -s nullglob",
-    "keywords": ["glob", "nullglob", "wildcard", "bash", "shell", "option"]
+    "keywords": [
+      "glob",
+      "nullglob",
+      "wildcard",
+      "bash",
+      "shell",
+      "option"
+    ]
   },
   {
     "title": "bash",
     "description": "Replace all occurrences of text in a variable",
     "command": "echo \"${var//{{old}}/{{new}}}\"",
-    "keywords": ["replace", "all", "variable", "substring", "string", "bash"]
+    "keywords": [
+      "replace",
+      "all",
+      "variable",
+      "substring",
+      "string",
+      "bash"
+    ]
   },
   {
     "title": "bash",
     "description": "Replace the first occurrence of text in a variable",
     "command": "echo \"${var/{{old}}/{{new}}}\"",
-    "keywords": ["replace", "first", "variable", "substring", "string", "bash"]
+    "keywords": [
+      "replace",
+      "first",
+      "variable",
+      "substring",
+      "string",
+      "bash"
+    ]
   },
   {
     "title": "bash",
     "description": "Convert a variable to uppercase",
     "command": "echo \"${var^^}\"",
-    "keywords": ["uppercase", "variable", "string", "case", "bash"]
+    "keywords": [
+      "uppercase",
+      "variable",
+      "string",
+      "case",
+      "bash"
+    ]
   },
   {
     "title": "bash",
     "description": "Convert a variable to lowercase",
     "command": "echo \"${var,,}\"",
-    "keywords": ["lowercase", "variable", "string", "case", "bash"]
+    "keywords": [
+      "lowercase",
+      "variable",
+      "string",
+      "case",
+      "bash"
+    ]
   },
   {
     "title": "bash",
     "description": "Capitalize the first letter of a variable",
     "command": "echo \"${var^}\"",
-    "keywords": ["capitalize", "first", "letter", "variable", "string", "bash"]
+    "keywords": [
+      "capitalize",
+      "first",
+      "letter",
+      "variable",
+      "string",
+      "bash"
+    ]
   },
   {
     "title": "bash",
     "description": "Remove a prefix from a variable",
     "command": "echo \"${var#{{prefix}}}\"",
-    "keywords": ["remove", "prefix", "variable", "string", "bash"]
+    "keywords": [
+      "remove",
+      "prefix",
+      "variable",
+      "string",
+      "bash"
+    ]
   },
   {
     "title": "bash",
     "description": "Remove a suffix from a variable",
     "command": "echo \"${var%{{suffix}}}\"",
-    "keywords": ["remove", "suffix", "variable", "string", "bash"]
+    "keywords": [
+      "remove",
+      "suffix",
+      "variable",
+      "string",
+      "bash"
+    ]
   },
   {
     "title": "bash",
     "description": "Get the filename from a path with parameter expansion",
     "command": "echo \"${var##*/}\"",
-    "keywords": ["filename", "basename", "path", "variable", "bash"]
+    "keywords": [
+      "filename",
+      "basename",
+      "path",
+      "variable",
+      "bash"
+    ]
   },
   {
     "title": "bash",
     "description": "Get the directory from a path with parameter expansion",
     "command": "echo \"${var%/*}\"",
-    "keywords": ["directory", "dirname", "path", "variable", "bash"]
+    "keywords": [
+      "directory",
+      "dirname",
+      "path",
+      "variable",
+      "bash"
+    ]
   },
   {
     "title": "bash",
     "description": "Remove the extension from a filename",
     "command": "echo \"${var%.*}\"",
-    "keywords": ["remove", "extension", "filename", "variable", "bash"]
+    "keywords": [
+      "remove",
+      "extension",
+      "filename",
+      "variable",
+      "bash"
+    ]
   },
   {
     "title": "bash",
     "description": "Get the extension from a filename",
     "command": "echo \"${var##*.}\"",
-    "keywords": ["extension", "filename", "variable", "bash"]
+    "keywords": [
+      "extension",
+      "filename",
+      "variable",
+      "bash"
+    ]
   },
   {
     "title": "bash",
     "description": "Fail with a message if a variable is unset or empty",
     "command": "echo \"${var:?{{message}}}\"",
-    "keywords": ["fail", "error", "unset", "empty", "variable", "bash"]
+    "keywords": [
+      "fail",
+      "error",
+      "unset",
+      "empty",
+      "variable",
+      "bash"
+    ]
   },
   {
     "title": "bash",
     "description": "Assign a default value to an unset variable",
     "command": "echo \"${var:=default}\"",
-    "keywords": ["default", "assign", "unset", "variable", "bash"]
+    "keywords": [
+      "default",
+      "assign",
+      "unset",
+      "variable",
+      "bash"
+    ]
   },
   {
     "title": "printf",
     "description": "Quote a string for safe reuse in the shell",
     "command": "printf '%q\\n' \"$var\"",
-    "keywords": ["quote", "escape", "string", "shell", "bash", "printf"]
+    "keywords": [
+      "quote",
+      "escape",
+      "string",
+      "shell",
+      "bash",
+      "printf"
+    ]
   },
   {
     "title": "printf",
     "description": "Interpret backslash escapes in a variable",
     "command": "printf '%b\\n' \"$var\"",
-    "keywords": ["interpret", "escape", "backslash", "variable", "bash", "printf"]
+    "keywords": [
+      "interpret",
+      "escape",
+      "backslash",
+      "variable",
+      "bash",
+      "printf"
+    ]
   },
   {
     "title": "bash",
     "description": "Test whether a string contains a substring",
     "command": "[[ $str == *{{pattern}}* ]] && echo match",
-    "keywords": ["test", "contains", "substring", "string", "bash", "condition"]
+    "keywords": [
+      "test",
+      "contains",
+      "substring",
+      "string",
+      "bash",
+      "condition"
+    ]
   },
   {
     "title": "bash",
     "description": "Extract a regex capture group with BASH_REMATCH",
     "command": "[[ $str =~ {{regex}} ]] && echo \"${BASH_REMATCH[1]}\"",
-    "keywords": ["extract", "regex", "capture", "group", "string", "bash"]
+    "keywords": [
+      "extract",
+      "regex",
+      "capture",
+      "group",
+      "string",
+      "bash"
+    ]
   },
   {
     "title": "bash",
     "description": "Split a string into an array",
     "command": "IFS=, read -ra arr <<< \"$str\"",
-    "keywords": ["split", "string", "array", "delimiter", "comma", "bash"]
+    "keywords": [
+      "split",
+      "string",
+      "array",
+      "delimiter",
+      "comma",
+      "bash"
+    ]
   },
   {
     "title": "bash",
     "description": "Join an array into a comma-separated string",
     "command": "IFS=,; echo \"${arr[*]}\"",
-    "keywords": ["join", "array", "comma", "string", "delimiter", "bash"]
+    "keywords": [
+      "join",
+      "array",
+      "comma",
+      "string",
+      "delimiter",
+      "bash"
+    ]
   },
   {
     "title": "bash",
     "description": "Replace newlines in a variable with spaces",
     "command": "echo \"${var//$'\\n'/ }\"",
-    "keywords": ["replace", "newline", "space", "variable", "bash"]
+    "keywords": [
+      "replace",
+      "newline",
+      "space",
+      "variable",
+      "bash"
+    ]
   },
   {
     "title": "bash",
     "description": "Append an item to a bash array",
     "command": "arr+=(\"{{item}}\")",
-    "keywords": ["append", "add", "item", "array", "bash"]
+    "keywords": [
+      "append",
+      "add",
+      "item",
+      "array",
+      "bash"
+    ]
   },
   {
     "title": "bash",
     "description": "Print each element of a bash array on its own line",
     "command": "printf '%s\\n' \"${arr[@]}\"",
-    "keywords": ["print", "elements", "array", "lines", "bash"]
+    "keywords": [
+      "print",
+      "elements",
+      "array",
+      "lines",
+      "bash"
+    ]
   },
   {
     "title": "bash",
     "description": "Count the elements in a bash array",
     "command": "echo \"${#arr[@]}\"",
-    "keywords": ["count", "length", "elements", "array", "bash"]
+    "keywords": [
+      "count",
+      "length",
+      "elements",
+      "array",
+      "bash"
+    ]
   },
   {
     "title": "bash",
     "description": "List the indexes of a bash array",
     "command": "printf '%s\\n' \"${!arr[@]}\"",
-    "keywords": ["list", "indexes", "indices", "array", "bash"]
+    "keywords": [
+      "list",
+      "indexes",
+      "indices",
+      "array",
+      "bash"
+    ]
   },
   {
     "title": "bash",
     "description": "Slice a bash array",
     "command": "printf '%s\\n' \"${arr[@]:1:2}\"",
-    "keywords": ["slice", "subset", "array", "elements", "bash"]
+    "keywords": [
+      "slice",
+      "subset",
+      "array",
+      "elements",
+      "bash"
+    ]
   },
   {
     "title": "bash",
     "description": "Remove an element from a bash array by index",
     "command": "unset 'arr[{{index}}]'",
-    "keywords": ["remove", "delete", "element", "index", "array", "bash"]
+    "keywords": [
+      "remove",
+      "delete",
+      "element",
+      "index",
+      "array",
+      "bash"
+    ]
   },
   {
     "title": "bash",
     "description": "Loop over a bash array while preserving spaces",
     "command": "for x in \"${arr[@]}\"; do echo \"$x\"; done",
-    "keywords": ["loop", "iterate", "array", "spaces", "bash"]
+    "keywords": [
+      "loop",
+      "iterate",
+      "array",
+      "spaces",
+      "bash"
+    ]
   },
   {
     "title": "bash",
     "description": "Loop over the keys and values of an associative array",
     "command": "for k in \"${!map[@]}\"; do echo \"$k=${map[$k]}\"; done",
-    "keywords": ["loop", "iterate", "keys", "values", "associative", "array", "bash"]
+    "keywords": [
+      "loop",
+      "iterate",
+      "keys",
+      "values",
+      "associative",
+      "array",
+      "bash"
+    ]
   },
   {
     "title": "mapfile",
     "description": "Read NUL-separated filenames into an array",
     "command": "mapfile -d '' -t files < <(find {{path}} -type f -print0)",
-    "keywords": ["read", "filenames", "nul", "array", "find", "bash"]
+    "keywords": [
+      "read",
+      "filenames",
+      "nul",
+      "array",
+      "find",
+      "bash"
+    ]
   },
   {
     "title": "bash",
     "description": "Print a NUL-separated list from an array",
     "command": "printf '%s\\0' \"${arr[@]}\"",
-    "keywords": ["print", "nul", "array", "xargs", "bash"]
+    "keywords": [
+      "print",
+      "nul",
+      "array",
+      "xargs",
+      "bash"
+    ]
   },
   {
     "title": "read",
     "description": "Read a file into a variable",
     "command": "var=$(<{{path}})",
-    "keywords": ["read", "file", "variable", "contents", "bash"]
+    "keywords": [
+      "read",
+      "file",
+      "variable",
+      "contents",
+      "bash"
+    ]
   },
   {
     "title": "read",
     "description": "Prompt for input with a timeout",
     "command": "read -r -t {{count}} -p '{{prompt}} ' var",
-    "keywords": ["prompt", "input", "timeout", "read", "bash"]
+    "keywords": [
+      "prompt",
+      "input",
+      "timeout",
+      "read",
+      "bash"
+    ]
   },
   {
     "title": "tee",
     "description": "Log a command's output and errors while watching it",
     "command": "{{command}} 2>&1 | tee {{log}}",
-    "keywords": ["log", "command", "output", "errors", "tee", "save", "bash"]
+    "keywords": [
+      "log",
+      "command",
+      "output",
+      "errors",
+      "tee",
+      "save",
+      "bash"
+    ]
   },
   {
     "title": "exec",
     "description": "Log all output from the rest of a script",
     "command": "exec > >(tee -a {{log}}) 2>&1",
-    "keywords": ["log", "script", "output", "errors", "tee", "append", "bash"]
+    "keywords": [
+      "log",
+      "script",
+      "output",
+      "errors",
+      "tee",
+      "append",
+      "bash"
+    ]
   },
   {
     "title": "bash",
     "description": "Save standard output and standard error to separate files",
     "command": "{{command}} > {{output}} 2> {{log}}",
-    "keywords": ["save", "output", "error", "files", "redirect", "bash"]
+    "keywords": [
+      "save",
+      "output",
+      "error",
+      "files",
+      "redirect",
+      "bash"
+    ]
   },
   {
     "title": "exec",
     "description": "Open a file descriptor dynamically and read from it",
     "command": "exec {fd}<{{path}}; read -r -u \"$fd\" line",
-    "keywords": ["open", "file", "descriptor", "read", "dynamic", "bash"]
+    "keywords": [
+      "open",
+      "file",
+      "descriptor",
+      "read",
+      "dynamic",
+      "bash"
+    ]
   },
   {
     "title": "bash",
     "description": "Check whether a TCP port is open using bash",
     "command": "(exec 3<>/dev/tcp/{{host}}/{{port}}) 2>/dev/null && echo open",
-    "keywords": ["check", "tcp", "port", "open", "network", "bash"]
+    "keywords": [
+      "check",
+      "tcp",
+      "port",
+      "open",
+      "network",
+      "bash"
+    ]
   },
   {
     "title": "bash",
     "description": "Check a bash script for syntax errors without running it",
     "command": "bash -n {{path}}",
-    "keywords": ["check", "syntax", "script", "bash", "validate"]
+    "keywords": [
+      "check",
+      "syntax",
+      "script",
+      "bash",
+      "validate"
+    ]
   },
   {
     "title": "bash",
     "description": "Run a command in a login shell",
     "command": "bash -lc '{{command}}'",
-    "keywords": ["run", "command", "login", "shell", "profile", "bash"]
+    "keywords": [
+      "run",
+      "command",
+      "login",
+      "shell",
+      "profile",
+      "bash"
+    ]
   },
   {
     "title": "bash",
     "description": "Run a command in a directory without changing the current directory",
     "command": "(cd {{path}} && {{command}})",
-    "keywords": ["run", "command", "directory", "subshell", "without", "changing", "bash"]
+    "keywords": [
+      "run",
+      "command",
+      "directory",
+      "subshell",
+      "without",
+      "changing",
+      "bash"
+    ]
   },
   {
     "title": "set",
     "description": "Exit on errors, unset variables, and failed pipelines",
     "command": "set -euo pipefail",
-    "keywords": ["strict", "mode", "errors", "unset", "pipeline", "script", "bash"]
+    "keywords": [
+      "strict",
+      "mode",
+      "errors",
+      "unset",
+      "pipeline",
+      "script",
+      "bash"
+    ]
   },
   {
     "title": "set",
     "description": "Disable history expansion in the current shell",
     "command": "set +H",
-    "keywords": ["disable", "history", "expansion", "bash"]
+    "keywords": [
+      "disable",
+      "history",
+      "expansion",
+      "bash"
+    ]
   },
   {
     "title": "set",
     "description": "Disable pathname expansion in the current shell",
     "command": "set -f",
-    "keywords": ["disable", "glob", "pathname", "expansion", "bash"]
+    "keywords": [
+      "disable",
+      "glob",
+      "pathname",
+      "expansion",
+      "bash"
+    ]
   },
   {
     "title": "set",
     "description": "Inherit the ERR trap in functions and subshells",
     "command": "set -E",
-    "keywords": ["inherit", "error", "trap", "function", "subshell", "bash"]
+    "keywords": [
+      "inherit",
+      "error",
+      "trap",
+      "function",
+      "subshell",
+      "bash"
+    ]
   },
   {
     "title": "trap",
     "description": "Run a command when a command fails",
     "command": "trap '{{command}}' ERR",
-    "keywords": ["run", "command", "error", "fail", "trap", "bash"]
+    "keywords": [
+      "run",
+      "command",
+      "error",
+      "fail",
+      "trap",
+      "bash"
+    ]
   },
   {
     "title": "shopt",
     "description": "Use aliases in a non-interactive shell",
     "command": "shopt -s expand_aliases",
-    "keywords": ["enable", "aliases", "noninteractive", "script", "bash"]
+    "keywords": [
+      "enable",
+      "aliases",
+      "noninteractive",
+      "script",
+      "bash"
+    ]
   },
   {
     "title": "shopt",
     "description": "Append history instead of overwriting it",
     "command": "shopt -s histappend",
-    "keywords": ["append", "history", "file", "session", "bash"]
+    "keywords": [
+      "append",
+      "history",
+      "file",
+      "session",
+      "bash"
+    ]
   },
   {
     "title": "shopt",
     "description": "Check history expansion before running it",
     "command": "shopt -s histverify",
-    "keywords": ["check", "verify", "history", "expansion", "bash"]
+    "keywords": [
+      "check",
+      "verify",
+      "history",
+      "expansion",
+      "bash"
+    ]
   },
   {
     "title": "shopt",
     "description": "Match globs case-insensitively",
     "command": "shopt -s nocaseglob",
-    "keywords": ["match", "glob", "case", "insensitive", "case-insensitive", "bash"]
+    "keywords": [
+      "match",
+      "glob",
+      "case",
+      "insensitive",
+      "case-insensitive",
+      "bash"
+    ]
   },
   {
     "title": "shopt",
     "description": "Include hidden files in glob expansion",
     "command": "shopt -s dotglob",
-    "keywords": ["include", "hidden", "files", "glob", "bash"]
+    "keywords": [
+      "include",
+      "hidden",
+      "files",
+      "glob",
+      "bash"
+    ]
   },
   {
     "title": "shopt",
     "description": "Fail instead of passing an unmatched glob",
     "command": "shopt -s failglob",
-    "keywords": ["fail", "unmatched", "glob", "error", "bash"]
+    "keywords": [
+      "fail",
+      "unmatched",
+      "glob",
+      "error",
+      "bash"
+    ]
   },
   {
     "title": "shopt",
     "description": "Change directory by typing its name",
     "command": "shopt -s autocd",
-    "keywords": ["change", "directory", "autocd", "bash"]
+    "keywords": [
+      "change",
+      "directory",
+      "autocd",
+      "bash"
+    ]
   },
   {
     "title": "shopt",
     "description": "Correct typos when changing directories",
     "command": "shopt -s cdspell",
-    "keywords": ["correct", "typos", "directory", "cd", "bash"]
+    "keywords": [
+      "correct",
+      "typos",
+      "directory",
+      "cd",
+      "bash"
+    ]
   },
   {
     "title": "shopt",
     "description": "Run the last command of a pipeline in the current shell",
     "command": "shopt -s lastpipe",
-    "keywords": ["last", "pipeline", "current", "shell", "variable", "bash"]
+    "keywords": [
+      "last",
+      "pipeline",
+      "current",
+      "shell",
+      "variable",
+      "bash"
+    ]
   },
   {
     "title": "shopt",
     "description": "Stop source from searching PATH",
     "command": "shopt -u sourcepath",
-    "keywords": ["disable", "search", "path", "source", "security", "bash"]
+    "keywords": [
+      "disable",
+      "search",
+      "path",
+      "source",
+      "security",
+      "bash"
+    ]
   },
   {
     "title": "history",
     "description": "Disable history for the current shell",
     "command": "unset HISTFILE",
-    "keywords": ["disable", "history", "file", "session", "bash"]
+    "keywords": [
+      "disable",
+      "history",
+      "file",
+      "session",
+      "bash"
+    ]
   },
   {
     "title": "history",
     "description": "Ignore duplicate and space-prefixed commands in history",
     "command": "HISTCONTROL=ignoreboth",
-    "keywords": ["ignore", "duplicate", "space", "history", "bash"]
+    "keywords": [
+      "ignore",
+      "duplicate",
+      "space",
+      "history",
+      "bash"
+    ]
   },
   {
     "title": "history",
     "description": "Ignore selected commands in history",
     "command": "HISTIGNORE='ls:cd:clear'",
-    "keywords": ["ignore", "commands", "history", "bash"]
+    "keywords": [
+      "ignore",
+      "commands",
+      "history",
+      "bash"
+    ]
   },
   {
     "title": "history",
     "description": "Add timestamps to history entries",
     "command": "HISTTIMEFORMAT='%F %T '",
-    "keywords": ["add", "timestamp", "history", "bash"]
+    "keywords": [
+      "add",
+      "timestamp",
+      "history",
+      "bash"
+    ]
   },
   {
     "title": "history",
     "description": "Append history after every command",
     "command": "PROMPT_COMMAND='history -a'",
-    "keywords": ["append", "history", "every", "command", "bash"]
+    "keywords": [
+      "append",
+      "history",
+      "every",
+      "command",
+      "bash"
+    ]
   },
   {
     "title": "history",
     "description": "Show history without line numbers",
     "command": "history | cut -c 8-",
-    "keywords": ["show", "history", "without", "line", "numbers", "bash"]
+    "keywords": [
+      "show",
+      "history",
+      "without",
+      "line",
+      "numbers",
+      "bash"
+    ]
   },
   {
     "title": "bind",
     "description": "Search history with the up arrow",
     "command": "bind '\"\\e[A\": history-search-backward'",
-    "keywords": ["search", "history", "up", "arrow", "readline", "bash"]
+    "keywords": [
+      "search",
+      "history",
+      "up",
+      "arrow",
+      "readline",
+      "bash"
+    ]
   },
   {
     "title": "bind",
     "description": "Search forward through history with the down arrow",
     "command": "bind '\"\\e[B\": history-search-forward'",
-    "keywords": ["search", "history", "down", "arrow", "readline", "bash"]
+    "keywords": [
+      "search",
+      "history",
+      "down",
+      "arrow",
+      "readline",
+      "bash"
+    ]
   },
   {
     "title": "bind",
     "description": "Ignore case when completing commands",
     "command": "bind 'set completion-ignore-case on'",
-    "keywords": ["ignore", "case", "completion", "readline", "bash"]
+    "keywords": [
+      "ignore",
+      "case",
+      "completion",
+      "readline",
+      "bash"
+    ]
   },
   {
     "title": "bind",
     "description": "Show all completions when ambiguous",
     "command": "bind 'set show-all-if-ambiguous on'",
-    "keywords": ["show", "all", "completions", "ambiguous", "readline", "bash"]
+    "keywords": [
+      "show",
+      "all",
+      "completions",
+      "ambiguous",
+      "readline",
+      "bash"
+    ]
   },
   {
     "title": "bind",
     "description": "Reload readline key bindings",
     "command": "bind -f ~/.inputrc",
-    "keywords": ["reload", "readline", "key", "bindings", "inputrc", "bash"]
+    "keywords": [
+      "reload",
+      "readline",
+      "key",
+      "bindings",
+      "inputrc",
+      "bash"
+    ]
   },
   {
     "title": "bash",
     "description": "Run multiple commands at the same time and wait",
     "command": "{{command}} & {{command}} & wait",
-    "keywords": ["run", "multiple", "commands", "parallel", "background", "wait", "bash"]
+    "keywords": [
+      "run",
+      "multiple",
+      "commands",
+      "parallel",
+      "background",
+      "wait",
+      "bash"
+    ]
   },
   {
     "title": "bash",
     "description": "Run a command only if it is not already running",
     "command": "pgrep -f '{{pattern}}' >/dev/null || {{command}}",
-    "keywords": ["run", "only", "not", "already", "running", "pgrep", "bash"]
+    "keywords": [
+      "run",
+      "only",
+      "not",
+      "already",
+      "running",
+      "pgrep",
+      "bash"
+    ]
   },
   {
     "title": "bash",
     "description": "Retry a command a fixed number of times",
     "command": "for i in {1..5}; do {{command}} && break; sleep 1; done",
-    "keywords": ["retry", "repeat", "command", "attempts", "bash"]
+    "keywords": [
+      "retry",
+      "repeat",
+      "command",
+      "attempts",
+      "bash"
+    ]
   },
   {
     "title": "time",
     "description": "Time a group of commands",
     "command": "time { {{command}}; }",
-    "keywords": ["time", "measure", "group", "commands", "bash"]
+    "keywords": [
+      "time",
+      "measure",
+      "group",
+      "commands",
+      "bash"
+    ]
   },
   {
     "title": "printf",
     "description": "Print the current Unix time with printf",
     "command": "printf '%(%s)T\\n' -1",
-    "keywords": ["print", "current", "unix", "time", "epoch", "printf", "bash"]
+    "keywords": [
+      "print",
+      "current",
+      "unix",
+      "time",
+      "epoch",
+      "printf",
+      "bash"
+    ]
   },
   {
     "title": "printf",
     "description": "Format the current date and time with printf",
     "command": "printf '%(%Y-%m-%d %H:%M:%S)T\\n' -1",
-    "keywords": ["format", "current", "date", "time", "printf", "bash"]
+    "keywords": [
+      "format",
+      "current",
+      "date",
+      "time",
+      "printf",
+      "bash"
+    ]
   },
   {
     "title": "bash",
     "description": "Wait for a file to be created",
     "command": "while [[ ! -e {{path}} ]]; do sleep 1; done",
-    "keywords": ["wait", "file", "created", "exist", "bash"]
+    "keywords": [
+      "wait",
+      "file",
+      "created",
+      "exist",
+      "bash"
+    ]
   },
   {
     "title": "bash",
     "description": "Run a command in a temporary directory",
     "command": "(cd \"$(mktemp -d)\" && {{command}})",
-    "keywords": ["run", "command", "temporary", "directory", "mktemp", "bash"]
+    "keywords": [
+      "run",
+      "command",
+      "temporary",
+      "directory",
+      "mktemp",
+      "bash"
+    ]
   },
   {
     "title": "bash",
     "description": "Create a temporary directory and change into it",
     "command": "cd \"$(mktemp -d)\"",
-    "keywords": ["create", "temporary", "directory", "change", "cd", "bash"]
+    "keywords": [
+      "create",
+      "temporary",
+      "directory",
+      "change",
+      "cd",
+      "bash"
+    ]
   },
   {
     "title": "bash",
     "description": "Get the directory of the current script",
     "command": "script_dir=$(cd -- \"$(dirname -- \"${BASH_SOURCE[0]}\")\" && pwd)",
-    "keywords": ["get", "directory", "script", "location", "path", "bash"]
+    "keywords": [
+      "get",
+      "directory",
+      "script",
+      "location",
+      "path",
+      "bash"
+    ]
   },
   {
     "title": "bash",
     "description": "Generate a random number in a range",
     "command": "echo $((RANDOM % {{count}} + 1))",
-    "keywords": ["generate", "random", "number", "range", "bash"]
+    "keywords": [
+      "generate",
+      "random",
+      "number",
+      "range",
+      "bash"
+    ]
   },
   {
     "title": "bash",
     "description": "Generate a random alphanumeric string",
     "command": "tr -dc 'A-Za-z0-9' </dev/urandom | head -c {{count}}",
-    "keywords": ["generate", "random", "alphanumeric", "string", "password", "bash"]
+    "keywords": [
+      "generate",
+      "random",
+      "alphanumeric",
+      "string",
+      "password",
+      "bash"
+    ]
   },
   {
     "title": "bash",
     "description": "Check whether a variable is set",
     "command": "[[ -v {{name}} ]] && echo set",
-    "keywords": ["check", "variable", "set", "defined", "bash"]
+    "keywords": [
+      "check",
+      "variable",
+      "set",
+      "defined",
+      "bash"
+    ]
   },
   {
     "title": "declare",
     "description": "List function names defined in the shell",
     "command": "declare -F",
-    "keywords": ["list", "functions", "names", "declare", "bash"]
+    "keywords": [
+      "list",
+      "functions",
+      "names",
+      "declare",
+      "bash"
+    ]
   },
   {
     "title": "declare",
     "description": "Create a reference to another variable",
     "command": "declare -n ref={{name}}",
-    "keywords": ["create", "reference", "variable", "nameref", "alias", "bash"]
+    "keywords": [
+      "create",
+      "reference",
+      "variable",
+      "nameref",
+      "alias",
+      "bash"
+    ]
   },
   {
     "title": "compgen",
     "description": "List variable names matching a prefix",
     "command": "compgen -A variable {{prefix}}",
-    "keywords": ["list", "variable", "names", "prefix", "compgen", "bash"]
+    "keywords": [
+      "list",
+      "variable",
+      "names",
+      "prefix",
+      "compgen",
+      "bash"
+    ]
   },
   {
     "title": "command",
     "description": "Check whether a command exists",
     "command": "command -v {{command}} >/dev/null && echo found",
-    "keywords": ["check", "command", "exists", "found", "bash"]
+    "keywords": [
+      "check",
+      "command",
+      "exists",
+      "found",
+      "bash"
+    ]
   },
   {
     "title": "bash",
     "description": "Show the bash version",
     "command": "echo \"$BASH_VERSION\"",
-    "keywords": ["show", "bash", "version", "shell"]
+    "keywords": [
+      "show",
+      "bash",
+      "version",
+      "shell"
+    ]
   },
   {
     "title": "cp",
     "description": "Copy a file with a backup suffix",
     "command": "cp {{path}}{,.bak}",
-    "keywords": ["copy", "file", "backup", "suffix", "bash"]
+    "keywords": [
+      "copy",
+      "file",
+      "backup",
+      "suffix",
+      "bash"
+    ]
   },
   {
     "title": "mv",
     "description": "Rename a file with a backup suffix",
     "command": "mv {{path}}{,.bak}",
-    "keywords": ["rename", "file", "backup", "suffix", "bash"]
+    "keywords": [
+      "rename",
+      "file",
+      "backup",
+      "suffix",
+      "bash"
+    ]
   },
   {
     "title": "for",
     "description": "Remove a prefix from every filename",
     "command": "for f in {{prefix}}*; do mv -- \"$f\" \"${f#{{prefix}}}\"; done",
-    "keywords": ["remove", "prefix", "filenames", "batch", "rename", "bash"]
+    "keywords": [
+      "remove",
+      "prefix",
+      "filenames",
+      "batch",
+      "rename",
+      "bash"
+    ]
   },
   {
     "title": "for",
     "description": "Remove a suffix from every filename",
     "command": "for f in *{{suffix}}; do mv -- \"$f\" \"${f%{{suffix}}}\"; done",
-    "keywords": ["remove", "suffix", "filenames", "batch", "rename", "bash"]
+    "keywords": [
+      "remove",
+      "suffix",
+      "filenames",
+      "batch",
+      "rename",
+      "bash"
+    ]
   },
   {
     "title": "for",
     "description": "Add a suffix to every filename",
     "command": "for f in *; do mv -- \"$f\" \"$f{{suffix}}\"; done",
-    "keywords": ["add", "suffix", "filenames", "batch", "rename", "bash"]
+    "keywords": [
+      "add",
+      "suffix",
+      "filenames",
+      "batch",
+      "rename",
+      "bash"
+    ]
   },
   {
     "title": "for",
     "description": "Replace text in every filename",
     "command": "for f in *{{old}}*; do mv -- \"$f\" \"${f//{{old}}/{{new}}}\"; done",
-    "keywords": ["replace", "text", "filenames", "batch", "rename", "bash"]
+    "keywords": [
+      "replace",
+      "text",
+      "filenames",
+      "batch",
+      "rename",
+      "bash"
+    ]
   },
   {
     "title": "for",
     "description": "Uppercase every filename",
     "command": "for f in *; do mv -- \"$f\" \"${f^^}\"; done",
-    "keywords": ["uppercase", "filenames", "batch", "rename", "bash"]
+    "keywords": [
+      "uppercase",
+      "filenames",
+      "batch",
+      "rename",
+      "bash"
+    ]
   },
   {
     "title": "for",
     "description": "Remove spaces from every filename",
     "command": "for f in *' '*; do mv -- \"$f\" \"${f// /}\"; done",
-    "keywords": ["remove", "spaces", "filenames", "batch", "rename", "bash"]
+    "keywords": [
+      "remove",
+      "spaces",
+      "filenames",
+      "batch",
+      "rename",
+      "bash"
+    ]
   },
   {
     "title": "mkdir",
     "description": "Create a directory and change into it",
     "command": "mkdir -p {{path}} && cd {{path}}",
-    "keywords": ["create", "directory", "change", "cd", "mkdir", "bash"]
+    "keywords": [
+      "create",
+      "directory",
+      "change",
+      "cd",
+      "mkdir",
+      "bash"
+    ]
   },
   {
     "title": "grep",
     "description": "Remove comment lines and blank lines",
     "command": "grep -vE '^[[:space:]]*(#|$)' {{path}}",
-    "keywords": ["remove", "comments", "blank", "lines", "config", "bash"]
+    "keywords": [
+      "remove",
+      "comments",
+      "blank",
+      "lines",
+      "config",
+      "bash"
+    ]
   },
   {
     "title": "sed",
     "description": "Print lines between two patterns",
     "command": "sed -n '/{{start}}/,/{{end}}/p' {{path}}",
-    "keywords": ["print", "lines", "between", "patterns", "range", "sed", "bash"]
+    "keywords": [
+      "print",
+      "lines",
+      "between",
+      "patterns",
+      "range",
+      "sed",
+      "bash"
+    ]
   },
   {
     "title": "grep",
     "description": "Extract URLs from a file",
     "command": "grep -Eo 'https?://[^ ]+' {{path}}",
-    "keywords": ["extract", "urls", "links", "file", "grep", "bash"]
+    "keywords": [
+      "extract",
+      "urls",
+      "links",
+      "file",
+      "grep",
+      "bash"
+    ]
   },
   {
     "title": "grep",
     "description": "Extract email addresses from a file",
     "command": "grep -Eo '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}' {{path}}",
-    "keywords": ["extract", "email", "addresses", "file", "grep", "bash"]
+    "keywords": [
+      "extract",
+      "email",
+      "addresses",
+      "file",
+      "grep",
+      "bash"
+    ]
   },
   {
     "title": "jq",
     "description": "URL-encode a string with jq",
     "command": "jq -rn --arg s '{{text}}' '$s|@uri'",
-    "keywords": ["url", "encode", "string", "jq", "bash"]
+    "keywords": [
+      "url",
+      "encode",
+      "string",
+      "jq",
+      "bash"
+    ]
   },
   {
     "title": "jq",
     "description": "Convert a JSON array to CSV",
     "command": "jq -r '.[] | @csv' {{path}}",
-    "keywords": ["convert", "json", "array", "csv", "jq", "bash"]
+    "keywords": [
+      "convert",
+      "json",
+      "array",
+      "csv",
+      "jq",
+      "bash"
+    ]
   },
   {
     "title": "comm",
     "description": "Show lines only in the second file",
     "command": "comm -13 <(sort {{path}}) <(sort {{destination}})",
-    "keywords": ["show", "lines", "only", "second", "file", "difference", "compare", "bash"]
+    "keywords": [
+      "show",
+      "lines",
+      "only",
+      "second",
+      "file",
+      "difference",
+      "compare",
+      "bash"
+    ]
   },
   {
     "title": "comm",
     "description": "Show lines unique to either file",
     "command": "comm -3 <(sort {{path}}) <(sort {{destination}})",
-    "keywords": ["show", "lines", "unique", "either", "file", "difference", "compare", "bash"]
+    "keywords": [
+      "show",
+      "lines",
+      "unique",
+      "either",
+      "file",
+      "difference",
+      "compare",
+      "bash"
+    ]
   },
   {
     "title": "tee",
     "description": "Write output to multiple files while showing it",
     "command": "{{command}} | tee {{path}} {{destination}}",
-    "keywords": ["write", "output", "multiple", "files", "tee", "show", "bash"]
+    "keywords": [
+      "write",
+      "output",
+      "multiple",
+      "files",
+      "tee",
+      "show",
+      "bash"
+    ]
+  },
+  {
+    "title": "zoxide",
+    "description": "Enable zoxide directory jumping in bash",
+    "command": "eval \"$(zoxide init bash)\"",
+    "keywords": [
+      "enable",
+      "zoxide",
+      "directory",
+      "jumping",
+      "init",
+      "bash"
+    ]
+  },
+  {
+    "title": "starship",
+    "description": "Enable the starship prompt in bash",
+    "command": "eval \"$(starship init bash)\"",
+    "keywords": [
+      "enable",
+      "starship",
+      "prompt",
+      "init",
+      "bash"
+    ]
+  },
+  {
+    "title": "direnv",
+    "description": "Enable direnv in bash",
+    "command": "eval \"$(direnv hook bash)\"",
+    "keywords": [
+      "enable",
+      "direnv",
+      "hook",
+      "environment",
+      "bash"
+    ]
+  },
+  {
+    "title": "atuin",
+    "description": "Enable atuin's search integration for bash.",
+    "command": "eval \"$(atuin init bash)\"",
+    "keywords": [
+      "enable",
+      "search",
+      "init",
+      "bash"
+    ]
   }
 ]

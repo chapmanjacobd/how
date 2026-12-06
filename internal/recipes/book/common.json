@@ -7655,5 +7655,488 @@
       "dependencies",
       "run"
     ]
+  },
+  {
+    "title": "eza",
+    "description": "List files with icons, git status, and directories first",
+    "command": "eza --icons --git --group-directories-first",
+    "keywords": [
+      "list",
+      "files",
+      "icons",
+      "git",
+      "status",
+      "directories",
+      "eza"
+    ]
+  },
+  {
+    "title": "eza",
+    "description": "Show a directory tree with eza",
+    "command": "eza --tree --level={{count}}",
+    "keywords": [
+      "show",
+      "directory",
+      "tree",
+      "recursive",
+      "files",
+      "eza"
+    ]
+  },
+  {
+    "title": "eza",
+    "description": "List files sorted by size with eza",
+    "command": "eza --long --header --git --sort=size --reverse",
+    "keywords": [
+      "list",
+      "files",
+      "sorted",
+      "size",
+      "largest",
+      "eza"
+    ]
+  },
+  {
+    "title": "bat",
+    "description": "Show a file with syntax highlighting",
+    "command": "bat {{path}}",
+    "keywords": [
+      "show",
+      "file",
+      "syntax",
+      "highlight",
+      "color",
+      "bat"
+    ]
+  },
+  {
+    "title": "bat",
+    "description": "Print a file without line numbers or headers",
+    "command": "bat --plain {{path}}",
+    "keywords": [
+      "print",
+      "file",
+      "plain",
+      "no",
+      "line",
+      "numbers",
+      "headers",
+      "bat"
+    ]
+  },
+  {
+    "title": "bat",
+    "description": "List the available bat color themes",
+    "command": "bat --list-themes",
+    "keywords": [
+      "list",
+      "available",
+      "color",
+      "themes",
+      "bat"
+    ]
+  },
+  {
+    "title": "fd",
+    "description": "Find hidden and ignored files with fd",
+    "command": "fd --hidden --no-ignore {{pattern}} {{path}}",
+    "keywords": [
+      "find",
+      "hidden",
+      "ignored",
+      "files",
+      "fd"
+    ]
+  },
+  {
+    "title": "fd",
+    "description": "Find directories with fd",
+    "command": "fd --type directory {{pattern}} {{path}}",
+    "keywords": [
+      "find",
+      "directories",
+      "folders",
+      "fd"
+    ]
+  },
+  {
+    "title": "rg",
+    "description": "Search hidden and ignored files with ripgrep",
+    "command": "rg --hidden --no-ignore {{pattern}} {{path}}",
+    "keywords": [
+      "search",
+      "hidden",
+      "ignored",
+      "files",
+      "text",
+      "ripgrep",
+      "rg"
+    ]
+  },
+  {
+    "title": "rg",
+    "description": "Show match statistics with ripgrep",
+    "command": "rg --stats {{pattern}} {{path}}",
+    "keywords": [
+      "show",
+      "match",
+      "statistics",
+      "count",
+      "ripgrep",
+      "rg"
+    ]
+  },
+  {
+    "title": "fzf",
+    "description": "Fuzzy search command history with fzf",
+    "command": "history | fzf",
+    "keywords": [
+      "fuzzy",
+      "search",
+      "command",
+      "history",
+      "interactive",
+      "fzf"
+    ]
+  },
+  {
+    "title": "fzf",
+    "description": "Fuzzy find a file with a bat preview",
+    "command": "fzf --preview 'bat --color=always {}'",
+    "keywords": [
+      "fuzzy",
+      "find",
+      "file",
+      "preview",
+      "fzf",
+      "bat"
+    ]
+  },
+  {
+    "title": "fzf",
+    "description": "Pick a file with fd and preview it with fzf",
+    "command": "fd --type f | fzf --preview 'bat --color=always {}'",
+    "keywords": [
+      "pick",
+      "file",
+      "preview",
+      "fuzzy",
+      "fd",
+      "fzf",
+      "bat"
+    ]
+  },
+  {
+    "title": "zoxide",
+    "description": "Jump to a frequently used directory with zoxide",
+    "command": "z {{directory}}",
+    "keywords": [
+      "jump",
+      "directory",
+      "frequently",
+      "used",
+      "zoxide"
+    ]
+  },
+  {
+    "title": "zoxide",
+    "description": "List zoxide directories by rank",
+    "command": "zoxide query --list",
+    "keywords": [
+      "list",
+      "directories",
+      "rank",
+      "zoxide"
+    ]
+  },
+  {
+    "title": "zoxide",
+    "description": "Choose a zoxide directory interactively",
+    "command": "zoxide query --interactive",
+    "keywords": [
+      "choose",
+      "directory",
+      "interactive",
+      "fuzzy",
+      "zoxide"
+    ]
+  },
+  {
+    "title": "zoxide",
+    "description": "Add a directory to the zoxide database",
+    "command": "zoxide add {{path}}",
+    "keywords": [
+      "add",
+      "directory",
+      "database",
+      "zoxide"
+    ]
+  },
+  {
+    "title": "delta",
+    "description": "Use delta as the git diff pager",
+    "command": "git config --global core.pager delta",
+    "keywords": [
+      "use",
+      "delta",
+      "git",
+      "diff",
+      "pager",
+      "configure"
+    ]
+  },
+  {
+    "title": "delta",
+    "description": "Colorize interactive git add diffs with delta",
+    "command": "git config --global interactive.diffFilter 'delta --color-only'",
+    "keywords": [
+      "colorize",
+      "interactive",
+      "git",
+      "add",
+      "diff",
+      "delta"
+    ]
+  },
+  {
+    "title": "btop",
+    "description": "Show CPU, memory, disk, and network usage with btop",
+    "command": "btop",
+    "keywords": [
+      "show",
+      "cpu",
+      "memory",
+      "disk",
+      "network",
+      "usage",
+      "monitor",
+      "btop"
+    ]
+  },
+  {
+    "title": "btm",
+    "description": "Show system resource usage with bottom",
+    "command": "btm",
+    "keywords": [
+      "show",
+      "system",
+      "resource",
+      "usage",
+      "monitor",
+      "bottom",
+      "btm"
+    ]
+  },
+  {
+    "title": "dust",
+    "description": "Show disk usage with dust",
+    "command": "dust",
+    "keywords": [
+      "show",
+      "disk",
+      "usage",
+      "size",
+      "dust"
+    ]
+  },
+  {
+    "title": "duf",
+    "description": "Show disk free space with duf",
+    "command": "duf",
+    "keywords": [
+      "show",
+      "disk",
+      "free",
+      "space",
+      "filesystem",
+      "usage",
+      "duf"
+    ]
+  },
+  {
+    "title": "procs",
+    "description": "List processes with procs",
+    "command": "procs",
+    "keywords": [
+      "list",
+      "show",
+      "processes",
+      "running",
+      "procs"
+    ]
+  },
+  {
+    "title": "sd",
+    "description": "Replace text in a file with sd",
+    "command": "sd '{{pattern}}' '{{replacement}}' {{path}}",
+    "keywords": [
+      "replace",
+      "text",
+      "file",
+      "find",
+      "substitute",
+      "sd"
+    ]
+  },
+  {
+    "title": "hyperfine",
+    "description": "Benchmark a command with hyperfine",
+    "command": "hyperfine '{{command}}'",
+    "keywords": [
+      "benchmark",
+      "measure",
+      "time",
+      "command",
+      "performance",
+      "hyperfine"
+    ]
+  },
+  {
+    "title": "direnv",
+    "description": "Trust the direnv file in the current directory",
+    "command": "direnv allow",
+    "keywords": [
+      "trust",
+      "allow",
+      "direnv",
+      "environment",
+      "directory"
+    ]
+  },
+  {
+    "title": "atuin",
+    "description": "Search command history with atuin",
+    "command": "atuin search",
+    "keywords": [
+      "search",
+      "command",
+      "history",
+      "atuin"
+    ]
+  },
+  {
+    "title": "lazygit",
+    "description": "Open a terminal UI for git",
+    "command": "lazygit",
+    "keywords": [
+      "open",
+      "terminal",
+      "ui",
+      "git",
+      "lazygit"
+    ]
+  },
+  {
+    "title": "lazydocker",
+    "description": "Open a terminal UI for Docker",
+    "command": "lazydocker",
+    "keywords": [
+      "open",
+      "terminal",
+      "ui",
+      "docker",
+      "lazydocker"
+    ]
+  },
+  {
+    "title": "yazi",
+    "description": "Browse files in the terminal with yazi",
+    "command": "yazi",
+    "keywords": [
+      "browse",
+      "files",
+      "terminal",
+      "file",
+      "manager",
+      "yazi"
+    ]
+  },
+  {
+    "title": "zellij",
+    "description": "Start a terminal multiplexer with zellij",
+    "command": "zellij",
+    "keywords": [
+      "start",
+      "terminal",
+      "multiplexer",
+      "tmux",
+      "zellij"
+    ]
+  },
+  {
+    "title": "gum",
+    "description": "Choose an option in a shell script with gum",
+    "command": "gum choose {{options}}",
+    "keywords": [
+      "choose",
+      "option",
+      "shell",
+      "script",
+      "prompt",
+      "gum"
+    ]
+  },
+  {
+    "title": "pipx",
+    "description": "Install a Python command-line tool in an isolated environment",
+    "command": "pipx install {{package}}",
+    "keywords": [
+      "install",
+      "python",
+      "cli",
+      "tool",
+      "isolated",
+      "pipx"
+    ]
+  },
+  {
+    "title": "pipx",
+    "description": "Upgrade all pipx tools",
+    "command": "pipx upgrade-all",
+    "keywords": [
+      "upgrade",
+      "update",
+      "all",
+      "python",
+      "tools",
+      "pipx"
+    ]
+  },
+  {
+    "title": "pipx",
+    "description": "List installed pipx tools",
+    "command": "pipx list",
+    "keywords": [
+      "list",
+      "installed",
+      "python",
+      "tools",
+      "pipx"
+    ]
+  },
+  {
+    "title": "pipx",
+    "description": "Run a Python tool without installing it",
+    "command": "pipx run {{package}}",
+    "keywords": [
+      "run",
+      "python",
+      "tool",
+      "without",
+      "install",
+      "pipx"
+    ]
+  },
+  {
+    "title": "pipx",
+    "description": "Add pipx's bin directory to PATH",
+    "command": "pipx ensurepath",
+    "keywords": [
+      "add",
+      "path",
+      "bin",
+      "directory",
+      "pipx"
+    ]
   }
 ]
