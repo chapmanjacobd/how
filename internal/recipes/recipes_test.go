@@ -53,6 +53,46 @@ func TestLoad(t *testing.T) {
 	}
 }
 
+func TestParseFilename(t *testing.T) {
+	tests := []struct {
+		name          string
+		platform      string
+		shell         string
+		displayServer string
+		wantErr       bool
+	}{
+		{name: "common.json"},
+		{name: "platform-unix.json", platform: "unix"},
+		{name: "shell-bash+zsh.json", shell: "bash,zsh"},
+		{name: "display-x11.json", displayServer: "x11"},
+		{name: "platform-unix--shell-posix.json", platform: "unix", shell: "posix"},
+		{name: "platform-linux--shell-posix--display-wayland.json", platform: "linux", shell: "posix", displayServer: "wayland"},
+		{name: "platform-unix--shell-bash,zsh.json", wantErr: true},
+		{name: "platform-unknown.json", wantErr: true},
+		{name: "shell-bash--shell-zsh.json", wantErr: true},
+		{name: "unix.json", wantErr: true},
+		{name: "common.json.bak", wantErr: true},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got, err := ParseFilename(tt.name)
+			if tt.wantErr {
+				if err == nil {
+					t.Fatalf("ParseFilename(%q) error = nil, want an error", tt.name)
+				}
+				return
+			}
+			if err != nil {
+				t.Fatalf("ParseFilename(%q) error = %v", tt.name, err)
+			}
+			want := Constraints{Platform: tt.platform, Shell: tt.shell, DisplayServer: tt.displayServer}
+			if got != want {
+				t.Errorf("ParseFilename(%q) = %#v, want %#v", tt.name, got, want)
+			}
+		})
+	}
+}
+
 func TestWindowsRecipesRankShellRequests(t *testing.T) {
 	entries, err := Load()
 	if err != nil {

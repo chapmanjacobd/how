@@ -1,0 +1,26 @@
+[
+  {
+    "title": "setopt",
+    "description": "Enable a zsh shell option",
+    "command": "setopt {{name}}",
+    "keywords": ["enable", "option", "zsh", "shell", "setopt"]
+  },
+  {
+    "title": "print",
+    "description": "Put a command in the zsh editing buffer",
+    "command": "print -z '{{pattern}}'",
+    "keywords": ["put", "command", "zsh", "buffer", "print"]
+  },
+  {
+    "title": "autoload",
+    "description": "Load a zsh function on demand",
+    "command": "autoload -Uz {{name}}",
+    "keywords": ["load", "autoload", "function", "zsh"]
+  },
+  {
+    "title": "source",
+    "description": "Reload the zsh configuration",
+    "command": "source ~/.zshrc",
+    "keywords": ["reload", "shell", "config", "zshrc", "profile"]
+  }
+]

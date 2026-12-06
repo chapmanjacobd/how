@@ -1,0 +1,50 @@
+[
+  {
+    "title": "sips",
+    "description": "Convert a WebP image to PNG on macOS",
+    "command": "sips -s format png {{path}} --out {{destination}}",
+    "keywords": ["convert", "webp", "png", "image", "macos", "sips", "mac"]
+  },
+  {
+    "title": "sips",
+    "description": "Convert an image to JPEG on macOS",
+    "command": "sips -s format jpeg {{path}} --out {{destination}}",
+    "keywords": ["convert", "jpeg", "jpg", "image", "macos", "sips", "mac"]
+  },
+  {
+    "title": "sips",
+    "description": "Resize an image on macOS",
+    "command": "sips --resampleWidth 1920 {{path}} --out {{destination}}",
+    "keywords": ["resize", "image", "width", "macos", "sips", "mac"]
+  },
+  {
+    "title": "sips",
+    "description": "Show the dimensions of an image on macOS",
+    "command": "sips -g pixelWidth -g pixelHeight {{path}}",
+    "keywords": ["show", "dimensions", "image", "size", "macos", "sips", "mac"]
+  },
+  {
+    "title": "mdfind",
+    "description": "Find files by name with Spotlight",
+    "command": "mdfind 'kMDItemDisplayName == \"{{pattern}}\"'",
+    "keywords": ["find", "search", "files", "name", "spotlight", "macos", "mac"]
+  },
+  {
+    "title": "mdfind",
+    "description": "Find the largest SQLite files on macOS",
+    "command": "mdfind 'kMDItemDisplayName == *.sqlite' -0 | xargs -0 stat -f '%z %N' | sort -nr | head -n 20",
+    "keywords": ["find", "largest", "sqlite", "files", "spotlight", "macos", "mac"]
+  },
+  {
+    "title": "fs_usage",
+    "description": "Trace filesystem calls made by a process on macOS",
+    "command": "sudo fs_usage -f pathname {{pid}}",
+    "keywords": ["trace", "filesystem", "process", "open", "macos", "fs_usage"]
+  },
+  {
+    "title": "safaridriver",
+    "description": "Enable Safari WebDriver support",
+    "command": "safaridriver --enable",
+    "keywords": ["safari", "webdriver", "selenium", "browser", "automation", "macos"]
+  }
+]

@@ -40,6 +40,7 @@ type scoredEntry struct {
 	score    float64
 	semantic float64
 	lexical  float64
+	coverage int
 	action   float64
 }
 
@@ -305,7 +306,11 @@ func (s *Searcher) Search(query string, limit int) []Result {
 		}
 
 		descriptionHits := 0
+		coverage := 0
 		for word := range queryWords {
+			if textContainsWord(view.all, word) {
+				coverage++
+			}
 			if len(word) >= 5 && (textContainsWord(view.title, word) || textContainsWord(view.description, word)) {
 				descriptionHits++
 			}
@@ -435,6 +440,7 @@ func (s *Searcher) Search(query string, limit int) []Result {
 			score:    score,
 			semantic: semNorm,
 			lexical:  lexNorm,
+			coverage: coverage,
 			action:   affinity,
 		})
 	}
@@ -446,7 +452,12 @@ func (s *Searcher) Search(query string, limit int) []Result {
 		if scored[i].action != scored[j].action {
 			return scored[i].action > scored[j].action
 		}
-		return scored[i].lexical > scored[j].lexical
+		if scored[i].lexical != scored[j].lexical {
+			return scored[i].lexical > scored[j].lexical
+		}
+		// Scores and clamped lexical evidence can tie. Prefer the entry that
+		// mentions more of the request before falling back to table order.
+		return scored[i].coverage > scored[j].coverage
 	})
 
 	return s.topResults(scored, limit)

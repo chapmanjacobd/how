@@ -1,0 +1,236 @@
+[
+  {
+    "title": "Get-ChildItem",
+    "description": "List files in a directory with PowerShell",
+    "command": "Get-ChildItem {{path}}",
+    "keywords": ["list", "files", "directory", "folder", "contents", "powershell"]
+  },
+  {
+    "title": "Get-ChildItem",
+    "description": "List files recursively with PowerShell",
+    "command": "Get-ChildItem {{path}} -Recurse",
+    "keywords": ["list", "files", "recursive", "directory", "folder", "powershell"]
+  },
+  {
+    "title": "Get-ChildItem",
+    "description": "Find files by name with PowerShell",
+    "command": "Get-ChildItem {{path}} -Recurse -Filter '{{pattern}}'",
+    "keywords": ["find", "search", "files", "name", "glob", "filter", "powershell"]
+  },
+  {
+    "title": "Get-ChildItem",
+    "description": "Find files larger than a size with PowerShell",
+    "command": "Get-ChildItem {{path}} -Recurse -File | Where-Object { $_.Length -gt {{bytes}} }",
+    "keywords": ["find", "large", "bigger", "files", "size", "bytes", "powershell"]
+  },
+  {
+    "title": "Get-ChildItem",
+    "description": "Find files modified in the last N days with PowerShell",
+    "command": "Get-ChildItem {{path}} -Recurse -File | Where-Object { $_.LastWriteTime -gt (Get-Date).AddDays(-{{days}}) }",
+    "keywords": ["find", "modified", "changed", "recent", "files", "days", "powershell"]
+  },
+  {
+    "title": "Get-ChildItem",
+    "description": "List the largest files in a directory with PowerShell",
+    "command": "Get-ChildItem {{path}} -Recurse -File | Sort-Object Length -Descending | Select-Object -First 20 FullName, Length",
+    "keywords": ["largest", "biggest", "files", "size", "directory", "powershell"]
+  },
+  {
+    "title": "Remove-Item",
+    "description": "Delete a file with PowerShell",
+    "command": "Remove-Item {{path}}",
+    "keywords": ["remove", "delete", "file", "powershell"]
+  },
+  {
+    "title": "Remove-Item",
+    "description": "Delete a directory and its contents with PowerShell",
+    "command": "Remove-Item -Recurse -Force {{path}}",
+    "keywords": ["remove", "delete", "directory", "folder", "recursive", "contents", "powershell"]
+  },
+  {
+    "title": "Copy-Item",
+    "description": "Copy a file or directory recursively with PowerShell",
+    "command": "Copy-Item -Recurse {{path}} {{destination}}",
+    "keywords": ["copy", "duplicate", "recursive", "folder", "powershell"]
+  },
+  {
+    "title": "Move-Item",
+    "description": "Move or rename a file or directory with PowerShell",
+    "command": "Move-Item {{path}} {{destination}}",
+    "keywords": ["move", "rename", "file", "folder", "powershell"]
+  },
+  {
+    "title": "New-Item",
+    "description": "Create a directory and its parents with PowerShell",
+    "command": "New-Item -ItemType Directory -Force {{path}}",
+    "keywords": ["create", "make", "folder", "directory", "powershell"]
+  },
+  {
+    "title": "Invoke-WebRequest",
+    "description": "Download a file with PowerShell",
+    "command": "Invoke-WebRequest -Uri {{url}} -OutFile {{destination}}",
+    "keywords": ["download", "fetch", "save", "file", "url", "http", "powershell"]
+  },
+  {
+    "title": "Get-ChildItem",
+    "description": "Show an environment variable with PowerShell",
+    "command": "Get-ChildItem Env:{{name}}",
+    "keywords": ["show", "environment", "variable", "env", "value", "powershell"]
+  },
+  {
+    "title": "Set-Item",
+    "description": "Set an environment variable for this session with PowerShell",
+    "command": "$env:{{name}} = '{{pattern}}'",
+    "keywords": ["set", "environment", "variable", "export", "session", "powershell"]
+  },
+  {
+    "title": "Set-Item",
+    "description": "Add a directory to the PATH for this session with PowerShell",
+    "command": "$env:Path = \"{{path}};$env:Path\"",
+    "keywords": ["add", "path", "directory", "environment", "session", "powershell"]
+  },
+  {
+    "title": "Get-Process",
+    "description": "List running processes sorted by CPU usage with PowerShell",
+    "command": "Get-Process | Sort-Object CPU -Descending | Select-Object -First 20",
+    "keywords": ["list", "show", "processes", "running", "cpu", "usage", "top", "powershell"]
+  },
+  {
+    "title": "Get-Process",
+    "description": "Find a process by name with PowerShell",
+    "command": "Get-Process -Name {{pattern}}",
+    "keywords": ["find", "process", "pid", "name", "running", "powershell"]
+  },
+  {
+    "title": "Stop-Process",
+    "description": "Kill a process by name with PowerShell",
+    "command": "Stop-Process -Name {{pattern}}",
+    "keywords": ["kill", "stop", "process", "name", "powershell"]
+  },
+  {
+    "title": "Get-NetTCPConnection",
+    "description": "List open ports and listening sockets with PowerShell",
+    "command": "Get-NetTCPConnection -State Listen | Sort-Object LocalPort",
+    "keywords": ["list", "open", "ports", "listening", "sockets", "network", "powershell"]
+  },
+  {
+    "title": "Get-NetTCPConnection",
+    "description": "Find which process is listening on a port with PowerShell",
+    "command": "Get-NetTCPConnection -LocalPort {{port}} -State Listen | Select-Object -ExpandProperty OwningProcess | ForEach-Object { Get-Process -Id $_ }",
+    "keywords": ["find", "which", "process", "listening", "open", "port", "powershell"]
+  },
+  {
+    "title": "Get-NetIPAddress",
+    "description": "Show IP addresses with PowerShell",
+    "command": "Get-NetIPAddress -AddressFamily IPv4 | Select-Object IPAddress, InterfaceAlias",
+    "keywords": ["show", "ip", "addresses", "network", "interface", "powershell"]
+  },
+  {
+    "title": "Test-NetConnection",
+    "description": "Test a TCP connection to a host and port with PowerShell",
+    "command": "Test-NetConnection {{host}} -Port {{port}}",
+    "keywords": ["test", "check", "connection", "host", "port", "network", "powershell"]
+  },
+  {
+    "title": "Resolve-DnsName",
+    "description": "Resolve a hostname with PowerShell",
+    "command": "Resolve-DnsName {{host}}",
+    "keywords": ["resolve", "lookup", "dns", "hostname", "host", "powershell"]
+  },
+  {
+    "title": "Get-Service",
+    "description": "Show the status of a service with PowerShell",
+    "command": "Get-Service {{name}}",
+    "keywords": ["status", "service", "running", "windows", "powershell"]
+  },
+  {
+    "title": "Get-Service",
+    "description": "List running services with PowerShell",
+    "command": "Get-Service | Where-Object Status -eq Running",
+    "keywords": ["list", "running", "services", "windows", "powershell"]
+  },
+  {
+    "title": "Restart-Service",
+    "description": "Restart a service with PowerShell",
+    "command": "Restart-Service {{name}}",
+    "keywords": ["restart", "service", "windows", "powershell"]
+  },
+  {
+    "title": "Select-String",
+    "description": "Search files for a pattern with PowerShell",
+    "command": "Get-ChildItem {{path}} -Recurse -File | Select-String -Pattern '{{pattern}}'",
+    "keywords": ["search", "grep", "find", "text", "pattern", "files", "powershell"]
+  },
+  {
+    "title": "Get-FileHash",
+    "description": "Calculate a file SHA-256 checksum with PowerShell",
+    "command": "Get-FileHash {{path}} -Algorithm SHA256",
+    "keywords": ["sha256", "checksum", "hash", "file", "verify", "powershell"]
+  },
+  {
+    "title": "Expand-Archive",
+    "description": "Extract a zip archive with PowerShell",
+    "command": "Expand-Archive -Path {{path}} -DestinationPath {{destination}}",
+    "keywords": ["extract", "unzip", "archive", "zip", "powershell"]
+  },
+  {
+    "title": "Compress-Archive",
+    "description": "Create a zip archive with PowerShell",
+    "command": "Compress-Archive -Path {{path}} -DestinationPath {{destination}}",
+    "keywords": ["compress", "archive", "zip", "create", "powershell"]
+  },
+  {
+    "title": "Get-Content",
+    "description": "Show the first lines of a file with PowerShell",
+    "command": "Get-Content {{path}} -TotalCount 20",
+    "keywords": ["show", "first", "lines", "head", "file", "powershell"]
+  },
+  {
+    "title": "Get-Content",
+    "description": "Show the last lines of a file with PowerShell",
+    "command": "Get-Content {{path}} -Tail 20",
+    "keywords": ["show", "last", "lines", "tail", "file", "powershell"]
+  },
+  {
+    "title": "Get-Item",
+    "description": "Show file size and modification time with PowerShell",
+    "command": "Get-Item {{path}} | Select-Object FullName, Length, LastWriteTime",
+    "keywords": ["show", "file", "size", "modified", "timestamp", "powershell"]
+  },
+  {
+    "title": "Get-Volume",
+    "description": "Show free disk space with PowerShell",
+    "command": "Get-Volume | Where-Object DriveLetter | Select-Object DriveLetter, FileSystemLabel, SizeRemaining, Size",
+    "keywords": ["disk", "free", "space", "volume", "usage", "powershell"]
+  },
+  {
+    "title": "Get-CimInstance",
+    "description": "Show system information with PowerShell",
+    "command": "Get-CimInstance Win32_OperatingSystem | Select-Object Caption, Version, LastBootUpTime",
+    "keywords": ["show", "system", "kernel", "version", "info", "windows", "powershell"]
+  },
+  {
+    "title": "Get-Command",
+    "description": "Show where a command is located with PowerShell",
+    "command": "Get-Command {{name}}",
+    "keywords": ["show", "where", "command", "location", "path", "powershell"]
+  },
+  {
+    "title": "Get-History",
+    "description": "Show PowerShell command history",
+    "command": "Get-History",
+    "keywords": ["show", "search", "history", "commands", "powershell"]
+  },
+  {
+    "title": "Get-ScheduledTask",
+    "description": "List scheduled tasks with PowerShell",
+    "command": "Get-ScheduledTask",
+    "keywords": ["list", "scheduled", "tasks", "cron", "jobs", "windows", "powershell"]
+  },
+  {
+    "title": "Clear-Host",
+    "description": "Clear the PowerShell screen",
+    "command": "Clear-Host",
+    "keywords": ["clear", "screen", "terminal", "console", "powershell"]
+  }
+]

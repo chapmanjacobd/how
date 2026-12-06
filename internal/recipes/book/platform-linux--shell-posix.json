@@ -1,0 +1,8 @@
+[
+  {
+    "title": "MALLOC_PERTURB_",
+    "description": "Fill newly allocated memory to catch uninitialized reads",
+    "command": "MALLOC_PERTURB_=127 {{command}}",
+    "keywords": ["malloc", "memory", "uninitialized", "debug", "perturb", "glibc"]
+  }
+]

@@ -1,0 +1,8 @@
+[
+  {
+    "title": "MallocPreScribble",
+    "description": "Fill newly allocated memory on macOS to catch uninitialized reads",
+    "command": "MallocPreScribble=1 {{command}}",
+    "keywords": ["malloc", "memory", "uninitialized", "debug", "scribble", "macos"]
+  }
+]

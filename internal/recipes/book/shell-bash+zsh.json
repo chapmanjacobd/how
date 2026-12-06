@@ -1,0 +1,32 @@
+[
+  {
+    "title": "comm",
+    "description": "Show lines only in the first file",
+    "command": "comm -23 <(sort {{path}}) <(sort {{destination}})",
+    "keywords": ["lines", "only", "first", "file", "difference", "compare"]
+  },
+  {
+    "title": "comm",
+    "description": "Show lines common to both files",
+    "command": "comm -12 <(sort {{path}}) <(sort {{destination}})",
+    "keywords": ["lines", "common", "both", "files", "intersection", "compare"]
+  },
+  {
+    "title": "shell",
+    "description": "Replace spaces with underscores in filenames",
+    "command": "for f in *; do mv -- \"$f\" \"${f// /_}\"; done",
+    "keywords": ["rename", "replace", "spaces", "underscores", "filenames", "batch"]
+  },
+  {
+    "title": "tr",
+    "description": "Print each PATH entry on its own line",
+    "command": "tr ':' '\\n' <<< \"$PATH\"",
+    "keywords": ["path", "entries", "list", "environment"]
+  },
+  {
+    "title": "alias",
+    "description": "Create a command alias",
+    "command": "alias {{name}}='{{command}}'",
+    "keywords": ["create", "alias", "shortcut", "command"]
+  }
+]

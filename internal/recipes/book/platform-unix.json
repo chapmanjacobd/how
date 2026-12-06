@@ -1,0 +1,4740 @@
+[
+  {
+    "title": "find",
+    "description": "Find files by name",
+    "command": "find {{path}} -type f -name '{{pattern}}'",
+    "keywords": [
+      "search",
+      "files",
+      "name",
+      "glob"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Find files larger than a size",
+    "command": "find {{path}} -type f -size +{{size}}",
+    "keywords": [
+      "large",
+      "bigger",
+      "than",
+      "size",
+      "mb",
+      "gb"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Find files modified today",
+    "command": "find {{path}} -type f -mtime 0",
+    "keywords": [
+      "find",
+      "modified",
+      "changed",
+      "today",
+      "files",
+      "recent"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Find files modified in the last N days",
+    "command": "find {{path}} -type f -mtime -{{days}}",
+    "keywords": [
+      "modified",
+      "changed",
+      "recent",
+      "days",
+      "since"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Find files by extension",
+    "command": "find {{path}} -type f -name '{{pattern}}'",
+    "keywords": [
+      "extension",
+      "suffix",
+      "type"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Find and delete empty directories",
+    "command": "find {{path}} -type d -empty -delete",
+    "keywords": [
+      "empty",
+      "directories",
+      "folders",
+      "clean"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Find the largest files in a directory",
+    "command": "find {{path}} -type f -printf '%s %p\\n' | sort -nr | head -n 20",
+    "keywords": [
+      "largest",
+      "biggest",
+      "files",
+      "size"
+    ]
+  },
+  {
+    "title": "du",
+    "description": "Show the size of a directory",
+    "command": "du -sh {{path}}",
+    "keywords": [
+      "disk",
+      "usage",
+      "folder",
+      "size"
+    ]
+  },
+  {
+    "title": "du",
+    "description": "Show disk usage sorted by size",
+    "command": "du -h --max-depth=1 {{path}} | sort -hr",
+    "keywords": [
+      "disk",
+      "usage",
+      "sorted",
+      "size",
+      "largest"
+    ]
+  },
+  {
+    "title": "df",
+    "description": "Show free disk space",
+    "command": "df -h",
+    "keywords": [
+      "disk",
+      "free",
+      "space",
+      "filesystem",
+      "usage"
+    ]
+  },
+  {
+    "title": "df",
+    "description": "Show inode usage",
+    "command": "df -i",
+    "keywords": [
+      "inode",
+      "disk",
+      "usage"
+    ]
+  },
+  {
+    "title": "ls",
+    "description": "List files in a directory",
+    "command": "ls {{path}}",
+    "keywords": [
+      "list",
+      "files",
+      "directory",
+      "folder",
+      "contents"
+    ]
+  },
+  {
+    "title": "ls",
+    "description": "List files recursively",
+    "command": "find {{path}} -maxdepth 2 -type f",
+    "keywords": [
+      "list",
+      "files",
+      "recursive"
+    ]
+  },
+  {
+    "title": "mkdir",
+    "description": "Create a directory and its parents",
+    "command": "mkdir -p {{path}}",
+    "keywords": [
+      "create",
+      "make",
+      "folder",
+      "directory"
+    ]
+  },
+  {
+    "title": "rmdir",
+    "description": "Remove an empty directory",
+    "command": "rmdir {{path}}",
+    "keywords": [
+      "remove",
+      "delete",
+      "empty",
+      "directory",
+      "folder"
+    ]
+  },
+  {
+    "title": "rm",
+    "description": "Delete a file",
+    "command": "rm {{path}}",
+    "keywords": [
+      "remove",
+      "delete",
+      "file"
+    ]
+  },
+  {
+    "title": "rm",
+    "description": "Delete a directory and its contents",
+    "command": "rm -r {{path}}",
+    "keywords": [
+      "remove",
+      "delete",
+      "directory",
+      "folder",
+      "recursive",
+      "contents"
+    ]
+  },
+  {
+    "title": "rm",
+    "description": "Remove files or directories recursively",
+    "command": "rm --recursive {{path}}",
+    "keywords": [
+      "remove",
+      "delete",
+      "recursive",
+      "files",
+      "directories",
+      "folder",
+      "all"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Remove all files and directories inside a directory",
+    "command": "find {{path}} -mindepth 1 -delete",
+    "keywords": [
+      "remove",
+      "delete",
+      "all",
+      "files",
+      "everything",
+      "contents",
+      "empty",
+      "directory",
+      "folder",
+      "bulk"
+    ]
+  },
+  {
+    "title": "cp",
+    "description": "Copy a file or directory recursively",
+    "command": "cp -a {{path}} {{destination}}",
+    "keywords": [
+      "copy",
+      "duplicate",
+      "recursive",
+      "folder"
+    ]
+  },
+  {
+    "title": "mv",
+    "description": "Move or rename a file or directory",
+    "command": "mv {{path}} {{destination}}",
+    "keywords": [
+      "move",
+      "rename",
+      "file",
+      "folder"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Find broken symbolic links",
+    "command": "find {{path}} -xtype l",
+    "keywords": [
+      "find",
+      "broken",
+      "dangling",
+      "symlink",
+      "link"
+    ]
+  },
+  {
+    "title": "ln",
+    "description": "Create a symbolic link",
+    "command": "ln -s {{path}} {{destination}}",
+    "keywords": [
+      "symlink",
+      "symbolic",
+      "link",
+      "shortcut"
+    ]
+  },
+  {
+    "title": "readlink",
+    "description": "Resolve a symbolic link",
+    "command": "readlink -f {{path}}",
+    "keywords": [
+      "symlink",
+      "resolve",
+      "target"
+    ]
+  },
+  {
+    "title": "chmod",
+    "description": "Change file permissions",
+    "command": "chmod {{mode}} {{path}}",
+    "keywords": [
+      "change",
+      "permissions",
+      "mode",
+      "chmod",
+      "access",
+      "file"
+    ]
+  },
+  {
+    "title": "chmod",
+    "description": "Make a file executable",
+    "command": "chmod +x {{path}}",
+    "keywords": [
+      "executable",
+      "permission",
+      "chmod"
+    ]
+  },
+  {
+    "title": "stat",
+    "description": "Show file permissions and owner",
+    "command": "stat -c '%A %U %G %n' {{path}}",
+    "keywords": [
+      "permissions",
+      "owner",
+      "mode",
+      "file"
+    ]
+  },
+  {
+    "title": "diff",
+    "description": "Compare two files",
+    "command": "diff -u {{path}} {{destination}}",
+    "keywords": [
+      "compare",
+      "difference",
+      "files"
+    ]
+  },
+  {
+    "title": "diff",
+    "description": "Compare two directories recursively",
+    "command": "diff -r {{path}} {{destination}}",
+    "keywords": [
+      "compare",
+      "difference",
+      "directories",
+      "recursive"
+    ]
+  },
+  {
+    "title": "rsync",
+    "description": "Sync one directory to another",
+    "command": "rsync -av --progress {{path}}/ {{destination}}/",
+    "keywords": [
+      "sync",
+      "copy",
+      "backup",
+      "mirror",
+      "directory"
+    ]
+  },
+  {
+    "title": "wc",
+    "description": "Count lines in a file",
+    "command": "wc -l {{path}}",
+    "keywords": [
+      "count",
+      "lines",
+      "file"
+    ]
+  },
+  {
+    "title": "touch",
+    "description": "Create an empty file",
+    "command": "touch {{path}}",
+    "keywords": [
+      "create",
+      "empty",
+      "file"
+    ]
+  },
+  {
+    "title": "truncate",
+    "description": "Empty a file without deleting it",
+    "command": "truncate -s 0 {{path}}",
+    "keywords": [
+      "clear",
+      "empty",
+      "truncate",
+      "file"
+    ]
+  },
+  {
+    "title": "fdupes",
+    "description": "Find duplicate files",
+    "command": "fdupes -r {{path}}",
+    "keywords": [
+      "duplicate",
+      "dedupe",
+      "files",
+      "recursive"
+    ]
+  },
+  {
+    "title": "tar",
+    "description": "Create a tar.gz archive",
+    "command": "tar czf {{destination}} {{path}}",
+    "keywords": [
+      "create",
+      "archive",
+      "compress",
+      "tar",
+      "gzip",
+      "folder",
+      "directory",
+      "dir"
+    ]
+  },
+  {
+    "title": "tar",
+    "description": "Extract a tar archive",
+    "command": "tar xf {{path}}",
+    "keywords": [
+      "extract",
+      "unpack",
+      "untar",
+      "archive"
+    ]
+  },
+  {
+    "title": "tar",
+    "description": "Extract a tar archive into a directory",
+    "command": "tar xf {{path}} -C {{destination}}",
+    "keywords": [
+      "extract",
+      "unpack",
+      "untar",
+      "directory"
+    ]
+  },
+  {
+    "title": "tar",
+    "description": "List the contents of a tar archive",
+    "command": "tar tf {{path}}",
+    "keywords": [
+      "list",
+      "contents",
+      "archive",
+      "tar"
+    ]
+  },
+  {
+    "title": "zip",
+    "description": "Package files into a zip archive",
+    "command": "zip -r {{destination}} {{path}}",
+    "keywords": [
+      "create",
+      "archive",
+      "package",
+      "zip"
+    ]
+  },
+  {
+    "title": "unzip",
+    "description": "Extract a zip archive",
+    "command": "unzip {{path}}",
+    "keywords": [
+      "extract",
+      "unpack",
+      "unzip",
+      "archive"
+    ]
+  },
+  {
+    "title": "unzip",
+    "description": "Extract a zip archive into a directory",
+    "command": "unzip {{path}} -d {{destination}}",
+    "keywords": [
+      "extract",
+      "unpack",
+      "unzip",
+      "directory"
+    ]
+  },
+  {
+    "title": "gzip",
+    "description": "Compress a file with gzip",
+    "command": "gzip {{path}}",
+    "keywords": [
+      "compress",
+      "gzip",
+      "gz",
+      "file",
+      "archive"
+    ]
+  },
+  {
+    "title": "gunzip",
+    "description": "Decompress a gzip file",
+    "command": "gunzip {{path}}",
+    "keywords": [
+      "decompress",
+      "extract",
+      "gzip"
+    ]
+  },
+  {
+    "title": "grep",
+    "description": "Search for text in files recursively",
+    "command": "grep -rn -- {{pattern}} {{path}}",
+    "keywords": [
+      "search",
+      "find",
+      "text",
+      "string",
+      "recursive",
+      "folder",
+      "directory",
+      "grep"
+    ]
+  },
+  {
+    "title": "grep",
+    "description": "List files containing a string",
+    "command": "grep -rl -- {{pattern}} {{path}}",
+    "keywords": [
+      "search",
+      "find",
+      "files",
+      "containing",
+      "string"
+    ]
+  },
+  {
+    "title": "grep",
+    "description": "Count occurrences of a string",
+    "command": "grep -o -- {{pattern}} {{path}} | wc -l",
+    "keywords": [
+      "count",
+      "occurrences",
+      "string",
+      "matches"
+    ]
+  },
+  {
+    "title": "grep",
+    "description": "Replace a string in all matching files recursively",
+    "command": "grep -rl -- {{old}} {{path}} | xargs -r sed -i 's/{{old}}/{{new}}/g'",
+    "keywords": [
+      "replace",
+      "substitute",
+      "recursive",
+      "all",
+      "files"
+    ]
+  },
+  {
+    "title": "sed",
+    "description": "Replace a string in a file",
+    "command": "sed -i 's/{{old}}/{{new}}/g' {{path}}",
+    "keywords": [
+      "replace",
+      "substitute",
+      "string",
+      "sed"
+    ]
+  },
+  {
+    "title": "head",
+    "description": "Show the first lines of a file",
+    "command": "head -n {{count}} {{path}}",
+    "keywords": [
+      "first",
+      "lines",
+      "beginning",
+      "file"
+    ]
+  },
+  {
+    "title": "tail",
+    "description": "Follow a log file",
+    "command": "tail -f {{path}}",
+    "keywords": [
+      "follow",
+      "log",
+      "file",
+      "watch",
+      "live"
+    ]
+  },
+  {
+    "title": "tail",
+    "description": "Show the last lines of a file",
+    "command": "tail -n {{count}} {{path}}",
+    "keywords": [
+      "last",
+      "lines",
+      "end",
+      "file"
+    ]
+  },
+  {
+    "title": "tail",
+    "description": "Watch a log file for a pattern",
+    "command": "tail -f {{path}} | grep --line-buffered {{pattern}}",
+    "keywords": [
+      "follow",
+      "log",
+      "watch",
+      "filter",
+      "pattern"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Print a column from a file",
+    "command": "awk '{print $1}' {{path}}",
+    "keywords": [
+      "column",
+      "field",
+      "awk",
+      "text"
+    ]
+  },
+  {
+    "title": "sort",
+    "description": "Sort the lines of a file",
+    "command": "sort {{path}}",
+    "keywords": [
+      "sort",
+      "lines",
+      "alphabetical",
+      "file"
+    ]
+  },
+  {
+    "title": "sort",
+    "description": "Sort the lines of a file numerically",
+    "command": "sort -n {{path}}",
+    "keywords": [
+      "sort",
+      "numeric",
+      "numbers",
+      "lines"
+    ]
+  },
+  {
+    "title": "uniq",
+    "description": "Remove duplicate lines from a file",
+    "command": "sort -u {{path}}",
+    "keywords": [
+      "unique",
+      "duplicate",
+      "lines",
+      "dedupe"
+    ]
+  },
+  {
+    "title": "uniq",
+    "description": "Count and sort unique lines",
+    "command": "sort {{path}} | uniq -c | sort -nr",
+    "keywords": [
+      "count",
+      "unique",
+      "duplicate",
+      "frequency",
+      "lines"
+    ]
+  },
+  {
+    "title": "sed",
+    "description": "Remove blank lines from a file",
+    "command": "sed '/^$/d' {{path}}",
+    "keywords": [
+      "remove",
+      "blank",
+      "empty",
+      "lines",
+      "file"
+    ]
+  },
+  {
+    "title": "tr",
+    "description": "Join all lines with spaces",
+    "command": "tr '\\n' ' ' < {{path}}",
+    "keywords": [
+      "join",
+      "lines",
+      "spaces",
+      "single",
+      "line"
+    ]
+  },
+  {
+    "title": "expand",
+    "description": "Convert tabs to spaces",
+    "command": "expand {{path}}",
+    "keywords": [
+      "tabs",
+      "spaces",
+      "convert",
+      "file"
+    ]
+  },
+  {
+    "title": "cut",
+    "description": "Print the first column of a CSV file",
+    "command": "cut -d, -f1 {{path}}",
+    "keywords": [
+      "csv",
+      "column",
+      "field",
+      "first",
+      "cut"
+    ]
+  },
+  {
+    "title": "base64",
+    "description": "Base64 encode a string",
+    "command": "printf '%s' '{{pattern}}' | base64",
+    "keywords": [
+      "base64",
+      "encode",
+      "string",
+      "text"
+    ]
+  },
+  {
+    "title": "base64",
+    "description": "Base64 encode a file",
+    "command": "base64 {{path}}",
+    "keywords": [
+      "base64",
+      "encode",
+      "file"
+    ]
+  },
+  {
+    "title": "base64",
+    "description": "Base64 decode a string",
+    "command": "printf '%s' '{{pattern}}' | base64 -d",
+    "keywords": [
+      "base64",
+      "decode",
+      "string",
+      "text"
+    ]
+  },
+  {
+    "title": "base64",
+    "description": "Base64 decode a file",
+    "command": "base64 -d {{path}}",
+    "keywords": [
+      "base64",
+      "decode",
+      "file"
+    ]
+  },
+  {
+    "title": "sha256sum",
+    "description": "Calculate the SHA-256 checksum of a file",
+    "command": "sha256sum {{path}}",
+    "keywords": [
+      "sha256",
+      "checksum",
+      "hash",
+      "verify",
+      "file"
+    ]
+  },
+  {
+    "title": "sha256sum",
+    "description": "Verify a file against a SHA-256 checksum file",
+    "command": "sha256sum -c {{path}}",
+    "keywords": [
+      "sha256",
+      "checksum",
+      "verify",
+      "check",
+      "file"
+    ]
+  },
+  {
+    "title": "sha256sum",
+    "description": "Calculate the SHA-256 checksum of a string",
+    "command": "printf '%s' '{{pattern}}' | sha256sum",
+    "keywords": [
+      "sha256",
+      "checksum",
+      "hash",
+      "string",
+      "text"
+    ]
+  },
+  {
+    "title": "ps",
+    "description": "List all running processes",
+    "command": "ps aux",
+    "keywords": [
+      "list",
+      "show",
+      "see",
+      "all",
+      "running",
+      "processes",
+      "ps",
+      "tasks"
+    ]
+  },
+  {
+    "title": "ps",
+    "description": "Show processes sorted by memory usage",
+    "command": "ps aux --sort=-%mem | head -n 20",
+    "keywords": [
+      "processes",
+      "memory",
+      "usage",
+      "top",
+      "ram"
+    ]
+  },
+  {
+    "title": "ps",
+    "description": "Show processes sorted by CPU usage",
+    "command": "ps aux --sort=-%cpu | head -n 20",
+    "keywords": [
+      "processes",
+      "cpu",
+      "usage",
+      "top"
+    ]
+  },
+  {
+    "title": "pgrep",
+    "description": "Find a process by name",
+    "command": "pgrep -af {{pattern}}",
+    "keywords": [
+      "find",
+      "process",
+      "pid",
+      "name",
+      "running"
+    ]
+  },
+  {
+    "title": "pkill",
+    "description": "Kill a process by name",
+    "command": "pkill -f {{pattern}}",
+    "keywords": [
+      "kill",
+      "stop",
+      "process",
+      "name"
+    ]
+  },
+  {
+    "title": "lsof",
+    "description": "Find which process is listening on a port",
+    "command": "lsof -i :{{port}}",
+    "keywords": [
+      "find",
+      "which",
+      "process",
+      "using",
+      "listening",
+      "open",
+      "port",
+      "lsof"
+    ]
+  },
+  {
+    "title": "uptime",
+    "description": "Show system uptime and load",
+    "command": "uptime",
+    "keywords": [
+      "uptime",
+      "load",
+      "system",
+      "running"
+    ]
+  },
+  {
+    "title": "top",
+    "description": "Show the top CPU processes once",
+    "command": "top -b -n 1 | head -n 20",
+    "keywords": [
+      "top",
+      "cpu",
+      "processes",
+      "usage"
+    ]
+  },
+  {
+    "title": "uname",
+    "description": "Show system and kernel information",
+    "command": "uname -a",
+    "keywords": [
+      "system",
+      "kernel",
+      "version",
+      "info"
+    ]
+  },
+  {
+    "title": "systemctl",
+    "description": "Restart a service",
+    "command": "sudo systemctl restart {{service}}",
+    "keywords": [
+      "restart",
+      "service",
+      "systemd"
+    ]
+  },
+  {
+    "title": "mount",
+    "description": "Mount a device",
+    "command": "sudo mount {{path}} {{destination}}",
+    "keywords": [
+      "mount",
+      "device",
+      "disk",
+      "filesystem"
+    ]
+  },
+  {
+    "title": "umount",
+    "description": "Unmount a device",
+    "command": "sudo umount {{path}}",
+    "keywords": [
+      "unmount",
+      "umount",
+      "device",
+      "disk"
+    ]
+  },
+  {
+    "title": "who",
+    "description": "Show users logged into the system",
+    "command": "who",
+    "keywords": [
+      "users",
+      "logged",
+      "sessions",
+      "who"
+    ]
+  },
+  {
+    "title": "useradd",
+    "description": "Create a new user with a home directory",
+    "command": "sudo useradd -m -s /bin/bash {{user}}",
+    "keywords": [
+      "create",
+      "new",
+      "user",
+      "account",
+      "home"
+    ]
+  },
+  {
+    "title": "passwd",
+    "description": "Change a user's password",
+    "command": "passwd {{user}}",
+    "keywords": [
+      "change",
+      "password",
+      "user",
+      "account"
+    ]
+  },
+  {
+    "title": "id",
+    "description": "Show the current user and groups",
+    "command": "id",
+    "keywords": [
+      "current",
+      "user",
+      "groups",
+      "uid",
+      "gid"
+    ]
+  },
+  {
+    "title": "crontab",
+    "description": "List scheduled cron jobs",
+    "command": "crontab -l",
+    "keywords": [
+      "list",
+      "cron",
+      "jobs",
+      "schedule",
+      "tasks"
+    ]
+  },
+  {
+    "title": "crontab",
+    "description": "Edit scheduled cron jobs",
+    "command": "crontab -e",
+    "keywords": [
+      "edit",
+      "cron",
+      "jobs",
+      "schedule",
+      "tasks"
+    ]
+  },
+  {
+    "title": "date",
+    "description": "Show the current date and time",
+    "command": "date",
+    "keywords": [
+      "current",
+      "date",
+      "time",
+      "clock"
+    ]
+  },
+  {
+    "title": "ping",
+    "description": "Ping a host four times",
+    "command": "ping -c 4 {{host}}",
+    "keywords": [
+      "ping",
+      "host",
+      "network",
+      "reachable",
+      "latency"
+    ]
+  },
+  {
+    "title": "traceroute",
+    "description": "Trace the route to a host",
+    "command": "traceroute {{host}}",
+    "keywords": [
+      "trace",
+      "route",
+      "network",
+      "host",
+      "hops"
+    ]
+  },
+  {
+    "title": "dig",
+    "description": "Look up the DNS records of a host",
+    "command": "dig {{host}}",
+    "keywords": [
+      "dns",
+      "lookup",
+      "host",
+      "resolve",
+      "dig"
+    ]
+  },
+  {
+    "title": "dig",
+    "description": "Reverse DNS lookup for an IP address",
+    "command": "dig -x {{host}}",
+    "keywords": [
+      "reverse",
+      "dns",
+      "ip",
+      "lookup",
+      "ptr"
+    ]
+  },
+  {
+    "title": "nc",
+    "description": "Check whether a port is open",
+    "command": "nc -zv {{host}} {{port}}",
+    "keywords": [
+      "check",
+      "port",
+      "open",
+      "host",
+      "netcat"
+    ]
+  },
+  {
+    "title": "tcpdump",
+    "description": "Monitor network traffic",
+    "command": "sudo tcpdump -i any -n",
+    "keywords": [
+      "monitor",
+      "network",
+      "traffic",
+      "packets",
+      "tcpdump"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Delete merged branches",
+    "command": "git branch --merged | grep -v '\\*' | xargs -r git branch -d",
+    "keywords": [
+      "delete",
+      "remove",
+      "merged",
+      "branches",
+      "cleanup"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Delete all local branches except the current one",
+    "command": "git branch | grep -v '\\*' | xargs -r git branch -d",
+    "keywords": [
+      "delete",
+      "remove",
+      "all",
+      "local",
+      "branches",
+      "cleanup",
+      "bulk"
+    ]
+  },
+  {
+    "title": "apt",
+    "description": "Install a package with apt",
+    "command": "sudo apt install {{package}}",
+    "keywords": [
+      "install",
+      "package",
+      "apt",
+      "debian",
+      "ubuntu"
+    ]
+  },
+  {
+    "title": "apt",
+    "description": "Update installed apt packages",
+    "command": "sudo apt update && sudo apt upgrade",
+    "keywords": [
+      "update",
+      "upgrade",
+      "packages",
+      "apt",
+      "system"
+    ]
+  },
+  {
+    "title": "printenv",
+    "description": "Show an environment variable",
+    "command": "printenv {{name}}",
+    "keywords": [
+      "environment",
+      "variable",
+      "env",
+      "show",
+      "value"
+    ]
+  },
+  {
+    "title": "cal",
+    "description": "Show the current month's calendar",
+    "command": "cal",
+    "keywords": [
+      "show",
+      "calendar",
+      "month",
+      "date"
+    ]
+  },
+  {
+    "title": "sleep",
+    "description": "Wait for a number of seconds",
+    "command": "sleep {{count}}",
+    "keywords": [
+      "wait",
+      "sleep",
+      "delay",
+      "seconds",
+      "timer"
+    ]
+  },
+  {
+    "title": "date",
+    "description": "Show the current time in ISO format",
+    "command": "date +'%Y-%m-%d %H:%M:%S'",
+    "keywords": [
+      "current",
+      "time",
+      "date",
+      "iso",
+      "timestamp"
+    ]
+  },
+  {
+    "title": "gs",
+    "description": "Compress a PDF file to reduce its size",
+    "command": "gs -sDEVICE=pdfwrite -dCompatibilityLevel=1.4 -dPDFSETTINGS=/ebook -dNOPAUSE -dQUIET -dBATCH -sOutputFile={{destination}} {{path}}",
+    "keywords": [
+      "compress",
+      "pdf",
+      "compression",
+      "compressor",
+      "reduce",
+      "size",
+      "shrink",
+      "optimize",
+      "ghostscript"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Find directories by name",
+    "command": "find {{path}} -type d -name '{{pattern}}'",
+    "keywords": [
+      "find",
+      "directory",
+      "folder",
+      "name",
+      "glob",
+      "search"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Find files by name ignoring case",
+    "command": "find {{path}} -type f -iname '{{pattern}}'",
+    "keywords": [
+      "find",
+      "files",
+      "name",
+      "case",
+      "insensitive",
+      "glob"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Find empty files",
+    "command": "find {{path}} -type f -empty",
+    "keywords": [
+      "find",
+      "empty",
+      "zero",
+      "files"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Count files in a directory",
+    "command": "find {{path}} -type f | wc -l",
+    "keywords": [
+      "count",
+      "files",
+      "directory",
+      "number",
+      "find"
+    ]
+  },
+  {
+    "title": "ls",
+    "description": "List all files with details and human-readable sizes",
+    "command": "ls -lah",
+    "keywords": [
+      "list",
+      "all",
+      "hidden",
+      "details",
+      "permissions",
+      "sizes",
+      "long"
+    ]
+  },
+  {
+    "title": "fuser",
+    "description": "Kill the process listening on a port",
+    "command": "fuser -k {{port}}/tcp",
+    "keywords": [
+      "kill",
+      "stop",
+      "process",
+      "port",
+      "fuser"
+    ]
+  },
+  {
+    "title": "chmod",
+    "description": "Make a file readable only by its owner",
+    "command": "chmod 600 {{path}}",
+    "keywords": [
+      "private",
+      "permissions",
+      "secret",
+      "key",
+      "chmod"
+    ]
+  },
+  {
+    "title": "chown",
+    "description": "Change the owner of a directory recursively",
+    "command": "sudo chown -R {{user}} {{path}}",
+    "keywords": [
+      "change",
+      "owner",
+      "user",
+      "directory",
+      "recursive",
+      "chown"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Find world-writable files",
+    "command": "find {{path}} -type f -perm -o+w",
+    "keywords": [
+      "find",
+      "world",
+      "writable",
+      "permissions",
+      "security"
+    ]
+  },
+  {
+    "title": "stat",
+    "description": "Show a file's size in bytes",
+    "command": "stat -c '%s %n' {{path}}",
+    "keywords": [
+      "size",
+      "bytes",
+      "file",
+      "stat"
+    ]
+  },
+  {
+    "title": "tar",
+    "description": "Create a tar.zst archive",
+    "command": "tar --zstd -cf {{destination}} {{path}}",
+    "keywords": [
+      "create",
+      "archive",
+      "compress",
+      "zst",
+      "tar"
+    ]
+  },
+  {
+    "title": "tar",
+    "description": "Extract a tar.zst archive",
+    "command": "tar --zstd -xf {{path}}",
+    "keywords": [
+      "extract",
+      "unpack",
+      "zst",
+      "tar",
+      "archive"
+    ]
+  },
+  {
+    "title": "zip",
+    "description": "Create a password-protected zip archive",
+    "command": "zip -er {{destination}} {{path}}",
+    "keywords": [
+      "password",
+      "encrypt",
+      "protected",
+      "zip",
+      "archive"
+    ]
+  },
+  {
+    "title": "split",
+    "description": "Split a large file into 100 MB parts",
+    "command": "split -b 100M {{path}} {{destination}}",
+    "keywords": [
+      "split",
+      "chunks",
+      "parts",
+      "large",
+      "file"
+    ]
+  },
+  {
+    "title": "cat",
+    "description": "Join file parts into one file",
+    "command": "cat {{path}}* > {{destination}}",
+    "keywords": [
+      "join",
+      "combine",
+      "merge",
+      "parts",
+      "file"
+    ]
+  },
+  {
+    "title": "zstd",
+    "description": "Compress a file with zstd using all CPU cores",
+    "command": "zstd -T0 {{path}}",
+    "keywords": [
+      "compress",
+      "zstd",
+      "file",
+      "fast"
+    ]
+  },
+  {
+    "title": "docker",
+    "description": "Remove all Docker containers",
+    "command": "docker rm -f $(docker ps -aq)",
+    "keywords": [
+      "remove",
+      "delete",
+      "all",
+      "containers",
+      "docker",
+      "force",
+      "bulk"
+    ]
+  },
+  {
+    "title": "docker",
+    "description": "Delete all Docker images",
+    "command": "docker rmi $(docker images -q)",
+    "keywords": [
+      "delete",
+      "remove",
+      "all",
+      "images",
+      "docker",
+      "bulk"
+    ]
+  },
+  {
+    "title": "systemctl",
+    "description": "Start a service",
+    "command": "sudo systemctl start {{service}}",
+    "keywords": [
+      "start",
+      "service",
+      "systemd"
+    ]
+  },
+  {
+    "title": "systemctl",
+    "description": "Stop a service",
+    "command": "sudo systemctl stop {{service}}",
+    "keywords": [
+      "stop",
+      "service",
+      "systemd"
+    ]
+  },
+  {
+    "title": "systemctl",
+    "description": "Start a service automatically at boot",
+    "command": "sudo systemctl enable {{service}}",
+    "keywords": [
+      "enable",
+      "service",
+      "boot",
+      "startup",
+      "systemd"
+    ]
+  },
+  {
+    "title": "systemctl",
+    "description": "Stop a service from starting at boot",
+    "command": "sudo systemctl disable {{service}}",
+    "keywords": [
+      "disable",
+      "service",
+      "boot",
+      "startup",
+      "systemd"
+    ]
+  },
+  {
+    "title": "systemctl",
+    "description": "Reload systemd unit files after editing",
+    "command": "sudo systemctl daemon-reload",
+    "keywords": [
+      "reload",
+      "systemd",
+      "units",
+      "service"
+    ]
+  },
+  {
+    "title": "smartctl",
+    "description": "Show SMART health and errors for a disk",
+    "command": "sudo smartctl -a /dev/{{device}}",
+    "keywords": [
+      "show",
+      "smart",
+      "health",
+      "errors",
+      "disk",
+      "drive"
+    ]
+  },
+  {
+    "title": "sudo",
+    "description": "List allowed sudo commands for the current user",
+    "command": "sudo -l",
+    "keywords": [
+      "list",
+      "sudo",
+      "privileges",
+      "permissions"
+    ]
+  },
+  {
+    "title": "usermod",
+    "description": "Add a user to a group",
+    "command": "sudo usermod -aG {{group}} {{user}}",
+    "keywords": [
+      "add",
+      "user",
+      "group",
+      "permissions"
+    ]
+  },
+  {
+    "title": "chsh",
+    "description": "Change your login shell",
+    "command": "chsh -s {{path/to/shell}}",
+    "keywords": [
+      "change",
+      "shell",
+      "login",
+      "chsh",
+      "bash",
+      "zsh",
+      "fish"
+    ]
+  },
+  {
+    "title": "userdel",
+    "description": "Delete a user and their home directory",
+    "command": "sudo userdel -r {{user}}",
+    "keywords": [
+      "delete",
+      "remove",
+      "user",
+      "account",
+      "home"
+    ]
+  },
+  {
+    "title": "last",
+    "description": "Show recent logins",
+    "command": "last -n 20",
+    "keywords": [
+      "show",
+      "recent",
+      "logins",
+      "users",
+      "sessions"
+    ]
+  },
+  {
+    "title": "nc",
+    "description": "Listen for a connection on a port with netcat",
+    "command": "nc -l {{port}}",
+    "keywords": [
+      "listen",
+      "listener",
+      "port",
+      "netcat",
+      "server",
+      "connection"
+    ]
+  },
+  {
+    "title": "rsync",
+    "description": "Mirror a directory and delete extra files at the destination",
+    "command": "rsync -av --delete {{path}}/ {{destination}}/",
+    "keywords": [
+      "mirror",
+      "sync",
+      "delete",
+      "extra",
+      "backup",
+      "directory"
+    ]
+  },
+  {
+    "title": "exiftool",
+    "description": "Remove all metadata from an image",
+    "command": "exiftool -all= -overwrite_original {{path}}",
+    "keywords": [
+      "remove",
+      "metadata",
+      "exif",
+      "privacy",
+      "image"
+    ]
+  },
+  {
+    "title": "exiftool",
+    "description": "Rename photos by the date they were taken",
+    "command": "exiftool '-filename<DateTimeOriginal' -d %Y-%m-%d_%H-%M-%S%%lc.%%e {{path}} -r -ext jpg",
+    "keywords": [
+      "rename",
+      "photos",
+      "date",
+      "taken",
+      "metadata",
+      "exif"
+    ]
+  },
+  {
+    "title": "pdftotext",
+    "description": "Extract text from a PDF",
+    "command": "pdftotext {{path}} -",
+    "keywords": [
+      "extract",
+      "text",
+      "pdf",
+      "convert"
+    ]
+  },
+  {
+    "title": "column",
+    "description": "Display a CSV file as an aligned table",
+    "command": "column -s, -t < {{path}}",
+    "keywords": [
+      "display",
+      "csv",
+      "table",
+      "columns",
+      "align"
+    ]
+  },
+  {
+    "title": "sed",
+    "description": "Add a prefix to every line",
+    "command": "sed 's/^/{{prefix}}/' {{path}}",
+    "keywords": [
+      "add",
+      "prefix",
+      "lines",
+      "file",
+      "sed"
+    ]
+  },
+  {
+    "title": "sed",
+    "description": "Add a suffix to every line",
+    "command": "sed 's/$/{{suffix}}/' {{path}}",
+    "keywords": [
+      "add",
+      "suffix",
+      "lines",
+      "file",
+      "sed"
+    ]
+  },
+  {
+    "title": "sed",
+    "description": "Remove trailing whitespace from a file",
+    "command": "sed -i 's/[[:space:]]*$//' {{path}}",
+    "keywords": [
+      "remove",
+      "trailing",
+      "whitespace",
+      "file",
+      "sed"
+    ]
+  },
+  {
+    "title": "history",
+    "description": "Search your shell command history",
+    "command": "history | grep {{pattern}}",
+    "keywords": [
+      "search",
+      "history",
+      "commands",
+      "shell",
+      "grep"
+    ]
+  },
+  {
+    "title": "time",
+    "description": "Measure how long a command takes",
+    "command": "time {{command}}",
+    "keywords": [
+      "measure",
+      "time",
+      "how",
+      "long",
+      "takes",
+      "duration",
+      "benchmark",
+      "command"
+    ]
+  },
+  {
+    "title": "date",
+    "description": "Convert a Unix timestamp to a readable date",
+    "command": "date -d @{{count}}",
+    "keywords": [
+      "convert",
+      "unix",
+      "timestamp",
+      "epoch",
+      "date"
+    ]
+  },
+  {
+    "title": "shuf",
+    "description": "Generate a random number",
+    "command": "shuf -i 1-100 -n 1",
+    "keywords": [
+      "generate",
+      "random",
+      "number",
+      "dice"
+    ]
+  },
+  {
+    "title": "shuf",
+    "description": "Flip a coin",
+    "command": "shuf -e heads tails -n 1",
+    "keywords": [
+      "flip",
+      "coin",
+      "random",
+      "heads",
+      "tails"
+    ]
+  },
+  {
+    "title": "file",
+    "description": "Identify the type of a file",
+    "command": "file {{path}}",
+    "keywords": [
+      "type",
+      "file",
+      "format",
+      "binary",
+      "text",
+      "identify",
+      "inspect"
+    ]
+  },
+  {
+    "title": "file",
+    "description": "Show the MIME type of a file",
+    "command": "file --mime-type {{path}}",
+    "keywords": [
+      "mime",
+      "type",
+      "content",
+      "file",
+      "identify"
+    ]
+  },
+  {
+    "title": "file",
+    "description": "Show the character encoding of a file",
+    "command": "file -i {{path}}",
+    "keywords": [
+      "encoding",
+      "charset",
+      "file",
+      "text",
+      "mime"
+    ]
+  },
+  {
+    "title": "realpath",
+    "description": "Print the absolute path of a file",
+    "command": "realpath {{path}}",
+    "keywords": [
+      "absolute",
+      "path",
+      "canonical",
+      "resolve",
+      "full"
+    ]
+  },
+  {
+    "title": "basename",
+    "description": "Print a filename without its directory",
+    "command": "basename {{path}}",
+    "keywords": [
+      "filename",
+      "basename",
+      "strip",
+      "directory",
+      "base"
+    ]
+  },
+  {
+    "title": "dirname",
+    "description": "Print the directory part of a path",
+    "command": "dirname {{path}}",
+    "keywords": [
+      "directory",
+      "path",
+      "parent",
+      "dirname"
+    ]
+  },
+  {
+    "title": "mktemp",
+    "description": "Create a temporary file",
+    "command": "mktemp",
+    "keywords": [
+      "create",
+      "temporary",
+      "temp",
+      "file",
+      "scratch"
+    ]
+  },
+  {
+    "title": "mktemp",
+    "description": "Create a temporary directory",
+    "command": "mktemp -d",
+    "keywords": [
+      "create",
+      "temporary",
+      "temp",
+      "directory",
+      "folder",
+      "scratch"
+    ]
+  },
+  {
+    "title": "ls",
+    "description": "List files sorted by modification time",
+    "command": "ls -lt {{path}}",
+    "keywords": [
+      "list",
+      "files",
+      "newest",
+      "recent",
+      "modified",
+      "time",
+      "sort"
+    ]
+  },
+  {
+    "title": "ls",
+    "description": "List files sorted by size",
+    "command": "ls -lS {{path}}",
+    "keywords": [
+      "list",
+      "files",
+      "largest",
+      "size",
+      "sort"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Find the most recently modified file",
+    "command": "find {{path}} -type f -printf '%T@ %p\\n' | sort -nr | head -n 1",
+    "keywords": [
+      "newest",
+      "latest",
+      "recent",
+      "modified",
+      "file"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Find files accessed in the last N days",
+    "command": "find {{path}} -type f -atime -{{days}}",
+    "keywords": [
+      "accessed",
+      "read",
+      "used",
+      "recent",
+      "days"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Find files newer than a reference file",
+    "command": "find {{path}} -type f -newer {{reference}}",
+    "keywords": [
+      "newer",
+      "than",
+      "reference",
+      "changed",
+      "modified"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Find JPG and PNG images",
+    "command": "find {{path}} -type f \\( -name '*.jpg' -o -name '*.png' \\)",
+    "keywords": [
+      "find",
+      "images",
+      "photos",
+      "pictures",
+      "jpg",
+      "png"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Find files owned by a user",
+    "command": "find {{path}} -user {{user}}",
+    "keywords": [
+      "owned",
+      "owner",
+      "user",
+      "files",
+      "find"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Find files belonging to a group",
+    "command": "find {{path}} -group {{group}}",
+    "keywords": [
+      "group",
+      "owned",
+      "files",
+      "find"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Find setuid files",
+    "command": "find {{path}} -type f -perm -4000",
+    "keywords": [
+      "setuid",
+      "suid",
+      "permissions",
+      "security",
+      "files"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Find files without an extension",
+    "command": "find {{path}} -type f ! -name '*.*'",
+    "keywords": [
+      "no",
+      "extension",
+      "suffix",
+      "files",
+      "find"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Find hard-linked files",
+    "command": "find {{path}} -type f -links +1",
+    "keywords": [
+      "hard",
+      "links",
+      "linked",
+      "inode",
+      "files",
+      "find"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Count files by extension",
+    "command": "find {{path}} -type f | sed 's/.*\\.//' | sort | uniq -c | sort -nr",
+    "keywords": [
+      "count",
+      "files",
+      "extension",
+      "types",
+      "summary"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Find filenames containing spaces",
+    "command": "find {{path}} -type f -name '* *'",
+    "keywords": [
+      "spaces",
+      "whitespace",
+      "filenames",
+      "files",
+      "find"
+    ]
+  },
+  {
+    "title": "du",
+    "description": "Show the largest files and folders in a directory",
+    "command": "du -ah {{path}} | sort -hr | head -n 20",
+    "keywords": [
+      "largest",
+      "files",
+      "folders",
+      "directory",
+      "size",
+      "disk",
+      "usage"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Count files in each subdirectory",
+    "command": "find {{path}} -type f | sed 's|/[^/]*$||' | sort | uniq -c | sort -nr",
+    "keywords": [
+      "count",
+      "files",
+      "subdirectory",
+      "per",
+      "folder"
+    ]
+  },
+  {
+    "title": "df",
+    "description": "Show free space per mounted filesystem",
+    "command": "df -hT",
+    "keywords": [
+      "disk",
+      "space",
+      "free",
+      "usage",
+      "filesystem",
+      "mounts"
+    ]
+  },
+  {
+    "title": "locate",
+    "description": "Find a file by name using the locate database",
+    "command": "locate {{pattern}}",
+    "keywords": [
+      "find",
+      "locate",
+      "file",
+      "name",
+      "database",
+      "search"
+    ]
+  },
+  {
+    "title": "rg",
+    "description": "Search text case-insensitively",
+    "command": "rg -i {{pattern}} {{path}}",
+    "keywords": [
+      "search",
+      "text",
+      "case",
+      "insensitive",
+      "ripgrep"
+    ]
+  },
+  {
+    "title": "rg",
+    "description": "List files containing a pattern",
+    "command": "rg -l {{pattern}} {{path}}",
+    "keywords": [
+      "list",
+      "files",
+      "containing",
+      "matching",
+      "pattern",
+      "ripgrep"
+    ]
+  },
+  {
+    "title": "rg",
+    "description": "Search only Python files",
+    "command": "rg -t py {{pattern}} {{path}}",
+    "keywords": [
+      "search",
+      "python",
+      "files",
+      "ripgrep",
+      "type"
+    ]
+  },
+  {
+    "title": "rg",
+    "description": "Show context around matches",
+    "command": "rg -C 2 {{pattern}} {{path}}",
+    "keywords": [
+      "search",
+      "context",
+      "around",
+      "matches",
+      "lines",
+      "ripgrep"
+    ]
+  },
+  {
+    "title": "grep",
+    "description": "Search for a fixed string",
+    "command": "grep -rn -F -- {{pattern}} {{path}}",
+    "keywords": [
+      "search",
+      "fixed",
+      "literal",
+      "string",
+      "grep"
+    ]
+  },
+  {
+    "title": "grep",
+    "description": "Exclude a directory from a recursive search",
+    "command": "grep -rn --exclude-dir={{name}} -- {{pattern}} {{path}}",
+    "keywords": [
+      "exclude",
+      "skip",
+      "directory",
+      "recursive",
+      "search",
+      "grep"
+    ]
+  },
+  {
+    "title": "grep",
+    "description": "Show lines that do not match",
+    "command": "grep -v -- {{pattern}} {{path}}",
+    "keywords": [
+      "invert",
+      "not",
+      "matching",
+      "exclude",
+      "lines",
+      "grep"
+    ]
+  },
+  {
+    "title": "grep",
+    "description": "Match a whole word",
+    "command": "grep -rnw -- {{pattern}} {{path}}",
+    "keywords": [
+      "whole",
+      "word",
+      "exact",
+      "match",
+      "grep"
+    ]
+  },
+  {
+    "title": "grep",
+    "description": "Search case-insensitively",
+    "command": "grep -rni -- {{pattern}} {{path}}",
+    "keywords": [
+      "search",
+      "case",
+      "insensitive",
+      "recursive",
+      "grep"
+    ]
+  },
+  {
+    "title": "strings",
+    "description": "Find text inside a binary file",
+    "command": "strings {{path}} | grep {{pattern}}",
+    "keywords": [
+      "strings",
+      "binary",
+      "text",
+      "extract",
+      "search"
+    ]
+  },
+  {
+    "title": "xxd",
+    "description": "Show a hex dump of a file",
+    "command": "xxd {{path}}",
+    "keywords": [
+      "hex",
+      "dump",
+      "binary",
+      "bytes",
+      "view"
+    ]
+  },
+  {
+    "title": "xxd",
+    "description": "Convert a file to a hex string",
+    "command": "xxd -p {{path}}",
+    "keywords": [
+      "hex",
+      "encode",
+      "file",
+      "bytes"
+    ]
+  },
+  {
+    "title": "xxd",
+    "description": "Convert hex back to binary",
+    "command": "xxd -r -p {{path}} {{destination}}",
+    "keywords": [
+      "hex",
+      "decode",
+      "binary",
+      "restore"
+    ]
+  },
+  {
+    "title": "lsof",
+    "description": "List files opened by a process",
+    "command": "lsof -p {{count}}",
+    "keywords": [
+      "open",
+      "files",
+      "process",
+      "pid",
+      "handles",
+      "lsof"
+    ]
+  },
+  {
+    "title": "lsof",
+    "description": "Find deleted files still held open",
+    "command": "sudo lsof +L1",
+    "keywords": [
+      "deleted",
+      "open",
+      "files",
+      "disk",
+      "space",
+      "lsof"
+    ]
+  },
+  {
+    "title": "inotifywait",
+    "description": "Watch a directory for changes",
+    "command": "inotifywait -m {{path}}",
+    "keywords": [
+      "watch",
+      "directory",
+      "changes",
+      "monitor",
+      "files"
+    ]
+  },
+  {
+    "title": "ncdu",
+    "description": "Browse disk usage interactively",
+    "command": "ncdu {{path}}",
+    "keywords": [
+      "disk",
+      "usage",
+      "interactive",
+      "browse",
+      "sizes"
+    ]
+  },
+  {
+    "title": "cat",
+    "description": "Show a file with line numbers",
+    "command": "cat -n {{path}}",
+    "keywords": [
+      "show",
+      "file",
+      "line",
+      "numbers",
+      "number"
+    ]
+  },
+  {
+    "title": "nl",
+    "description": "Number the non-empty lines of a file",
+    "command": "nl -ba {{path}}",
+    "keywords": [
+      "number",
+      "lines",
+      "non-empty",
+      "file",
+      "numbering"
+    ]
+  },
+  {
+    "title": "tac",
+    "description": "Reverse the order of lines",
+    "command": "tac {{path}}",
+    "keywords": [
+      "reverse",
+      "lines",
+      "order",
+      "file",
+      "last",
+      "first"
+    ]
+  },
+  {
+    "title": "rev",
+    "description": "Reverse the characters on each line",
+    "command": "rev {{path}}",
+    "keywords": [
+      "reverse",
+      "characters",
+      "line",
+      "text"
+    ]
+  },
+  {
+    "title": "sed",
+    "description": "Print a specific line",
+    "command": "sed -n '{{count}}p' {{path}}",
+    "keywords": [
+      "print",
+      "specific",
+      "line",
+      "number",
+      "file"
+    ]
+  },
+  {
+    "title": "sed",
+    "description": "Print a range of lines",
+    "command": "sed -n '{{start}},{{end}}p' {{path}}",
+    "keywords": [
+      "print",
+      "range",
+      "lines",
+      "extract",
+      "section"
+    ]
+  },
+  {
+    "title": "sed",
+    "description": "Delete a specific line",
+    "command": "sed -i '{{count}}d' {{path}}",
+    "keywords": [
+      "delete",
+      "remove",
+      "specific",
+      "line",
+      "number",
+      "file"
+    ]
+  },
+  {
+    "title": "sed",
+    "description": "Delete lines matching a pattern",
+    "command": "sed -i '/{{pattern}}/d' {{path}}",
+    "keywords": [
+      "delete",
+      "remove",
+      "lines",
+      "matching",
+      "pattern"
+    ]
+  },
+  {
+    "title": "sed",
+    "description": "Comment out lines matching a pattern",
+    "command": "sed -i '/{{pattern}}/s/^/#/' {{path}}",
+    "keywords": [
+      "comment",
+      "out",
+      "lines",
+      "pattern",
+      "disable"
+    ]
+  },
+  {
+    "title": "sed",
+    "description": "Uncomment lines matching a pattern",
+    "command": "sed -i '/{{pattern}}/s/^#//' {{path}}",
+    "keywords": [
+      "uncomment",
+      "lines",
+      "pattern",
+      "enable",
+      "remove",
+      "hash"
+    ]
+  },
+  {
+    "title": "sed",
+    "description": "Insert a line before a match",
+    "command": "sed -i '/{{pattern}}/i {{text}}' {{path}}",
+    "keywords": [
+      "insert",
+      "line",
+      "before",
+      "match",
+      "add"
+    ]
+  },
+  {
+    "title": "sed",
+    "description": "Append a line after a match",
+    "command": "sed -i '/{{pattern}}/a {{text}}' {{path}}",
+    "keywords": [
+      "append",
+      "line",
+      "after",
+      "match",
+      "add"
+    ]
+  },
+  {
+    "title": "uniq",
+    "description": "Remove adjacent duplicate lines",
+    "command": "uniq {{path}}",
+    "keywords": [
+      "remove",
+      "duplicate",
+      "adjacent",
+      "lines",
+      "unique"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Remove duplicate lines preserving order",
+    "command": "awk '!seen[$0]++' {{path}}",
+    "keywords": [
+      "remove",
+      "duplicate",
+      "lines",
+      "unique",
+      "preserve",
+      "order"
+    ]
+  },
+  {
+    "title": "cat",
+    "description": "Squeeze repeated blank lines",
+    "command": "cat -s {{path}}",
+    "keywords": [
+      "squeeze",
+      "collapse",
+      "blank",
+      "empty",
+      "lines"
+    ]
+  },
+  {
+    "title": "sed",
+    "description": "Convert Windows line endings to Unix",
+    "command": "sed -i 's/\\r$//' {{path}}",
+    "keywords": [
+      "convert",
+      "crlf",
+      "lf",
+      "windows",
+      "line",
+      "endings",
+      "dos"
+    ]
+  },
+  {
+    "title": "sed",
+    "description": "Convert Unix line endings to Windows",
+    "command": "sed -i 's/$/\\r/' {{path}}",
+    "keywords": [
+      "convert",
+      "lf",
+      "crlf",
+      "windows",
+      "line",
+      "endings",
+      "dos"
+    ]
+  },
+  {
+    "title": "sed",
+    "description": "Remove ANSI color codes from a file",
+    "command": "sed -r 's/\\x1B\\[[0-9;]*[mK]//g' {{path}}",
+    "keywords": [
+      "remove",
+      "ansi",
+      "color",
+      "escape",
+      "codes",
+      "strip"
+    ]
+  },
+  {
+    "title": "sed",
+    "description": "Strip HTML tags from a file",
+    "command": "sed 's/<[^>]*>//g' {{path}}",
+    "keywords": [
+      "strip",
+      "remove",
+      "html",
+      "tags",
+      "text"
+    ]
+  },
+  {
+    "title": "tr",
+    "description": "Convert text to uppercase",
+    "command": "tr '[:lower:]' '[:upper:]' < {{path}}",
+    "keywords": [
+      "uppercase",
+      "upper",
+      "case",
+      "convert",
+      "text"
+    ]
+  },
+  {
+    "title": "tr",
+    "description": "Convert text to lowercase",
+    "command": "tr '[:upper:]' '[:lower:]' < {{path}}",
+    "keywords": [
+      "lowercase",
+      "lower",
+      "case",
+      "convert",
+      "text"
+    ]
+  },
+  {
+    "title": "wc",
+    "description": "Count words in a file",
+    "command": "wc -w {{path}}",
+    "keywords": [
+      "count",
+      "words",
+      "file",
+      "length"
+    ]
+  },
+  {
+    "title": "wc",
+    "description": "Count characters in a file",
+    "command": "wc -m {{path}}",
+    "keywords": [
+      "count",
+      "characters",
+      "file",
+      "length"
+    ]
+  },
+  {
+    "title": "wc",
+    "description": "Count bytes in a file",
+    "command": "wc -c {{path}}",
+    "keywords": [
+      "count",
+      "bytes",
+      "file",
+      "size",
+      "length"
+    ]
+  },
+  {
+    "title": "grep",
+    "description": "Count whole-word occurrences in a file",
+    "command": "grep -ow -- {{pattern}} {{path}} | wc -l",
+    "keywords": [
+      "count",
+      "occurrences",
+      "whole",
+      "word",
+      "matches"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Print the most frequent words",
+    "command": "tr -cs '[:alnum:]' '\\n' < {{path}} | tr '[:upper:]' '[:lower:]' | sort | uniq -c | sort -nr | head -n 20",
+    "keywords": [
+      "word",
+      "frequency",
+      "frequent",
+      "words",
+      "count",
+      "text"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Print the longest line of a file",
+    "command": "awk '{ if (length > max) { max = length; line = $0 } } END { print line }' {{path}}",
+    "keywords": [
+      "longest",
+      "line",
+      "file",
+      "text",
+      "length"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Sort lines by length",
+    "command": "awk '{ print length, $0 }' {{path}} | sort -nr",
+    "keywords": [
+      "sort",
+      "lines",
+      "length",
+      "longest",
+      "first"
+    ]
+  },
+  {
+    "title": "fold",
+    "description": "Wrap long lines at 80 characters",
+    "command": "fold -s -w 80 {{path}}",
+    "keywords": [
+      "wrap",
+      "long",
+      "lines",
+      "width",
+      "text"
+    ]
+  },
+  {
+    "title": "fmt",
+    "description": "Reflow text to 80 columns",
+    "command": "fmt -w 80 {{path}}",
+    "keywords": [
+      "reflow",
+      "wrap",
+      "format",
+      "text",
+      "columns"
+    ]
+  },
+  {
+    "title": "split",
+    "description": "Split a file into chunks of N lines",
+    "command": "split -l {{count}} {{path}} {{destination}}",
+    "keywords": [
+      "split",
+      "chunks",
+      "lines",
+      "parts",
+      "file"
+    ]
+  },
+  {
+    "title": "paste",
+    "description": "Merge two files side by side",
+    "command": "paste {{path}} {{destination}}",
+    "keywords": [
+      "merge",
+      "join",
+      "files",
+      "side",
+      "by",
+      "columns",
+      "paste"
+    ]
+  },
+  {
+    "title": "paste",
+    "description": "Merge two files as comma-separated columns",
+    "command": "paste -d, {{path}} {{destination}}",
+    "keywords": [
+      "merge",
+      "join",
+      "files",
+      "csv",
+      "columns",
+      "paste"
+    ]
+  },
+  {
+    "title": "sort",
+    "description": "Sort a file by the second column",
+    "command": "sort -k2 {{path}}",
+    "keywords": [
+      "sort",
+      "column",
+      "field",
+      "file"
+    ]
+  },
+  {
+    "title": "sort",
+    "description": "Sort a file by a numeric column in reverse",
+    "command": "sort -k2 -nr {{path}}",
+    "keywords": [
+      "sort",
+      "numeric",
+      "column",
+      "reverse",
+      "descending"
+    ]
+  },
+  {
+    "title": "sort",
+    "description": "Sort a file case-insensitively",
+    "command": "sort -f {{path}}",
+    "keywords": [
+      "sort",
+      "case",
+      "insensitive",
+      "alphabetical",
+      "ignore"
+    ]
+  },
+  {
+    "title": "sort",
+    "description": "Sort version numbers naturally",
+    "command": "sort -V {{path}}",
+    "keywords": [
+      "sort",
+      "version",
+      "numbers",
+      "natural"
+    ]
+  },
+  {
+    "title": "sort",
+    "description": "Sort human-readable sizes",
+    "command": "sort -h {{path}}",
+    "keywords": [
+      "sort",
+      "sizes",
+      "human",
+      "readable",
+      "numeric"
+    ]
+  },
+  {
+    "title": "shuf",
+    "description": "Shuffle the lines of a file",
+    "command": "shuf {{path}}",
+    "keywords": [
+      "shuffle",
+      "randomize",
+      "lines",
+      "order",
+      "file"
+    ]
+  },
+  {
+    "title": "shuf",
+    "description": "Pick a random line from a file",
+    "command": "shuf -n 1 {{path}}",
+    "keywords": [
+      "random",
+      "line",
+      "pick",
+      "file",
+      "choose"
+    ]
+  },
+  {
+    "title": "shuf",
+    "description": "Pick N random lines from a file",
+    "command": "shuf -n {{count}} {{path}}",
+    "keywords": [
+      "random",
+      "lines",
+      "sample",
+      "pick",
+      "count"
+    ]
+  },
+  {
+    "title": "tail",
+    "description": "Skip the first N lines of a file",
+    "command": "tail -n +{{count}} {{path}}",
+    "keywords": [
+      "skip",
+      "first",
+      "lines",
+      "remove",
+      "header",
+      "tail"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Print the second column of a file",
+    "command": "awk '{print $2}' {{path}}",
+    "keywords": [
+      "print",
+      "second",
+      "column",
+      "field",
+      "awk"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Sum a numeric column",
+    "command": "awk '{s+=$1} END {print s}' {{path}}",
+    "keywords": [
+      "sum",
+      "numeric",
+      "column",
+      "total",
+      "add"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Average a numeric column",
+    "command": "awk '{s+=$1} END {print s/NR}' {{path}}",
+    "keywords": [
+      "average",
+      "mean",
+      "numeric",
+      "column",
+      "numbers"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Find the maximum value in a column",
+    "command": "awk 'NR==1 || $1>max {max=$1} END {print max}' {{path}}",
+    "keywords": [
+      "maximum",
+      "max",
+      "largest",
+      "value",
+      "column",
+      "number"
+    ]
+  },
+  {
+    "title": "cut",
+    "description": "Count occurrences of a CSV column value",
+    "command": "cut -d, -f2 {{path}} | sort | uniq -c | sort -nr",
+    "keywords": [
+      "count",
+      "occurrences",
+      "csv",
+      "column",
+      "values",
+      "frequency"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Sum the size of all files",
+    "command": "find {{path}} -type f -printf '%s\\n' | awk '{s+=$1} END {print s}'",
+    "keywords": [
+      "sum",
+      "total",
+      "size",
+      "files",
+      "bytes"
+    ]
+  },
+  {
+    "title": "numfmt",
+    "description": "Convert bytes to human-readable units",
+    "command": "numfmt --to=iec {{count}}",
+    "keywords": [
+      "convert",
+      "bytes",
+      "human",
+      "readable",
+      "size",
+      "units"
+    ]
+  },
+  {
+    "title": "numfmt",
+    "description": "Convert human-readable sizes to bytes",
+    "command": "numfmt --from=iec {{size}}",
+    "keywords": [
+      "convert",
+      "human",
+      "readable",
+      "size",
+      "bytes"
+    ]
+  },
+  {
+    "title": "column",
+    "description": "Align whitespace-separated text into columns",
+    "command": "column -t {{path}}",
+    "keywords": [
+      "align",
+      "columns",
+      "table",
+      "whitespace",
+      "format"
+    ]
+  },
+  {
+    "title": "cut",
+    "description": "Extract the first field from a colon-separated file",
+    "command": "cut -d: -f1 {{path}}",
+    "keywords": [
+      "extract",
+      "field",
+      "colon",
+      "separated",
+      "passwd",
+      "cut"
+    ]
+  },
+  {
+    "title": "tr",
+    "description": "Delete carriage returns from a file",
+    "command": "tr -d '\\r' < {{path}} > {{destination}}",
+    "keywords": [
+      "delete",
+      "carriage",
+      "returns",
+      "crlf",
+      "dos",
+      "convert"
+    ]
+  },
+  {
+    "title": "iconv",
+    "description": "Convert a Latin-1 file to UTF-8",
+    "command": "iconv -f ISO-8859-1 -t UTF-8 {{path}} > {{destination}}",
+    "keywords": [
+      "convert",
+      "encoding",
+      "latin1",
+      "utf8",
+      "charset"
+    ]
+  },
+  {
+    "title": "tar",
+    "description": "Create a tar.bz2 archive",
+    "command": "tar cjf {{destination}} {{path}}",
+    "keywords": [
+      "create",
+      "archive",
+      "compress",
+      "tar",
+      "bzip2",
+      "bz2"
+    ]
+  },
+  {
+    "title": "tar",
+    "description": "Extract a tar.bz2 archive",
+    "command": "tar xjf {{path}}",
+    "keywords": [
+      "extract",
+      "unpack",
+      "tar",
+      "bzip2",
+      "bz2"
+    ]
+  },
+  {
+    "title": "tar",
+    "description": "Create a tar.xz archive",
+    "command": "tar cJf {{destination}} {{path}}",
+    "keywords": [
+      "create",
+      "archive",
+      "compress",
+      "tar",
+      "xz"
+    ]
+  },
+  {
+    "title": "tar",
+    "description": "Extract a tar.xz archive",
+    "command": "tar xJf {{path}}",
+    "keywords": [
+      "extract",
+      "unpack",
+      "tar",
+      "xz"
+    ]
+  },
+  {
+    "title": "tar",
+    "description": "Create an archive excluding a pattern",
+    "command": "tar czf {{destination}} --exclude='{{pattern}}' {{path}}",
+    "keywords": [
+      "create",
+      "archive",
+      "exclude",
+      "skip",
+      "pattern",
+      "tar"
+    ]
+  },
+  {
+    "title": "unzip",
+    "description": "List the contents of a zip archive",
+    "command": "unzip -l {{path}}",
+    "keywords": [
+      "list",
+      "contents",
+      "zip",
+      "archive",
+      "inspect"
+    ]
+  },
+  {
+    "title": "zip",
+    "description": "Create a zip archive excluding a pattern",
+    "command": "zip -r {{destination}} {{path}} -x '{{pattern}}'",
+    "keywords": [
+      "create",
+      "zip",
+      "exclude",
+      "skip",
+      "pattern",
+      "archive"
+    ]
+  },
+  {
+    "title": "bzip2",
+    "description": "Compress a file with bzip2",
+    "command": "bzip2 {{path}}",
+    "keywords": [
+      "compress",
+      "bzip2",
+      "bz2",
+      "file"
+    ]
+  },
+  {
+    "title": "bunzip2",
+    "description": "Decompress a bzip2 file",
+    "command": "bunzip2 {{path}}",
+    "keywords": [
+      "decompress",
+      "extract",
+      "bzip2",
+      "bz2"
+    ]
+  },
+  {
+    "title": "xz",
+    "description": "Compress a file with xz",
+    "command": "xz -9 {{path}}",
+    "keywords": [
+      "compress",
+      "xz",
+      "high",
+      "ratio",
+      "file"
+    ]
+  },
+  {
+    "title": "unxz",
+    "description": "Decompress an xz file",
+    "command": "unxz {{path}}",
+    "keywords": [
+      "decompress",
+      "extract",
+      "xz"
+    ]
+  },
+  {
+    "title": "lz4",
+    "description": "Compress a file with lz4",
+    "command": "lz4 {{path}}",
+    "keywords": [
+      "compress",
+      "lz4",
+      "fast",
+      "file"
+    ]
+  },
+  {
+    "title": "unlz4",
+    "description": "Decompress an lz4 file",
+    "command": "unlz4 {{path}}",
+    "keywords": [
+      "decompress",
+      "extract",
+      "lz4"
+    ]
+  },
+  {
+    "title": "gzip",
+    "description": "Test a gzip file for errors",
+    "command": "gzip -t {{path}}",
+    "keywords": [
+      "test",
+      "verify",
+      "check",
+      "gzip",
+      "archive",
+      "integrity"
+    ]
+  },
+  {
+    "title": "unzip",
+    "description": "Test a zip archive for errors",
+    "command": "unzip -t {{path}}",
+    "keywords": [
+      "test",
+      "verify",
+      "check",
+      "zip",
+      "archive",
+      "integrity"
+    ]
+  },
+  {
+    "title": "unrar",
+    "description": "Extract a RAR archive",
+    "command": "unrar x {{path}}",
+    "keywords": [
+      "extract",
+      "unpack",
+      "rar",
+      "archive"
+    ]
+  },
+  {
+    "title": "tar",
+    "description": "Extract an archive to standard output",
+    "command": "tar xf {{path}} -O",
+    "keywords": [
+      "extract",
+      "archive",
+      "stdout",
+      "single",
+      "file",
+      "tar"
+    ]
+  },
+  {
+    "title": "pdfunite",
+    "description": "Merge two PDFs into one",
+    "command": "pdfunite {{path}} {{path2}} {{destination}}",
+    "keywords": [
+      "merge",
+      "combine",
+      "join",
+      "pdf",
+      "files"
+    ]
+  },
+  {
+    "title": "pdfseparate",
+    "description": "Split a PDF into one file per page",
+    "command": "pdfseparate {{path}} {{destination}}-%d.pdf",
+    "keywords": [
+      "split",
+      "pdf",
+      "pages",
+      "separate"
+    ]
+  },
+  {
+    "title": "pdfinfo",
+    "description": "Show the number of pages in a PDF",
+    "command": "pdfinfo {{path}} | grep Pages",
+    "keywords": [
+      "count",
+      "pages",
+      "pdf",
+      "page"
+    ]
+  },
+  {
+    "title": "pdfinfo",
+    "description": "Show PDF metadata",
+    "command": "pdfinfo {{path}}",
+    "keywords": [
+      "pdf",
+      "metadata",
+      "info",
+      "title",
+      "author",
+      "pages"
+    ]
+  },
+  {
+    "title": "pdftoppm",
+    "description": "Convert a PDF to PNG images",
+    "command": "pdftoppm -png -r 150 {{path}} {{destination}}",
+    "keywords": [
+      "convert",
+      "pdf",
+      "png",
+      "images",
+      "pages",
+      "render"
+    ]
+  },
+  {
+    "title": "pdftoppm",
+    "description": "Render the first page of a PDF as an image",
+    "command": "pdftoppm -f 1 -l 1 -png -r 100 {{path}} {{destination}}",
+    "keywords": [
+      "pdf",
+      "first",
+      "page",
+      "thumbnail",
+      "image",
+      "preview"
+    ]
+  },
+  {
+    "title": "img2pdf",
+    "description": "Combine JPG images into a PDF.",
+    "command": "img2pdf {{path}}/*.jpg -o {{destination}}",
+    "keywords": [
+      "combine",
+      "images",
+      "pdf",
+      "create",
+      "jpg"
+    ]
+  },
+  {
+    "title": "ocrmypdf",
+    "description": "Add a searchable text layer to a PDF",
+    "command": "ocrmypdf {{path}} {{destination}}",
+    "keywords": [
+      "ocr",
+      "pdf",
+      "searchable",
+      "text",
+      "layer",
+      "scan"
+    ]
+  },
+  {
+    "title": "tesseract",
+    "description": "Extract text from an image with OCR",
+    "command": "tesseract {{path}} stdout",
+    "keywords": [
+      "ocr",
+      "extract",
+      "text",
+      "image",
+      "tesseract"
+    ]
+  },
+  {
+    "title": "pdfimages",
+    "description": "Extract images from a PDF",
+    "command": "pdfimages -png {{path}} {{destination}}",
+    "keywords": [
+      "extract",
+      "images",
+      "pdf",
+      "pdfimages"
+    ]
+  },
+  {
+    "title": "pdftotext",
+    "description": "Extract PDF text while preserving layout",
+    "command": "pdftotext -layout {{path}} -",
+    "keywords": [
+      "extract",
+      "text",
+      "pdf",
+      "layout",
+      "preserve"
+    ]
+  },
+  {
+    "title": "pdftotext",
+    "description": "Search for text in a PDF",
+    "command": "pdftotext {{path}} - | grep -i {{pattern}}",
+    "keywords": [
+      "search",
+      "text",
+      "pdf",
+      "find",
+      "grep"
+    ]
+  },
+  {
+    "title": "libreoffice",
+    "description": "Convert a document to PDF",
+    "command": "libreoffice --headless --convert-to pdf {{path}}",
+    "keywords": [
+      "convert",
+      "document",
+      "pdf",
+      "word",
+      "docx",
+      "libreoffice"
+    ]
+  },
+  {
+    "title": "identify",
+    "description": "Show image dimensions",
+    "command": "identify -format '%wx%h\\n' {{path}}",
+    "keywords": [
+      "image",
+      "dimensions",
+      "width",
+      "height",
+      "size",
+      "identify"
+    ]
+  },
+  {
+    "title": "identify",
+    "description": "Show detailed image metadata",
+    "command": "identify -verbose {{path}}",
+    "keywords": [
+      "image",
+      "metadata",
+      "details",
+      "exif",
+      "identify"
+    ]
+  },
+  {
+    "title": "exiftool",
+    "description": "Show when a photo was taken",
+    "command": "exiftool -DateTimeOriginal {{path}}",
+    "keywords": [
+      "photo",
+      "date",
+      "taken",
+      "exif",
+      "metadata"
+    ]
+  },
+  {
+    "title": "exiftool",
+    "description": "Copy metadata from one image to another",
+    "command": "exiftool -TagsFromFile {{path}} -all:all {{destination}}",
+    "keywords": [
+      "copy",
+      "metadata",
+      "exif",
+      "image",
+      "tags"
+    ]
+  },
+  {
+    "title": "ffmpeg",
+    "description": "Detect silent sections in an audio file",
+    "command": "ffmpeg -i {{path}} -af silencedetect=noise=-30dB:d=2 -f null - 2>&1 | grep silence",
+    "keywords": [
+      "detect",
+      "find",
+      "silence",
+      "quiet",
+      "audio",
+      "sections"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Find the largest files in the repository",
+    "command": "git ls-tree -r -l HEAD | sort -k4 -n | tail -n 20",
+    "keywords": [
+      "largest",
+      "files",
+      "repository",
+      "repo",
+      "size",
+      "git"
+    ]
+  },
+  {
+    "title": "pstree",
+    "description": "Show the process tree",
+    "command": "pstree -p",
+    "keywords": [
+      "process",
+      "tree",
+      "parent",
+      "child",
+      "pids"
+    ]
+  },
+  {
+    "title": "ps",
+    "description": "Show full command lines for all processes",
+    "command": "ps -ef",
+    "keywords": [
+      "processes",
+      "list",
+      "all",
+      "full",
+      "command",
+      "lines"
+    ]
+  },
+  {
+    "title": "ps",
+    "description": "Show the command line of a process",
+    "command": "ps -p {{count}} -o args=",
+    "keywords": [
+      "process",
+      "command",
+      "line",
+      "args",
+      "pid"
+    ]
+  },
+  {
+    "title": "ps",
+    "description": "Show the start time of a process",
+    "command": "ps -p {{count}} -o lstart=",
+    "keywords": [
+      "process",
+      "start",
+      "time",
+      "pid"
+    ]
+  },
+  {
+    "title": "ps",
+    "description": "Show zombie processes",
+    "command": "ps aux | awk '$8==\"Z\"'",
+    "keywords": [
+      "zombie",
+      "processes",
+      "defunct",
+      "ps"
+    ]
+  },
+  {
+    "title": "kill",
+    "description": "Kill a process by PID",
+    "command": "kill {{count}}",
+    "keywords": [
+      "kill",
+      "stop",
+      "signal",
+      "pid"
+    ]
+  },
+  {
+    "title": "kill",
+    "description": "Force kill a process by PID",
+    "command": "kill -9 {{count}}",
+    "keywords": [
+      "force",
+      "kill",
+      "sigkill",
+      "pid"
+    ]
+  },
+  {
+    "title": "journalctl",
+    "description": "Vacuum journal logs older than 7 days",
+    "command": "sudo journalctl --vacuum-time=7d",
+    "keywords": [
+      "vacuum",
+      "clean",
+      "journal",
+      "logs",
+      "older",
+      "systemd"
+    ]
+  },
+  {
+    "title": "systemctl",
+    "description": "Reload a service",
+    "command": "sudo systemctl reload {{service}}",
+    "keywords": [
+      "reload",
+      "service",
+      "systemd",
+      "config"
+    ]
+  },
+  {
+    "title": "timedatectl",
+    "description": "Set the system timezone",
+    "command": "sudo timedatectl set-timezone {{pattern}}",
+    "keywords": [
+      "set",
+      "timezone",
+      "time",
+      "clock",
+      "system"
+    ]
+  },
+  {
+    "title": "hostnamectl",
+    "description": "Set the system hostname",
+    "command": "sudo hostnamectl set-hostname {{name}}",
+    "keywords": [
+      "set",
+      "hostname",
+      "system",
+      "name"
+    ]
+  },
+  {
+    "title": "uname",
+    "description": "Show the kernel version",
+    "command": "uname -r",
+    "keywords": [
+      "kernel",
+      "version",
+      "uname",
+      "release"
+    ]
+  },
+  {
+    "title": "modprobe",
+    "description": "Load a kernel module",
+    "command": "sudo modprobe {{name}}",
+    "keywords": [
+      "load",
+      "kernel",
+      "module",
+      "driver",
+      "modprobe"
+    ]
+  },
+  {
+    "title": "modprobe",
+    "description": "Unload a kernel module",
+    "command": "sudo modprobe -r {{name}}",
+    "keywords": [
+      "unload",
+      "remove",
+      "kernel",
+      "module",
+      "driver"
+    ]
+  },
+  {
+    "title": "ulimit",
+    "description": "Show all resource limits",
+    "command": "ulimit -a",
+    "keywords": [
+      "show",
+      "resource",
+      "limits",
+      "ulimit",
+      "system"
+    ]
+  },
+  {
+    "title": "iostat",
+    "description": "Show disk input and output statistics",
+    "command": "iostat -xz 1 3",
+    "keywords": [
+      "disk",
+      "io",
+      "input",
+      "output",
+      "statistics",
+      "performance"
+    ]
+  },
+  {
+    "title": "fdisk",
+    "description": "List the partition table of all disks",
+    "command": "sudo fdisk -l",
+    "keywords": [
+      "list",
+      "partition",
+      "table",
+      "disks",
+      "fdisk"
+    ]
+  },
+  {
+    "title": "dd",
+    "description": "Back up a disk to an image file",
+    "command": "dd if={{/dev/source}} of={{path/to/image.img}} status=progress",
+    "keywords": [
+      "clone",
+      "copy",
+      "backup",
+      "disk",
+      "image",
+      "drive",
+      "dd"
+    ]
+  },
+  {
+    "title": "dd",
+    "description": "Clone a disk to another disk",
+    "command": "dd bs=4M status=progress conv=fsync if={{/dev/source}} of={{/dev/dest}}",
+    "keywords": [
+      "clone",
+      "copy",
+      "duplicate",
+      "disk",
+      "drive",
+      "dd"
+    ]
+  },
+  {
+    "title": "ufw",
+    "description": "Show firewall rules",
+    "command": "sudo ufw status verbose",
+    "keywords": [
+      "firewall",
+      "rules",
+      "status",
+      "show",
+      "ufw"
+    ]
+  },
+  {
+    "title": "ufw",
+    "description": "Allow a port through the firewall",
+    "command": "sudo ufw allow {{port}}",
+    "keywords": [
+      "firewall",
+      "allow",
+      "open",
+      "port",
+      "ufw"
+    ]
+  },
+  {
+    "title": "ufw",
+    "description": "Block a port in the firewall",
+    "command": "sudo ufw deny {{port}}",
+    "keywords": [
+      "firewall",
+      "block",
+      "deny",
+      "port",
+      "ufw"
+    ]
+  },
+  {
+    "title": "ufw",
+    "description": "Enable the firewall",
+    "command": "sudo ufw enable",
+    "keywords": [
+      "enable",
+      "start",
+      "firewall",
+      "ufw"
+    ]
+  },
+  {
+    "title": "nft",
+    "description": "List all firewall rules",
+    "command": "sudo nft list ruleset",
+    "keywords": [
+      "firewall",
+      "rules",
+      "list",
+      "nftables"
+    ]
+  },
+  {
+    "title": "iptables",
+    "description": "List all iptables rules",
+    "command": "sudo iptables -L -n -v",
+    "keywords": [
+      "firewall",
+      "rules",
+      "list",
+      "iptables"
+    ]
+  },
+  {
+    "title": "resolvectl",
+    "description": "Flush the DNS cache",
+    "command": "sudo resolvectl flush-caches",
+    "keywords": [
+      "flush",
+      "clear",
+      "dns",
+      "cache",
+      "resolvectl"
+    ]
+  },
+  {
+    "title": "mount",
+    "description": "Mount an ISO image",
+    "command": "sudo mount -o loop {{path}} {{destination}}",
+    "keywords": [
+      "mount",
+      "iso",
+      "image",
+      "loop",
+      "filesystem"
+    ]
+  },
+  {
+    "title": "hdparm",
+    "description": "Benchmark disk read speed",
+    "command": "sudo hdparm -tT /dev/{{device}}",
+    "keywords": [
+      "benchmark",
+      "disk",
+      "read",
+      "speed",
+      "hdparm"
+    ]
+  },
+  {
+    "title": "shutdown",
+    "description": "Shut down the computer now",
+    "command": "sudo shutdown -h now",
+    "keywords": [
+      "shutdown",
+      "power",
+      "off",
+      "computer",
+      "now"
+    ]
+  },
+  {
+    "title": "shutdown",
+    "description": "Restart the computer now",
+    "command": "sudo shutdown -r now",
+    "keywords": [
+      "restart",
+      "reboot",
+      "computer",
+      "now"
+    ]
+  },
+  {
+    "title": "shutdown",
+    "description": "Shut down the computer in N minutes",
+    "command": "sudo shutdown -h +{{count}}",
+    "keywords": [
+      "shutdown",
+      "schedule",
+      "delay",
+      "minutes",
+      "power",
+      "off"
+    ]
+  },
+  {
+    "title": "shutdown",
+    "description": "Cancel a scheduled shutdown",
+    "command": "sudo shutdown -c",
+    "keywords": [
+      "cancel",
+      "abort",
+      "scheduled",
+      "shutdown"
+    ]
+  },
+  {
+    "title": "nm",
+    "description": "List symbols in a binary",
+    "command": "nm -C {{path}} | grep {{pattern}}",
+    "keywords": [
+      "symbols",
+      "binary",
+      "nm",
+      "list"
+    ]
+  },
+  {
+    "title": "strace",
+    "description": "Trace the system calls of a command",
+    "command": "strace -f {{command}}",
+    "keywords": [
+      "trace",
+      "system",
+      "calls",
+      "syscalls",
+      "strace",
+      "debug"
+    ]
+  },
+  {
+    "title": "rsync",
+    "description": "Copy files with a progress bar",
+    "command": "rsync -ah --info=progress2 {{path}} {{destination}}",
+    "keywords": [
+      "copy",
+      "progress",
+      "bar",
+      "transfer",
+      "files"
+    ]
+  },
+  {
+    "title": "rsync",
+    "description": "Resume an interrupted file copy",
+    "command": "rsync -av --partial --append-verify {{path}} {{destination}}",
+    "keywords": [
+      "resume",
+      "continue",
+      "interrupted",
+      "copy",
+      "transfer"
+    ]
+  },
+  {
+    "title": "rsync",
+    "description": "Copy only files that are newer at the source",
+    "command": "rsync -av --update {{path}}/ {{destination}}/",
+    "keywords": [
+      "copy",
+      "newer",
+      "changed",
+      "update",
+      "sync",
+      "files"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Move files matching a pattern",
+    "command": "find {{path}} -type f -name '{{pattern}}' -exec mv -t {{destination}} {} +",
+    "keywords": [
+      "move",
+      "files",
+      "matching",
+      "pattern",
+      "bulk"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Copy files matching a pattern",
+    "command": "find {{path}} -type f -name '{{pattern}}' -exec cp -t {{destination}} {} +",
+    "keywords": [
+      "copy",
+      "files",
+      "matching",
+      "pattern",
+      "bulk"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Delete files matching a pattern",
+    "command": "find {{path}} -type f -name '{{pattern}}' -delete",
+    "keywords": [
+      "delete",
+      "remove",
+      "files",
+      "matching",
+      "pattern",
+      "bulk"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Delete files older than N days",
+    "command": "find {{path}} -type f -mtime +{{days}} -delete",
+    "keywords": [
+      "delete",
+      "remove",
+      "old",
+      "files",
+      "older",
+      "days",
+      "cleanup"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Delete files larger than a size",
+    "command": "find {{path}} -type f -size +{{size}} -delete",
+    "keywords": [
+      "delete",
+      "remove",
+      "large",
+      "files",
+      "size",
+      "cleanup"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Find duplicate files by checksum",
+    "command": "find {{path}} -type f -exec md5sum {} + | sort | uniq -w32 -d",
+    "keywords": [
+      "find",
+      "duplicate",
+      "files",
+      "checksum",
+      "hash",
+      "dedupe"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "List empty directories",
+    "command": "find {{path}} -type d -empty",
+    "keywords": [
+      "list",
+      "empty",
+      "directories",
+      "folders"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Pick a random file",
+    "command": "find {{path}} -type f | shuf -n 1",
+    "keywords": [
+      "random",
+      "file",
+      "pick",
+      "choose"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Create a checksum file for all files",
+    "command": "find {{path}} -type f -exec sha256sum {} + > {{destination}}",
+    "keywords": [
+      "create",
+      "checksum",
+      "manifest",
+      "hash",
+      "files"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Flatten a directory tree into one folder",
+    "command": "find {{path}} -mindepth 2 -type f -exec mv -t {{destination}} {} +",
+    "keywords": [
+      "flatten",
+      "directory",
+      "tree",
+      "move",
+      "files",
+      "folder"
+    ]
+  },
+  {
+    "title": "cp",
+    "description": "Copy files with sparse-file support",
+    "command": "rsync -avS {{path}} {{destination}}",
+    "keywords": [
+      "copy",
+      "sparse",
+      "files",
+      "preserve",
+      "holes"
+    ]
+  },
+  {
+    "title": "cp",
+    "description": "Copy a directory preserving hard links",
+    "command": "rsync -avH {{path}}/ {{destination}}/",
+    "keywords": [
+      "copy",
+      "preserve",
+      "hard",
+      "links",
+      "directory"
+    ]
+  },
+  {
+    "title": "md5sum",
+    "description": "Calculate the MD5 checksum of a file",
+    "command": "md5sum {{path}}",
+    "keywords": [
+      "md5",
+      "checksum",
+      "hash",
+      "verify",
+      "file"
+    ]
+  },
+  {
+    "title": "cmp",
+    "description": "Compare two files byte by byte",
+    "command": "cmp {{path}} {{destination}}",
+    "keywords": [
+      "compare",
+      "files",
+      "byte",
+      "identical",
+      "cmp"
+    ]
+  },
+  {
+    "title": "chattr",
+    "description": "Make a file immutable",
+    "command": "sudo chattr +i {{path}}",
+    "keywords": [
+      "immutable",
+      "protect",
+      "file",
+      "chattr"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Generate a random MAC address",
+    "command": "openssl rand -hex 6 | sed 's/\\(..\\)/\\1:/g; s/.$//'",
+    "keywords": [
+      "generate",
+      "random",
+      "mac",
+      "address",
+      "hardware"
+    ]
+  },
+  {
+    "title": "gpg",
+    "description": "Encrypt a directory into a single file",
+    "command": "tar czf - {{path}} | gpg -c > {{destination}}",
+    "keywords": [
+      "encrypt",
+      "directory",
+      "archive",
+      "gpg",
+      "password"
+    ]
+  },
+  {
+    "title": "watch",
+    "description": "Watch disk space every two seconds",
+    "command": "watch -n 2 df -h",
+    "keywords": [
+      "watch",
+      "monitor",
+      "disk",
+      "space",
+      "repeat"
+    ]
+  },
+  {
+    "title": "env",
+    "description": "Show all environment variables",
+    "command": "env",
+    "keywords": [
+      "show",
+      "list",
+      "environment",
+      "variables",
+      "env"
+    ]
+  },
+  {
+    "title": "date",
+    "description": "Show the current time in UTC",
+    "command": "date -u",
+    "keywords": [
+      "current",
+      "time",
+      "utc",
+      "date",
+      "clock"
+    ]
+  },
+  {
+    "title": "date",
+    "description": "Convert a date to a Unix timestamp",
+    "command": "date -d '{{pattern}}' +%s",
+    "keywords": [
+      "convert",
+      "date",
+      "unix",
+      "timestamp",
+      "epoch"
+    ]
+  },
+  {
+    "title": "date",
+    "description": "Add N days to the current date",
+    "command": "date -d '+{{count}} days'",
+    "keywords": [
+      "add",
+      "days",
+      "date",
+      "future",
+      "calculate"
+    ]
+  },
+  {
+    "title": "date",
+    "description": "Show the current week number",
+    "command": "date +%V",
+    "keywords": [
+      "current",
+      "week",
+      "number",
+      "date"
+    ]
+  },
+  {
+    "title": "date",
+    "description": "Show the day of the year",
+    "command": "date +%j",
+    "keywords": [
+      "day",
+      "of",
+      "year",
+      "date",
+      "number"
+    ]
+  },
+  {
+    "title": "stat",
+    "description": "Show when a file was last modified",
+    "command": "stat -c '%y %n' {{path}}",
+    "keywords": [
+      "file",
+      "modified",
+      "date",
+      "time",
+      "mtime",
+      "stat"
+    ]
+  },
+  {
+    "title": "touch",
+    "description": "Set a file's modification time",
+    "command": "touch -d '{{pattern}}' {{path}}",
+    "keywords": [
+      "set",
+      "file",
+      "modification",
+      "time",
+      "date",
+      "touch"
+    ]
+  },
+  {
+    "title": "fd",
+    "description": "Find files by extension with fd",
+    "command": "fd -e {{ext}} {{path}}",
+    "keywords": [
+      "find",
+      "files",
+      "extension",
+      "fd",
+      "search"
+    ]
+  },
+  {
+    "title": "grep",
+    "description": "Show context lines around a recursive grep match",
+    "command": "grep -rn -C 2 -- {{pattern}} {{path}}",
+    "keywords": [
+      "search",
+      "context",
+      "around",
+      "matches",
+      "lines",
+      "grep"
+    ]
+  },
+  {
+    "title": "curl",
+    "description": "Show the redirect chain",
+    "command": "curl -sIL {{url}} | grep -i '^location'",
+    "keywords": [
+      "redirect",
+      "chain",
+      "http",
+      "location",
+      "url",
+      "curl"
+    ]
+  },
+  {
+    "title": "curl",
+    "description": "Show the content type of a URL",
+    "command": "curl -sI {{url}} | grep -i '^content-type'",
+    "keywords": [
+      "content",
+      "type",
+      "mime",
+      "header",
+      "http",
+      "curl"
+    ]
+  },
+  {
+    "title": "dig",
+    "description": "Show a host's IP address only",
+    "command": "dig +short {{host}}",
+    "keywords": [
+      "dns",
+      "ip",
+      "address",
+      "lookup",
+      "short",
+      "dig"
+    ]
+  },
+  {
+    "title": "dig",
+    "description": "Look up mail servers for a domain",
+    "command": "dig MX {{host}}",
+    "keywords": [
+      "dns",
+      "mx",
+      "mail",
+      "server",
+      "lookup",
+      "dig"
+    ]
+  },
+  {
+    "title": "dig",
+    "description": "Look up TXT records for a domain",
+    "command": "dig TXT {{host}}",
+    "keywords": [
+      "dns",
+      "txt",
+      "record",
+      "lookup",
+      "dig"
+    ]
+  },
+  {
+    "title": "dig",
+    "description": "Look up name servers for a domain",
+    "command": "dig NS {{host}}",
+    "keywords": [
+      "dns",
+      "ns",
+      "name",
+      "server",
+      "lookup",
+      "dig"
+    ]
+  },
+  {
+    "title": "nc",
+    "description": "Send a file over TCP",
+    "command": "nc {{host}} {{port}} < {{path}}",
+    "keywords": [
+      "send",
+      "file",
+      "tcp",
+      "netcat",
+      "transfer"
+    ]
+  },
+  {
+    "title": "nc",
+    "description": "Receive a file over TCP",
+    "command": "nc -l {{port}} > {{destination}}",
+    "keywords": [
+      "receive",
+      "file",
+      "tcp",
+      "netcat",
+      "transfer"
+    ]
+  },
+  {
+    "title": "ping",
+    "description": "Show packet loss with 100 pings",
+    "command": "ping -c 100 {{host}} | tail -n 3",
+    "keywords": [
+      "packet",
+      "loss",
+      "ping",
+      "network",
+      "latency"
+    ]
+  },
+  {
+    "title": "rsync",
+    "description": "Sync a local directory to a remote host",
+    "command": "rsync -avz {{path}}/ {{user}}@{{host}}:{{destination}}/",
+    "keywords": [
+      "sync",
+      "upload",
+      "remote",
+      "directory",
+      "rsync",
+      "ssh"
+    ]
+  },
+  {
+    "title": "rsync",
+    "description": "Sync a remote directory to local",
+    "command": "rsync -avz {{user}}@{{host}}:{{path}}/ {{destination}}/",
+    "keywords": [
+      "sync",
+      "download",
+      "remote",
+      "directory",
+      "rsync",
+      "ssh"
+    ]
+  },
+  {
+    "title": "nohup",
+    "description": "Run a command after the terminal closes",
+    "command": "nohup {{command}} > {{destination}} 2>&1 &",
+    "keywords": [
+      "run",
+      "background",
+      "terminal",
+      "logout",
+      "persistent"
+    ]
+  },
+  {
+    "title": "xargs",
+    "description": "Run a command on every file found",
+    "command": "find {{path}} -type f -print0 | xargs -0 {{command}}",
+    "keywords": [
+      "run",
+      "command",
+      "every",
+      "file",
+      "find",
+      "xargs"
+    ]
+  },
+  {
+    "title": "xargs",
+    "description": "Delete files found by find safely",
+    "command": "find {{path}} -type f -name '{{pattern}}' -print0 | xargs -0 rm",
+    "keywords": [
+      "delete",
+      "remove",
+      "files",
+      "find",
+      "safely",
+      "xargs"
+    ]
+  },
+  {
+    "title": "xargs",
+    "description": "Run commands in parallel over many files",
+    "command": "find {{path}} -type f -print0 | xargs -0 -P {{count}} {{command}}",
+    "keywords": [
+      "parallel",
+      "xargs",
+      "multiple",
+      "files",
+      "jobs"
+    ]
+  },
+  {
+    "title": "tee",
+    "description": "Write text to a root-owned file with sudo",
+    "command": "echo '{{text}}' | sudo tee {{path}}",
+    "keywords": [
+      "write",
+      "sudo",
+      "root",
+      "file",
+      "tee"
+    ]
+  },
+  {
+    "title": "dd",
+    "description": "Create a bootable USB drive from an ISO",
+    "command": "sudo dd if={{path}} of={{device}} bs=4M status=progress oflag=sync",
+    "keywords": [
+      "bootable",
+      "usb",
+      "iso",
+      "dd",
+      "write",
+      "image"
+    ]
+  },
+  {
+    "title": "dd",
+    "description": "Clone one disk to another",
+    "command": "sudo dd if={{source}} of={{destination}} bs=4M status=progress conv=fsync",
+    "keywords": [
+      "clone",
+      "disk",
+      "drive",
+      "dd",
+      "copy",
+      "backup"
+    ]
+  },
+  {
+    "title": "dd",
+    "description": "Create a file filled with random bytes",
+    "command": "dd if=/dev/urandom of={{destination}} bs=1M count={{count}} status=progress",
+    "keywords": [
+      "create",
+      "random",
+      "file",
+      "dd",
+      "bytes"
+    ]
+  },
+  {
+    "title": "dd",
+    "description": "Benchmark disk write speed",
+    "command": "dd if=/dev/zero of={{destination}} bs=1M count=1024 status=progress",
+    "keywords": [
+      "benchmark",
+      "disk",
+      "write",
+      "speed",
+      "dd"
+    ]
+  },
+  {
+    "title": "seq",
+    "description": "Print zero-padded numbers",
+    "command": "seq -w {{start}} {{end}}",
+    "keywords": [
+      "zero",
+      "padded",
+      "numbers",
+      "sequence"
+    ]
+  },
+  {
+    "title": "yes",
+    "description": "Automatically answer yes to every prompt",
+    "command": "yes | {{command}}",
+    "keywords": [
+      "answer",
+      "yes",
+      "prompt",
+      "automatic",
+      "confirm"
+    ]
+  },
+  {
+    "title": "less",
+    "description": "View a file with line numbers",
+    "command": "less -N {{path}}",
+    "keywords": [
+      "view",
+      "file",
+      "line",
+      "numbers",
+      "less"
+    ]
+  },
+  {
+    "title": "less",
+    "description": "Follow a file as it grows",
+    "command": "less +F {{path}}",
+    "keywords": [
+      "follow",
+      "file",
+      "grow",
+      "log",
+      "tail",
+      "less"
+    ]
+  },
+  {
+    "title": "csplit",
+    "description": "Split a file at each matching line",
+    "command": "csplit {{path}} '/{{pattern}}/' '{*}'",
+    "keywords": [
+      "split",
+      "file",
+      "pattern",
+      "chunks"
+    ]
+  },
+  {
+    "title": "chgrp",
+    "description": "Change group ownership recursively",
+    "command": "chgrp -R {{group}} {{path}}",
+    "keywords": [
+      "change",
+      "group",
+      "recursive",
+      "ownership"
+    ]
+  },
+  {
+    "title": "umask",
+    "description": "Set a restrictive default file mask",
+    "command": "umask 077",
+    "keywords": [
+      "set",
+      "default",
+      "permissions",
+      "private",
+      "umask"
+    ]
+  },
+  {
+    "title": "install",
+    "description": "Copy a file and set its permissions",
+    "command": "install -m {{mode}} {{path}} {{destination}}",
+    "keywords": [
+      "copy",
+      "file",
+      "permissions",
+      "install",
+      "mode"
+    ]
+  },
+  {
+    "title": "parted",
+    "description": "List disk partitions",
+    "command": "sudo parted -l",
+    "keywords": [
+      "list",
+      "disk",
+      "partitions",
+      "parted"
+    ]
+  },
+  {
+    "title": "parted",
+    "description": "Create a GPT partition table",
+    "command": "sudo parted {{device}} mklabel gpt",
+    "keywords": [
+      "create",
+      "partition",
+      "table",
+      "gpt",
+      "parted"
+    ]
+  },
+  {
+    "title": "netstat",
+    "description": "Show listening TCP ports",
+    "command": "netstat -tulpn",
+    "keywords": [
+      "show",
+      "listening",
+      "tcp",
+      "ports",
+      "netstat"
+    ]
+  },
+  {
+    "title": "ifconfig",
+    "description": "Enable a network interface",
+    "command": "sudo ifconfig {{interface}} up",
+    "keywords": [
+      "enable",
+      "network",
+      "interface",
+      "up"
+    ]
+  },
+  {
+    "title": "socat",
+    "description": "Forward a local port to a remote host",
+    "command": "socat TCP-LISTEN:{{port}},fork TCP:{{host}}:{{port}}",
+    "keywords": [
+      "forward",
+      "local",
+      "port",
+      "remote",
+      "socat"
+    ]
+  },
+  {
+    "title": "socat",
+    "description": "Listen on the TCP port and print any received data.",
+    "command": "socat - TCP-LISTEN:{{port}},fork",
+    "keywords": [
+      "listen",
+      "tcp",
+      "port",
+      "receive",
+      "socat"
+    ]
+  },
+  {
+    "title": "service",
+    "description": "Start a service using an init script",
+    "command": "sudo service {{service}} start",
+    "keywords": [
+      "start",
+      "service",
+      "init",
+      "daemon"
+    ]
+  },
+  {
+    "title": "at",
+    "description": "Run a command at a specific time",
+    "command": "echo '{{command}}' | at {{time}}",
+    "keywords": [
+      "run",
+      "command",
+      "specific",
+      "time",
+      "schedule",
+      "at"
+    ]
+  },
+  {
+    "title": "dnf",
+    "description": "Install a package with dnf",
+    "command": "sudo dnf install {{package}}",
+    "keywords": [
+      "install",
+      "package",
+      "dnf",
+      "fedora"
+    ]
+  },
+  {
+    "title": "dnf",
+    "description": "Update installed packages with dnf",
+    "command": "sudo dnf upgrade",
+    "keywords": [
+      "update",
+      "upgrade",
+      "packages",
+      "dnf"
+    ]
+  },
+  {
+    "title": "snap",
+    "description": "Install a snap package",
+    "command": "sudo snap install {{package}}",
+    "keywords": [
+      "install",
+      "package",
+      "snap",
+      "ubuntu"
+    ]
+  },
+  {
+    "title": "vmstat",
+    "description": "Show virtual memory statistics every second",
+    "command": "vmstat 1",
+    "keywords": [
+      "show",
+      "virtual",
+      "memory",
+      "statistics",
+      "vmstat"
+    ]
+  },
+  {
+    "title": "mpstat",
+    "description": "Show CPU usage for each core",
+    "command": "mpstat -P ALL {{count}}",
+    "keywords": [
+      "show",
+      "cpu",
+      "usage",
+      "core",
+      "mpstat"
+    ]
+  },
+  {
+    "title": "sar",
+    "description": "Show historical CPU usage",
+    "command": "sar -u 1 5",
+    "keywords": [
+      "show",
+      "historical",
+      "cpu",
+      "usage",
+      "sar"
+    ]
+  },
+  {
+    "title": "dmidecode",
+    "description": "Show system hardware information from the BIOS",
+    "command": "sudo dmidecode -t system",
+    "keywords": [
+      "show",
+      "system",
+      "hardware",
+      "bios",
+      "dmidecode"
+    ]
+  },
+  {
+    "title": "op",
+    "description": "Find a 1Password item by name",
+    "command": "op item list | grep '{{pattern}}'",
+    "keywords": [
+      "1password",
+      "item",
+      "find",
+      "search",
+      "secrets",
+      "op"
+    ]
+  },
+  {
+    "title": "dcraw",
+    "description": "Convert ORF raw photos to JPEG",
+    "command": "dcraw -c {{path}} | magick -quality 90 - {{destination}}",
+    "keywords": [
+      "convert",
+      "orf",
+      "raw",
+      "jpeg",
+      "photo",
+      "dcraw"
+    ]
+  },
+  {
+    "title": "rg",
+    "description": "Find files that start with a UTF-8 BOM",
+    "command": "rg --multiline --encoding none '^(?-u:\\xEF\\xBB\\xBF)' --glob '{{glob}}' {{path}}",
+    "keywords": [
+      "find",
+      "bom",
+      "utf8",
+      "encoding",
+      "bytes",
+      "ripgrep"
+    ]
+  },
+  {
+    "title": "iconv",
+    "description": "Convert a file from UTF-16 to UTF-8",
+    "command": "iconv -f UTF-16LE -t UTF-8 {{path}} > {{destination}}",
+    "keywords": [
+      "convert",
+      "encoding",
+      "utf16",
+      "utf8",
+      "file",
+      "iconv"
+    ]
+  },
+  {
+    "title": "iconv",
+    "description": "Remove invalid UTF-8 characters from a file",
+    "command": "iconv -f utf-8 -t utf-8 -c {{path}} -o {{destination}}",
+    "keywords": [
+      "remove",
+      "invalid",
+      "utf8",
+      "encoding",
+      "clean",
+      "iconv"
+    ]
+  },
+  {
+    "title": "iconv",
+    "description": "List available text encodings",
+    "command": "iconv -l | grep -i '{{pattern}}'",
+    "keywords": [
+      "list",
+      "encodings",
+      "search",
+      "charset",
+      "iconv"
+    ]
+  },
+  {
+    "title": "hexdump",
+    "description": "Show a file as hexadecimal and ASCII",
+    "command": "hexdump -C {{path}}",
+    "keywords": [
+      "hex",
+      "hexdump",
+      "ascii",
+      "bytes",
+      "inspect",
+      "binary"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Add a prefix to every line",
+    "command": "awk '{print \"-f \" $0}' {{path}}",
+    "keywords": [
+      "prefix",
+      "line",
+      "add",
+      "awk",
+      "text",
+      "transform"
+    ]
+  },
+  {
+    "title": "pkgdiff",
+    "description": "Compare the contents of two archives",
+    "command": "pkgdiff {{path}} {{destination}}",
+    "keywords": [
+      "compare",
+      "diff",
+      "archive",
+      "zip",
+      "tarball",
+      "pkgdiff"
+    ]
+  }
+]

@@ -1,0 +1,134 @@
+[
+  {
+    "title": "dir",
+    "description": "List files in a directory with cmd",
+    "command": "dir {{path}}",
+    "keywords": ["list", "files", "directory", "folder", "contents", "cmd"]
+  },
+  {
+    "title": "dir",
+    "description": "List files recursively with cmd",
+    "command": "dir /s /b {{path}}",
+    "keywords": ["list", "files", "recursive", "directory", "folder", "cmd"]
+  },
+  {
+    "title": "where",
+    "description": "Find files by name with cmd",
+    "command": "where /r {{path}} {{pattern}}",
+    "keywords": ["find", "search", "files", "name", "glob", "cmd"]
+  },
+  {
+    "title": "rmdir",
+    "description": "Delete a directory and its contents with cmd",
+    "command": "rmdir /s /q {{path}}",
+    "keywords": ["remove", "delete", "directory", "folder", "recursive", "cmd"]
+  },
+  {
+    "title": "del",
+    "description": "Delete a file with cmd",
+    "command": "del {{path}}",
+    "keywords": ["remove", "delete", "file", "cmd"]
+  },
+  {
+    "title": "xcopy",
+    "description": "Copy a directory recursively with cmd",
+    "command": "xcopy /e /i {{path}} {{destination}}",
+    "keywords": ["copy", "duplicate", "recursive", "folder", "cmd"]
+  },
+  {
+    "title": "move",
+    "description": "Move or rename a file or directory with cmd",
+    "command": "move {{path}} {{destination}}",
+    "keywords": ["move", "rename", "file", "folder", "cmd"]
+  },
+  {
+    "title": "mkdir",
+    "description": "Create a directory with cmd",
+    "command": "mkdir {{path}}",
+    "keywords": ["create", "make", "folder", "directory", "cmd"]
+  },
+  {
+    "title": "echo",
+    "description": "Show an environment variable with cmd",
+    "command": "echo %{{name}}%",
+    "keywords": ["show", "environment", "variable", "env", "value", "cmd"]
+  },
+  {
+    "title": "set",
+    "description": "Set an environment variable for this session with cmd",
+    "command": "set {{name}}={{pattern}}",
+    "keywords": ["set", "environment", "variable", "export", "session", "cmd"]
+  },
+  {
+    "title": "tasklist",
+    "description": "List running processes with cmd",
+    "command": "tasklist",
+    "keywords": ["list", "show", "processes", "running", "cmd"]
+  },
+  {
+    "title": "taskkill",
+    "description": "Kill a process by name with cmd",
+    "command": "taskkill /IM {{pattern}}",
+    "keywords": ["kill", "stop", "process", "name", "cmd"]
+  },
+  {
+    "title": "netstat",
+    "description": "List open ports with cmd",
+    "command": "netstat -ano",
+    "keywords": ["list", "open", "ports", "listening", "network", "cmd"]
+  },
+  {
+    "title": "ipconfig",
+    "description": "Show IP addresses with cmd",
+    "command": "ipconfig",
+    "keywords": ["show", "ip", "addresses", "network", "interface", "cmd"]
+  },
+  {
+    "title": "curl",
+    "description": "Download a file with cmd",
+    "command": "curl -o {{destination}} {{url}}",
+    "keywords": ["download", "fetch", "save", "file", "url", "http", "cmd"]
+  },
+  {
+    "title": "type",
+    "description": "Show the contents of a file with cmd",
+    "command": "type {{path}}",
+    "keywords": ["show", "contents", "file", "cat", "cmd"]
+  },
+  {
+    "title": "findstr",
+    "description": "Search files for a pattern with cmd",
+    "command": "findstr /s /n /c:\"{{pattern}}\" *",
+    "keywords": ["search", "grep", "find", "text", "pattern", "files", "cmd"]
+  },
+  {
+    "title": "systeminfo",
+    "description": "Show system information with cmd",
+    "command": "systeminfo",
+    "keywords": ["show", "system", "kernel", "version", "info", "windows", "cmd"]
+  },
+  {
+    "title": "tree",
+    "description": "Show the directory tree with cmd",
+    "command": "tree {{path}}",
+    "keywords": ["show", "directory", "tree", "files", "recursive", "cmd"]
+  },
+  {
+    "title": "forfiles",
+    "description": "Find files larger than a size with cmd",
+    "command": "forfiles /P {{path}} /S /M * /C \"cmd /c if @fsize GTR {{bytes}} echo @path\"",
+    "keywords": ["find", "large", "bigger", "files", "size", "bytes", "cmd"]
+  },
+  {
+    "title": "fsutil",
+    "description": "Show free disk space with cmd",
+    "command": "fsutil volume diskfree %SystemDrive%",
+    "keywords": ["disk", "free", "space", "volume", "usage", "cmd"]
+  },
+  {
+    "title": "tar",
+    "description": "Extract a zip or tar archive with cmd",
+    "command": "tar -xf {{path}} -C {{destination}}",
+    "keywords": ["extract", "unzip", "untar", "archive", "zip", "cmd"]
+  }
+]

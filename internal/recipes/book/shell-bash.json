@@ -1,0 +1,44 @@
+[
+  {
+    "title": "source",
+    "description": "Reload the shell configuration",
+    "command": "source ~/.bashrc",
+    "keywords": ["reload", "shell", "config", "bashrc", "profile"]
+  },
+  {
+    "title": "shopt",
+    "description": "Enable recursive globbing in bash",
+    "command": "shopt -s globstar",
+    "keywords": ["enable", "recursive", "globstar", "glob", "bash", "shell"]
+  },
+  {
+    "title": "history",
+    "description": "Delete a command from bash history by number",
+    "command": "history -d {{count}}",
+    "keywords": ["delete", "remove", "history", "bash", "command", "number"]
+  },
+  {
+    "title": "compgen",
+    "description": "List bash commands matching a pattern",
+    "command": "compgen -c | grep {{pattern}}",
+    "keywords": ["list", "commands", "bash", "compgen", "search"]
+  },
+  {
+    "title": "declare",
+    "description": "Show a bash variable's value and attributes",
+    "command": "declare -p {{name}}",
+    "keywords": ["show", "variable", "value", "attributes", "bash", "declare"]
+  },
+  {
+    "title": "bind",
+    "description": "Show bash key bindings matching a pattern",
+    "command": "bind -P | grep {{pattern}}",
+    "keywords": ["show", "key", "bindings", "bash", "bind", "search"]
+  },
+  {
+    "title": "shopt",
+    "description": "Make unmatched globs expand to nothing in bash",
+    "command": "shopt -s nullglob",
+    "keywords": ["glob", "nullglob", "wildcard", "bash", "shell", "option"]
+  }
+]

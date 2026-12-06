@@ -3,20 +3,110 @@
 package recipes
 
 import (
+	"bytes"
 	"crypto/sha256"
 	"embed"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"io"
 	"strings"
 
 	"github.com/chapmanjacobd/how/internal/index"
 )
 
-//go:embed recipes.json
+//go:embed book/*.json
 var files embed.FS
 
+const bookDir = "book"
+
 //go:generate go run ./cmd/cleanrecipes
+
+// Constraints are the platform, shell, and display-server filters declared by
+// a recipe file name. An empty field means the file's recipes work everywhere.
+type Constraints struct {
+	Platform      string
+	Shell         string
+	DisplayServer string
+}
+
+// ParseFilename returns the constraints encoded in a recipe file name.
+//
+// A file named common.json has no constraints. Otherwise, the name starts with
+// one or more field-value segments separated by "--". Values for a single field
+// are joined with "+". For example, platform-unix--shell-posix.json declares
+// the Unix platform and the POSIX shell, while shell-bash+zsh.json declares
+// both the bash and zsh shells. The recipe entries themselves carry no
+// platform, shell, or display-server fields.
+func ParseFilename(name string) (Constraints, error) {
+	const suffix = ".json"
+	if !strings.HasSuffix(name, suffix) {
+		return Constraints{}, fmt.Errorf("recipe file %q does not end in %s", name, suffix)
+	}
+	base := strings.TrimSuffix(name, suffix)
+	if base == "common" {
+		return Constraints{}, nil
+	}
+	if base == "" {
+		return Constraints{}, fmt.Errorf("recipe file %q has no name", name)
+	}
+
+	var constraints Constraints
+	seen := make(map[string]bool)
+	for _, segment := range strings.Split(base, "--") {
+		field, value, ok := strings.Cut(segment, "-")
+		if !ok || field == "" || value == "" {
+			return Constraints{}, fmt.Errorf("recipe file %q has invalid segment %q", name, segment)
+		}
+		if seen[field] {
+			return Constraints{}, fmt.Errorf("recipe file %q declares %s more than once", name, field)
+		}
+		seen[field] = true
+
+		if strings.Contains(value, ",") {
+			return Constraints{}, fmt.Errorf("recipe file %q joins multiple %s values with +, not ,", name, field)
+		}
+		value = strings.ToLower(strings.ReplaceAll(value, "+", ","))
+		switch field {
+		case "platform":
+			if !ValidPlatform(value) {
+				return Constraints{}, fmt.Errorf("recipe file %q has unsupported platform %q", name, value)
+			}
+			constraints.Platform = value
+		case "shell":
+			if !ValidShell(value) {
+				return Constraints{}, fmt.Errorf("recipe file %q has unsupported shell %q", name, value)
+			}
+			constraints.Shell = value
+		case "display":
+			if !ValidDisplayServer(value) {
+				return Constraints{}, fmt.Errorf("recipe file %q has unsupported display server %q", name, value)
+			}
+			constraints.DisplayServer = value
+		default:
+			return Constraints{}, fmt.Errorf("recipe file %q has unknown field %q", name, field)
+		}
+	}
+	return constraints, nil
+}
+
+// String describes the constraints for error messages.
+func (c Constraints) String() string {
+	var parts []string
+	if c.Platform != "" {
+		parts = append(parts, "platform="+c.Platform)
+	}
+	if c.Shell != "" {
+		parts = append(parts, "shell="+c.Shell)
+	}
+	if c.DisplayServer != "" {
+		parts = append(parts, "display="+c.DisplayServer)
+	}
+	if len(parts) == 0 {
+		return "common"
+	}
+	return strings.Join(parts, ", ")
+}
 
 // Fingerprint identifies the embedded recipe book. It is part of the index
 // cache name so upgrading how rebuilds an index that was built from older
@@ -26,42 +116,101 @@ func Fingerprint() string {
 }
 
 var fingerprint = func() string {
-	data, err := files.ReadFile("recipes.json")
+	dir, err := files.ReadDir(bookDir)
 	if err != nil {
 		return "unknown"
 	}
-	sum := sha256.Sum256(data)
-	return hex.EncodeToString(sum[:8])
+	hash := sha256.New()
+	for _, file := range dir {
+		if file.IsDir() || !strings.HasSuffix(file.Name(), ".json") {
+			continue
+		}
+		data, err := files.ReadFile(bookDir + "/" + file.Name())
+		if err != nil {
+			return "unknown"
+		}
+		hash.Write([]byte(file.Name()))
+		hash.Write([]byte{0})
+		hash.Write(data)
+		hash.Write([]byte{0})
+	}
+	return hex.EncodeToString(hash.Sum(nil)[:8])
 }()
+
+// recipeEntry is the on-disk shape of one recipe. The environment constraints
+// live in the file name, so they are intentionally absent here.
+type recipeEntry struct {
+	Title       string   `json:"title"`
+	Description string   `json:"description"`
+	Command     string   `json:"command"`
+	Keywords    []string `json:"keywords"`
+}
 
 // Load returns the built-in recipes.
 func Load() ([]index.Entry, error) {
-	data, err := files.ReadFile("recipes.json")
+	dir, err := files.ReadDir(bookDir)
 	if err != nil {
 		return nil, err
 	}
 	var entries []index.Entry
-	if err := json.Unmarshal(data, &entries); err != nil {
-		return nil, fmt.Errorf("parse recipes.json: %w", err)
+	seen := make(map[Constraints]string)
+	for _, file := range dir {
+		if file.IsDir() || !strings.HasSuffix(file.Name(), ".json") {
+			continue
+		}
+		constraints, err := ParseFilename(file.Name())
+		if err != nil {
+			return nil, err
+		}
+		if previous, ok := seen[constraints]; ok {
+			return nil, fmt.Errorf("recipe files %s and %s declare the same constraints (%s)",
+				previous, file.Name(), constraints)
+		}
+		seen[constraints] = file.Name()
+
+		data, err := files.ReadFile(bookDir + "/" + file.Name())
+		if err != nil {
+			return nil, err
+		}
+		recipes, err := decodeRecipes(data)
+		if err != nil {
+			return nil, fmt.Errorf("parse %s: %w", file.Name(), err)
+		}
+		platform := constraints.Platform
+		if platform == "" {
+			platform = "common"
+		}
+		for i, recipe := range recipes {
+			if recipe.Title == "" || recipe.Description == "" || recipe.Command == "" {
+				return nil, fmt.Errorf("recipe %s entry %d is missing a title, description, or command",
+					file.Name(), i)
+			}
+			entries = append(entries, index.Entry{
+				Title:         recipe.Title,
+				Description:   recipe.Description,
+				Command:       recipe.Command,
+				Platform:      platform,
+				Shell:         constraints.Shell,
+				DisplayServer: constraints.DisplayServer,
+				Keywords:      recipe.Keywords,
+				Source:        "how recipe book",
+				Recipe:        true,
+			})
+		}
 	}
-	for i := range entries {
-		entries[i].Recipe = true
-		if entries[i].Platform == "" {
-			entries[i].Platform = "common"
-		}
-		entries[i].Source = "how recipe book"
-		if entries[i].Title == "" || entries[i].Description == "" || entries[i].Command == "" {
-			return nil, fmt.Errorf("recipe %d is missing a title, description, or command", i)
-		}
-		if !ValidShell(entries[i].Shell) {
-			return nil, fmt.Errorf("recipe %d has unsupported shell %q", i, entries[i].Shell)
-		}
-		if !ValidPlatform(entries[i].Platform) {
-			return nil, fmt.Errorf("recipe %d has unsupported platform %q", i, entries[i].Platform)
-		}
-		if !ValidDisplayServer(entries[i].DisplayServer) {
-			return nil, fmt.Errorf("recipe %d has unsupported display server %q", i, entries[i].DisplayServer)
-		}
+	return entries, nil
+}
+
+func decodeRecipes(data []byte) ([]recipeEntry, error) {
+	dec := json.NewDecoder(bytes.NewReader(data))
+	dec.DisallowUnknownFields()
+	var entries []recipeEntry
+	if err := dec.Decode(&entries); err != nil {
+		return nil, err
+	}
+	var trailing any
+	if err := dec.Decode(&trailing); err != io.EOF {
+		return nil, fmt.Errorf("trailing data after recipe array")
 	}
 	return entries, nil
 }

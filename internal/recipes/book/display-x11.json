@@ -1,0 +1,32 @@
+[
+  {
+    "title": "ffmpeg",
+    "description": "Record the screen to a video file",
+    "command": "ffmpeg -f x11grab -i :0.0 -c:v libx264 -preset ultrafast {{destination}}",
+    "keywords": ["record", "screen", "desktop", "video", "capture", "screencast", "x11", "xorg"]
+  },
+  {
+    "title": "import",
+    "description": "Take a screenshot",
+    "command": "import -window root {{destination}}",
+    "keywords": ["screenshot", "take", "screen", "capture", "image", "x11", "xorg"]
+  },
+  {
+    "title": "xrandr",
+    "description": "Show screen resolutions and outputs",
+    "command": "xrandr",
+    "keywords": ["screen", "resolution", "monitor", "display", "outputs", "x11", "xorg"]
+  },
+  {
+    "title": "xclip",
+    "description": "Copy a file's contents to the clipboard",
+    "command": "xclip -selection clipboard < {{path}}",
+    "keywords": ["copy", "clipboard", "file", "contents", "x11", "xorg"]
+  },
+  {
+    "title": "xclip",
+    "description": "Paste the clipboard to a file",
+    "command": "xclip -selection clipboard -o > {{destination}}",
+    "keywords": ["paste", "clipboard", "save", "file", "x11", "xorg"]
+  }
+]

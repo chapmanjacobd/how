@@ -1,0 +1,332 @@
+[
+  {
+    "title": "ss",
+    "description": "List open ports and listening sockets",
+    "command": "ss -tulpn",
+    "keywords": ["list", "open", "ports", "listening", "sockets", "network"]
+  },
+  {
+    "title": "ss",
+    "description": "Show listening TCP ports",
+    "command": "ss -tlnp",
+    "keywords": ["listening", "tcp", "ports", "sockets"]
+  },
+  {
+    "title": "free",
+    "description": "Show memory usage",
+    "command": "free -h",
+    "keywords": ["memory", "ram", "usage", "free"]
+  },
+  {
+    "title": "dmesg",
+    "description": "Show recent kernel messages",
+    "command": "dmesg -T | tail -n 50",
+    "keywords": ["kernel", "messages", "logs", "hardware"]
+  },
+  {
+    "title": "journalctl",
+    "description": "Follow the system log",
+    "command": "journalctl -f",
+    "keywords": ["follow", "system", "log", "journal", "live"]
+  },
+  {
+    "title": "systemctl",
+    "description": "Show the status of a service",
+    "command": "systemctl status {{service}}",
+    "keywords": ["status", "service", "systemd", "running"]
+  },
+  {
+    "title": "systemctl",
+    "description": "List running services",
+    "command": "systemctl list-units --type=service --state=running",
+    "keywords": ["list", "running", "services", "systemd"]
+  },
+  {
+    "title": "lsblk",
+    "description": "List block devices and partitions",
+    "command": "lsblk",
+    "keywords": ["block", "devices", "partitions", "disks"]
+  },
+  {
+    "title": "ip",
+    "description": "Show IP addresses",
+    "command": "ip addr show",
+    "keywords": ["ip", "address", "network", "interface", "show"]
+  },
+  {
+    "title": "ip",
+    "description": "Show network routes",
+    "command": "ip route show",
+    "keywords": ["routes", "network", "gateway", "ip"]
+  },
+  {
+    "title": "ss",
+    "description": "Show all network connections",
+    "command": "ss -tunap",
+    "keywords": ["network", "connections", "sockets", "tcp", "udp"]
+  },
+  {
+    "title": "apt",
+    "description": "Search for an apt package",
+    "command": "apt search {{package}}",
+    "keywords": ["search", "find", "package", "apt"]
+  },
+  {
+    "title": "systemctl",
+    "description": "List failed services",
+    "command": "systemctl list-units --failed",
+    "keywords": ["list", "failed", "services", "systemd"]
+  },
+  {
+    "title": "journalctl",
+    "description": "Follow the logs of a service",
+    "command": "journalctl -u {{service}} -f",
+    "keywords": ["follow", "logs", "service", "journal", "systemd"]
+  },
+  {
+    "title": "journalctl",
+    "description": "Show errors since the last boot",
+    "command": "journalctl -p err -b",
+    "keywords": ["show", "errors", "boot", "journal", "logs"]
+  },
+  {
+    "title": "lsblk",
+    "description": "List disks with filesystem types and labels",
+    "command": "lsblk -f",
+    "keywords": ["list", "disks", "filesystem", "types", "partitions", "labels"]
+  },
+  {
+    "title": "swapon",
+    "description": "Show swap devices and usage",
+    "command": "swapon --show",
+    "keywords": ["show", "swap", "memory", "usage"]
+  },
+  {
+    "title": "nmcli",
+    "description": "List nearby Wi-Fi networks",
+    "command": "nmcli device wifi list",
+    "keywords": ["list", "wifi", "networks", "wireless", "scan"]
+  },
+  {
+    "title": "journalctl",
+    "description": "Show the journal since the last boot",
+    "command": "journalctl -b",
+    "keywords": ["journal", "logs", "boot", "systemd"]
+  },
+  {
+    "title": "journalctl",
+    "description": "Show the journal from the previous boot",
+    "command": "journalctl -b -1",
+    "keywords": ["journal", "logs", "previous", "boot", "systemd"]
+  },
+  {
+    "title": "journalctl",
+    "description": "Show service logs since the last boot",
+    "command": "journalctl -u {{service}} -b",
+    "keywords": ["service", "logs", "boot", "journal", "systemd"]
+  },
+  {
+    "title": "journalctl",
+    "description": "Show journal disk usage",
+    "command": "journalctl --disk-usage",
+    "keywords": ["journal", "disk", "usage", "size", "logs", "systemd"]
+  },
+  {
+    "title": "systemctl",
+    "description": "List systemd timers",
+    "command": "systemctl list-timers",
+    "keywords": ["list", "timers", "systemd", "schedule"]
+  },
+  {
+    "title": "systemctl",
+    "description": "Check whether a service is active",
+    "command": "systemctl is-enabled {{service}}",
+    "keywords": ["check", "active", "running", "status", "service", "systemd"]
+  },
+  {
+    "title": "systemctl",
+    "description": "Check whether a service is running",
+    "command": "systemctl is-active {{service}}",
+    "keywords": ["check", "active", "running", "service", "systemd"]
+  },
+  {
+    "title": "systemctl",
+    "description": "Show service dependencies",
+    "command": "systemctl list-dependencies {{service}}",
+    "keywords": ["show", "service", "dependencies", "requires", "systemd"]
+  },
+  {
+    "title": "systemd-analyze",
+    "description": "Show how long the last boot took",
+    "command": "systemd-analyze",
+    "keywords": ["boot", "time", "startup", "duration", "systemd"]
+  },
+  {
+    "title": "systemd-analyze",
+    "description": "Show the slowest services at boot",
+    "command": "systemd-analyze blame",
+    "keywords": ["boot", "slow", "services", "startup", "blame", "systemd"]
+  },
+  {
+    "title": "systemd-analyze",
+    "description": "Show the critical boot chain",
+    "command": "systemd-analyze critical-chain",
+    "keywords": ["boot", "critical", "chain", "startup", "systemd"]
+  },
+  {
+    "title": "timedatectl",
+    "description": "Show the system time and timezone",
+    "command": "timedatectl",
+    "keywords": ["time", "date", "timezone", "clock", "ntp"]
+  },
+  {
+    "title": "hostnamectl",
+    "description": "Show hostname and operating system information",
+    "command": "hostnamectl",
+    "keywords": ["hostname", "system", "operating", "os", "info"]
+  },
+  {
+    "title": "findmnt",
+    "description": "Show mounted filesystems",
+    "command": "findmnt",
+    "keywords": ["show", "mounted", "filesystems", "mounts"]
+  },
+  {
+    "title": "findmnt",
+    "description": "Find the mount point of a path",
+    "command": "findmnt -T {{path}}",
+    "keywords": ["find", "mount", "point", "path", "filesystem"]
+  },
+  {
+    "title": "mkfs",
+    "description": "Create or format a filesystem on a disk partition",
+    "command": "sudo mkfs {{/dev/sdXY}}",
+    "keywords": ["create", "format", "filesystem", "disk", "partition", "mkfs"]
+  },
+  {
+    "title": "mkfs.ext4",
+    "description": "Format a partition with the ext4 filesystem",
+    "command": "sudo mkfs.ext4 {{/dev/sdXY}}",
+    "keywords": ["format", "create", "filesystem", "ext4", "disk", "partition"]
+  },
+  {
+    "title": "mkfs.vfat",
+    "description": "Format a USB drive as FAT32",
+    "command": "sudo mkfs.vfat {{/dev/sdX}}",
+    "keywords": ["format", "usb", "drive", "fat32", "filesystem", "disk"]
+  },
+  {
+    "title": "lsusb",
+    "description": "List USB devices",
+    "command": "lsusb",
+    "keywords": ["list", "usb", "devices", "hardware"]
+  },
+  {
+    "title": "lspci",
+    "description": "List PCI devices",
+    "command": "lspci",
+    "keywords": ["list", "pci", "devices", "hardware"]
+  },
+  {
+    "title": "nmcli",
+    "description": "Show network device status",
+    "command": "nmcli device status",
+    "keywords": ["network", "device", "status", "wifi", "ethernet"]
+  },
+  {
+    "title": "nmcli",
+    "description": "Connect to a Wi-Fi network",
+    "command": "nmcli device wifi connect {{name}} password {{password}}",
+    "keywords": ["connect", "join", "wifi", "network", "password"]
+  },
+  {
+    "title": "ip",
+    "description": "Show the ARP table",
+    "command": "ip neigh",
+    "keywords": ["arp", "table", "neighbors", "ip", "mac", "addresses"]
+  },
+  {
+    "title": "ip",
+    "description": "Show the route to a host",
+    "command": "ip route get {{host}}",
+    "keywords": ["route", "path", "host", "gateway", "ip"]
+  },
+  {
+    "title": "lsblk",
+    "description": "Show disk models, serial numbers, and sizes",
+    "command": "lsblk -o NAME,MODEL,SERIAL,SIZE",
+    "keywords": ["disk", "model", "serial", "size", "lsblk"]
+  },
+  {
+    "title": "systemctl",
+    "description": "Suspend the computer",
+    "command": "systemctl suspend",
+    "keywords": ["suspend", "sleep", "computer"]
+  },
+  {
+    "title": "systemctl",
+    "description": "Hibernate the computer",
+    "command": "systemctl hibernate",
+    "keywords": ["hibernate", "sleep", "computer", "disk"]
+  },
+  {
+    "title": "loginctl",
+    "description": "Lock the current session",
+    "command": "loginctl lock-session",
+    "keywords": ["lock", "screen", "session", "loginctl"]
+  },
+  {
+    "title": "loginctl",
+    "description": "List logged-in sessions",
+    "command": "loginctl list-sessions",
+    "keywords": ["list", "sessions", "logged", "in", "users", "loginctl"]
+  },
+  {
+    "title": "pactl",
+    "description": "List audio output devices",
+    "command": "pactl list short sinks",
+    "keywords": ["list", "audio", "output", "devices", "speakers", "pactl"]
+  },
+  {
+    "title": "pactl",
+    "description": "Set the system volume to 50 percent",
+    "command": "pactl set-sink-volume @DEFAULT_SINK@ 50%",
+    "keywords": ["set", "volume", "audio", "sound", "50"]
+  },
+  {
+    "title": "pactl",
+    "description": "Mute or unmute the audio output",
+    "command": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+    "keywords": ["mute", "unmute", "audio", "sound", "toggle"]
+  },
+  {
+    "title": "ip",
+    "description": "Show the default gateway",
+    "command": "ip route show default",
+    "keywords": ["default", "gateway", "route", "network", "ip"]
+  },
+  {
+    "title": "flatpak",
+    "description": "Install a Flatpak application",
+    "command": "flatpak install {{package}}",
+    "keywords": ["install", "application", "flatpak"]
+  },
+  {
+    "title": "strace",
+    "description": "Show system calls made by a running process",
+    "command": "sudo strace -p {{pid}}",
+    "keywords": ["trace", "syscalls", "process", "debug", "linux", "strace"]
+  },
+  {
+    "title": "strace",
+    "description": "Summarize system calls made by a running process",
+    "command": "sudo strace -c -p {{pid}}",
+    "keywords": ["trace", "syscalls", "summary", "process", "debug", "strace"]
+  },
+  {
+    "title": "strace",
+    "description": "Show system calls with stack traces",
+    "command": "sudo strace -k -p {{pid}}",
+    "keywords": ["trace", "syscalls", "stack", "process", "debug", "strace"]
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "title": "wf-recorder",
+    "description": "Record the screen to a video file on Wayland",
+    "command": "wf-recorder -f {{destination}}",
+    "keywords": ["record", "screen", "desktop", "video", "capture", "screencast", "wayland", "wlroots"]
+  },
+  {
+    "title": "grim",
+    "description": "Take a screenshot on Wayland",
+    "command": "grim {{destination}}",
+    "keywords": ["screenshot", "take", "screen", "capture", "image", "wayland", "wlroots"]
+  },
+  {
+    "title": "wlr-randr",
+    "description": "Show screen resolutions and outputs on Wayland",
+    "command": "wlr-randr",
+    "keywords": ["screen", "resolution", "monitor", "display", "outputs", "wayland", "wlroots"]
+  },
+  {
+    "title": "wl-copy",
+    "description": "Copy a file's contents to the clipboard on Wayland",
+    "command": "wl-copy < {{path}}",
+    "keywords": ["copy", "clipboard", "file", "contents", "wayland"]
+  },
+  {
+    "title": "wl-paste",
+    "description": "Paste the clipboard to a file on Wayland",
+    "command": "wl-paste > {{destination}}",
+    "keywords": ["paste", "clipboard", "save", "file", "wayland"]
+  }
+]

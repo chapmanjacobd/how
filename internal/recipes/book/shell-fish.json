@@ -1,0 +1,98 @@
+[
+  {
+    "title": "fish_add_path",
+    "description": "Add a directory to the fish PATH",
+    "command": "fish_add_path {{path}}",
+    "keywords": ["add", "path", "directory", "environment", "fish"]
+  },
+  {
+    "title": "abbr",
+    "description": "Create a fish abbreviation",
+    "command": "abbr --add {{name}} '{{pattern}}'",
+    "keywords": ["create", "abbreviation", "abbr", "alias", "shortcut", "fish"]
+  },
+  {
+    "title": "set",
+    "description": "Set a universal fish environment variable",
+    "command": "set -Ux {{name}} '{{pattern}}'",
+    "keywords": ["set", "environment", "variable", "universal", "export", "fish"]
+  },
+  {
+    "title": "funcsave",
+    "description": "Save a fish function to disk",
+    "command": "funcsave {{name}}",
+    "keywords": ["save", "persist", "function", "fish"]
+  },
+  {
+    "title": "fish_update_completions",
+    "description": "Update fish shell completions",
+    "command": "fish_update_completions",
+    "keywords": ["update", "completions", "fish", "shell"]
+  },
+  {
+    "title": "history",
+    "description": "Search fish shell history",
+    "command": "history search --contains {{pattern}}",
+    "keywords": ["search", "history", "fish", "shell", "commands"]
+  },
+  {
+    "title": "source",
+    "description": "Activate a Python virtual environment in fish",
+    "command": "source .venv/bin/activate.fish",
+    "keywords": ["activate", "python", "virtualenv", "venv", "environment", "fish"]
+  },
+  {
+    "title": "source",
+    "description": "Reload the fish configuration",
+    "command": "source ~/.config/fish/config.fish",
+    "keywords": ["reload", "shell", "config", "fish", "profile"]
+  },
+  {
+    "title": "for",
+    "description": "Rename all files with one extension to another in fish",
+    "command": "for f in *.{{old_ext}}; mv -- $f (string replace -r '\\.{{old_ext}}$' '.{{new_ext}}' $f); end",
+    "keywords": ["rename", "all", "files", "extension", "bulk", "fish"]
+  },
+  {
+    "title": "for",
+    "description": "Organize files into folders by extension in fish",
+    "command": "for f in *.*; set ext (string split -m1 . $f)[-1]; mkdir -p $ext; mv -- $f \"$ext/\"; end",
+    "keywords": ["organize", "sort", "files", "folders", "extension", "group", "fish"]
+  },
+  {
+    "title": "for",
+    "description": "Replace spaces with underscores in filenames in fish",
+    "command": "for f in *; mv -- $f (string replace -a ' ' '_' $f); end",
+    "keywords": ["rename", "replace", "spaces", "underscores", "filenames", "batch", "fish"]
+  },
+  {
+    "title": "for",
+    "description": "Add a prefix to every filename in fish",
+    "command": "for f in *; mv -- $f '{{prefix}}'$f; end",
+    "keywords": ["add", "prefix", "filenames", "batch", "rename", "fish"]
+  },
+  {
+    "title": "for",
+    "description": "Lowercase every filename in fish",
+    "command": "for f in *; mv -- $f (string lower $f); end",
+    "keywords": ["lowercase", "filenames", "batch", "rename", "fish"]
+  },
+  {
+    "title": "comm",
+    "description": "Show lines only in the first file in fish",
+    "command": "comm -23 (sort {{path}} | psub) (sort {{destination}} | psub)",
+    "keywords": ["lines", "only", "first", "file", "difference", "compare", "fish"]
+  },
+  {
+    "title": "printf",
+    "description": "Print each PATH entry on its own line in fish",
+    "command": "printf '%s\\n' $PATH",
+    "keywords": ["path", "entries", "list", "environment", "fish"]
+  },
+  {
+    "title": "eval",
+    "description": "Start an SSH agent in fish",
+    "command": "eval (ssh-agent -c)",
+    "keywords": ["start", "ssh", "agent", "fish", "authentication"]
+  }
+]

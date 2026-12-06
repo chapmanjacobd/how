@@ -61,7 +61,7 @@ func TestCleanRemovesExactDuplicateEntries(t *testing.T) {
 		{Title: "find", Description: "Find files", Command: "find {{path}}", Keywords: []string{"find"}},
 		{Title: "find", Description: "Find directories", Command: "find {{path}}", Keywords: []string{"find"}},
 	}
-	result := clean(entries)
+	result := clean("test.json", entries)
 
 	if got, want := len(result.entries), 2; got != want {
 		t.Errorf("len(entries) = %d, want %d", got, want)
@@ -80,12 +80,10 @@ func TestCleanRemovesExactDuplicateEntries(t *testing.T) {
 func TestFormatRoundTrip(t *testing.T) {
 	entries := []entry{
 		{
-			Title:         "find",
-			Description:   "Find files",
-			Command:       `find {{path}} -name "<pattern>"`,
-			Shell:         "bash,zsh",
-			DisplayServer: "x11",
-			Keywords:      []string{"find", "files"},
+			Title:       "find",
+			Description: "Find files",
+			Command:     `find {{path}} -name "<pattern>"`,
+			Keywords:    []string{"find", "files"},
 		},
 		{
 			Title:       "pdfunite",
@@ -104,12 +102,18 @@ func TestFormatRoundTrip(t *testing.T) {
 	}
 }
 
-func TestFormatOmitsEmptyShell(t *testing.T) {
+func TestFormatOmitsEnvironmentFields(t *testing.T) {
 	data := string(format([]entry{{Title: "echo", Description: "Say hi", Command: "echo hi", Keywords: []string{"echo"}}}))
-	if strings.Contains(data, `"shell"`) {
-		t.Errorf("format() emitted an empty shell field:\n%s", data)
+	for _, field := range []string{`"platform"`, `"shell"`, `"display_server"`} {
+		if strings.Contains(data, field) {
+			t.Errorf("format() emitted environment field %s:\n%s", field, data)
+		}
 	}
-	if strings.Contains(data, `"display_server"`) {
-		t.Errorf("format() emitted an empty display server field:\n%s", data)
+}
+
+func TestDecodeRejectsEnvironmentFieldsOnEntries(t *testing.T) {
+	data := []byte(`[{"title":"find","description":"Find files","command":"find .","platform":"unix","keywords":[]}]`)
+	if _, err := decode(data); err == nil {
+		t.Fatal("decode() accepted a platform field in an entry")
 	}
 }

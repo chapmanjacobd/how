@@ -90,8 +90,8 @@ help:
 		'  fmt            format Go files' \
 		'  fmt-check      fail if any Go file is not formatted' \
 		'  check          run fmt-check, vet, recipes-check, and tests' \
-		'  recipes        normalize and deduplicate recipes.json' \
-		'  recipes-check  fail when recipes.json needs cleanup' \
+		'  recipes        normalize and deduplicate recipe files' \
+		'  recipes-check  fail when recipe files need cleanup' \
 		'  bump-snapshots update the pinned tldr and cheat revisions' \
 		'  tidy           tidy go.mod with the Go 1.24 language version' \
 		'  run            build and run; pass arguments with ARGS="..."' \

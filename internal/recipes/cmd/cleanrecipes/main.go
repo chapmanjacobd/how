@@ -1,9 +1,10 @@
 // Command cleanrecipes normalizes the embedded recipe book.
 //
 // It trims whitespace, removes empty and duplicate keywords while preserving
-// order, drops byte-for-byte duplicate entries, and rewrites recipes.json in
-// the project's formatting style. Use -check in CI to fail when cleanup is
-// needed without modifying the file.
+// order, drops byte-for-byte duplicate entries, and rewrites each recipe file
+// in the project's formatting style. A recipe file's name declares its
+// platform, shell, and display-server constraints. Use -check in CI to fail
+// when cleanup is needed without modifying files.
 package main
 
 import (
@@ -22,16 +23,14 @@ import (
 )
 
 type entry struct {
-	Title         string   `json:"title"`
-	Description   string   `json:"description"`
-	Command       string   `json:"command"`
-	Platform      string   `json:"platform,omitempty"`
-	Shell         string   `json:"shell,omitempty"`
-	DisplayServer string   `json:"display_server,omitempty"`
-	Keywords      []string `json:"keywords"`
+	Title       string   `json:"title"`
+	Description string   `json:"description"`
+	Command     string   `json:"command"`
+	Keywords    []string `json:"keywords"`
 }
 
 type removedKeyword struct {
+	file    string
 	entry   string
 	keyword string
 }
@@ -44,70 +43,93 @@ type report struct {
 	duplicateDescriptions []string
 }
 
+type fileInput struct {
+	name    string
+	path    string
+	data    []byte
+	entries []entry
+	cleaned []byte
+}
+
 func main() {
-	path := flag.String("path", "", "path to recipes.json")
+	dir := flag.String("dir", "", "directory containing recipe JSON files")
 	check := flag.Bool("check", false, "report whether cleanup is needed without writing")
 	verbose := flag.Bool("v", false, "print each removed keyword")
 	duplicates := flag.Bool("duplicates", false, "print duplicate commands and descriptions")
 	flag.Parse()
 
-	resolved, err := resolvePath(*path)
+	resolved, err := resolveDir(*dir)
 	if err != nil {
 		fail(err)
 	}
-	original, err := os.ReadFile(resolved)
+	inputs, err := readDir(resolved)
 	if err != nil {
 		fail(err)
 	}
-	parsed, err := decode(original)
-	if err != nil {
-		fail(fmt.Errorf("%s: %w", resolved, err))
-	}
-	if err := validate(parsed); err != nil {
-		fail(fmt.Errorf("%s: %w", resolved, err))
-	}
 
-	result := clean(parsed)
-	data := format(result.entries)
-	changed := !bytes.Equal(original, data)
+	totalEntries := 0
+	totalRemoved := 0
+	totalDuplicateEntries := 0
+	changed := 0
+	for i := range inputs {
+		result := clean(inputs[i].name, inputs[i].entries)
+		inputs[i].cleaned = format(result.entries)
+		if !bytes.Equal(inputs[i].data, inputs[i].cleaned) {
+			changed++
+		}
+		totalEntries += len(result.entries)
+		totalRemoved += len(result.removedKeywords)
+		totalDuplicateEntries += result.duplicateEntries
 
-	if *verbose {
-		for _, removed := range result.removedKeywords {
-			keyword := removed.keyword
-			if keyword == "" {
-				keyword = "(blank)"
+		if *verbose {
+			for _, removed := range result.removedKeywords {
+				keyword := removed.keyword
+				if keyword == "" {
+					keyword = "(blank)"
+				}
+				fmt.Fprintf(os.Stderr, "removed keyword %q from %q in %s\n",
+					keyword, removed.entry, removed.file)
 			}
-			fmt.Fprintf(os.Stderr, "removed keyword %q from %q\n", keyword, removed.entry)
 		}
-	}
-	if *duplicates {
-		for _, command := range result.duplicateCommands {
-			fmt.Fprintf(os.Stderr, "duplicate command: %s\n", command)
-		}
-		for _, description := range result.duplicateDescriptions {
-			fmt.Fprintf(os.Stderr, "duplicate description: %s\n", description)
+		if *duplicates {
+			for _, command := range result.duplicateCommands {
+				fmt.Fprintf(os.Stderr, "duplicate command in %s: %s\n", inputs[i].name, command)
+			}
+			for _, description := range result.duplicateDescriptions {
+				fmt.Fprintf(os.Stderr, "duplicate description in %s: %s\n", inputs[i].name, description)
+			}
 		}
 	}
 
 	if *check {
-		if changed {
-			fmt.Fprintf(os.Stderr, "%s needs cleanup (%d recipes, %d duplicate/blank keywords, %d duplicate entries)\n",
-				resolved, len(result.entries), len(result.removedKeywords), result.duplicateEntries)
+		if changed > 0 {
+			fmt.Fprintf(os.Stderr, "%s needs cleanup (%d recipes across %d files, %d duplicate/blank keywords, %d duplicate entries)\n",
+				resolved, totalEntries, len(inputs), totalRemoved, totalDuplicateEntries)
+			for _, input := range inputs {
+				if !bytes.Equal(input.data, input.cleaned) {
+					fmt.Fprintf(os.Stderr, "  %s\n", input.path)
+				}
+			}
 			os.Exit(1)
 		}
-		fmt.Printf("%s is clean (%d recipes)\n", resolved, len(result.entries))
+		fmt.Printf("%s is clean (%d recipes across %d files)\n", resolved, totalEntries, len(inputs))
 		return
 	}
 
-	if !changed {
-		fmt.Printf("%s is clean (%d recipes)\n", resolved, len(result.entries))
+	if changed == 0 {
+		fmt.Printf("%s is clean (%d recipes across %d files)\n", resolved, totalEntries, len(inputs))
 		return
 	}
-	if err := write(resolved, data); err != nil {
-		fail(err)
+	for _, input := range inputs {
+		if bytes.Equal(input.data, input.cleaned) {
+			continue
+		}
+		if err := write(input.path, input.cleaned); err != nil {
+			fail(err)
+		}
 	}
-	fmt.Printf("cleaned %s: %d recipes, removed %d duplicate/blank keywords and %d duplicate entries\n",
-		resolved, len(result.entries), len(result.removedKeywords), result.duplicateEntries)
+	fmt.Printf("cleaned %s: %d recipes across %d files, removed %d duplicate/blank keywords and %d duplicate entries\n",
+		resolved, totalEntries, len(inputs), totalRemoved, totalDuplicateEntries)
 }
 
 func fail(err error) {
@@ -115,19 +137,65 @@ func fail(err error) {
 	os.Exit(1)
 }
 
-func resolvePath(path string) (string, error) {
-	if path != "" {
-		return path, nil
+func resolveDir(dir string) (string, error) {
+	if dir != "" {
+		return dir, nil
 	}
 	for _, candidate := range []string{
-		"recipes.json",
-		filepath.Join("internal", "recipes", "recipes.json"),
+		filepath.Join("internal", "recipes", "book"),
+		"book",
 	} {
-		if _, err := os.Stat(candidate); err == nil {
+		if info, err := os.Stat(candidate); err == nil && info.IsDir() {
 			return candidate, nil
 		}
 	}
-	return "", errors.New("recipes.json not found; use -path")
+	return "", errors.New("recipe directory not found; use -dir")
+}
+
+func readDir(dir string) ([]fileInput, error) {
+	dirEntries, err := os.ReadDir(dir)
+	if err != nil {
+		return nil, err
+	}
+	var inputs []fileInput
+	seen := make(map[recipes.Constraints]string)
+	for _, dirEntry := range dirEntries {
+		if dirEntry.IsDir() || !strings.HasSuffix(dirEntry.Name(), ".json") {
+			continue
+		}
+		constraints, err := recipes.ParseFilename(dirEntry.Name())
+		if err != nil {
+			return nil, err
+		}
+		if previous, ok := seen[constraints]; ok {
+			return nil, fmt.Errorf("%s and %s declare the same constraints (%s)",
+				previous, dirEntry.Name(), constraints)
+		}
+		seen[constraints] = dirEntry.Name()
+
+		path := filepath.Join(dir, dirEntry.Name())
+		data, err := os.ReadFile(path)
+		if err != nil {
+			return nil, err
+		}
+		entries, err := decode(data)
+		if err != nil {
+			return nil, fmt.Errorf("%s: %w", path, err)
+		}
+		if err := validate(entries); err != nil {
+			return nil, fmt.Errorf("%s: %w", path, err)
+		}
+		inputs = append(inputs, fileInput{
+			name:    dirEntry.Name(),
+			path:    path,
+			data:    data,
+			entries: entries,
+		})
+	}
+	if len(inputs) == 0 {
+		return nil, fmt.Errorf("no recipe JSON files in %s", dir)
+	}
+	return inputs, nil
 }
 
 func decode(data []byte) ([]entry, error) {
@@ -149,20 +217,11 @@ func validate(entries []entry) error {
 		if entry.Title == "" || entry.Description == "" || entry.Command == "" {
 			return fmt.Errorf("recipe %d is missing a title, description, or command", i)
 		}
-		if !recipes.ValidShell(entry.Shell) {
-			return fmt.Errorf("recipe %d has unsupported shell %q", i, entry.Shell)
-		}
-		if !recipes.ValidPlatform(entry.Platform) {
-			return fmt.Errorf("recipe %d has unsupported platform %q", i, entry.Platform)
-		}
-		if !recipes.ValidDisplayServer(entry.DisplayServer) {
-			return fmt.Errorf("recipe %d has unsupported display server %q", i, entry.DisplayServer)
-		}
 	}
 	return nil
 }
 
-func clean(entries []entry) report {
+func clean(file string, entries []entry) report {
 	result := report{entries: make([]entry, 0, len(entries))}
 	seenEntries := make(map[string]bool, len(entries))
 	commandCounts := make(map[string]int, len(entries))
@@ -173,12 +232,10 @@ func clean(entries []entry) report {
 		current.Title = strings.TrimSpace(current.Title)
 		current.Description = strings.TrimSpace(current.Description)
 		current.Command = strings.TrimSpace(current.Command)
-		current.Platform = strings.TrimSpace(current.Platform)
-		current.Shell = strings.TrimSpace(current.Shell)
-		current.DisplayServer = strings.TrimSpace(current.DisplayServer)
 		current.Keywords = keywords
 		for _, keyword := range removed {
 			result.removedKeywords = append(result.removedKeywords, removedKeyword{
+				file:    file,
 				entry:   current.Description,
 				keyword: keyword,
 			})
@@ -226,9 +283,6 @@ func entryKey(entry entry) string {
 		entry.Title,
 		entry.Description,
 		entry.Command,
-		entry.Platform,
-		entry.Shell,
-		entry.DisplayServer,
 		strings.Join(entry.Keywords, "\x1f"),
 	}, "\x1e")
 }
@@ -284,21 +338,6 @@ func format(entries []entry) []byte {
 		b.WriteString(",\n    \"command\": ")
 		b.WriteString(jsonString(current.Command))
 		b.WriteString(",\n")
-		if current.Platform != "" {
-			b.WriteString("    \"platform\": ")
-			b.WriteString(jsonString(current.Platform))
-			b.WriteString(",\n")
-		}
-		if current.Shell != "" {
-			b.WriteString("    \"shell\": ")
-			b.WriteString(jsonString(current.Shell))
-			b.WriteString(",\n")
-		}
-		if current.DisplayServer != "" {
-			b.WriteString("    \"display_server\": ")
-			b.WriteString(jsonString(current.DisplayServer))
-			b.WriteString(",\n")
-		}
 		b.WriteString("    \"keywords\": ")
 		b.WriteString(jsonStrings(current.Keywords))
 		b.WriteString("\n  }")

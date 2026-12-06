@@ -1,0 +1,14 @@
+[
+  {
+    "title": "git",
+    "description": "Clone a repository without downloading Git LFS files",
+    "command": "GIT_LFS_SKIP_SMUDGE=1 git clone {{url}}",
+    "keywords": ["clone", "lfs", "large", "files", "skip", "download"]
+  },
+  {
+    "title": "op",
+    "description": "Load a 1Password secret into an environment variable",
+    "command": "export {{name}}=$(op item get '{{item}}' --fields password | jq -r)",
+    "keywords": ["1password", "secret", "environment", "variable", "export", "op"]
+  }
+]

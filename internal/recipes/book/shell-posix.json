@@ -1,0 +1,38 @@
+[
+  {
+    "title": "source",
+    "description": "Activate a Python virtual environment",
+    "command": "source .venv/bin/activate",
+    "keywords": ["activate", "python", "virtualenv", "venv", "environment"]
+  },
+  {
+    "title": "mv",
+    "description": "Rename all files with one extension to another extension",
+    "command": "for f in *.{{old_ext}}; do mv -- \"$f\" \"${f%.*}.{{new_ext}}\"; done",
+    "keywords": ["rename", "all", "files", "extension", "jpg", "png", "bulk"]
+  },
+  {
+    "title": "shell",
+    "description": "Organize files into folders by extension",
+    "command": "for f in *.*; do mkdir -p \"${f##*.}\"; mv -- \"$f\" \"${f##*.}/\"; done",
+    "keywords": ["organize", "sort", "files", "folders", "extension", "group"]
+  },
+  {
+    "title": "shell",
+    "description": "Add a prefix to every filename",
+    "command": "for f in *; do mv -- \"$f\" \"{{prefix}}$f\"; done",
+    "keywords": ["add", "prefix", "filenames", "batch", "rename"]
+  },
+  {
+    "title": "shell",
+    "description": "Lowercase every filename",
+    "command": "for f in *; do mv -- \"$f\" \"$(printf '%s' \"$f\" | tr '[:upper:]' '[:lower:]')\"; done",
+    "keywords": ["lowercase", "filenames", "batch", "rename"]
+  },
+  {
+    "title": "export",
+    "description": "Add a directory to the PATH for this session",
+    "command": "export PATH=\"{{path}}:$PATH\"",
+    "keywords": ["add", "path", "directory", "environment", "export", "session", "bash", "zsh"]
+  }
+]
