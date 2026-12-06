@@ -50,10 +50,11 @@ The first query downloads three pinned assets and verifies their checksums:
 | tldr-pages snapshot | ~7 MB | `$XDG_CACHE_HOME/how/` |
 | cheat/cheatsheets snapshot | ~100 KB | `$XDG_CACHE_HOME/how/` |
 
-It then embeds the reference entries and captures options from local man pages
-and completion files, caching a ~10 MB index in `$XDG_DATA_HOME/how/index/`.
-The man page pass can take a minute or more; on a terminal it shows a progress
-bar. After setup, queries are local and CPU-only.
+It then embeds the reference entries and captures options, documented value
+choices, and completion value types from local man pages and completion files,
+caching a ~10 MB index in `$XDG_DATA_HOME/how/index/`. The man page pass can
+take a minute or more; on a terminal it shows a progress bar. After setup,
+queries are local and CPU-only.
 
 ```console
 $ how "convert png to jpg"      # downloads and indexes on first use
@@ -119,8 +120,8 @@ known fields, but it cannot invent a new command or flag.
 
 ### Local man pages and completions
 
-For modifiers that are ordinary boolean options, `how` uses the local man page
-and shell completion files for the matched command:
+For modifiers that are options, `how` uses the local man page and shell
+completion files for the matched command:
 
 ```console
 $ how "remove files recursively"
@@ -131,18 +132,43 @@ docker ps --no-trunc -a
 
 $ how "git log with graph"
 git log --graph --oneline ...
+
+$ how "list files sort by size"
+ls --sort=size -l ...
+
+$ how "git log since yesterday"
+git log --since=yesterday --oneline ...
+
+$ how "curl output to file"
+curl --output {{path}} -O {{url}}
 ```
 
-Only options found in local documentation are eligible. Options that require
-a value are skipped. A flag already present in the command is not added
-twice. If no local documentation exists, the table entry is unchanged.
+Only options found in local documentation are eligible. A flag already present
+in the command is not added twice. If no local documentation exists, the table
+entry is unchanged.
 
-The index captures this option vocabulary while it is built. Recipes are
-processed first, and a progress bar reports the work on a terminal. Commands
-the catalog does not cover are still looked up from `man` and the standard
-bash, zsh, and fish completion directories at query time, so they behave as
-before. After installing or updating man pages, run `how index --rebuild` to
-refresh the captured options. The lookup downloads nothing.
+Value-taking options are added only when `how` can ground the value:
+
+- the man page documents a closed set of choices, such as
+  `ls --sort=WORD` with `none`, `size`, `time`, and `extension`;
+- the request supplies the value, such as `since yesterday` or
+  `--since='2 weeks ago'`; or
+- a completion file says the value is a file, directory, user, host, URL, or
+  command, in which case the value stays as a `{{placeholder}}`.
+
+A conservative fallback also recognises two distinct words from an option
+description, but only when the description is not negated and the match is
+unambiguous. This is deliberately narrow: it cannot turn an unrelated request
+into a flag merely because the two share one common word.
+
+The index captures this vocabulary while it is built. Recipes are processed
+first, and a progress bar reports the work on a terminal. Commands the catalog
+does not cover are still looked up from `man` and the standard bash, zsh, and
+fish completion directories at query time, so they behave as before.
+Completion files enrich man page options with value types and documented
+choices instead of replacing the man page option list. After installing or
+updating man pages, run `how index --rebuild` to refresh the captured options.
+The lookup downloads nothing.
 
 The index is compiled from the [tldr-pages](https://github.com/tldr-pages/tldr)
 and [cheat/cheatsheets](https://github.com/cheat/cheatsheets) snapshots
@@ -426,10 +452,11 @@ Absolute `XDG_*` variables still override those defaults on every platform.
 
 - It does not execute commands. It prints them; you review and run them.
 - It does not invent a command family. Composition is limited to whitelisted
-  grammars over columns, plus boolean flags captured from local man pages or
-  completion files for the matched command.
-- It does not add options that require a value, and it does not add a flag that
-  is already present in the command.
+  grammars over columns, plus documented options and values captured from local
+  man pages or completion files for the matched command.
+- It does not invent option values. It adds a value-taking option only when the
+  value is documented, supplied in the request, or left as a typed placeholder,
+  and it does not add a flag that is already present in the command.
 - It always leaves path, source, and destination `{{placeholders}}` for you to
   fill in. It only fills values that can be recovered confidently, such as
   URLs, hosts, ports, sizes, and file extensions.
