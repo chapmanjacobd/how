@@ -829,9 +829,10 @@ var descriptionCueWords = func() []string {
 
 // descriptionKeywords reduces a man page option description to a small set of
 // words that can participate in the conservative keyword fallback. It is a
-// proof of concept: descriptions with a negation are skipped entirely, and the
-// fallback requires at least two distinct keyword matches before it adds a
-// flag.
+// proof of concept: descriptions with a negation are skipped entirely. The
+// fallback needs either two distinct keyword matches or one rare, longer word
+// that appears in only one documented option, and it never adds a required
+// value option.
 func descriptionKeywords(description string) []string {
 	if description == "" || descriptionHasNegation(description) {
 		return nil
@@ -876,43 +877,117 @@ func descriptionHasNegation(description string) bool {
 	return false
 }
 
+const (
+	// keywordWeight scales inverse-document-frequency scores so ties are exact
+	// without floating-point comparisons.
+	keywordWeight = 1000
+	// distinctiveKeywordMinLen is the shortest query word allowed to select a
+	// flag on its own. Short words such as "size" are too ambiguous.
+	distinctiveKeywordMinLen = 6
+	// singleKeywordMinOptions keeps a one-word match from looking distinctive
+	// in a command that documents only a couple of options.
+	singleKeywordMinOptions = 3
+	// keywordScoreMargin is the lead the winner must have over the runner-up.
+	keywordScoreMargin = keywordWeight / 4
+)
+
 func applyKeywordOptions(command string, insertAt int, query string, doc index.CommandDocs) (string, bool) {
 	if len(doc.Flags) == 0 || insertAt < 0 || insertAt > len(command) {
 		return "", false
 	}
-	words := splitWords(query)
+	if queryHasNegation(query) {
+		// A weak description match must not turn "without delete" into
+		// -delete. Strong option cues still work independently.
+		return "", false
+	}
+
+	var keywordFlags []index.Flag
+	for _, flag := range doc.Flags {
+		if !flag.TakesValue && len(flag.Keywords) > 0 {
+			keywordFlags = append(keywordFlags, flag)
+		}
+	}
+	if len(keywordFlags) == 0 {
+		return "", false
+	}
+
+	type wordInfo struct {
+		word        string
+		df          int
+		distinctive bool
+	}
+	var words []wordInfo
+	for _, word := range splitWords(query) {
+		if len(word) < 4 || keywordStopWords[word] {
+			continue
+		}
+		df := 0
+		for _, flag := range keywordFlags {
+			if flagKeywordMatches(flag, word) {
+				df++
+			}
+		}
+		if df == 0 {
+			continue
+		}
+		words = append(words, wordInfo{
+			word:        word,
+			df:          df,
+			distinctive: len(word) >= distinctiveKeywordMinLen && df == 1,
+		})
+	}
+	if len(words) == 0 {
+		return "", false
+	}
+
 	type candidate struct {
 		flag  index.Flag
 		score int
 	}
 	var best []candidate
-	bestScore := 0
-	for _, flag := range doc.Flags {
-		if flag.TakesValue || len(flag.Keywords) == 0 || flagPresent(command, flag) {
+	bestScore, secondScore := 0, 0
+	for _, flag := range keywordFlags {
+		if flagPresent(command, flag) {
 			continue
 		}
 		score := 0
-		for _, word := range words {
-			if len(word) < 4 || keywordStopWords[word] {
+		matches := 0
+		strong := 0
+		for _, info := range words {
+			if !flagKeywordMatches(flag, info.word) {
 				continue
 			}
-			if flagKeywordMatches(flag, word) {
-				score++
+			matches++
+			score += keywordWeight / info.df
+			if info.distinctive {
+				strong++
 			}
 		}
-		if score < 2 {
+		if matches == 0 {
 			continue
+		}
+		if matches < 2 {
+			if strong == 0 || len(keywordFlags) < singleKeywordMinOptions {
+				continue
+			}
 		}
 		switch {
 		case score > bestScore:
+			secondScore = bestScore
 			bestScore = score
 			best = []candidate{{flag: flag, score: score}}
 		case score == bestScore:
 			best = append(best, candidate{flag: flag, score: score})
+		case score > secondScore:
+			secondScore = score
 		}
 	}
 	if len(best) != 1 {
 		// An ambiguous keyword match is not safe enough to compose.
+		return "", false
+	}
+	if secondScore > 0 && bestScore-secondScore < keywordScoreMargin {
+		// A narrow lead is still ambiguous.
 		return "", false
 	}
 	return insertSelected(command, insertAt, []selectedFlag{{flag: best[0].flag}})
@@ -940,6 +1015,21 @@ func keywordMatches(keyword, word string) bool {
 	if len(keyword) >= 4 && strings.HasPrefix(word, keyword) &&
 		isInflection(strings.TrimPrefix(word, keyword)) {
 		return true
+	}
+	return false
+}
+
+var queryNegationWords = map[string]bool{
+	"without": true, "not": true, "never": true, "no": true,
+	"exclude": true, "excludes": true, "excluding": true,
+	"except": true, "unless": true, "non": true, "cannot": true,
+}
+
+func queryHasNegation(query string) bool {
+	for _, word := range splitWords(query) {
+		if queryNegationWords[word] {
+			return true
+		}
 	}
 	return false
 }

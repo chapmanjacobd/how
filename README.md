@@ -156,10 +156,14 @@ Value-taking options are added only when `how` can ground the value:
 - a completion file says the value is a file, directory, user, host, URL, or
   command, in which case the value stays as a `{{placeholder}}`.
 
-A conservative fallback also recognises two distinct words from an option
-description, but only when the description is not negated and the match is
-unambiguous. This is deliberately narrow: it cannot turn an unrelated request
-into a flag merely because the two share one common word.
+A conservative fallback also recognises words from an option description when
+the description is not negated and the match is unambiguous. It accepts either
+two distinct matching words or one rare, longer word that occurs in only one
+documented option. Short or widely shared words never select a flag on their
+own, and a tie or narrow lead between options returns no change. This is
+deliberately narrow:
+it cannot turn an unrelated request into a flag merely because the two share
+one common word.
 
 The index captures this vocabulary while it is built. Recipes are processed
 first, and a progress bar reports the work on a terminal. Commands the catalog

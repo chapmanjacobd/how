@@ -276,6 +276,22 @@ func TestOptionsAddsKeywordFallback(t *testing.T) {
 	}
 }
 
+func TestOptionsKeywordFallbackPrefersRareMatch(t *testing.T) {
+	doc := testCommandDoc(
+		docs.Option{Long: "--one", Description: "match large files"},
+		docs.Option{Long: "--two", Description: "match files quickly"},
+		docs.Option{Long: "--three", Description: "display other entries"},
+	)
+	catalog := index.DocsCatalog{"tool": doc}
+	got, ok := Options(context.Background(), xdg.Paths{}, catalog, "tool match large", "tool")
+	if !ok {
+		t.Fatal("Options() returned no change")
+	}
+	if got != "tool --one" {
+		t.Errorf("Options() = %q, want tool --one", got)
+	}
+}
+
 func TestOptionsSkipsAmbiguousKeywordFallback(t *testing.T) {
 	doc := testCommandDoc(
 		docs.Option{Long: "--first", Description: "sort largest first"},
@@ -294,6 +310,57 @@ func TestOptionsSkipsSingleKeywordMatch(t *testing.T) {
 	catalog := index.DocsCatalog{"ls": doc}
 	if got, ok := Options(context.Background(), xdg.Paths{}, catalog, "list files by size", "ls -l"); ok {
 		t.Errorf("Options() = %q, want no change for a single generic keyword", got)
+	}
+}
+
+func TestOptionsAddsSingleDistinctiveKeyword(t *testing.T) {
+	doc := testCommandDoc(
+		docs.Option{Short: "-S", Description: "sort by file size, largest first"},
+		docs.Option{Long: "--all", Description: "do not ignore entries starting with ."},
+		docs.Option{Long: "--human-readable", Description: "print sizes in human readable format"},
+		docs.Option{Long: "--directory", Description: "list directories themselves"},
+	)
+	catalog := index.DocsCatalog{"ls": doc}
+	got, ok := Options(context.Background(), xdg.Paths{}, catalog, "list files largest", "ls -l")
+	if !ok {
+		t.Fatal("Options() returned no change")
+	}
+	if got != "ls -S -l" {
+		t.Errorf("Options() = %q, want ls -S -l", got)
+	}
+}
+
+func TestOptionsSkipsGenericSingleKeywordMatch(t *testing.T) {
+	doc := testCommandDoc(
+		docs.Option{Long: "--size", Description: "print allocated size"},
+		docs.Option{Long: "--all", Description: "do not ignore entries starting with ."},
+		docs.Option{Long: "--reverse", Description: "reverse order while sorting"},
+	)
+	catalog := index.DocsCatalog{"ls": doc}
+	if got, ok := Options(context.Background(), xdg.Paths{}, catalog, "list files size", "ls -l"); ok {
+		t.Errorf("Options() = %q, want no change for a short generic keyword", got)
+	}
+}
+
+func TestOptionsSkipsSingleKeywordInSmallOptionSet(t *testing.T) {
+	doc := testCommandDoc(
+		docs.Option{Short: "-S", Description: "sort by file size, largest first"},
+	)
+	catalog := index.DocsCatalog{"ls": doc}
+	if got, ok := Options(context.Background(), xdg.Paths{}, catalog, "list files largest", "ls -l"); ok {
+		t.Errorf("Options() = %q, want no change when the option set is too small to establish rarity", got)
+	}
+}
+
+func TestOptionsSkipsKeywordFallbackForNegatedQuery(t *testing.T) {
+	doc := testCommandDoc(
+		docs.Option{Long: "--delete", Description: "delete matching files"},
+		docs.Option{Long: "--older", Description: "match older files"},
+		docs.Option{Long: "--newer", Description: "match newer files"},
+	)
+	catalog := index.DocsCatalog{"find": doc}
+	if got, ok := Options(context.Background(), xdg.Paths{}, catalog, "find files without delete", "find . -type f"); ok {
+		t.Errorf("Options() = %q, want no change for a negated query", got)
 	}
 }
 
