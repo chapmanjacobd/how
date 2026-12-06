@@ -1,6 +1,9 @@
 package recipes
 
-import "testing"
+import (
+	"strings"
+	"testing"
+)
 
 func TestLoad(t *testing.T) {
 	entries, err := Load()
@@ -19,8 +22,23 @@ func TestLoad(t *testing.T) {
 		if entry.Platform != "common" {
 			t.Errorf("entry %q platform = %q", entry.Title, entry.Platform)
 		}
-		if !validShell(entry.Shell) {
+		if !ValidShell(entry.Shell) {
 			t.Errorf("entry %q has unsupported shell %q", entry.Title, entry.Shell)
+		}
+		seenKeywords := make(map[string]bool, len(entry.Keywords))
+		for _, keyword := range entry.Keywords {
+			if keyword == "" {
+				t.Errorf("entry %q has an empty keyword", entry.Title)
+				continue
+			}
+			if strings.Join(strings.Fields(keyword), " ") != keyword {
+				t.Errorf("entry %q keyword %q has non-normalized whitespace", entry.Title, keyword)
+			}
+			key := strings.ToLower(keyword)
+			if seenKeywords[key] {
+				t.Errorf("entry %q has duplicate keyword %q", entry.Title, keyword)
+			}
+			seenKeywords[key] = true
 		}
 		seen[entry.Command] = true
 	}

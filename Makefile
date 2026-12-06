@@ -16,7 +16,7 @@ GOFLAGS ?=
 LDFLAGS ?=
 GO_SOURCES := $(shell find . -name '*.go' -not -path './.git/*')
 
-.PHONY: all build install install-local test test-race vet lint fmt fmt-check check tidy clean run help
+.PHONY: all build install install-local test test-race vet lint fmt fmt-check check tidy clean run help recipes recipes-check
 
 all: build
 
@@ -55,7 +55,13 @@ fmt-check:
 		exit 1; \
 	fi
 
-check: fmt-check vet test
+recipes:
+	$(GO) run ./internal/recipes/cmd/cleanrecipes $(ARGS)
+
+recipes-check:
+	$(GO) run ./internal/recipes/cmd/cleanrecipes -check
+
+check: fmt-check vet recipes-check test
 
 tidy:
 	$(GO) mod tidy -go=1.24.0
@@ -80,7 +86,9 @@ help:
 		'  lint           run golangci-lint with autofix' \
 		'  fmt            format Go files' \
 		'  fmt-check      fail if any Go file is not formatted' \
-		'  check          run fmt-check, vet, and tests' \
+		'  check          run fmt-check, vet, recipes-check, and tests' \
+		'  recipes        normalize and deduplicate recipes.json' \
+		'  recipes-check  fail when recipes.json needs cleanup' \
 		'  tidy           tidy go.mod with the Go 1.24 language version' \
 		'  run            build and run; pass arguments with ARGS="..."' \
 		'  clean          remove build output' \

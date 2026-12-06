@@ -146,6 +146,7 @@ func (s *Searcher) Search(query string, limit int) []Result {
 	for _, word := range wordList(query) {
 		queryWords[word] = true
 	}
+	targetGroups := mediaGroupsInQuery(queryWords)
 	wantsContainerList := queryTokens[stem("container")] && !strings.Contains(queryLower, "container image") && asksToList(queryLower)
 	queryNegative := hasNegation(queryLower)
 	modifiers := modifierWords(query)
@@ -234,6 +235,15 @@ func (s *Searcher) Search(query string, limit int) []Result {
 		}
 		if descriptionHits > 0 {
 			score += math.Min(0.04, 0.02*float64(descriptionHits))
+		}
+
+		// A query such as "compress an image" names a concrete target type.
+		// Favour entries that mention that type, so image/PDF/video-specific
+		// recipes beat a generic compressor that only shares the verb.
+		for _, group := range targetGroups {
+			if textMentionsAny(view.all, group) {
+				score += 0.25
+			}
 		}
 
 		if wantsSize && (strings.Contains(entry.Command, "{{size}}") || strings.Contains(entry.Command, "-size")) {
@@ -338,6 +348,35 @@ func (s *Searcher) shellOK(entryShell string) bool {
 			if want == current {
 				return true
 			}
+		}
+	}
+	return false
+}
+
+var mediaGroups = [][]string{
+	{"image", "images", "photo", "photos", "picture", "pictures", "png", "jpg", "jpeg", "gif", "webp", "avif"},
+	{"video", "videos", "movie", "movies", "film", "films", "mp4", "mkv", "webm"},
+	{"audio", "audios", "sound", "sounds", "music", "mp3", "wav", "flac"},
+	{"pdf", "pdfs"},
+}
+
+func mediaGroupsInQuery(queryWords map[string]bool) [][]string {
+	var groups [][]string
+	for _, group := range mediaGroups {
+		for _, word := range group {
+			if queryWords[word] {
+				groups = append(groups, group)
+				break
+			}
+		}
+	}
+	return groups
+}
+
+func textMentionsAny(text string, words []string) bool {
+	for _, word := range words {
+		if textContainsWord(text, word) {
+			return true
 		}
 	}
 	return false
@@ -640,7 +679,10 @@ func textContainsWord(text, word string) bool {
 		if candidate == word {
 			return true
 		}
-		return len(word) >= 4 && (strings.HasPrefix(candidate, word) || strings.HasPrefix(word, candidate))
+		if len(word) < 4 || len(candidate) < 4 {
+			return false
+		}
+		return strings.HasPrefix(candidate, word) || strings.HasPrefix(word, candidate)
 	})
 }
 

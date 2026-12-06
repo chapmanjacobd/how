@@ -14,6 +14,8 @@ import (
 //go:embed recipes.json
 var files embed.FS
 
+//go:generate go run ./cmd/cleanrecipes
+
 // Load returns the built-in recipes.
 func Load() ([]index.Entry, error) {
 	data, err := files.ReadFile("recipes.json")
@@ -33,14 +35,16 @@ func Load() ([]index.Entry, error) {
 		if entries[i].Title == "" || entries[i].Description == "" || entries[i].Command == "" {
 			return nil, fmt.Errorf("recipe %d is missing a title, description, or command", i)
 		}
-		if !validShell(entries[i].Shell) {
+		if !ValidShell(entries[i].Shell) {
 			return nil, fmt.Errorf("recipe %d has unsupported shell %q", i, entries[i].Shell)
 		}
 	}
 	return entries, nil
 }
 
-func validShell(value string) bool {
+// ValidShell reports whether value is a supported recipe shell or a
+// comma-separated combination of supported shells.
+func ValidShell(value string) bool {
 	if value == "" {
 		return true
 	}

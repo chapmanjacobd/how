@@ -428,10 +428,11 @@
     "description": "Compress a file with gzip",
     "command": "gzip {{path}}",
     "keywords": [
+      "compress",
       "gzip",
       "gz",
       "file",
-      "pack"
+      "archive"
     ]
   },
   {
@@ -1813,26 +1814,14 @@
       "compress",
       "image",
       "compression",
-      "compress",
-      "image",
-      "image",
-      "compress",
-      "image",
       "compressor",
-      "compress",
       "photo",
-      "compress",
       "picture",
       "reduce",
-      "image",
       "size",
-      "photo",
-      "picture",
       "quality",
       "smaller",
       "optimize",
-      "reduce",
-      "size",
       "shrink"
     ]
   },
@@ -2227,17 +2216,10 @@
       "compress",
       "pdf",
       "compression",
-      "compress",
-      "pdf",
-      "pdf",
-      "compress",
-      "pdf",
       "compressor",
       "reduce",
-      "pdf",
       "size",
       "shrink",
-      "pdf",
       "optimize",
       "ghostscript"
     ]
@@ -2857,10 +2839,6 @@
       "disks",
       "filesystem",
       "types",
-      "list",
-      "disks",
-      "filesystem",
-      "types",
       "partitions",
       "labels"
     ]
@@ -3071,14 +3049,8 @@
       "compress",
       "video",
       "compression",
-      "compress",
-      "video",
-      "video",
-      "compress",
-      "video",
       "compressor",
       "shrink",
-      "video",
       "smaller",
       "size",
       "convert"
@@ -4576,7 +4548,6 @@
       "files",
       "side",
       "by",
-      "side",
       "columns",
       "paste"
     ]
@@ -4654,8 +4625,7 @@
       "case",
       "insensitive",
       "alphabetical",
-      "ignore",
-      "case"
+      "ignore"
     ]
   },
   {
@@ -4666,9 +4636,7 @@
       "sort",
       "version",
       "numbers",
-      "natural",
-      "version",
-      "sort"
+      "natural"
     ]
   },
   {
@@ -5138,8 +5106,7 @@
       "count",
       "pages",
       "pdf",
-      "page",
-      "count"
+      "page"
     ]
   },
   {
@@ -5777,7 +5744,6 @@
       "video",
       "half",
       "speed",
-      "slow",
       "motion"
     ]
   },
@@ -7745,7 +7711,6 @@
       "hostname",
       "system",
       "operating",
-      "system",
       "os",
       "info"
     ]
