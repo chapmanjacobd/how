@@ -133,7 +133,7 @@ func (c *CLI) runModel(ctx context.Context, args []string) int {
 		c.println(c.Stderr, "how:", err)
 		return 1
 	}
-	m, err := a.EnsureModel(ctx, true, force)
+	m, err := a.EnsureModel(ctx, force)
 	if err != nil {
 		c.println(c.Stderr, "how model:", err)
 		return 1
@@ -166,12 +166,12 @@ func (c *CLI) runIndex(ctx context.Context, args []string) int {
 	if rebuild || tldrDir != "" || cheatDir != "" {
 		idxPath, count, err = a.BuildIndex(ctx, tldrDir, cheatDir)
 	} else {
-		m, modelErr := a.EnsureModel(ctx, true, false)
+		m, modelErr := a.EnsureModel(ctx, false)
 		if modelErr != nil {
 			c.println(c.Stderr, "how index:", modelErr)
 			return 1
 		}
-		idx, indexErr := a.EnsureIndex(ctx, m, true, false, "", "")
+		idx, indexErr := a.EnsureIndex(ctx, m, false, "", "")
 		if indexErr != nil {
 			c.println(c.Stderr, "how index:", indexErr)
 			return 1
@@ -192,16 +192,14 @@ func (c *CLI) runQuery(ctx context.Context, args []string) int {
 	fs.Usage = func() { c.usage(c.Stderr) }
 
 	var results int
-	var asJSON, explain, lexical, offline, verbose bool
+	var asJSON, explain, lexical bool
 	var platform string
 	fs.IntVar(&results, "n", 0, "number of commands to print")
 	fs.IntVar(&results, "results", 0, "number of commands to print")
 	fs.BoolVar(&asJSON, "json", false, "print JSON")
-	fs.BoolVar(&explain, "explain", false, "show the matched page and score")
+	fs.BoolVar(&explain, "explain", false, "show the matched entry and score")
 	fs.BoolVar(&lexical, "lexical", false, "use BM25 only, without the embedding model")
-	fs.BoolVar(&offline, "offline", false, "do not use the network")
-	fs.BoolVar(&verbose, "verbose", false, "print cache and fallback details")
-	fs.StringVar(&platform, "platform", "", "tldr platform: auto, common, linux, osx, windows")
+	fs.StringVar(&platform, "platform", "", "tldr platform: auto, common, linux, osx, windows, android, freebsd, netbsd, openbsd, sunos")
 	if err := fs.Parse(args); err != nil {
 		return 2
 	}
@@ -238,9 +236,7 @@ func (c *CLI) runQuery(ctx context.Context, args []string) int {
 		Query:    query,
 		Limit:    limit,
 		Lexical:  lexical,
-		Offline:  offline,
 		Platform: platform,
-		Verbose:  verbose,
 	})
 	if err != nil {
 		c.println(c.Stderr, "how:", err)
@@ -367,9 +363,7 @@ Usage:
   how --json <description>             print JSON
   how --explain <description>          show the matched entry and score
   how --lexical <description>          use BM25 only, without the model
-  how --offline <description>          do not use the network
   how --platform NAME <description>    search a specific tldr platform
-  how --verbose <description>          print cache and fallback details
   how init [zsh|bash|fish]             print shell integration
   how model [--force] [--list]         download or inspect the embedding model
   how index [--rebuild] [--tldr DIR] [--cheat DIR]

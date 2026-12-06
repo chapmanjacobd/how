@@ -51,11 +51,10 @@ offline.
 
 ```console
 $ how "convert png to jpg"      # downloads and indexes on first use
-$ how --offline "list open ports"  # never touches the network
 ```
 
 After the first run, `how` only touches the network when a required file is
-missing. `--offline` makes that a hard rule for one query.
+missing.
 
 ## Why this design
 
@@ -128,9 +127,7 @@ how -n 3 <description>            print three candidates
 how --explain <description>       show the matched entry and score
 how --json <description>          print machine-readable results
 how --lexical <description>       use BM25 only, without the model
-how --offline <description>       use only cached data
 how --platform osx <description>  search macOS tldr pages
-how --verbose <description>       print cache and fallback details
 ```
 
 Queries can also come from stdin:

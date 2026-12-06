@@ -35,7 +35,7 @@ func TestEnsureIndexBuildsEntriesOnlyFromLocalSources(t *testing.T) {
 	}
 	a := &App{Paths: paths, Config: config.Default(), Err: io.Discard, Version: "test"}
 
-	idx, err := a.EnsureIndex(context.Background(), nil, false, true, tldrDir, cheatDir)
+	idx, err := a.EnsureIndex(context.Background(), nil, true, tldrDir, cheatDir)
 	if err != nil {
 		t.Fatalf("EnsureIndex() error = %v", err)
 	}

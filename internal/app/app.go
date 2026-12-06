@@ -27,9 +27,6 @@ import (
 	"github.com/chapmanjacobd/how/internal/xdg"
 )
 
-// ErrNotCached means the requested data is not available locally.
-var ErrNotCached = errors.New("not cached")
-
 // App is one invocation of how.
 type App struct {
 	Paths    xdg.Paths
@@ -44,9 +41,7 @@ type SearchOptions struct {
 	Query    string
 	Limit    int
 	Lexical  bool
-	Offline  bool
 	Platform string
-	Verbose  bool
 }
 
 // ModelDir returns the resolved model directory.
@@ -65,16 +60,13 @@ func (a *App) IndexFile() string {
 	return a.Paths.IndexFile(manifest.IndexName(a.Config.Model))
 }
 
-// EnsureModel loads the configured model, downloading it when allowed.
-func (a *App) EnsureModel(ctx context.Context, allowDownload, force bool) (*model.Model, error) {
+// EnsureModel loads the configured model, downloading it when missing.
+func (a *App) EnsureModel(ctx context.Context, force bool) (*model.Model, error) {
 	dir := a.ModelDir()
 	if !force {
 		if m, err := model.LoadDir(dir); err == nil {
 			return m, nil
 		}
-	}
-	if !allowDownload {
-		return nil, ErrNotCached
 	}
 
 	spec, ok := manifest.ModelByName(a.Config.Model)
@@ -94,12 +86,10 @@ func (a *App) EnsureModel(ctx context.Context, allowDownload, force bool) (*mode
 // always included; tldr and cheat entries are added when their snapshots are
 // available or downloadable. A nil model builds an entries-only index that
 // still supports lexical search.
-func (a *App) EnsureIndex(ctx context.Context, m *model.Model, allowDownload, force bool, tldrDir, cheatDir string) (*index.Index, error) {
+func (a *App) EnsureIndex(ctx context.Context, m *model.Model, force bool, tldrDir, cheatDir string) (*index.Index, error) {
 	path := a.IndexFile()
 	if !force && tldrDir == "" && cheatDir == "" {
-		if idx, err := index.Load(path); err == nil &&
-			indexUsable(idx, m, allowDownload) &&
-			(idx.Reference || !a.snapshotsReady(allowDownload)) {
+		if idx, err := index.Load(path); err == nil && indexUsable(idx, m) {
 			return idx, nil
 		}
 	}
@@ -119,15 +109,17 @@ func (a *App) EnsureIndex(ctx context.Context, m *model.Model, allowDownload, fo
 		}
 		source = append(source, "tldr at "+tldrDir)
 		tldrIncluded = true
-	} else if archive, err := a.ensureSnapshot(ctx, "tldr", manifest.TldrSnapshot, allowDownload); err == nil {
+	} else {
+		archive, err := a.ensureSnapshot(ctx, "tldr", manifest.TldrSnapshot)
+		if err != nil {
+			return nil, err
+		}
 		tldrEntries, err = readTldrArchive(archive)
 		if err != nil {
 			return nil, err
 		}
 		source = append(source, "tldr@"+manifest.ShortRevision(manifest.TldrSnapshot.Revision))
 		tldrIncluded = true
-	} else if !errors.Is(err, ErrNotCached) {
-		return nil, err
 	}
 
 	if cheatDir != "" {
@@ -137,15 +129,17 @@ func (a *App) EnsureIndex(ctx context.Context, m *model.Model, allowDownload, fo
 		}
 		source = append(source, "cheat at "+cheatDir)
 		cheatIncluded = true
-	} else if archive, err := a.ensureSnapshot(ctx, "cheat", manifest.CheatSnapshot, allowDownload); err == nil {
+	} else {
+		archive, err := a.ensureSnapshot(ctx, "cheat", manifest.CheatSnapshot)
+		if err != nil {
+			return nil, err
+		}
 		cheatEntries, err = readCheatArchive(archive)
 		if err != nil {
 			return nil, err
 		}
 		source = append(source, "cheat@"+manifest.ShortRevision(manifest.CheatSnapshot.Revision))
 		cheatIncluded = true
-	} else if !errors.Is(err, ErrNotCached) {
-		return nil, err
 	}
 
 	// Dedupe the reference sources, then append recipes. Recipes intentionally
@@ -198,16 +192,8 @@ func readCheatArchive(path string) (entries []index.Entry, err error) {
 	return cheat.EntriesFromArchive(f)
 }
 
-func (a *App) ensureSnapshot(ctx context.Context, name string, snapshot manifest.Snapshot, allowDownload bool) (string, error) {
-	file := snapshotFile(name, snapshot)
-	downloader := a.downloader()
-	if !allowDownload {
-		if path, ok := downloader.Cached(a.Paths.CacheDir(), file); ok {
-			return path, nil
-		}
-		return "", ErrNotCached
-	}
-	return downloader.Ensure(ctx, a.Paths.CacheDir(), file, false)
+func (a *App) ensureSnapshot(ctx context.Context, name string, snapshot manifest.Snapshot) (string, error) {
+	return a.downloader().Ensure(ctx, a.Paths.CacheDir(), snapshotFile(name, snapshot), false)
 }
 
 func snapshotFile(name string, snapshot manifest.Snapshot) fetch.File {
@@ -219,33 +205,17 @@ func snapshotFile(name string, snapshot manifest.Snapshot) fetch.File {
 	}
 }
 
-func (a *App) snapshotsReady(allowDownload bool) bool {
-	if allowDownload {
-		return true
-	}
-	downloader := a.downloader()
-	_, tldrReady := downloader.Cached(a.Paths.CacheDir(), snapshotFile("tldr", manifest.TldrSnapshot))
-	_, cheatReady := downloader.Cached(a.Paths.CacheDir(), snapshotFile("cheat", manifest.CheatSnapshot))
-	return tldrReady && cheatReady
-}
-
 // indexUsable reports whether a cached index can serve this request without a
-// rebuild. Offline callers accept whatever is cached; the caller then disables
-// semantic ranking when the index does not match the model.
-func indexUsable(idx *index.Index, m *model.Model, allowDownload bool) bool {
-	if idx == nil {
+// rebuild. Indexes without the pinned reference sources are rebuilt so new
+// snapshots and recipes are picked up.
+func indexUsable(idx *index.Index, m *model.Model) bool {
+	if idx == nil || !idx.Reference {
 		return false
 	}
 	if m == nil {
 		return true
 	}
-	if !indexMatchesModel(idx, m) {
-		// Upgrade an entries-only index, or replace vectors from another
-		// model, even when downloads are disabled: the cached snapshots and
-		// the already-loaded model are enough.
-		return false
-	}
-	return !allowDownload || idx.Reference
+	return indexMatchesModel(idx, m)
 }
 
 func indexMatchesModel(idx *index.Index, m *model.Model) bool {
@@ -261,11 +231,11 @@ func indexMatchesModel(idx *index.Index, m *model.Model) bool {
 // BuildIndex rebuilds the reference index from the pinned snapshots or local
 // tldr and cheat checkouts.
 func (a *App) BuildIndex(ctx context.Context, tldrDir, cheatDir string) (string, int, error) {
-	m, err := a.EnsureModel(ctx, true, false)
+	m, err := a.EnsureModel(ctx, false)
 	if err != nil {
 		return "", 0, err
 	}
-	idx, err := a.EnsureIndex(ctx, m, true, true, tldrDir, cheatDir)
+	idx, err := a.EnsureIndex(ctx, m, true, tldrDir, cheatDir)
 	if err != nil {
 		return "", 0, err
 	}
@@ -274,7 +244,6 @@ func (a *App) BuildIndex(ctx context.Context, tldrDir, cheatDir string) (string,
 
 // Search runs a query and returns ranked, placeholder-filled commands.
 func (a *App) Search(ctx context.Context, opts SearchOptions) ([]search.Result, error) {
-	allowDownload := !opts.Offline
 	platform := opts.Platform
 	if platform == "" || platform == "auto" {
 		platform = config.ResolvePlatform(a.Config.Platform)
@@ -286,18 +255,18 @@ func (a *App) Search(ctx context.Context, opts SearchOptions) ([]search.Result, 
 	var warnings []string
 	var m *model.Model
 	if !opts.Lexical {
-		loaded, err := a.EnsureModel(ctx, allowDownload, false)
+		loaded, err := a.EnsureModel(ctx, false)
 		if err == nil {
 			m = loaded
-		} else if !errors.Is(err, ErrNotCached) {
+		} else {
 			warnings = append(warnings, "model unavailable: "+err.Error())
 		}
 	}
 
 	var referenceIndex *index.Index
-	if idx, err := a.EnsureIndex(ctx, m, allowDownload, false, "", ""); err == nil {
+	if idx, err := a.EnsureIndex(ctx, m, false, "", ""); err == nil {
 		referenceIndex = idx
-	} else if !errors.Is(err, ErrNotCached) {
+	} else {
 		warnings = append(warnings, "reference index unavailable: "+err.Error())
 	}
 	if referenceIndex != nil && !indexMatchesModel(referenceIndex, m) {
@@ -306,11 +275,9 @@ func (a *App) Search(ctx context.Context, opts SearchOptions) ([]search.Result, 
 		m = nil
 	}
 
-	if opts.Verbose || allowDownload {
-		for _, warning := range warnings {
-			if _, err := fmt.Fprintln(a.Err, "how:", warning); err != nil {
-				return nil, err
-			}
+	for _, warning := range warnings {
+		if _, err := fmt.Fprintln(a.Err, "how:", warning); err != nil {
+			return nil, err
 		}
 	}
 

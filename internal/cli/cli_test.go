@@ -8,6 +8,10 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/chapmanjacobd/how/internal/config"
+	"github.com/chapmanjacobd/how/internal/index"
+	"github.com/chapmanjacobd/how/internal/manifest"
+	"github.com/chapmanjacobd/how/internal/recipes"
 	"github.com/chapmanjacobd/how/internal/xdg"
 )
 
@@ -16,23 +20,32 @@ func testCLI(t *testing.T) (*CLI, *bytes.Buffer, *bytes.Buffer) {
 	dir := t.TempDir()
 	stdout := &bytes.Buffer{}
 	stderr := &bytes.Buffer{}
+	paths := xdg.Paths{
+		ConfigHome: filepath.Join(dir, "config"),
+		DataHome:   filepath.Join(dir, "data"),
+		CacheHome:  filepath.Join(dir, "cache"),
+	}
+	entries, err := recipes.Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	idx := &index.Index{Version: index.FormatVersion, Entries: entries, Reference: true}
+	if err := idx.Save(paths.IndexFile(manifest.IndexName(config.Default().Model))); err != nil {
+		t.Fatal(err)
+	}
 	c := &CLI{
 		Version: "test",
 		Stdout:  stdout,
 		Stderr:  stderr,
 		Stdin:   strings.NewReader(""),
-		Paths: xdg.Paths{
-			ConfigHome: filepath.Join(dir, "config"),
-			DataHome:   filepath.Join(dir, "data"),
-			CacheHome:  filepath.Join(dir, "cache"),
-		},
+		Paths:   paths,
 	}
 	return c, stdout, stderr
 }
 
-func TestQueryOfflineLexical(t *testing.T) {
+func TestQueryLexical(t *testing.T) {
 	c, stdout, stderr := testCLI(t)
-	code := c.Run(context.Background(), []string{"--offline", "--lexical", "follow", "a", "log", "file"})
+	code := c.Run(context.Background(), []string{"--lexical", "follow", "a", "log", "file"})
 	if code != 0 {
 		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
 	}
@@ -43,7 +56,7 @@ func TestQueryOfflineLexical(t *testing.T) {
 
 func TestQueryJSON(t *testing.T) {
 	c, stdout, stderr := testCLI(t)
-	code := c.Run(context.Background(), []string{"--offline", "--lexical", "--json", "rename", "all", "jpg", "files", "to", "png"})
+	code := c.Run(context.Background(), []string{"--lexical", "--json", "rename", "all", "jpg", "files", "to", "png"})
 	if code != 0 {
 		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
 	}
@@ -64,7 +77,7 @@ func TestQueryJSON(t *testing.T) {
 
 func TestQueryComposesDockerColumns(t *testing.T) {
 	c, stdout, stderr := testCLI(t)
-	code := c.Run(context.Background(), []string{"--offline", "--lexical", "--json", "list", "containers", "with", "labels"})
+	code := c.Run(context.Background(), []string{"--lexical", "--json", "list", "containers", "with", "labels"})
 	if code != 0 {
 		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
 	}

@@ -41,19 +41,6 @@ func New() *Downloader {
 	}
 }
 
-// Cached returns the path of an already verified file in dir. It does not
-// touch the network.
-func (d *Downloader) Cached(dir string, file File) (string, bool) {
-	if file.Name == "" || file.SHA256 == "" {
-		return "", false
-	}
-	dest := filepath.Join(dir, file.Name)
-	if ok, err := verifyCached(dest, dest+".sha256", file.SHA256); err == nil && ok {
-		return dest, true
-	}
-	return "", false
-}
-
 // Ensure returns the path of file in dir, downloading it when needed.
 func (d *Downloader) Ensure(ctx context.Context, dir string, file File, force bool) (string, error) {
 	if file.Name == "" || file.URL == "" || file.SHA256 == "" {
