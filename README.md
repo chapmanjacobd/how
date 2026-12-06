@@ -33,7 +33,12 @@ cd how
 go install .
 ```
 
-Make sure `$(go env GOPATH)/bin` is on `PATH`.
+Make sure `$(go env GOPATH)/bin` is on `PATH`. On Windows, for the current
+PowerShell session:
+
+```powershell
+$env:Path += ";$(go env GOPATH)\bin"
+```
 
 ## First run
 
@@ -72,9 +77,11 @@ a harmless request. **how** instead retrieves from a curated reference table:
 3. **A small recipe book** of common tasks, so frequent requests do not depend
    on whether a reference page happens to include the exact example. Recipes
    that use a particular shell's syntax are tagged with that shell family, so
-   bash loops are hidden in fish and fish builtins are hidden in bash. Recipes
-   that need X11 or Wayland are tagged with that display server, so desktop
-   commands match the session you are actually running.
+   bash loops are hidden in fish and fish builtins are hidden in bash.
+   PowerShell cmdlets and cmd builtins are likewise tagged, and recipes that
+   only run on Unix-like systems are tagged with a Unix platform. Recipes that
+   need X11 or Wayland are tagged with that display server, so desktop commands
+   match the session you are actually running.
 4. **Placeholder filling** for URLs, hosts, ports, sizes, and file extensions
    that appear in the request. Paths, sources, and destinations are always left
    as `{{placeholders}}` for you to fill in.
@@ -148,11 +155,20 @@ $ echo "list open ports" | how
 ss -tulpn
 ```
 
-The active shell comes from `$SHELL`. Recipes that need a specific shell family
-are filtered out elsewhere: `fish_add_path` is hidden in bash, and bash loops
-are hidden in fish. Use `--shell common` to keep only shell-independent recipes,
-or `--shell bash`, `--shell zsh`, `--shell fish`, or `--shell posix` to inspect
-another family.
+The active shell comes from `$SHELL` when it is set. On Windows, where `$SHELL`
+is usually unset, **how** checks the parent process first, then `PSModulePath`
+and `ComSpec`. This distinguishes PowerShell from cmd even though
+`PSModulePath` is defined system-wide. Recipes that need a specific shell family
+are filtered out elsewhere: `fish_add_path` is hidden in bash, bash loops are
+hidden in fish, and PowerShell cmdlets are hidden in both. Use `--shell common`
+to keep only shell-independent recipes, or `--shell bash`, `--shell zsh`,
+`--shell fish`, `--shell powershell`, `--shell cmd`, or `--shell posix` to
+inspect another family.
+
+Recipes that only run on Unix-like systems are tagged `unix` or `linux`, so a
+Windows session does not suggest `find`, `systemctl`, or POSIX-only pipelines.
+Commands that also work on Windows, such as Git, Docker, and FFmpeg, remain
+available.
 
 The active display server comes from `$XDG_SESSION_TYPE`, then
 `$WAYLAND_DISPLAY` and `$DISPLAY`. Recipes that only work on X11 or only on
@@ -173,6 +189,9 @@ eval "$(how init bash)"
 
 # fish
 how init fish | source
+
+# PowerShell
+how init powershell | Out-String | Invoke-Expression
 ```
 
 For a permanent installation, put the same command in your shell startup file:
@@ -182,9 +201,19 @@ For a permanent installation, put the same command in your shell startup file:
 eval "$(how init zsh)"
 ```
 
+```powershell
+# $PROFILE
+how init powershell | Out-String | Invoke-Expression
+```
+
 The widget uses the current command line as the query. Type a description,
 press <kbd>Ctrl</kbd>+<kbd>G</kbd>, and edit the returned command before
 pressing Enter.
+
+> [!NOTE]
+> cmd.exe has no programmable editing buffer, so `how init` prints an error
+> there. Run `how init powershell` from PowerShell, or use the Git Bash
+> integration.
 
 ### Picking from several results
 
@@ -286,6 +315,10 @@ directory is an error rather than a silently incomplete index.
 
 Relative `XDG_*` values are ignored, as the XDG specification requires.
 
+On Windows, where the XDG variables are usually unset, config defaults to
+`%APPDATA%\how` and data and downloads default to `%LOCALAPPDATA%\how`.
+Absolute `XDG_*` variables still override those defaults on every platform.
+
 ## What it does not do
 
 - It does not execute commands. It prints them; you review and run them.
@@ -321,6 +354,10 @@ go test ./...
 go vet ./...
 go build -o how .
 ```
+
+The CI workflow in `.github/workflows/ci.yml` runs the tests on Linux, macOS,
+and Windows, plus a separate formatting and race-detector job. On Windows, use
+the `go` commands directly; the `make` targets assume a POSIX shell.
 
 The model/tokenizer tests use recorded token IDs from the real tokenizer in
 `internal/model/testdata/`. The search tests use hand-written reference
