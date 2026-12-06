@@ -236,6 +236,48 @@ func TestDedupeKeepsFirstCommandAndOrder(t *testing.T) {
 	}
 }
 
+func TestIndexSizeRejectsOverflow(t *testing.T) {
+	maxInt := int(^uint(0) >> 1)
+	tests := []struct {
+		name    string
+		count   int
+		dim     int
+		want    int
+		wantErr bool
+	}{
+		{"valid", 2, 3, 6, false},
+		{"negative count", -1, 3, 0, true},
+		{"zero dimension", 2, 0, 0, true},
+		{"count overflow", maxInt, 2, 0, true},
+		{"dimension overflow", 2, maxInt/2 + 1, 0, true},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got, err := indexSize(tt.count, tt.dim)
+			if (err != nil) != tt.wantErr {
+				t.Fatalf("indexSize(%d, %d) error = %v, want error=%v", tt.count, tt.dim, err, tt.wantErr)
+			}
+			if got != tt.want {
+				t.Errorf("indexSize(%d, %d) = %d, want %d", tt.count, tt.dim, got, tt.want)
+			}
+		})
+	}
+}
+
+func TestValidateRejectsOverflowingShape(t *testing.T) {
+	dim := int(^uint(0)>>1)/2 + 1
+	idx := &Index{
+		Version: FormatVersion,
+		Metric:  MetricCosine,
+		Dim:     dim,
+		Entries: make([]Entry, 2),
+		Scales:  make([]float32, 2),
+	}
+	if err := idx.validate(); err == nil {
+		t.Fatal("validate() error = nil, want an overflow error")
+	}
+}
+
 func TestLoadRejectsForeignFile(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "index.idx")
 	if err := os.WriteFile(path, []byte("not an index"), 0o644); err != nil {

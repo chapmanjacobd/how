@@ -28,8 +28,9 @@ const (
 	// The file is magic, a uint64 header length, a gzip-compressed gob header,
 	// then the raw int8 vectors. Keeping vectors out of the gzip stream lets a
 	// lexical query skip them and avoids spending CPU on incompressible data.
-	headerLengthSize = 8
-	maxHeaderSize    = 64 << 20
+	headerLengthSize     = 8
+	maxHeaderSize        = 64 << 20
+	maxDecodedHeaderSize = 256 << 20
 )
 
 // Entry is one reference command.
@@ -118,6 +119,10 @@ func Build(entries []Entry, m Embedder, source string) (*Index, error) {
 		return nil, fmt.Errorf("build index: model has dimension %d", dim)
 	}
 
+	size, err := indexSize(len(entries), dim)
+	if err != nil {
+		return nil, fmt.Errorf("build index: %w", err)
+	}
 	idx := &Index{
 		Version: FormatVersion,
 		Source:  source,
@@ -125,7 +130,7 @@ func Build(entries []Entry, m Embedder, source string) (*Index, error) {
 		Dim:     dim,
 		Metric:  MetricCosine,
 		Entries: append([]Entry(nil), entries...),
-		Vectors: make([]int8, 0, len(entries)*dim),
+		Vectors: make([]int8, 0, size),
 		Scales:  make([]float32, 0, len(entries)),
 	}
 	if fingerprinter, ok := m.(interface{ Fingerprint() string }); ok {
@@ -305,7 +310,7 @@ func load(path string, withVectors bool) (idx *Index, err error) {
 		return nil, fmt.Errorf("%s: %w", path, err)
 	}
 	var parsed Index
-	decodeErr := gob.NewDecoder(gz).Decode(&parsed)
+	decodeErr := gob.NewDecoder(io.LimitReader(gz, maxDecodedHeaderSize)).Decode(&parsed)
 	closeErr := gz.Close()
 	if decodeErr != nil {
 		return nil, fmt.Errorf("%s: decode index: %w", path, decodeErr)
@@ -317,16 +322,19 @@ func load(path string, withVectors bool) (idx *Index, err error) {
 		return nil, fmt.Errorf("%s: %w", path, err)
 	}
 
-	vectorCount := int64(parsed.Count()) * int64(parsed.Dim)
-	if vectorCount < 0 || vectorCount > int64(^uint(0)>>1) {
-		return nil, fmt.Errorf("%s: index vector section is too large", path)
+	vectorCount, err := indexSize(parsed.Count(), parsed.Dim)
+	if err != nil {
+		return nil, fmt.Errorf("%s: %w", path, err)
 	}
 	vectorOffset := int64(len(magic)+headerLengthSize) + int64(headerLen)
+	if int64(vectorCount) > math.MaxInt64-vectorOffset {
+		return nil, fmt.Errorf("%s: index vector section is too large", path)
+	}
 	info, err := f.Stat()
 	if err != nil {
 		return nil, err
 	}
-	if want := vectorOffset + vectorCount; info.Size() != want {
+	if want := vectorOffset + int64(vectorCount); info.Size() != want {
 		return nil, fmt.Errorf("%s: index size %d, want %d", path, info.Size(), want)
 	}
 	if !withVectors {
@@ -345,6 +353,16 @@ func load(path string, withVectors bool) (idx *Index, err error) {
 		return nil, fmt.Errorf("%s: %w", path, err)
 	}
 	return &parsed, nil
+}
+
+func indexSize(count, dim int) (int, error) {
+	if count < 0 || dim <= 0 {
+		return 0, fmt.Errorf("invalid index shape %d x %d", count, dim)
+	}
+	if count > int(^uint(0)>>1)/dim {
+		return 0, fmt.Errorf("index shape %d x %d overflows", count, dim)
+	}
+	return count * dim, nil
 }
 
 func (idx *Index) validateCommon() error {
@@ -377,8 +395,12 @@ func (idx *Index) validate() error {
 	if err := idx.validateCommon(); err != nil {
 		return err
 	}
-	if len(idx.Vectors) != idx.Count()*idx.Dim {
-		return fmt.Errorf("index has %d vectors, want %d", len(idx.Vectors), idx.Count()*idx.Dim)
+	size, err := indexSize(idx.Count(), idx.Dim)
+	if err != nil {
+		return err
+	}
+	if len(idx.Vectors) != size {
+		return fmt.Errorf("index has %d vectors, want %d", len(idx.Vectors), size)
 	}
 	return nil
 }
