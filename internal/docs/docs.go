@@ -66,7 +66,7 @@ func looksLikeSubcommand(sub string) bool {
 		return false
 	}
 	for _, r := range sub {
-		if !(r >= 'a' && r <= 'z' || r >= 'A' && r <= 'Z' || r >= '0' && r <= '9' || r == '-' || r == '_') {
+		if (r < 'a' || r > 'z') && (r < 'A' || r > 'Z') && (r < '0' || r > '9') && r != '-' && r != '_' {
 			return false
 		}
 	}
@@ -231,7 +231,7 @@ func parseSpec(spec string) (long, short string, takesValue, ok bool) {
 				long = strings.TrimRight(flag, ",[]")
 			}
 			ok = true
-			if !optional && i+1 < len(parts) && !strings.HasPrefix(parts[i+1], "-") && takesValue == false {
+			if !optional && i+1 < len(parts) && !strings.HasPrefix(parts[i+1], "-") && !takesValue {
 				takesValue = true
 			}
 			continue
