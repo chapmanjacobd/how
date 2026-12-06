@@ -1,0 +1,105 @@
+package cli
+
+import (
+	"bytes"
+	"context"
+	"encoding/json"
+	"path/filepath"
+	"strings"
+	"testing"
+
+	"github.com/xk/how/internal/xdg"
+)
+
+func testCLI(t *testing.T) (*CLI, *bytes.Buffer, *bytes.Buffer) {
+	t.Helper()
+	dir := t.TempDir()
+	stdout := &bytes.Buffer{}
+	stderr := &bytes.Buffer{}
+	c := &CLI{
+		Version: "test",
+		Stdout:  stdout,
+		Stderr:  stderr,
+		Stdin:   strings.NewReader(""),
+		Paths: xdg.Paths{
+			ConfigHome: filepath.Join(dir, "config"),
+			DataHome:   filepath.Join(dir, "data"),
+			CacheHome:  filepath.Join(dir, "cache"),
+			StateHome:  filepath.Join(dir, "state"),
+		},
+	}
+	return c, stdout, stderr
+}
+
+func TestQueryOfflineLexical(t *testing.T) {
+	c, stdout, stderr := testCLI(t)
+	code := c.Run(context.Background(), []string{"--offline", "--lexical", "follow", "a", "log", "file"})
+	if code != 0 {
+		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
+	}
+	if got := strings.TrimSpace(stdout.String()); got != "tail -f {{path}}" {
+		t.Errorf("stdout = %q, want tail command", got)
+	}
+}
+
+func TestQueryJSON(t *testing.T) {
+	c, stdout, stderr := testCLI(t)
+	code := c.Run(context.Background(), []string{"--offline", "--lexical", "--json", "rename", "all", "jpg", "files", "to", "png"})
+	if code != 0 {
+		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
+	}
+	var results []jsonResult
+	if err := json.Unmarshal(stdout.Bytes(), &results); err != nil {
+		t.Fatalf("invalid JSON: %v\n%s", err, stdout)
+	}
+	if len(results) != 1 {
+		t.Fatalf("len(results) = %d, want 1", len(results))
+	}
+	if results[0].Command != `for f in *.jpg; do mv -- "$f" "${f%.*}.png"; done` {
+		t.Errorf("command = %q", results[0].Command)
+	}
+	if !results[0].Recipe {
+		t.Errorf("recipe = false, want true")
+	}
+}
+
+func TestInit(t *testing.T) {
+	c, stdout, stderr := testCLI(t)
+	if code := c.Run(context.Background(), []string{"init", "zsh"}); code != 0 {
+		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
+	}
+	if !strings.Contains(stdout.String(), "bindkey '^G' _how_widget") {
+		t.Errorf("zsh output does not contain binding:\n%s", stdout)
+	}
+}
+
+func TestDoctorBeforeFirstRun(t *testing.T) {
+	c, stdout, stderr := testCLI(t)
+	if code := c.Run(context.Background(), []string{"doctor"}); code != 0 {
+		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
+	}
+	out := stdout.String()
+	if !strings.Contains(out, "not cached") {
+		t.Errorf("doctor output does not report cache status:\n%s", out)
+	}
+	if !strings.Contains(out, "data:") || !strings.Contains(out, "config:") {
+		t.Errorf("doctor output is missing paths:\n%s", out)
+	}
+}
+
+func TestModelList(t *testing.T) {
+	c, stdout, stderr := testCLI(t)
+	if code := c.Run(context.Background(), []string{"model", "--list"}); code != 0 {
+		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
+	}
+	if !strings.Contains(stdout.String(), "potion-base-8M") {
+		t.Errorf("model --list output = %q", stdout)
+	}
+}
+
+func TestEmptyQuery(t *testing.T) {
+	c, _, _ := testCLI(t)
+	if code := c.Run(context.Background(), []string{}); code != 1 {
+		t.Errorf("Run() code = %d, want 1", code)
+	}
+}

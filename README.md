@@ -1,0 +1,226 @@
+# how
+
+**how** turns a natural-language request into a shell command. It is a local,
+offline-first alternative to API-backed terminal helpers: no API keys, no
+telemetry, and no network requests after the first run.
+
+```console
+$ how "list all container hostnames"
+docker ps -q | xargs -r docker inspect -f '{{.Config.Hostname}}'
+
+$ how "find files larger than 100mb"
+find {{path}} -type f -size +100M
+
+$ how "undo the last git commit but keep changes"
+git reset --soft HEAD~1
+```
+
+It works well as a shell widget: type a description on the command line, press
+<kbd>Ctrl</kbd>+<kbd>G</kbd>, and the description is replaced with the best
+matching command.
+
+## Install
+
+```console
+go install github.com/xk/how@latest
+```
+
+Requires Go 1.24 or newer. Or build from a checkout:
+
+```console
+git clone https://github.com/xk/how
+cd how
+go install .
+```
+
+Make sure `$(go env GOPATH)/bin` is on `PATH`.
+
+## First run
+
+The first query downloads two pinned, checksummed assets:
+
+| Asset | Size | Cache |
+|---|---:|---|
+| `potion-base-8M` static embedding model | ~30 MB | `$XDG_DATA_HOME/how/models/potion-base-8M/` |
+| tldr-pages snapshot | ~7 MB | `$XDG_CACHE_HOME/how/` |
+
+It then embeds the reference table once and caches a ~10 MB index in
+`$XDG_DATA_HOME/how/index/`. Later queries are local, CPU-only, and completely
+offline.
+
+```console
+$ how "convert png to jpg"      # downloads and indexes on first use
+$ how --offline "list open ports"  # never touches the network
+```
+
+Set `HOW_OFFLINE=true` to make offline mode the default.
+
+## Why this design
+
+A small generative model is tempting, but a 1.5B model is still roughly 1 GB of
+weights and can produce a plausible-looking `rm -rf` or `git reset --hard` for
+a harmless request. **how** instead retrieves from a curated reference table:
+
+1. **BM25** over command titles, descriptions, and command text.
+2. **Static embeddings** from [Model2Vec](https://github.com/MinishLab/model2vec)
+   for paraphrase matching (`movie` → video, `folder` → directory).
+3. **A small recipe book** of common tasks, so frequent requests do not depend
+   on whether a tldr page happens to include the exact example.
+4. **Placeholder filling** for paths, URLs, hosts, ports, sizes, and file
+   extensions that appear in the request.
+
+The result is deterministic, starts in well under a second on a laptop, uses
+about 30 MB of model weights, and only returns commands that came from a
+reviewed reference table. It does not invent commands.
+
+The index is compiled from the [tldr-pages](https://github.com/tldr-pages/tldr)
+snapshot pinned in `internal/manifest/manifest.go`, plus the recipes in
+`internal/recipes/recipes.json`.
+
+## Usage
+
+```console
+how <description>                 print the best command
+how -n 3 <description>            print three candidates
+how --explain <description>       show the matched page and score
+how --json <description>          print machine-readable results
+how --lexical <description>       use BM25 only, without the model
+how --offline <description>       use only cached data
+how --platform osx <description>  search macOS tldr pages
+```
+
+Queries can also come from stdin:
+
+```console
+$ echo "list open ports" | how
+ss -tulpn
+```
+
+### Shell integration
+
+```console
+# zsh
+eval "$(how init zsh)"
+
+# bash
+eval "$(how init bash)"
+
+# fish
+how init fish | source
+```
+
+For a permanent installation, put the same command in your shell startup file:
+
+```zsh
+# ~/.zshrc
+eval "$(how init zsh)"
+```
+
+The widget uses the current command line as the query. Type a description,
+press <kbd>Ctrl</kbd>+<kbd>G</kbd>, and edit the returned command before
+pressing Enter.
+
+## Configuration
+
+Configuration is optional. The file is read from
+`$XDG_CONFIG_HOME/how/config.toml` (normally `~/.config/how/config.toml`).
+
+```toml
+# The default model.
+model = "potion-base-8M"
+
+# Print more candidates by default.
+results = 1
+
+# auto detects the current OS. Other values: common, linux, osx, windows.
+platform = "auto"
+
+# Refuse network access.
+offline = false
+
+# Optional overrides. Relative paths resolve under $XDG_DATA_HOME/how.
+# model_dir = "models/my-model"
+# index = "index/my-index.idx"
+```
+
+Environment variables override the file:
+
+| Variable | Meaning |
+|---|---|
+| `HOW_MODEL` | Model name |
+| `HOW_MODEL_DIR` | Custom model directory |
+| `HOW_INDEX` | Custom index file |
+| `HOW_PLATFORM` | tldr platform |
+| `HOW_RESULTS` | Default number of results |
+| `HOW_OFFLINE` | `true` to disable network access |
+
+### Models
+
+```console
+$ how model --list
+potion-base-8M         8M parameters, 256 dimensions, about 30 MB. The default.
+potion-retrieval-32M   32M parameters, 512 dimensions, about 130 MB. Better retrieval, slower first download.
+```
+
+Switch models in the config and the next query builds a separate index:
+
+```toml
+model = "potion-retrieval-32M"
+```
+
+To use any compatible Model2Vec export, point `model_dir` at a directory
+containing `model.safetensors`, `tokenizer.json`, and `config.json`.
+
+### Refreshing data
+
+```console
+how model --force        # download the model again
+how index --rebuild      # rebuild the tldr index from the pinned snapshot
+how index --tldr DIR     # build from a local tldr checkout instead
+how doctor               # show paths, model/index status, and versions
+```
+
+## XDG paths
+
+| Purpose | Default |
+|---|---|
+| Config | `$XDG_CONFIG_HOME/how/config.toml` |
+| Model | `$XDG_DATA_HOME/how/models/<model>/` |
+| Index | `$XDG_DATA_HOME/how/index/` |
+| Downloads | `$XDG_CACHE_HOME/how/` |
+| State | `$XDG_STATE_HOME/how/` (reserved) |
+
+Relative `XDG_*` values are ignored, as the XDG specification requires.
+
+## What it will not do
+
+- It does not execute commands. It prints them; you review and run them.
+- It does not generate a command that is absent from the reference table.
+- It leaves a `{{placeholder}}` in place when it cannot fill it confidently.
+  Placeholders are deliberately obvious and are not valid shell by accident.
+- It is English-first. The embedding model is trained mostly on English, and
+  the tldr pages used are the English ones.
+
+Always read a command before running it, especially anything involving
+`sudo`, `rm`, `dd`, `mkfs`, or a remote host.
+
+## Development
+
+```console
+go test ./...
+go vet ./...
+go build -o how .
+```
+
+The model/tokenizer tests use recorded token IDs from the real tokenizer in
+`internal/model/testdata/`. The search tests use hand-written reference
+entries, and the tldr parser tests use small synthetic pages.
+
+## Licenses and attribution
+
+- **how** code: MIT. See [LICENSE](LICENSE).
+- **tldr-pages** data: CC BY 4.0. The compiled index contains descriptions and
+  commands derived from tldr-pages. See [NOTICE](NOTICE).
+- **Model2Vec `potion-base-8M`** and **`potion-retrieval-32M`**: MIT.
+- The tokenizer fixture in `internal/model/testdata/` comes from the
+  `potion-base-8M` model.

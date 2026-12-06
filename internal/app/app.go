@@ -1,0 +1,304 @@
+// Package app ties configuration, downloads, the reference tables, and search
+// together.
+package app
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"io"
+	"os"
+	"path/filepath"
+	"runtime"
+
+	"github.com/xk/how/internal/config"
+	"github.com/xk/how/internal/fetch"
+	"github.com/xk/how/internal/fill"
+	"github.com/xk/how/internal/index"
+	"github.com/xk/how/internal/manifest"
+	"github.com/xk/how/internal/model"
+	"github.com/xk/how/internal/recipes"
+	"github.com/xk/how/internal/search"
+	"github.com/xk/how/internal/tldr"
+	"github.com/xk/how/internal/xdg"
+)
+
+// ErrNotCached means the requested data is not available locally.
+var ErrNotCached = errors.New("not cached")
+
+// App is one invocation of how.
+type App struct {
+	Paths    xdg.Paths
+	Config   config.Config
+	Out, Err io.Writer
+	Version  string
+	Progress fetch.Progress
+}
+
+// SearchOptions controls one query.
+type SearchOptions struct {
+	Query    string
+	Limit    int
+	Lexical  bool
+	Offline  bool
+	Platform string
+	Verbose  bool
+}
+
+// ModelDir returns the resolved model directory.
+func (a *App) ModelDir() string {
+	if a.Config.ModelDir != "" {
+		return config.ResolvePath(a.Config.ModelDir, a.Paths.DataDir())
+	}
+	return a.Paths.ModelDir(a.Config.Model)
+}
+
+// IndexFile returns the resolved tldr index path.
+func (a *App) IndexFile() string {
+	if a.Config.Index != "" {
+		return config.ResolvePath(a.Config.Index, a.Paths.DataDir())
+	}
+	return a.Paths.IndexFile(manifest.IndexName(a.Config.Model))
+}
+
+// EnsureModel loads the configured model, downloading it when allowed.
+func (a *App) EnsureModel(ctx context.Context, allowDownload, force bool) (*model.Model, error) {
+	dir := a.ModelDir()
+	if !force {
+		if m, err := model.LoadDir(dir); err == nil {
+			return m, nil
+		}
+	}
+	if !allowDownload {
+		return nil, ErrNotCached
+	}
+
+	spec, ok := manifest.ModelByName(a.Config.Model)
+	if !ok {
+		return nil, fmt.Errorf("unknown model %q; set model_dir in %s to use a custom Model2Vec model", a.Config.Model, a.Paths.ConfigFile())
+	}
+	downloader := a.downloader()
+	for _, file := range spec.Files {
+		if _, err := downloader.Ensure(ctx, dir, file, force); err != nil {
+			return nil, err
+		}
+	}
+	return model.LoadDir(dir)
+}
+
+// EnsureIndex loads the tldr index, building it from the pinned tldr snapshot
+// when allowed. If m is nil and the index is not cached, it returns ErrNotCached.
+func (a *App) EnsureIndex(ctx context.Context, m *model.Model, allowDownload, force bool, tldrDir string) (*index.Index, error) {
+	path := a.IndexFile()
+	if !force && tldrDir == "" {
+		if idx, err := index.Load(path); err == nil {
+			// A custom model directory can change the embedding dimension
+			// while keeping the model name. Rebuild rather than silently
+			// disabling semantic search.
+			if m == nil || idx.Dim == m.Dim() {
+				return idx, nil
+			}
+		}
+	}
+	if !allowDownload {
+		return nil, ErrNotCached
+	}
+	if m == nil {
+		return nil, ErrNotCached
+	}
+
+	var entries []index.Entry
+	var source string
+	if tldrDir != "" {
+		var err error
+		entries, err = tldr.EntriesFromDir(tldrDir, manifest.AllPlatforms())
+		if err != nil {
+			return nil, err
+		}
+		source = "tldr at " + tldrDir
+	} else {
+		archive, err := a.ensureTldrArchive(ctx)
+		if err != nil {
+			return nil, err
+		}
+		f, err := os.Open(archive)
+		if err != nil {
+			return nil, err
+		}
+		entries, err = tldr.EntriesFromArchive(f, manifest.AllPlatforms())
+		f.Close()
+		if err != nil {
+			return nil, err
+		}
+		short := manifest.TldrSnapshot.Revision
+		if len(short) > 12 {
+			short = short[:12]
+		}
+		source = "tldr@" + short
+	}
+	if len(entries) == 0 {
+		return nil, errors.New("no tldr entries found")
+	}
+
+	idx, err := index.Build(entries, m, source)
+	if err != nil {
+		return nil, err
+	}
+	if err := idx.Save(path); err != nil {
+		return nil, err
+	}
+	return idx, nil
+}
+
+func (a *App) ensureTldrArchive(ctx context.Context) (string, error) {
+	short := manifest.TldrSnapshot.Revision
+	if len(short) > 12 {
+		short = short[:12]
+	}
+	file := fetch.File{
+		Name:   "tldr-" + short + ".tar.gz",
+		URL:    manifest.TldrSnapshot.URL,
+		SHA256: manifest.TldrSnapshot.SHA256,
+		Size:   manifest.TldrSnapshot.Size,
+	}
+	return a.downloader().Ensure(ctx, a.Paths.CacheDir(), file, false)
+}
+
+// BuildIndex rebuilds the tldr index from the pinned snapshot or tldrDir.
+func (a *App) BuildIndex(ctx context.Context, tldrDir string) (string, int, error) {
+	m, err := a.EnsureModel(ctx, true, false)
+	if err != nil {
+		return "", 0, err
+	}
+	idx, err := a.EnsureIndex(ctx, m, true, true, tldrDir)
+	if err != nil {
+		return "", 0, err
+	}
+	return a.IndexFile(), idx.Count(), nil
+}
+
+// Search runs a query and returns ranked, placeholder-filled commands.
+func (a *App) Search(ctx context.Context, opts SearchOptions) ([]search.Result, error) {
+	allowDownload := !opts.Offline && !a.Config.Offline
+	platform := opts.Platform
+	if platform == "" || platform == "auto" {
+		platform = config.ResolvePlatform(a.Config.Platform)
+	}
+
+	var warnings []string
+	var m *model.Model
+	if !opts.Lexical {
+		loaded, err := a.EnsureModel(ctx, allowDownload, false)
+		if err == nil {
+			m = loaded
+		} else if !errors.Is(err, ErrNotCached) {
+			warnings = append(warnings, "model unavailable: "+err.Error())
+		}
+	}
+
+	var tldrIndex *index.Index
+	if idx, err := a.EnsureIndex(ctx, m, allowDownload, false, ""); err == nil {
+		tldrIndex = idx
+	} else if !errors.Is(err, ErrNotCached) {
+		warnings = append(warnings, "tldr index unavailable: "+err.Error())
+	}
+
+	recipeEntries, err := recipes.Load()
+	if err != nil {
+		return nil, err
+	}
+	var recipeIndex *index.Index
+	if m != nil {
+		recipeIndex, err = index.Build(recipeEntries, m, "how recipe book")
+		if err != nil {
+			return nil, err
+		}
+	} else {
+		recipeIndex = &index.Index{Version: index.FormatVersion, Entries: recipeEntries}
+	}
+
+	var sources []search.Source
+	sources = append(sources, search.Source{Name: "recipes", Index: recipeIndex, Recipe: true})
+	if tldrIndex != nil {
+		sources = append(sources, search.Source{Name: "tldr", Index: tldrIndex})
+	}
+
+	if opts.Verbose || allowDownload {
+		for _, warning := range warnings {
+			fmt.Fprintln(a.Err, "how:", warning)
+		}
+	}
+
+	engine := search.New(sources, m, platform)
+	results := engine.Search(opts.Query, opts.Limit)
+	if len(results) == 0 {
+		return nil, errors.New("no matching command")
+	}
+	for i := range results {
+		results[i].Entry.Command = fill.Fill(results[i].Entry.Command, opts.Query)
+	}
+	return results, nil
+}
+
+func (a *App) downloader() *fetch.Downloader {
+	d := fetch.New()
+	d.UserAgent = "how/" + versionOrDev(a.Version)
+	d.Progress = a.Progress
+	return d
+}
+
+func versionOrDev(version string) string {
+	if version == "" {
+		return "dev"
+	}
+	return version
+}
+
+// Doctor returns a human-readable status report.
+func (a *App) Doctor() string {
+	modelDir := a.ModelDir()
+	indexFile := a.IndexFile()
+	modelCached := allFilesExist(modelDir, "model.safetensors", "tokenizer.json", "config.json")
+	indexCached := fileExists(indexFile)
+	recipeEntries, _ := recipes.Load()
+
+	var b []byte
+	add := func(format string, args ...any) {
+		b = append(b, []byte(fmt.Sprintf(format, args...))...)
+	}
+	add("how %s\n", versionOrDev(a.Version))
+	add("os/arch:       %s/%s\n", runtime.GOOS, runtime.GOARCH)
+	add("config:        %s\n", a.Paths.ConfigFile())
+	add("data:          %s\n", a.Paths.DataDir())
+	add("cache:         %s\n", a.Paths.CacheDir())
+	add("model:         %s (%s)\n", a.Config.Model, cachedLabel(modelCached))
+	add("model dir:     %s\n", modelDir)
+	add("index:         %s\n", cachedLabel(indexCached))
+	add("index file:    %s\n", indexFile)
+	add("tldr snapshot: %s\n", manifest.TldrSnapshot.Revision)
+	add("recipes:       %d\n", len(recipeEntries))
+	add("platform:      %s\n", config.ResolvePlatform(a.Config.Platform))
+	add("offline:       %v\n", a.Config.Offline)
+	return string(b)
+}
+
+func cachedLabel(ok bool) string {
+	if ok {
+		return "cached"
+	}
+	return "not cached"
+}
+
+func fileExists(path string) bool {
+	info, err := os.Stat(path)
+	return err == nil && !info.IsDir()
+}
+
+func allFilesExist(dir string, names ...string) bool {
+	for _, name := range names {
+		if !fileExists(filepath.Join(dir, name)) {
+			return false
+		}
+	}
+	return true
+}
