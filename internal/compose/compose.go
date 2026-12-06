@@ -55,6 +55,11 @@ func dockerPS(query, command string) (string, bool) {
 	if !dockerPSRE.MatchString(command) {
 		return "", false
 	}
+	if strings.Contains(command, "|") || strings.Contains(command, " inspect") {
+		// The entry already does something more specific than listing
+		// columns, such as inspecting hostnames. Do not rewrite it.
+		return "", false
+	}
 
 	requested := dockerRequestedFields(query)
 	if len(requested) == 0 {

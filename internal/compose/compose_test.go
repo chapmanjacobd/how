@@ -38,12 +38,6 @@ func TestDockerPSAddsRequestedField(t *testing.T) {
 			want:    "docker ps -a --format '{{.ID}}\\t{{.Status}}'",
 		},
 		{
-			name:    "composes from an inspect based entry",
-			query:   "list all container hostnames with port",
-			command: `docker ps -q | xargs -r docker inspect -f '{{.Config.Hostname}}'`,
-			want:    "docker ps -a --format '{{.Names}}\\t{{.Ports}}'",
-		},
-		{
 			name:    "preserves filters",
 			query:   "list containers with status",
 			command: `docker ps -f name=web --format '{{.Names}}'`,
@@ -96,6 +90,7 @@ func TestDockerPSLeavesRequestsAlone(t *testing.T) {
 		{"list containers", `docker ps -a`},
 		{"show docker logs with port", `docker logs -f {{name}}`},
 		{"list docker images", `docker images`},
+		{"list all container hostnames", `docker ps -q | xargs -r docker inspect -f '{{.Config.Hostname}}'`},
 	}
 	for _, tt := range tests {
 		if got, ok := Command(tt.query, index.Entry{Command: tt.command}); ok {

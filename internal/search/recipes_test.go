@@ -40,6 +40,7 @@ func TestRecipesRankCommonRequests(t *testing.T) {
 		{"search commit messages for a word", "git log --oneline --grep={{pattern}}"},
 		{"undo the last git commit but keep changes", "git reset --soft HEAD~1"},
 		{"list container names", "docker ps --format"},
+		{"list all container hostnames", "docker inspect"},
 		{"compress a pdf", "gs -sDEVICE=pdfwrite"},
 		{"generate a random password", "openssl rand"},
 	}

@@ -130,6 +130,17 @@ func (s *Searcher) Search(query string, limit int) []Result {
 			score += 0.03
 		}
 
+		descriptionHits := 0
+		titleAndDescription := strings.ToLower(entry.Title + " " + entry.Description)
+		for word := range queryWords {
+			if len(word) >= 5 && textContainsWord(titleAndDescription, word) {
+				descriptionHits++
+			}
+		}
+		if descriptionHits > 0 {
+			score += math.Min(0.04, 0.02*float64(descriptionHits))
+		}
+
 		if wantsSize && (strings.Contains(entry.Command, "{{size}}") || strings.Contains(entry.Command, "-size")) {
 			score += 0.08
 		}
