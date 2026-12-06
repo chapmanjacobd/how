@@ -28,10 +28,8 @@ type Result struct {
 // ranking uses. Building them once per searcher avoids re-normalizing every
 // description for every query.
 type entryView struct {
-	titleTokens      []string
+	title            string
 	description      string
-	titleDesc        string
-	titleDescCommand string
 	all              string
 	commandPrefix    string
 	firstCommandWord string
@@ -126,36 +124,57 @@ func newEntryViews(entries []index.Entry) []entryView {
 		title := strings.ToLower(entry.Title)
 		description := strings.ToLower(entry.Description)
 		command := strings.ToLower(entry.Command)
+		first, prefix := commandWords(entry.Command)
 
-		titleDesc := joinText(title, description)
-		titleDescCommand := joinText(titleDesc, command)
-		all := titleDescCommand
+		var b strings.Builder
+		b.Grow(len(title) + len(description) + len(command) + 32)
+		b.WriteString(title)
+		b.WriteByte(' ')
+		b.WriteString(description)
+		b.WriteByte(' ')
+		b.WriteString(command)
 		for _, keyword := range entry.Keywords {
-			all = joinText(all, strings.ToLower(keyword))
+			b.WriteByte(' ')
+			b.WriteString(strings.ToLower(keyword))
 		}
 
 		views[i] = entryView{
-			titleTokens:      tokenize(title),
+			title:            title,
 			description:      description,
-			titleDesc:        titleDesc,
-			titleDescCommand: titleDescCommand,
-			all:              all,
-			commandPrefix:    commandPrefix(entry.Command),
-			firstCommandWord: firstCommandWord(entry.Command),
+			all:              b.String(),
+			commandPrefix:    prefix,
+			firstCommandWord: first,
 		}
 	}
 	return views
 }
 
-func joinText(left, right string) string {
-	switch {
-	case left == "":
-		return right
-	case right == "":
-		return left
-	default:
-		return left + " " + right
+// commandWords returns the lowercased first word and the two-word command
+// prefix without allocating a slice for every reference entry.
+func commandWords(command string) (first, prefix string) {
+	i := 0
+	for i < len(command) && (command[i] == ' ' || command[i] == '\t') {
+		i++
 	}
+	start := i
+	for i < len(command) && command[i] != ' ' && command[i] != '\t' {
+		i++
+	}
+	if start == i {
+		return "", ""
+	}
+	first = strings.ToLower(command[start:i])
+	for i < len(command) && (command[i] == ' ' || command[i] == '\t') {
+		i++
+	}
+	secondStart := i
+	for i < len(command) && command[i] != ' ' && command[i] != '\t' {
+		i++
+	}
+	if secondStart < i && isCommandWord(command[secondStart:i]) {
+		prefix = first + " " + strings.ToLower(command[secondStart:i])
+	}
+	return first, prefix
 }
 
 // Search returns up to limit commands, best first.
@@ -286,7 +305,7 @@ func (s *Searcher) Search(query string, limit int) []Result {
 
 		descriptionHits := 0
 		for word := range queryWords {
-			if len(word) >= 5 && textContainsWord(view.titleDesc, word) {
+			if len(word) >= 5 && (textContainsWord(view.title, word) || textContainsWord(view.description, word)) {
 				descriptionHits++
 			}
 		}
@@ -339,7 +358,7 @@ func (s *Searcher) Search(query string, limit int) []Result {
 		if len(modifiers) > 0 {
 			hits := 0
 			for _, modifier := range modifiers {
-				if textContainsWord(view.titleDescCommand, modifier) {
+				if textContainsWord(view.all, modifier) {
 					hits++
 				}
 			}
@@ -559,16 +578,20 @@ func textMentionsAny(text string, words []string) bool {
 }
 
 func hasTitleBoost(view *entryView, queryTokens map[string]bool) bool {
-	parts := view.titleTokens
-	if len(parts) == 0 || !commonCommands[parts[0]] {
-		return false
-	}
-	for _, part := range parts {
-		if !queryTokens[part] {
-			return false
+	first := true
+	ok := true
+	eachToken(view.title, func(part string) {
+		if first {
+			first = false
+			if !commonCommands[part] {
+				ok = false
+			}
 		}
-	}
-	return true
+		if !queryTokens[part] {
+			ok = false
+		}
+	})
+	return ok && !first
 }
 
 // commonCommands limits the title boost to commands a user is likely to name.
@@ -703,22 +726,12 @@ func clamp(v, lo, hi float64) float64 {
 }
 
 func firstCommandWord(command string) string {
-	fields := strings.Fields(command)
-	if len(fields) == 0 {
-		return ""
-	}
-	return strings.ToLower(fields[0])
+	first, _ := commandWords(command)
+	return first
 }
 
 func commandPrefix(command string) string {
-	fields := strings.Fields(command)
-	if len(fields) == 0 {
-		return ""
-	}
-	prefix := strings.ToLower(fields[0])
-	if len(fields) > 1 && isCommandWord(fields[1]) {
-		prefix += " " + strings.ToLower(fields[1])
-	}
+	_, prefix := commandWords(command)
 	return prefix
 }
 

@@ -5,6 +5,7 @@ import (
 	"sort"
 	"strings"
 	"unicode"
+	"unicode/utf8"
 
 	"github.com/chapmanjacobd/how/internal/index"
 )
@@ -26,6 +27,11 @@ const (
 	bm25BParam = 0.75
 )
 
+type termCount struct {
+	term  string
+	count int
+}
+
 func newBM25(entries []index.Entry) *bm25 {
 	b := &bm25{
 		postings: make(map[string][]posting),
@@ -33,24 +39,24 @@ func newBM25(entries []index.Entry) *bm25 {
 		scores:   make([]float64, len(entries)),
 		norm:     make([]float64, len(entries)),
 	}
-	df := make(map[string]int)
 	lengths := make([]int, len(entries))
 	total := 0
 
-	tf := make(map[string]int)
+	// One entry usually has a few dozen unique terms. A small linear table
+	// avoids allocating and hashing a map for every reference row.
+	tf := make([]termCount, 0, 32)
 	for i, entry := range entries {
-		clear(tf)
-		addTokens(tf, entry.Title, 3)
-		addTokens(tf, entry.Description, 4)
-		addTokens(tf, entry.Command, 1)
+		tf = tf[:0]
+		tf = addTokens(tf, entry.Title, 3)
+		tf = addTokens(tf, entry.Description, 4)
+		tf = addTokens(tf, entry.Command, 1)
 		for _, keyword := range entry.Keywords {
-			addTokens(tf, keyword, 2)
+			tf = addTokens(tf, keyword, 2)
 		}
 		length := 0
-		for term, count := range tf {
-			b.postings[term] = append(b.postings[term], posting{entryIx: int32(i), tf: int32(count)})
-			df[term]++
-			length += count
+		for _, item := range tf {
+			b.postings[item.term] = append(b.postings[item.term], posting{entryIx: int32(i), tf: int32(item.count)})
+			length += item.count
 		}
 		lengths[i] = length
 		total += length
@@ -60,8 +66,9 @@ func newBM25(entries []index.Entry) *bm25 {
 	if len(entries) > 0 && total > 0 {
 		avgdl = float64(total) / float64(len(entries))
 	}
-	for term, freq := range df {
-		b.idf[term] = math.Log(1 + (float64(len(entries))-float64(freq)+0.5)/(float64(freq)+0.5))
+	for term, postings := range b.postings {
+		freq := float64(len(postings))
+		b.idf[term] = math.Log(1 + (float64(len(entries))-freq+0.5)/(freq+0.5))
 	}
 	for i, length := range lengths {
 		b.norm[i] = 1 - bm25BParam + bm25BParam*float64(length)/avgdl
@@ -69,10 +76,17 @@ func newBM25(entries []index.Entry) *bm25 {
 	return b
 }
 
-func addTokens(tf map[string]int, text string, weight int) {
-	for _, term := range tokenize(text) {
-		tf[term] += weight
-	}
+func addTokens(tf []termCount, text string, weight int) []termCount {
+	eachToken(text, func(term string) {
+		for i := range tf {
+			if tf[i].term == term {
+				tf[i].count += weight
+				return
+			}
+		}
+		tf = append(tf, termCount{term: term, count: weight})
+	})
+	return tf
 }
 
 // scoreAll returns one BM25 score per entry. The returned slice is reused by
@@ -110,27 +124,70 @@ var stopWords = map[string]bool{
 	"with": true, "you": true,
 }
 
+// tokenize returns the normalized words in text.
 func tokenize(text string) []string {
 	var out []string
-	var b strings.Builder
-	flush := func() {
-		if b.Len() == 0 {
+	eachToken(text, func(term string) {
+		out = append(out, term)
+	})
+	return out
+}
+
+// eachToken calls fn for every normalized word in text. The ASCII path slices
+// the input instead of building a new string for every word, which matters
+// when a query prepares BM25 statistics for the whole reference table.
+func eachToken(text string, fn func(string)) {
+	start := -1
+	upper := false
+	flush := func(end int) {
+		if start < 0 {
 			return
 		}
-		word := strings.ToLower(b.String())
-		b.Reset()
+		word := text[start:end]
+		if upper {
+			word = strings.ToLower(word)
+		}
+		start = -1
+		upper = false
 		if stopWords[word] || len(word) < 2 {
 			return
 		}
-		out = append(out, stem(word))
+		fn(stem(word))
 	}
-	for _, r := range text {
-		if unicode.IsLetter(r) || unicode.IsDigit(r) {
-			b.WriteRune(r)
-		} else {
-			flush()
+	for i := 0; i < len(text); {
+		c := text[i]
+		if c < utf8.RuneSelf {
+			if isASCIIWord(c) {
+				if start < 0 {
+					start = i
+				}
+				if c >= 'A' && c <= 'Z' {
+					upper = true
+				}
+				i++
+				continue
+			}
+			flush(i)
+			i++
+			continue
 		}
+		r, size := utf8.DecodeRuneInString(text[i:])
+		if unicode.IsLetter(r) || unicode.IsDigit(r) {
+			if start < 0 {
+				start = i
+			}
+			if r != unicode.ToLower(r) {
+				upper = true
+			}
+			i += size
+			continue
+		}
+		flush(i)
+		i += size
 	}
-	flush()
-	return out
+	flush(len(text))
+}
+
+func isASCIIWord(c byte) bool {
+	return c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9'
 }
