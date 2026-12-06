@@ -55,8 +55,10 @@ $ how "convert png to jpg"      # downloads and indexes on first use
 
 Setup is idempotent: cached model files and source archives are reused, and
 only missing files are downloaded. The index is written only after a complete
-build, so there is no partial-index state. After setup, queries only touch the
-network if the index itself is missing or the model or snapshots change.
+build, so there is no partial-index state. Superseded indexes and snapshot
+archives are removed from the default cache locations after a cache hit or a
+successful rebuild. After setup, queries only touch the network if the index
+itself is missing or the model or snapshots change.
 
 ## Why this design
 
