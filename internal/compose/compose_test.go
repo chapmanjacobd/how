@@ -17,7 +17,7 @@ func TestDockerPSAddsRequestedField(t *testing.T) {
 			name:    "adds port",
 			query:   "list all container hostnames with port",
 			command: `docker ps --format '{{.Names}}'`,
-			want:    "docker ps --format '{{.Names}}\\t{{.Ports}}'",
+			want:    "docker ps -a --format '{{.Names}}\\t{{.Ports}}'",
 		},
 		{
 			name:    "preserves all flag",
@@ -41,7 +41,31 @@ func TestDockerPSAddsRequestedField(t *testing.T) {
 			name:    "composes from an inspect based entry",
 			query:   "list all container hostnames with port",
 			command: `docker ps -q | xargs -r docker inspect -f '{{.Config.Hostname}}'`,
-			want:    "docker ps --format '{{.Names}}\\t{{.Ports}}'",
+			want:    "docker ps -a --format '{{.Names}}\\t{{.Ports}}'",
+		},
+		{
+			name:    "preserves filters",
+			query:   "list containers with status",
+			command: `docker ps -f name=web --format '{{.Names}}'`,
+			want:    "docker ps -f name=web --format '{{.Names}}\\t{{.Status}}'",
+		},
+		{
+			name:    "does not treat -f filter as a format flag",
+			query:   "list containers with status",
+			command: `docker ps -f name=web`,
+			want:    "docker ps -f name=web --format '{{.Names}}\\t{{.Status}}'",
+		},
+		{
+			name:    "adds all when the request asks for all",
+			query:   "list all containers with status",
+			command: `docker ps --format '{{.Names}}'`,
+			want:    "docker ps -a --format '{{.Names}}\\t{{.Status}}'",
+		},
+		{
+			name:    "adds all when the requested columns already exist",
+			query:   "list all container names and ports",
+			command: `docker ps --format '{{.Names}}\t{{.Ports}}'`,
+			want:    "docker ps -a --format '{{.Names}}\\t{{.Ports}}'",
 		},
 		{
 			name:    "keeps a table format",

@@ -72,6 +72,27 @@ func TestApplyOptionsMatchesDescriptionCues(t *testing.T) {
 	}
 }
 
+func TestDescriptionMatchesRejectsUnrelatedPrefix(t *testing.T) {
+	if descriptionMatches("reorder predicates to speed up execution", "recursive") {
+		t.Error("descriptionMatches() matched an unrelated word prefix")
+	}
+	if !descriptionMatches("remove directories recursively", "recursive") {
+		t.Error("descriptionMatches() did not match recursively")
+	}
+}
+
+func TestApplyOptionsInsertsCompletionFlagsAfterSubcommand(t *testing.T) {
+	doc := &docs.Docs{
+		Name:           "git",
+		FromCompletion: true,
+		Options:        []docs.Option{{Long: "--graph", Description: "show the commit graph"}},
+	}
+	got, ok := applyOptions("git log --oneline", 7, optionTargets("git log with graph"), doc)
+	if !ok || got != "git log --graph --oneline" {
+		t.Errorf("applyOptions() = %q, %v; want git log --graph --oneline", got, ok)
+	}
+}
+
 func TestParseCommandPath(t *testing.T) {
 	tests := []struct {
 		command string

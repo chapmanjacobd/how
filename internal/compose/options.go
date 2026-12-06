@@ -30,7 +30,10 @@ func optionAugment(query, command string) (string, bool) {
 		return "", false
 	}
 	insertAt := path.baseEnd
-	if path.sub != "" && doc.Name == path.base+"-"+path.sub {
+	if path.sub != "" && (doc.Name == path.base+"-"+path.sub || doc.FromCompletion) {
+		// Completion files generally describe the command family and list
+		// options for its subcommands. Insert after the subcommand so
+		// "git log --graph" does not become "git --graph log".
 		insertAt = path.subEnd
 	}
 	return applyOptions(command, insertAt, targets, doc)
@@ -124,9 +127,18 @@ func descriptionMatches(description, word string) bool {
 		if candidate == word {
 			return true
 		}
-		if len(word) >= 4 && (strings.HasPrefix(candidate, word) || strings.HasPrefix(word, candidate)) {
+		if len(word) >= 4 && strings.HasPrefix(candidate, word) &&
+			isInflection(strings.TrimPrefix(candidate, word)) {
 			return true
 		}
+	}
+	return false
+}
+
+func isInflection(suffix string) bool {
+	switch suffix {
+	case "", "s", "es", "d", "ed", "ly", "ing", "ness":
+		return true
 	}
 	return false
 }
@@ -317,13 +329,33 @@ func parseCommandPath(command string) commandPath {
 }
 
 func firstSegment(command string) string {
-	end := len(command)
-	for _, separator := range commandSeparators {
-		if index := strings.Index(command, separator); index >= 0 && index < end {
-			end = index
+	quote := byte(0)
+	for i := 0; i < len(command); i++ {
+		c := command[i]
+		switch {
+		case quote == '\'':
+			if c == '\'' {
+				quote = 0
+			}
+		case quote == '"':
+			if c == '\\' && i+1 < len(command) {
+				i++
+			} else if c == '"' {
+				quote = 0
+			}
+		case c == '\\' && i+1 < len(command):
+			i++
+		case c == '\'' || c == '"':
+			quote = c
+		default:
+			for _, separator := range commandSeparators {
+				if strings.HasPrefix(command[i:], separator) {
+					return command[:i]
+				}
+			}
 		}
 	}
-	return command[:end]
+	return command
 }
 
 type shellToken struct {

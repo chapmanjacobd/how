@@ -54,6 +54,22 @@ OPTIONS
 	}
 }
 
+func TestParseManShortAttachedValue(t *testing.T) {
+	text := `FIND(1)
+
+OPTIONS
+     -Olevel
+            enable optimisation level
+`
+	options := ParseMan(text)
+	if len(options) != 1 {
+		t.Fatalf("len(options) = %d, want 1: %+v", len(options), options)
+	}
+	if options[0].Short != "-O" || !options[0].TakesValue {
+		t.Errorf("option = %+v, want -O with TakesValue", options[0])
+	}
+}
+
 func TestParseFish(t *testing.T) {
 	text := `complete -c fd -l and -d 'Additional search patterns' -r
 complete -c fd -s d -l max-depth -d 'Set maximum search depth' -r
@@ -87,6 +103,20 @@ func TestParseZshAndBash(t *testing.T) {
 	bash := ParseBash(`opts="--all --force -r"`)
 	if len(bash) != 3 {
 		t.Fatalf("ParseBash() = %+v", bash)
+	}
+}
+
+func TestParseZshDetectsValueOptions(t *testing.T) {
+	options := ParseZsh(`_arguments '--output[write to file]:file:_files' '--all[show all]'`)
+	byLong := make(map[string]Option)
+	for _, option := range options {
+		byLong[option.Long] = option
+	}
+	if !byLong["--output"].TakesValue {
+		t.Errorf("--output = %+v, want TakesValue", byLong["--output"])
+	}
+	if byLong["--all"].TakesValue {
+		t.Errorf("--all = %+v, want no TakesValue", byLong["--all"])
 	}
 }
 

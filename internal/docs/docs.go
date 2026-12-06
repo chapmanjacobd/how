@@ -5,7 +5,6 @@ package docs
 
 import (
 	"errors"
-	"fmt"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -24,14 +23,13 @@ type Option struct {
 	Short       string
 	Description string
 	TakesValue  bool
-	Source      string
 }
 
 // Docs is the option vocabulary for one command.
 type Docs struct {
-	Name    string
-	Options []Option
-	Sources []string
+	Name           string
+	Options        []Option
+	FromCompletion bool
 }
 
 // Lookup finds documentation for base, optionally qualified by sub.
@@ -53,8 +51,10 @@ func Lookup(base, sub string) (*Docs, error) {
 		}
 	}
 
-	if doc, err := lookupCompletions(base); err == nil && len(doc.Options) > 0 {
-		return doc, nil
+	for _, name := range names {
+		if doc, err := lookupCompletions(name); err == nil && len(doc.Options) > 0 {
+			return doc, nil
+		}
 	}
 	return nil, ErrNotFound
 }
@@ -76,8 +76,7 @@ func looksLikeSubcommand(sub string) bool {
 }
 
 func lookupMan(name string) (*Docs, error) {
-	path := manPath(name)
-	if path == "" {
+	if manPath(name) == "" {
 		return nil, ErrNotFound
 	}
 	text, err := renderMan(name)
@@ -88,7 +87,7 @@ func lookupMan(name string) (*Docs, error) {
 	if len(options) == 0 {
 		return nil, ErrNotFound
 	}
-	return &Docs{Name: name, Options: options, Sources: []string{path}}, nil
+	return &Docs{Name: name, Options: options}, nil
 }
 
 func manPath(name string) string {
@@ -201,7 +200,6 @@ func ParseMan(text string) []Option {
 			Short:       short,
 			Description: strings.Join(strings.Fields(description), " "),
 			TakesValue:  takesValue,
-			Source:      "man page",
 		})
 	}
 	return dedupeOptions(options)
@@ -243,7 +241,10 @@ func parseSpec(spec string) (long, short string, takesValue, ok bool) {
 				short = part[:2]
 			}
 			ok = true
-			if i+1 < len(parts) && !strings.HasPrefix(parts[i+1], "-") {
+			if len(part) > 2 {
+				// A short option with an attached argument, such as -Olevel.
+				takesValue = true
+			} else if i+1 < len(parts) && !strings.HasPrefix(parts[i+1], "-") {
 				takesValue = true
 			}
 		}
@@ -321,7 +322,6 @@ func ParseFish(text string) []Option {
 			Short:       short,
 			Description: description,
 			TakesValue:  takesValue,
-			Source:      "fish completion",
 		})
 	}
 	return dedupeOptions(options)
@@ -357,16 +357,20 @@ var (
 func ParseZsh(text string) []Option {
 	var options []Option
 	for _, line := range strings.Split(text, "\n") {
-		for _, match := range zshFlagRE.FindAllStringSubmatch(line, -1) {
-			flag := match[1]
-			option := Option{Source: "zsh completion"}
+		for _, match := range zshFlagRE.FindAllStringSubmatchIndex(line, -1) {
+			flag := line[match[2]:match[3]]
+			option := Option{}
 			if strings.HasPrefix(flag, "--") {
 				option.Long = flag
 			} else {
 				option.Short = flag
 			}
-			if len(match) > 2 {
-				option.Description = match[2]
+			if match[4] >= 0 {
+				option.Description = line[match[4]:match[5]]
+			}
+			rest := strings.TrimLeft(line[match[1]:], " \t")
+			if strings.HasPrefix(rest, ":") || strings.HasPrefix(rest, "=") {
+				option.TakesValue = true
 			}
 			options = appendOrMerge(options, option)
 		}
@@ -380,7 +384,7 @@ func ParseBash(text string) []Option {
 	var options []Option
 	for _, match := range bashFlagRE.FindAllStringSubmatch(text, -1) {
 		flag := match[1]
-		option := Option{Source: "bash completion"}
+		option := Option{}
 		if strings.HasPrefix(flag, "--") {
 			option.Long = flag
 		} else {
@@ -393,7 +397,6 @@ func ParseBash(text string) []Option {
 
 func lookupCompletions(base string) (*Docs, error) {
 	var options []Option
-	var sources []string
 	for _, path := range completionFiles(base) {
 		data, err := os.ReadFile(path)
 		if err != nil {
@@ -411,7 +414,6 @@ func lookupCompletions(base string) (*Docs, error) {
 			parsed = ParseBash(string(data))
 		}
 		if len(parsed) > 0 {
-			sources = append(sources, path)
 			for _, option := range parsed {
 				options = appendOrMerge(options, option)
 			}
@@ -420,7 +422,7 @@ func lookupCompletions(base string) (*Docs, error) {
 	if len(options) == 0 {
 		return nil, ErrNotFound
 	}
-	return &Docs{Name: base, Options: dedupeOptions(options), Sources: sources}, nil
+	return &Docs{Name: base, Options: dedupeOptions(options), FromCompletion: true}, nil
 }
 
 func completionFiles(base string) []string {
@@ -453,12 +455,4 @@ func completionFiles(base string) []string {
 		}
 	}
 	return out
-}
-
-// FormatOption renders an option for diagnostics.
-func FormatOption(option Option) string {
-	if option.Long != "" {
-		return fmt.Sprintf("%s (%s)", option.Long, option.Source)
-	}
-	return fmt.Sprintf("%s (%s)", option.Short, option.Source)
 }

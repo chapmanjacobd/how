@@ -26,7 +26,7 @@ func Options(query, command string) (string, bool) {
 
 var (
 	dockerPSRE          = regexp.MustCompile(`^\s*docker\s+(?:container\s+)?(?:ps|ls)\b`)
-	dockerFormatFlagRE  = regexp.MustCompile(`(?:^|\s)(?:--format|-f)\s+(?:'([^']*)'|"([^"]*)"|(\S+))`)
+	dockerFormatFlagRE  = regexp.MustCompile(`(?:^|\s)--format(?:\s+|=)(?:'([^']*)'|"([^"]*)"|(\S+))`)
 	dockerFormatFieldRE = regexp.MustCompile(`\{\{\s*\.([A-Za-z][A-Za-z0-9]*)\s*\}\}`)
 )
 
@@ -79,8 +79,14 @@ func dockerPS(query, command string) (string, bool) {
 			added = true
 		}
 	}
-	if !added {
+
+	flags := dockerFlags(command)
+	needsAll := wantsAllContainers(query) && !contains(flags, "-a")
+	if !added && !needsAll {
 		return "", false
+	}
+	if needsAll {
+		flags = append(flags, "-a")
 	}
 
 	if strings.HasPrefix(strings.TrimSpace(format), "table ") {
@@ -88,18 +94,53 @@ func dockerPS(query, command string) (string, bool) {
 	} else {
 		format = dockerFormatColumns(fields)
 	}
-
 	base := "docker ps"
-	if hasDockerFlag(command, "-a") || hasDockerFlag(command, "--all") {
-		base += " -a"
-	}
-	if hasDockerFlag(command, "--no-trunc") {
-		base += " --no-trunc"
-	}
-	if hasDockerFlag(command, "--size") {
-		base += " --size"
+	if len(flags) > 0 {
+		base += " " + strings.Join(flags, " ")
 	}
 	return base + " --format '" + format + "'", true
+}
+
+// dockerFlags returns the flags from the docker ps part of command, dropping
+// --format and --quiet because the composed command supplies its own columns.
+func dockerFlags(command string) []string {
+	tokens := scanTokens(firstSegment(command))
+	start := -1
+	for i, token := range tokens {
+		if token.text == "ps" || token.text == "ls" {
+			start = i
+			break
+		}
+	}
+	if start < 0 {
+		return nil
+	}
+
+	var flags []string
+	for i := start + 1; i < len(tokens); i++ {
+		text := tokens[i].text
+		switch {
+		case text == "--format":
+			i++
+		case strings.HasPrefix(text, "--format="):
+		case text == "-q" || text == "--quiet":
+		case text == "--all":
+			flags = append(flags, "-a")
+		default:
+			flags = append(flags, text)
+		}
+	}
+	return flags
+}
+
+func wantsAllContainers(query string) bool {
+	for _, word := range splitWords(query) {
+		switch word {
+		case "all", "stopped", "every":
+			return true
+		}
+	}
+	return false
 }
 
 func dockerRequestedFields(query string) []string {
@@ -116,10 +157,7 @@ func dockerRequestedFields(query string) []string {
 }
 
 func dockerFormat(command string) (string, bool) {
-	if i := strings.Index(command, "|"); i >= 0 {
-		command = command[:i]
-	}
-	match := dockerFormatFlagRE.FindStringSubmatch(command)
+	match := dockerFormatFlagRE.FindStringSubmatch(firstSegment(command))
 	if len(match) == 0 {
 		return "", false
 	}
@@ -148,22 +186,6 @@ func dockerFormatColumns(fields []string) string {
 		parts[i] = "{{." + field + "}}"
 	}
 	return strings.Join(parts, `\t`)
-}
-
-func hasDockerFlag(command, flag string) bool {
-	prefix := command
-	if i := strings.Index(prefix, "--format"); i >= 0 {
-		prefix = prefix[:i]
-	}
-	if i := strings.Index(prefix, "|"); i >= 0 {
-		prefix = prefix[:i]
-	}
-	for _, field := range strings.Fields(prefix) {
-		if field == flag {
-			return true
-		}
-	}
-	return false
 }
 
 func splitWords(text string) []string {

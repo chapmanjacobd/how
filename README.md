@@ -54,7 +54,8 @@ $ how "convert png to jpg"      # downloads and indexes on first use
 $ how --offline "list open ports"  # never touches the network
 ```
 
-Set `HOW_OFFLINE=true` to make offline mode the default.
+After the first run, `how` only touches the network when a required file is
+missing. `--offline` makes that a hard rule for one query.
 
 ## Why this design
 
@@ -67,8 +68,9 @@ a harmless request. **how** instead retrieves from a curated reference table:
    for paraphrase matching (`movie` → video, `folder` → directory).
 3. **A small recipe book** of common tasks, so frequent requests do not depend
    on whether a reference page happens to include the exact example.
-4. **Placeholder filling** for paths, URLs, hosts, ports, sizes, and file
-   extensions that appear in the request.
+4. **Placeholder filling** for URLs, hosts, ports, sizes, and file extensions
+   that appear in the request. Paths, sources, and destinations are always left
+   as `{{placeholders}}` for you to fill in.
 
 The result is deterministic, starts in well under a second on a laptop, uses
 about 30 MB of model weights, and only returns commands that came from a
@@ -81,7 +83,7 @@ request adds a supported modifier. For example:
 
 ```console
 $ how "list all container hostnames with port"
-docker ps --format '{{.Names}}\t{{.Ports}}'
+docker ps -a --format '{{.Names}}\t{{.Ports}}'
 ```
 
 The base command, allowed flags, and column vocabulary come from the reference
@@ -123,7 +125,7 @@ are indexed once, with tldr taking precedence over cheat.
 ```console
 how <description>                 print the best command
 how -n 3 <description>            print three candidates
-how --explain <description>       show the matched page and score
+how --explain <description>       show the matched entry and score
 how --json <description>          print machine-readable results
 how --lexical <description>       use BM25 only, without the model
 how --offline <description>       use only cached data
@@ -173,11 +175,9 @@ model = "potion-base-8M"
 # Print more candidates by default.
 results = 1
 
-# auto detects the current OS. Other values: common, linux, osx, windows.
+# auto detects the current OS. Other values include common, linux, osx,
+# windows, android, freebsd, netbsd, openbsd, and sunos.
 platform = "auto"
-
-# Refuse network access.
-offline = false
 
 # Optional overrides. Relative paths resolve under $XDG_DATA_HOME/how.
 # model_dir = "models/my-model"
@@ -193,7 +193,6 @@ Environment variables override the file:
 | `HOW_INDEX` | Custom index file |
 | `HOW_PLATFORM` | tldr platform (cheat sheets are platform-neutral) |
 | `HOW_RESULTS` | Default number of results |
-| `HOW_OFFLINE` | `true` to disable network access |
 
 ### Models
 
@@ -230,7 +229,6 @@ how doctor               # show paths, model/index status, and versions
 | Model | `$XDG_DATA_HOME/how/models/<model>/` |
 | Index | `$XDG_DATA_HOME/how/index/` |
 | Downloads | `$XDG_CACHE_HOME/how/` |
-| State | `$XDG_STATE_HOME/how/` (reserved) |
 
 Relative `XDG_*` values are ignored, as the XDG specification requires.
 
@@ -242,8 +240,9 @@ Relative `XDG_*` values are ignored, as the XDG specification requires.
   completion files for the matched command.
 - It does not add options that require a value, and it does not add a flag that
   is already present in the command.
-- It leaves a `{{placeholder}}` in place when it cannot fill it confidently.
-  Placeholders are deliberately obvious and are not valid shell by accident.
+- It always leaves path, source, and destination `{{placeholders}}` for you to
+  fill in. It only fills values that can be recovered confidently, such as
+  URLs, hosts, ports, sizes, and file extensions.
 - It is English-first. The embedding model is trained mostly on English, and
   the tldr and cheat pages used are the English ones.
 
