@@ -42,7 +42,13 @@ func main() {
 	os.Exit(code)
 }
 
+// versionOverride is set by release builds with -ldflags.
+var versionOverride string
+
 func version() string {
+	if versionOverride != "" {
+		return versionOverride
+	}
 	info, ok := debug.ReadBuildInfo()
 	if !ok || info.Main.Version == "" || info.Main.Version == "(devel)" {
 		return "dev"
