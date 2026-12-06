@@ -55,11 +55,23 @@ func indexFileModel(name string) (string, bool) {
 	}
 	switch {
 	case strings.HasPrefix(base, "reference-"):
-		parts := strings.SplitN(strings.TrimPrefix(base, "reference-"), "-", 3)
-		if len(parts) != 3 {
+		rest := strings.TrimPrefix(base, "reference-")
+		// Skip the tldr and cheat revisions, then remove the trailing recipe
+		// fingerprint when the index was built with one.
+		for i := 0; i < 2; i++ {
+			cut := strings.IndexByte(rest, '-')
+			if cut < 0 {
+				return "", false
+			}
+			rest = rest[cut+1:]
+		}
+		if rest == "" {
 			return "", false
 		}
-		return parts[2], true
+		if cut := strings.LastIndexByte(rest, '-'); cut >= 0 && isFingerprint(rest[cut+1:]) {
+			rest = rest[:cut]
+		}
+		return rest, rest != ""
 	case strings.HasPrefix(base, "tldr-"):
 		parts := strings.SplitN(strings.TrimPrefix(base, "tldr-"), "-", 2)
 		if len(parts) != 2 {
@@ -69,6 +81,19 @@ func indexFileModel(name string) (string, bool) {
 	default:
 		return "", false
 	}
+}
+
+func isFingerprint(value string) bool {
+	if len(value) != 16 {
+		return false
+	}
+	for i := 0; i < len(value); i++ {
+		c := value[i]
+		if (c < '0' || c > '9') && (c < 'a' || c > 'f') {
+			return false
+		}
+	}
+	return true
 }
 
 // pruneSnapshotDir removes tldr and cheat archives for revisions other than

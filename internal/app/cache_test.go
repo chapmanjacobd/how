@@ -16,9 +16,10 @@ func TestIndexFileModel(t *testing.T) {
 		model string
 		ok    bool
 	}{
-		{"current reference index", "reference-2321691b0b17-36bdb99dcfad-potion-base-8M.idx", "potion-base-8M", true},
+		{"current reference index", "reference-2321691b0b17-36bdb99dcfad-potion-base-8M-0123456789abcdef.idx", "potion-base-8M", true},
+		{"index without a recipe fingerprint", "reference-2321691b0b17-36bdb99dcfad-potion-base-8M.idx", "potion-base-8M", true},
 		{"legacy tldr index", "tldr-2321691b0b17-potion-base-8M.idx", "potion-base-8M", true},
-		{"model name with hyphens", "reference-2321691b0b17-36bdb99dcfad-potion-retrieval-32M.idx", "potion-retrieval-32M", true},
+		{"model name with hyphens", "reference-2321691b0b17-36bdb99dcfad-potion-retrieval-32M-0123456789abcdef.idx", "potion-retrieval-32M", true},
 		{"unrelated file", "notes.txt", "", false},
 		{"truncated reference name", "reference-broken.idx", "", false},
 		{"truncated legacy name", "tldr-broken.idx", "", false},
@@ -37,12 +38,13 @@ func TestIndexFileModel(t *testing.T) {
 func TestPruneIndexDirKeepsCurrentAndOtherModels(t *testing.T) {
 	dir := t.TempDir()
 	files := map[string]bool{
-		"reference-a-b-potion-base-8M.idx":       true,
-		"reference-c-d-potion-base-8M.idx":       false,
-		"tldr-e-potion-base-8M.idx":              false,
-		"reference-c-d-potion-retrieval-32M.idx": true,
-		"reference-broken.idx":                   true,
-		"notes.txt":                              true,
+		"reference-a-b-potion-base-8M-0123456789abcdef.idx":       true,
+		"reference-c-d-potion-base-8M-fedcba9876543210.idx":       false,
+		"reference-a-b-potion-base-8M.idx":                        false,
+		"tldr-e-potion-base-8M.idx":                               false,
+		"reference-c-d-potion-retrieval-32M-0123456789abcdef.idx": true,
+		"reference-broken.idx":                                    true,
+		"notes.txt":                                               true,
 	}
 	for name := range files {
 		if err := os.WriteFile(filepath.Join(dir, name), []byte("x"), 0o644); err != nil {
@@ -50,7 +52,7 @@ func TestPruneIndexDirKeepsCurrentAndOtherModels(t *testing.T) {
 		}
 	}
 
-	keep := "reference-a-b-potion-base-8M.idx"
+	keep := "reference-a-b-potion-base-8M-0123456789abcdef.idx"
 	pruneIndexDir(dir, keep, "potion-base-8M")
 
 	for name, want := range files {
