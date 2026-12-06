@@ -25,6 +25,7 @@ func TestRecipesHandleCommonRequests(t *testing.T) {
 		{"remove an empty directory", "rmdir {{path}}"},
 		{"empty a directory", "find {{path}} -mindepth 1 -delete"},
 		{"remove all files", "find {{path}} -mindepth 1 -delete"},
+		{"deleting all files in a folder", "find {{path}} -mindepth 1 -delete"},
 		{"delete everything in a folder", "find {{path}} -mindepth 1 -delete"},
 		{"delete a user and their home directory", "sudo userdel -r {{user}}"},
 		{"extract a tar.gz file", "tar xf {{path}}"},

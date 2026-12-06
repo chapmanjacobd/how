@@ -212,6 +212,7 @@ func (s *Searcher) Search(query string, limit int) []Result {
 	asksForMessage := queryAsksForMessage(queryWords)
 	wantsDirectoryRemoval := queryRemovesDirectory(queryLower)
 	wantsDirectoryEmptied := queryEmptiesDirectory(queryLower)
+	wantsContentsCleanup := queryClearsDirectoryContents(queryLower)
 	wantsArchiveExtract := action == "extract"
 	wantsDirectoryArchive := action == "compress" && queryMentionsDirectory(queryLower)
 	archiveFamilies := archiveFormatFamilies(queryLower)
@@ -395,6 +396,10 @@ func (s *Searcher) Search(query string, limit int) []Result {
 			// Emptying a directory keeps the directory and deletes its
 			// contents; listing empty directories does not do that.
 			score += 0.30
+		}
+		if wantsContentsCleanup && isEmptyDirectoryCleanup(entry.Command) {
+			// "all files in a folder" means the contents, not the folder.
+			score += 0.05
 		}
 		if wantsDirectoryArchive && isArchiveCreator(entry.Command) {
 			// gzip compresses one file; a folder request needs an archiver.

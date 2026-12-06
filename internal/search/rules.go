@@ -34,6 +34,9 @@ var actionWordFamily = func() map[string]string {
 	for family, words := range actionFamilyWords {
 		for _, word := range words {
 			families[word] = family
+			if stemmed := stem(word); stemmed != word {
+				families[stemmed] = family
+			}
 		}
 	}
 	return families
@@ -352,6 +355,19 @@ func isRecursiveRemove(command string) bool {
 	return strings.Contains(lower, " -r ") || strings.Contains(lower, " -r{{") ||
 		strings.Contains(lower, " -rf ") || strings.Contains(lower, " -fr ") ||
 		strings.Contains(lower, " --recursive ") || strings.Contains(lower, " -r*")
+}
+
+// queryClearsDirectoryContents reports whether the request targets the things
+// inside a directory rather than the directory itself.
+func queryClearsDirectoryContents(lower string) bool {
+	hasObject := strings.Contains(lower, "files") || strings.Contains(lower, "contents") ||
+		strings.Contains(lower, "everything")
+	hasDirectory := strings.Contains(lower, "folder") || strings.Contains(lower, "directory") ||
+		strings.Contains(lower, " dir")
+	hasLocation := strings.Contains(lower, " in a ") || strings.Contains(lower, " in the ") ||
+		strings.Contains(lower, " inside ") || strings.Contains(lower, " of a ") ||
+		strings.Contains(lower, " of the ")
+	return hasObject && hasDirectory && hasLocation
 }
 
 func isEmptyDirectoryCleanup(command string) bool {
