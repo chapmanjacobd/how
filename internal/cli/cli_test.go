@@ -140,6 +140,67 @@ func TestEmptyQuery(t *testing.T) {
 	}
 }
 
+func TestReservedWordsDoNotShadowQueries(t *testing.T) {
+	t.Setenv("HOW_MODEL", "custom")
+	tests := []struct {
+		name    string
+		args    []string
+		notWant string
+	}{
+		{"help", []string{"help", "me", "find", "large", "files"}, "Usage:"},
+		{"init", []string{"init", "a", "git", "repo"}, "how init:"},
+		{"model", []string{"model", "a", "database"}, "rows x"},
+		{"index", []string{"index", "a", "directory"}, "commands indexed"},
+		{"doctor", []string{"doctor", "my", "system"}, "os/arch:"},
+		{"version", []string{"version", "control", "changes"}, "how v"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			c, stdout, _ := testCLI(t)
+			c.Run(context.Background(), tt.args)
+			if got := stdout.String(); strings.Contains(got, tt.notWant) {
+				t.Errorf("Run(%v) output = %q, want a query rather than subcommand output containing %q",
+					tt.args, got, tt.notWant)
+			}
+		})
+	}
+}
+
+func TestInvocationClassifiers(t *testing.T) {
+	initTests := []struct {
+		args []string
+		want bool
+	}{
+		{nil, true},
+		{[]string{"zsh"}, true},
+		{[]string{"sh"}, true},
+		{[]string{"auto"}, true},
+		{[]string{"a", "git", "repo"}, false},
+		{[]string{"zsh", "bash"}, false},
+		{[]string{"nushell"}, false},
+	}
+	for _, tt := range initTests {
+		if got := isInitInvocation(tt.args); got != tt.want {
+			t.Errorf("isInitInvocation(%v) = %v, want %v", tt.args, got, tt.want)
+		}
+	}
+
+	flagTests := []struct {
+		args []string
+		want bool
+	}{
+		{nil, true},
+		{[]string{"--list"}, true},
+		{[]string{"--tldr", "dir"}, true},
+		{[]string{"a", "database"}, false},
+	}
+	for _, tt := range flagTests {
+		if got := isFlagInvocation(tt.args); got != tt.want {
+			t.Errorf("isFlagInvocation(%v) = %v, want %v", tt.args, got, tt.want)
+		}
+	}
+}
+
 type testEmbedder struct{}
 
 func (testEmbedder) Dim() int { return 2 }

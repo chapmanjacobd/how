@@ -54,23 +54,64 @@ func (c *CLI) run(ctx context.Context, args []string) int {
 	}
 
 	switch args[0] {
-	case "help", "-h", "--help":
+	case "-h", "--help":
 		c.usage(c.Stdout)
 		return 0
-	case "version", "--version":
+	case "help":
+		if len(args) == 1 {
+			c.usage(c.Stdout)
+			return 0
+		}
+	case "--version":
 		c.print(c.Stdout, "how %s\n", versionOrDev(c.Version))
 		return 0
+	case "version":
+		if len(args) == 1 {
+			c.print(c.Stdout, "how %s\n", versionOrDev(c.Version))
+			return 0
+		}
 	case "init":
-		return c.runInit(args[1:])
+		if isInitInvocation(args[1:]) {
+			return c.runInit(args[1:])
+		}
 	case "doctor":
-		return c.runDoctor(ctx, args[1:])
+		if len(args) == 1 {
+			return c.runDoctor(ctx, args[1:])
+		}
 	case "model":
-		return c.runModel(ctx, args[1:])
+		if isFlagInvocation(args[1:]) {
+			return c.runModel(ctx, args[1:])
+		}
 	case "index":
-		return c.runIndex(ctx, args[1:])
-	default:
-		return c.runQuery(ctx, args)
+		if isFlagInvocation(args[1:]) {
+			return c.runIndex(ctx, args[1:])
+		}
 	}
+	return c.runQuery(ctx, args)
+}
+
+// isInitInvocation reports whether init's arguments unambiguously ask for a
+// shell integration script. Anything else is a natural-language query.
+func isInitInvocation(args []string) bool {
+	if len(args) == 0 {
+		return true
+	}
+	if len(args) > 1 {
+		return false
+	}
+	switch strings.ToLower(args[0]) {
+	case "", "auto", "sh", "zsh", "bash", "fish":
+		return true
+	default:
+		return false
+	}
+}
+
+// isFlagInvocation reports whether args look like subcommand flags rather than
+// words from a natural-language request. Commands such as "how model a
+// database" are queries, while "how model --list" is the model command.
+func isFlagInvocation(args []string) bool {
+	return len(args) == 0 || strings.HasPrefix(args[0], "-")
 }
 
 func (c *CLI) runInit(args []string) int {
@@ -97,6 +138,10 @@ func (c *CLI) runDoctor(ctx context.Context, args []string) int {
 	if err := fs.Parse(args); err != nil {
 		return 2
 	}
+	if fs.NArg() > 0 {
+		c.println(c.Stderr, "how doctor: unexpected arguments:", strings.Join(fs.Args(), " "))
+		return 2
+	}
 	a, _, err := c.setup()
 	if err != nil {
 		c.println(c.Stderr, "how:", err)
@@ -113,6 +158,10 @@ func (c *CLI) runModel(ctx context.Context, args []string) int {
 	fs.BoolVar(&force, "force", false, "download again even if the model is cached")
 	fs.BoolVar(&list, "list", false, "list built-in models")
 	if err := fs.Parse(args); err != nil {
+		return 2
+	}
+	if fs.NArg() > 0 {
+		c.println(c.Stderr, "how model: unexpected arguments:", strings.Join(fs.Args(), " "))
 		return 2
 	}
 	if list {
@@ -152,6 +201,10 @@ func (c *CLI) runIndex(ctx context.Context, args []string) int {
 	fs.StringVar(&tldrDir, "tldr", "", "build from a local tldr repository instead of downloading")
 	fs.StringVar(&cheatDir, "cheat", "", "build from a local cheat/cheatsheets repository instead of downloading")
 	if err := fs.Parse(args); err != nil {
+		return 2
+	}
+	if fs.NArg() > 0 {
+		c.println(c.Stderr, "how index: unexpected arguments:", strings.Join(fs.Args(), " "))
 		return 2
 	}
 
