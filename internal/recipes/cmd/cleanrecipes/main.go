@@ -25,6 +25,7 @@ type entry struct {
 	Title         string   `json:"title"`
 	Description   string   `json:"description"`
 	Command       string   `json:"command"`
+	Platform      string   `json:"platform,omitempty"`
 	Shell         string   `json:"shell,omitempty"`
 	DisplayServer string   `json:"display_server,omitempty"`
 	Keywords      []string `json:"keywords"`
@@ -151,6 +152,9 @@ func validate(entries []entry) error {
 		if !recipes.ValidShell(entry.Shell) {
 			return fmt.Errorf("recipe %d has unsupported shell %q", i, entry.Shell)
 		}
+		if !recipes.ValidPlatform(entry.Platform) {
+			return fmt.Errorf("recipe %d has unsupported platform %q", i, entry.Platform)
+		}
 		if !recipes.ValidDisplayServer(entry.DisplayServer) {
 			return fmt.Errorf("recipe %d has unsupported display server %q", i, entry.DisplayServer)
 		}
@@ -169,6 +173,7 @@ func clean(entries []entry) report {
 		current.Title = strings.TrimSpace(current.Title)
 		current.Description = strings.TrimSpace(current.Description)
 		current.Command = strings.TrimSpace(current.Command)
+		current.Platform = strings.TrimSpace(current.Platform)
 		current.Shell = strings.TrimSpace(current.Shell)
 		current.DisplayServer = strings.TrimSpace(current.DisplayServer)
 		current.Keywords = keywords
@@ -221,6 +226,7 @@ func entryKey(entry entry) string {
 		entry.Title,
 		entry.Description,
 		entry.Command,
+		entry.Platform,
 		entry.Shell,
 		entry.DisplayServer,
 		strings.Join(entry.Keywords, "\x1f"),
@@ -278,6 +284,11 @@ func format(entries []entry) []byte {
 		b.WriteString(",\n    \"command\": ")
 		b.WriteString(jsonString(current.Command))
 		b.WriteString(",\n")
+		if current.Platform != "" {
+			b.WriteString("    \"platform\": ")
+			b.WriteString(jsonString(current.Platform))
+			b.WriteString(",\n")
+		}
 		if current.Shell != "" {
 			b.WriteString("    \"shell\": ")
 			b.WriteString(jsonString(current.Shell))

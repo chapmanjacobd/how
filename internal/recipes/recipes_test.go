@@ -3,6 +3,9 @@ package recipes
 import (
 	"strings"
 	"testing"
+
+	"github.com/chapmanjacobd/how/internal/index"
+	"github.com/chapmanjacobd/how/internal/search"
 )
 
 func TestLoad(t *testing.T) {
@@ -19,8 +22,8 @@ func TestLoad(t *testing.T) {
 		if !entry.Recipe {
 			t.Errorf("entry %q is not marked as a recipe", entry.Title)
 		}
-		if entry.Platform != "common" {
-			t.Errorf("entry %q platform = %q", entry.Title, entry.Platform)
+		if !ValidPlatform(entry.Platform) {
+			t.Errorf("entry %q has unsupported platform %q", entry.Title, entry.Platform)
 		}
 		if !ValidShell(entry.Shell) {
 			t.Errorf("entry %q has unsupported shell %q", entry.Title, entry.Shell)
@@ -47,6 +50,40 @@ func TestLoad(t *testing.T) {
 	}
 	if len(seen) < len(entries)-2 {
 		t.Errorf("only %d unique commands for %d entries", len(seen), len(entries))
+	}
+}
+
+func TestWindowsRecipesRankShellRequests(t *testing.T) {
+	entries, err := Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	tests := []struct {
+		shell string
+		query string
+		want  string
+	}{
+		{"powershell", "list files in a directory", "Get-ChildItem {{path}}"},
+		{"powershell", "find files larger than 100mb", "Get-ChildItem {{path}} -Recurse -File | Where-Object { $_.Length -gt {{bytes}} }"},
+		{"powershell", "delete a directory", "Remove-Item -Recurse -Force {{path}}"},
+		{"powershell", "show running processes", "Get-Process | Sort-Object CPU -Descending | Select-Object -First 20"},
+		{"powershell", "list open ports", "Get-NetTCPConnection -State Listen | Sort-Object LocalPort"},
+		{"cmd", "list files in a directory", "dir {{path}}"},
+		{"cmd", "find files larger than 100mb", `forfiles /P {{path}} /S /M * /C "cmd /c if @fsize GTR {{bytes}} echo @path"`},
+		{"cmd", "delete a directory", "rmdir /s /q {{path}}"},
+		{"cmd", "list open ports", "netstat -ano"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.shell+"/"+tt.query, func(t *testing.T) {
+			s := search.New(&index.Index{Entries: entries}, nil, "windows", tt.shell)
+			results := s.Search(tt.query, 1)
+			if len(results) == 0 {
+				t.Fatalf("Search(%q) returned no results", tt.query)
+			}
+			if results[0].Entry.Command != tt.want {
+				t.Errorf("Search(%q) top = %q, want %q", tt.query, results[0].Entry.Command, tt.want)
+			}
+		})
 	}
 }
 

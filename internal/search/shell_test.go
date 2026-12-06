@@ -14,6 +14,8 @@ func TestShellFiltering(t *testing.T) {
 		{Title: "setopt", Description: "Zsh recipe", Command: "setopt extendedglob", Platform: "common", Shell: "zsh", Recipe: true},
 		{Title: "fish_add_path", Description: "Fish recipe", Command: "fish_add_path ~/bin", Platform: "common", Shell: "fish", Recipe: true},
 		{Title: "shopt", Description: "Bash and zsh recipe", Command: "printf '%s\\n' \"$PATH\"", Platform: "common", Shell: "bash,zsh", Recipe: true},
+		{Title: "Get-ChildItem", Description: "PowerShell recipe", Command: "Get-ChildItem", Platform: "common", Shell: "powershell", Recipe: true},
+		{Title: "dir", Description: "Cmd recipe", Command: "dir", Platform: "common", Shell: "cmd", Recipe: true},
 	}
 	idx := &index.Index{Entries: entries}
 
@@ -25,6 +27,9 @@ func TestShellFiltering(t *testing.T) {
 		{"zsh", []string{"echo common", "for f in *; do echo $f; done", "setopt extendedglob", "printf '%s\\n' \"$PATH\""}},
 		{"fish", []string{"echo common", "fish_add_path ~/bin"}},
 		{"posix", []string{"echo common", "for f in *; do echo $f; done"}},
+		{"powershell", []string{"echo common", "Get-ChildItem"}},
+		{"pwsh", []string{"echo common", "Get-ChildItem"}},
+		{"cmd", []string{"echo common", "dir"}},
 		{"common", []string{"echo common"}},
 		{"", []string{"echo common", "for f in *; do echo $f; done"}},
 	}

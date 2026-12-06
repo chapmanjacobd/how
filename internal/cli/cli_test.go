@@ -18,6 +18,7 @@ import (
 func testCLI(t *testing.T) (*CLI, *bytes.Buffer, *bytes.Buffer) {
 	t.Helper()
 	t.Setenv("SHELL", "/bin/bash")
+	t.Setenv("HOW_PLATFORM", "linux")
 	dir := t.TempDir()
 	stdout := &bytes.Buffer{}
 	stderr := &bytes.Buffer{}
@@ -147,6 +148,17 @@ func TestQueryDisplayServerFiltering(t *testing.T) {
 	}
 }
 
+func TestQueryWindowsShell(t *testing.T) {
+	c, stdout, stderr := testCLI(t)
+	code := c.Run(context.Background(), []string{"--lexical", "--shell", "powershell", "list", "files", "in", "a", "directory"})
+	if code != 0 {
+		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
+	}
+	if got := strings.TrimSpace(stdout.String()); got != "Get-ChildItem {{path}}" {
+		t.Errorf("stdout = %q, want the PowerShell command", got)
+	}
+}
+
 func TestInit(t *testing.T) {
 	c, stdout, stderr := testCLI(t)
 	if code := c.Run(context.Background(), []string{"init", "zsh"}); code != 0 {
@@ -154,6 +166,16 @@ func TestInit(t *testing.T) {
 	}
 	if !strings.Contains(stdout.String(), "bindkey '^G' _how_widget") {
 		t.Errorf("zsh output does not contain binding:\n%s", stdout)
+	}
+}
+
+func TestInitPowerShell(t *testing.T) {
+	c, stdout, stderr := testCLI(t)
+	if code := c.Run(context.Background(), []string{"init", "powershell"}); code != 0 {
+		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
+	}
+	if !strings.Contains(stdout.String(), "Set-PSReadLineKeyHandler -Chord 'Ctrl+g'") {
+		t.Errorf("powershell output does not contain binding:\n%s", stdout)
 	}
 }
 
@@ -238,6 +260,9 @@ func TestInvocationClassifiers(t *testing.T) {
 		{[]string{"zsh"}, true},
 		{[]string{"sh"}, true},
 		{[]string{"auto"}, true},
+		{[]string{"powershell"}, true},
+		{[]string{"ps1"}, true},
+		{[]string{"cmd"}, true},
 		{[]string{"a", "git", "repo"}, false},
 		{[]string{"zsh", "bash"}, false},
 		{[]string{"nushell"}, false},

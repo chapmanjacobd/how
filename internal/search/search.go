@@ -84,11 +84,39 @@ func normalizeShell(name string) string {
 		return "posix"
 	case "common":
 		return "common"
-	case "zsh", "bash", "fish":
-		return strings.ToLower(strings.TrimSpace(name))
+	case "pwsh", "powershell", "ps1":
+		return "powershell"
+	case "cmd.exe":
+		return "cmd"
 	default:
 		return strings.ToLower(strings.TrimSpace(name))
 	}
+}
+
+func posixShell(name string) bool {
+	switch name {
+	case "posix", "bash", "zsh":
+		return true
+	default:
+		return false
+	}
+}
+
+// shellSpecific reports whether an entry is written for the active shell.
+func (s *Searcher) shellSpecific(entryShell string) bool {
+	if strings.TrimSpace(s.shell) == "" {
+		return false
+	}
+	current := normalizeShell(s.shell)
+	if current == "common" {
+		return false
+	}
+	for _, want := range strings.Split(entryShell, ",") {
+		if strings.ToLower(strings.TrimSpace(want)) == current {
+			return true
+		}
+	}
+	return false
 }
 
 func newEntryViews(entries []index.Entry) []entryView {
@@ -234,6 +262,11 @@ func (s *Searcher) Search(query string, limit int) []Result {
 		} else if hasTitleBoost(view, queryTokens) {
 			score += 0.08
 		}
+		if s.shellSpecific(entry.Shell) {
+			// Prefer a recipe written for the shell the user is running when
+			// its score is otherwise close to a shell-independent entry.
+			score += 0.15
+		}
 		if commonCommands[view.firstCommandWord] {
 			score += 0.03
 		}
@@ -327,16 +360,44 @@ func (s *Searcher) Search(query string, limit int) []Result {
 	return s.topResults(scored, limit)
 }
 
-func (s *Searcher) platformOK(platform string) bool {
-	if platform == "" || platform == "common" {
+// platformOK reports whether an entry applies to the active tldr platform.
+// Entries without a platform restriction are always eligible. "unix" is a
+// recipe-only alias for every Unix-like platform.
+func (s *Searcher) platformOK(entryPlatform string) bool {
+	entryPlatform = strings.TrimSpace(entryPlatform)
+	if entryPlatform == "" {
 		return true
 	}
-	return s.platform != "" && s.platform != "common" && platform == s.platform
+	current := strings.ToLower(strings.TrimSpace(s.platform))
+	for _, want := range strings.Split(entryPlatform, ",") {
+		switch strings.ToLower(strings.TrimSpace(want)) {
+		case "", "common", "all":
+			return true
+		case "unix":
+			if unixPlatform(current) {
+				return true
+			}
+		default:
+			if want == current && current != "" && current != "common" {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+func unixPlatform(name string) bool {
+	switch name {
+	case "linux", "osx", "android", "freebsd", "netbsd", "openbsd", "sunos":
+		return true
+	default:
+		return false
+	}
 }
 
 // shellOK reports whether an entry is compatible with the active shell.
 // Entries without a shell restriction are always eligible. "posix" entries are
-// eligible in POSIX-like shells but not in fish.
+// eligible in POSIX-like shells, but not in fish, PowerShell, or cmd.
 func (s *Searcher) shellOK(entryShell string) bool {
 	entryShell = strings.TrimSpace(entryShell)
 	if entryShell == "" || strings.EqualFold(entryShell, "common") {
@@ -352,7 +413,7 @@ func (s *Searcher) shellOK(entryShell string) bool {
 		case "", "common", "all":
 			return true
 		case "posix", "sh":
-			if current != "fish" {
+			if posixShell(current) {
 				return true
 			}
 		default:

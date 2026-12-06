@@ -38,6 +38,9 @@ func Load() ([]index.Entry, error) {
 		if !ValidShell(entries[i].Shell) {
 			return nil, fmt.Errorf("recipe %d has unsupported shell %q", i, entries[i].Shell)
 		}
+		if !ValidPlatform(entries[i].Platform) {
+			return nil, fmt.Errorf("recipe %d has unsupported platform %q", i, entries[i].Platform)
+		}
 		if !ValidDisplayServer(entries[i].DisplayServer) {
 			return nil, fmt.Errorf("recipe %d has unsupported display server %q", i, entries[i].DisplayServer)
 		}
@@ -53,7 +56,24 @@ func ValidShell(value string) bool {
 	}
 	for _, part := range strings.Split(value, ",") {
 		switch strings.ToLower(strings.TrimSpace(part)) {
-		case "common", "posix", "bash", "zsh", "fish":
+		case "common", "posix", "bash", "zsh", "fish", "powershell", "cmd":
+		default:
+			return false
+		}
+	}
+	return true
+}
+
+// ValidPlatform reports whether value is a supported recipe platform or a
+// comma-separated combination of platforms. "unix" covers Linux, macOS, and
+// the BSDs without naming each one.
+func ValidPlatform(value string) bool {
+	if value == "" {
+		return true
+	}
+	for _, part := range strings.Split(value, ",") {
+		switch strings.ToLower(strings.TrimSpace(part)) {
+		case "common", "unix", "linux", "osx", "windows", "android", "freebsd", "netbsd", "openbsd", "sunos":
 		default:
 			return false
 		}
