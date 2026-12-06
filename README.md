@@ -53,8 +53,10 @@ offline.
 $ how "convert png to jpg"      # downloads and indexes on first use
 ```
 
-After the first run, `how` only touches the network when a required file is
-missing.
+Setup is all-or-nothing: if any part is missing, `how` downloads the model and
+both bulk source archives and rebuilds the index. After setup, queries only
+touch the network if the index itself is missing or the model or snapshots
+change.
 
 ## Why this design
 
@@ -126,7 +128,7 @@ how <description>                 print the best command
 how -n 3 <description>            print three candidates
 how --explain <description>       show the matched entry and score
 how --json <description>          print machine-readable results
-how --lexical <description>       use BM25 only, without the model
+how --lexical <description>       rank with BM25 only
 how --platform osx <description>  search macOS tldr pages
 ```
 

@@ -39,16 +39,10 @@ type Index struct {
 	Dim     int
 	Entries []Entry
 	// Vectors holds Count()*Dim signed 8-bit values. Each vector is scaled by
-	// the matching entry in Scales before use. A Dim of zero means the index
-	// contains entries only and can only be searched lexically.
+	// the matching entry in Scales before use.
 	Vectors []int8
 	Scales  []float32
-	// Reference reports whether the pinned tldr and cheat snapshots were part
-	// of this build. A recipes-only index is replaced once the snapshots are
-	// available.
-	Reference bool
 	// ModelFingerprint identifies the embedding model that produced Vectors.
-	// It is empty for entries-only indexes.
 	ModelFingerprint string
 }
 
@@ -100,25 +94,25 @@ type Embedder interface {
 	EmbedInto(text string, out []float32)
 }
 
-// Build embeds entries with m and quantizes the vectors to int8. A nil model
-// builds an entries-only index that supports lexical search without the model.
+// Build embeds entries with m and quantizes the vectors to int8.
 func Build(entries []Entry, m Embedder, source string) (*Index, error) {
-	idx := &Index{
-		Version: FormatVersion,
-		Source:  source,
-		BuiltAt: time.Now().UTC(),
-		Entries: append([]Entry(nil), entries...),
-	}
 	if m == nil {
-		return idx, nil
+		return nil, fmt.Errorf("build index: nil model")
 	}
 	dim := m.Dim()
 	if dim <= 0 {
 		return nil, fmt.Errorf("build index: model has dimension %d", dim)
 	}
-	idx.Dim = dim
-	idx.Vectors = make([]int8, 0, len(entries)*dim)
-	idx.Scales = make([]float32, 0, len(entries))
+
+	idx := &Index{
+		Version: FormatVersion,
+		Source:  source,
+		BuiltAt: time.Now().UTC(),
+		Dim:     dim,
+		Entries: append([]Entry(nil), entries...),
+		Vectors: make([]int8, 0, len(entries)*dim),
+		Scales:  make([]float32, 0, len(entries)),
+	}
 	if fingerprinter, ok := m.(interface{ Fingerprint() string }); ok {
 		idx.ModelFingerprint = fingerprinter.Fingerprint()
 	}
@@ -240,14 +234,8 @@ func (idx *Index) validate() error {
 	if idx.Version != FormatVersion {
 		return fmt.Errorf("index format version %d, want %d", idx.Version, FormatVersion)
 	}
-	if idx.Dim < 0 {
+	if idx.Dim <= 0 {
 		return fmt.Errorf("index dimension %d", idx.Dim)
-	}
-	if idx.Dim == 0 {
-		if len(idx.Vectors) != 0 || len(idx.Scales) != 0 {
-			return fmt.Errorf("entries-only index has embedding data")
-		}
-		return nil
 	}
 	if len(idx.Vectors) != idx.Count()*idx.Dim {
 		return fmt.Errorf("index has %d vectors, want %d", len(idx.Vectors), idx.Count()*idx.Dim)

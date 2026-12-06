@@ -73,25 +73,34 @@ func (a *App) EnsureModel(ctx context.Context, force bool) (*model.Model, error)
 	if !ok {
 		return nil, fmt.Errorf("unknown model %q; set model_dir in %s to use a custom Model2Vec model", a.Config.Model, a.Paths.ConfigFile())
 	}
+	// Setup is all-or-nothing: if any model file is missing or unreadable,
+	// replace the whole model rather than leaving a partial cache behind.
 	downloader := a.downloader()
 	for _, file := range spec.Files {
-		if _, err := downloader.Ensure(ctx, dir, file, force); err != nil {
+		if _, err := downloader.Ensure(ctx, dir, file, true); err != nil {
 			return nil, err
 		}
 	}
 	return model.LoadDir(dir)
 }
 
-// EnsureIndex loads the reference index, building it when needed. Recipes are
-// always included; tldr and cheat entries are added when their snapshots are
-// available or downloadable. A nil model builds an entries-only index that
-// still supports lexical search.
+// EnsureIndex loads the reference index, building the complete index when
+// needed. Recipes are always included. A nil model is loaded only when a build
+// is required, so cached lexical queries do not need the model.
 func (a *App) EnsureIndex(ctx context.Context, m *model.Model, force bool, tldrDir, cheatDir string) (*index.Index, error) {
 	path := a.IndexFile()
 	if !force && tldrDir == "" && cheatDir == "" {
 		if idx, err := index.Load(path); err == nil && indexUsable(idx, m) {
 			return idx, nil
 		}
+	}
+
+	if m == nil {
+		loaded, err := a.EnsureModel(ctx, false)
+		if err != nil {
+			return nil, err
+		}
+		m = loaded
 	}
 
 	recipeEntries, err := recipes.Load()
@@ -101,14 +110,12 @@ func (a *App) EnsureIndex(ctx context.Context, m *model.Model, force bool, tldrD
 
 	var tldrEntries, cheatEntries []index.Entry
 	source := []string{"recipes"}
-	tldrIncluded, cheatIncluded := false, false
 	if tldrDir != "" {
 		tldrEntries, err = tldr.EntriesFromDir(tldrDir, manifest.AllPlatforms())
 		if err != nil {
 			return nil, err
 		}
 		source = append(source, "tldr at "+tldrDir)
-		tldrIncluded = true
 	} else {
 		archive, err := a.ensureSnapshot(ctx, "tldr", manifest.TldrSnapshot)
 		if err != nil {
@@ -119,7 +126,6 @@ func (a *App) EnsureIndex(ctx context.Context, m *model.Model, force bool, tldrD
 			return nil, err
 		}
 		source = append(source, "tldr@"+manifest.ShortRevision(manifest.TldrSnapshot.Revision))
-		tldrIncluded = true
 	}
 
 	if cheatDir != "" {
@@ -128,7 +134,6 @@ func (a *App) EnsureIndex(ctx context.Context, m *model.Model, force bool, tldrD
 			return nil, err
 		}
 		source = append(source, "cheat at "+cheatDir)
-		cheatIncluded = true
 	} else {
 		archive, err := a.ensureSnapshot(ctx, "cheat", manifest.CheatSnapshot)
 		if err != nil {
@@ -139,7 +144,6 @@ func (a *App) EnsureIndex(ctx context.Context, m *model.Model, force bool, tldrD
 			return nil, err
 		}
 		source = append(source, "cheat@"+manifest.ShortRevision(manifest.CheatSnapshot.Revision))
-		cheatIncluded = true
 	}
 
 	// Dedupe the reference sources, then append recipes. Recipes intentionally
@@ -151,15 +155,10 @@ func (a *App) EnsureIndex(ctx context.Context, m *model.Model, force bool, tldrD
 		return nil, errors.New("no reference entries found")
 	}
 
-	var embedder index.Embedder
-	if m != nil {
-		embedder = m
-	}
-	idx, err := index.Build(entries, embedder, strings.Join(source, "+"))
+	idx, err := index.Build(entries, m, strings.Join(source, "+"))
 	if err != nil {
 		return nil, err
 	}
-	idx.Reference = tldrIncluded && cheatIncluded
 	if err := idx.Save(path); err != nil {
 		return nil, err
 	}
@@ -193,7 +192,9 @@ func readCheatArchive(path string) (entries []index.Entry, err error) {
 }
 
 func (a *App) ensureSnapshot(ctx context.Context, name string, snapshot manifest.Snapshot) (string, error) {
-	return a.downloader().Ensure(ctx, a.Paths.CacheDir(), snapshotFile(name, snapshot), false)
+	// Building an index downloads both bulk source archives. There is no
+	// partial source cache to reuse.
+	return a.downloader().Ensure(ctx, a.Paths.CacheDir(), snapshotFile(name, snapshot), true)
 }
 
 func snapshotFile(name string, snapshot manifest.Snapshot) fetch.File {
@@ -206,10 +207,10 @@ func snapshotFile(name string, snapshot manifest.Snapshot) fetch.File {
 }
 
 // indexUsable reports whether a cached index can serve this request without a
-// rebuild. Indexes without the pinned reference sources are rebuilt so new
-// snapshots and recipes are picked up.
+// rebuild. Lexical queries accept any valid index; semantic queries require the
+// vectors to match the loaded model.
 func indexUsable(idx *index.Index, m *model.Model) bool {
-	if idx == nil || !idx.Reference {
+	if idx == nil {
 		return false
 	}
 	if m == nil {
@@ -219,7 +220,7 @@ func indexUsable(idx *index.Index, m *model.Model) bool {
 }
 
 func indexMatchesModel(idx *index.Index, m *model.Model) bool {
-	if idx == nil || m == nil || idx.Dim == 0 || idx.Dim != m.Dim() {
+	if idx == nil || m == nil || idx.Dim <= 0 || idx.Dim != m.Dim() {
 		return false
 	}
 	if idx.ModelFingerprint != "" && m.Fingerprint() != "" && idx.ModelFingerprint != m.Fingerprint() {
@@ -231,11 +232,7 @@ func indexMatchesModel(idx *index.Index, m *model.Model) bool {
 // BuildIndex rebuilds the reference index from the pinned snapshots or local
 // tldr and cheat checkouts.
 func (a *App) BuildIndex(ctx context.Context, tldrDir, cheatDir string) (string, int, error) {
-	m, err := a.EnsureModel(ctx, false)
-	if err != nil {
-		return "", 0, err
-	}
-	idx, err := a.EnsureIndex(ctx, m, true, tldrDir, cheatDir)
+	idx, err := a.EnsureIndex(ctx, nil, true, tldrDir, cheatDir)
 	if err != nil {
 		return "", 0, err
 	}
@@ -270,8 +267,7 @@ func (a *App) Search(ctx context.Context, opts SearchOptions) ([]search.Result, 
 		warnings = append(warnings, "reference index unavailable: "+err.Error())
 	}
 	if referenceIndex != nil && !indexMatchesModel(referenceIndex, m) {
-		// The cached index came from another model or is entries-only. Use the
-		// lexical half rather than mixing incompatible vectors.
+		// Use the lexical half rather than mixing vectors from another model.
 		m = nil
 	}
 

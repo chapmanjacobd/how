@@ -166,12 +166,7 @@ func (c *CLI) runIndex(ctx context.Context, args []string) int {
 	if rebuild || tldrDir != "" || cheatDir != "" {
 		idxPath, count, err = a.BuildIndex(ctx, tldrDir, cheatDir)
 	} else {
-		m, modelErr := a.EnsureModel(ctx, false)
-		if modelErr != nil {
-			c.println(c.Stderr, "how index:", modelErr)
-			return 1
-		}
-		idx, indexErr := a.EnsureIndex(ctx, m, false, "", "")
+		idx, indexErr := a.EnsureIndex(ctx, nil, false, "", "")
 		if indexErr != nil {
 			c.println(c.Stderr, "how index:", indexErr)
 			return 1
@@ -198,7 +193,7 @@ func (c *CLI) runQuery(ctx context.Context, args []string) int {
 	fs.IntVar(&results, "results", 0, "number of commands to print")
 	fs.BoolVar(&asJSON, "json", false, "print JSON")
 	fs.BoolVar(&explain, "explain", false, "show the matched entry and score")
-	fs.BoolVar(&lexical, "lexical", false, "use BM25 only, without the embedding model")
+	fs.BoolVar(&lexical, "lexical", false, "rank with BM25 only")
 	fs.StringVar(&platform, "platform", "", "tldr platform: auto, common, linux, osx, windows, android, freebsd, netbsd, openbsd, sunos")
 	if err := fs.Parse(args); err != nil {
 		return 2
@@ -362,7 +357,7 @@ Usage:
   how -n 3 <description>               print several candidates
   how --json <description>             print JSON
   how --explain <description>          show the matched entry and score
-  how --lexical <description>          use BM25 only, without the model
+  how --lexical <description>          rank with BM25 only
   how --platform NAME <description>    search a specific tldr platform
   how init [zsh|bash|fish]             print shell integration
   how model [--force] [--list]         download or inspect the embedding model

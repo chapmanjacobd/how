@@ -29,7 +29,10 @@ func testCLI(t *testing.T) (*CLI, *bytes.Buffer, *bytes.Buffer) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	idx := &index.Index{Version: index.FormatVersion, Entries: entries, Reference: true}
+	idx, err := index.Build(entries, testEmbedder{}, "test")
+	if err != nil {
+		t.Fatal(err)
+	}
 	if err := idx.Save(paths.IndexFile(manifest.IndexName(config.Default().Model))); err != nil {
 		t.Fatal(err)
 	}
@@ -135,4 +138,15 @@ func TestEmptyQuery(t *testing.T) {
 	if code := c.Run(context.Background(), []string{}); code != 1 {
 		t.Errorf("Run() code = %d, want 1", code)
 	}
+}
+
+type testEmbedder struct{}
+
+func (testEmbedder) Dim() int { return 2 }
+
+func (testEmbedder) EmbedInto(_ string, out []float32) {
+	for i := range out {
+		out[i] = 0
+	}
+	out[0] = 1
 }
