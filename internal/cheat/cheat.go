@@ -4,7 +4,6 @@ package cheat
 
 import (
 	"archive/tar"
-	"bufio"
 	"compress/gzip"
 	"fmt"
 	"io"
@@ -239,11 +238,9 @@ func frontmatterTags(content string) []string {
 }
 
 func splitLines(content string) []string {
-	var lines []string
-	scanner := bufio.NewScanner(strings.NewReader(content))
-	scanner.Buffer(make([]byte, 64*1024), 512*1024)
-	for scanner.Scan() {
-		lines = append(lines, scanner.Text())
+	lines := strings.Split(content, "\n")
+	for i := range lines {
+		lines[i] = strings.TrimSuffix(lines[i], "\r")
 	}
 	return lines
 }

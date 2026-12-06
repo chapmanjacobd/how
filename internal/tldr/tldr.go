@@ -3,7 +3,6 @@ package tldr
 
 import (
 	"archive/tar"
-	"bufio"
 	"compress/gzip"
 	"fmt"
 	"io"
@@ -190,9 +189,12 @@ func readCommand(lines []string, start int) (string, int) {
 	var parts []string
 	for i < len(lines) {
 		line := strings.TrimSpace(lines[i])
+		// Continuation lines in older tldr pages end with a shell newline
+		// escape. The displayed command is one line, so drop the backslash.
+		line = strings.TrimSuffix(line, `\`)
 		parts = append(parts, line)
 		i++
-		if strings.HasSuffix(line, "`") && len(parts) > 0 {
+		if strings.HasSuffix(line, "`") {
 			break
 		}
 	}
@@ -204,11 +206,9 @@ func readCommand(lines []string, start int) (string, int) {
 }
 
 func splitLines(content string) []string {
-	var lines []string
-	scanner := bufio.NewScanner(strings.NewReader(content))
-	scanner.Buffer(make([]byte, 64*1024), 512*1024)
-	for scanner.Scan() {
-		lines = append(lines, scanner.Text())
+	lines := strings.Split(content, "\n")
+	for i := range lines {
+		lines[i] = strings.TrimSuffix(lines[i], "\r")
 	}
 	return lines
 }

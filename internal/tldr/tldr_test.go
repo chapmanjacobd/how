@@ -90,18 +90,39 @@ func TestEntriesFromArchiveFiltersPlatforms(t *testing.T) {
 }
 
 func TestReadCommandHandlesWrappedLines(t *testing.T) {
-	lines := []string{
-		"- example:",
-		"",
-		"`echo one",
-		"two`",
+	tests := []struct {
+		name  string
+		lines []string
+	}{
+		{
+			name: "shell continuation",
+			lines: []string{
+				"- example:",
+				"",
+				"`echo one \\",
+				"two`",
+			},
+		},
+		{
+			name: "plain wrap",
+			lines: []string{
+				"- example:",
+				"",
+				"`echo one",
+				"two`",
+			},
+		},
 	}
-	command, next := readCommand(lines, 1)
-	if command != "echo one two" {
-		t.Errorf("command = %q", command)
-	}
-	if next != 4 {
-		t.Errorf("next = %d, want 4", next)
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			command, next := readCommand(tt.lines, 1)
+			if command != "echo one two" {
+				t.Errorf("command = %q, want %q", command, "echo one two")
+			}
+			if next != 4 {
+				t.Errorf("next = %d, want 4", next)
+			}
+		})
 	}
 }
 
