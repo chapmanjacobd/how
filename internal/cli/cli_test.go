@@ -179,6 +179,24 @@ func TestInitPick(t *testing.T) {
 	}
 }
 
+func TestCompletions(t *testing.T) {
+	c, stdout, stderr := testCLI(t)
+	if code := c.Run(context.Background(), []string{"completions", "bash"}); code != 0 {
+		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
+	}
+	if !strings.Contains(stdout.String(), "complete -F _how_completions how") {
+		t.Errorf("bash completion output =\n%s", stdout)
+	}
+}
+
+func TestCompletionQueryIsNotReserved(t *testing.T) {
+	c, stdout, _ := testCLI(t)
+	c.Run(context.Background(), []string{"completion", "for", "bash"})
+	if strings.Contains(stdout.String(), "complete -F _how_completions") {
+		t.Errorf("query was treated as a completion request:\n%s", stdout)
+	}
+}
+
 func TestInitPowerShell(t *testing.T) {
 	c, stdout, stderr := testCLI(t)
 	if code := c.Run(context.Background(), []string{"init", "powershell"}); code != 0 {
@@ -294,6 +312,22 @@ func TestInvocationClassifiers(t *testing.T) {
 		{[]string{"--list"}, true},
 		{[]string{"--tldr", "dir"}, true},
 		{[]string{"a", "database"}, false},
+	}
+
+	completionTests := []struct {
+		args []string
+		want bool
+	}{
+		{nil, true},
+		{[]string{"bash"}, true},
+		{[]string{"powershell"}, true},
+		{[]string{"for", "bash"}, false},
+		{[]string{"unknown"}, false},
+	}
+	for _, tt := range completionTests {
+		if got := isCompletionInvocation(tt.args); got != tt.want {
+			t.Errorf("isCompletionInvocation(%v) = %v, want %v", tt.args, got, tt.want)
+		}
 	}
 	for _, tt := range flagTests {
 		if got := isFlagInvocation(tt.args); got != tt.want {

@@ -47,6 +47,28 @@ func TestPickScriptUsesFzfAndFallsBack(t *testing.T) {
 	}
 }
 
+func TestCompletionContainsSubcommands(t *testing.T) {
+	for _, name := range []string{"zsh", "bash", "fish", "powershell"} {
+		t.Run(name, func(t *testing.T) {
+			script, err := Completion(name)
+			if err != nil {
+				t.Fatalf("Completion(%q) error = %v", name, err)
+			}
+			for _, want := range []string{"init", "index", "doctor", "platform"} {
+				if !strings.Contains(script, want) {
+					t.Errorf("%s completion does not contain %q:\n%s", name, want, script)
+				}
+			}
+		})
+	}
+}
+
+func TestCompletionRejectsCmd(t *testing.T) {
+	if _, err := Completion("cmd"); err == nil {
+		t.Fatal("Completion(cmd) error = nil, want error")
+	}
+}
+
 func TestScriptRejectsUnknownShell(t *testing.T) {
 	if _, err := Script("tcsh"); err == nil {
 		t.Fatal("Script(tcsh) error = nil, want error")

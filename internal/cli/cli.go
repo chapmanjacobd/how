@@ -74,6 +74,10 @@ func (c *CLI) run(ctx context.Context, args []string) int {
 		if isInitInvocation(args[1:]) {
 			return c.runInit(args[1:])
 		}
+	case "completion", "completions":
+		if isCompletionInvocation(args[1:]) {
+			return c.runCompletion(args[1:])
+		}
 	case "doctor":
 		if len(args) == 1 {
 			return c.runDoctor(ctx, args[1:])
@@ -117,6 +121,23 @@ func isInitInvocation(args []string) bool {
 // isFlagInvocation reports whether args look like subcommand flags rather than
 // words from a natural-language request. Commands such as "how model a
 // database" are queries, while "how model --list" is the model command.
+// isCompletionInvocation reports whether completions' arguments name a shell.
+// "how completions for bash" is a query, not a completion request.
+func isCompletionInvocation(args []string) bool {
+	if len(args) == 0 {
+		return true
+	}
+	if len(args) > 1 {
+		return false
+	}
+	switch strings.ToLower(args[0]) {
+	case "", "auto", "sh", "zsh", "bash", "fish", "powershell", "pwsh", "ps1", "cmd":
+		return true
+	default:
+		return false
+	}
+}
+
 func isFlagInvocation(args []string) bool {
 	return len(args) == 0 || strings.HasPrefix(args[0], "-")
 }
@@ -141,6 +162,20 @@ func (c *CLI) runInit(args []string) int {
 	script, err := shell.ScriptWithOptions(name, shell.Options{Pick: pick})
 	if err != nil {
 		c.println(c.Stderr, "how init:", err)
+		return 2
+	}
+	c.print(c.Stdout, "%s", script)
+	return 0
+}
+
+func (c *CLI) runCompletion(args []string) int {
+	name := ""
+	if len(args) > 0 {
+		name = args[0]
+	}
+	script, err := shell.Completion(name)
+	if err != nil {
+		c.println(c.Stderr, "how completions:", err)
 		return 2
 	}
 	c.print(c.Stdout, "%s", script)
@@ -443,6 +478,8 @@ Usage:
                                        search a display server (auto, common, x11, wayland)
   how init [zsh|bash|fish|powershell] [--pick]
                                        print shell integration; --pick uses fzf
+  how completions [zsh|bash|fish|powershell]
+                                       print shell completion
   how model [--force] [--list]         download or inspect the embedding model
   how index [--rebuild] [--tldr DIR] [--cheat DIR]
                                        build the command index
