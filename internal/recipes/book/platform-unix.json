@@ -889,16 +889,6 @@
     ]
   },
   {
-    "title": "systemctl",
-    "description": "Restart a service",
-    "command": "sudo systemctl restart {{service}}",
-    "keywords": [
-      "restart",
-      "service",
-      "systemd"
-    ]
-  },
-  {
     "title": "mount",
     "description": "Mount a device",
     "command": "sudo mount {{path}} {{destination}}",
@@ -929,18 +919,6 @@
       "logged",
       "sessions",
       "who"
-    ]
-  },
-  {
-    "title": "useradd",
-    "description": "Create a new user with a home directory",
-    "command": "sudo useradd -m -s /bin/bash {{user}}",
-    "keywords": [
-      "create",
-      "new",
-      "user",
-      "account",
-      "home"
     ]
   },
   {
@@ -1097,30 +1075,6 @@
       "branches",
       "cleanup",
       "bulk"
-    ]
-  },
-  {
-    "title": "apt",
-    "description": "Install a package with apt",
-    "command": "sudo apt install {{package}}",
-    "keywords": [
-      "install",
-      "package",
-      "apt",
-      "debian",
-      "ubuntu"
-    ]
-  },
-  {
-    "title": "apt",
-    "description": "Update installed apt packages",
-    "command": "sudo apt update && sudo apt upgrade",
-    "keywords": [
-      "update",
-      "upgrade",
-      "packages",
-      "apt",
-      "system"
     ]
   },
   {
@@ -1408,61 +1362,6 @@
     ]
   },
   {
-    "title": "systemctl",
-    "description": "Start a service",
-    "command": "sudo systemctl start {{service}}",
-    "keywords": [
-      "start",
-      "service",
-      "systemd"
-    ]
-  },
-  {
-    "title": "systemctl",
-    "description": "Stop a service",
-    "command": "sudo systemctl stop {{service}}",
-    "keywords": [
-      "stop",
-      "service",
-      "systemd"
-    ]
-  },
-  {
-    "title": "systemctl",
-    "description": "Start a service automatically at boot",
-    "command": "sudo systemctl enable {{service}}",
-    "keywords": [
-      "enable",
-      "service",
-      "boot",
-      "startup",
-      "systemd"
-    ]
-  },
-  {
-    "title": "systemctl",
-    "description": "Stop a service from starting at boot",
-    "command": "sudo systemctl disable {{service}}",
-    "keywords": [
-      "disable",
-      "service",
-      "boot",
-      "startup",
-      "systemd"
-    ]
-  },
-  {
-    "title": "systemctl",
-    "description": "Reload systemd unit files after editing",
-    "command": "sudo systemctl daemon-reload",
-    "keywords": [
-      "reload",
-      "systemd",
-      "units",
-      "service"
-    ]
-  },
-  {
     "title": "smartctl",
     "description": "Show SMART health and errors for a disk",
     "command": "sudo smartctl -a /dev/{{device}}",
@@ -1487,17 +1386,6 @@
     ]
   },
   {
-    "title": "usermod",
-    "description": "Add a user to a group",
-    "command": "sudo usermod -aG {{group}} {{user}}",
-    "keywords": [
-      "add",
-      "user",
-      "group",
-      "permissions"
-    ]
-  },
-  {
     "title": "chsh",
     "description": "Change your login shell",
     "command": "chsh -s {{path/to/shell}}",
@@ -1509,18 +1397,6 @@
       "bash",
       "zsh",
       "fish"
-    ]
-  },
-  {
-    "title": "userdel",
-    "description": "Delete a user and their home directory",
-    "command": "sudo userdel -r {{user}}",
-    "keywords": [
-      "delete",
-      "remove",
-      "user",
-      "account",
-      "home"
     ]
   },
   {
@@ -2198,18 +2074,6 @@
       "disk",
       "space",
       "lsof"
-    ]
-  },
-  {
-    "title": "inotifywait",
-    "description": "Watch a directory for changes",
-    "command": "inotifywait -m {{path}}",
-    "keywords": [
-      "watch",
-      "directory",
-      "changes",
-      "monitor",
-      "files"
     ]
   },
   {
@@ -3402,53 +3266,6 @@
     ]
   },
   {
-    "title": "journalctl",
-    "description": "Vacuum journal logs older than 7 days",
-    "command": "sudo journalctl --vacuum-time=7d",
-    "keywords": [
-      "vacuum",
-      "clean",
-      "journal",
-      "logs",
-      "older",
-      "systemd"
-    ]
-  },
-  {
-    "title": "systemctl",
-    "description": "Reload a service",
-    "command": "sudo systemctl reload {{service}}",
-    "keywords": [
-      "reload",
-      "service",
-      "systemd",
-      "config"
-    ]
-  },
-  {
-    "title": "timedatectl",
-    "description": "Set the system timezone",
-    "command": "sudo timedatectl set-timezone {{pattern}}",
-    "keywords": [
-      "set",
-      "timezone",
-      "time",
-      "clock",
-      "system"
-    ]
-  },
-  {
-    "title": "hostnamectl",
-    "description": "Set the system hostname",
-    "command": "sudo hostnamectl set-hostname {{name}}",
-    "keywords": [
-      "set",
-      "hostname",
-      "system",
-      "name"
-    ]
-  },
-  {
     "title": "uname",
     "description": "Show the kernel version",
     "command": "uname -r",
@@ -3457,30 +3274,6 @@
       "version",
       "uname",
       "release"
-    ]
-  },
-  {
-    "title": "modprobe",
-    "description": "Load a kernel module",
-    "command": "sudo modprobe {{name}}",
-    "keywords": [
-      "load",
-      "kernel",
-      "module",
-      "driver",
-      "modprobe"
-    ]
-  },
-  {
-    "title": "modprobe",
-    "description": "Unload a kernel module",
-    "command": "sudo modprobe -r {{name}}",
-    "keywords": [
-      "unload",
-      "remove",
-      "kernel",
-      "module",
-      "driver"
     ]
   },
   {
@@ -3548,87 +3341,6 @@
     ]
   },
   {
-    "title": "ufw",
-    "description": "Show firewall rules",
-    "command": "sudo ufw status verbose",
-    "keywords": [
-      "firewall",
-      "rules",
-      "status",
-      "show",
-      "ufw"
-    ]
-  },
-  {
-    "title": "ufw",
-    "description": "Allow a port through the firewall",
-    "command": "sudo ufw allow {{port}}",
-    "keywords": [
-      "firewall",
-      "allow",
-      "open",
-      "port",
-      "ufw"
-    ]
-  },
-  {
-    "title": "ufw",
-    "description": "Block a port in the firewall",
-    "command": "sudo ufw deny {{port}}",
-    "keywords": [
-      "firewall",
-      "block",
-      "deny",
-      "port",
-      "ufw"
-    ]
-  },
-  {
-    "title": "ufw",
-    "description": "Enable the firewall",
-    "command": "sudo ufw enable",
-    "keywords": [
-      "enable",
-      "start",
-      "firewall",
-      "ufw"
-    ]
-  },
-  {
-    "title": "nft",
-    "description": "List all firewall rules",
-    "command": "sudo nft list ruleset",
-    "keywords": [
-      "firewall",
-      "rules",
-      "list",
-      "nftables"
-    ]
-  },
-  {
-    "title": "iptables",
-    "description": "List all iptables rules",
-    "command": "sudo iptables -L -n -v",
-    "keywords": [
-      "firewall",
-      "rules",
-      "list",
-      "iptables"
-    ]
-  },
-  {
-    "title": "resolvectl",
-    "description": "Flush the DNS cache",
-    "command": "sudo resolvectl flush-caches",
-    "keywords": [
-      "flush",
-      "clear",
-      "dns",
-      "cache",
-      "resolvectl"
-    ]
-  },
-  {
     "title": "mount",
     "description": "Mount an ISO image",
     "command": "sudo mount -o loop {{path}} {{destination}}",
@@ -3638,18 +3350,6 @@
       "image",
       "loop",
       "filesystem"
-    ]
-  },
-  {
-    "title": "hdparm",
-    "description": "Benchmark disk read speed",
-    "command": "sudo hdparm -tT /dev/{{device}}",
-    "keywords": [
-      "benchmark",
-      "disk",
-      "read",
-      "speed",
-      "hdparm"
     ]
   },
   {
@@ -3708,19 +3408,6 @@
       "binary",
       "nm",
       "list"
-    ]
-  },
-  {
-    "title": "strace",
-    "description": "Trace the system calls of a command",
-    "command": "strace -f {{command}}",
-    "keywords": [
-      "trace",
-      "system",
-      "calls",
-      "syscalls",
-      "strace",
-      "debug"
     ]
   },
   {
@@ -3930,17 +3617,6 @@
       "byte",
       "identical",
       "cmp"
-    ]
-  },
-  {
-    "title": "chattr",
-    "description": "Make a file immutable",
-    "command": "sudo chattr +i {{path}}",
-    "keywords": [
-      "immutable",
-      "protect",
-      "file",
-      "chattr"
     ]
   },
   {
@@ -4517,17 +4193,6 @@
     ]
   },
   {
-    "title": "service",
-    "description": "Start a service using an init script",
-    "command": "sudo service {{service}} start",
-    "keywords": [
-      "start",
-      "service",
-      "init",
-      "daemon"
-    ]
-  },
-  {
     "title": "at",
     "description": "Run a command at a specific time",
     "command": "echo '{{command}}' | at {{time}}",
@@ -4541,39 +4206,6 @@
     ]
   },
   {
-    "title": "dnf",
-    "description": "Install a package with dnf",
-    "command": "sudo dnf install {{package}}",
-    "keywords": [
-      "install",
-      "package",
-      "dnf",
-      "fedora"
-    ]
-  },
-  {
-    "title": "dnf",
-    "description": "Update installed packages with dnf",
-    "command": "sudo dnf upgrade",
-    "keywords": [
-      "update",
-      "upgrade",
-      "packages",
-      "dnf"
-    ]
-  },
-  {
-    "title": "snap",
-    "description": "Install a snap package",
-    "command": "sudo snap install {{package}}",
-    "keywords": [
-      "install",
-      "package",
-      "snap",
-      "ubuntu"
-    ]
-  },
-  {
     "title": "vmstat",
     "description": "Show virtual memory statistics every second",
     "command": "vmstat 1",
@@ -4583,42 +4215,6 @@
       "memory",
       "statistics",
       "vmstat"
-    ]
-  },
-  {
-    "title": "mpstat",
-    "description": "Show CPU usage for each core",
-    "command": "mpstat -P ALL {{count}}",
-    "keywords": [
-      "show",
-      "cpu",
-      "usage",
-      "core",
-      "mpstat"
-    ]
-  },
-  {
-    "title": "sar",
-    "description": "Show historical CPU usage",
-    "command": "sar -u 1 5",
-    "keywords": [
-      "show",
-      "historical",
-      "cpu",
-      "usage",
-      "sar"
-    ]
-  },
-  {
-    "title": "dmidecode",
-    "description": "Show system hardware information from the BIOS",
-    "command": "sudo dmidecode -t system",
-    "keywords": [
-      "show",
-      "system",
-      "hardware",
-      "bios",
-      "dmidecode"
     ]
   },
   {

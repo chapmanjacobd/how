@@ -53,6 +53,40 @@ func TestLoad(t *testing.T) {
 	}
 }
 
+// TestLinuxOnlyRecipesAreLinuxPlatform keeps systemd, distro package manager,
+// Linux firewall, and kernel utilities off the unix platform. "unix" includes
+// macOS, where those commands do not exist.
+func TestLinuxOnlyRecipesAreLinuxPlatform(t *testing.T) {
+	entries, err := Load()
+	if err != nil {
+		t.Fatalf("Load() error = %v", err)
+	}
+	linuxOnly := map[string]bool{
+		"apt": true, "chattr": true, "dmidecode": true, "dnf": true,
+		"hdparm": true, "hostnamectl": true, "inotifywait": true,
+		"iptables": true, "journalctl": true, "modprobe": true,
+		"mpstat": true, "nft": true, "resolvectl": true, "sar": true,
+		"service": true, "snap": true, "strace": true, "systemctl": true,
+		"timedatectl": true, "ufw": true, "useradd": true, "userdel": true,
+		"usermod": true,
+	}
+	seen := make(map[string]bool, len(linuxOnly))
+	for _, entry := range entries {
+		if !linuxOnly[entry.Title] {
+			continue
+		}
+		seen[entry.Title] = true
+		if entry.Platform != "linux" {
+			t.Errorf("recipe %q has platform %q, want linux", entry.Title, entry.Platform)
+		}
+	}
+	for title := range linuxOnly {
+		if !seen[title] {
+			t.Errorf("no recipe titled %q", title)
+		}
+	}
+}
+
 func TestParseFilename(t *testing.T) {
 	tests := []struct {
 		name          string
