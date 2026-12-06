@@ -1,0 +1,49 @@
+package search
+
+import (
+	"testing"
+
+	"github.com/chapmanjacobd/how/internal/index"
+)
+
+func TestShellFiltering(t *testing.T) {
+	entries := []index.Entry{
+		{Title: "echo", Description: "Common recipe", Command: "echo common", Platform: "common", Recipe: true},
+		{Title: "for", Description: "Posix recipe", Command: "for f in *; do echo $f; done", Platform: "common", Shell: "posix", Recipe: true},
+		{Title: "shopt", Description: "Bash recipe", Command: "shopt -s globstar", Platform: "common", Shell: "bash", Recipe: true},
+		{Title: "setopt", Description: "Zsh recipe", Command: "setopt extendedglob", Platform: "common", Shell: "zsh", Recipe: true},
+		{Title: "fish_add_path", Description: "Fish recipe", Command: "fish_add_path ~/bin", Platform: "common", Shell: "fish", Recipe: true},
+		{Title: "shopt", Description: "Bash and zsh recipe", Command: "printf '%s\\n' \"$PATH\"", Platform: "common", Shell: "bash,zsh", Recipe: true},
+	}
+	idx := &index.Index{Entries: entries}
+
+	tests := []struct {
+		shell string
+		want  []string
+	}{
+		{"bash", []string{"echo common", "for f in *; do echo $f; done", "shopt -s globstar", "printf '%s\\n' \"$PATH\""}},
+		{"zsh", []string{"echo common", "for f in *; do echo $f; done", "setopt extendedglob", "printf '%s\\n' \"$PATH\""}},
+		{"fish", []string{"echo common", "fish_add_path ~/bin"}},
+		{"posix", []string{"echo common", "for f in *; do echo $f; done"}},
+		{"common", []string{"echo common"}},
+		{"", []string{"echo common", "for f in *; do echo $f; done"}},
+	}
+	for _, tt := range tests {
+		t.Run(tt.shell, func(t *testing.T) {
+			s := New(idx, nil, "linux", tt.shell)
+			results := s.Search("recipe", 20)
+			got := make(map[string]bool, len(results))
+			for _, result := range results {
+				got[result.Entry.Command] = true
+			}
+			if len(got) != len(tt.want) {
+				t.Fatalf("shell %q commands = %v, want %v", tt.shell, got, tt.want)
+			}
+			for _, command := range tt.want {
+				if !got[command] {
+					t.Errorf("shell %q commands = %v, missing %q", tt.shell, got, command)
+				}
+			}
+		})
+	}
+}

@@ -6,6 +6,7 @@ import (
 	"embed"
 	"encoding/json"
 	"fmt"
+	"strings"
 
 	"github.com/chapmanjacobd/how/internal/index"
 )
@@ -32,6 +33,23 @@ func Load() ([]index.Entry, error) {
 		if entries[i].Title == "" || entries[i].Description == "" || entries[i].Command == "" {
 			return nil, fmt.Errorf("recipe %d is missing a title, description, or command", i)
 		}
+		if !validShell(entries[i].Shell) {
+			return nil, fmt.Errorf("recipe %d has unsupported shell %q", i, entries[i].Shell)
+		}
 	}
 	return entries, nil
+}
+
+func validShell(value string) bool {
+	if value == "" {
+		return true
+	}
+	for _, part := range strings.Split(value, ",") {
+		switch strings.ToLower(strings.TrimSpace(part)) {
+		case "common", "posix", "bash", "zsh", "fish":
+		default:
+			return false
+		}
+	}
+	return true
 }

@@ -19,6 +19,20 @@ func Detect() string {
 	}
 }
 
+// DetectFamily returns the shell family used to filter shell-specific
+// recipes. Unknown shells are treated as POSIX rather than as zsh.
+func DetectFamily() string {
+	base := filepath.Base(os.Getenv("SHELL"))
+	switch base {
+	case "zsh", "bash", "fish":
+		return base
+	case "sh", "dash", "ash", "ksh", "mksh":
+		return "posix"
+	default:
+		return "posix"
+	}
+}
+
 // Script returns the integration snippet for name.
 func Script(name string) (string, error) {
 	switch strings.ToLower(name) {

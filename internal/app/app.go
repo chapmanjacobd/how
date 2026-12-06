@@ -23,6 +23,7 @@ import (
 	"github.com/chapmanjacobd/how/internal/model"
 	"github.com/chapmanjacobd/how/internal/recipes"
 	"github.com/chapmanjacobd/how/internal/search"
+	"github.com/chapmanjacobd/how/internal/shell"
 	"github.com/chapmanjacobd/how/internal/tldr"
 	"github.com/chapmanjacobd/how/internal/xdg"
 )
@@ -42,6 +43,7 @@ type SearchOptions struct {
 	Limit    int
 	Lexical  bool
 	Platform string
+	Shell    string
 }
 
 // ModelDir returns the resolved model directory.
@@ -251,6 +253,10 @@ func (a *App) Search(ctx context.Context, opts SearchOptions) ([]search.Result, 
 	if err := config.ValidatePlatform(platform); err != nil {
 		return nil, err
 	}
+	shellName := opts.Shell
+	if shellName == "" || shellName == "auto" {
+		shellName = shell.DetectFamily()
+	}
 
 	var warnings []string
 	var m *model.Model
@@ -278,7 +284,7 @@ func (a *App) Search(ctx context.Context, opts SearchOptions) ([]search.Result, 
 		}
 	}
 
-	engine := search.New(referenceIndex, m, platform)
+	engine := search.New(referenceIndex, m, platform, shellName)
 	results := engine.Search(opts.Query, opts.Limit)
 	if len(results) == 0 {
 		return nil, errors.New("no matching command")

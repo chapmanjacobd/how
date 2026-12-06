@@ -50,18 +50,37 @@ type Searcher struct {
 	bm25     *bm25
 	model    *model.Model
 	platform string
+	shell    string
 	views    []entryView
 }
 
-// New prepares a searcher. A nil model disables semantic ranking.
-func New(idx *index.Index, m *model.Model, platform string) *Searcher {
+// New prepares a searcher. A nil model disables semantic ranking. The optional
+// shell limits entries that declare a shell family; an empty shell keeps only
+// shell-independent and POSIX entries.
+func New(idx *index.Index, m *model.Model, platform string, shells ...string) *Searcher {
 	s := &Searcher{model: m, platform: platform}
+	if len(shells) > 0 {
+		s.shell = normalizeShell(shells[0])
+	}
 	if idx != nil && idx.Count() > 0 {
 		s.idx = idx
 		s.bm25 = newBM25(idx.Entries)
 		s.views = newEntryViews(idx.Entries)
 	}
 	return s
+}
+
+func normalizeShell(name string) string {
+	switch strings.ToLower(strings.TrimSpace(name)) {
+	case "", "auto", "sh", "dash", "ash", "ksh", "mksh", "posix":
+		return "posix"
+	case "common":
+		return "common"
+	case "zsh", "bash", "fish":
+		return strings.ToLower(strings.TrimSpace(name))
+	default:
+		return strings.ToLower(strings.TrimSpace(name))
+	}
 }
 
 func newEntryViews(entries []index.Entry) []entryView {
@@ -127,7 +146,7 @@ func (s *Searcher) Search(query string, limit int) []Result {
 	for _, word := range wordList(query) {
 		queryWords[word] = true
 	}
-	wantsContainerList := queryTokens[stem("container")] && !strings.Contains(queryLower, "container image")
+	wantsContainerList := queryTokens[stem("container")] && !strings.Contains(queryLower, "container image") && asksToList(queryLower)
 	queryNegative := hasNegation(queryLower)
 	modifiers := modifierWords(query)
 	convertSource, convertTarget, hasConversion := conversionPair(queryLower)
@@ -152,6 +171,9 @@ func (s *Searcher) Search(query string, limit int) []Result {
 	lexicalScores := s.bm25.scoreAll(terms)
 	for j, entry := range s.idx.Entries {
 		if !s.platformOK(entry.Platform) {
+			continue
+		}
+		if !s.shellOK(entry.Shell) {
 			continue
 		}
 		c := candidate{
@@ -237,9 +259,9 @@ func (s *Searcher) Search(query string, limit int) []Result {
 			(strings.Contains(entry.Command, "{{destination}}") || strings.Contains(entry.Command, " -o ")) {
 			score += 0.12
 		}
-		if wantsContainerList && (strings.Contains(entry.Command, "docker ps") ||
-			strings.Contains(entry.Command, "docker container ls") ||
-			strings.Contains(entry.Command, "podman ps")) {
+		if wantsContainerList && (strings.HasPrefix(entry.Command, "docker ps") ||
+			strings.HasPrefix(entry.Command, "docker container ls") ||
+			strings.HasPrefix(entry.Command, "podman ps")) {
 			score += 0.10
 		}
 		if prefix := view.commandPrefix; prefix != "" && strings.Contains(prefix, " ") {
@@ -291,6 +313,36 @@ func (s *Searcher) platformOK(platform string) bool {
 	return s.platform != "" && s.platform != "common" && platform == s.platform
 }
 
+// shellOK reports whether an entry is compatible with the active shell.
+// Entries without a shell restriction are always eligible. "posix" entries are
+// eligible in POSIX-like shells but not in fish.
+func (s *Searcher) shellOK(entryShell string) bool {
+	entryShell = strings.TrimSpace(entryShell)
+	if entryShell == "" || strings.EqualFold(entryShell, "common") {
+		return true
+	}
+	current := normalizeShell(s.shell)
+	if current == "common" {
+		return false
+	}
+	for _, want := range strings.Split(entryShell, ",") {
+		want = strings.ToLower(strings.TrimSpace(want))
+		switch want {
+		case "", "common", "all":
+			return true
+		case "posix", "sh":
+			if current != "fish" {
+				return true
+			}
+		default:
+			if want == current {
+				return true
+			}
+		}
+	}
+	return false
+}
+
 func hasTitleBoost(view *entryView, queryTokens map[string]bool) bool {
 	parts := view.titleTokens
 	if len(parts) == 0 || !commonCommands[parts[0]] {
@@ -311,8 +363,8 @@ var commonCommands = map[string]bool{
 	"7z": true, "apt": true, "awk": true, "base64": true, "cargo": true,
 	"cat": true, "cd": true, "chmod": true, "chown": true, "cp": true,
 	"curl": true, "cut": true, "date": true, "df": true, "dig": true,
-	"diff": true, "docker": true, "du": true, "ffmpeg": true, "ffprobe": true,
-	"find": true, "free": true, "git": true, "go": true, "gofmt": true,
+	"diff": true, "docker": true, "du": true, "export": true, "ffmpeg": true, "ffprobe": true,
+	"find": true, "free": true, "fuser": true, "git": true, "go": true, "gofmt": true,
 	"gpg": true, "grep": true, "gunzip": true, "gzip": true, "head": true,
 	"ip":         true,
 	"journalctl": true, "jq": true, "kill": true, "killall": true, "ln": true,
@@ -320,7 +372,7 @@ var commonCommands = map[string]bool{
 	"mount": true, "mpv": true, "mv": true, "nc": true, "nmap": true,
 	"npm": true, "pwgen": true, "qrencode": true, "sleep": true, "source": true,
 	"openssl": true, "passwd": true, "pgrep": true, "ping": true, "pip": true,
-	"pkill": true, "ps": true, "python": true, "readlink": true, "rm": true,
+	"pkill": true, "printf": true, "ps": true, "python": true, "readlink": true, "rm": true,
 	"rmdir": true, "rsync": true, "scp": true, "sed": true, "sha256sum": true,
 	"sort": true, "ss": true, "ssh": true, "stat": true, "systemctl": true,
 	"tail": true, "tar": true, "tcpdump": true, "top": true, "touch": true,
@@ -598,6 +650,17 @@ func queryStartsWithCommand(queryLower, prefix string) bool {
 	}
 	for _, verb := range []string{"list ", "show ", "display ", "print "} {
 		if strings.HasPrefix(queryLower, verb+prefix) {
+			return true
+		}
+	}
+	return false
+}
+
+// asksToList reports whether a query uses a verb that asks for a listing.
+// Container-list boosts should not fire for "stop all containers".
+func asksToList(queryLower string) bool {
+	for _, verb := range []string{"list ", "show ", "display ", "print ", "what ", "which "} {
+		if strings.HasPrefix(queryLower, verb) {
 			return true
 		}
 	}

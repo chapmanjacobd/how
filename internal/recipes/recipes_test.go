@@ -19,6 +19,9 @@ func TestLoad(t *testing.T) {
 		if entry.Platform != "common" {
 			t.Errorf("entry %q platform = %q", entry.Title, entry.Platform)
 		}
+		if !validShell(entry.Shell) {
+			t.Errorf("entry %q has unsupported shell %q", entry.Title, entry.Shell)
+		}
 		seen[entry.Command] = true
 	}
 	if len(seen) < len(entries)-2 {

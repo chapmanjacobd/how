@@ -244,13 +244,14 @@ func (c *CLI) runQuery(ctx context.Context, args []string) int {
 
 	var results int
 	var asJSON, explain, lexical bool
-	var platform string
+	var platform, shellName string
 	fs.IntVar(&results, "n", 0, "number of commands to print")
 	fs.IntVar(&results, "results", 0, "number of commands to print")
 	fs.BoolVar(&asJSON, "json", false, "print JSON")
 	fs.BoolVar(&explain, "explain", false, "show the matched entry and score")
 	fs.BoolVar(&lexical, "lexical", false, "rank with BM25 only")
 	fs.StringVar(&platform, "platform", "", "tldr platform: auto, common, linux, osx, windows, android, freebsd, netbsd, openbsd, sunos")
+	fs.StringVar(&shellName, "shell", "", "shell family: auto, common, posix, bash, zsh, fish")
 	if err := fs.Parse(args); err != nil {
 		return 2
 	}
@@ -292,6 +293,7 @@ func (c *CLI) runQuery(ctx context.Context, args []string) int {
 		Limit:    limit,
 		Lexical:  lexical,
 		Platform: platform,
+		Shell:    shellName,
 	})
 	if err != nil {
 		c.println(c.Stderr, "how:", err)
@@ -419,6 +421,7 @@ Usage:
   how --explain <description>          show the matched entry and score
   how --lexical <description>          rank with BM25 only
   how --platform NAME <description>    search a specific tldr platform
+  how --shell NAME <description>       search a shell family (auto, common, posix, bash, zsh, fish)
   how init [zsh|bash|fish]             print shell integration
   how model [--force] [--list]         download or inspect the embedding model
   how index [--rebuild] [--tldr DIR] [--cheat DIR]
