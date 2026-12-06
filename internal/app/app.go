@@ -73,11 +73,9 @@ func (a *App) EnsureModel(ctx context.Context, force bool) (*model.Model, error)
 	if !ok {
 		return nil, fmt.Errorf("unknown model %q; set model_dir in %s to use a custom Model2Vec model", a.Config.Model, a.Paths.ConfigFile())
 	}
-	// Setup is all-or-nothing: if any model file is missing or unreadable,
-	// replace the whole model rather than leaving a partial cache behind.
 	downloader := a.downloader()
 	for _, file := range spec.Files {
-		if _, err := downloader.Ensure(ctx, dir, file, true); err != nil {
+		if _, err := downloader.Ensure(ctx, dir, file, force); err != nil {
 			return nil, err
 		}
 	}
@@ -192,9 +190,7 @@ func readCheatArchive(path string) (entries []index.Entry, err error) {
 }
 
 func (a *App) ensureSnapshot(ctx context.Context, name string, snapshot manifest.Snapshot) (string, error) {
-	// Building an index downloads both bulk source archives. There is no
-	// partial source cache to reuse.
-	return a.downloader().Ensure(ctx, a.Paths.CacheDir(), snapshotFile(name, snapshot), true)
+	return a.downloader().Ensure(ctx, a.Paths.CacheDir(), snapshotFile(name, snapshot), false)
 }
 
 func snapshotFile(name string, snapshot manifest.Snapshot) fetch.File {

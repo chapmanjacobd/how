@@ -53,10 +53,10 @@ offline.
 $ how "convert png to jpg"      # downloads and indexes on first use
 ```
 
-Setup is all-or-nothing: if any part is missing, `how` downloads the model and
-both bulk source archives and rebuilds the index. After setup, queries only
-touch the network if the index itself is missing or the model or snapshots
-change.
+Setup is idempotent: cached model files and source archives are reused, and
+only missing files are downloaded. The index is written only after a complete
+build, so there is no partial-index state. After setup, queries only touch the
+network if the index itself is missing or the model or snapshots change.
 
 ## Why this design
 
