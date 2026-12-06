@@ -16,7 +16,7 @@ GOFLAGS ?=
 LDFLAGS ?=
 GO_SOURCES := $(shell find . -name '*.go' -not -path './.git/*')
 
-.PHONY: all build install install-local test test-race vet lint fmt fmt-check check tidy clean run help recipes recipes-check
+.PHONY: all build install install-local test test-race vet lint fmt fmt-check check tidy clean run help recipes recipes-check bump-snapshots
 
 all: build
 
@@ -61,6 +61,9 @@ recipes:
 recipes-check:
 	$(GO) run ./internal/recipes/cmd/cleanrecipes -check
 
+bump-snapshots:
+	$(GO) run ./internal/manifest/cmd/bumpsnapshots -write
+
 check: fmt-check vet recipes-check test
 
 tidy:
@@ -89,6 +92,7 @@ help:
 		'  check          run fmt-check, vet, recipes-check, and tests' \
 		'  recipes        normalize and deduplicate recipes.json' \
 		'  recipes-check  fail when recipes.json needs cleanup' \
+		'  bump-snapshots update the pinned tldr and cheat revisions' \
 		'  tidy           tidy go.mod with the Go 1.24 language version' \
 		'  run            build and run; pass arguments with ARGS="..."' \
 		'  clean          remove build output' \

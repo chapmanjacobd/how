@@ -345,6 +345,7 @@ make lint       # golangci-lint with autofix
 make test-race  # tests with the race detector
 make install    # go install
 make install-local  # install to ~/.local/bin (override with PREFIX)
+make bump-snapshots # update pinned tldr/cheat revisions (maintainers)
 ```
 
 Or call the Go tools directly:
@@ -357,7 +358,13 @@ go build -o how .
 
 The CI workflow in `.github/workflows/ci.yml` runs the tests on Linux, macOS,
 and Windows, plus a separate formatting and race-detector job. On Windows, use
-the `go` commands directly; the `make` targets assume a POSIX shell.
+the `go` commands directly; the `make` targets assume a POSIX shell. Tagged
+releases build Linux, macOS, and Windows archives for amd64 and arm64 in
+`.github/workflows/release.yml`.
+
+`make bump-snapshots` resolves the latest tldr and cheat commits, recomputes
+their checksums, and rewrites `internal/manifest/manifest.go`. Review the diff
+and run `make check` before committing the new pins.
 
 The model/tokenizer tests use recorded token IDs from the real tokenizer in
 `internal/model/testdata/`. The search tests use hand-written reference
