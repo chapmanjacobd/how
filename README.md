@@ -89,6 +89,28 @@ request does not name a supported field, `how` returns the matched entry
 unchanged. This is deliberately not free-form generation: the composer can
 rearrange known fields, but it cannot invent a new command or flag.
 
+### Local man pages and completions
+
+For modifiers that are ordinary boolean options, `how` also reads the local
+man page and shell completion files for the matched command:
+
+```console
+$ how "remove files recursively"
+rm --recursive {{path}}
+
+$ how "docker ps without truncating"
+docker ps --no-trunc -a
+
+$ how "git log with graph"
+git log --graph --oneline ...
+```
+
+Only options found in local documentation are eligible. Options that require a
+value are skipped, flags already present in the command are not added again,
+and if no local documentation exists the table entry is left unchanged. The
+lookup uses `man` and the standard fish, zsh, and bash completion directories;
+nothing is downloaded for this step.
+
 The index is compiled from the [tldr-pages](https://github.com/tldr-pages/tldr)
 snapshot pinned in `internal/manifest/manifest.go`, plus the recipes in
 `internal/recipes/recipes.json`.
@@ -212,7 +234,10 @@ Relative `XDG_*` values are ignored, as the XDG specification requires.
 
 - It does not execute commands. It prints them; you review and run them.
 - It does not invent a command family. Composition is limited to whitelisted
-  grammars over columns and flags already present in the reference table.
+  grammars over columns, plus boolean flags found in the local man page or
+  completion files for the matched command.
+- It does not add options that require a value, and it does not add a flag that
+  is already present in the command.
 - It leaves a `{{placeholder}}` in place when it cannot fill it confidently.
   Placeholders are deliberately obvious and are not valid shell by accident.
 - It is English-first. The embedding model is trained mostly on English, and

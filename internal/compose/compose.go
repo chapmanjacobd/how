@@ -14,10 +14,14 @@ import (
 // the retrieved entry can express safely. Otherwise it returns false and the
 // caller should keep the original entry.
 func Command(query string, entry index.Entry) (string, bool) {
-	if command, ok := dockerPS(query, entry.Command); ok {
-		return command, true
-	}
-	return "", false
+	return dockerPS(query, entry.Command)
+}
+
+// Options adds documented boolean flags to a command. It runs after
+// placeholder filling so options already present in a tldr template are
+// recognized and not added twice.
+func Options(query, command string) (string, bool) {
+	return optionAugment(query, command)
 }
 
 var (

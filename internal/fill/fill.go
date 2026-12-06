@@ -79,13 +79,22 @@ func replacePlaceholders(command, query string, v values) string {
 			ok = false
 		}
 		if ok {
-			out.WriteString(quoteLike(command, start, replacement))
+			if isOptionKey(key) {
+				out.WriteString(replacement)
+			} else {
+				out.WriteString(quoteLike(command, start, replacement))
+			}
 		} else {
 			out.WriteString(command[start : end+2])
 		}
 		i = after
 	}
 	return strings.Join(strings.Fields(out.String()), " ")
+}
+
+func isOptionKey(key string) bool {
+	key = strings.TrimSpace(key)
+	return strings.HasPrefix(key, "[") && strings.HasSuffix(key, "]")
 }
 
 func isSeparator(b byte) bool {

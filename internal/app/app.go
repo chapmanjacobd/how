@@ -236,11 +236,17 @@ func (a *App) Search(ctx context.Context, opts SearchOptions) ([]search.Result, 
 		return nil, errors.New("no matching command")
 	}
 	for i := range results {
+		command := results[i].Entry.Command
 		if generated, ok := compose.Command(opts.Query, results[i].Entry); ok {
-			results[i].Entry.Command = generated
+			command = generated
 			results[i].Generated = true
 		}
-		results[i].Entry.Command = fill.Fill(results[i].Entry.Command, opts.Query)
+		command = fill.Fill(command, opts.Query)
+		if generated, ok := compose.Options(opts.Query, command); ok {
+			command = generated
+			results[i].Generated = true
+		}
+		results[i].Entry.Command = command
 	}
 	return results, nil
 }

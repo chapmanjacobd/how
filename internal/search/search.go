@@ -7,6 +7,7 @@ import (
 	"math"
 	"regexp"
 	"sort"
+	"strconv"
 	"strings"
 
 	"github.com/xk/how/internal/index"
@@ -85,7 +86,10 @@ func (s *Searcher) Search(query string, limit int) []Result {
 	wantsRenameExtension := renameExtensionRE.MatchString(query)
 	wantsDestination := queryWantsDestination(query)
 	queryLower := strings.ToLower(query)
+	queryWords := rawWords(query)
 	wantsContainerList := queryTokens[stem("container")] && !strings.Contains(queryLower, "container image")
+	queryNegative := hasNegation(queryLower)
+	modifiers := modifierWords(query)
 
 	type candidate struct {
 		source   *sourceState
@@ -139,6 +143,12 @@ func (s *Searcher) Search(query string, limit int) []Result {
 			semNorm = clamp((c.semantic-0.30)/0.50, 0, 1)
 		}
 
+		description := strings.ToLower(entry.Description)
+		if !queryNegative && negatesQuery(description, queryWords) {
+			lexNorm *= 0.25
+			semNorm *= 0.5
+		}
+
 		score := lexNorm
 		if useSemantic && c.source.source.Index.Dim > 0 {
 			score = 0.55*semNorm + 0.45*lexNorm
@@ -148,8 +158,10 @@ func (s *Searcher) Search(query string, limit int) []Result {
 		} else if s.hasTitleBoost(entry, queryTokens) {
 			score += 0.08
 		}
+		if commonCommands[firstCommandWord(entry.Command)] {
+			score += 0.03
+		}
 
-		description := strings.ToLower(entry.Description)
 		if wantsRecursive && (strings.Contains(description, "recursive") ||
 			strings.Contains(description, "all files") ||
 			strings.Contains(description, "all matching")) {
@@ -167,6 +179,23 @@ func (s *Searcher) Search(query string, limit int) []Result {
 			strings.Contains(entry.Command, "docker container ls") ||
 			strings.Contains(entry.Command, "podman ps")) {
 			score += 0.10
+		}
+		if prefix := commandPrefix(entry.Command); prefix != "" && strings.Contains(prefix, " ") {
+			if queryStartsWithCommand(queryLower, prefix) {
+				score += 0.30
+			}
+		}
+		if len(modifiers) > 0 {
+			text := strings.ToLower(entry.Title + " " + entry.Description + " " + entry.Command)
+			hits := 0
+			for _, modifier := range modifiers {
+				if textContainsWord(text, modifier) {
+					hits++
+				}
+			}
+			if hits > 0 {
+				score += math.Min(0.12, 0.06*float64(hits))
+			}
 		}
 		results = append(results, Result{
 			Entry:    entry,
@@ -323,6 +352,164 @@ var synonyms = map[string][]string{
 
 func clamp(v, lo, hi float64) float64 {
 	return math.Max(lo, math.Min(hi, v))
+}
+
+func firstCommandWord(command string) string {
+	fields := strings.Fields(command)
+	if len(fields) == 0 {
+		return ""
+	}
+	return strings.ToLower(fields[0])
+}
+
+func commandPrefix(command string) string {
+	fields := strings.Fields(command)
+	if len(fields) == 0 {
+		return ""
+	}
+	prefix := strings.ToLower(fields[0])
+	if len(fields) > 1 && isCommandWord(fields[1]) {
+		prefix += " " + strings.ToLower(fields[1])
+	}
+	return prefix
+}
+
+func isCommandWord(word string) bool {
+	if word == "" || strings.HasPrefix(word, "-") || strings.HasPrefix(word, "{{") {
+		return false
+	}
+	for _, r := range word {
+		if !(r >= 'a' && r <= 'z' || r >= 'A' && r <= 'Z' || r >= '0' && r <= '9' || r == '-' || r == '_') {
+			return false
+		}
+	}
+	return true
+}
+
+func rawWords(text string) map[string]bool {
+	words := make(map[string]bool)
+	var b strings.Builder
+	flush := func() {
+		if b.Len() > 0 {
+			words[strings.ToLower(b.String())] = true
+			b.Reset()
+		}
+	}
+	for _, r := range text {
+		if r >= 'a' && r <= 'z' || r >= 'A' && r <= 'Z' || r >= '0' && r <= '9' {
+			b.WriteRune(r)
+		} else {
+			flush()
+		}
+	}
+	flush()
+	return words
+}
+
+var negationWords = map[string]bool{
+	"without": true, "not": true, "never": true,
+	"disable": true, "disabled": true, "skip": true,
+	"exclude": true, "excluding": true,
+}
+
+func hasNegation(text string) bool {
+	words := rawWords(text)
+	for word := range negationWords {
+		if words[word] {
+			return true
+		}
+	}
+	return false
+}
+
+// negatesQuery reports whether the description uses a negation word directly
+// on a term from the query, as in "copy without preserving permissions" for
+// the request "copy files preserving permissions".
+func negatesQuery(description string, queryWords map[string]bool) bool {
+	words := wordList(description)
+	for i, word := range words {
+		if !negationWords[word] {
+			continue
+		}
+		for j := i + 1; j < len(words) && j <= i+6; j++ {
+			if queryWords[words[j]] {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+func wordList(text string) []string {
+	var words []string
+	var b strings.Builder
+	flush := func() {
+		if b.Len() > 0 {
+			words = append(words, strings.ToLower(b.String()))
+			b.Reset()
+		}
+	}
+	for _, r := range text {
+		if r >= 'a' && r <= 'z' || r >= 'A' && r <= 'Z' || r >= '0' && r <= '9' {
+			b.WriteRune(r)
+		} else {
+			flush()
+		}
+	}
+	flush()
+	return words
+}
+
+func modifierWords(query string) []string {
+	words := wordList(query)
+	collecting := false
+	seen := make(map[string]bool)
+	var out []string
+	for _, word := range words {
+		switch word {
+		case "with", "including", "using", "last", "than":
+			collecting = true
+			continue
+		case "and":
+			continue
+		}
+		if !collecting || stopWords[word] || len(word) < 3 {
+			continue
+		}
+		if _, err := strconv.Atoi(word); err == nil {
+			continue
+		}
+		if seen[word] {
+			continue
+		}
+		seen[word] = true
+		out = append(out, word)
+	}
+	return out
+}
+
+func textContainsWord(text, word string) bool {
+	for candidate := range rawWords(text) {
+		if candidate == word {
+			return true
+		}
+		if len(word) >= 4 && (strings.HasPrefix(candidate, word) || strings.HasPrefix(word, candidate)) {
+			return true
+		}
+	}
+	return false
+}
+
+func queryStartsWithCommand(queryLower, prefix string) bool {
+	if strings.HasPrefix(queryLower, prefix) {
+		return true
+	}
+	for _, verb := range []string{"list ", "show ", "display ", "print "} {
+		if strings.HasPrefix(queryLower, verb+prefix) {
+			return true
+		}
+	}
+	return false
 }
 
 var (

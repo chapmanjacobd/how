@@ -84,6 +84,54 @@ func TestSearchDeduplicatesCommands(t *testing.T) {
 	}
 }
 
+func TestSearchPrefersExplicitCommandPrefix(t *testing.T) {
+	entries := []index.Entry{
+		{Title: "truncate", Description: "Empty a file without deleting it", Command: "truncate -s 0 file", Platform: "common"},
+		{Title: "docker", Description: "List containers", Command: "docker ps -a", Platform: "common"},
+	}
+	s := New([]Source{{Name: "test", Index: &index.Index{Entries: entries}}}, nil, "linux")
+	results := s.Search("docker ps without truncating", 1)
+	if len(results) == 0 || results[0].Entry.Command != "docker ps -a" {
+		t.Errorf("Search() = %+v, want docker ps", results)
+	}
+}
+
+func TestSearchPenalizesNegatedDescriptions(t *testing.T) {
+	entries := []index.Entry{
+		{Title: "cp", Description: "Copy files and directories", Command: "cp -a file dir", Platform: "common"},
+		{Title: "kubectl cp", Description: "Copy a file to a pod without preserving ownership and permissions", Command: "kubectl cp file pod:/file --no-preserve", Platform: "common"},
+	}
+	s := New([]Source{{Name: "test", Index: &index.Index{Entries: entries}}}, nil, "linux")
+	results := s.Search("copy files preserving permissions", 1)
+	if len(results) == 0 || results[0].Entry.Title != "cp" {
+		t.Errorf("Search() = %+v, want cp", results)
+	}
+}
+
+func TestSearchPrefersCommonCommandsOnTies(t *testing.T) {
+	entries := []index.Entry{
+		{Title: "colorls", Description: "List all files, including hidden files", Command: "colorls --all", Platform: "common"},
+		{Title: "ls", Description: "List all files, including hidden files", Command: "ls --all", Platform: "common"},
+	}
+	s := New([]Source{{Name: "test", Index: &index.Index{Entries: entries}}}, nil, "linux")
+	results := s.Search("list hidden files", 1)
+	if len(results) == 0 || results[0].Entry.Title != "ls" {
+		t.Errorf("Search() = %+v, want ls", results)
+	}
+}
+
+func TestSearchPrefersEntryMatchingModifier(t *testing.T) {
+	entries := []index.Entry{
+		{Title: "ssh", Description: "Connect to a remote host over SSH", Command: "ssh {{user}}@{{host}}", Platform: "common"},
+		{Title: "ssh", Description: "Connect to a remote host over SSH on a custom port", Command: "ssh -p {{port}} {{user}}@{{host}}", Platform: "common"},
+	}
+	s := New([]Source{{Name: "test", Index: &index.Index{Entries: entries}}}, nil, "linux")
+	results := s.Search("connect to a remote server over ssh with a port", 1)
+	if len(results) == 0 || results[0].Entry.Command != "ssh -p {{port}} {{user}}@{{host}}" {
+		t.Errorf("Search() = %+v, want the custom-port command", results)
+	}
+}
+
 func TestSearchEmptyQuery(t *testing.T) {
 	s := newTestSearcher(false)
 	if results := s.Search("   ", 3); len(results) != 0 {

@@ -58,6 +58,12 @@ func TestFill(t *testing.T) {
 			want:    "tar --extract archive.tar",
 		},
 		{
+			name:    "combined option is not quoted",
+			command: "du {{[-ah|--all --human-readable]}} {{path}}",
+			query:   "list files human readable",
+			want:    "du --all --human-readable {{path}}",
+		},
+		{
 			name:    "quoted pattern stays quoted",
 			command: `grep -r "{{pattern}}" {{path}}`,
 			query:   `search for TODO in ./src`,
