@@ -1,0 +1,74 @@
+[
+  {
+    "title": "scoop",
+    "description": "Install scoop in PowerShell",
+    "command": "Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression",
+    "keywords": ["install", "scoop", "package", "manager", "powershell", "windows"]
+  },
+  {
+    "title": "Install-Module",
+    "description": "Install the Everything PowerShell module",
+    "command": "Install-Module PSEverything -Scope CurrentUser",
+    "keywords": ["install", "module", "everything", "search", "files", "powershell"]
+  },
+  {
+    "title": "Install-Module",
+    "description": "Install the PowerTab completion module",
+    "command": "Install-Module PowerTab -Scope CurrentUser",
+    "keywords": ["install", "module", "powertab", "completion", "tab", "powershell"]
+  },
+  {
+    "title": "Set-PSReadLineKeyHandler",
+    "description": "Use the menu for Tab completion in PowerShell",
+    "command": "Set-PSReadLineKeyHandler -Key Tab -Function MenuComplete",
+    "keywords": ["use", "menu", "tab", "completion", "psreadline", "powershell"]
+  },
+  {
+    "title": "Set-PSReadLineOption",
+    "description": "Enable PowerShell history-based command predictions",
+    "command": "Set-PSReadLineOption -PredictionSource History",
+    "keywords": ["enable", "history", "predictions", "autosuggest", "psreadline", "powershell"]
+  },
+  {
+    "title": "Set-PSReadLineOption",
+    "description": "Show PowerShell predictions in a list view",
+    "command": "Set-PSReadLineOption -PredictionViewStyle ListView",
+    "keywords": ["show", "predictions", "list", "view", "psreadline", "powershell"]
+  },
+  {
+    "title": "Set-Alias",
+    "description": "Use grep to search text in PowerShell",
+    "command": "Set-Alias grep Select-String",
+    "keywords": ["use", "grep", "alias", "search", "text", "select-string", "powershell"]
+  },
+  {
+    "title": "zoxide",
+    "description": "Enable zoxide directory jumping in PowerShell",
+    "command": "Invoke-Expression (& { (zoxide init powershell | Out-String) })",
+    "keywords": ["enable", "zoxide", "directory", "jumping", "init", "powershell"]
+  },
+  {
+    "title": "starship",
+    "description": "Enable the starship prompt in PowerShell",
+    "command": "Invoke-Expression (&starship init powershell)",
+    "keywords": ["enable", "starship", "prompt", "init", "powershell"]
+  },
+  {
+    "title": "direnv",
+    "description": "Enable direnv in PowerShell",
+    "command": "Invoke-Expression \"$(direnv hook pwsh)\"",
+    "keywords": ["enable", "direnv", "hook", "environment", "powershell"]
+  },
+  {
+    "title": "atuin",
+    "description": "Enable atuin history search in PowerShell",
+    "command": "Invoke-Expression (& { (atuin init powershell | Out-String) })",
+    "keywords": ["enable", "atuin", "history", "search", "init", "powershell"]
+  },
+  {
+    "title": "rustup",
+    "description": "Install the GNU Rust toolchain on Windows",
+    "command": "rustup set default-host x86_64-pc-windows-gnu; rustup toolchain install stable-gnu; rustup default stable-x86_64-pc-windows-gnu",
+    "keywords": ["install", "gnu", "rust", "toolchain", "rustup", "windows", "powershell"]
+  }
+]

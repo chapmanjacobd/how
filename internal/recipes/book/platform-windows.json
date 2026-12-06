@@ -1,0 +1,68 @@
+[
+  {
+    "title": "scoop",
+    "description": "Install a scoop package",
+    "command": "scoop install {{package}}",
+    "keywords": ["install", "package", "scoop", "windows"]
+  },
+  {
+    "title": "scoop",
+    "description": "Update all scoop packages",
+    "command": "scoop update --all",
+    "keywords": ["update", "upgrade", "all", "packages", "scoop", "windows"]
+  },
+  {
+    "title": "scoop",
+    "description": "Add the scoop extras bucket",
+    "command": "scoop bucket add extras",
+    "keywords": ["add", "bucket", "extras", "repository", "scoop", "windows"]
+  },
+  {
+    "title": "scoop",
+    "description": "List installed scoop packages",
+    "command": "scoop list",
+    "keywords": ["list", "installed", "packages", "scoop", "windows"]
+  },
+  {
+    "title": "scoop",
+    "description": "Clean up old scoop versions",
+    "command": "scoop cleanup --all",
+    "keywords": ["clean", "cleanup", "old", "versions", "disk", "scoop", "windows"]
+  },
+  {
+    "title": "scoop",
+    "description": "Uninstall a scoop package",
+    "command": "scoop uninstall {{package}}",
+    "keywords": ["remove", "uninstall", "delete", "package", "scoop", "windows"]
+  },
+  {
+    "title": "winget",
+    "description": "Install a package with winget",
+    "command": "winget install --id {{package}}",
+    "keywords": ["install", "package", "winget", "windows"]
+  },
+  {
+    "title": "winget",
+    "description": "Update all winget packages",
+    "command": "winget upgrade --all",
+    "keywords": ["update", "upgrade", "all", "packages", "winget", "windows"]
+  },
+  {
+    "title": "winget",
+    "description": "List installed winget packages",
+    "command": "winget list",
+    "keywords": ["list", "installed", "packages", "winget", "windows"]
+  },
+  {
+    "title": "winget",
+    "description": "Search for a winget package",
+    "command": "winget search {{pattern}}",
+    "keywords": ["search", "find", "package", "winget", "windows"]
+  },
+  {
+    "title": "es",
+    "description": "Search files instantly with Everything",
+    "command": "es {{pattern}}",
+    "keywords": ["search", "find", "files", "instant", "everything", "es", "windows"]
+  }
+]
