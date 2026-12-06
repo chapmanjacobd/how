@@ -230,6 +230,75 @@ func TestRecipesRankAdditionalRequests(t *testing.T) {
 	}
 }
 
+func TestRecipesRankCommonShellCommands(t *testing.T) {
+	entries, err := recipes.Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := New(&index.Index{Entries: entries}, nil, "linux")
+
+	tests := []struct {
+		query string
+		want  string
+	}{
+		{"go up two directories", "cd ../.."},
+		{"change to a directory and list files", "cd {{path}} && ls"},
+		{"print a line of text", "echo '{{text}}'"},
+		{"append text to a file", ">> {{path}}"},
+		{"check if a file exists", "test -e"},
+		{"run a command after logout", "nohup"},
+		{"kill a command after 30 seconds", "timeout {{count}}s"},
+		{"run a command with low priority", "nice -n 10"},
+		{"run a command on every file", "xargs -0 {{command}}"},
+		{"delete files found by find", "xargs -0 rm"},
+		{"run commands in parallel over files", "xargs -0 -P"},
+		{"save command output and show it", "| tee {{path}}"},
+		{"append command output to a file", "| tee -a"},
+		{"write to a file with sudo", "sudo tee"},
+		{"create a bootable usb from iso", "dd if={{path}}"},
+		{"clone a disk", "bs=4M status=progress conv=fsync"},
+		{"create a file with random bytes", "/dev/urandom"},
+		{"automatically answer yes", "yes |"},
+		{"view a file with line numbers", "less -N"},
+		{"follow a file as it grows", "less +F"},
+		{"split a file at a pattern", "csplit"},
+		{"show a file as octal bytes", "od -c"},
+		{"change group ownership recursively", "chgrp -R"},
+		{"set a restrictive default file mask", "umask 077"},
+		{"copy a file and set permissions", "install -m"},
+		{"securely delete a file", "shred -u"},
+		{"create a large empty file", "fallocate -l"},
+		{"create a gpt partition table", "mklabel gpt"},
+		{"enable a network interface", "ifconfig {{interface}} up"},
+		{"start a service with an init script", "service {{name}} start"},
+		{"run a command at a specific time", "| at {{time}}"},
+		{"write a message to the system log", "logger"},
+		{"hide the terminal cursor", "tput civis"},
+		{"install a package with dnf", "dnf install"},
+		{"install a snap package", "snap install"},
+		{"list kubernetes pods", "kubectl get pods"},
+		{"list podman containers", "podman ps -a"},
+		{"decrypt an age file", "age -d"},
+		{"show virtual memory statistics", "vmstat 1"},
+		{"show hardware information from bios", "dmidecode -t system"},
+		{"show the arp cache", "arp -n"},
+		{"extract an archive with cpio", "cpio -idmv"},
+		{"forward a local port with socat", "socat TCP-LISTEN"},
+		{"search manual pages for a keyword", "man -k"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.query, func(t *testing.T) {
+			results := s.Search(tt.query, 1)
+			if len(results) == 0 {
+				t.Fatalf("Search(%q) returned no results", tt.query)
+			}
+			if !strings.Contains(results[0].Entry.Command, tt.want) {
+				t.Errorf("Search(%q) top = %q, want it to contain %q", tt.query, results[0].Entry.Command, tt.want)
+			}
+		})
+	}
+}
+
 func TestRecipesRotateImageLeftAndRight(t *testing.T) {
 	entries, err := recipes.Load()
 	if err != nil {

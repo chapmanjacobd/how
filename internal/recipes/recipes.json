@@ -10935,5 +10935,718 @@
       "restart",
       "login"
     ]
+  },
+  {
+    "title": "cd",
+    "description": "Go up two directory levels",
+    "command": "cd ../..",
+    "keywords": [
+      "up",
+      "two",
+      "levels",
+      "parent",
+      "directory"
+    ]
+  },
+  {
+    "title": "cd",
+    "description": "Change to a directory and list its contents",
+    "command": "cd {{path}} && ls",
+    "keywords": [
+      "change",
+      "directory",
+      "list",
+      "contents"
+    ]
+  },
+  {
+    "title": "echo",
+    "description": "Print a line of text",
+    "command": "echo '{{text}}'",
+    "keywords": [
+      "print",
+      "text",
+      "line",
+      "output"
+    ]
+  },
+  {
+    "title": "echo",
+    "description": "Append text to a file",
+    "command": "echo '{{text}}' >> {{path}}",
+    "keywords": [
+      "append",
+      "text",
+      "file",
+      "write"
+    ]
+  },
+  {
+    "title": "echo",
+    "description": "Print the value of an environment variable",
+    "command": "echo \"${{name}}\"",
+    "keywords": [
+      "environment",
+      "variable",
+      "print",
+      "value"
+    ]
+  },
+  {
+    "title": "test",
+    "description": "Check whether a file exists",
+    "command": "test -e {{path}} && echo exists",
+    "keywords": [
+      "check",
+      "file",
+      "exists",
+      "test"
+    ]
+  },
+  {
+    "title": "alias",
+    "description": "Create a command alias",
+    "command": "alias {{name}}='{{command}}'",
+    "shell": "bash,zsh",
+    "keywords": [
+      "create",
+      "alias",
+      "shortcut",
+      "command"
+    ]
+  },
+  {
+    "title": "man",
+    "description": "Search manual page descriptions",
+    "command": "man -k '{{pattern}}'",
+    "keywords": [
+      "search",
+      "manual",
+      "pages",
+      "keyword",
+      "apropos"
+    ]
+  },
+  {
+    "title": "apropos",
+    "description": "Search manual pages by keyword",
+    "command": "apropos '{{pattern}}'",
+    "keywords": [
+      "search",
+      "manual",
+      "keyword",
+      "documentation"
+    ]
+  },
+  {
+    "title": "nohup",
+    "description": "Run a command after the terminal closes",
+    "command": "nohup {{command}} > {{destination}} 2>&1 &",
+    "keywords": [
+      "run",
+      "background",
+      "terminal",
+      "logout",
+      "persistent"
+    ]
+  },
+  {
+    "title": "timeout",
+    "description": "Kill a command after a time limit",
+    "command": "timeout {{count}}s {{command}}",
+    "keywords": [
+      "kill",
+      "limit",
+      "time",
+      "timeout",
+      "command"
+    ]
+  },
+  {
+    "title": "nice",
+    "description": "Run a command with low CPU priority",
+    "command": "nice -n 10 {{command}}",
+    "keywords": [
+      "low",
+      "priority",
+      "nice",
+      "cpu",
+      "background"
+    ]
+  },
+  {
+    "title": "xargs",
+    "description": "Run a command on every file found",
+    "command": "find {{path}} -type f -print0 | xargs -0 {{command}}",
+    "keywords": [
+      "run",
+      "command",
+      "every",
+      "file",
+      "find",
+      "xargs"
+    ]
+  },
+  {
+    "title": "xargs",
+    "description": "Delete files found by find safely",
+    "command": "find {{path}} -type f -name '{{pattern}}' -print0 | xargs -0 rm",
+    "keywords": [
+      "delete",
+      "remove",
+      "files",
+      "find",
+      "safely",
+      "xargs"
+    ]
+  },
+  {
+    "title": "xargs",
+    "description": "Run commands in parallel over many files",
+    "command": "find {{path}} -type f -print0 | xargs -0 -P {{count}} {{command}}",
+    "keywords": [
+      "parallel",
+      "xargs",
+      "multiple",
+      "files",
+      "jobs"
+    ]
+  },
+  {
+    "title": "tee",
+    "description": "Save command output to a file and show it on screen",
+    "command": "{{command}} | tee {{path}}",
+    "keywords": [
+      "save",
+      "output",
+      "file",
+      "display",
+      "tee"
+    ]
+  },
+  {
+    "title": "tee",
+    "description": "Append command output to a file",
+    "command": "{{command}} | tee -a {{path}}",
+    "keywords": [
+      "append",
+      "output",
+      "file",
+      "tee"
+    ]
+  },
+  {
+    "title": "tee",
+    "description": "Write text to a root-owned file with sudo",
+    "command": "echo '{{text}}' | sudo tee {{path}}",
+    "keywords": [
+      "write",
+      "sudo",
+      "root",
+      "file",
+      "tee"
+    ]
+  },
+  {
+    "title": "dd",
+    "description": "Create a bootable USB drive from an ISO",
+    "command": "sudo dd if={{path}} of={{device}} bs=4M status=progress oflag=sync",
+    "keywords": [
+      "bootable",
+      "usb",
+      "iso",
+      "dd",
+      "write",
+      "image"
+    ]
+  },
+  {
+    "title": "dd",
+    "description": "Clone one disk to another",
+    "command": "sudo dd if={{source}} of={{destination}} bs=4M status=progress conv=fsync",
+    "keywords": [
+      "clone",
+      "disk",
+      "drive",
+      "dd",
+      "copy",
+      "backup"
+    ]
+  },
+  {
+    "title": "dd",
+    "description": "Create a file filled with random bytes",
+    "command": "dd if=/dev/urandom of={{destination}} bs=1M count={{count}} status=progress",
+    "keywords": [
+      "create",
+      "random",
+      "file",
+      "dd",
+      "bytes"
+    ]
+  },
+  {
+    "title": "dd",
+    "description": "Benchmark disk write speed",
+    "command": "dd if=/dev/zero of={{destination}} bs=1M count=1024 status=progress",
+    "keywords": [
+      "benchmark",
+      "disk",
+      "write",
+      "speed",
+      "dd"
+    ]
+  },
+  {
+    "title": "seq",
+    "description": "Print zero-padded numbers",
+    "command": "seq -w {{start}} {{end}}",
+    "keywords": [
+      "zero",
+      "padded",
+      "numbers",
+      "sequence"
+    ]
+  },
+  {
+    "title": "yes",
+    "description": "Automatically answer yes to every prompt",
+    "command": "yes | {{command}}",
+    "keywords": [
+      "answer",
+      "yes",
+      "prompt",
+      "automatic",
+      "confirm"
+    ]
+  },
+  {
+    "title": "less",
+    "description": "View a file with line numbers",
+    "command": "less -N {{path}}",
+    "keywords": [
+      "view",
+      "file",
+      "line",
+      "numbers",
+      "less"
+    ]
+  },
+  {
+    "title": "less",
+    "description": "Follow a file as it grows",
+    "command": "less +F {{path}}",
+    "keywords": [
+      "follow",
+      "file",
+      "grow",
+      "log",
+      "tail",
+      "less"
+    ]
+  },
+  {
+    "title": "csplit",
+    "description": "Split a file at each matching line",
+    "command": "csplit {{path}} '/{{pattern}}/' '{*}'",
+    "keywords": [
+      "split",
+      "file",
+      "pattern",
+      "chunks"
+    ]
+  },
+  {
+    "title": "od",
+    "description": "Show a file as characters and octal bytes",
+    "command": "od -c {{path}}",
+    "keywords": [
+      "show",
+      "file",
+      "bytes",
+      "octal",
+      "binary",
+      "od"
+    ]
+  },
+  {
+    "title": "chgrp",
+    "description": "Change group ownership recursively",
+    "command": "chgrp -R {{group}} {{path}}",
+    "keywords": [
+      "change",
+      "group",
+      "recursive",
+      "ownership"
+    ]
+  },
+  {
+    "title": "umask",
+    "description": "Set a restrictive default file mask",
+    "command": "umask 077",
+    "keywords": [
+      "set",
+      "default",
+      "permissions",
+      "private",
+      "umask"
+    ]
+  },
+  {
+    "title": "install",
+    "description": "Copy a file and set its permissions",
+    "command": "install -m {{mode}} {{path}} {{destination}}",
+    "keywords": [
+      "copy",
+      "file",
+      "permissions",
+      "install",
+      "mode"
+    ]
+  },
+  {
+    "title": "shred",
+    "description": "Securely overwrite and delete a file",
+    "command": "shred -u {{path}}",
+    "keywords": [
+      "secure",
+      "delete",
+      "overwrite",
+      "shred",
+      "wipe"
+    ]
+  },
+  {
+    "title": "fallocate",
+    "description": "Create a large empty file instantly",
+    "command": "fallocate -l {{size}} {{path}}",
+    "keywords": [
+      "create",
+      "large",
+      "empty",
+      "file",
+      "fallocate",
+      "sparse"
+    ]
+  },
+  {
+    "title": "parted",
+    "description": "List disk partitions",
+    "command": "sudo parted -l",
+    "keywords": [
+      "list",
+      "disk",
+      "partitions",
+      "parted"
+    ]
+  },
+  {
+    "title": "parted",
+    "description": "Create a GPT partition table",
+    "command": "sudo parted {{device}} mklabel gpt",
+    "keywords": [
+      "create",
+      "partition",
+      "table",
+      "gpt",
+      "parted"
+    ]
+  },
+  {
+    "title": "netstat",
+    "description": "Show listening TCP ports",
+    "command": "netstat -tulpn",
+    "keywords": [
+      "show",
+      "listening",
+      "tcp",
+      "ports",
+      "netstat"
+    ]
+  },
+  {
+    "title": "ifconfig",
+    "description": "Show network interface addresses",
+    "command": "ifconfig",
+    "keywords": [
+      "show",
+      "network",
+      "interface",
+      "addresses",
+      "ip"
+    ]
+  },
+  {
+    "title": "ifconfig",
+    "description": "Enable a network interface",
+    "command": "sudo ifconfig {{interface}} up",
+    "keywords": [
+      "enable",
+      "network",
+      "interface",
+      "up"
+    ]
+  },
+  {
+    "title": "socat",
+    "description": "Forward a local port to a remote host",
+    "command": "socat TCP-LISTEN:{{port}},fork TCP:{{host}}:{{port}}",
+    "keywords": [
+      "forward",
+      "local",
+      "port",
+      "remote",
+      "socat"
+    ]
+  },
+  {
+    "title": "socat",
+    "description": "Listen on the TCP port and print any received data.",
+    "command": "socat - TCP-LISTEN:{{port}},fork",
+    "keywords": [
+      "listen",
+      "tcp",
+      "port",
+      "receive",
+      "socat"
+    ]
+  },
+  {
+    "title": "service",
+    "description": "Start a service using an init script",
+    "command": "sudo service {{name}} start",
+    "keywords": [
+      "start",
+      "service",
+      "init",
+      "daemon"
+    ]
+  },
+  {
+    "title": "at",
+    "description": "Run a command at a specific time",
+    "command": "echo '{{command}}' | at {{time}}",
+    "keywords": [
+      "run",
+      "command",
+      "specific",
+      "time",
+      "schedule",
+      "at"
+    ]
+  },
+  {
+    "title": "logger",
+    "description": "Write a message to the system log",
+    "command": "logger '{{text}}'",
+    "keywords": [
+      "write",
+      "message",
+      "system",
+      "log",
+      "syslog",
+      "logger"
+    ]
+  },
+  {
+    "title": "tput",
+    "description": "Hide the terminal cursor",
+    "command": "tput civis",
+    "keywords": [
+      "hide",
+      "terminal",
+      "cursor",
+      "tput"
+    ]
+  },
+  {
+    "title": "dnf",
+    "description": "Install a package with dnf",
+    "command": "sudo dnf install {{package}}",
+    "keywords": [
+      "install",
+      "package",
+      "dnf",
+      "fedora"
+    ]
+  },
+  {
+    "title": "dnf",
+    "description": "Update installed packages with dnf",
+    "command": "sudo dnf upgrade",
+    "keywords": [
+      "update",
+      "upgrade",
+      "packages",
+      "dnf"
+    ]
+  },
+  {
+    "title": "snap",
+    "description": "Install a snap package",
+    "command": "sudo snap install {{package}}",
+    "keywords": [
+      "install",
+      "package",
+      "snap",
+      "ubuntu"
+    ]
+  },
+  {
+    "title": "flatpak",
+    "description": "Install a Flatpak application",
+    "command": "flatpak install {{package}}",
+    "keywords": [
+      "install",
+      "application",
+      "flatpak"
+    ]
+  },
+  {
+    "title": "npx",
+    "description": "Run a Node package without installing it",
+    "command": "npx {{package}}",
+    "keywords": [
+      "run",
+      "node",
+      "package",
+      "npx",
+      "temporary"
+    ]
+  },
+  {
+    "title": "perl",
+    "description": "Run a Perl script",
+    "command": "perl {{path}}",
+    "keywords": [
+      "run",
+      "perl",
+      "script",
+      "file"
+    ]
+  },
+  {
+    "title": "lua",
+    "description": "Run a Lua script",
+    "command": "lua {{path}}",
+    "keywords": [
+      "run",
+      "lua",
+      "script",
+      "file"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "List Kubernetes pods",
+    "command": "kubectl get pods",
+    "keywords": [
+      "list",
+      "kubernetes",
+      "pods",
+      "kubectl"
+    ]
+  },
+  {
+    "title": "podman",
+    "description": "List all Podman containers",
+    "command": "podman ps -a",
+    "keywords": [
+      "list",
+      "containers",
+      "podman"
+    ]
+  },
+  {
+    "title": "cpio",
+    "description": "Extract a cpio archive",
+    "command": "cpio -idmv < {{path}}",
+    "keywords": [
+      "extract",
+      "cpio",
+      "archive",
+      "unpack"
+    ]
+  },
+  {
+    "title": "age",
+    "description": "Encrypt a file with a passphrase",
+    "command": "age -p -o {{destination}} {{path}}",
+    "keywords": [
+      "encrypt",
+      "file",
+      "passphrase",
+      "age"
+    ]
+  },
+  {
+    "title": "age",
+    "description": "Decrypt an age file",
+    "command": "age -d -o {{destination}} {{path}}",
+    "keywords": [
+      "decrypt",
+      "file",
+      "age"
+    ]
+  },
+  {
+    "title": "vmstat",
+    "description": "Show virtual memory statistics every second",
+    "command": "vmstat 1",
+    "keywords": [
+      "show",
+      "virtual",
+      "memory",
+      "statistics",
+      "vmstat"
+    ]
+  },
+  {
+    "title": "mpstat",
+    "description": "Show CPU usage for each core",
+    "command": "mpstat -P ALL {{count}}",
+    "keywords": [
+      "show",
+      "cpu",
+      "usage",
+      "core",
+      "mpstat"
+    ]
+  },
+  {
+    "title": "sar",
+    "description": "Show historical CPU usage",
+    "command": "sar -u 1 5",
+    "keywords": [
+      "show",
+      "historical",
+      "cpu",
+      "usage",
+      "sar"
+    ]
+  },
+  {
+    "title": "dmidecode",
+    "description": "Show system hardware information from the BIOS",
+    "command": "sudo dmidecode -t system",
+    "keywords": [
+      "show",
+      "system",
+      "hardware",
+      "bios",
+      "dmidecode"
+    ]
+  },
+  {
+    "title": "arp",
+    "description": "Show the ARP cache",
+    "command": "arp -n",
+    "keywords": [
+      "show",
+      "arp",
+      "cache",
+      "neighbors",
+      "network"
+    ]
   }
 ]
