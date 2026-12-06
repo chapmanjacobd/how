@@ -11,6 +11,8 @@ import (
 	"path/filepath"
 	"regexp"
 	"strings"
+
+	"github.com/xk/how/internal/xdg"
 )
 
 // ErrNotFound means no usable local documentation was found.
@@ -422,30 +424,21 @@ func lookupCompletions(base string) (*Docs, error) {
 }
 
 func completionFiles(base string) []string {
-	home, _ := os.UserHomeDir()
-	configHome := os.Getenv("XDG_CONFIG_HOME")
-	if configHome == "" {
-		configHome = filepath.Join(home, ".config")
-	}
-	dataHome := os.Getenv("XDG_DATA_HOME")
-	if dataHome == "" {
-		dataHome = filepath.Join(home, ".local", "share")
-	}
-
+	paths := xdg.FromEnv()
 	candidates := []string{
-		filepath.Join(dataHome, "fish", "vendor_completions.d", base+".fish"),
-		filepath.Join(configHome, "fish", "completions", base+".fish"),
-		filepath.Join(home, ".config", "fish", "completions", base+".fish"),
+		filepath.Join(paths.DataHome, "fish", "vendor_completions.d", base+".fish"),
+		filepath.Join(paths.ConfigHome, "fish", "completions", base+".fish"),
 		"/usr/share/fish/vendor_completions.d/" + base + ".fish",
 		"/usr/local/share/fish/vendor_completions.d/" + base + ".fish",
-		filepath.Join(dataHome, "bash-completion", "completions", base),
-		filepath.Join(home, ".local", "share", "bash-completion", "completions", base),
+		filepath.Join(paths.DataHome, "bash-completion", "completions", base),
 		"/usr/share/bash-completion/completions/" + base,
 		"/etc/bash_completion.d/" + base,
-		filepath.Join(dataHome, "zsh", "site-functions", "_"+base),
-		filepath.Join(home, ".zsh", "completions", "_"+base),
+		filepath.Join(paths.DataHome, "zsh", "site-functions", "_"+base),
 		"/usr/share/zsh/site-functions/_" + base,
 		"/usr/local/share/zsh/site-functions/_" + base,
+	}
+	if home, err := os.UserHomeDir(); err == nil && home != "" {
+		candidates = append(candidates, filepath.Join(home, ".zsh", "completions", "_"+base))
 	}
 
 	seen := make(map[string]bool)
