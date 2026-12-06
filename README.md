@@ -163,6 +163,28 @@ The widget uses the current command line as the query. Type a description,
 press <kbd>Ctrl</kbd>+<kbd>G</kbd>, and edit the returned command before
 pressing Enter.
 
+### Picking from several results
+
+`how -n 5` prints the top five candidates. Pipe them through
+[fzf](https://github.com/junegunn/fzf) to choose one:
+
+```console
+$ how -n 5 "find files larger than 100mb" | fzf
+```
+
+The built-in widget always inserts the best match. To choose from the top
+results instead, wire the same command through fzf in your own widget. For
+zsh:
+
+```zsh
+_how_pick() {
+  BUFFER=$(how -n 5 -- "$BUFFER" | fzf --height 40% --reverse)
+  CURSOR=${#BUFFER}
+  zle reset-prompt
+}
+zle -N _how_pick; bindkey '^G' _how_pick
+```
+
 ## Configuration
 
 Configuration is optional. The file is read from
