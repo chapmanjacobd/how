@@ -10,7 +10,9 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"strings"
 
+	"github.com/xk/how/internal/cheat"
 	"github.com/xk/how/internal/compose"
 	"github.com/xk/how/internal/config"
 	"github.com/xk/how/internal/fetch"
@@ -54,7 +56,7 @@ func (a *App) ModelDir() string {
 	return a.Paths.ModelDir(a.Config.Model)
 }
 
-// IndexFile returns the resolved tldr index path.
+// IndexFile returns the resolved reference index path.
 func (a *App) IndexFile() string {
 	if a.Config.Index != "" {
 		return config.ResolvePath(a.Config.Index, a.Paths.DataDir())
@@ -87,11 +89,13 @@ func (a *App) EnsureModel(ctx context.Context, allowDownload, force bool) (*mode
 	return model.LoadDir(dir)
 }
 
-// EnsureIndex loads the tldr index, building it from the pinned tldr snapshot
-// when allowed. If m is nil and the index is not cached, it returns ErrNotCached.
-func (a *App) EnsureIndex(ctx context.Context, m *model.Model, allowDownload, force bool, tldrDir string) (*index.Index, error) {
+// EnsureIndex loads the reference index, building it from the pinned tldr and
+// cheat/cheatsheets snapshots when allowed. If m is nil and the index is not
+// cached, it returns ErrNotCached. A non-empty tldrDir or cheatDir builds from
+// a local checkout instead of the matching snapshot.
+func (a *App) EnsureIndex(ctx context.Context, m *model.Model, allowDownload, force bool, tldrDir, cheatDir string) (*index.Index, error) {
 	path := a.IndexFile()
-	if !force && tldrDir == "" {
+	if !force && tldrDir == "" && cheatDir == "" {
 		if idx, err := index.Load(path); err == nil {
 			// A custom model directory can change the embedding dimension
 			// while keeping the model name. Rebuild rather than silently
@@ -108,17 +112,17 @@ func (a *App) EnsureIndex(ctx context.Context, m *model.Model, allowDownload, fo
 		return nil, ErrNotCached
 	}
 
-	var entries []index.Entry
-	var source string
+	var tldrEntries, cheatEntries []index.Entry
+	var source []string
 	if tldrDir != "" {
 		var err error
-		entries, err = tldr.EntriesFromDir(tldrDir, manifest.AllPlatforms())
+		tldrEntries, err = tldr.EntriesFromDir(tldrDir, manifest.AllPlatforms())
 		if err != nil {
 			return nil, err
 		}
-		source = "tldr at " + tldrDir
+		source = append(source, "tldr at "+tldrDir)
 	} else {
-		archive, err := a.ensureTldrArchive(ctx)
+		archive, err := a.ensureSnapshot(ctx, "tldr", manifest.TldrSnapshot)
 		if err != nil {
 			return nil, err
 		}
@@ -126,22 +130,43 @@ func (a *App) EnsureIndex(ctx context.Context, m *model.Model, allowDownload, fo
 		if err != nil {
 			return nil, err
 		}
-		entries, err = tldr.EntriesFromArchive(f, manifest.AllPlatforms())
+		tldrEntries, err = tldr.EntriesFromArchive(f, manifest.AllPlatforms())
 		f.Close()
 		if err != nil {
 			return nil, err
 		}
-		short := manifest.TldrSnapshot.Revision
-		if len(short) > 12 {
-			short = short[:12]
-		}
-		source = "tldr@" + short
+		source = append(source, "tldr@"+shortRevision(manifest.TldrSnapshot.Revision))
 	}
-	if len(entries) == 0 {
-		return nil, errors.New("no tldr entries found")
+	if cheatDir != "" {
+		var err error
+		cheatEntries, err = cheat.EntriesFromDir(cheatDir)
+		if err != nil {
+			return nil, err
+		}
+		source = append(source, "cheat at "+cheatDir)
+	} else {
+		archive, err := a.ensureSnapshot(ctx, "cheat", manifest.CheatSnapshot)
+		if err != nil {
+			return nil, err
+		}
+		f, err := os.Open(archive)
+		if err != nil {
+			return nil, err
+		}
+		cheatEntries, err = cheat.EntriesFromArchive(f)
+		f.Close()
+		if err != nil {
+			return nil, err
+		}
+		source = append(source, "cheat@"+shortRevision(manifest.CheatSnapshot.Revision))
 	}
 
-	idx, err := index.Build(entries, m, source)
+	entries := index.Dedupe(append(tldrEntries, cheatEntries...))
+	if len(entries) == 0 {
+		return nil, errors.New("no reference entries found")
+	}
+
+	idx, err := index.Build(entries, m, strings.Join(source, "+"))
 	if err != nil {
 		return nil, err
 	}
@@ -151,27 +176,31 @@ func (a *App) EnsureIndex(ctx context.Context, m *model.Model, allowDownload, fo
 	return idx, nil
 }
 
-func (a *App) ensureTldrArchive(ctx context.Context) (string, error) {
-	short := manifest.TldrSnapshot.Revision
-	if len(short) > 12 {
-		short = short[:12]
-	}
+func (a *App) ensureSnapshot(ctx context.Context, name string, snapshot manifest.Snapshot) (string, error) {
 	file := fetch.File{
-		Name:   "tldr-" + short + ".tar.gz",
-		URL:    manifest.TldrSnapshot.URL,
-		SHA256: manifest.TldrSnapshot.SHA256,
-		Size:   manifest.TldrSnapshot.Size,
+		Name:   name + "-" + shortRevision(snapshot.Revision) + ".tar.gz",
+		URL:    snapshot.URL,
+		SHA256: snapshot.SHA256,
+		Size:   snapshot.Size,
 	}
 	return a.downloader().Ensure(ctx, a.Paths.CacheDir(), file, false)
 }
 
-// BuildIndex rebuilds the tldr index from the pinned snapshot or tldrDir.
-func (a *App) BuildIndex(ctx context.Context, tldrDir string) (string, int, error) {
+func shortRevision(revision string) string {
+	if len(revision) > 12 {
+		return revision[:12]
+	}
+	return revision
+}
+
+// BuildIndex rebuilds the reference index from the pinned snapshots or local
+// tldr and cheat checkouts.
+func (a *App) BuildIndex(ctx context.Context, tldrDir, cheatDir string) (string, int, error) {
 	m, err := a.EnsureModel(ctx, true, false)
 	if err != nil {
 		return "", 0, err
 	}
-	idx, err := a.EnsureIndex(ctx, m, true, true, tldrDir)
+	idx, err := a.EnsureIndex(ctx, m, true, true, tldrDir, cheatDir)
 	if err != nil {
 		return "", 0, err
 	}
@@ -197,11 +226,11 @@ func (a *App) Search(ctx context.Context, opts SearchOptions) ([]search.Result, 
 		}
 	}
 
-	var tldrIndex *index.Index
-	if idx, err := a.EnsureIndex(ctx, m, allowDownload, false, ""); err == nil {
-		tldrIndex = idx
+	var referenceIndex *index.Index
+	if idx, err := a.EnsureIndex(ctx, m, allowDownload, false, "", ""); err == nil {
+		referenceIndex = idx
 	} else if !errors.Is(err, ErrNotCached) {
-		warnings = append(warnings, "tldr index unavailable: "+err.Error())
+		warnings = append(warnings, "reference index unavailable: "+err.Error())
 	}
 
 	recipeEntries, err := recipes.Load()
@@ -220,8 +249,8 @@ func (a *App) Search(ctx context.Context, opts SearchOptions) ([]search.Result, 
 
 	var sources []search.Source
 	sources = append(sources, search.Source{Name: "recipes", Index: recipeIndex, Recipe: true})
-	if tldrIndex != nil {
-		sources = append(sources, search.Source{Name: "tldr", Index: tldrIndex})
+	if referenceIndex != nil {
+		sources = append(sources, search.Source{Name: "reference", Index: referenceIndex})
 	}
 
 	if opts.Verbose || allowDownload {
@@ -286,7 +315,8 @@ func (a *App) Doctor() string {
 	add("model dir:     %s\n", modelDir)
 	add("index:         %s\n", cachedLabel(indexCached))
 	add("index file:    %s\n", indexFile)
-	add("tldr snapshot: %s\n", manifest.TldrSnapshot.Revision)
+	add("tldr snapshot:  %s\n", manifest.TldrSnapshot.Revision)
+	add("cheat snapshot: %s\n", manifest.CheatSnapshot.Revision)
 	add("recipes:       %d\n", len(recipeEntries))
 	add("platform:      %s\n", config.ResolvePlatform(a.Config.Platform))
 	add("offline:       %v\n", a.Config.Offline)

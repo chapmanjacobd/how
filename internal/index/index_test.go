@@ -80,6 +80,68 @@ func TestSaveLoadRoundTrip(t *testing.T) {
 	}
 }
 
+func TestDedupeKeepsFirstCommandAndOrder(t *testing.T) {
+	tests := []struct {
+		name    string
+		entries []Entry
+		want    []string
+	}{
+		{
+			name: "identical commands",
+			entries: []Entry{
+				{Title: "tar", Command: "tar xf archive.tar"},
+				{Title: "cheat tar", Command: "tar xf archive.tar"},
+				{Title: "zip", Command: "unzip archive.zip"},
+			},
+			want: []string{"tar xf archive.tar", "unzip archive.zip"},
+		},
+		{
+			name: "whitespace and inline comments do not create duplicates",
+			entries: []Entry{
+				{Title: "grep", Command: "grep -rn pattern dir"},
+				{Title: "cheat grep", Command: "grep  -rn   pattern dir   # search recursively"},
+			},
+			want: []string{"grep -rn pattern dir"},
+		},
+		{
+			name: "placeholder names do not create duplicates",
+			entries: []Entry{
+				{Title: "tldr cp", Command: "cp {{path/to/source}} {{path/to/destination}}"},
+				{Title: "cheat cp", Command: "cp {{source-file}} {{destination-file}}"},
+			},
+			want: []string{"cp {{path/to/source}} {{path/to/destination}}"},
+		},
+		{
+			name: "case-sensitive flags are distinct commands",
+			entries: []Entry{
+				{Title: "tar", Command: "tar -x file"},
+				{Title: "tar", Command: "tar -X file"},
+			},
+			want: []string{"tar -x file", "tar -X file"},
+		},
+		{
+			name: "empty commands are skipped",
+			entries: []Entry{
+				{Title: "empty", Command: "   "},
+				{Title: "ls", Command: "ls -l"},
+			},
+			want: []string{"ls -l"},
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got := Dedupe(tt.entries)
+			var commands []string
+			for _, entry := range got {
+				commands = append(commands, entry.Command)
+			}
+			if !reflect.DeepEqual(commands, tt.want) {
+				t.Errorf("commands = %v, want %v", commands, tt.want)
+			}
+		})
+	}
+}
+
 func TestLoadRejectsForeignFile(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "index.idx")
 	if err := os.WriteFile(path, []byte("not an index"), 0o644); err != nil {

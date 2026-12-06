@@ -10,6 +10,8 @@ import (
 	"math"
 	"os"
 	"path/filepath"
+	"regexp"
+	"strings"
 	"time"
 )
 
@@ -45,6 +47,34 @@ type Index struct {
 // Count returns the number of entries.
 func (idx *Index) Count() int {
 	return len(idx.Entries)
+}
+
+var (
+	inlineCommentRE = regexp.MustCompile(`\s+#.*$`)
+	placeholderRE   = regexp.MustCompile(`\{\{[^{}]*\}\}`)
+)
+
+// Dedupe removes entries with the same command, keeping the first. Sources
+// such as tldr and cheat/cheatsheets overlap heavily, and the same command is
+// not more useful just because two pages mention it.
+func Dedupe(entries []Entry) []Entry {
+	out := make([]Entry, 0, len(entries))
+	seen := make(map[string]bool, len(entries))
+	for _, entry := range entries {
+		key := commandKey(entry.Command)
+		if key == "" || seen[key] {
+			continue
+		}
+		seen[key] = true
+		out = append(out, entry)
+	}
+	return out
+}
+
+func commandKey(command string) string {
+	command = inlineCommentRE.ReplaceAllString(command, "")
+	command = placeholderRE.ReplaceAllString(command, "_")
+	return strings.Join(strings.Fields(command), " ")
 }
 
 // Embedder is the subset of a static model needed to compile an index.

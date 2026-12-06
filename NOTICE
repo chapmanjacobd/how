@@ -16,6 +16,21 @@ The tldr source is downloaded at runtime; it is not redistributed in this
 repository. The generated index is a derivative work and carries the same
 attribution requirement.
 
+cheat/cheatsheets
+=================
+
+The compiled command reference table includes descriptions and command
+examples from cheat/cheatsheets.
+
+    https://github.com/cheat/cheatsheets
+    Copyright (c) the cheat/cheatsheets contributors
+    Licensed under the Creative Commons CC0 1.0 Universal License.
+    https://creativecommons.org/publicdomain/zero/1.0/
+
+The pinned snapshot revision is recorded in internal/manifest/manifest.go.
+The cheat source is downloaded at runtime; it is not redistributed in this
+repository.
+
 Model2Vec
 =========
 

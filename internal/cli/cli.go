@@ -137,9 +137,10 @@ func (c *CLI) runIndex(ctx context.Context, args []string) int {
 	fs := flag.NewFlagSet("index", flag.ContinueOnError)
 	fs.SetOutput(c.Stderr)
 	var rebuild bool
-	var tldrDir string
+	var tldrDir, cheatDir string
 	fs.BoolVar(&rebuild, "rebuild", false, "rebuild even if an index is cached")
 	fs.StringVar(&tldrDir, "tldr", "", "build from a local tldr repository instead of downloading")
+	fs.StringVar(&cheatDir, "cheat", "", "build from a local cheat/cheatsheets repository instead of downloading")
 	if err := fs.Parse(args); err != nil {
 		return 2
 	}
@@ -152,15 +153,15 @@ func (c *CLI) runIndex(ctx context.Context, args []string) int {
 
 	var idxPath string
 	var count int
-	if rebuild || tldrDir != "" {
-		idxPath, count, err = a.BuildIndex(ctx, tldrDir)
+	if rebuild || tldrDir != "" || cheatDir != "" {
+		idxPath, count, err = a.BuildIndex(ctx, tldrDir, cheatDir)
 	} else {
 		m, modelErr := a.EnsureModel(ctx, true, false)
 		if modelErr != nil {
 			fmt.Fprintln(c.Stderr, "how index:", modelErr)
 			return 1
 		}
-		idx, indexErr := a.EnsureIndex(ctx, m, true, false, "")
+		idx, indexErr := a.EnsureIndex(ctx, m, true, false, "", "")
 		if indexErr != nil {
 			fmt.Fprintln(c.Stderr, "how index:", indexErr)
 			return 1
@@ -360,13 +361,15 @@ Usage:
   how --offline <description>          do not use the network
   how init [zsh|bash|fish]             print shell integration
   how model [--force] [--list]         download or inspect the embedding model
-  how index [--rebuild] [--tldr DIR]   build the tldr reference table
+  how index [--rebuild] [--tldr DIR] [--cheat DIR]
+                                       build the command reference table
   how doctor                           show cache paths and status
   how version                          print the version
 
-The first query downloads the embedding model and the tldr snapshot into
-$XDG_DATA_HOME/how (usually ~/.local/share/how). After that, queries work
-offline. Set HOW_OFFLINE=true to refuse network access.
+The first query downloads the embedding model plus the tldr and
+cheat/cheatsheets snapshots into $XDG_DATA_HOME/how (usually
+~/.local/share/how). After that, queries work offline. Set HOW_OFFLINE=true
+to refuse network access.
 
 Configuration: $XDG_CONFIG_HOME/how/config.toml
 `)

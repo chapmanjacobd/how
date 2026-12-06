@@ -80,8 +80,8 @@ func ModelByName(name string) (Model, bool) {
 	return m, ok
 }
 
-// Tldr is the pinned tldr-pages snapshot used to build the reference table.
-type Tldr struct {
+// Snapshot is a pinned source archive used to build the reference table.
+type Snapshot struct {
 	Revision string
 	URL      string
 	SHA256   string
@@ -89,11 +89,19 @@ type Tldr struct {
 }
 
 // TldrSnapshot is the current pinned tldr-pages source archive.
-var TldrSnapshot = Tldr{
+var TldrSnapshot = Snapshot{
 	Revision: "2321691b0b179dbc21097c79a0a664e88e8c79e5",
 	URL:      "https://codeload.github.com/tldr-pages/tldr/tar.gz/2321691b0b179dbc21097c79a0a664e88e8c79e5",
 	SHA256:   "446dfa36105f76356d173523558a433696a67828e19e1aafa2431944c63cea8e",
 	Size:     7116641,
+}
+
+// CheatSnapshot is the current pinned cheat/cheatsheets source archive.
+var CheatSnapshot = Snapshot{
+	Revision: "36bdb99dcfadde210503d8c2dcf94b34ee950e1d",
+	URL:      "https://codeload.github.com/cheat/cheatsheets/tar.gz/36bdb99dcfadde210503d8c2dcf94b34ee950e1d",
+	SHA256:   "172a3fc8c78056798485344ad501005c2d47b11e1b022b7f099942c453cfa451",
+	Size:     98865,
 }
 
 // Platforms returns the tldr page directories for the current system.
@@ -146,13 +154,21 @@ func PlatformsFor(platform string) []string {
 	return []string{"common", platform}
 }
 
-// IndexName returns the cache key for a tldr index built with model.
+// IndexName returns the cache key for a reference index built with model.
+// Both source revisions are part of the name, so updating either snapshot
+// builds a fresh index instead of reusing a stale one.
 func IndexName(model string) string {
-	short := TldrSnapshot.Revision
-	if len(short) > 12 {
-		short = short[:12]
+	return fmt.Sprintf("reference-%s-%s-%s",
+		shortRevision(TldrSnapshot.Revision),
+		shortRevision(CheatSnapshot.Revision),
+		sanitize(model))
+}
+
+func shortRevision(revision string) string {
+	if len(revision) > 12 {
+		return revision[:12]
 	}
-	return fmt.Sprintf("tldr-%s-%s", short, sanitize(model))
+	return revision
 }
 
 func sanitize(value string) string {

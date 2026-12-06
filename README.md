@@ -37,12 +37,13 @@ Make sure `$(go env GOPATH)/bin` is on `PATH`.
 
 ## First run
 
-The first query downloads two pinned, checksummed assets:
+The first query downloads three pinned, checksummed assets:
 
 | Asset | Size | Cache |
 |---|---:|---|
 | `potion-base-8M` static embedding model | ~30 MB | `$XDG_DATA_HOME/how/models/potion-base-8M/` |
 | tldr-pages snapshot | ~7 MB | `$XDG_CACHE_HOME/how/` |
+| cheat/cheatsheets snapshot | ~100 KB | `$XDG_CACHE_HOME/how/` |
 
 It then embeds the reference table once and caches a ~10 MB index in
 `$XDG_DATA_HOME/how/index/`. Later queries are local, CPU-only, and completely
@@ -65,7 +66,7 @@ a harmless request. **how** instead retrieves from a curated reference table:
 2. **Static embeddings** from [Model2Vec](https://github.com/MinishLab/model2vec)
    for paraphrase matching (`movie` → video, `folder` → directory).
 3. **A small recipe book** of common tasks, so frequent requests do not depend
-   on whether a tldr page happens to include the exact example.
+   on whether a reference page happens to include the exact example.
 4. **Placeholder filling** for paths, URLs, hosts, ports, sizes, and file
    extensions that appear in the request.
 
@@ -112,8 +113,10 @@ lookup uses `man` and the standard fish, zsh, and bash completion directories;
 nothing is downloaded for this step.
 
 The index is compiled from the [tldr-pages](https://github.com/tldr-pages/tldr)
-snapshot pinned in `internal/manifest/manifest.go`, plus the recipes in
-`internal/recipes/recipes.json`.
+and [cheat/cheatsheets](https://github.com/cheat/cheatsheets) snapshots pinned
+in `internal/manifest/manifest.go`, plus the recipes in
+`internal/recipes/recipes.json`. Commands that appear in more than one sheet
+are indexed once, with tldr taking precedence over cheat.
 
 ## Usage
 
@@ -124,7 +127,7 @@ how --explain <description>       show the matched page and score
 how --json <description>          print machine-readable results
 how --lexical <description>       use BM25 only, without the model
 how --offline <description>       use only cached data
-how --platform osx <description>  search macOS tldr pages
+how --platform osx <description>  search macOS reference pages
 ```
 
 Queries can also come from stdin:
@@ -188,7 +191,7 @@ Environment variables override the file:
 | `HOW_MODEL` | Model name |
 | `HOW_MODEL_DIR` | Custom model directory |
 | `HOW_INDEX` | Custom index file |
-| `HOW_PLATFORM` | tldr platform |
+| `HOW_PLATFORM` | tldr platform (cheat sheets are platform-neutral) |
 | `HOW_RESULTS` | Default number of results |
 | `HOW_OFFLINE` | `true` to disable network access |
 
@@ -213,8 +216,9 @@ containing `model.safetensors`, `tokenizer.json`, and `config.json`.
 
 ```console
 how model --force        # download the model again
-how index --rebuild      # rebuild the tldr index from the pinned snapshot
+how index --rebuild      # rebuild from the pinned snapshots
 how index --tldr DIR     # build from a local tldr checkout instead
+how index --cheat DIR    # build from a local cheat/cheatsheets checkout instead
 how doctor               # show paths, model/index status, and versions
 ```
 
@@ -241,7 +245,7 @@ Relative `XDG_*` values are ignored, as the XDG specification requires.
 - It leaves a `{{placeholder}}` in place when it cannot fill it confidently.
   Placeholders are deliberately obvious and are not valid shell by accident.
 - It is English-first. The embedding model is trained mostly on English, and
-  the tldr pages used are the English ones.
+  the tldr and cheat pages used are the English ones.
 
 Always read a command before running it, especially anything involving
 `sudo`, `rm`, `dd`, `mkfs`, or a remote host.
@@ -266,13 +270,15 @@ go build -o how .
 
 The model/tokenizer tests use recorded token IDs from the real tokenizer in
 `internal/model/testdata/`. The search tests use hand-written reference
-entries, and the tldr parser tests use small synthetic pages.
+entries, and the tldr and cheat parser tests use small synthetic pages.
 
 ## Licenses and attribution
 
 - **how** code: MIT. See [LICENSE](LICENSE).
 - **tldr-pages** data: CC BY 4.0. The compiled index contains descriptions and
   commands derived from tldr-pages. See [NOTICE](NOTICE).
+- **cheat/cheatsheets** data: CC0 1.0. The compiled index contains descriptions
+  and commands derived from cheat/cheatsheets. See [NOTICE](NOTICE).
 - **Model2Vec `potion-base-8M`** and **`potion-retrieval-32M`**: MIT.
 - The tokenizer fixture in `internal/model/testdata/` comes from the
   `potion-base-8M` model.
