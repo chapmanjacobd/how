@@ -87,9 +87,6 @@ func looksLikeSubcommand(sub string) bool {
 }
 
 func lookupMan(ctx context.Context, name string) (*Docs, error) {
-	if manPath(ctx, name) == "" {
-		return nil, ErrNotFound
-	}
 	text, err := renderMan(ctx, name)
 	if err != nil {
 		return nil, err
@@ -99,28 +96,6 @@ func lookupMan(ctx context.Context, name string) (*Docs, error) {
 		return nil, ErrNotFound
 	}
 	return &Docs{Name: name, Options: options}, nil
-}
-
-func manPath(ctx context.Context, name string) string {
-	path, err := exec.LookPath("man")
-	if err != nil {
-		return ""
-	}
-	cmd := exec.CommandContext(ctx, path, "-w", name)
-	cmd.Env = append(os.Environ(), "LC_ALL=C", "LANG=C")
-	out, err := cmd.Output()
-	if err != nil {
-		return ""
-	}
-	lines := strings.Split(strings.TrimSpace(string(out)), "\n")
-	if len(lines) == 0 {
-		return ""
-	}
-	line := strings.TrimSpace(lines[0])
-	if line == "" || !filepath.IsAbs(line) {
-		return ""
-	}
-	return line
 }
 
 func renderMan(ctx context.Context, name string) (string, error) {

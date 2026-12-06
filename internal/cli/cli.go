@@ -430,6 +430,7 @@ func (c *CLI) setup() (*app.App, config.Config, error) {
 	}
 	if c.stderrIsTerminal() {
 		a.Progress = c.newProgress(c.Stderr)
+		a.DocsProgress = c.docsProgress(c.Stderr)
 	}
 	return a, cfg, nil
 }
@@ -460,6 +461,49 @@ func (c *CLI) newProgress(w io.Writer) fetch.Progress {
 			return
 		}
 		c.print(w, "\rhow: downloading %s... %d%%", name, pct)
+	}
+}
+
+const docsProgressWidth = 24
+
+// docsProgress reports local documentation capture without hiding that the
+// first index build can take a while. It is used only when stderr is a
+// terminal, so scripts keep stderr quiet.
+func (c *CLI) docsProgress(w io.Writer) app.DocsProgress {
+	last := -1
+	shown := false
+	return app.DocsProgress{
+		Update: func(done, total int) {
+			if total <= 0 {
+				return
+			}
+			pct := done * 100 / total
+			if pct == last {
+				return
+			}
+			last = pct
+			shown = true
+			filled := docsProgressWidth * done / total
+			if filled > docsProgressWidth {
+				filled = docsProgressWidth
+			}
+			bar := strings.Repeat("=", filled)
+			if filled < docsProgressWidth {
+				bar += ">" + strings.Repeat(" ", docsProgressWidth-filled-1)
+			}
+			c.print(w, "\rhow: reading local docs [%s] %d%%", bar, pct)
+		},
+		Finish: func(captured int) {
+			if shown {
+				c.print(w, "\r%s\r", strings.Repeat(" ", docsProgressWidth+32))
+			}
+			switch {
+			case captured > 0:
+				c.print(w, "how: captured options for %d commands\n", captured)
+			case shown:
+				c.print(w, "how: no local man pages or completions found\n")
+			}
+		},
 	}
 }
 

@@ -19,11 +19,12 @@ func Command(query string, entry index.Entry) (string, bool) {
 	return dockerPS(query, entry.Command)
 }
 
-// Options adds documented boolean flags to a command. It runs after
-// placeholder filling so options already present in a tldr template are
-// recognized and not added twice.
-func Options(ctx context.Context, paths xdg.Paths, query, command string) (string, bool) {
-	return optionAugment(ctx, paths, query, command)
+// Options adds documented boolean flags to a command. It uses the option
+// catalog captured during index building and falls back to local
+// documentation. It runs after placeholder filling so options already present
+// in a tldr template are recognized and not added twice.
+func Options(ctx context.Context, paths xdg.Paths, catalog index.DocsCatalog, query, command string) (string, bool) {
+	return optionAugment(ctx, paths, catalog, query, command)
 }
 
 var (

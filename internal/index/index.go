@@ -18,8 +18,8 @@ import (
 )
 
 const (
-	magic         = "HOWIDX6\n"
-	FormatVersion = 6
+	magic         = "HOWIDX7\n"
+	FormatVersion = 7
 	// MetricCosine is the only similarity metric stored in an index. Vectors
 	// are normalized before quantization, so a dot product with a normalized
 	// query is the cosine similarity.
@@ -53,6 +53,29 @@ type Entry struct {
 	Recipe        bool     `json:"recipe,omitempty"`
 }
 
+// Flag is one documented command-line option. Man page prose is reduced to the
+// cue words its description matched before the option reaches the index.
+type Flag struct {
+	Long       string
+	Short      string
+	TakesValue bool
+	// Cues holds the query words whose meaning this flag's documentation
+	// matched, such as "recursive" for --recursive.
+	Cues []string
+}
+
+// CommandDocs is the option vocabulary for one command or subcommand.
+type CommandDocs struct {
+	Name           string
+	FromCompletion bool
+	Flags          []Flag
+}
+
+// DocsCatalog maps a documentation name, such as "git" or "git-log", to the
+// options found in local man pages and completion files when the index was
+// built.
+type DocsCatalog map[string]CommandDocs
+
 // Index is a compiled reference table.
 type Index struct {
 	Version int
@@ -61,6 +84,9 @@ type Index struct {
 	Dim     int
 	Metric  string
 	Entries []Entry
+	// Docs is the option vocabulary captured from local documentation when the
+	// index was built. Commands missing here fall back to a live lookup.
+	Docs DocsCatalog
 	// Vectors holds Count()*Dim signed 8-bit values. Each vector is scaled by
 	// the matching entry in Scales before use. Vectors are normalized before
 	// quantization, so MetricCosine applies to every index.
@@ -118,14 +144,33 @@ type Embedder interface {
 	EmbedInto(text string, out []float32)
 }
 
+// BuildOption configures optional index content.
+type BuildOption func(*buildOptions)
+
+type buildOptions struct {
+	docs DocsCatalog
+}
+
+// WithDocs stores the local documentation option catalog in the index.
+func WithDocs(catalog DocsCatalog) BuildOption {
+	return func(options *buildOptions) {
+		options.docs = catalog
+	}
+}
+
 // Build embeds entries with m and quantizes the vectors to int8.
-func Build(entries []Entry, m Embedder, source string) (*Index, error) {
+func Build(entries []Entry, m Embedder, source string, opts ...BuildOption) (*Index, error) {
 	if m == nil {
 		return nil, fmt.Errorf("build index: nil model")
 	}
 	dim := m.Dim()
 	if dim <= 0 {
 		return nil, fmt.Errorf("build index: model has dimension %d", dim)
+	}
+
+	var options buildOptions
+	for _, opt := range opts {
+		opt(&options)
 	}
 
 	size, err := indexSize(len(entries), dim)
@@ -139,6 +184,7 @@ func Build(entries []Entry, m Embedder, source string) (*Index, error) {
 		Dim:     dim,
 		Metric:  MetricCosine,
 		Entries: append([]Entry(nil), entries...),
+		Docs:    options.docs,
 		Vectors: make([]int8, 0, size),
 		Scales:  make([]float32, 0, len(entries)),
 	}

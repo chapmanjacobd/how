@@ -128,6 +128,43 @@ func TestSaveLoadRoundTrip(t *testing.T) {
 	}
 }
 
+func TestSaveLoadPreservesDocsCatalog(t *testing.T) {
+	entries := []Entry{{Title: "ls", Description: "list files", Command: "ls -l"}}
+	catalog := DocsCatalog{
+		"ls": {
+			Name: "ls",
+			Flags: []Flag{
+				{Long: "--all", Short: "-a", Cues: []string{"hidden"}},
+				{Long: "--recursive", Short: "-R", Cues: []string{"recursive"}},
+			},
+		},
+	}
+	idx, err := Build(entries, fakeEmbedder{dim: 2}, "test", WithDocs(catalog))
+	if err != nil {
+		t.Fatal(err)
+	}
+	path := filepath.Join(t.TempDir(), "index.idx")
+	if err := idx.Save(path); err != nil {
+		t.Fatalf("Save() error = %v", err)
+	}
+
+	loaded, err := Load(path)
+	if err != nil {
+		t.Fatalf("Load() error = %v", err)
+	}
+	if !reflect.DeepEqual(loaded.Docs, catalog) {
+		t.Errorf("loaded docs = %+v, want %+v", loaded.Docs, catalog)
+	}
+
+	metadata, err := LoadMetadata(path)
+	if err != nil {
+		t.Fatalf("LoadMetadata() error = %v", err)
+	}
+	if !reflect.DeepEqual(metadata.Docs, catalog) {
+		t.Errorf("metadata docs = %+v, want %+v", metadata.Docs, catalog)
+	}
+}
+
 func TestLoadRejectsTruncatedVectorSection(t *testing.T) {
 	entries := []Entry{{Title: "tar", Description: "create an archive", Command: "tar czf out.tar.gz dir"}}
 	idx, err := Build(entries, fakeEmbedder{dim: 2}, "test")

@@ -36,6 +36,16 @@ type App struct {
 	Err      io.Writer
 	Version  string
 	Progress fetch.Progress
+	// DocsProgress reports local documentation capture during index building.
+	// Both callbacks are optional.
+	DocsProgress DocsProgress
+}
+
+// DocsProgress reports index-time documentation capture. Update runs as each
+// command is processed; Finish runs once with the number of commands captured.
+type DocsProgress struct {
+	Update func(done, total int)
+	Finish func(captured int)
 }
 
 // SearchOptions controls one query.
@@ -164,7 +174,14 @@ func (a *App) EnsureIndex(ctx context.Context, m *model.Model, force bool, tldrD
 		return nil, errors.New("no reference entries found")
 	}
 
-	idx, err := index.Build(entries, m, strings.Join(source, "+"))
+	catalogCtx, cancelCatalog := context.WithTimeout(ctx, catalogBuildBudget)
+	catalog := compose.BuildCatalog(catalogCtx, a.Paths, entryCommandsByPriority(entries), a.DocsProgress.Update, a.DocsProgress.Finish)
+	cancelCatalog()
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+
+	idx, err := index.Build(entries, m, strings.Join(source, "+"), index.WithDocs(catalog))
 	if err != nil {
 		return nil, err
 	}
@@ -173,6 +190,28 @@ func (a *App) EnsureIndex(ctx context.Context, m *model.Model, force bool, tldrD
 	}
 	a.pruneCaches(path, tldrDir == "" && cheatDir == "")
 	return idx, nil
+}
+
+// catalogBuildBudget is a safety limit for local documentation capture. It is
+// generous because rendering man pages is the dominant cost of an index build;
+// progress is reported while it runs.
+const catalogBuildBudget = 10 * time.Minute
+
+// entryCommandsByPriority returns command text for every entry, with recipes
+// first so a time-limited catalog build covers the most common requests.
+func entryCommandsByPriority(entries []index.Entry) []string {
+	commands := make([]string, 0, len(entries))
+	for _, entry := range entries {
+		if entry.Recipe {
+			commands = append(commands, entry.Command)
+		}
+	}
+	for _, entry := range entries {
+		if !entry.Recipe {
+			commands = append(commands, entry.Command)
+		}
+	}
+	return commands
 }
 
 func readTldrArchive(path string) (entries []index.Entry, err error) {
@@ -305,7 +344,7 @@ func (a *App) Search(ctx context.Context, opts SearchOptions) ([]search.Result, 
 			command = generated
 			results[i].Generated = true
 		}
-		if generated, ok := compose.Options(ctx, a.Paths, opts.Query, command); ok {
+		if generated, ok := compose.Options(ctx, a.Paths, referenceIndex.Docs, opts.Query, command); ok {
 			command = generated
 			results[i].Generated = true
 		}
@@ -344,6 +383,7 @@ func (a *App) Doctor() string {
 	add("index file:    %s\n", indexFile)
 	if idx, err := index.LoadMetadata(indexFile); err == nil {
 		add("index entries: %d\n", idx.Count())
+		add("index docs:    %d commands\n", len(idx.Docs))
 		add("index source:  %s\n", idx.Source)
 		add("index built:   %s\n", idx.BuiltAt.UTC().Format(time.RFC3339))
 	}

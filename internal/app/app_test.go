@@ -83,6 +83,60 @@ func TestSearchFillsPlaceholdersFromCachedIndex(t *testing.T) {
 	}
 }
 
+func TestSearchUsesDocsCatalogForOptions(t *testing.T) {
+	paths := xdg.Paths{
+		ConfigHome: t.TempDir(),
+		DataHome:   t.TempDir(),
+		CacheHome:  t.TempDir(),
+	}
+	entries := []index.Entry{
+		{
+			Title:       "ls",
+			Description: "list files",
+			Command:     "ls -l",
+			Platform:    "common",
+			Recipe:      true,
+		},
+	}
+	catalog := index.DocsCatalog{
+		"ls": {
+			Name:  "ls",
+			Flags: []index.Flag{{Long: "--all", Short: "-a"}},
+		},
+	}
+	idx, err := index.Build(entries, testEmbedder{}, "test", index.WithDocs(catalog))
+	if err != nil {
+		t.Fatal(err)
+	}
+	modelName := config.Default().Model
+	if err := idx.Save(paths.IndexFile(manifest.IndexName(modelName))); err != nil {
+		t.Fatal(err)
+	}
+
+	a := &App{
+		Paths:  paths,
+		Config: config.Config{Model: modelName},
+		Err:    io.Discard,
+	}
+	results, err := a.Search(context.Background(), SearchOptions{
+		Query:         "list hidden files",
+		Limit:         1,
+		Lexical:       true,
+		Platform:      "linux",
+		Shell:         "bash",
+		DisplayServer: "common",
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got, want := results[0].Entry.Command, "ls --all -l"; got != want {
+		t.Errorf("Search() command = %q, want %q", got, want)
+	}
+	if !results[0].Generated {
+		t.Error("Search() did not mark the documented option as generated")
+	}
+}
+
 type testEmbedder struct{}
 
 func (testEmbedder) Dim() int { return 2 }

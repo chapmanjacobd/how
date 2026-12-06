@@ -368,6 +368,21 @@ func TestInvocationClassifiers(t *testing.T) {
 	}
 }
 
+func TestDocsProgressReportsBarAndSummary(t *testing.T) {
+	c := &CLI{}
+	var out bytes.Buffer
+	progress := c.docsProgress(&out)
+	progress.Update(1, 2)
+	progress.Finish(2)
+	got := out.String()
+	if !strings.Contains(got, "reading local docs") {
+		t.Errorf("docsProgress output = %q, want a progress line", got)
+	}
+	if !strings.Contains(got, "captured options for 2 commands") {
+		t.Errorf("docsProgress output = %q, want a summary", got)
+	}
+}
+
 type testEmbedder struct{}
 
 func (testEmbedder) Dim() int { return 2 }

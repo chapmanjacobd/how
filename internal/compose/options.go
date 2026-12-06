@@ -2,10 +2,15 @@ package compose
 
 import (
 	"context"
+	"os/exec"
 	"regexp"
+	"runtime"
+	"sort"
 	"strings"
+	"sync"
 
 	"github.com/chapmanjacobd/how/internal/docs"
+	"github.com/chapmanjacobd/how/internal/index"
 	"github.com/chapmanjacobd/how/internal/xdg"
 )
 
@@ -17,7 +22,7 @@ type optionTarget struct {
 	descriptions bool
 }
 
-func optionAugment(ctx context.Context, paths xdg.Paths, query, command string) (string, bool) {
+func optionAugment(ctx context.Context, paths xdg.Paths, catalog index.DocsCatalog, query, command string) (string, bool) {
 	targets := optionTargets(query)
 	if len(targets) == 0 {
 		return "", false
@@ -27,8 +32,8 @@ func optionAugment(ctx context.Context, paths xdg.Paths, query, command string) 
 		return "", false
 	}
 
-	doc, err := docs.Lookup(ctx, paths, path.base, path.sub)
-	if err != nil || doc == nil {
+	doc, ok := lookupDocs(ctx, paths, catalog, path.base, path.sub)
+	if !ok {
 		return "", false
 	}
 	insertAt := path.baseEnd
@@ -41,22 +46,193 @@ func optionAugment(ctx context.Context, paths xdg.Paths, query, command string) 
 	return applyOptions(command, insertAt, targets, doc)
 }
 
-func applyOptions(command string, insertAt int, targets []optionTarget, doc *docs.Docs) (string, bool) {
-	if doc == nil || insertAt < 0 || insertAt > len(command) {
+// lookupDocs prefers the catalog captured during index building and falls back
+// to rendering local documentation for commands the catalog does not cover.
+func lookupDocs(ctx context.Context, paths xdg.Paths, catalog index.DocsCatalog, base, sub string) (index.CommandDocs, bool) {
+	return lookupDocsWith(ctx, paths, catalog, base, sub, docs.Lookup)
+}
+
+func lookupDocsWith(ctx context.Context, paths xdg.Paths, catalog index.DocsCatalog, base, sub string, lookup func(context.Context, xdg.Paths, string, string) (*docs.Docs, error)) (index.CommandDocs, bool) {
+	if catalog != nil {
+		if sub != "" {
+			if doc, ok := catalog[base+"-"+sub]; ok && len(doc.Flags) > 0 {
+				return doc, true
+			}
+		}
+		if doc, ok := catalog[base]; ok && len(doc.Flags) > 0 {
+			return doc, true
+		}
+	}
+	doc, err := lookup(ctx, paths, base, sub)
+	if err != nil || doc == nil || len(doc.Options) == 0 {
+		return index.CommandDocs{}, false
+	}
+	return commandDocs(doc), true
+}
+
+// BuildCatalog captures the documented options for the command families used
+// by commands. It is best-effort: commands without local man pages or
+// completion files are omitted. Rendering man pages is the dominant cost of an
+// index build, so lookups run in parallel and report progress.
+func BuildCatalog(ctx context.Context, paths xdg.Paths, commands []string, update func(done, total int), finish func(captured int)) index.DocsCatalog {
+	if ctx == nil {
+		ctx = context.Background()
+	}
+	return buildCatalog(ctx, paths, commands, docs.Lookup, update, finish)
+}
+
+func buildCatalog(ctx context.Context, paths xdg.Paths, commands []string, lookup func(context.Context, xdg.Paths, string, string) (*docs.Docs, error), update func(done, total int), finish func(captured int)) index.DocsCatalog {
+	type ref struct {
+		base string
+		sub  string
+	}
+	seen := make(map[string]bool)
+	refs := make([]ref, 0, len(commands))
+	for _, command := range commands {
+		path := parseCommandPath(command)
+		if !plausibleBase(path.base) {
+			continue
+		}
+		key := path.base + "\x00" + path.sub
+		if seen[key] {
+			continue
+		}
+		seen[key] = true
+		refs = append(refs, ref{base: path.base, sub: path.sub})
+	}
+	if len(refs) == 0 {
+		return nil
+	}
+
+	workers := runtime.GOMAXPROCS(0)
+	if workers > 16 {
+		workers = 16
+	}
+	if workers < 1 {
+		workers = 1
+	}
+	catalog := make(index.DocsCatalog)
+	var mu sync.Mutex
+	var reportMu sync.Mutex
+	done := 0
+	total := len(refs)
+	report := func() {
+		reportMu.Lock()
+		done++
+		if update != nil {
+			update(done, total)
+		}
+		reportMu.Unlock()
+	}
+	var wg sync.WaitGroup
+	work := make(chan ref)
+	for i := 0; i < workers; i++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			for item := range work {
+				if ctx.Err() != nil {
+					return
+				}
+				doc, err := lookup(ctx, paths, item.base, item.sub)
+				if err == nil && doc != nil && len(doc.Options) > 0 {
+					converted := commandDocs(doc)
+					mu.Lock()
+					if _, exists := catalog[converted.Name]; !exists {
+						catalog[converted.Name] = converted
+					}
+					mu.Unlock()
+				}
+				report()
+			}
+		}()
+	}
+send:
+	for _, item := range refs {
+		select {
+		case work <- item:
+		case <-ctx.Done():
+			break send
+		}
+	}
+	close(work)
+	wg.Wait()
+	if finish != nil {
+		finish(len(catalog))
+	}
+	if len(catalog) == 0 {
+		return nil
+	}
+	return catalog
+}
+
+// commandDocs converts a parsed man page or completion file into the compact
+// form stored in the index. Description text is replaced by the cue words it
+// matched so that man page prose does not inflate the index.
+func commandDocs(doc *docs.Docs) index.CommandDocs {
+	flags := make([]index.Flag, 0, len(doc.Options))
+	for _, option := range doc.Options {
+		flag := index.Flag{
+			Long:       option.Long,
+			Short:      option.Short,
+			TakesValue: option.TakesValue,
+		}
+		if !option.TakesValue && option.Description != "" {
+			for _, word := range descriptionCueWords {
+				if descriptionMatches(option.Description, word) {
+					flag.Cues = append(flag.Cues, word)
+				}
+			}
+		}
+		flags = append(flags, flag)
+	}
+	return index.CommandDocs{
+		Name:           doc.Name,
+		FromCompletion: doc.FromCompletion,
+		Flags:          flags,
+	}
+}
+
+func flagDescriptionMatches(flag index.Flag, word string) bool {
+	word = strings.ToLower(strings.Trim(word, "-"))
+	for _, cue := range flag.Cues {
+		if cue == word {
+			return true
+		}
+	}
+	return false
+}
+
+func plausibleBase(name string) bool {
+	if name == "" || strings.HasPrefix(name, "-") || strings.ContainsAny(name, `/\{}`) {
+		return false
+	}
+	for _, r := range name {
+		if (r < 'a' || r > 'z') && (r < 'A' || r > 'Z') && (r < '0' || r > '9') &&
+			r != '-' && r != '_' && r != '.' && r != '+' {
+			return false
+		}
+	}
+	_, err := exec.LookPath(name)
+	return err == nil
+}
+
+func applyOptions(command string, insertAt int, targets []optionTarget, doc index.CommandDocs) (string, bool) {
+	if len(doc.Flags) == 0 || insertAt < 0 || insertAt > len(command) {
 		return "", false
 	}
 
-	var picked []docs.Option
+	var picked []index.Flag
 	for _, target := range targets {
 		if len(picked) >= 2 {
 			break
 		}
-		best := docs.Option{}
+		best := index.Flag{}
 		bestScore := 0
 		useDescriptions := target.descriptions
 		if useDescriptions {
 			for _, word := range target.words {
-				if optionNameExists(doc.Options, word) {
+				if optionNameExists(doc.Flags, word) {
 					// If the documentation has an exact flag for this word,
 					// do not fall back to another flag whose description
 					// merely mentions it (for example --debug mentioning
@@ -66,7 +242,7 @@ func applyOptions(command string, insertAt int, targets []optionTarget, doc *doc
 				}
 			}
 		}
-		for _, option := range doc.Options {
+		for _, option := range doc.Flags {
 			if option.TakesValue || flagPresent(command, option) || optionPicked(picked, option) {
 				continue
 			}
@@ -75,7 +251,7 @@ func applyOptions(command string, insertAt int, targets []optionTarget, doc *doc
 				if flagNameMatches(option, word) {
 					score += 4
 				}
-				if useDescriptions && descriptionMatches(option.Description, word) {
+				if useDescriptions && flagDescriptionMatches(option, word) {
 					score++
 				}
 			}
@@ -107,14 +283,14 @@ func applyOptions(command string, insertAt int, targets []optionTarget, doc *doc
 	return command[:insertAt] + insertion + command[insertAt:], true
 }
 
-func flagNameMatches(option docs.Option, word string) bool {
+func flagNameMatches(option index.Flag, word string) bool {
 	word = strings.Trim(word, "-")
 	long := strings.TrimPrefix(option.Long, "--")
 	short := strings.TrimPrefix(option.Short, "-")
 	return word == long || word == short
 }
 
-func optionNameExists(options []docs.Option, word string) bool {
+func optionNameExists(options []index.Flag, word string) bool {
 	for _, option := range options {
 		if flagNameMatches(option, word) {
 			return true
@@ -145,7 +321,7 @@ func isInflection(suffix string) bool {
 	return false
 }
 
-func flagPresent(command string, option docs.Option) bool {
+func flagPresent(command string, option index.Flag) bool {
 	for _, token := range scanTokens(firstSegment(command)) {
 		if option.Long != "" && (token.text == option.Long || strings.HasPrefix(token.text, option.Long+"=")) {
 			return true
@@ -165,7 +341,7 @@ func flagPresent(command string, option docs.Option) bool {
 	return false
 }
 
-func optionPicked(picked []docs.Option, option docs.Option) bool {
+func optionPicked(picked []index.Flag, option index.Flag) bool {
 	for _, current := range picked {
 		if current.Long != "" && current.Long == option.Long {
 			return true
@@ -293,6 +469,32 @@ var optionPhrases = []struct {
 	{"including stopped", []string{"all"}},
 	{"show all", []string{"all"}},
 }
+
+// descriptionCueWords is the fixed vocabulary whose meaning the index
+// precomputes against each option description. Only these words ever consult
+// documentation prose; modifiers after "with" match flag names directly.
+var descriptionCueWords = func() []string {
+	seen := make(map[string]bool)
+	var words []string
+	add := func(targets []string) {
+		for _, target := range targets {
+			target = strings.ToLower(strings.Trim(target, "-"))
+			if target == "" || seen[target] {
+				continue
+			}
+			seen[target] = true
+			words = append(words, target)
+		}
+	}
+	for _, cue := range optionCues {
+		add(cue.targets)
+	}
+	for _, phrase := range optionPhrases {
+		add(phrase.targets)
+	}
+	sort.Strings(words)
+	return words
+}()
 
 var optionStopWords = map[string]bool{
 	"with": true, "including": true, "and": true, "using": true,

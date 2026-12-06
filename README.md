@@ -50,8 +50,10 @@ The first query downloads three pinned assets and verifies their checksums:
 | tldr-pages snapshot | ~7 MB | `$XDG_CACHE_HOME/how/` |
 | cheat/cheatsheets snapshot | ~100 KB | `$XDG_CACHE_HOME/how/` |
 
-It then embeds the reference entries once and caches a ~10 MB index in
-`$XDG_DATA_HOME/how/index/`. After setup, queries are local and CPU-only.
+It then embeds the reference entries and captures options from local man pages
+and completion files, caching a ~10 MB index in `$XDG_DATA_HOME/how/index/`.
+The man page pass can take a minute or more; on a terminal it shows a progress
+bar. After setup, queries are local and CPU-only.
 
 ```console
 $ how "convert png to jpg"      # downloads and indexes on first use
@@ -117,8 +119,8 @@ known fields, but it cannot invent a new command or flag.
 
 ### Local man pages and completions
 
-For modifiers that are ordinary boolean options, `how` also reads the local
-man page and shell completion files for the matched command:
+For modifiers that are ordinary boolean options, `how` uses the local man page
+and shell completion files for the matched command:
 
 ```console
 $ how "remove files recursively"
@@ -135,8 +137,12 @@ Only options found in local documentation are eligible. Options that require
 a value are skipped. A flag already present in the command is not added
 twice. If no local documentation exists, the table entry is unchanged.
 
-The lookup uses `man` and the standard bash, zsh, and fish completion
-directories. It downloads nothing.
+The index captures this option vocabulary while it is built. Recipes are
+processed first, and a progress bar reports the work on a terminal. Commands
+the catalog does not cover are still looked up from `man` and the standard
+bash, zsh, and fish completion directories at query time, so they behave as
+before. After installing or updating man pages, run `how index --rebuild` to
+refresh the captured options. The lookup downloads nothing.
 
 The index is compiled from the [tldr-pages](https://github.com/tldr-pages/tldr)
 and [cheat/cheatsheets](https://github.com/cheat/cheatsheets) snapshots
@@ -420,7 +426,7 @@ Absolute `XDG_*` variables still override those defaults on every platform.
 
 - It does not execute commands. It prints them; you review and run them.
 - It does not invent a command family. Composition is limited to whitelisted
-  grammars over columns, plus boolean flags found in the local man page or
+  grammars over columns, plus boolean flags captured from local man pages or
   completion files for the matched command.
 - It does not add options that require a value, and it does not add a flag that
   is already present in the command.
