@@ -100,7 +100,7 @@ func isInitInvocation(args []string) bool {
 		return false
 	}
 	switch strings.ToLower(args[0]) {
-	case "", "auto", "sh", "zsh", "bash", "fish":
+	case "", "auto", "sh", "zsh", "bash", "fish", "powershell", "pwsh", "ps1", "cmd":
 		return true
 	default:
 		return false
@@ -251,7 +251,7 @@ func (c *CLI) runQuery(ctx context.Context, args []string) int {
 	fs.BoolVar(&explain, "explain", false, "show the matched entry and score")
 	fs.BoolVar(&lexical, "lexical", false, "rank with BM25 only")
 	fs.StringVar(&platform, "platform", "", "tldr platform: auto, common, linux, osx, windows, android, freebsd, netbsd, openbsd, sunos")
-	fs.StringVar(&shellName, "shell", "", "shell family: auto, common, posix, bash, zsh, fish")
+	fs.StringVar(&shellName, "shell", "", "shell family: auto, common, posix, bash, zsh, fish, powershell, cmd")
 	fs.StringVar(&displayServer, "display-server", "", "display server: auto, common, x11, wayland")
 	if err := fs.Parse(args); err != nil {
 		return 2
@@ -423,10 +423,10 @@ Usage:
   how --explain <description>          show the matched entry and score
   how --lexical <description>          rank with BM25 only
   how --platform NAME <description>    search a specific tldr platform
-  how --shell NAME <description>       search a shell family (auto, common, posix, bash, zsh, fish)
+  how --shell NAME <description>       search a shell family (auto, common, posix, bash, zsh, fish, powershell, cmd)
   how --display-server NAME <description>
                                        search a display server (auto, common, x11, wayland)
-  how init [zsh|bash|fish]             print shell integration
+  how init [zsh|bash|fish|powershell]  print shell integration
   how model [--force] [--list]         download or inspect the embedding model
   how index [--rebuild] [--tldr DIR] [--cheat DIR]
                                        build the command index

@@ -13,20 +13,31 @@ func TestScriptContainsBinding(t *testing.T) {
 		{"zsh", "bindkey '^G' _how_widget"},
 		{"bash", `bind -x '"\C-g": _how_widget'`},
 		{"fish", `bind \cg _how_widget`},
+		{"powershell", "Set-PSReadLineKeyHandler -Chord 'Ctrl+g'"},
+		{"pwsh", "Set-PSReadLineKeyHandler -Chord 'Ctrl+g'"},
+		{"ps1", "Set-PSReadLineKeyHandler -Chord 'Ctrl+g'"},
 	}
 	for _, tt := range tests {
-		script, err := Script(tt.shell)
-		if err != nil {
-			t.Fatalf("Script(%q) error = %v", tt.shell, err)
-		}
-		if !strings.Contains(script, tt.want) {
-			t.Errorf("Script(%q) does not contain %q", tt.shell, tt.want)
-		}
+		t.Run(tt.shell, func(t *testing.T) {
+			script, err := Script(tt.shell)
+			if err != nil {
+				t.Fatalf("Script(%q) error = %v", tt.shell, err)
+			}
+			if !strings.Contains(script, tt.want) {
+				t.Errorf("Script(%q) does not contain %q", tt.shell, tt.want)
+			}
+		})
 	}
 }
 
 func TestScriptRejectsUnknownShell(t *testing.T) {
 	if _, err := Script("tcsh"); err == nil {
 		t.Fatal("Script(tcsh) error = nil, want error")
+	}
+}
+
+func TestScriptRejectsCmdWithoutWidget(t *testing.T) {
+	if _, err := Script("cmd"); err == nil {
+		t.Fatal("Script(cmd) error = nil, want error")
 	}
 }
