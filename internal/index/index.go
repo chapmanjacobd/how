@@ -40,9 +40,9 @@ type Entry struct {
 	Command     string `json:"command"`
 	Platform    string `json:"platform"`
 	// Shell restricts an entry to one or more shell families, such as
-	// "bash", "zsh", "fish", "nushell", "powershell", "cmd", "posix", or a
-	// comma-separated combination. Empty and "common" mean the command is
-	// shell-independent.
+	// "bash", "zsh", "fish", "nushell", "elvish", "xonsh", "murex",
+	// "powershell", "cmd", "posix", or a comma-separated combination. Empty
+	// and "common" mean the command is shell-independent.
 	Shell string `json:"shell,omitempty"`
 	// DisplayServer restricts an entry to X11, Wayland, Windows, macOS, or a
 	// comma-separated combination. Empty and "common" mean the command works

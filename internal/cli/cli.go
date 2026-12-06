@@ -301,7 +301,7 @@ func (c *CLI) runQuery(ctx context.Context, args []string) int {
 	fs.BoolVar(&explain, "explain", false, "show the matched entry and score")
 	fs.BoolVar(&lexical, "lexical", false, "rank with BM25 only")
 	fs.StringVar(&platform, "platform", "", "tldr platform: auto, common, linux, osx, windows, android, freebsd, netbsd, openbsd, sunos")
-	fs.StringVar(&shellName, "shell", "", "shell family: auto, common, posix, bash, zsh, fish, nushell, powershell, cmd")
+	fs.StringVar(&shellName, "shell", "", "shell family: auto, common, posix, bash, zsh, fish, nushell, elvish, xonsh, murex, powershell, cmd")
 	fs.StringVar(&displayServer, "display-server", "", "display environment: auto, common, x11, wayland, windows, macos")
 	if err := fs.Parse(args); err != nil {
 		return 2
@@ -473,7 +473,7 @@ Usage:
   how --explain <description>          show the matched entry and score
   how --lexical <description>          rank with BM25 only
   how --platform NAME <description>    search a specific tldr platform
-  how --shell NAME <description>       search a shell family (auto, common, posix, bash, zsh, fish, nushell, powershell, cmd)
+  how --shell NAME <description>       search a shell family (auto, common, posix, bash, zsh, fish, nushell, elvish, xonsh, murex, powershell, cmd)
   how --display-server NAME <description>
                                        search a display environment (auto, common, x11, wayland, windows, macos)
   how init [zsh|bash|fish|powershell] [--pick]

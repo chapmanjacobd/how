@@ -1159,6 +1159,142 @@ func TestOSXRecipeTricksRank(t *testing.T) {
 	}
 }
 
+func TestElvishRecipeTricksRank(t *testing.T) {
+	entries, err := Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := search.New(&index.Index{Entries: entries}, nil, "linux", "elvish")
+
+	tests := []struct {
+		query string
+		want  string
+	}{
+		{"create a variable in elvish", "var name = 'value'"},
+		{"reload the elvish configuration", "source ~/.config/elvish/rc.elv"},
+		{"add a directory to path in elvish", "set paths = [$@paths ~/bin]"},
+		{"sort a list in reverse order in elvish", "order &reverse"},
+		{"split a string on a delimiter in elvish", "str:split"},
+		{"join a list into a string in elvish", "str:join"},
+		{"remove consecutive duplicates from a list in elvish", "compact"},
+		{"read all input into a single string in elvish", "slurp"},
+		{"parse json in elvish", "from-json"},
+		{"convert a path to an absolute path in elvish", "path:abs"},
+		{"create a temporary directory in elvish", "path:temp-dir"},
+		{"generate a random integer in elvish", "randint"},
+		{"catch an error in elvish", "try {"},
+		{"bind a key in elvish insert mode", "edit:insert:binding"},
+		{"measure how long a command takes in elvish", "benchmark {"},
+		{"show the current directory in elvish", "put $pwd"},
+		{"check whether a path is a directory in elvish", "path:is-dir"},
+		{"find regular expression matches in elvish", "re:find"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.query, func(t *testing.T) {
+			results := s.Search(tt.query, 1)
+			if len(results) == 0 {
+				t.Fatalf("Search(%q) returned no results", tt.query)
+			}
+			if got := results[0].Entry.Command; !strings.Contains(got, tt.want) {
+				t.Errorf("Search(%q) top = %q, want it to contain %q", tt.query, got, tt.want)
+			}
+		})
+	}
+}
+
+func TestXonshRecipeTricksRank(t *testing.T) {
+	entries, err := Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := search.New(&index.Index{Entries: entries}, nil, "linux", "xonsh")
+
+	tests := []struct {
+		query string
+		want  string
+	}{
+		{"run a xonsh command from another shell", "xonsh -c"},
+		{"set a variable in xonsh", "$NAME = 'value'"},
+		{"delete a variable in xonsh", "del $NAME"},
+		{"prepend a directory to path in xonsh", "$PATH.insert"},
+		{"create an alias in xonsh", "aliases['ll']"},
+		{"capture command output as a string in xonsh", "output = $("},
+		{"run a subprocess explicitly in xonsh", "$[ls -l]"},
+		{"insert a python value into a command in xonsh", "echo @(name)"},
+		{"glob files with a glob literal in xonsh", "g`*.py`"},
+		{"create a directory with pathlib in xonsh", "mkdir"},
+		{"parse json from a command in xonsh", "json.loads"},
+		{"fetch and parse json in xonsh", "$(@json"},
+		{"parse yaml in xonsh", "$(@yaml"},
+		{"reload the xonsh configuration", "source ~/.xonshrc"},
+		{"show how xonsh parses a command", "showcmd"},
+		{"replace xonsh with another process", "xexec"},
+		{"check whether a path exists in xonsh", ".exists()"},
+		{"return command output as a list of lines in xonsh", "$XONSH_SUBPROC_OUTPUT_FORMAT"},
+		{"set a custom prompt in xonsh", "$PROMPT"},
+		{"show command history in xonsh", "history show"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.query, func(t *testing.T) {
+			results := s.Search(tt.query, 1)
+			if len(results) == 0 {
+				t.Fatalf("Search(%q) returned no results", tt.query)
+			}
+			if got := results[0].Entry.Command; !strings.Contains(got, tt.want) {
+				t.Errorf("Search(%q) top = %q, want it to contain %q", tt.query, got, tt.want)
+			}
+		})
+	}
+}
+
+func TestMurexRecipeTricksRank(t *testing.T) {
+	entries, err := Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := search.New(&index.Index{Entries: entries}, nil, "linux", "murex")
+
+	tests := []struct {
+		query string
+		want  string
+	}{
+		{"run a murex command from another shell", "murex -c"},
+		{"create a variable in murex", "$foo = \"bar\""},
+		{"create a global variable in murex", "$GLOBAL.foo"},
+		{"set an environment variable in murex", "$ENV.foo"},
+		{"create an array in murex", "%[a b c]"},
+		{"create an object in murex", "%{ key: value }"},
+		{"loop over an array in murex", "foreach"},
+		{"loop over a map in murex", "formap"},
+		{"use a switch statement in murex", "switch $foo"},
+		{"stop a pipeline on the first error in murex", "trypipe"},
+		{"find files by glob in murex", "g *.txt"},
+		{"find files by regular expression in murex", "rx '"},
+		{"list symbolic links in murex", "f +s"},
+		{"format data as json in murex", "format json"},
+		{"read a nested field from structured data in murex", "[[.path.to.element]]"},
+		{"reverse a list in murex", "mtac"},
+		{"join a list into a string in murex", "mjoin"},
+		{"filter list items by regular expression in murex", "regexp 'm/"},
+		{"define a function with arguments in murex", "function greet (name: str)"},
+		{"reload the murex configuration", "source ~/.murex_profile"},
+		{"show the number of cpu cores in murex", "cpucount"},
+		{"escape a url in murex", "escurl"},
+		{"show pipe telemetry in murex", "pt"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.query, func(t *testing.T) {
+			results := s.Search(tt.query, 1)
+			if len(results) == 0 {
+				t.Fatalf("Search(%q) returned no results", tt.query)
+			}
+			if got := results[0].Entry.Command; !strings.Contains(got, tt.want) {
+				t.Errorf("Search(%q) top = %q, want it to contain %q", tt.query, got, tt.want)
+			}
+		})
+	}
+}
+
 func TestFingerprintIsStable(t *testing.T) {
 	first := Fingerprint()
 	if len(first) != 16 {

@@ -79,10 +79,10 @@ a harmless request. **how** instead retrieves from a curated reference table:
    on whether a reference page includes the exact example. Recipes that use a
    particular shell's syntax carry that shell family tag: bash loops are hidden
    in fish, and fish builtins are hidden in bash. PowerShell cmdlets and cmd
-   builtins have the same tags. Recipes that only run on Unix-like systems
-   carry a Unix platform tag. Recipes that need a particular desktop
-   environment carry an X11, Wayland, Windows, or macOS tag, so desktop
-   commands match your session.
+   builtins have the same tags, as do elvish, xonsh, and Murex recipes. Recipes
+   that only run on Unix-like systems carry a Unix platform tag. Recipes that
+   need a particular desktop environment carry an X11, Wayland, Windows, or
+   macOS tag, so desktop commands match your session.
 4. Placeholder filling for URLs, hosts, ports, sizes, and file extensions
    that appear in the request. Paths, sources, and destinations are always left
    as `{{placeholders}}` for you to fill in.
@@ -126,7 +126,7 @@ git log --graph --oneline ...
 Only options found in local documentation are eligible. Options that require a
 value are skipped. A flag already present in the command is not added twice. If
 no local documentation exists, the table entry is unchanged. The lookup uses
-`man` and the standard fish, zsh, and bash completion directories. It downloads
+`man` and the standard bash, zsh, and fish completion directories. It downloads
 nothing.
 
 The index is compiled from the [tldr-pages](https://github.com/tldr-pages/tldr)
@@ -168,12 +168,14 @@ ss -tulpn
 The active shell comes from `$SHELL` when it is set. On Windows, where `$SHELL`
 is usually unset, **how** checks the parent process first, then `PSModulePath`
 and `ComSpec`. This distinguishes PowerShell from cmd even though
-`PSModulePath` is defined system-wide. Recipes that need a specific shell family
-are filtered out: `fish_add_path` is hidden in bash, bash loops are hidden in
-fish, and PowerShell cmdlets are hidden in both. Use `--shell common`
+`PSModulePath` is defined system-wide. The executable name in `$SHELL` also
+selects elvish, xonsh, and Murex recipes. Recipes that need a specific shell
+family are filtered out: `fish_add_path` is hidden in bash, bash loops are
+hidden in fish, and PowerShell cmdlets are hidden in both. Use `--shell common`
 to keep only shell-independent recipes, or `--shell bash`, `--shell zsh`,
-`--shell fish`, `--shell nushell`, `--shell powershell`, `--shell cmd`, or
-`--shell posix` to inspect another family.
+`--shell fish`, `--shell nushell`, `--shell elvish`, `--shell xonsh`,
+`--shell murex`, `--shell powershell`, `--shell cmd`, or `--shell posix` to
+inspect another family.
 
 Recipes that only run on Unix-like systems are tagged `unix` or `linux`, so a
 Windows session does not suggest `find`, `systemctl`, or POSIX-only pipelines.
@@ -193,11 +195,11 @@ and `--display-server macos` to inspect another environment.
 ### Shell integration
 
 ```console
-# zsh
-eval "$(how init zsh)"
-
 # bash
 eval "$(how init bash)"
+
+# zsh
+eval "$(how init zsh)"
 
 # fish
 how init fish | source
@@ -210,11 +212,11 @@ Add `--pick` to choose from the top results with
 [fzf](https://github.com/junegunn/fzf) instead of inserting the best match:
 
 ```console
-# zsh
-eval "$(how init zsh --pick)"
-
 # bash
 eval "$(how init bash --pick)"
+
+# zsh
+eval "$(how init zsh --pick)"
 
 # fish
 how init fish --pick | source
@@ -228,9 +230,19 @@ integration still works without it.
 
 For a permanent installation, put the same command in your shell startup file:
 
+```bash
+# ~/.bashrc
+eval "$(how init bash)"
+```
+
 ```zsh
 # ~/.zshrc
 eval "$(how init zsh)"
+```
+
+```fish
+# ~/.config/fish/config.fish
+how init fish | source
 ```
 
 ```powershell
@@ -272,11 +284,11 @@ zle -N _how_pick; bindkey '^G' _how_pick
 ### Completions
 
 ```console
-# zsh
-eval "$(how completions zsh)"
-
 # bash
 eval "$(how completions bash)"
+
+# zsh
+eval "$(how completions zsh)"
 
 # fish
 how completions fish | source

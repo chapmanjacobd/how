@@ -87,6 +87,12 @@ func normalizeShell(name string) string {
 		return "common"
 	case "nu", "nushell":
 		return "nushell"
+	case "elvish":
+		return "elvish"
+	case "xonsh":
+		return "xonsh"
+	case "murex":
+		return "murex"
 	case "pwsh", "powershell", "ps1":
 		return "powershell"
 	case "cmd.exe":

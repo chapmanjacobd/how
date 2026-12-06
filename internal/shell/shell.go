@@ -28,6 +28,7 @@ func Detect() string {
 func DetectFamily() string {
 	family := detect(runtime.GOOS, os.Getenv("SHELL"), parentShellName(), os.Getenv("PSModulePath"), os.Getenv("ComSpec"))
 	if family == "zsh" || family == "bash" || family == "fish" || family == "nushell" ||
+		family == "elvish" || family == "xonsh" || family == "murex" ||
 		family == "powershell" || family == "cmd" {
 		return family
 	}
@@ -69,6 +70,12 @@ func canonical(name string) string {
 		return "fish"
 	case "nu", "nushell":
 		return "nushell"
+	case "elvish":
+		return "elvish"
+	case "xonsh":
+		return "xonsh"
+	case "murex":
+		return "murex"
 	case "pwsh", "powershell", "ps1":
 		return "powershell"
 	case "cmd":
