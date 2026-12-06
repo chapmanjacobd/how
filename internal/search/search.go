@@ -110,6 +110,9 @@ func (s *Searcher) Search(query string, limit int) []Result {
 	}
 	intent := intentText(query)
 	terms := queryTerms(intent)
+	if len(terms) == 0 {
+		return nil
+	}
 	queryTokens := make(map[string]bool)
 	for _, term := range tokenize(intent) {
 		queryTokens[term] = true
@@ -175,6 +178,11 @@ func (s *Searcher) Search(query string, limit int) []Result {
 		semNorm := 0.0
 		if useSemantic {
 			semNorm = clamp((c.semantic-0.30)/0.50, 0, 1)
+		}
+		if lexNorm == 0 && semNorm == 0 {
+			// Boosts alone must not turn an unrelated entry into a result.
+			// Otherwise unknown queries return the first recipe in the table.
+			continue
 		}
 
 		description := view.description
@@ -254,6 +262,9 @@ func (s *Searcher) Search(query string, limit int) []Result {
 			// "convert json to yaml" and "convert yaml to json" share the same
 			// words. Prefer the entry whose description names the direction.
 			score += 0.20
+		}
+		if !hasRelevance(lexNorm, score) {
+			continue
 		}
 		scored = append(scored, scoredEntry{
 			entryIx:  c.entryIx,
@@ -404,6 +415,15 @@ var synonyms = map[string][]string{
 	"greater":    {"larger"},
 	"log":        {"logs"},
 	"logs":       {"log"},
+}
+
+// semanticOnlyMinScore keeps weak semantic neighbours from turning an unknown
+// query into a confident-looking command. Lexical matches are trusted at any
+// score because they share an actual query term with the entry.
+const semanticOnlyMinScore = 0.30
+
+func hasRelevance(lexical, score float64) bool {
+	return lexical > 0 || score >= semanticOnlyMinScore
 }
 
 func clamp(v, lo, hi float64) float64 {

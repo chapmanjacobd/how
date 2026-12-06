@@ -169,3 +169,43 @@ func TestSearchEmptyQuery(t *testing.T) {
 		t.Errorf("Search(empty) = %v, want none", results)
 	}
 }
+
+func TestHasRelevanceRequiresLexicalEvidenceOrAScoreFloor(t *testing.T) {
+	tests := []struct {
+		name    string
+		lexical float64
+		score   float64
+		want    bool
+	}{
+		{"no evidence", 0, 0, false},
+		{"weak semantic score", 0, semanticOnlyMinScore - 0.01, false},
+		{"semantic score at floor", 0, semanticOnlyMinScore, true},
+		{"lexical evidence", 0.01, 0, true},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := hasRelevance(tt.lexical, tt.score); got != tt.want {
+				t.Errorf("hasRelevance(%v, %v) = %v, want %v", tt.lexical, tt.score, got, tt.want)
+			}
+		})
+	}
+}
+
+func TestSearchRejectsQueriesWithoutEvidence(t *testing.T) {
+	s := newTestSearcher()
+	tests := []string{
+		"xyzzy",
+		"the",
+		"123",
+		"/tmp/foo",
+		"tell me a joke",
+		"!!!",
+	}
+	for _, query := range tests {
+		t.Run(query, func(t *testing.T) {
+			if results := s.Search(query, 5); len(results) != 0 {
+				t.Errorf("Search(%q) = %+v, want no results", query, results)
+			}
+		})
+	}
+}

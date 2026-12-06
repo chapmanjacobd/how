@@ -97,8 +97,9 @@ var stopWords = map[string]bool{
 	"a": true, "an": true, "and": true, "are": true, "as": true, "at": true,
 	"be": true, "by": true, "can": true, "do": true, "for": true, "from": true,
 	"how": true, "i": true, "in": true, "into": true, "is": true, "it": true,
-	"me": true, "my": true, "of": true, "on": true, "or": true, "that": true,
-	"the": true, "this": true, "to": true, "using": true, "want": true,
+	"me": true, "my": true, "of": true, "on": true, "or": true, "please": true,
+	"that": true, "tell": true, "the": true, "this": true, "to": true,
+	"using": true, "want": true, "what": true, "where": true, "why": true,
 	"with": true, "you": true,
 }
 
