@@ -1,0 +1,5 @@
+/how
+/dist/
+*.test
+*.out
+.DS_Store

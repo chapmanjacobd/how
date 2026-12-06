@@ -1,0 +1,110 @@
+package config
+
+import (
+	"os"
+	"path/filepath"
+	"runtime"
+	"testing"
+)
+
+func TestLoadMissingFileUsesDefaults(t *testing.T) {
+	cfg, err := Load(filepath.Join(t.TempDir(), "missing.toml"))
+	if err != nil {
+		t.Fatalf("Load() error = %v", err)
+	}
+	if cfg.Model != "potion-base-8M" {
+		t.Errorf("Model = %q", cfg.Model)
+	}
+	if cfg.Platform != "auto" {
+		t.Errorf("Platform = %q", cfg.Platform)
+	}
+	if cfg.Results != 1 {
+		t.Errorf("Results = %d", cfg.Results)
+	}
+}
+
+func TestLoadOverridesDefaults(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "config.toml")
+	content := `
+model = "potion-retrieval-32M"
+model_dir = "~/models/potion"
+index = "/tmp/how.idx"
+platform = "linux"
+results = 3
+offline = true
+`
+	if err := os.WriteFile(path, []byte(content), 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	cfg, err := Load(path)
+	if err != nil {
+		t.Fatalf("Load() error = %v", err)
+	}
+	if cfg.Model != "potion-retrieval-32M" || cfg.Platform != "linux" || cfg.Results != 3 || !cfg.Offline {
+		t.Errorf("Load() = %+v", cfg)
+	}
+}
+
+func TestLoadRejectsUnknownKeys(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "config.toml")
+	if err := os.WriteFile(path, []byte("modle = \"oops\"\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := Load(path); err == nil {
+		t.Fatal("Load() error = nil, want unknown-key error")
+	}
+}
+
+func TestApplyEnv(t *testing.T) {
+	cfg := Default()
+	t.Setenv("HOW_MODEL", "custom")
+	t.Setenv("HOW_PLATFORM", "osx")
+	t.Setenv("HOW_RESULTS", "4")
+	t.Setenv("HOW_OFFLINE", "true")
+
+	if err := ApplyEnv(&cfg); err != nil {
+		t.Fatalf("ApplyEnv() error = %v", err)
+	}
+	if cfg.Model != "custom" || cfg.Platform != "osx" || cfg.Results != 4 || !cfg.Offline {
+		t.Errorf("ApplyEnv() = %+v", cfg)
+	}
+}
+
+func TestResolvePath(t *testing.T) {
+	home, err := os.UserHomeDir()
+	if err != nil {
+		t.Skipf("no home directory: %v", err)
+	}
+
+	tests := []struct {
+		name    string
+		path    string
+		dataDir string
+		want    string
+	}{
+		{"absolute", "/tmp/index", "/data", "/tmp/index"},
+		{"relative", "index/foo.idx", "/data", filepath.Join("/data", "index", "foo.idx")},
+		{"home", "~/foo", "/data", filepath.Join(home, "foo")},
+		{"empty", "", "/data", ""},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := ResolvePath(tt.path, tt.dataDir); got != tt.want {
+				t.Errorf("ResolvePath(%q) = %q, want %q", tt.path, got, tt.want)
+			}
+		})
+	}
+}
+
+func TestResolvePlatform(t *testing.T) {
+	if got := ResolvePlatform("auto"); got != OSPlatform() {
+		t.Errorf("ResolvePlatform(auto) = %q, want %q", got, OSPlatform())
+	}
+	if got := ResolvePlatform("osx"); got != "osx" {
+		t.Errorf("ResolvePlatform(osx) = %q", got)
+	}
+	if runtime.GOOS == "linux" && OSPlatform() != "linux" {
+		t.Errorf("OSPlatform() = %q on linux", OSPlatform())
+	}
+}

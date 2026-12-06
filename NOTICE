@@ -1,0 +1,30 @@
+how includes and derives data from the following projects.
+
+tldr-pages
+==========
+
+The compiled command reference table includes descriptions and command
+examples from tldr-pages.
+
+    https://github.com/tldr-pages/tldr
+    Copyright (c) 2014-present the tldr-pages team and contributors
+    Licensed under the Creative Commons Attribution 4.0 International License.
+    https://creativecommons.org/licenses/by/4.0/
+
+The pinned snapshot revision is recorded in internal/manifest/manifest.go.
+The tldr source is downloaded at runtime; it is not redistributed in this
+repository. The generated index is a derivative work and carries the same
+attribution requirement.
+
+Model2Vec
+=========
+
+The default embedding model is minishlab/potion-base-8M. The optional larger
+model is minishlab/potion-retrieval-32M. Both are MIT licensed.
+
+    https://github.com/MinishLab/model2vec
+    https://huggingface.co/minishlab/potion-base-8M
+    https://huggingface.co/minishlab/potion-retrieval-32M
+
+The tokenizer fixture in internal/model/testdata/ is from
+minishlab/potion-base-8M and is used only by the test suite.
