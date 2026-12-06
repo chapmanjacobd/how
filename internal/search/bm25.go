@@ -2,6 +2,7 @@ package search
 
 import (
 	"math"
+	"sort"
 	"strings"
 	"unicode"
 
@@ -80,11 +81,17 @@ func (b *bm25) scoreAll(query map[string]float64) []float64 {
 	for i := range b.scores {
 		b.scores[i] = 0
 	}
-	for term, weight := range query {
+	terms := make([]string, 0, len(query))
+	for term := range query {
+		terms = append(terms, term)
+	}
+	sort.Strings(terms)
+	for _, term := range terms {
 		idf := b.idf[term]
 		if idf == 0 {
 			continue
 		}
+		weight := query[term]
 		for _, p := range b.postings[term] {
 			freq := float64(p.tf)
 			b.scores[p.entryIx] += weight * idf * freq * (bm25K1 + 1) / (freq + bm25K1*b.norm[p.entryIx])
