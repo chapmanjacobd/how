@@ -1324,5 +1324,23 @@
     "description": "HTML decode a string with PowerShell",
     "command": "[Net.WebUtility]::HtmlDecode('{{pattern}}')",
     "keywords": ["html", "decode", "unescape", "string", "text", "powershell"]
+  },
+  {
+    "title": "how",
+    "description": "Install the how shell widget in PowerShell",
+    "command": "how init powershell | Out-String | Invoke-Expression",
+    "keywords": ["install", "how", "shell", "widget", "hook", "integration", "init", "powershell", "ctrl-g"]
+  },
+  {
+    "title": "how",
+    "description": "Install the how shell widget with fzf picking in PowerShell",
+    "command": "how init powershell --pick | Out-String | Invoke-Expression",
+    "keywords": ["install", "how", "shell", "widget", "hook", "integration", "init", "pick", "fzf", "powershell", "ctrl-g"]
+  },
+  {
+    "title": "how",
+    "description": "Install how completions in PowerShell",
+    "command": "how completions powershell | Out-String | Invoke-Expression",
+    "keywords": ["install", "how", "completions", "completion", "powershell"]
   }
 ]

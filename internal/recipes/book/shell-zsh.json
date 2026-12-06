@@ -616,5 +616,23 @@
     "description": "Enable atuin history search in zsh",
     "command": "eval \"$(atuin init zsh)\"",
     "keywords": ["enable", "atuin", "history", "search", "init", "zsh"]
+  },
+  {
+    "title": "how",
+    "description": "Install the how shell widget in zsh",
+    "command": "eval \"$(how init zsh)\"",
+    "keywords": ["install", "how", "shell", "widget", "hook", "integration", "init", "zsh", "ctrl-g"]
+  },
+  {
+    "title": "how",
+    "description": "Install the how shell widget with fzf picking in zsh",
+    "command": "eval \"$(how init zsh --pick)\"",
+    "keywords": ["install", "how", "shell", "widget", "hook", "integration", "init", "pick", "fzf", "zsh", "ctrl-g"]
+  },
+  {
+    "title": "how",
+    "description": "Install how completions in zsh",
+    "command": "eval \"$(how completions zsh)\"",
+    "keywords": ["install", "how", "completions", "completion", "zsh"]
   }
 ]

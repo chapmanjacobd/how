@@ -1036,5 +1036,23 @@
     "description": "Enable atuin history search in fish",
     "command": "atuin init fish | source",
     "keywords": ["enable", "atuin", "history", "search", "init", "fish"]
+  },
+  {
+    "title": "how",
+    "description": "Install the how shell widget in fish",
+    "command": "how init fish | source",
+    "keywords": ["install", "how", "shell", "widget", "hook", "integration", "init", "fish", "ctrl-g"]
+  },
+  {
+    "title": "how",
+    "description": "Install the how shell widget with fzf picking in fish",
+    "command": "how init fish --pick | source",
+    "keywords": ["install", "how", "shell", "widget", "hook", "integration", "init", "pick", "fzf", "fish", "ctrl-g"]
+  },
+  {
+    "title": "how",
+    "description": "Install how completions in fish",
+    "command": "how completions fish | source",
+    "keywords": ["install", "how", "completions", "completion", "fish"]
   }
 ]

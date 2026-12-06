@@ -8138,5 +8138,20 @@
       "directory",
       "pipx"
     ]
+  },
+  {
+    "title": "how",
+    "description": "Pipe several how results into fzf",
+    "command": "how -n 5 \"{{query}}\" | fzf",
+    "keywords": [
+      "pipe",
+      "pick",
+      "choose",
+      "several",
+      "results",
+      "candidates",
+      "fzf",
+      "how"
+    ]
   }
 ]

@@ -1422,5 +1422,51 @@
       "init",
       "bash"
     ]
+  },
+  {
+    "title": "how",
+    "description": "Install the how shell widget in bash",
+    "command": "eval \"$(how init bash)\"",
+    "keywords": [
+      "install",
+      "how",
+      "shell",
+      "widget",
+      "hook",
+      "integration",
+      "init",
+      "bash",
+      "ctrl-g"
+    ]
+  },
+  {
+    "title": "how",
+    "description": "Install the how shell widget with fzf picking in bash",
+    "command": "eval \"$(how init bash --pick)\"",
+    "keywords": [
+      "install",
+      "how",
+      "shell",
+      "widget",
+      "hook",
+      "integration",
+      "init",
+      "pick",
+      "fzf",
+      "bash",
+      "ctrl-g"
+    ]
+  },
+  {
+    "title": "how",
+    "description": "Install how completions in bash",
+    "command": "eval \"$(how completions bash)\"",
+    "keywords": [
+      "install",
+      "how",
+      "completions",
+      "completion",
+      "bash"
+    ]
   }
 ]
