@@ -30,6 +30,23 @@ func TestScriptContainsBinding(t *testing.T) {
 	}
 }
 
+func TestPickScriptUsesFzfAndFallsBack(t *testing.T) {
+	for _, name := range []string{"zsh", "bash", "fish", "powershell"} {
+		t.Run(name, func(t *testing.T) {
+			script, err := ScriptWithOptions(name, Options{Pick: true})
+			if err != nil {
+				t.Fatalf("ScriptWithOptions(%q) error = %v", name, err)
+			}
+			if !strings.Contains(script, "how -n 5") || !strings.Contains(script, "fzf") {
+				t.Errorf("%s picker does not use fzf with several results:\n%s", name, script)
+			}
+			if !strings.Contains(script, "how --") {
+				t.Errorf("%s picker has no non-fzf fallback:\n%s", name, script)
+			}
+		})
+	}
+}
+
 func TestScriptRejectsUnknownShell(t *testing.T) {
 	if _, err := Script("tcsh"); err == nil {
 		t.Fatal("Script(tcsh) error = nil, want error")

@@ -89,8 +89,20 @@ func baseName(path string) string {
 	return path
 }
 
+// Options controls the generated integration script.
+type Options struct {
+	// Pick lets the widget choose from the top results with fzf instead of
+	// inserting the best match directly.
+	Pick bool
+}
+
 // Script returns the integration snippet for name.
 func Script(name string) (string, error) {
+	return ScriptWithOptions(name, Options{})
+}
+
+// ScriptWithOptions returns the integration snippet for name.
+func ScriptWithOptions(name string, opts Options) (string, error) {
 	switch strings.ToLower(name) {
 	case "", "auto":
 		name = Detect()
@@ -104,12 +116,24 @@ func Script(name string) (string, error) {
 
 	switch strings.ToLower(name) {
 	case "zsh":
+		if opts.Pick {
+			return zshPick, nil
+		}
 		return zsh, nil
 	case "bash":
+		if opts.Pick {
+			return bashPick, nil
+		}
 		return bash, nil
 	case "fish":
+		if opts.Pick {
+			return fishPick, nil
+		}
 		return fish, nil
 	case "powershell":
+		if opts.Pick {
+			return powershellPick, nil
+		}
 		return powershell, nil
 	case "cmd":
 		return "", fmt.Errorf("cmd.exe has no how widget; use PowerShell or Git Bash")
@@ -137,11 +161,88 @@ _how_widget() {
   local query="$READLINE_LINE"
   [[ -z "$query" ]] && return
   local result
-  result=$(command how -- "$query") || return
+  result=$(command how -- "$query") || { printf 'how: no command found\n'; return; }
   READLINE_LINE="$result"
   READLINE_POINT=${#READLINE_LINE}
 }
 bind -x '"\C-g": _how_widget'
+`
+
+const zshPick = `# Add to ~/.zshrc.
+_how_widget() {
+  local query="$BUFFER"
+  [[ -z "$query" ]] && return
+  local result
+  if command -v fzf >/dev/null 2>&1; then
+    result=$(command how -n 5 -- "$query" | fzf --height 40% --reverse --no-multi)
+  else
+    result=$(command how -- "$query")
+  fi
+  [[ -z "$result" ]] && return
+  BUFFER="$result"
+  CURSOR=${#BUFFER}
+  zle reset-prompt
+}
+zle -N _how_widget
+bindkey '^G' _how_widget
+`
+
+const bashPick = `# Add to ~/.bashrc.
+_how_widget() {
+  local query="$READLINE_LINE"
+  [[ -z "$query" ]] && return
+  local result
+  if command -v fzf >/dev/null 2>&1; then
+    result=$(command how -n 5 -- "$query" | fzf --height 40% --reverse --no-multi)
+  else
+    result=$(command how -- "$query")
+  fi
+  [[ -z "$result" ]] && return
+  READLINE_LINE="$result"
+  READLINE_POINT=${#READLINE_LINE}
+}
+bind -x '"\C-g": _how_widget'
+`
+
+const fishPick = `# Add to ~/.config/fish/config.fish.
+function _how_widget
+    set -l query (commandline)
+    test -z "$query"; and return
+    set -l result
+    if command -q fzf
+        set result (command how -n 5 -- "$query" | fzf --height 40% --reverse --no-multi)
+    else
+        set result (command how -- "$query")
+    end
+    test -z "$result"; and return
+    commandline -r -- "$result"
+    commandline -f end-of-line
+end
+bind \cg _how_widget
+`
+
+const powershellPick = `# Add to $PROFILE.
+Set-PSReadLineKeyHandler -Chord 'Ctrl+g' -ScriptBlock {
+    $line = ''
+    $cursor = 0
+    [Microsoft.PowerShell.PSConsoleReadLine]::GetBufferState([ref]$line, [ref]$cursor)
+    if ([string]::IsNullOrWhiteSpace($line)) {
+        return
+    }
+    if (Get-Command fzf -ErrorAction SilentlyContinue) {
+        $result = & how -n 5 -- $line | fzf --height 40% --reverse --no-multi
+    } else {
+        $result = & how -- $line
+    }
+    if ($LASTEXITCODE -ne 0 -or $null -eq $result) {
+        return
+    }
+    $result = @($result) -join [Environment]::NewLine
+    if ([string]::IsNullOrWhiteSpace($result)) {
+        return
+    }
+    [Microsoft.PowerShell.PSConsoleReadLine]::Replace(0, $line.Length, $result)
+}
 `
 
 const fish = `# Add to ~/.config/fish/config.fish.

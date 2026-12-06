@@ -169,6 +169,16 @@ func TestInit(t *testing.T) {
 	}
 }
 
+func TestInitPick(t *testing.T) {
+	c, stdout, stderr := testCLI(t)
+	if code := c.Run(context.Background(), []string{"init", "zsh", "--pick"}); code != 0 {
+		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
+	}
+	if !strings.Contains(stdout.String(), "fzf") || !strings.Contains(stdout.String(), "how -n 5") {
+		t.Errorf("zsh --pick output does not use fzf:\n%s", stdout)
+	}
+}
+
 func TestInitPowerShell(t *testing.T) {
 	c, stdout, stderr := testCLI(t)
 	if code := c.Run(context.Background(), []string{"init", "powershell"}); code != 0 {
@@ -258,11 +268,14 @@ func TestInvocationClassifiers(t *testing.T) {
 	}{
 		{nil, true},
 		{[]string{"zsh"}, true},
+		{[]string{"zsh", "--pick"}, true},
+		{[]string{"--pick"}, true},
 		{[]string{"sh"}, true},
 		{[]string{"auto"}, true},
 		{[]string{"powershell"}, true},
 		{[]string{"ps1"}, true},
 		{[]string{"cmd"}, true},
+		{[]string{"--unknown"}, false},
 		{[]string{"a", "git", "repo"}, false},
 		{[]string{"zsh", "bash"}, false},
 		{[]string{"nushell"}, false},

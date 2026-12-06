@@ -93,13 +93,20 @@ func (c *CLI) run(ctx context.Context, args []string) int {
 // isInitInvocation reports whether init's arguments unambiguously ask for a
 // shell integration script. Anything else is a natural-language query.
 func isInitInvocation(args []string) bool {
-	if len(args) == 0 {
-		return true
+	name := ""
+	for _, arg := range args {
+		switch {
+		case arg == "--pick" || arg == "--fzf":
+			continue
+		case strings.HasPrefix(arg, "-"):
+			return false
+		case name != "":
+			return false
+		default:
+			name = arg
+		}
 	}
-	if len(args) > 1 {
-		return false
-	}
-	switch strings.ToLower(args[0]) {
+	switch strings.ToLower(name) {
 	case "", "auto", "sh", "zsh", "bash", "fish", "powershell", "pwsh", "ps1", "cmd":
 		return true
 	default:
@@ -115,15 +122,23 @@ func isFlagInvocation(args []string) bool {
 }
 
 func (c *CLI) runInit(args []string) int {
-	if len(args) > 1 {
-		c.println(c.Stderr, "how init: expected at most one shell name")
-		return 2
-	}
 	name := ""
-	if len(args) == 1 {
-		name = args[0]
+	pick := false
+	for _, arg := range args {
+		switch {
+		case arg == "--pick" || arg == "--fzf":
+			pick = true
+		case strings.HasPrefix(arg, "-"):
+			c.println(c.Stderr, "how init: unknown flag", arg)
+			return 2
+		case name != "":
+			c.println(c.Stderr, "how init: expected at most one shell name")
+			return 2
+		default:
+			name = arg
+		}
 	}
-	script, err := shell.Script(name)
+	script, err := shell.ScriptWithOptions(name, shell.Options{Pick: pick})
 	if err != nil {
 		c.println(c.Stderr, "how init:", err)
 		return 2
@@ -426,7 +441,8 @@ Usage:
   how --shell NAME <description>       search a shell family (auto, common, posix, bash, zsh, fish, powershell, cmd)
   how --display-server NAME <description>
                                        search a display server (auto, common, x11, wayland)
-  how init [zsh|bash|fish|powershell]  print shell integration
+  how init [zsh|bash|fish|powershell] [--pick]
+                                       print shell integration; --pick uses fzf
   how model [--force] [--list]         download or inspect the embedding model
   how index [--rebuild] [--tldr DIR] [--cheat DIR]
                                        build the command index
