@@ -10,10 +10,10 @@ func TestFill(t *testing.T) {
 		want    string
 	}{
 		{
-			name:    "paths in first and last position",
+			name:    "paths are always left to the user",
 			command: "tar czf {{path/to/target.tar.gz}} {{path/to/directory}}",
 			query:   "archive the folder ~/projects into backup.tar.gz",
-			want:    "tar czf backup.tar.gz ~/projects",
+			want:    "tar czf {{path/to/target.tar.gz}} {{path/to/directory}}",
 		},
 		{
 			name:    "embedded placeholder is left alone",
@@ -55,7 +55,7 @@ func TestFill(t *testing.T) {
 			name:    "long option preferred",
 			command: "tar {{[-x|--extract]}} {{path/to/archive.tar}}",
 			query:   "extract archive.tar",
-			want:    "tar --extract archive.tar",
+			want:    "tar --extract {{path/to/archive.tar}}",
 		},
 		{
 			name:    "combined option is not quoted",
@@ -67,13 +67,43 @@ func TestFill(t *testing.T) {
 			name:    "quoted pattern stays quoted",
 			command: `grep -r "{{pattern}}" {{path}}`,
 			query:   `search for TODO in ./src`,
-			want:    `grep -r "TODO" ./src`,
+			want:    `grep -r "TODO" {{path}}`,
 		},
 		{
 			name:    "unsafe value is shell quoted",
 			command: "grep -r {{pattern}} {{path}}",
 			query:   `search for "foo bar" in ./src`,
-			want:    "grep -r 'foo bar' ./src",
+			want:    "grep -r 'foo bar' {{path}}",
+		},
+		{
+			name:    "value inside double quotes is escaped",
+			command: `echo "{{pattern}}"`,
+			query:   `search for "$(touch /tmp/pwned)"`,
+			want:    `echo "\$(touch /tmp/pwned)"`,
+		},
+		{
+			name:    "value inside a larger double quoted string is escaped",
+			command: `echo "prefix {{pattern}}"`,
+			query:   `search for "$(touch /tmp/pwned)"`,
+			want:    `echo "prefix \$(touch /tmp/pwned)"`,
+		},
+		{
+			name:    "single quotes in a value are escaped",
+			command: `echo '{{pattern}}'`,
+			query:   `search for "it's fine"`,
+			want:    `echo 'it'\''s fine'`,
+		},
+		{
+			name:    "whitespace inside values is preserved",
+			command: `echo "{{pattern}}"`,
+			query:   `search for "hello  world"`,
+			want:    `echo "hello  world"`,
+		},
+		{
+			name:    "a single path does not become the destination",
+			command: "cp {{path}} {{destination}}",
+			query:   "copy a.txt to the current directory",
+			want:    "cp {{path}} {{destination}}",
 		},
 		{
 			name:    "file extensions",

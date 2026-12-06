@@ -4,7 +4,6 @@ package fill
 
 import (
 	"regexp"
-	"strconv"
 	"strings"
 )
 
@@ -26,7 +25,6 @@ var (
 )
 
 type values struct {
-	paths    []string
 	urls     []string
 	hosts    []string
 	ports    []string
@@ -82,14 +80,14 @@ func replacePlaceholders(command, query string, v values) string {
 			if isOptionKey(key) {
 				out.WriteString(replacement)
 			} else {
-				out.WriteString(quoteLike(command, start, replacement))
+				out.WriteString(quoteForContext(command, start, replacement))
 			}
 		} else {
 			out.WriteString(command[start : end+2])
 		}
 		i = after
 	}
-	return strings.Join(strings.Fields(out.String()), " ")
+	return out.String()
 }
 
 func isOptionKey(key string) bool {
@@ -137,15 +135,6 @@ func replacementFor(key, query string, v values) (string, bool) {
 		return first(v.sizes)
 	case containsAny(lower, "days", "day"):
 		return first(v.days)
-	case containsAny(lower, "path", "file", "dir", "folder", "source", "destination",
-		"input", "output", "archive", "target", "location"):
-		if len(v.paths) == 0 {
-			return "", false
-		}
-		if containsAny(lower, "output", "target", "destination") {
-			return v.paths[len(v.paths)-1], true
-		}
-		return v.paths[0], true
 	case lower == "old" || lower == "from" || strings.Contains(lower, "old_string"):
 		return v.old, v.old != ""
 	case lower == "new" || lower == "to" || strings.Contains(lower, "new_string") || strings.Contains(lower, "replacement"):
@@ -277,41 +266,8 @@ func extract(query string) values {
 		}
 	}
 
-	v.paths = extractPaths(query, v.urls, v.hosts)
 	return v
 }
-
-func extractPaths(query string, urls, hosts []string) []string {
-	skip := make(map[string]bool)
-	for _, u := range urls {
-		skip[u] = true
-	}
-	for _, h := range hosts {
-		skip[h] = true
-	}
-
-	var paths []string
-	for _, field := range strings.Fields(query) {
-		token := strings.Trim(field, `"'()[]{}`)
-		token = strings.TrimRight(token, ".,;:")
-		if token == "" || skip[token] {
-			continue
-		}
-		if strings.Contains(token, "://") {
-			continue
-		}
-		looksLikePath := strings.ContainsAny(token, `/\`) ||
-			strings.HasPrefix(token, ".") ||
-			strings.HasPrefix(token, "~") ||
-			fileExtensionRE.MatchString(token)
-		if looksLikePath {
-			paths = appendUnique(paths, token)
-		}
-	}
-	return paths
-}
-
-var fileExtensionRE = regexp.MustCompile(`\.[A-Za-z0-9]{1,5}$`)
 
 var packageStopWords = map[string]bool{
 	"a": true, "an": true, "the": true, "python": true, "node": true, "nodejs": true,
@@ -378,15 +334,57 @@ func removeURLHosts(hosts, urls []string) []string {
 	return out
 }
 
-func quoteLike(command string, start int, value string) string {
-	left := byte(0)
-	if start > 0 {
-		left = command[start-1]
+// quoteForContext quotes value for the shell context that contains the
+// placeholder at pos. Placeholders inside double quotes are escaped so they
+// cannot expand variables or commands; placeholders inside single quotes use
+// the standard close/escape/close sequence.
+func quoteForContext(command string, pos int, value string) string {
+	switch quoteAt(command, pos) {
+	case '\'':
+		return strings.ReplaceAll(value, "'", `'\''`)
+	case '"':
+		return escapeDoubleQuoted(value)
+	default:
+		return ShellQuote(value)
 	}
-	if left == '\'' || left == '"' {
-		return strings.ReplaceAll(value, string(left), `\`+string(left))
+}
+
+// quoteAt returns the quote character that is open at pos, or 0.
+func quoteAt(command string, pos int) byte {
+	quote := byte(0)
+	for i := 0; i < pos && i < len(command); i++ {
+		c := command[i]
+		switch {
+		case quote == '\'':
+			if c == '\'' {
+				quote = 0
+			}
+		case quote == '"':
+			if c == '\\' && i+1 < len(command) {
+				i++
+			} else if c == '"' {
+				quote = 0
+			}
+		case c == '\\' && i+1 < len(command):
+			i++
+		case c == '\'' || c == '"':
+			quote = c
+		}
 	}
-	return ShellQuote(value)
+	return quote
+}
+
+func escapeDoubleQuoted(value string) string {
+	var b strings.Builder
+	b.Grow(len(value))
+	for _, r := range value {
+		switch r {
+		case '\\', '"', '$', '`':
+			b.WriteByte('\\')
+		}
+		b.WriteRune(r)
+	}
+	return b.String()
 }
 
 // ShellQuote quotes value for a POSIX shell when it contains unsafe
@@ -407,6 +405,3 @@ func ShellQuote(value string) string {
 	}
 	return "'" + strings.ReplaceAll(value, "'", `'\''`) + "'"
 }
-
-// FormatDays is a small helper used by recipe tests.
-func FormatDays(n int) string { return strconv.Itoa(n) }
