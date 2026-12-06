@@ -775,6 +775,18 @@
   },
   {
     "title": "docker",
+    "description": "List containers with selected columns such as name, status, image, ports, ID, size, or labels",
+    "command": "docker ps --format '{{.Names}}'",
+    "keywords": ["list", "containers", "columns", "fields", "name", "names", "hostname", "hostnames", "status", "image", "images", "ports", "id", "ids", "size", "labels", "docker", "ps"]
+  },
+  {
+    "title": "docker",
+    "description": "List container names and ports",
+    "command": "docker ps --format '{{.Names}}\\t{{.Ports}}'",
+    "keywords": ["list", "container", "names", "hostnames", "ports", "docker"]
+  },
+  {
+    "title": "docker",
     "description": "List container hostnames",
     "command": "docker ps -q | xargs -r docker inspect -f '{{.Config.Hostname}}'",
     "keywords": ["list", "container", "hostnames", "docker", "inspect"]

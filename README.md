@@ -71,7 +71,23 @@ a harmless request. **how** instead retrieves from a curated reference table:
 
 The result is deterministic, starts in well under a second on a laptop, uses
 about 30 MB of model weights, and only returns commands that came from a
-reviewed reference table. It does not invent commands.
+reviewed reference table. It does not invent command families.
+
+### Grounded composition
+
+A retrieved table entry can also be composed within its own family when the
+request adds a supported modifier. For example:
+
+```console
+$ how "list all container hostnames with port"
+docker ps --format '{{.Names}}\t{{.Ports}}'
+```
+
+The base command, allowed flags, and column vocabulary come from the reference
+table and a small family-specific grammar (`docker ps --format` today). If the
+request does not name a supported field, `how` returns the matched entry
+unchanged. This is deliberately not free-form generation: the composer can
+rearrange known fields, but it cannot invent a new command or flag.
 
 The index is compiled from the [tldr-pages](https://github.com/tldr-pages/tldr)
 snapshot pinned in `internal/manifest/manifest.go`, plus the recipes in
@@ -195,7 +211,8 @@ Relative `XDG_*` values are ignored, as the XDG specification requires.
 ## What it will not do
 
 - It does not execute commands. It prints them; you review and run them.
-- It does not generate a command that is absent from the reference table.
+- It does not invent a command family. Composition is limited to whitelisted
+  grammars over columns and flags already present in the reference table.
 - It leaves a `{{placeholder}}` in place when it cannot fill it confidently.
   Placeholders are deliberately obvious and are not valid shell by accident.
 - It is English-first. The embedding model is trained mostly on English, and

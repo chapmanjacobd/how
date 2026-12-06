@@ -22,11 +22,12 @@ type Source struct {
 
 // Result is one ranked command.
 type Result struct {
-	Entry    index.Entry
-	Score    float64
-	Semantic float64
-	Lexical  float64
-	Recipe   bool
+	Entry     index.Entry
+	Score     float64
+	Semantic  float64
+	Lexical   float64
+	Recipe    bool
+	Generated bool
 }
 
 type sourceState struct {
@@ -83,6 +84,8 @@ func (s *Searcher) Search(query string, limit int) []Result {
 	wantsRecursive := hasDirectoryLikeToken(query)
 	wantsRenameExtension := renameExtensionRE.MatchString(query)
 	wantsDestination := queryWantsDestination(query)
+	queryLower := strings.ToLower(query)
+	wantsContainerList := queryTokens[stem("container")] && !strings.Contains(queryLower, "container image")
 
 	type candidate struct {
 		source   *sourceState
@@ -159,6 +162,11 @@ func (s *Searcher) Search(query string, limit int) []Result {
 		if c.source.source.Recipe && wantsDestination &&
 			(strings.Contains(entry.Command, "{{destination}}") || strings.Contains(entry.Command, " -o ")) {
 			score += 0.12
+		}
+		if wantsContainerList && (strings.Contains(entry.Command, "docker ps") ||
+			strings.Contains(entry.Command, "docker container ls") ||
+			strings.Contains(entry.Command, "podman ps")) {
+			score += 0.10
 		}
 		results = append(results, Result{
 			Entry:    entry,

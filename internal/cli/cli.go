@@ -246,6 +246,9 @@ func (c *CLI) runQuery(ctx context.Context, args []string) int {
 			if result.Entry.Source != "" {
 				fmt.Fprintf(c.Stderr, "# %s\n", result.Entry.Source)
 			}
+			if result.Generated {
+				fmt.Fprintln(c.Stderr, "# composed from the matched table entry")
+			}
 			fmt.Fprintf(c.Stderr, "# score %.2f (semantic %.2f, lexical %.2f)\n",
 				result.Score, result.Semantic, result.Lexical)
 		}
@@ -260,6 +263,7 @@ type jsonResult struct {
 	Platform    string  `json:"platform"`
 	Source      string  `json:"source,omitempty"`
 	Recipe      bool    `json:"recipe"`
+	Generated   bool    `json:"generated"`
 	Score       float64 `json:"score"`
 	Semantic    float64 `json:"semantic"`
 	Lexical     float64 `json:"lexical"`
@@ -275,6 +279,7 @@ func (c *CLI) printJSON(results []search.Result) int {
 			Platform:    result.Entry.Platform,
 			Source:      result.Entry.Source,
 			Recipe:      result.Recipe,
+			Generated:   result.Generated,
 			Score:       result.Score,
 			Semantic:    result.Semantic,
 			Lexical:     result.Lexical,

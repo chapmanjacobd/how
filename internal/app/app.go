@@ -11,6 +11,7 @@ import (
 	"path/filepath"
 	"runtime"
 
+	"github.com/xk/how/internal/compose"
 	"github.com/xk/how/internal/config"
 	"github.com/xk/how/internal/fetch"
 	"github.com/xk/how/internal/fill"
@@ -235,6 +236,10 @@ func (a *App) Search(ctx context.Context, opts SearchOptions) ([]search.Result, 
 		return nil, errors.New("no matching command")
 	}
 	for i := range results {
+		if generated, ok := compose.Command(opts.Query, results[i].Entry); ok {
+			results[i].Entry.Command = generated
+			results[i].Generated = true
+		}
 		results[i].Entry.Command = fill.Fill(results[i].Entry.Command, opts.Query)
 	}
 	return results, nil

@@ -63,6 +63,27 @@ func TestQueryJSON(t *testing.T) {
 	}
 }
 
+func TestQueryComposesDockerColumns(t *testing.T) {
+	c, stdout, stderr := testCLI(t)
+	code := c.Run(context.Background(), []string{"--offline", "--lexical", "--json", "list", "containers", "with", "labels"})
+	if code != 0 {
+		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
+	}
+	var results []jsonResult
+	if err := json.Unmarshal(stdout.Bytes(), &results); err != nil {
+		t.Fatalf("invalid JSON: %v\n%s", err, stdout)
+	}
+	if len(results) != 1 {
+		t.Fatalf("len(results) = %d, want 1", len(results))
+	}
+	if !results[0].Generated {
+		t.Errorf("generated = false, want true")
+	}
+	if results[0].Command != `docker ps --format '{{.Names}}\t{{.Labels}}'` {
+		t.Errorf("command = %q", results[0].Command)
+	}
+}
+
 func TestInit(t *testing.T) {
 	c, stdout, stderr := testCLI(t)
 	if code := c.Run(context.Background(), []string{"init", "zsh"}); code != 0 {
