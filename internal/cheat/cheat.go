@@ -19,14 +19,17 @@ import (
 
 // EntriesFromArchive reads a cheat/cheatsheets source archive (tar.gz) and
 // returns entries for every sheet in it.
-func EntriesFromArchive(r io.Reader) ([]index.Entry, error) {
+func EntriesFromArchive(r io.Reader) (entries []index.Entry, err error) {
 	gz, err := gzip.NewReader(r)
 	if err != nil {
 		return nil, err
 	}
-	defer gz.Close()
+	defer func() {
+		if closeErr := gz.Close(); closeErr != nil && err == nil {
+			err = closeErr
+		}
+	}()
 
-	var entries []index.Entry
 	tr := tar.NewReader(gz)
 	for {
 		hdr, err := tr.Next()

@@ -16,15 +16,18 @@ import (
 
 // EntriesFromArchive reads a tldr source archive (tar.gz) and returns entries
 // for the requested platforms.
-func EntriesFromArchive(r io.Reader, platforms []string) ([]index.Entry, error) {
+func EntriesFromArchive(r io.Reader, platforms []string) (entries []index.Entry, err error) {
 	gz, err := gzip.NewReader(r)
 	if err != nil {
 		return nil, err
 	}
-	defer gz.Close()
+	defer func() {
+		if closeErr := gz.Close(); closeErr != nil && err == nil {
+			err = closeErr
+		}
+	}()
 
 	allowed := platformSet(platforms)
-	var entries []index.Entry
 	tr := tar.NewReader(gz)
 	for {
 		hdr, err := tr.Next()
@@ -117,7 +120,6 @@ func pagePath(name string) (platform, file string, ok bool) {
 func parsePage(platform, file, content string) []index.Entry {
 	lines := splitLines(content)
 	var title string
-	var summary []string
 	source := "https://github.com/tldr-pages/tldr/blob/main/pages/" + platform + "/" + file
 
 	for _, line := range lines {
@@ -128,11 +130,6 @@ func parsePage(platform, file, content string) []index.Entry {
 	}
 	if title == "" {
 		return nil
-	}
-	for _, line := range lines {
-		if strings.HasPrefix(line, "> ") {
-			summary = append(summary, strings.TrimSpace(line[2:]))
-		}
 	}
 
 	var entries []index.Entry

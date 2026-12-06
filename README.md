@@ -255,6 +255,7 @@ Always read a command before running it, especially anything involving
 ```console
 make            # build ./bin/how
 make check      # gofmt check, go vet, and tests
+make lint       # golangci-lint with autofix
 make test-race  # tests with the race detector
 make install    # go install
 make install-local  # install to ~/.local/bin (override with PREFIX)

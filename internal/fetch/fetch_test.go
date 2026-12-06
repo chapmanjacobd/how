@@ -19,7 +19,9 @@ func TestEnsureDownloadsAndCaches(t *testing.T) {
 
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		requests.Add(1)
-		w.Write(body)
+		if _, err := w.Write(body); err != nil {
+			t.Errorf("write body: %v", err)
+		}
 	}))
 	defer server.Close()
 
@@ -49,7 +51,9 @@ func TestEnsureDownloadsAndCaches(t *testing.T) {
 
 func TestEnsureRejectsBadChecksum(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		w.Write([]byte("tampered"))
+		if _, err := w.Write([]byte("tampered")); err != nil {
+			t.Errorf("write tampered body: %v", err)
+		}
 	}))
 	defer server.Close()
 
@@ -68,7 +72,9 @@ func TestEnsureForceRedownloads(t *testing.T) {
 	var requests atomic.Int32
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		requests.Add(1)
-		w.Write([]byte("data"))
+		if _, err := w.Write([]byte("data")); err != nil {
+			t.Errorf("write data: %v", err)
+		}
 	}))
 	defer server.Close()
 

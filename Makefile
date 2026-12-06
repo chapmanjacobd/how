@@ -3,6 +3,7 @@
 SHELL := /bin/sh
 
 GO ?= go
+LINT := golangci-lint
 BINARY := how
 BIN_DIR := bin
 BIN := $(BIN_DIR)/$(BINARY)
@@ -15,7 +16,7 @@ GOFLAGS ?=
 LDFLAGS ?=
 GO_SOURCES := $(shell find . -name '*.go' -not -path './.git/*')
 
-.PHONY: all build install install-local test test-race vet fmt fmt-check check tidy clean run help
+.PHONY: all build install install-local test test-race vet lint fmt fmt-check check tidy clean run help
 
 all: build
 
@@ -40,6 +41,9 @@ test-race:
 
 vet:
 	$(GO) vet $(GOFLAGS) ./...
+
+lint:
+	$(LINT) run --fix ./...
 
 fmt:
 	gofmt -w $(GO_SOURCES)
@@ -73,6 +77,7 @@ help:
 		'  test           run unit tests' \
 		'  test-race      run unit tests with the race detector' \
 		'  vet            run go vet' \
+		'  lint           run golangci-lint with autofix' \
 		'  fmt            format Go files' \
 		'  fmt-check      fail if any Go file is not formatted' \
 		'  check          run fmt-check, vet, and tests' \

@@ -29,6 +29,8 @@ type CLI struct {
 	Stderr  io.Writer
 	Stdin   io.Reader
 	Paths   xdg.Paths
+
+	writeErr error
 }
 
 // New returns a CLI using the process streams.
@@ -38,6 +40,14 @@ func New(version string, stdout, stderr io.Writer, stdin io.Reader) *CLI {
 
 // Run executes args and returns a process exit code.
 func (c *CLI) Run(ctx context.Context, args []string) int {
+	code := c.run(ctx, args)
+	if code == 0 && c.writeErr != nil {
+		return 1
+	}
+	return code
+}
+
+func (c *CLI) run(ctx context.Context, args []string) int {
 	if len(args) == 0 {
 		c.usage(c.Stderr)
 		return 1
@@ -48,7 +58,7 @@ func (c *CLI) Run(ctx context.Context, args []string) int {
 		c.usage(c.Stdout)
 		return 0
 	case "version", "--version":
-		fmt.Fprintf(c.Stdout, "how %s\n", versionOrDev(c.Version))
+		c.print(c.Stdout, "how %s\n", versionOrDev(c.Version))
 		return 0
 	case "init":
 		return c.runInit(args[1:])
@@ -65,7 +75,7 @@ func (c *CLI) Run(ctx context.Context, args []string) int {
 
 func (c *CLI) runInit(args []string) int {
 	if len(args) > 1 {
-		fmt.Fprintln(c.Stderr, "how init: expected at most one shell name")
+		c.println(c.Stderr, "how init: expected at most one shell name")
 		return 2
 	}
 	name := ""
@@ -74,10 +84,10 @@ func (c *CLI) runInit(args []string) int {
 	}
 	script, err := shell.Script(name)
 	if err != nil {
-		fmt.Fprintln(c.Stderr, "how init:", err)
+		c.println(c.Stderr, "how init:", err)
 		return 2
 	}
-	fmt.Fprint(c.Stdout, script)
+	c.print(c.Stdout, "%s", script)
 	return 0
 }
 
@@ -89,10 +99,10 @@ func (c *CLI) runDoctor(ctx context.Context, args []string) int {
 	}
 	a, _, err := c.setup()
 	if err != nil {
-		fmt.Fprintln(c.Stderr, "how:", err)
+		c.println(c.Stderr, "how:", err)
 		return 1
 	}
-	fmt.Fprint(c.Stdout, a.Doctor())
+	c.print(c.Stdout, "%s", a.Doctor())
 	return 0
 }
 
@@ -113,23 +123,23 @@ func (c *CLI) runModel(ctx context.Context, args []string) int {
 		sort.Strings(names)
 		for _, name := range names {
 			model := manifest.Models[name]
-			fmt.Fprintf(c.Stdout, "%-24s %s\n", name, model.Description)
+			c.print(c.Stdout, "%-24s %s\n", name, model.Description)
 		}
 		return 0
 	}
 
 	a, _, err := c.setup()
 	if err != nil {
-		fmt.Fprintln(c.Stderr, "how:", err)
+		c.println(c.Stderr, "how:", err)
 		return 1
 	}
 	m, err := a.EnsureModel(ctx, true, force)
 	if err != nil {
-		fmt.Fprintln(c.Stderr, "how model:", err)
+		c.println(c.Stderr, "how model:", err)
 		return 1
 	}
-	fmt.Fprintf(c.Stdout, "%s\n", a.ModelDir())
-	fmt.Fprintf(c.Stdout, "%d rows x %d dimensions\n", m.Rows(), m.Dim())
+	c.print(c.Stdout, "%s\n", a.ModelDir())
+	c.print(c.Stdout, "%d rows x %d dimensions\n", m.Rows(), m.Dim())
 	return 0
 }
 
@@ -147,7 +157,7 @@ func (c *CLI) runIndex(ctx context.Context, args []string) int {
 
 	a, _, err := c.setup()
 	if err != nil {
-		fmt.Fprintln(c.Stderr, "how:", err)
+		c.println(c.Stderr, "how:", err)
 		return 1
 	}
 
@@ -158,21 +168,21 @@ func (c *CLI) runIndex(ctx context.Context, args []string) int {
 	} else {
 		m, modelErr := a.EnsureModel(ctx, true, false)
 		if modelErr != nil {
-			fmt.Fprintln(c.Stderr, "how index:", modelErr)
+			c.println(c.Stderr, "how index:", modelErr)
 			return 1
 		}
 		idx, indexErr := a.EnsureIndex(ctx, m, true, false, "", "")
 		if indexErr != nil {
-			fmt.Fprintln(c.Stderr, "how index:", indexErr)
+			c.println(c.Stderr, "how index:", indexErr)
 			return 1
 		}
 		idxPath, count = a.IndexFile(), idx.Count()
 	}
 	if err != nil {
-		fmt.Fprintln(c.Stderr, "how index:", err)
+		c.println(c.Stderr, "how index:", err)
 		return 1
 	}
-	fmt.Fprintf(c.Stdout, "%s\n%d commands indexed\n", idxPath, count)
+	c.print(c.Stdout, "%s\n%d commands indexed\n", idxPath, count)
 	return 0
 }
 
@@ -204,7 +214,7 @@ func (c *CLI) runQuery(ctx context.Context, args []string) int {
 		}
 		data, err := io.ReadAll(c.Stdin)
 		if err != nil {
-			fmt.Fprintln(c.Stderr, "how:", err)
+			c.println(c.Stderr, "how:", err)
 			return 1
 		}
 		query = strings.TrimSpace(string(data))
@@ -216,7 +226,7 @@ func (c *CLI) runQuery(ctx context.Context, args []string) int {
 
 	a, cfg, err := c.setup()
 	if err != nil {
-		fmt.Fprintln(c.Stderr, "how:", err)
+		c.println(c.Stderr, "how:", err)
 		return 1
 	}
 	limit := cfg.Results
@@ -233,7 +243,7 @@ func (c *CLI) runQuery(ctx context.Context, args []string) int {
 		Verbose:  verbose,
 	})
 	if err != nil {
-		fmt.Fprintln(c.Stderr, "how:", err)
+		c.println(c.Stderr, "how:", err)
 		return 1
 	}
 
@@ -241,16 +251,16 @@ func (c *CLI) runQuery(ctx context.Context, args []string) int {
 		return c.printJSON(res)
 	}
 	for _, result := range res {
-		fmt.Fprintln(c.Stdout, result.Entry.Command)
+		c.println(c.Stdout, result.Entry.Command)
 		if explain {
-			fmt.Fprintf(c.Stderr, "# %s — %s\n", result.Entry.Title, result.Entry.Description)
+			c.print(c.Stderr, "# %s — %s\n", result.Entry.Title, result.Entry.Description)
 			if result.Entry.Source != "" {
-				fmt.Fprintf(c.Stderr, "# %s\n", result.Entry.Source)
+				c.print(c.Stderr, "# %s\n", result.Entry.Source)
 			}
 			if result.Generated {
-				fmt.Fprintln(c.Stderr, "# composed from the matched table entry")
+				c.println(c.Stderr, "# composed from the matched table entry")
 			}
-			fmt.Fprintf(c.Stderr, "# score %.2f (semantic %.2f, lexical %.2f)\n",
+			c.print(c.Stderr, "# score %.2f (semantic %.2f, lexical %.2f)\n",
 				result.Score, result.Semantic, result.Lexical)
 		}
 	}
@@ -289,7 +299,7 @@ func (c *CLI) printJSON(results []search.Result) int {
 	enc := json.NewEncoder(c.Stdout)
 	enc.SetIndent("", "  ")
 	if err := enc.Encode(out); err != nil {
-		fmt.Fprintln(c.Stderr, "how:", err)
+		c.println(c.Stderr, "how:", err)
 		return 1
 	}
 	return 0
@@ -315,7 +325,7 @@ func (c *CLI) setup() (*app.App, config.Config, error) {
 		Version: c.Version,
 	}
 	if c.stderrIsTerminal() {
-		a.Progress = newProgress(c.Stderr)
+		a.Progress = c.newProgress(c.Stderr)
 	}
 	return a, cfg, nil
 }
@@ -330,7 +340,7 @@ func (c *CLI) stderrIsTerminal() bool {
 	return ok && term.IsTerminal(int(f.Fd()))
 }
 
-func newProgress(w io.Writer) fetch.Progress {
+func (c *CLI) newProgress(w io.Writer) fetch.Progress {
 	last := make(map[string]int64)
 	return func(name string, done, total int64) {
 		if total <= 0 {
@@ -342,15 +352,15 @@ func newProgress(w io.Writer) fetch.Progress {
 		}
 		last[name] = pct
 		if done == total {
-			fmt.Fprintf(w, "\rhow: downloaded %s (%d%%)\n", name, pct)
+			c.print(w, "\rhow: downloaded %s (%d%%)\n", name, pct)
 			return
 		}
-		fmt.Fprintf(w, "\rhow: downloading %s... %d%%", name, pct)
+		c.print(w, "\rhow: downloading %s... %d%%", name, pct)
 	}
 }
 
 func (c *CLI) usage(w io.Writer) {
-	fmt.Fprint(w, `how - offline shell command helper
+	c.print(w, "%s", `how - offline shell command helper
 
 Usage:
   how <description>                    print the best matching command
@@ -373,6 +383,22 @@ to refuse network access.
 
 Configuration: $XDG_CONFIG_HOME/how/config.toml
 `)
+}
+
+// print writes formatted output and records the first write error so Run can
+// report it as a failed invocation.
+func (c *CLI) print(w io.Writer, format string, args ...any) {
+	if c.writeErr != nil {
+		return
+	}
+	_, c.writeErr = fmt.Fprintf(w, format, args...)
+}
+
+func (c *CLI) println(w io.Writer, args ...any) {
+	if c.writeErr != nil {
+		return
+	}
+	_, c.writeErr = fmt.Fprintln(w, args...)
 }
 
 func versionOrDev(version string) string {

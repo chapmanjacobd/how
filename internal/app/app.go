@@ -130,10 +130,13 @@ func (a *App) EnsureIndex(ctx context.Context, m *model.Model, allowDownload, fo
 		if err != nil {
 			return nil, err
 		}
-		tldrEntries, err = tldr.EntriesFromArchive(f, manifest.AllPlatforms())
-		f.Close()
-		if err != nil {
-			return nil, err
+		var readErr error
+		tldrEntries, readErr = tldr.EntriesFromArchive(f, manifest.AllPlatforms())
+		if closeErr := f.Close(); closeErr != nil && readErr == nil {
+			readErr = closeErr
+		}
+		if readErr != nil {
+			return nil, readErr
 		}
 		source = append(source, "tldr@"+shortRevision(manifest.TldrSnapshot.Revision))
 	}
@@ -153,10 +156,13 @@ func (a *App) EnsureIndex(ctx context.Context, m *model.Model, allowDownload, fo
 		if err != nil {
 			return nil, err
 		}
-		cheatEntries, err = cheat.EntriesFromArchive(f)
-		f.Close()
-		if err != nil {
-			return nil, err
+		var readErr error
+		cheatEntries, readErr = cheat.EntriesFromArchive(f)
+		if closeErr := f.Close(); closeErr != nil && readErr == nil {
+			readErr = closeErr
+		}
+		if readErr != nil {
+			return nil, readErr
 		}
 		source = append(source, "cheat@"+shortRevision(manifest.CheatSnapshot.Revision))
 	}
@@ -255,7 +261,9 @@ func (a *App) Search(ctx context.Context, opts SearchOptions) ([]search.Result, 
 
 	if opts.Verbose || allowDownload {
 		for _, warning := range warnings {
-			fmt.Fprintln(a.Err, "how:", warning)
+			if _, err := fmt.Fprintln(a.Err, "how:", warning); err != nil {
+				return nil, err
+			}
 		}
 	}
 

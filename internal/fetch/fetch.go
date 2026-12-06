@@ -86,7 +86,7 @@ func verifyCached(dest, marker, want string) (bool, error) {
 	return true, nil
 }
 
-func (d *Downloader) download(ctx context.Context, file File, dest string) error {
+func (d *Downloader) download(ctx context.Context, file File, dest string) (err error) {
 	client := d.Client
 	if client == nil {
 		client = http.DefaultClient
@@ -102,7 +102,11 @@ func (d *Downloader) download(ctx context.Context, file File, dest string) error
 	if err != nil {
 		return err
 	}
-	defer resp.Body.Close()
+	defer func() {
+		if closeErr := resp.Body.Close(); closeErr != nil && err == nil {
+			err = closeErr
+		}
+	}()
 	if resp.StatusCode != http.StatusOK {
 		return fmt.Errorf("download %s: HTTP %s", file.URL, resp.Status)
 	}
@@ -112,7 +116,9 @@ func (d *Downloader) download(ctx context.Context, file File, dest string) error
 		return err
 	}
 	tmpName := tmp.Name()
-	defer os.Remove(tmpName)
+	defer func() {
+		_ = os.Remove(tmpName)
+	}()
 
 	hasher := sha256.New()
 	total := resp.ContentLength
@@ -128,7 +134,7 @@ func (d *Downloader) download(ctx context.Context, file File, dest string) error
 		n, readErr := resp.Body.Read(buf)
 		if n > 0 {
 			if _, err := writer.Write(buf[:n]); err != nil {
-				tmp.Close()
+				_ = tmp.Close()
 				return err
 			}
 			done += int64(n)
@@ -141,7 +147,7 @@ func (d *Downloader) download(ctx context.Context, file File, dest string) error
 			break
 		}
 		if readErr != nil {
-			tmp.Close()
+			_ = tmp.Close()
 			return readErr
 		}
 	}
@@ -159,12 +165,16 @@ func (d *Downloader) download(ctx context.Context, file File, dest string) error
 	return os.Rename(tmpName, dest)
 }
 
-func hashFile(path string) (string, error) {
+func hashFile(path string) (sum string, err error) {
 	f, err := os.Open(path)
 	if err != nil {
 		return "", err
 	}
-	defer f.Close()
+	defer func() {
+		if closeErr := f.Close(); closeErr != nil && err == nil {
+			err = closeErr
+		}
+	}()
 	h := sha256.New()
 	if _, err := io.Copy(h, f); err != nil {
 		return "", err

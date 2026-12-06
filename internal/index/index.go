@@ -163,20 +163,22 @@ func (idx *Index) Save(path string) error {
 		return err
 	}
 	tmpName := tmp.Name()
-	defer os.Remove(tmpName)
+	defer func() {
+		_ = os.Remove(tmpName)
+	}()
 
 	if _, err := tmp.WriteString(magic); err != nil {
-		tmp.Close()
+		_ = tmp.Close()
 		return err
 	}
 	gz := gzip.NewWriter(tmp)
 	if err := gob.NewEncoder(gz).Encode(idx); err != nil {
-		gz.Close()
-		tmp.Close()
+		_ = gz.Close()
+		_ = tmp.Close()
 		return err
 	}
 	if err := gz.Close(); err != nil {
-		tmp.Close()
+		_ = tmp.Close()
 		return err
 	}
 	if err := tmp.Close(); err != nil {
@@ -186,7 +188,7 @@ func (idx *Index) Save(path string) error {
 }
 
 // Load reads a compiled index from path.
-func Load(path string) (*Index, error) {
+func Load(path string) (idx *Index, err error) {
 	data, err := os.ReadFile(path)
 	if err != nil {
 		return nil, err
@@ -198,16 +200,20 @@ func Load(path string) (*Index, error) {
 	if err != nil {
 		return nil, fmt.Errorf("%s: %w", path, err)
 	}
-	defer gz.Close()
+	defer func() {
+		if closeErr := gz.Close(); closeErr != nil && err == nil {
+			err = closeErr
+		}
+	}()
 
-	var idx Index
-	if err := gob.NewDecoder(gz).Decode(&idx); err != nil {
+	var parsed Index
+	if err := gob.NewDecoder(gz).Decode(&parsed); err != nil {
 		return nil, fmt.Errorf("%s: decode index: %w", path, err)
 	}
-	if err := idx.validate(); err != nil {
+	if err := parsed.validate(); err != nil {
 		return nil, fmt.Errorf("%s: %w", path, err)
 	}
-	return &idx, nil
+	return &parsed, nil
 }
 
 func (idx *Index) validate() error {
