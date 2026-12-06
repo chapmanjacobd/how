@@ -17,6 +17,7 @@ import (
 
 func testCLI(t *testing.T) (*CLI, *bytes.Buffer, *bytes.Buffer) {
 	t.Helper()
+	t.Setenv("SHELL", "/bin/bash")
 	dir := t.TempDir()
 	stdout := &bytes.Buffer{}
 	stderr := &bytes.Buffer{}
@@ -96,6 +97,29 @@ func TestQueryComposesDockerColumns(t *testing.T) {
 	}
 	if results[0].Command != `docker ps --format '{{.Names}}\t{{.Labels}}'` {
 		t.Errorf("command = %q", results[0].Command)
+	}
+}
+
+func TestQueryShellFiltering(t *testing.T) {
+	c, stdout, stderr := testCLI(t)
+	t.Setenv("SHELL", "/usr/bin/fish")
+	code := c.Run(context.Background(), []string{"--lexical", "rename", "all", "jpg", "files", "to", "png"})
+	if code != 0 {
+		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
+	}
+	want := "for f in *.jpg; mv -- $f (string replace -r '\\.jpg$' '.png' $f); end"
+	if got := strings.TrimSpace(stdout.String()); got != want {
+		t.Errorf("stdout = %q, want %q", got, want)
+	}
+
+	stdout.Reset()
+	code = c.Run(context.Background(), []string{"--lexical", "--shell", "bash", "rename", "all", "jpg", "files", "to", "png"})
+	if code != 0 {
+		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
+	}
+	want = `for f in *.jpg; do mv -- "$f" "${f%.*}.png"; done`
+	if got := strings.TrimSpace(stdout.String()); got != want {
+		t.Errorf("stdout = %q, want %q", got, want)
 	}
 }
 

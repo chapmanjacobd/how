@@ -70,7 +70,9 @@ a harmless request. **how** instead retrieves from a curated reference table:
 2. **Static embeddings** from [Model2Vec](https://github.com/MinishLab/model2vec)
    for paraphrase matching (`movie` → video, `folder` → directory).
 3. **A small recipe book** of common tasks, so frequent requests do not depend
-   on whether a reference page happens to include the exact example.
+   on whether a reference page happens to include the exact example. Recipes
+   that use a particular shell's syntax are tagged with that shell family, so
+   bash loops are hidden in fish and fish builtins are hidden in bash.
 4. **Placeholder filling** for URLs, hosts, ports, sizes, and file extensions
    that appear in the request. Paths, sources, and destinations are always left
    as `{{placeholders}}` for you to fill in.
@@ -132,6 +134,7 @@ how --explain <description>       show the matched entry and score
 how --json <description>          print machine-readable results
 how --lexical <description>       rank with BM25 only
 how --platform osx <description>  search macOS tldr pages
+how --shell fish <description>    show recipes for a specific shell family
 ```
 
 Queries can also come from stdin:
@@ -140,6 +143,12 @@ Queries can also come from stdin:
 $ echo "list open ports" | how
 ss -tulpn
 ```
+
+The active shell comes from `$SHELL`. Recipes that need a specific shell family
+are filtered out elsewhere: `fish_add_path` is hidden in bash, and bash loops
+are hidden in fish. Use `--shell common` to keep only shell-independent recipes,
+or `--shell bash`, `--shell zsh`, `--shell fish`, or `--shell posix` to inspect
+another family.
 
 ### Shell integration
 
