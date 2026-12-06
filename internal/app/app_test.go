@@ -9,6 +9,7 @@ import (
 
 	"github.com/chapmanjacobd/how/internal/config"
 	"github.com/chapmanjacobd/how/internal/index"
+	"github.com/chapmanjacobd/how/internal/manifest"
 	"github.com/chapmanjacobd/how/internal/model"
 	"github.com/chapmanjacobd/how/internal/xdg"
 )
@@ -32,6 +33,65 @@ func TestIndexUsable(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestSearchFillsPlaceholdersFromCachedIndex(t *testing.T) {
+	paths := xdg.Paths{
+		ConfigHome: t.TempDir(),
+		DataHome:   t.TempDir(),
+		CacheHome:  t.TempDir(),
+	}
+	entries := []index.Entry{
+		{
+			Title:       "grep",
+			Description: "Search for text in files recursively",
+			Command:     "grep -rn -- {{pattern}} {{path}}",
+			Platform:    "common",
+			Recipe:      true,
+		},
+	}
+	idx, err := index.Build(entries, testEmbedder{}, "test")
+	if err != nil {
+		t.Fatal(err)
+	}
+	modelName := config.Default().Model
+	if err := idx.Save(paths.IndexFile(manifest.IndexName(modelName))); err != nil {
+		t.Fatal(err)
+	}
+
+	a := &App{
+		Paths:  paths,
+		Config: config.Config{Model: modelName},
+		Err:    io.Discard,
+	}
+	results, err := a.Search(context.Background(), SearchOptions{
+		Query:         `search for TODO in ./src`,
+		Limit:         1,
+		Lexical:       true,
+		Platform:      "linux",
+		Shell:         "bash",
+		DisplayServer: "common",
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(results) != 1 {
+		t.Fatalf("Search() results = %d, want 1", len(results))
+	}
+	if got, want := results[0].Entry.Command, "grep -rn -- TODO {{path}}"; got != want {
+		t.Errorf("Search() command = %q, want %q", got, want)
+	}
+}
+
+type testEmbedder struct{}
+
+func (testEmbedder) Dim() int { return 2 }
+
+func (testEmbedder) EmbedInto(_ string, out []float32) {
+	for i := range out {
+		out[i] = 0
+	}
+	out[0] = 1
 }
 
 func TestSearchReturnsIndexError(t *testing.T) {

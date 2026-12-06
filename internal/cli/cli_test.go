@@ -59,6 +59,17 @@ func TestQueryLexical(t *testing.T) {
 	}
 }
 
+func TestQueryFromStdin(t *testing.T) {
+	c, stdout, stderr := testCLI(t)
+	c.Stdin = strings.NewReader("list open ports\n")
+	if code := c.Run(context.Background(), []string{"--lexical"}); code != 0 {
+		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
+	}
+	if got := strings.TrimSpace(stdout.String()); got == "" || strings.Contains(got, "Usage:") {
+		t.Errorf("stdout = %q, want a command from the stdin query", got)
+	}
+}
+
 func TestQueryJSON(t *testing.T) {
 	c, stdout, stderr := testCLI(t)
 	code := c.Run(context.Background(), []string{"--lexical", "--json", "rename", "all", "jpg", "files", "to", "png"})
