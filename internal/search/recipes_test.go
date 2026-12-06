@@ -13,7 +13,7 @@ func TestRecipesRankCommonRequests(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	s := New([]Source{{Name: "recipes", Index: &index.Index{Entries: entries}, Recipe: true}}, nil, "linux")
+	s := New(&index.Index{Entries: entries}, nil, "linux")
 
 	tests := []struct {
 		query string

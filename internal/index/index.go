@@ -39,9 +39,17 @@ type Index struct {
 	Dim     int
 	Entries []Entry
 	// Vectors holds Count()*Dim signed 8-bit values. Each vector is scaled by
-	// the matching entry in Scales before use.
+	// the matching entry in Scales before use. A Dim of zero means the index
+	// contains entries only and can only be searched lexically.
 	Vectors []int8
 	Scales  []float32
+	// Reference reports whether the pinned tldr and cheat snapshots were part
+	// of this build. A recipes-only index is replaced once the snapshots are
+	// available.
+	Reference bool
+	// ModelFingerprint identifies the embedding model that produced Vectors.
+	// It is empty for entries-only indexes.
+	ModelFingerprint string
 }
 
 // Count returns the number of entries.
@@ -73,7 +81,16 @@ func Dedupe(entries []Entry) []Entry {
 
 func commandKey(command string) string {
 	command = inlineCommentRE.ReplaceAllString(command, "")
-	command = placeholderRE.ReplaceAllString(command, "_")
+	command = placeholderRE.ReplaceAllStringFunc(command, func(match string) string {
+		key := strings.TrimSpace(strings.TrimSuffix(strings.TrimPrefix(match, "{{"), "}}"))
+		if strings.HasPrefix(key, ".") {
+			// A Go template field such as {{.Names}} is part of the command,
+			// not a how placeholder. Keep it so different docker --format
+			// columns remain distinct commands.
+			return match
+		}
+		return "_"
+	})
 	return strings.Join(strings.Fields(command), " ")
 }
 
@@ -83,24 +100,27 @@ type Embedder interface {
 	EmbedInto(text string, out []float32)
 }
 
-// Build embeds entries with m and quantizes the vectors to int8.
+// Build embeds entries with m and quantizes the vectors to int8. A nil model
+// builds an entries-only index that supports lexical search without the model.
 func Build(entries []Entry, m Embedder, source string) (*Index, error) {
+	idx := &Index{
+		Version: FormatVersion,
+		Source:  source,
+		BuiltAt: time.Now().UTC(),
+		Entries: append([]Entry(nil), entries...),
+	}
 	if m == nil {
-		return nil, fmt.Errorf("build index: nil model")
+		return idx, nil
 	}
 	dim := m.Dim()
 	if dim <= 0 {
 		return nil, fmt.Errorf("build index: model has dimension %d", dim)
 	}
-
-	idx := &Index{
-		Version: FormatVersion,
-		Source:  source,
-		BuiltAt: time.Now().UTC(),
-		Dim:     dim,
-		Entries: append([]Entry(nil), entries...),
-		Vectors: make([]int8, 0, len(entries)*dim),
-		Scales:  make([]float32, 0, len(entries)),
+	idx.Dim = dim
+	idx.Vectors = make([]int8, 0, len(entries)*dim)
+	idx.Scales = make([]float32, 0, len(entries))
+	if fingerprinter, ok := m.(interface{ Fingerprint() string }); ok {
+		idx.ModelFingerprint = fingerprinter.Fingerprint()
 	}
 
 	vec := make([]float32, dim)
@@ -220,8 +240,14 @@ func (idx *Index) validate() error {
 	if idx.Version != FormatVersion {
 		return fmt.Errorf("index format version %d, want %d", idx.Version, FormatVersion)
 	}
-	if idx.Dim <= 0 {
+	if idx.Dim < 0 {
 		return fmt.Errorf("index dimension %d", idx.Dim)
+	}
+	if idx.Dim == 0 {
+		if len(idx.Vectors) != 0 || len(idx.Scales) != 0 {
+			return fmt.Errorf("entries-only index has embedding data")
+		}
+		return nil
 	}
 	if len(idx.Vectors) != idx.Count()*idx.Dim {
 		return fmt.Errorf("index has %d vectors, want %d", len(idx.Vectors), idx.Count()*idx.Dim)
@@ -245,13 +271,4 @@ func (idx *Index) Similarity(query []float32, i int) float64 {
 		dot += float64(q) * float64(idx.Vectors[base+j])
 	}
 	return dot * float64(idx.Scales[i])
-}
-
-// Clone returns a shallow copy of idx's metadata with independent slices.
-func (idx *Index) Clone() *Index {
-	out := *idx
-	out.Entries = append([]Entry(nil), idx.Entries...)
-	out.Vectors = append([]int8(nil), idx.Vectors...)
-	out.Scales = append([]float32(nil), idx.Scales...)
-	return &out
 }

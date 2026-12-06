@@ -12,7 +12,6 @@ type Paths struct {
 	ConfigHome string
 	DataHome   string
 	CacheHome  string
-	StateHome  string
 }
 
 // FromEnv resolves the XDG base directories from the environment, falling
@@ -28,7 +27,6 @@ func FromEnv() Paths {
 		ConfigHome: envPath("XDG_CONFIG_HOME", filepath.Join(home, ".config")),
 		DataHome:   envPath("XDG_DATA_HOME", filepath.Join(home, ".local", "share")),
 		CacheHome:  envPath("XDG_CACHE_HOME", filepath.Join(home, ".cache")),
-		StateHome:  envPath("XDG_STATE_HOME", filepath.Join(home, ".local", "state")),
 	}
 }
 
@@ -53,11 +51,6 @@ func (p Paths) DataDir() string {
 // CacheDir is how's cache directory.
 func (p Paths) CacheDir() string {
 	return filepath.Join(p.CacheHome, "how")
-}
-
-// StateDir is how's state directory.
-func (p Paths) StateDir() string {
-	return filepath.Join(p.StateHome, "how")
 }
 
 // ModelDir is the data directory for a named model.

@@ -19,7 +19,7 @@ func TestEmbedMeanPoolsAndNormalizes(t *testing.T) {
 	}
 
 	const dim = 2
-	vectors := make([]float32, tok.vocabSize()*dim)
+	vectors := make([]float32, vocabSize(tok)*dim)
 	vectors[int(hello[0])*dim] = 1
 	vectors[int(hello[0])*dim+1] = 0
 	vectors[int(world[0])*dim] = 0
@@ -27,7 +27,7 @@ func TestEmbedMeanPoolsAndNormalizes(t *testing.T) {
 
 	m := &Model{
 		tokenizer: tok,
-		rows:      tok.vocabSize(),
+		rows:      vocabSize(tok),
 		dim:       dim,
 		vectors:   vectors,
 		normalize: true,
@@ -49,9 +49,9 @@ func TestEmbedEmptyTextIsZeroVector(t *testing.T) {
 	}
 	m := &Model{
 		tokenizer: tok,
-		rows:      tok.vocabSize(),
+		rows:      vocabSize(tok),
 		dim:       3,
-		vectors:   make([]float32, tok.vocabSize()*3),
+		vectors:   make([]float32, vocabSize(tok)*3),
 		normalize: true,
 		maxLength: 512,
 		unkID:     tok.unkID,
@@ -62,4 +62,14 @@ func TestEmbedEmptyTextIsZeroVector(t *testing.T) {
 			t.Errorf("got[%d] = %v, want 0", i, v)
 		}
 	}
+}
+
+func vocabSize(tok *Tokenizer) int {
+	maxID := 0
+	for _, id := range tok.vocab {
+		if int(id) > maxID {
+			maxID = int(id)
+		}
+	}
+	return maxID + 1
 }

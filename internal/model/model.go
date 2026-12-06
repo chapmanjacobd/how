@@ -8,17 +8,19 @@ import (
 	"math"
 	"os"
 	"path/filepath"
+	"strings"
 )
 
 // Model is a Model2Vec static embedding model.
 type Model struct {
-	tokenizer *Tokenizer
-	rows      int
-	dim       int
-	vectors   []float32
-	normalize bool
-	maxLength int
-	unkID     int32
+	tokenizer   *Tokenizer
+	rows        int
+	dim         int
+	vectors     []float32
+	normalize   bool
+	maxLength   int
+	unkID       int32
+	fingerprint string
 }
 
 type modelConfig struct {
@@ -55,14 +57,33 @@ func LoadDir(dir string) (*Model, error) {
 	}
 
 	return &Model{
-		tokenizer: tokenizer,
-		rows:      rows,
-		dim:       dim,
-		vectors:   vectors,
-		normalize: normalize,
-		maxLength: maxLength,
-		unkID:     tokenizer.unkID,
+		tokenizer:   tokenizer,
+		rows:        rows,
+		dim:         dim,
+		vectors:     vectors,
+		normalize:   normalize,
+		maxLength:   maxLength,
+		unkID:       tokenizer.unkID,
+		fingerprint: fileFingerprint(dir, "model.safetensors", "tokenizer.json", "config.json"),
 	}, nil
+}
+
+// Fingerprint identifies the model files that produced an embedding index.
+// It uses size and modification time so changing a model in place rebuilds
+// the index without hashing the whole matrix.
+func (m *Model) Fingerprint() string { return m.fingerprint }
+
+func fileFingerprint(dir string, names ...string) string {
+	var b strings.Builder
+	for _, name := range names {
+		info, err := os.Stat(filepath.Join(dir, name))
+		if err != nil {
+			b.WriteString(name + ":missing;")
+			continue
+		}
+		fmt.Fprintf(&b, "%s:%d:%d;", name, info.Size(), info.ModTime().UnixNano())
+	}
+	return b.String()
 }
 
 // Dim returns the embedding dimension.
@@ -118,20 +139,5 @@ func (m *Model) EmbedInto(text string, out []float32) {
 		for i := range out {
 			out[i] /= norm
 		}
-	}
-}
-
-// Normalize normalizes v in place.
-func Normalize(v []float32) {
-	var sum float64
-	for _, x := range v {
-		sum += float64(x * x)
-	}
-	norm := float32(math.Sqrt(sum))
-	if norm < 1e-12 {
-		return
-	}
-	for i := range v {
-		v[i] /= norm
 	}
 }

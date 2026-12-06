@@ -3,7 +3,6 @@ package manifest
 
 import (
 	"fmt"
-	"runtime"
 	"strings"
 
 	"github.com/chapmanjacobd/how/internal/fetch"
@@ -11,9 +10,6 @@ import (
 
 // Model describes one downloadable Model2Vec static embedding model.
 type Model struct {
-	Name        string
-	Repo        string
-	Revision    string
 	Description string
 	Files       []fetch.File
 }
@@ -21,9 +17,6 @@ type Model struct {
 // Models is the built-in model registry.
 var Models = map[string]Model{
 	"potion-base-8M": {
-		Name:        "potion-base-8M",
-		Repo:        "minishlab/potion-base-8M",
-		Revision:    "bf8b056651a2c21b8d2565580b8569da283cab23",
 		Description: "8M parameters, 256 dimensions, about 30 MB. The default.",
 		Files: []fetch.File{
 			{
@@ -47,9 +40,6 @@ var Models = map[string]Model{
 		},
 	},
 	"potion-retrieval-32M": {
-		Name:        "potion-retrieval-32M",
-		Repo:        "minishlab/potion-retrieval-32M",
-		Revision:    "6fc8051fab2a1e0ee76689cf08c853792ac285e7",
 		Description: "32M parameters, 512 dimensions, about 130 MB. Better retrieval, slower first download.",
 		Files: []fetch.File{
 			{
@@ -104,37 +94,6 @@ var CheatSnapshot = Snapshot{
 	Size:     98865,
 }
 
-// Platforms returns the tldr page directories for the current system.
-func Platforms() []string {
-	platform := OSPlatform(runtime.GOOS)
-	if platform == "common" {
-		return []string{"common"}
-	}
-	return []string{"common", platform}
-}
-
-// OSPlatform maps a GOOS value to a tldr platform directory.
-func OSPlatform(goos string) string {
-	switch goos {
-	case "darwin":
-		return "osx"
-	case "windows":
-		return "windows"
-	case "linux":
-		return "linux"
-	case "freebsd":
-		return "freebsd"
-	case "netbsd":
-		return "netbsd"
-	case "openbsd":
-		return "openbsd"
-	case "solaris", "illumos":
-		return "sunos"
-	default:
-		return "common"
-	}
-}
-
 // AllPlatforms returns every platform directory that how indexes. The index
 // is shared across platforms so changing the platform setting does not force
 // a rebuild.
@@ -142,29 +101,18 @@ func AllPlatforms() []string {
 	return []string{"common", "linux", "osx", "windows", "android", "freebsd", "netbsd", "openbsd", "sunos"}
 }
 
-// PlatformsFor returns common plus a specific platform.
-func PlatformsFor(platform string) []string {
-	platform = strings.TrimSpace(platform)
-	if platform == "" || platform == "auto" {
-		return Platforms()
-	}
-	if platform == "common" {
-		return []string{"common"}
-	}
-	return []string{"common", platform}
-}
-
 // IndexName returns the cache key for a reference index built with model.
 // Both source revisions are part of the name, so updating either snapshot
 // builds a fresh index instead of reusing a stale one.
 func IndexName(model string) string {
 	return fmt.Sprintf("reference-%s-%s-%s",
-		shortRevision(TldrSnapshot.Revision),
-		shortRevision(CheatSnapshot.Revision),
+		ShortRevision(TldrSnapshot.Revision),
+		ShortRevision(CheatSnapshot.Revision),
 		sanitize(model))
 }
 
-func shortRevision(revision string) string {
+// ShortRevision returns the first twelve characters of a git revision.
+func ShortRevision(revision string) string {
 	if len(revision) > 12 {
 		return revision[:12]
 	}

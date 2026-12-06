@@ -10,7 +10,6 @@ func TestFromEnvUsesXDGValues(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", "/config")
 	t.Setenv("XDG_DATA_HOME", "/data")
 	t.Setenv("XDG_CACHE_HOME", "/cache")
-	t.Setenv("XDG_STATE_HOME", "/state")
 
 	p := FromEnv()
 
@@ -23,9 +22,6 @@ func TestFromEnvUsesXDGValues(t *testing.T) {
 	if p.CacheDir() != filepath.Join("/cache", "how") {
 		t.Errorf("CacheDir() = %q", p.CacheDir())
 	}
-	if p.StateDir() != filepath.Join("/state", "how") {
-		t.Errorf("StateDir() = %q", p.StateDir())
-	}
 }
 
 func TestFromEnvFallsBackAndIgnoresRelative(t *testing.T) {
@@ -33,7 +29,6 @@ func TestFromEnvFallsBackAndIgnoresRelative(t *testing.T) {
 	t.Setenv("XDG_CONFIG_HOME", "relative/config")
 	t.Setenv("XDG_DATA_HOME", "")
 	t.Setenv("XDG_CACHE_HOME", "relative/cache")
-	t.Setenv("XDG_STATE_HOME", "")
 
 	p := FromEnv()
 
@@ -45,9 +40,6 @@ func TestFromEnvFallsBackAndIgnoresRelative(t *testing.T) {
 	}
 	if p.CacheDir() != filepath.Join("/home/example", ".cache", "how") {
 		t.Errorf("CacheDir() = %q", p.CacheDir())
-	}
-	if p.StateDir() != filepath.Join("/home/example", ".local", "state", "how") {
-		t.Errorf("StateDir() = %q", p.StateDir())
 	}
 }
 

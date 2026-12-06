@@ -78,6 +78,12 @@
     "keywords": ["remove", "delete", "empty", "directory", "folder"]
   },
   {
+    "title": "rm",
+    "description": "Remove files or directories recursively",
+    "command": "rm --recursive {{path}}",
+    "keywords": ["remove", "delete", "recursive", "files", "directories", "folder", "all"]
+  },
+  {
     "title": "cp",
     "description": "Copy a file or directory recursively",
     "command": "cp -a {{path}} {{destination}}",

@@ -320,9 +320,8 @@ func (c *CLI) setup() (*app.App, config.Config, error) {
 	a := &app.App{
 		Paths:   paths,
 		Config:  cfg,
-		Out:     c.Stdout,
 		Err:     c.Stderr,
-		Version: c.Version,
+		Version: versionOrDev(c.Version),
 	}
 	if c.stderrIsTerminal() {
 		a.Progress = c.newProgress(c.Stderr)
@@ -366,9 +365,11 @@ Usage:
   how <description>                    print the best matching command
   how -n 3 <description>               print several candidates
   how --json <description>             print JSON
-  how --explain <description>          show the matched page and score
+  how --explain <description>          show the matched entry and score
   how --lexical <description>          use BM25 only, without the model
   how --offline <description>          do not use the network
+  how --platform NAME <description>    search a specific tldr platform
+  how --verbose <description>          print cache and fallback details
   how init [zsh|bash|fish]             print shell integration
   how model [--force] [--list]         download or inspect the embedding model
   how index [--rebuild] [--tldr DIR] [--cheat DIR]
@@ -376,10 +377,9 @@ Usage:
   how doctor                           show cache paths and status
   how version                          print the version
 
-The first query downloads the embedding model plus the tldr and
-cheat/cheatsheets snapshots into $XDG_DATA_HOME/how (usually
-~/.local/share/how). After that, queries work offline. Set HOW_OFFLINE=true
-to refuse network access.
+how only touches the network when a required file is missing. Models live in
+$XDG_DATA_HOME/how and snapshots and indexes live in $XDG_CACHE_HOME/how and
+$XDG_DATA_HOME/how/index.
 
 Configuration: $XDG_CONFIG_HOME/how/config.toml
 `)

@@ -15,8 +15,8 @@ import (
 
 // Config is the user-facing configuration file.
 type Config struct {
-	// Model is the name of the embedding model. The only built-in model is
-	// potion-base-8M; model_dir can point at any compatible Model2Vec export.
+	// Model is the name of a built-in embedding model, or a custom name when
+	// model_dir points at a compatible Model2Vec export.
 	Model string `toml:"model"`
 
 	// ModelDir overrides the directory holding model.safetensors,
@@ -31,9 +31,6 @@ type Config struct {
 
 	// Results is the default number of commands to print.
 	Results int `toml:"results"`
-
-	// Offline refuses every network request and uses only cached data.
-	Offline bool `toml:"offline"`
 }
 
 // Default returns the built-in configuration.
@@ -79,12 +76,18 @@ func (c *Config) Validate() error {
 	if c.Results < 1 {
 		return errors.New("results must be at least 1")
 	}
-	switch c.Platform {
+	return ValidatePlatform(c.Platform)
+}
+
+// ValidatePlatform checks a tldr platform value. The empty string and auto are
+// resolved to the current system before searching.
+func ValidatePlatform(value string) error {
+	switch value {
 	case "", "auto", "common", "linux", "osx", "windows", "android", "freebsd", "netbsd", "openbsd", "sunos":
+		return nil
 	default:
-		return fmt.Errorf("unsupported platform %q", c.Platform)
+		return fmt.Errorf("unsupported platform %q", value)
 	}
-	return nil
 }
 
 // OSPlatform returns the tldr platform directory for the current system.
@@ -96,6 +99,8 @@ func OSPlatform() string {
 		return "windows"
 	case "linux":
 		return "linux"
+	case "android":
+		return "android"
 	case "freebsd":
 		return "freebsd"
 	case "netbsd":
@@ -137,13 +142,6 @@ func ApplyEnv(cfg *Config) error {
 			return fmt.Errorf("HOW_RESULTS: %w", err)
 		}
 		cfg.Results = n
-	}
-	if v := os.Getenv("HOW_OFFLINE"); v != "" {
-		b, err := strconv.ParseBool(v)
-		if err != nil {
-			return fmt.Errorf("HOW_OFFLINE: %w", err)
-		}
-		cfg.Offline = b
 	}
 	return cfg.Validate()
 }

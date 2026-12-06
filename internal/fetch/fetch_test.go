@@ -49,6 +49,32 @@ func TestEnsureDownloadsAndCaches(t *testing.T) {
 	}
 }
 
+func TestCachedDoesNotTouchNetwork(t *testing.T) {
+	body := []byte("cached data")
+	sum := sha256.Sum256(body)
+	var requests atomic.Int32
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		requests.Add(1)
+		if _, err := w.Write(body); err != nil {
+			t.Errorf("write body: %v", err)
+		}
+	}))
+	defer server.Close()
+
+	dir := t.TempDir()
+	file := File{Name: "data.txt", URL: server.URL, SHA256: hex.EncodeToString(sum[:])}
+	d := New()
+	if _, err := d.Ensure(context.Background(), dir, file, false); err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := d.Cached(dir, file); !ok {
+		t.Fatal("Cached() = false, want true")
+	}
+	if requests.Load() != 1 {
+		t.Errorf("requests = %d, want 1", requests.Load())
+	}
+}
+
 func TestEnsureRejectsBadChecksum(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if _, err := w.Write([]byte("tampered")); err != nil {

@@ -146,16 +146,6 @@ func ParseTokenizer(data []byte) (*Tokenizer, error) {
 	}, nil
 }
 
-func (t *Tokenizer) vocabSize() int {
-	maxID := 0
-	for _, id := range t.vocab {
-		if int(id) > maxID {
-			maxID = int(id)
-		}
-	}
-	return maxID + 1
-}
-
 func normalizerName(n *normalizerJSON) string {
 	if n == nil {
 		return "<nil>"

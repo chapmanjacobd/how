@@ -5,7 +5,6 @@ import (
 	"archive/tar"
 	"bufio"
 	"compress/gzip"
-	"fmt"
 	"io"
 	"os"
 	"path/filepath"
@@ -191,14 +190,4 @@ func splitLines(content string) []string {
 		lines = append(lines, scanner.Text())
 	}
 	return lines
-}
-
-// ValidatePage checks whether file looks like a tldr page. It is used by the
-// test suite and the index builder to report obviously broken input.
-func ValidatePage(content string) error {
-	lines := splitLines(content)
-	if len(lines) == 0 || !strings.HasPrefix(lines[0], "# ") {
-		return fmt.Errorf("missing page title")
-	}
-	return nil
 }

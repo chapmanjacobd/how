@@ -25,7 +25,6 @@ func testCLI(t *testing.T) (*CLI, *bytes.Buffer, *bytes.Buffer) {
 			ConfigHome: filepath.Join(dir, "config"),
 			DataHome:   filepath.Join(dir, "data"),
 			CacheHome:  filepath.Join(dir, "cache"),
-			StateHome:  filepath.Join(dir, "state"),
 		},
 	}
 	return c, stdout, stderr

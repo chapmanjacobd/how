@@ -14,13 +14,6 @@ import (
 	"github.com/chapmanjacobd/how/internal/model"
 )
 
-// Source is one searchable reference table.
-type Source struct {
-	Name   string
-	Index  *index.Index
-	Recipe bool
-}
-
 // Result is one ranked command.
 type Result struct {
 	Entry     index.Entry
@@ -31,41 +24,20 @@ type Result struct {
 	Generated bool
 }
 
-type sourceState struct {
-	source *Source
-	bm25   *bm25
-}
-
-// Searcher ranks entries from one or more sources.
+// Searcher ranks entries from one reference index.
 type Searcher struct {
-	sources  []sourceState
+	idx      *index.Index
+	bm25     *bm25
 	model    *model.Model
 	platform string
-	titles   map[string]bool
 }
 
 // New prepares a searcher. A nil model disables semantic ranking.
-func New(sources []Source, m *model.Model, platform string) *Searcher {
-	s := &Searcher{
-		model:    m,
-		platform: platform,
-		titles:   make(map[string]bool),
-	}
-	for i := range sources {
-		src := &sources[i]
-		if src.Index == nil || src.Index.Count() == 0 {
-			continue
-		}
-		s.sources = append(s.sources, sourceState{
-			source: src,
-			bm25:   newBM25(src.Index.Entries),
-		})
-		for _, entry := range src.Index.Entries {
-			title := strings.ToLower(strings.TrimSpace(entry.Title))
-			if title != "" {
-				s.titles[title] = true
-			}
-		}
+func New(idx *index.Index, m *model.Model, platform string) *Searcher {
+	s := &Searcher{model: m, platform: platform}
+	if idx != nil && idx.Count() > 0 {
+		s.idx = idx
+		s.bm25 = newBM25(idx.Entries)
 	}
 	return s
 }
@@ -73,7 +45,7 @@ func New(sources []Source, m *model.Model, platform string) *Searcher {
 // Search returns up to limit commands, best first.
 func (s *Searcher) Search(query string, limit int) []Result {
 	query = strings.TrimSpace(query)
-	if query == "" || limit <= 0 {
+	if query == "" || limit <= 0 || s.idx == nil {
 		return nil
 	}
 	intent := intentText(query)
@@ -85,6 +57,8 @@ func (s *Searcher) Search(query string, limit int) []Result {
 	wantsRecursive := hasDirectoryLikeToken(query)
 	wantsRenameExtension := renameExtensionRE.MatchString(query)
 	wantsDestination := queryWantsDestination(query)
+	wantsSize := sizeTokenRE.MatchString(query)
+	extensionHints := fileExtensionHints(query)
 	queryLower := strings.ToLower(query)
 	queryWords := rawWords(query)
 	wantsContainerList := queryTokens[stem("container")] && !strings.Contains(queryLower, "container image")
@@ -92,14 +66,13 @@ func (s *Searcher) Search(query string, limit int) []Result {
 	modifiers := modifierWords(query)
 
 	type candidate struct {
-		source   *sourceState
 		entryIx  int
 		lexical  float64
 		semantic float64
 	}
 	var candidates []candidate
 
-	useSemantic := s.model != nil
+	useSemantic := s.model != nil && s.idx.Dim > 0
 	var queryVec []float32
 	if useSemantic {
 		semanticText := semanticQuery(semanticInput(query))
@@ -109,23 +82,18 @@ func (s *Searcher) Search(query string, limit int) []Result {
 		queryVec = s.model.Embed(semanticText)
 	}
 
-	for i := range s.sources {
-		src := &s.sources[i]
-		idx := src.source.Index
-		for j, entry := range idx.Entries {
-			if !s.platformOK(entry.Platform) {
-				continue
-			}
-			c := candidate{
-				source:  src,
-				entryIx: j,
-				lexical: src.bm25.score(terms, j),
-			}
-			if useSemantic && idx.Dim > 0 && len(queryVec) == idx.Dim {
-				c.semantic = idx.Similarity(queryVec, j)
-			}
-			candidates = append(candidates, c)
+	for j, entry := range s.idx.Entries {
+		if !s.platformOK(entry.Platform) {
+			continue
 		}
+		c := candidate{
+			entryIx: j,
+			lexical: s.bm25.score(terms, j),
+		}
+		if useSemantic && len(queryVec) == s.idx.Dim {
+			c.semantic = s.idx.Similarity(queryVec, j)
+		}
+		candidates = append(candidates, c)
 	}
 	if len(candidates) == 0 {
 		return nil
@@ -136,10 +104,10 @@ func (s *Searcher) Search(query string, limit int) []Result {
 	// bounded but model-specific.
 	results := make([]Result, 0, len(candidates))
 	for _, c := range candidates {
-		entry := c.source.source.Index.Entries[c.entryIx]
+		entry := s.idx.Entries[c.entryIx]
 		lexNorm := clamp(c.lexical/18, 0, 1)
 		semNorm := 0.0
-		if useSemantic && c.source.source.Index.Dim > 0 {
+		if useSemantic {
 			semNorm = clamp((c.semantic-0.30)/0.50, 0, 1)
 		}
 
@@ -150,11 +118,11 @@ func (s *Searcher) Search(query string, limit int) []Result {
 		}
 
 		score := lexNorm
-		if useSemantic && c.source.source.Index.Dim > 0 {
+		if useSemantic {
 			score = 0.55*semNorm + 0.45*lexNorm
 		}
-		if c.source.source.Recipe {
-			score += 0.18
+		if entry.Recipe {
+			score += 0.22
 		} else if s.hasTitleBoost(entry, queryTokens) {
 			score += 0.08
 		}
@@ -162,6 +130,18 @@ func (s *Searcher) Search(query string, limit int) []Result {
 			score += 0.03
 		}
 
+		if wantsSize && (strings.Contains(entry.Command, "{{size}}") || strings.Contains(entry.Command, "-size")) {
+			score += 0.08
+		}
+		if len(extensionHints) > 0 {
+			text := strings.ToLower(entry.Title + " " + entry.Description + " " +
+				entry.Command + " " + strings.Join(entry.Keywords, " "))
+			for _, extension := range extensionHints {
+				if textContainsWord(text, extension) {
+					score += 0.08
+				}
+			}
+		}
 		if wantsRecursive && (strings.Contains(description, "recursive") ||
 			strings.Contains(description, "all files") ||
 			strings.Contains(description, "all matching")) {
@@ -171,7 +151,7 @@ func (s *Searcher) Search(query string, limit int) []Result {
 			strings.Contains(entry.Command, "old_ext")) {
 			score += 0.25
 		}
-		if c.source.source.Recipe && wantsDestination &&
+		if entry.Recipe && wantsDestination &&
 			(strings.Contains(entry.Command, "{{destination}}") || strings.Contains(entry.Command, " -o ")) {
 			score += 0.12
 		}
@@ -202,7 +182,7 @@ func (s *Searcher) Search(query string, limit int) []Result {
 			Score:    score,
 			Semantic: semNorm,
 			Lexical:  lexNorm,
-			Recipe:   c.source.source.Recipe,
+			Recipe:   entry.Recipe,
 		})
 	}
 
@@ -217,14 +197,10 @@ func (s *Searcher) Search(query string, limit int) []Result {
 }
 
 func (s *Searcher) platformOK(platform string) bool {
-	switch platform {
-	case "", "common":
-		return s.platform == "" || s.platform == "common" || platform == "common"
+	if platform == "" || platform == "common" {
+		return true
 	}
-	if s.platform == "" || s.platform == "common" {
-		return false
-	}
-	return platform == s.platform || platform == "common"
+	return s.platform != "" && s.platform != "common" && platform == s.platform
 }
 
 func (s *Searcher) hasTitleBoost(entry index.Entry, queryTokens map[string]bool) bool {
@@ -388,21 +364,9 @@ func isCommandWord(word string) bool {
 
 func rawWords(text string) map[string]bool {
 	words := make(map[string]bool)
-	var b strings.Builder
-	flush := func() {
-		if b.Len() > 0 {
-			words[strings.ToLower(b.String())] = true
-			b.Reset()
-		}
+	for _, word := range wordList(text) {
+		words[word] = true
 	}
-	for _, r := range text {
-		if r >= 'a' && r <= 'z' || r >= 'A' && r <= 'Z' || r >= '0' && r <= '9' {
-			b.WriteRune(r)
-		} else {
-			flush()
-		}
-	}
-	flush()
 	return words
 }
 
@@ -520,8 +484,49 @@ var (
 	quotedTokenRE     = regexp.MustCompile(`"[^"]*"|'[^']*'`)
 	numberTokenRE     = regexp.MustCompile(`^\d+(?:\.\d+)?(?:[a-z]{1,3})?$`)
 	fileExtRE         = regexp.MustCompile(`\.[A-Za-z0-9]{1,5}$`)
+	sizeTokenRE       = regexp.MustCompile(`(?i)\b\d+(?:\.\d+)?\s*(?:[kmgt]i?b?|bytes?)\b`)
 	renameExtensionRE = regexp.MustCompile(`(?i)\brename\s+(?:all\s+)?(?:\*?\.?)([a-z0-9]+)\s+files?\s+(?:to|as)\s+(?:\*?\.?)([a-z0-9]+)\b`)
 )
+
+// fileExtensionHints extracts extensions such as tar or png from queries that
+// ask how to process that kind of file, so the matching command family gets a
+// small boost.
+func fileExtensionHints(query string) []string {
+	action := false
+	for _, word := range wordList(query) {
+		switch word {
+		case "extract", "unpack", "decompress", "convert":
+			action = true
+		}
+	}
+	if !action {
+		return nil
+	}
+
+	var hints []string
+	for _, field := range strings.Fields(query) {
+		token := strings.Trim(field, `"'()[]{}.,;:`)
+		match := fileExtRE.FindString(token)
+		if match == "" {
+			continue
+		}
+		extension := strings.TrimPrefix(match, ".")
+		if len(extension) < 2 || containsValue(hints, extension) {
+			continue
+		}
+		hints = append(hints, extension)
+	}
+	return hints
+}
+
+func containsValue(values []string, want string) bool {
+	for _, value := range values {
+		if value == want {
+			return true
+		}
+	}
+	return false
+}
 
 func queryWantsDestination(query string) bool {
 	lower := " " + strings.ToLower(query) + " "
@@ -545,26 +550,7 @@ func queryWantsDestination(query string) bool {
 // new extensions in a rename request, while removing URLs, paths, quoted
 // strings, numbers and the values in replace/search phrases.
 func semanticInput(query string) string {
-	q := urlTokenRE.ReplaceAllString(query, " ")
-	q = quotedTokenRE.ReplaceAllString(q, " ")
-	q = stripVerbPhrase(q, "replace", "with")
-	q = stripSearchPhrase(q)
-
-	fields := strings.Fields(q)
-	out := fields[:0]
-	for _, field := range fields {
-		token := strings.Trim(field, `"'()[]{}.,;:`)
-		if token == "" ||
-			strings.ContainsAny(token, `/\`) ||
-			strings.HasPrefix(token, ".") ||
-			strings.HasPrefix(token, "~") ||
-			fileExtRE.MatchString(token) ||
-			numberTokenRE.MatchString(token) {
-			continue
-		}
-		out = append(out, field)
-	}
-	return strings.Join(out, " ")
+	return stripQueryValues(query, false)
 }
 
 func hasDirectoryLikeToken(query string) bool {
@@ -588,10 +574,16 @@ func hasDirectoryLikeToken(query string) bool {
 // in "replace X with Y". The values still reach placeholder filling; they just
 // do not dominate lexical ranking.
 func intentText(query string) string {
+	return stripQueryValues(query, true)
+}
+
+func stripQueryValues(query string, stripRename bool) string {
 	q := urlTokenRE.ReplaceAllString(query, " ")
 	q = quotedTokenRE.ReplaceAllString(q, " ")
 	q = stripVerbPhrase(q, "replace", "with")
-	q = stripVerbPhrase(q, "rename", "to")
+	if stripRename {
+		q = stripVerbPhrase(q, "rename", "to")
+	}
 	q = stripSearchPhrase(q)
 
 	fields := strings.Fields(q)

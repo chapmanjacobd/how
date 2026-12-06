@@ -6,7 +6,6 @@ import (
 	"archive/tar"
 	"bufio"
 	"compress/gzip"
-	"fmt"
 	"io"
 	"io/fs"
 	"os"
@@ -243,13 +242,4 @@ func splitLines(content string) []string {
 		lines = append(lines, scanner.Text())
 	}
 	return lines
-}
-
-// ValidateSheet checks whether file looks like a cheat sheet with at least
-// one described command. It is used by the test suite.
-func ValidateSheet(content string) error {
-	if len(parseSheet("sheet", content)) == 0 {
-		return fmt.Errorf("missing described command")
-	}
-	return nil
 }

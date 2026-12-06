@@ -31,7 +31,6 @@ model_dir = "~/models/potion"
 index = "/tmp/how.idx"
 platform = "linux"
 results = 3
-offline = true
 `
 	if err := os.WriteFile(path, []byte(content), 0o644); err != nil {
 		t.Fatal(err)
@@ -41,7 +40,7 @@ offline = true
 	if err != nil {
 		t.Fatalf("Load() error = %v", err)
 	}
-	if cfg.Model != "potion-retrieval-32M" || cfg.Platform != "linux" || cfg.Results != 3 || !cfg.Offline {
+	if cfg.Model != "potion-retrieval-32M" || cfg.Platform != "linux" || cfg.Results != 3 {
 		t.Errorf("Load() = %+v", cfg)
 	}
 }
@@ -61,12 +60,11 @@ func TestApplyEnv(t *testing.T) {
 	t.Setenv("HOW_MODEL", "custom")
 	t.Setenv("HOW_PLATFORM", "osx")
 	t.Setenv("HOW_RESULTS", "4")
-	t.Setenv("HOW_OFFLINE", "true")
 
 	if err := ApplyEnv(&cfg); err != nil {
 		t.Fatalf("ApplyEnv() error = %v", err)
 	}
-	if cfg.Model != "custom" || cfg.Platform != "osx" || cfg.Results != 4 || !cfg.Offline {
+	if cfg.Model != "custom" || cfg.Platform != "osx" || cfg.Results != 4 {
 		t.Errorf("ApplyEnv() = %+v", cfg)
 	}
 }
@@ -94,6 +92,25 @@ func TestResolvePath(t *testing.T) {
 				t.Errorf("ResolvePath(%q) = %q, want %q", tt.path, got, tt.want)
 			}
 		})
+	}
+}
+
+func TestValidatePlatform(t *testing.T) {
+	tests := []struct {
+		value string
+		ok    bool
+	}{
+		{"auto", true},
+		{"linux", true},
+		{"android", true},
+		{"sunos", true},
+		{"plan9", false},
+	}
+	for _, tt := range tests {
+		err := ValidatePlatform(tt.value)
+		if (err == nil) != tt.ok {
+			t.Errorf("ValidatePlatform(%q) error = %v, want ok=%v", tt.value, err, tt.ok)
+		}
 	}
 }
 

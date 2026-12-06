@@ -21,16 +21,12 @@ func testEntries() []index.Entry {
 	}
 }
 
-func newTestSearcher(recipe bool) *Searcher {
-	return New([]Source{{
-		Name:   "test",
-		Index:  &index.Index{Entries: testEntries()},
-		Recipe: recipe,
-	}}, nil, "linux")
+func newTestSearcher() *Searcher {
+	return New(&index.Index{Entries: testEntries()}, nil, "linux")
 }
 
 func TestSearchRanksLexicalMatches(t *testing.T) {
-	s := newTestSearcher(false)
+	s := newTestSearcher()
 	tests := []struct {
 		name  string
 		query string
@@ -57,7 +53,7 @@ func TestSearchRanksLexicalMatches(t *testing.T) {
 }
 
 func TestSearchFiltersPlatform(t *testing.T) {
-	s := newTestSearcher(false)
+	s := newTestSearcher()
 	results := s.Search("copy text to the clipboard", 5)
 	for _, result := range results {
 		if result.Entry.Platform == "osx" {
@@ -65,7 +61,7 @@ func TestSearchFiltersPlatform(t *testing.T) {
 		}
 	}
 
-	osx := New([]Source{{Name: "test", Index: &index.Index{Entries: testEntries()}}}, nil, "osx")
+	osx := New(&index.Index{Entries: testEntries()}, nil, "osx")
 	results = osx.Search("copy text to the clipboard", 1)
 	if len(results) == 0 || results[0].Entry.Platform != "osx" {
 		t.Fatalf("osx search top = %+v", results)
@@ -77,7 +73,7 @@ func TestSearchDeduplicatesCommands(t *testing.T) {
 		{Title: "a", Description: "show disk usage", Command: "du -sh .", Platform: "common"},
 		{Title: "b", Description: "show disk usage", Command: "du -sh .", Platform: "common"},
 	}
-	s := New([]Source{{Name: "test", Index: &index.Index{Entries: entries}}}, nil, "linux")
+	s := New(&index.Index{Entries: entries}, nil, "linux")
 	results := s.Search("show disk usage", 5)
 	if len(results) != 1 {
 		t.Errorf("len(results) = %d, want 1", len(results))
@@ -89,7 +85,7 @@ func TestSearchPrefersExplicitCommandPrefix(t *testing.T) {
 		{Title: "truncate", Description: "Empty a file without deleting it", Command: "truncate -s 0 file", Platform: "common"},
 		{Title: "docker", Description: "List containers", Command: "docker ps -a", Platform: "common"},
 	}
-	s := New([]Source{{Name: "test", Index: &index.Index{Entries: entries}}}, nil, "linux")
+	s := New(&index.Index{Entries: entries}, nil, "linux")
 	results := s.Search("docker ps without truncating", 1)
 	if len(results) == 0 || results[0].Entry.Command != "docker ps -a" {
 		t.Errorf("Search() = %+v, want docker ps", results)
@@ -101,7 +97,7 @@ func TestSearchPenalizesNegatedDescriptions(t *testing.T) {
 		{Title: "cp", Description: "Copy files and directories", Command: "cp -a file dir", Platform: "common"},
 		{Title: "kubectl cp", Description: "Copy a file to a pod without preserving ownership and permissions", Command: "kubectl cp file pod:/file --no-preserve", Platform: "common"},
 	}
-	s := New([]Source{{Name: "test", Index: &index.Index{Entries: entries}}}, nil, "linux")
+	s := New(&index.Index{Entries: entries}, nil, "linux")
 	results := s.Search("copy files preserving permissions", 1)
 	if len(results) == 0 || results[0].Entry.Title != "cp" {
 		t.Errorf("Search() = %+v, want cp", results)
@@ -113,7 +109,7 @@ func TestSearchPrefersCommonCommandsOnTies(t *testing.T) {
 		{Title: "colorls", Description: "List all files, including hidden files", Command: "colorls --all", Platform: "common"},
 		{Title: "ls", Description: "List all files, including hidden files", Command: "ls --all", Platform: "common"},
 	}
-	s := New([]Source{{Name: "test", Index: &index.Index{Entries: entries}}}, nil, "linux")
+	s := New(&index.Index{Entries: entries}, nil, "linux")
 	results := s.Search("list hidden files", 1)
 	if len(results) == 0 || results[0].Entry.Title != "ls" {
 		t.Errorf("Search() = %+v, want ls", results)
@@ -125,15 +121,27 @@ func TestSearchPrefersEntryMatchingModifier(t *testing.T) {
 		{Title: "ssh", Description: "Connect to a remote host over SSH", Command: "ssh {{user}}@{{host}}", Platform: "common"},
 		{Title: "ssh", Description: "Connect to a remote host over SSH on a custom port", Command: "ssh -p {{port}} {{user}}@{{host}}", Platform: "common"},
 	}
-	s := New([]Source{{Name: "test", Index: &index.Index{Entries: entries}}}, nil, "linux")
+	s := New(&index.Index{Entries: entries}, nil, "linux")
 	results := s.Search("connect to a remote server over ssh with a port", 1)
 	if len(results) == 0 || results[0].Entry.Command != "ssh -p {{port}} {{user}}@{{host}}" {
 		t.Errorf("Search() = %+v, want the custom-port command", results)
 	}
 }
 
+func TestSearchUsesFileExtensionHint(t *testing.T) {
+	entries := []index.Entry{
+		{Title: "tar", Description: "Extract a tar archive", Command: "tar xf {{path}}", Platform: "common"},
+		{Title: "unzip", Description: "Extract a zip archive", Command: "unzip {{path}}", Platform: "common"},
+	}
+	s := New(&index.Index{Entries: entries}, nil, "linux")
+	results := s.Search("extract archive.tar", 1)
+	if len(results) == 0 || results[0].Entry.Title != "tar" {
+		t.Errorf("Search() = %+v, want tar", results)
+	}
+}
+
 func TestSearchEmptyQuery(t *testing.T) {
-	s := newTestSearcher(false)
+	s := newTestSearcher()
 	if results := s.Search("   ", 3); len(results) != 0 {
 		t.Errorf("Search(empty) = %v, want none", results)
 	}

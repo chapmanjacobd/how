@@ -11,6 +11,7 @@ import (
 	"path/filepath"
 	"runtime"
 	"strings"
+	"time"
 
 	"github.com/chapmanjacobd/how/internal/cheat"
 	"github.com/chapmanjacobd/how/internal/compose"
@@ -33,7 +34,7 @@ var ErrNotCached = errors.New("not cached")
 type App struct {
 	Paths    xdg.Paths
 	Config   config.Config
-	Out, Err io.Writer
+	Err      io.Writer
 	Version  string
 	Progress fetch.Progress
 }
@@ -89,114 +90,156 @@ func (a *App) EnsureModel(ctx context.Context, allowDownload, force bool) (*mode
 	return model.LoadDir(dir)
 }
 
-// EnsureIndex loads the reference index, building it from the pinned tldr and
-// cheat/cheatsheets snapshots when allowed. If m is nil and the index is not
-// cached, it returns ErrNotCached. A non-empty tldrDir or cheatDir builds from
-// a local checkout instead of the matching snapshot.
+// EnsureIndex loads the reference index, building it when needed. Recipes are
+// always included; tldr and cheat entries are added when their snapshots are
+// available or downloadable. A nil model builds an entries-only index that
+// still supports lexical search.
 func (a *App) EnsureIndex(ctx context.Context, m *model.Model, allowDownload, force bool, tldrDir, cheatDir string) (*index.Index, error) {
 	path := a.IndexFile()
 	if !force && tldrDir == "" && cheatDir == "" {
-		if idx, err := index.Load(path); err == nil {
-			// A custom model directory can change the embedding dimension
-			// while keeping the model name. Rebuild rather than silently
-			// disabling semantic search.
-			if m == nil || idx.Dim == m.Dim() {
-				return idx, nil
-			}
+		if idx, err := index.Load(path); err == nil && indexUsable(idx, m, allowDownload) {
+			return idx, nil
 		}
 	}
-	if !allowDownload {
-		return nil, ErrNotCached
-	}
-	if m == nil {
-		return nil, ErrNotCached
+
+	recipeEntries, err := recipes.Load()
+	if err != nil {
+		return nil, err
 	}
 
 	var tldrEntries, cheatEntries []index.Entry
-	var source []string
+	source := []string{"recipes"}
+	tldrIncluded, cheatIncluded := false, false
 	if tldrDir != "" {
-		var err error
 		tldrEntries, err = tldr.EntriesFromDir(tldrDir, manifest.AllPlatforms())
 		if err != nil {
 			return nil, err
 		}
 		source = append(source, "tldr at "+tldrDir)
-	} else {
-		archive, err := a.ensureSnapshot(ctx, "tldr", manifest.TldrSnapshot)
+		tldrIncluded = true
+	} else if archive, err := a.ensureSnapshot(ctx, "tldr", manifest.TldrSnapshot, allowDownload); err == nil {
+		tldrEntries, err = readTldrArchive(archive)
 		if err != nil {
 			return nil, err
 		}
-		f, err := os.Open(archive)
-		if err != nil {
-			return nil, err
-		}
-		var readErr error
-		tldrEntries, readErr = tldr.EntriesFromArchive(f, manifest.AllPlatforms())
-		if closeErr := f.Close(); closeErr != nil && readErr == nil {
-			readErr = closeErr
-		}
-		if readErr != nil {
-			return nil, readErr
-		}
-		source = append(source, "tldr@"+shortRevision(manifest.TldrSnapshot.Revision))
+		source = append(source, "tldr@"+manifest.ShortRevision(manifest.TldrSnapshot.Revision))
+		tldrIncluded = true
+	} else if !errors.Is(err, ErrNotCached) {
+		return nil, err
 	}
+
 	if cheatDir != "" {
-		var err error
 		cheatEntries, err = cheat.EntriesFromDir(cheatDir)
 		if err != nil {
 			return nil, err
 		}
 		source = append(source, "cheat at "+cheatDir)
-	} else {
-		archive, err := a.ensureSnapshot(ctx, "cheat", manifest.CheatSnapshot)
+		cheatIncluded = true
+	} else if archive, err := a.ensureSnapshot(ctx, "cheat", manifest.CheatSnapshot, allowDownload); err == nil {
+		cheatEntries, err = readCheatArchive(archive)
 		if err != nil {
 			return nil, err
 		}
-		f, err := os.Open(archive)
-		if err != nil {
-			return nil, err
-		}
-		var readErr error
-		cheatEntries, readErr = cheat.EntriesFromArchive(f)
-		if closeErr := f.Close(); closeErr != nil && readErr == nil {
-			readErr = closeErr
-		}
-		if readErr != nil {
-			return nil, readErr
-		}
-		source = append(source, "cheat@"+shortRevision(manifest.CheatSnapshot.Revision))
+		source = append(source, "cheat@"+manifest.ShortRevision(manifest.CheatSnapshot.Revision))
+		cheatIncluded = true
+	} else if !errors.Is(err, ErrNotCached) {
+		return nil, err
 	}
 
+	// Dedupe the reference sources, then append recipes. Recipes intentionally
+	// contain a few overlapping commands with different descriptions, and the
+	// result stage still removes duplicate commands.
 	entries := index.Dedupe(append(tldrEntries, cheatEntries...))
+	entries = append(entries, recipeEntries...)
 	if len(entries) == 0 {
 		return nil, errors.New("no reference entries found")
 	}
 
-	idx, err := index.Build(entries, m, strings.Join(source, "+"))
+	var embedder index.Embedder
+	if m != nil {
+		embedder = m
+	}
+	idx, err := index.Build(entries, embedder, strings.Join(source, "+"))
 	if err != nil {
 		return nil, err
 	}
+	idx.Reference = tldrIncluded && cheatIncluded
 	if err := idx.Save(path); err != nil {
 		return nil, err
 	}
 	return idx, nil
 }
 
-func (a *App) ensureSnapshot(ctx context.Context, name string, snapshot manifest.Snapshot) (string, error) {
+func readTldrArchive(path string) (entries []index.Entry, err error) {
+	f, err := os.Open(path)
+	if err != nil {
+		return nil, err
+	}
+	defer func() {
+		if closeErr := f.Close(); closeErr != nil && err == nil {
+			err = closeErr
+		}
+	}()
+	return tldr.EntriesFromArchive(f, manifest.AllPlatforms())
+}
+
+func readCheatArchive(path string) (entries []index.Entry, err error) {
+	f, err := os.Open(path)
+	if err != nil {
+		return nil, err
+	}
+	defer func() {
+		if closeErr := f.Close(); closeErr != nil && err == nil {
+			err = closeErr
+		}
+	}()
+	return cheat.EntriesFromArchive(f)
+}
+
+func (a *App) ensureSnapshot(ctx context.Context, name string, snapshot manifest.Snapshot, allowDownload bool) (string, error) {
 	file := fetch.File{
-		Name:   name + "-" + shortRevision(snapshot.Revision) + ".tar.gz",
+		Name:   name + "-" + manifest.ShortRevision(snapshot.Revision) + ".tar.gz",
 		URL:    snapshot.URL,
 		SHA256: snapshot.SHA256,
 		Size:   snapshot.Size,
 	}
-	return a.downloader().Ensure(ctx, a.Paths.CacheDir(), file, false)
+	downloader := a.downloader()
+	if !allowDownload {
+		if path, ok := downloader.Cached(a.Paths.CacheDir(), file); ok {
+			return path, nil
+		}
+		return "", ErrNotCached
+	}
+	return downloader.Ensure(ctx, a.Paths.CacheDir(), file, false)
 }
 
-func shortRevision(revision string) string {
-	if len(revision) > 12 {
-		return revision[:12]
+// indexUsable reports whether a cached index can serve this request without a
+// rebuild. Offline callers accept whatever is cached; the caller then disables
+// semantic ranking when the index does not match the model.
+func indexUsable(idx *index.Index, m *model.Model, allowDownload bool) bool {
+	if idx == nil {
+		return false
 	}
-	return revision
+	if m == nil {
+		return true
+	}
+	if !indexMatchesModel(idx, m) {
+		// Upgrade an entries-only index, or replace vectors from another
+		// model, even when downloads are disabled: the cached snapshots and
+		// the already-loaded model are enough.
+		return false
+	}
+	return !allowDownload || idx.Reference
+}
+
+func indexMatchesModel(idx *index.Index, m *model.Model) bool {
+	if idx == nil || m == nil || idx.Dim == 0 || idx.Dim != m.Dim() {
+		return false
+	}
+	if idx.ModelFingerprint != "" && m.Fingerprint() != "" && idx.ModelFingerprint != m.Fingerprint() {
+		return false
+	}
+	return true
 }
 
 // BuildIndex rebuilds the reference index from the pinned snapshots or local
@@ -215,10 +258,13 @@ func (a *App) BuildIndex(ctx context.Context, tldrDir, cheatDir string) (string,
 
 // Search runs a query and returns ranked, placeholder-filled commands.
 func (a *App) Search(ctx context.Context, opts SearchOptions) ([]search.Result, error) {
-	allowDownload := !opts.Offline && !a.Config.Offline
+	allowDownload := !opts.Offline
 	platform := opts.Platform
 	if platform == "" || platform == "auto" {
 		platform = config.ResolvePlatform(a.Config.Platform)
+	}
+	if err := config.ValidatePlatform(platform); err != nil {
+		return nil, err
 	}
 
 	var warnings []string
@@ -238,25 +284,10 @@ func (a *App) Search(ctx context.Context, opts SearchOptions) ([]search.Result, 
 	} else if !errors.Is(err, ErrNotCached) {
 		warnings = append(warnings, "reference index unavailable: "+err.Error())
 	}
-
-	recipeEntries, err := recipes.Load()
-	if err != nil {
-		return nil, err
-	}
-	var recipeIndex *index.Index
-	if m != nil {
-		recipeIndex, err = index.Build(recipeEntries, m, "how recipe book")
-		if err != nil {
-			return nil, err
-		}
-	} else {
-		recipeIndex = &index.Index{Version: index.FormatVersion, Entries: recipeEntries}
-	}
-
-	var sources []search.Source
-	sources = append(sources, search.Source{Name: "recipes", Index: recipeIndex, Recipe: true})
-	if referenceIndex != nil {
-		sources = append(sources, search.Source{Name: "reference", Index: referenceIndex})
+	if referenceIndex != nil && !indexMatchesModel(referenceIndex, m) {
+		// The cached index came from another model or is entries-only. Use the
+		// lexical half rather than mixing incompatible vectors.
+		m = nil
 	}
 
 	if opts.Verbose || allowDownload {
@@ -267,18 +298,17 @@ func (a *App) Search(ctx context.Context, opts SearchOptions) ([]search.Result, 
 		}
 	}
 
-	engine := search.New(sources, m, platform)
+	engine := search.New(referenceIndex, m, platform)
 	results := engine.Search(opts.Query, opts.Limit)
 	if len(results) == 0 {
 		return nil, errors.New("no matching command")
 	}
 	for i := range results {
-		command := results[i].Entry.Command
-		if generated, ok := compose.Command(opts.Query, results[i].Entry); ok {
+		command := fill.Fill(results[i].Entry.Command, opts.Query)
+		if generated, ok := compose.Command(opts.Query, index.Entry{Command: command}); ok {
 			command = generated
 			results[i].Generated = true
 		}
-		command = fill.Fill(command, opts.Query)
 		if generated, ok := compose.Options(opts.Query, command); ok {
 			command = generated
 			results[i].Generated = true
@@ -290,16 +320,9 @@ func (a *App) Search(ctx context.Context, opts SearchOptions) ([]search.Result, 
 
 func (a *App) downloader() *fetch.Downloader {
 	d := fetch.New()
-	d.UserAgent = "how/" + versionOrDev(a.Version)
+	d.UserAgent = "how/" + a.Version
 	d.Progress = a.Progress
 	return d
-}
-
-func versionOrDev(version string) string {
-	if version == "" {
-		return "dev"
-	}
-	return version
 }
 
 // Doctor returns a human-readable status report.
@@ -314,7 +337,7 @@ func (a *App) Doctor() string {
 	add := func(format string, args ...any) {
 		b = append(b, []byte(fmt.Sprintf(format, args...))...)
 	}
-	add("how %s\n", versionOrDev(a.Version))
+	add("how %s\n", a.Version)
 	add("os/arch:       %s/%s\n", runtime.GOOS, runtime.GOARCH)
 	add("config:        %s\n", a.Paths.ConfigFile())
 	add("data:          %s\n", a.Paths.DataDir())
@@ -323,11 +346,15 @@ func (a *App) Doctor() string {
 	add("model dir:     %s\n", modelDir)
 	add("index:         %s\n", cachedLabel(indexCached))
 	add("index file:    %s\n", indexFile)
+	if idx, err := index.Load(indexFile); err == nil {
+		add("index entries: %d\n", idx.Count())
+		add("index source:  %s\n", idx.Source)
+		add("index built:   %s\n", idx.BuiltAt.UTC().Format(time.RFC3339))
+	}
 	add("tldr snapshot:  %s\n", manifest.TldrSnapshot.Revision)
 	add("cheat snapshot: %s\n", manifest.CheatSnapshot.Revision)
 	add("recipes:       %d\n", len(recipeEntries))
 	add("platform:      %s\n", config.ResolvePlatform(a.Config.Platform))
-	add("offline:       %v\n", a.Config.Offline)
 	return string(b)
 }
 

@@ -80,6 +80,31 @@ func TestSaveLoadRoundTrip(t *testing.T) {
 	}
 }
 
+func TestBuildWithoutModelCreatesEntriesOnlyIndex(t *testing.T) {
+	entries := []Entry{{Title: "tar", Command: "tar xf archive.tar"}}
+	idx, err := Build(entries, nil, "recipes")
+	if err != nil {
+		t.Fatalf("Build() error = %v", err)
+	}
+	if idx.Dim != 0 || len(idx.Vectors) != 0 || len(idx.Scales) != 0 {
+		t.Fatalf("index has embedding data: dim=%d vectors=%d scales=%d", idx.Dim, len(idx.Vectors), len(idx.Scales))
+	}
+	path := filepath.Join(t.TempDir(), "index.idx")
+	if err := idx.Save(path); err != nil {
+		t.Fatalf("Save() error = %v", err)
+	}
+	loaded, err := Load(path)
+	if err != nil {
+		t.Fatalf("Load() error = %v", err)
+	}
+	if loaded.Count() != 1 || loaded.Dim != 0 {
+		t.Errorf("loaded shape = %d entries x %d dim", loaded.Count(), loaded.Dim)
+	}
+	if got := loaded.Similarity([]float32{1, 0}, 0); got != 0 {
+		t.Errorf("Similarity(entries-only) = %v, want 0", got)
+	}
+}
+
 func TestDedupeKeepsFirstCommandAndOrder(t *testing.T) {
 	tests := []struct {
 		name    string
@@ -118,6 +143,19 @@ func TestDedupeKeepsFirstCommandAndOrder(t *testing.T) {
 				{Title: "tar", Command: "tar -X file"},
 			},
 			want: []string{"tar -x file", "tar -X file"},
+		},
+		{
+			name: "go template fields are part of the command",
+			entries: []Entry{
+				{Title: "docker", Command: `docker ps --format '{{.Names}}'`},
+				{Title: "docker", Command: `docker ps --format '{{.Ports}}'`},
+				{Title: "docker", Command: `docker ps --format '{{.Status}}'`},
+			},
+			want: []string{
+				`docker ps --format '{{.Names}}'`,
+				`docker ps --format '{{.Ports}}'`,
+				`docker ps --format '{{.Status}}'`,
+			},
 		},
 		{
 			name: "empty commands are skipped",
