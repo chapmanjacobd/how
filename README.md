@@ -25,7 +25,7 @@ matching command.
 go install github.com/chapmanjacobd/how@latest
 ```
 
-Requires Go 1.24 or newer. Or build from a checkout:
+Requires Go 1.26 or newer. Or build from a checkout:
 
 ```console
 git clone https://github.com/chapmanjacobd/how
@@ -42,30 +42,29 @@ $env:Path += ";$(go env GOPATH)\bin"
 
 ## First run
 
-The first query downloads three pinned, checksummed assets:
+The first query downloads three pinned assets and verifies their checksums:
 
-| Asset | Size | Cache |
+| Asset | Size | Location |
 |---|---:|---|
 | `potion-base-8M` static embedding model | ~30 MB | `$XDG_DATA_HOME/how/models/potion-base-8M/` |
 | tldr-pages snapshot | ~7 MB | `$XDG_CACHE_HOME/how/` |
 | cheat/cheatsheets snapshot | ~100 KB | `$XDG_CACHE_HOME/how/` |
 
-It then embeds the reference table once and caches a ~10 MB index in
-`$XDG_DATA_HOME/how/index/`. After setup, queries are local, CPU-only, and
-offline.
+It then embeds the reference entries once and caches a ~10 MB index in
+`$XDG_DATA_HOME/how/index/`. After setup, queries are local and CPU-only.
 
 ```console
 $ how "convert png to jpg"      # downloads and indexes on first use
 ```
 
-Setup is idempotent: cached model files and source archives are reused, and
-only missing files are downloaded. The index is written only after a complete
-build, so there is no partial-index state. Superseded indexes and snapshot
-archives are removed from the default cache locations after a cache hit or a
+Setup is idempotent: **how** reuses cached model files and source archives. It
+downloads only missing files and writes the index only after a complete build,
+so a partial index never exists. **how** removes superseded indexes and
+snapshot archives from the default cache locations after a cache hit or a
 successful rebuild. The index name includes the recipe-book fingerprint, so
 upgrading **how** rebuilds the index when its built-in recipes change. After
-setup, queries only touch the network if the index itself is missing or the
-model or snapshots change.
+setup, queries access the network only when the index is missing, or when a
+model or snapshot changes.
 
 ## Why this design
 
@@ -73,23 +72,22 @@ A small generative model is tempting, but a 1.5B model is still roughly 1 GB of
 weights and can produce a plausible-looking `rm -rf` or `git reset --hard` for
 a harmless request. **how** instead retrieves from a curated reference table:
 
-1. **BM25** over command titles, descriptions, and command text.
-2. **Static embeddings** from [Model2Vec](https://github.com/MinishLab/model2vec)
+1. BM25 over command titles, descriptions, and command text.
+2. Static embeddings from [Model2Vec](https://github.com/MinishLab/model2vec)
    for paraphrase matching (`movie` → video, `folder` → directory).
-3. **A small recipe book** of common tasks, so frequent requests do not depend
-   on whether a reference page happens to include the exact example. Recipes
-   that use a particular shell's syntax are tagged with that shell family, so
-   bash loops are hidden in fish and fish builtins are hidden in bash.
-   PowerShell cmdlets and cmd builtins are likewise tagged, and recipes that
-   only run on Unix-like systems are tagged with a Unix platform. Recipes that
-   need X11 or Wayland are tagged with that display server, so desktop commands
-   match the session you are actually running.
-4. **Placeholder filling** for URLs, hosts, ports, sizes, and file extensions
+3. A small recipe book of common tasks, so frequent requests do not depend
+   on whether a reference page includes the exact example. Recipes that use a
+   particular shell's syntax carry that shell family tag: bash loops are hidden
+   in fish, and fish builtins are hidden in bash. PowerShell cmdlets and cmd
+   builtins have the same tags. Recipes that only run on Unix-like systems
+   carry a Unix platform tag. Recipes that need X11 or Wayland carry that
+   display server tag, so desktop commands match your session.
+4. Placeholder filling for URLs, hosts, ports, sizes, and file extensions
    that appear in the request. Paths, sources, and destinations are always left
    as `{{placeholders}}` for you to fill in.
 
-The result is deterministic, starts in well under a second on a laptop, uses
-about 30 MB of model weights, and only returns commands that came from a
+**how** is deterministic, starts in well under a second on a laptop, uses
+about 30 MB of model weights, and returns only commands that come from a
 reviewed reference table. It does not invent command families.
 
 ### Grounded composition
@@ -103,7 +101,7 @@ docker ps -a --format '{{.Names}}\t{{.Ports}}'
 ```
 
 The base command, allowed flags, and column vocabulary come from the reference
-table and a small family-specific grammar (`docker ps --format` today). If the
+table and a small family-specific grammar for `docker ps --format`. If the
 request does not name a supported field, `how` returns the matched entry
 unchanged. This is deliberately not free-form generation: the composer can
 rearrange known fields, but it cannot invent a new command or flag.
@@ -125,19 +123,19 @@ git log --graph --oneline ...
 ```
 
 Only options found in local documentation are eligible. Options that require a
-value are skipped, flags already present in the command are not added again,
-and if no local documentation exists the table entry is left unchanged. The
-lookup uses `man` and the standard fish, zsh, and bash completion directories;
-nothing is downloaded for this step.
+value are skipped. A flag already present in the command is not added twice. If
+no local documentation exists, the table entry is unchanged. The lookup uses
+`man` and the standard fish, zsh, and bash completion directories. It downloads
+nothing.
 
 The index is compiled from the [tldr-pages](https://github.com/tldr-pages/tldr)
 and [cheat/cheatsheets](https://github.com/cheat/cheatsheets) snapshots pinned
 in `internal/manifest/manifest.go`, plus the curated recipes in
 `internal/recipes/book/`. Each recipe file name declares the platform, shell,
-or display server it applies to, so the recipe entries themselves contain only
-a title, description, command, and keywords. For example,
+or display server it applies to, so recipe entries contain only a title,
+description, command, and keywords. For example,
 `platform-unix--shell-posix.json` holds Unix POSIX recipes, and
-`shell-bash+zsh.json` holds recipes that work in both bash and zsh. Some
+`shell-bash+zsh.json` holds recipes that work in bash and zsh. Some
 recipes are adapted from public TIL collections such as
 [simonw/til](https://github.com/simonw/til) and
 [woodruffw/til](https://github.com/woodruffw/til). Commands that appear in more
@@ -168,8 +166,8 @@ The active shell comes from `$SHELL` when it is set. On Windows, where `$SHELL`
 is usually unset, **how** checks the parent process first, then `PSModulePath`
 and `ComSpec`. This distinguishes PowerShell from cmd even though
 `PSModulePath` is defined system-wide. Recipes that need a specific shell family
-are filtered out elsewhere: `fish_add_path` is hidden in bash, bash loops are
-hidden in fish, and PowerShell cmdlets are hidden in both. Use `--shell common`
+are filtered out: `fish_add_path` is hidden in bash, bash loops are hidden in
+fish, and PowerShell cmdlets are hidden in both. Use `--shell common`
 to keep only shell-independent recipes, or `--shell bash`, `--shell zsh`,
 `--shell fish`, `--shell powershell`, `--shell cmd`, or `--shell posix` to
 inspect another family.
@@ -179,9 +177,9 @@ Windows session does not suggest `find`, `systemctl`, or POSIX-only pipelines.
 Commands that also work on Windows, such as Git, Docker, and FFmpeg, remain
 available.
 
-The active display server comes from `$XDG_SESSION_TYPE`, then
-`$WAYLAND_DISPLAY` and `$DISPLAY`. Recipes that only work on X11 or only on
-Wayland are filtered out elsewhere: `xclip` and `x11grab` are hidden in a
+The active display server comes from `$XDG_SESSION_TYPE`, with
+`$WAYLAND_DISPLAY` and `$DISPLAY` as fallbacks. Recipes that only work on X11
+or only on Wayland are filtered out: `xclip` and `x11grab` are hidden in a
 Wayland session, while `wl-copy` and `wf-recorder` are hidden in X11. Use
 `--display-server common` to keep only display-server-independent recipes, or
 `--display-server x11` and `--display-server wayland` to inspect another
@@ -220,7 +218,7 @@ how init fish --pick | source
 how init powershell --pick | Out-String | Invoke-Expression
 ```
 
-If `fzf` is not installed the picker falls back to the best match, so the
+If `fzf` is not installed, the picker falls back to the best match, so the
 integration still works without it.
 
 For a permanent installation, put the same command in your shell startup file:
@@ -297,7 +295,7 @@ model = "potion-base-8M"
 # Print more candidates by default.
 results = 1
 
-# auto detects the current OS. Other values include common, linux, osx,
+# auto uses the current OS. Other values include common, linux, osx,
 # windows, android, freebsd, netbsd, openbsd, and sunos.
 platform = "auto"
 
@@ -328,7 +326,7 @@ potion-base-8M         8M parameters, 256 dimensions, about 30 MB. The default.
 potion-retrieval-32M   32M parameters, 512 dimensions, about 130 MB. Better retrieval, slower first download.
 ```
 
-Changing the model in the config builds a separate index on the next query:
+Changing the model in the config builds a separate index:
 
 ```toml
 model = "potion-retrieval-32M"
@@ -349,8 +347,8 @@ how doctor               # show paths, model/index status, and versions
 
 A local `--tldr` or `--cheat` build replaces the cached index that queries use.
 Run `how index --rebuild` to return to the pinned snapshots. An explicitly
-requested local directory must contain pages or sheets; an empty or missing
-directory is an error rather than a silently incomplete index.
+requested local directory must contain pages or sheets. An empty or missing
+directory causes an error, not a silently incomplete index.
 
 ## XDG paths
 
@@ -388,7 +386,7 @@ Always read a command before running it, especially anything involving
 
 ```console
 make            # build ./bin/how
-make check      # gofmt check, go vet, and tests
+make check      # gofmt check, go vet, recipe check, and tests
 make lint       # golangci-lint with autofix
 make test-race  # tests with the race detector
 make install    # go install
@@ -404,10 +402,10 @@ go vet ./...
 go build -o how .
 ```
 
-The CI workflow in `.github/workflows/ci.yml` runs the tests on Linux, macOS,
-and Windows, plus a separate formatting and race-detector job. On Windows, use
-the `go` commands directly; the `make` targets assume a POSIX shell. Tagged
-releases build Linux, macOS, and Windows archives for amd64 and arm64 in
+The CI workflow in `.github/workflows/ci.yml` tests Linux, macOS, and Windows,
+and runs separate formatting and race-detector jobs. On Windows, use the `go`
+commands directly. The `make` targets assume a POSIX shell. Tagged releases
+build Linux, macOS, and Windows archives for amd64 and arm64 in
 `.github/workflows/release.yml`.
 
 `make bump-snapshots` resolves the latest tldr and cheat commits, recomputes

@@ -486,9 +486,8 @@ Usage:
   how doctor                           show cache paths and status
   how version                          print the version
 
-how only touches the network when a required file is missing. Models live in
-$XDG_DATA_HOME/how and snapshots and indexes live in $XDG_CACHE_HOME/how and
-$XDG_DATA_HOME/how/index.
+how uses the network only when a required file is missing. Models and indexes
+live in $XDG_DATA_HOME/how. Snapshots live in $XDG_CACHE_HOME/how.
 
 Configuration: $XDG_CONFIG_HOME/how/config.toml
 `)

@@ -67,7 +67,7 @@ bump-snapshots:
 check: fmt-check vet recipes-check test
 
 tidy:
-	$(GO) mod tidy -go=1.24.0
+	$(GO) mod tidy -go=1.26.0
 
 clean:
 	rm -rf $(BIN_DIR)
@@ -93,7 +93,7 @@ help:
 		'  recipes        normalize and deduplicate recipe files' \
 		'  recipes-check  fail when recipe files need cleanup' \
 		'  bump-snapshots update the pinned tldr and cheat revisions' \
-		'  tidy           tidy go.mod with the Go 1.24 language version' \
+		'  tidy           tidy go.mod with the Go 1.26 language version' \
 		'  run            build and run; pass arguments with ARGS="..."' \
 		'  clean          remove build output' \
 		'  help           show this message'
