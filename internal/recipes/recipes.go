@@ -223,7 +223,7 @@ func ValidShell(value string) bool {
 	}
 	for _, part := range strings.Split(value, ",") {
 		switch strings.ToLower(strings.TrimSpace(part)) {
-		case "common", "posix", "bash", "zsh", "fish", "powershell", "cmd":
+		case "common", "posix", "bash", "zsh", "fish", "nushell", "powershell", "cmd":
 		default:
 			return false
 		}

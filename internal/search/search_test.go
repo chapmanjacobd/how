@@ -104,6 +104,18 @@ func TestSearchPenalizesNegatedDescriptions(t *testing.T) {
 	}
 }
 
+func TestSearchPrefersEntryThatCoversEveryRequestWord(t *testing.T) {
+	entries := []index.Entry{
+		{Title: "docker", Description: "Remove stopped containers", Command: "docker container prune", Platform: "common"},
+		{Title: "docker", Description: "Show live container resource usage", Command: "docker stats", Platform: "common"},
+	}
+	s := New(&index.Index{Entries: entries}, nil, "linux")
+	results := s.Search("show docker container resource usage", 1)
+	if len(results) == 0 || results[0].Entry.Command != "docker stats" {
+		t.Errorf("Search() = %+v, want docker stats", results)
+	}
+}
+
 func TestSearchPrefersCommonCommandsOnTies(t *testing.T) {
 	entries := []index.Entry{
 		{Title: "colorls", Description: "List all files, including hidden files", Command: "colorls --all", Platform: "common"},

@@ -51,7 +51,7 @@ _how() {
       values=(auto common linux osx windows android freebsd netbsd openbsd sunos)
       ;;
     --shell)
-      values=(auto common posix bash zsh fish powershell cmd)
+      values=(auto common posix bash zsh fish nushell powershell cmd)
       ;;
     --display-server)
       values=(auto common x11 wayland windows macos)
@@ -71,7 +71,7 @@ const bashCompletion = `_how_completions() {
   prev="${COMP_WORDS[COMP_CWORD-1]}"
   case "$prev" in
     --platform) COMPREPLY=( $(compgen -W "auto common linux osx windows android freebsd netbsd openbsd sunos" -- "$cur") ); return ;;
-    --shell) COMPREPLY=( $(compgen -W "auto common posix bash zsh fish powershell cmd" -- "$cur") ); return ;;
+    --shell) COMPREPLY=( $(compgen -W "auto common posix bash zsh fish nushell powershell cmd" -- "$cur") ); return ;;
     --display-server) COMPREPLY=( $(compgen -W "auto common x11 wayland windows macos" -- "$cur") ); return ;;
     init) COMPREPLY=( $(compgen -W "zsh bash fish powershell --pick" -- "$cur") ); return ;;
     model) COMPREPLY=( $(compgen -W "--list --force" -- "$cur") ); return ;;
@@ -99,7 +99,7 @@ complete -c how -l explain -d 'Show the matched entry and score'
 complete -c how -l lexical -d 'Rank with BM25 only'
 complete -c how -s n -l results -r -d 'Number of results'
 complete -c how -l platform -r -a 'auto common linux osx windows android freebsd netbsd openbsd sunos'
-complete -c how -l shell -r -a 'auto common posix bash zsh fish powershell cmd'
+complete -c how -l shell -r -a 'auto common posix bash zsh fish nushell powershell cmd'
 complete -c how -l display-server -r -a 'auto common x11 wayland windows macos'
 `
 

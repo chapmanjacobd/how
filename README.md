@@ -172,7 +172,7 @@ and `ComSpec`. This distinguishes PowerShell from cmd even though
 are filtered out: `fish_add_path` is hidden in bash, bash loops are hidden in
 fish, and PowerShell cmdlets are hidden in both. Use `--shell common`
 to keep only shell-independent recipes, or `--shell bash`, `--shell zsh`,
-`--shell fish`, `--shell powershell`, `--shell cmd`, or
+`--shell fish`, `--shell nushell`, `--shell powershell`, `--shell cmd`, or
 `--shell posix` to inspect another family.
 
 Recipes that only run on Unix-like systems are tagged `unix` or `linux`, so a

@@ -85,6 +85,8 @@ func normalizeShell(name string) string {
 		return "posix"
 	case "common":
 		return "common"
+	case "nu", "nushell":
+		return "nushell"
 	case "pwsh", "powershell", "ps1":
 		return "powershell"
 	case "cmd.exe":
@@ -318,6 +320,12 @@ func (s *Searcher) Search(query string, limit int) []Result {
 		}
 		if descriptionHits > 0 {
 			score += math.Min(0.04, 0.02*float64(descriptionHits))
+		}
+		if !queryNegative && !negatesQuery(description, queryWords) && coversQueryWords(view, queryWords) {
+			// When one entry mentions every meaningful word in the request,
+			// prefer it over a nearby command that only shares the tool name
+			// or a prefix such as "docker container".
+			score += 0.08
 		}
 
 		// A query such as "compress an image" names a concrete target type.
@@ -879,6 +887,23 @@ func modifierWords(query string) []string {
 		out = append(out, word)
 	}
 	return out
+}
+
+// coversQueryWords reports whether an entry mentions every meaningful word in
+// the request. Short words and stop words are ignored so "a", "the", and "in"
+// do not prevent an otherwise complete match.
+func coversQueryWords(view *entryView, queryWords map[string]bool) bool {
+	meaningful := 0
+	for word := range queryWords {
+		if len(word) < 4 || stopWords[word] {
+			continue
+		}
+		meaningful++
+		if !textContainsWord(view.all, word) {
+			return false
+		}
+	}
+	return meaningful >= 2
 }
 
 func textContainsWord(text, word string) bool {

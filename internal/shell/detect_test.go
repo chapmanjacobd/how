@@ -13,6 +13,8 @@ func TestDetectFamily(t *testing.T) {
 		want         string
 	}{
 		{name: "fish", goos: "linux", shellPath: "/usr/bin/fish", want: "fish"},
+		{name: "nushell", goos: "linux", shellPath: "/usr/bin/nu", want: "nushell"},
+		{name: "nushell alias", goos: "linux", shellPath: "/usr/bin/nushell", want: "nushell"},
 		{name: "bash", goos: "linux", shellPath: "/bin/bash", want: "bash"},
 		{name: "zsh", goos: "linux", shellPath: "/bin/zsh", want: "zsh"},
 		{name: "sh", goos: "linux", shellPath: "/bin/sh", want: "posix"},

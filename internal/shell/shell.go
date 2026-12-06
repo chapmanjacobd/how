@@ -27,7 +27,8 @@ func Detect() string {
 // recipes. Unknown shells are treated as POSIX rather than as zsh.
 func DetectFamily() string {
 	family := detect(runtime.GOOS, os.Getenv("SHELL"), parentShellName(), os.Getenv("PSModulePath"), os.Getenv("ComSpec"))
-	if family == "zsh" || family == "bash" || family == "fish" || family == "powershell" || family == "cmd" {
+	if family == "zsh" || family == "bash" || family == "fish" || family == "nushell" ||
+		family == "powershell" || family == "cmd" {
 		return family
 	}
 	return "posix"
@@ -66,6 +67,8 @@ func canonical(name string) string {
 		return "bash"
 	case "fish":
 		return "fish"
+	case "nu", "nushell":
+		return "nushell"
 	case "pwsh", "powershell", "ps1":
 		return "powershell"
 	case "cmd":
