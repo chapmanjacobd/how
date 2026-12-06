@@ -373,7 +373,7 @@ Usage:
   how init [zsh|bash|fish]             print shell integration
   how model [--force] [--list]         download or inspect the embedding model
   how index [--rebuild] [--tldr DIR] [--cheat DIR]
-                                       build the command reference table
+                                       build the command index
   how doctor                           show cache paths and status
   how version                          print the version
 

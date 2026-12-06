@@ -1,8 +1,8 @@
 # how
 
 **how** turns a natural-language request into a shell command. It is a local,
-offline-first alternative to [API-backed terminal helpers](https://github.com/antonmedv/howto): no API keys, no
-telemetry, and no network requests after the first run.
+offline-first alternative to [API-backed terminal helpers](https://github.com/antonmedv/howto):
+no API keys or telemetry, and it runs offline once its data is cached.
 
 ```console
 $ how "list all container hostnames"
@@ -46,7 +46,7 @@ The first query downloads three pinned, checksummed assets:
 | cheat/cheatsheets snapshot | ~100 KB | `$XDG_CACHE_HOME/how/` |
 
 It then embeds the reference table once and caches a ~10 MB index in
-`$XDG_DATA_HOME/how/index/`. Later queries are local, CPU-only, and completely
+`$XDG_DATA_HOME/how/index/`. After setup, queries are local, CPU-only, and
 offline.
 
 ```console
@@ -117,7 +117,7 @@ nothing is downloaded for this step.
 The index is compiled from the [tldr-pages](https://github.com/tldr-pages/tldr)
 and [cheat/cheatsheets](https://github.com/cheat/cheatsheets) snapshots pinned
 in `internal/manifest/manifest.go`, plus the recipes in
-`internal/recipes/recipes.json`. Commands that appear in more than one sheet
+`internal/recipes/recipes.json`. Commands that appear in more than one source
 are indexed once, with tldr taking precedence over cheat.
 
 ## Usage
@@ -129,7 +129,8 @@ how --explain <description>       show the matched entry and score
 how --json <description>          print machine-readable results
 how --lexical <description>       use BM25 only, without the model
 how --offline <description>       use only cached data
-how --platform osx <description>  search macOS reference pages
+how --platform osx <description>  search macOS tldr pages
+how --verbose <description>       print cache and fallback details
 ```
 
 Queries can also come from stdin:
@@ -202,7 +203,7 @@ potion-base-8M         8M parameters, 256 dimensions, about 30 MB. The default.
 potion-retrieval-32M   32M parameters, 512 dimensions, about 130 MB. Better retrieval, slower first download.
 ```
 
-Switch models in the config and the next query builds a separate index:
+Changing the model in the config builds a separate index on the next query:
 
 ```toml
 model = "potion-retrieval-32M"
@@ -232,7 +233,7 @@ how doctor               # show paths, model/index status, and versions
 
 Relative `XDG_*` values are ignored, as the XDG specification requires.
 
-## What it will not do
+## What it does not do
 
 - It does not execute commands. It prints them; you review and run them.
 - It does not invent a command family. Composition is limited to whitelisted
