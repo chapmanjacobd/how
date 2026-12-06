@@ -75,16 +75,19 @@ func TestResolvePath(t *testing.T) {
 		t.Skipf("no home directory: %v", err)
 	}
 
+	root := t.TempDir()
+	dataDir := filepath.Join(root, "data")
+	absolute := filepath.Join(root, "index")
 	tests := []struct {
 		name    string
 		path    string
 		dataDir string
 		want    string
 	}{
-		{"absolute", "/tmp/index", "/data", "/tmp/index"},
-		{"relative", "index/foo.idx", "/data", filepath.Join("/data", "index", "foo.idx")},
-		{"home", "~/foo", "/data", filepath.Join(home, "foo")},
-		{"empty", "", "/data", ""},
+		{"absolute", absolute, dataDir, absolute},
+		{"relative", "index/foo.idx", dataDir, filepath.Join(dataDir, "index", "foo.idx")},
+		{"home", "~/foo", dataDir, filepath.Join(home, "foo")},
+		{"empty", "", dataDir, ""},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
