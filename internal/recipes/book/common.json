@@ -1117,10 +1117,9 @@
   },
   {
     "title": "docker",
-    "description": "Remove unused Docker images",
+    "description": "Clean up unused Docker images",
     "command": "docker image prune -a",
     "keywords": [
-      "remove",
       "unused",
       "images",
       "image",
