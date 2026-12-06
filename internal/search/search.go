@@ -71,8 +71,9 @@ func New(idx *index.Index, m *model.Model, platform string, shells ...string) *S
 	return s
 }
 
-// WithDisplayServer limits entries to the active X11 or Wayland session. An
-// empty value keeps only entries that work on either display server.
+// WithDisplayServer limits entries to the active display environment, such as
+// X11, Wayland, Windows, or macOS. An empty value keeps only entries that work
+// on every environment.
 func (s *Searcher) WithDisplayServer(name string) *Searcher {
 	s.displayServer = name
 	return s
@@ -529,8 +530,9 @@ func (s *Searcher) shellOK(entryShell string) bool {
 }
 
 // displayServerOK reports whether an entry is compatible with the active
-// display server. Entries without a display server restriction are always
-// eligible. X11 and Wayland entries are eligible only in that session.
+// display environment. Entries without a display environment restriction are
+// always eligible. X11, Wayland, Windows, and macOS entries are eligible only
+// in the matching environment.
 func (s *Searcher) displayServerOK(entryDisplayServer string) bool {
 	entryDisplayServer = strings.TrimSpace(entryDisplayServer)
 	if entryDisplayServer == "" || strings.EqualFold(entryDisplayServer, "common") {
@@ -538,14 +540,11 @@ func (s *Searcher) displayServerOK(entryDisplayServer string) bool {
 	}
 	current := normalizeDisplayServer(s.displayServer)
 	for _, want := range strings.Split(entryDisplayServer, ",") {
-		want = strings.ToLower(strings.TrimSpace(want))
-		switch want {
-		case "", "common", "all":
+		switch normalizeDisplayServer(want) {
+		case "", "all", "common":
 			return true
-		case "x11", "wayland":
-			if want == current {
-				return true
-			}
+		case current:
+			return true
 		}
 	}
 	return false
@@ -557,7 +556,11 @@ func normalizeDisplayServer(name string) string {
 		return "x11"
 	case "wayland", "wl":
 		return "wayland"
-	case "", "auto", "common":
+	case "windows", "win", "win32", "win64":
+		return "windows"
+	case "macos", "mac", "osx", "darwin":
+		return "macos"
+	case "", "auto", "all", "common":
 		return "common"
 	default:
 		return strings.ToLower(strings.TrimSpace(name))

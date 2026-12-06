@@ -44,9 +44,9 @@ type Entry struct {
 	// comma-separated combination. Empty and "common" mean the command is
 	// shell-independent.
 	Shell string `json:"shell,omitempty"`
-	// DisplayServer restricts an entry to X11 or Wayland, or a
+	// DisplayServer restricts an entry to X11, Wayland, Windows, macOS, or a
 	// comma-separated combination. Empty and "common" mean the command works
-	// on either display server.
+	// in every display environment.
 	DisplayServer string   `json:"display_server,omitempty"`
 	Source        string   `json:"source,omitempty"`
 	Keywords      []string `json:"keywords,omitempty"`

@@ -1,0 +1,14 @@
+[
+  {
+    "title": "ffmpeg",
+    "description": "Record the screen to a video file on Windows",
+    "command": "ffmpeg -f gdigrab -framerate 30 -i desktop {{destination}}",
+    "keywords": ["record", "screen", "desktop", "video", "capture", "screencast", "windows"]
+  },
+  {
+    "title": "ffmpeg",
+    "description": "Take a screenshot on Windows",
+    "command": "ffmpeg -f gdigrab -i desktop -frames:v 1 {{destination}}",
+    "keywords": ["screenshot", "take", "screen", "capture", "image", "windows"]
+  }
+]

@@ -302,7 +302,7 @@ func (c *CLI) runQuery(ctx context.Context, args []string) int {
 	fs.BoolVar(&lexical, "lexical", false, "rank with BM25 only")
 	fs.StringVar(&platform, "platform", "", "tldr platform: auto, common, linux, osx, windows, android, freebsd, netbsd, openbsd, sunos")
 	fs.StringVar(&shellName, "shell", "", "shell family: auto, common, posix, bash, zsh, fish, powershell, cmd")
-	fs.StringVar(&displayServer, "display-server", "", "display server: auto, common, x11, wayland")
+	fs.StringVar(&displayServer, "display-server", "", "display environment: auto, common, x11, wayland, windows, macos")
 	if err := fs.Parse(args); err != nil {
 		return 2
 	}
@@ -475,7 +475,7 @@ Usage:
   how --platform NAME <description>    search a specific tldr platform
   how --shell NAME <description>       search a shell family (auto, common, posix, bash, zsh, fish, powershell, cmd)
   how --display-server NAME <description>
-                                       search a display server (auto, common, x11, wayland)
+                                       search a display environment (auto, common, x11, wayland, windows, macos)
   how init [zsh|bash|fish|powershell] [--pick]
                                        print shell integration; --pick uses fzf
   how completions [zsh|bash|fish|powershell]

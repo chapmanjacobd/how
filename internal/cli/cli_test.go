@@ -160,6 +160,24 @@ func TestQueryDisplayServerFiltering(t *testing.T) {
 	if got := strings.TrimSpace(stdout.String()); !strings.Contains(got, "ffmpeg -f x11grab") {
 		t.Errorf("stdout = %q, want the X11 recorder", got)
 	}
+
+	stdout.Reset()
+	code = c.Run(context.Background(), []string{"--lexical", "--platform", "windows", "--shell", "cmd", "--display-server", "windows", "copy", "to", "the", "clipboard"})
+	if code != 0 {
+		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
+	}
+	if got := strings.TrimSpace(stdout.String()); got != "clip < {{path}}" {
+		t.Errorf("stdout = %q, want the Windows clipboard command", got)
+	}
+
+	stdout.Reset()
+	code = c.Run(context.Background(), []string{"--lexical", "--platform", "osx", "--shell", "zsh", "--display-server", "macos", "copy", "to", "the", "clipboard"})
+	if code != 0 {
+		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
+	}
+	if got := strings.TrimSpace(stdout.String()); got != "pbcopy < {{path}}" {
+		t.Errorf("stdout = %q, want the macOS clipboard command", got)
+	}
 }
 
 func TestQueryWindowsShell(t *testing.T) {

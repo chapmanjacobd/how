@@ -54,7 +54,7 @@ _how() {
       values=(auto common posix bash zsh fish powershell cmd)
       ;;
     --display-server)
-      values=(auto common x11 wayland)
+      values=(auto common x11 wayland windows macos)
       ;;
     *)
       values=(help init model index doctor version completions --help --version -n --results --json --explain --lexical --platform --shell --display-server)
@@ -72,7 +72,7 @@ const bashCompletion = `_how_completions() {
   case "$prev" in
     --platform) COMPREPLY=( $(compgen -W "auto common linux osx windows android freebsd netbsd openbsd sunos" -- "$cur") ); return ;;
     --shell) COMPREPLY=( $(compgen -W "auto common posix bash zsh fish powershell cmd" -- "$cur") ); return ;;
-    --display-server) COMPREPLY=( $(compgen -W "auto common x11 wayland" -- "$cur") ); return ;;
+    --display-server) COMPREPLY=( $(compgen -W "auto common x11 wayland windows macos" -- "$cur") ); return ;;
     init) COMPREPLY=( $(compgen -W "zsh bash fish powershell --pick" -- "$cur") ); return ;;
     model) COMPREPLY=( $(compgen -W "--list --force" -- "$cur") ); return ;;
     index) COMPREPLY=( $(compgen -W "--rebuild --tldr --cheat" -- "$cur") ); return ;;
@@ -100,7 +100,7 @@ complete -c how -l lexical -d 'Rank with BM25 only'
 complete -c how -s n -l results -r -d 'Number of results'
 complete -c how -l platform -r -a 'auto common linux osx windows android freebsd netbsd openbsd sunos'
 complete -c how -l shell -r -a 'auto common posix bash zsh fish powershell cmd'
-complete -c how -l display-server -r -a 'auto common x11 wayland'
+complete -c how -l display-server -r -a 'auto common x11 wayland windows macos'
 `
 
 const powershellCompletion = `Register-ArgumentCompleter -Native -CommandName how -ScriptBlock {

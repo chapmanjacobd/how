@@ -45,7 +45,7 @@ type SearchOptions struct {
 	Lexical  bool
 	Platform string
 	Shell    string
-	// DisplayServer overrides the detected X11 or Wayland session.
+	// DisplayServer overrides the detected display environment.
 	DisplayServer string
 }
 

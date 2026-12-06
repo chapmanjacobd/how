@@ -80,7 +80,7 @@ func ParseFilename(name string) (Constraints, error) {
 			constraints.Shell = value
 		case "display":
 			if !ValidDisplayServer(value) {
-				return Constraints{}, fmt.Errorf("recipe file %q has unsupported display server %q", name, value)
+				return Constraints{}, fmt.Errorf("recipe file %q has unsupported display environment %q", name, value)
 			}
 			constraints.DisplayServer = value
 		default:
@@ -248,15 +248,15 @@ func ValidPlatform(value string) bool {
 	return true
 }
 
-// ValidDisplayServer reports whether value is a supported recipe display
-// server or a comma-separated combination of supported display servers.
+// ValidDisplayServer reports whether value is a supported display environment
+// or a comma-separated combination of supported display environments.
 func ValidDisplayServer(value string) bool {
 	if value == "" {
 		return true
 	}
 	for _, part := range strings.Split(value, ",") {
 		switch strings.ToLower(strings.TrimSpace(part)) {
-		case "common", "x11", "wayland":
+		case "common", "x11", "wayland", "windows", "macos":
 		default:
 			return false
 		}

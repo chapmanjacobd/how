@@ -29,7 +29,7 @@ func TestLoad(t *testing.T) {
 			t.Errorf("entry %q has unsupported shell %q", entry.Title, entry.Shell)
 		}
 		if !ValidDisplayServer(entry.DisplayServer) {
-			t.Errorf("entry %q has unsupported display server %q", entry.Title, entry.DisplayServer)
+			t.Errorf("entry %q has unsupported display environment %q", entry.Title, entry.DisplayServer)
 		}
 		seenKeywords := make(map[string]bool, len(entry.Keywords))
 		for _, keyword := range entry.Keywords {
@@ -65,8 +65,11 @@ func TestParseFilename(t *testing.T) {
 		{name: "platform-unix.json", platform: "unix"},
 		{name: "shell-bash+zsh.json", shell: "bash,zsh"},
 		{name: "display-x11.json", displayServer: "x11"},
+		{name: "display-windows.json", displayServer: "windows"},
+		{name: "display-macos.json", displayServer: "macos"},
 		{name: "platform-unix--shell-posix.json", platform: "unix", shell: "posix"},
 		{name: "platform-linux--shell-posix--display-wayland.json", platform: "linux", shell: "posix", displayServer: "wayland"},
+		{name: "platform-windows--shell-powershell--display-windows.json", platform: "windows", shell: "powershell", displayServer: "windows"},
 		{name: "platform-unix--shell-bash,zsh.json", wantErr: true},
 		{name: "platform-unknown.json", wantErr: true},
 		{name: "shell-bash--shell-zsh.json", wantErr: true},

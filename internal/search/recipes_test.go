@@ -334,17 +334,26 @@ func TestRecipesFilterDisplayServerCommands(t *testing.T) {
 
 	tests := []struct {
 		displayServer string
+		platform      string
+		shell         string
 		query         string
 		want          string
 	}{
-		{"x11", "record the screen", "ffmpeg -f x11grab"},
-		{"wayland", "record the screen", "wf-recorder -f {{destination}}"},
-		{"x11", "copy to the clipboard", "xclip -selection clipboard < {{path}}"},
-		{"wayland", "copy to the clipboard", "wl-copy < {{path}}"},
+		{"x11", "linux", "bash", "record the screen", "ffmpeg -f x11grab"},
+		{"wayland", "linux", "bash", "record the screen", "wf-recorder -f {{destination}}"},
+		{"x11", "linux", "bash", "copy to the clipboard", "xclip -selection clipboard < {{path}}"},
+		{"wayland", "linux", "bash", "copy to the clipboard", "wl-copy < {{path}}"},
+		{"windows", "windows", "cmd", "record the screen", "ffmpeg -f gdigrab"},
+		{"windows", "windows", "cmd", "copy to the clipboard", "clip < {{path}}"},
+		{"windows", "windows", "powershell", "copy to the clipboard", "Set-Clipboard"},
+		{"windows", "windows", "powershell", "paste the clipboard to a file", "Get-Clipboard > {{destination}}"},
+		{"macos", "osx", "zsh", "record the screen", "screencapture -v {{destination}}"},
+		{"macos", "osx", "zsh", "copy to the clipboard", "pbcopy < {{path}}"},
+		{"macos", "osx", "zsh", "paste the clipboard to a file", "pbpaste > {{destination}}"},
 	}
 	for _, tt := range tests {
-		t.Run(tt.displayServer+"/"+tt.query, func(t *testing.T) {
-			s := New(&index.Index{Entries: entries}, nil, "linux").WithDisplayServer(tt.displayServer)
+		t.Run(tt.displayServer+"/"+tt.shell+"/"+tt.query, func(t *testing.T) {
+			s := New(&index.Index{Entries: entries}, nil, tt.platform, tt.shell).WithDisplayServer(tt.displayServer)
 			results := s.Search(tt.query, 1)
 			if len(results) == 0 {
 				t.Fatalf("Search(%q) returned no results", tt.query)

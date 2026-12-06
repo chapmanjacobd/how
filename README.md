@@ -80,8 +80,9 @@ a harmless request. **how** instead retrieves from a curated reference table:
    particular shell's syntax carry that shell family tag: bash loops are hidden
    in fish, and fish builtins are hidden in bash. PowerShell cmdlets and cmd
    builtins have the same tags. Recipes that only run on Unix-like systems
-   carry a Unix platform tag. Recipes that need X11 or Wayland carry that
-   display server tag, so desktop commands match your session.
+   carry a Unix platform tag. Recipes that need a particular desktop
+   environment carry an X11, Wayland, Windows, or macOS tag, so desktop
+   commands match your session.
 4. Placeholder filling for URLs, hosts, ports, sizes, and file extensions
    that appear in the request. Paths, sources, and destinations are always left
    as `{{placeholders}}` for you to fill in.
@@ -132,10 +133,12 @@ The index is compiled from the [tldr-pages](https://github.com/tldr-pages/tldr)
 and [cheat/cheatsheets](https://github.com/cheat/cheatsheets) snapshots pinned
 in `internal/manifest/manifest.go`, plus the curated recipes in
 `internal/recipes/book/`. Each recipe file name declares the platform, shell,
-or display server it applies to, so recipe entries contain only a title,
+or display environment it applies to, so recipe entries contain only a title,
 description, command, and keywords. For example,
-`platform-unix--shell-posix.json` holds Unix POSIX recipes, and
-`shell-bash+zsh.json` holds recipes that work in bash and zsh. Some
+`platform-unix--shell-posix.json` holds Unix POSIX recipes,
+`shell-bash+zsh.json` holds recipes that work in bash and zsh, and
+`display-windows--shell-powershell.json` holds the Windows clipboard recipes
+for PowerShell. Some
 recipes are adapted from public TIL collections such as
 [simonw/til](https://github.com/simonw/til) and
 [woodruffw/til](https://github.com/woodruffw/til). Commands that appear in more
@@ -152,7 +155,7 @@ how --lexical <description>       rank with BM25 only
 how --platform osx <description>  search macOS tldr pages
 how --shell fish <description>    show recipes for a specific shell family
 how --display-server x11 <description>
-                                  show recipes for a specific display server
+                                  show recipes for a specific display environment
 ```
 
 Queries can also come from stdin:
@@ -169,21 +172,23 @@ and `ComSpec`. This distinguishes PowerShell from cmd even though
 are filtered out: `fish_add_path` is hidden in bash, bash loops are hidden in
 fish, and PowerShell cmdlets are hidden in both. Use `--shell common`
 to keep only shell-independent recipes, or `--shell bash`, `--shell zsh`,
-`--shell fish`, `--shell powershell`, `--shell cmd`, or `--shell posix` to
-inspect another family.
+`--shell fish`, `--shell powershell`, `--shell cmd`, or
+`--shell posix` to inspect another family.
 
 Recipes that only run on Unix-like systems are tagged `unix` or `linux`, so a
 Windows session does not suggest `find`, `systemctl`, or POSIX-only pipelines.
 Commands that also work on Windows, such as Git, Docker, and FFmpeg, remain
 available.
 
-The active display server comes from `$XDG_SESSION_TYPE`, with
-`$WAYLAND_DISPLAY` and `$DISPLAY` as fallbacks. Recipes that only work on X11
-or only on Wayland are filtered out: `xclip` and `x11grab` are hidden in a
-Wayland session, while `wl-copy` and `wf-recorder` are hidden in X11. Use
-`--display-server common` to keep only display-server-independent recipes, or
-`--display-server x11` and `--display-server wayland` to inspect another
-environment.
+The active display environment is `windows` on Windows, `macos` on macOS, and
+on other systems comes from `$XDG_SESSION_TYPE`, with `$WAYLAND_DISPLAY` and
+`$DISPLAY` as fallbacks. Recipes that only work in one environment are filtered
+out: `xclip` and `x11grab` are hidden outside X11, while `wl-copy` and
+`wf-recorder` are hidden outside Wayland. Windows sessions use `clip` in cmd or
+`Set-Clipboard` in PowerShell, and macOS sessions use `pbcopy`. Use
+`--display-server common` to keep only environment-independent recipes, or
+`--display-server x11`, `--display-server wayland`, `--display-server windows`,
+and `--display-server macos` to inspect another environment.
 
 ### Shell integration
 
@@ -281,7 +286,7 @@ how completions powershell | Out-String | Invoke-Expression
 ```
 
 The scripts complete **how**'s own subcommands, flags, platform names, shell
-families, and display servers.
+families, and display environments.
 
 ## Configuration
 
