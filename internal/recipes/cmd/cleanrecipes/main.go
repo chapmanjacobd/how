@@ -22,11 +22,12 @@ import (
 )
 
 type entry struct {
-	Title       string   `json:"title"`
-	Description string   `json:"description"`
-	Command     string   `json:"command"`
-	Shell       string   `json:"shell,omitempty"`
-	Keywords    []string `json:"keywords"`
+	Title         string   `json:"title"`
+	Description   string   `json:"description"`
+	Command       string   `json:"command"`
+	Shell         string   `json:"shell,omitempty"`
+	DisplayServer string   `json:"display_server,omitempty"`
+	Keywords      []string `json:"keywords"`
 }
 
 type removedKeyword struct {
@@ -150,6 +151,9 @@ func validate(entries []entry) error {
 		if !recipes.ValidShell(entry.Shell) {
 			return fmt.Errorf("recipe %d has unsupported shell %q", i, entry.Shell)
 		}
+		if !recipes.ValidDisplayServer(entry.DisplayServer) {
+			return fmt.Errorf("recipe %d has unsupported display server %q", i, entry.DisplayServer)
+		}
 	}
 	return nil
 }
@@ -166,6 +170,7 @@ func clean(entries []entry) report {
 		current.Description = strings.TrimSpace(current.Description)
 		current.Command = strings.TrimSpace(current.Command)
 		current.Shell = strings.TrimSpace(current.Shell)
+		current.DisplayServer = strings.TrimSpace(current.DisplayServer)
 		current.Keywords = keywords
 		for _, keyword := range removed {
 			result.removedKeywords = append(result.removedKeywords, removedKeyword{
@@ -217,6 +222,7 @@ func entryKey(entry entry) string {
 		entry.Description,
 		entry.Command,
 		entry.Shell,
+		entry.DisplayServer,
 		strings.Join(entry.Keywords, "\x1f"),
 	}, "\x1e")
 }
@@ -275,6 +281,11 @@ func format(entries []entry) []byte {
 		if current.Shell != "" {
 			b.WriteString("    \"shell\": ")
 			b.WriteString(jsonString(current.Shell))
+			b.WriteString(",\n")
+		}
+		if current.DisplayServer != "" {
+			b.WriteString("    \"display_server\": ")
+			b.WriteString(jsonString(current.DisplayServer))
 			b.WriteString(",\n")
 		}
 		b.WriteString("    \"keywords\": ")

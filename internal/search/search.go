@@ -46,12 +46,13 @@ type scoredEntry struct {
 
 // Searcher ranks entries from one reference index.
 type Searcher struct {
-	idx      *index.Index
-	bm25     *bm25
-	model    *model.Model
-	platform string
-	shell    string
-	views    []entryView
+	idx           *index.Index
+	bm25          *bm25
+	model         *model.Model
+	platform      string
+	shell         string
+	displayServer string
+	views         []entryView
 }
 
 // New prepares a searcher. A nil model disables semantic ranking. The optional
@@ -67,6 +68,13 @@ func New(idx *index.Index, m *model.Model, platform string, shells ...string) *S
 		s.bm25 = newBM25(idx.Entries)
 		s.views = newEntryViews(idx.Entries)
 	}
+	return s
+}
+
+// WithDisplayServer limits entries to the active X11 or Wayland session. An
+// empty value keeps only entries that work on either display server.
+func (s *Searcher) WithDisplayServer(name string) *Searcher {
+	s.displayServer = name
 	return s
 }
 
@@ -175,6 +183,9 @@ func (s *Searcher) Search(query string, limit int) []Result {
 			continue
 		}
 		if !s.shellOK(entry.Shell) {
+			continue
+		}
+		if !s.displayServerOK(entry.DisplayServer) {
 			continue
 		}
 		c := candidate{
@@ -351,6 +362,42 @@ func (s *Searcher) shellOK(entryShell string) bool {
 		}
 	}
 	return false
+}
+
+// displayServerOK reports whether an entry is compatible with the active
+// display server. Entries without a display server restriction are always
+// eligible. X11 and Wayland entries are eligible only in that session.
+func (s *Searcher) displayServerOK(entryDisplayServer string) bool {
+	entryDisplayServer = strings.TrimSpace(entryDisplayServer)
+	if entryDisplayServer == "" || strings.EqualFold(entryDisplayServer, "common") {
+		return true
+	}
+	current := normalizeDisplayServer(s.displayServer)
+	for _, want := range strings.Split(entryDisplayServer, ",") {
+		want = strings.ToLower(strings.TrimSpace(want))
+		switch want {
+		case "", "common", "all":
+			return true
+		case "x11", "wayland":
+			if want == current {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+func normalizeDisplayServer(name string) string {
+	switch strings.ToLower(strings.TrimSpace(name)) {
+	case "x11", "xorg", "x":
+		return "x11"
+	case "wayland", "wl":
+		return "wayland"
+	case "", "auto", "common":
+		return "common"
+	default:
+		return strings.ToLower(strings.TrimSpace(name))
+	}
 }
 
 var mediaGroups = [][]string{

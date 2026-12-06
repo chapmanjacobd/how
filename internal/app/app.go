@@ -16,6 +16,7 @@ import (
 	"github.com/chapmanjacobd/how/internal/cheat"
 	"github.com/chapmanjacobd/how/internal/compose"
 	"github.com/chapmanjacobd/how/internal/config"
+	"github.com/chapmanjacobd/how/internal/display"
 	"github.com/chapmanjacobd/how/internal/fetch"
 	"github.com/chapmanjacobd/how/internal/fill"
 	"github.com/chapmanjacobd/how/internal/index"
@@ -44,6 +45,8 @@ type SearchOptions struct {
 	Lexical  bool
 	Platform string
 	Shell    string
+	// DisplayServer overrides the detected X11 or Wayland session.
+	DisplayServer string
 }
 
 // ModelDir returns the resolved model directory.
@@ -257,6 +260,13 @@ func (a *App) Search(ctx context.Context, opts SearchOptions) ([]search.Result, 
 	if shellName == "" || shellName == "auto" {
 		shellName = shell.DetectFamily()
 	}
+	displayServer := opts.DisplayServer
+	if displayServer == "" || displayServer == "auto" {
+		displayServer = display.Detect()
+	}
+	if err := display.Validate(displayServer); err != nil {
+		return nil, err
+	}
 
 	var warnings []string
 	var m *model.Model
@@ -284,7 +294,7 @@ func (a *App) Search(ctx context.Context, opts SearchOptions) ([]search.Result, 
 		}
 	}
 
-	engine := search.New(referenceIndex, m, platform, shellName)
+	engine := search.New(referenceIndex, m, platform, shellName).WithDisplayServer(displayServer)
 	results := engine.Search(opts.Query, opts.Limit)
 	if len(results) == 0 {
 		return nil, errors.New("no matching command")
@@ -341,6 +351,7 @@ func (a *App) Doctor() string {
 	add("cheat snapshot: %s\n", manifest.CheatSnapshot.Revision)
 	add("recipes:       %d\n", len(recipeEntries))
 	add("platform:      %s\n", config.ResolvePlatform(a.Config.Platform))
+	add("display:       %s\n", display.Detect())
 	return string(b)
 }
 

@@ -38,6 +38,9 @@ func Load() ([]index.Entry, error) {
 		if !ValidShell(entries[i].Shell) {
 			return nil, fmt.Errorf("recipe %d has unsupported shell %q", i, entries[i].Shell)
 		}
+		if !ValidDisplayServer(entries[i].DisplayServer) {
+			return nil, fmt.Errorf("recipe %d has unsupported display server %q", i, entries[i].DisplayServer)
+		}
 	}
 	return entries, nil
 }
@@ -51,6 +54,22 @@ func ValidShell(value string) bool {
 	for _, part := range strings.Split(value, ",") {
 		switch strings.ToLower(strings.TrimSpace(part)) {
 		case "common", "posix", "bash", "zsh", "fish":
+		default:
+			return false
+		}
+	}
+	return true
+}
+
+// ValidDisplayServer reports whether value is a supported recipe display
+// server or a comma-separated combination of supported display servers.
+func ValidDisplayServer(value string) bool {
+	if value == "" {
+		return true
+	}
+	for _, part := range strings.Split(value, ",") {
+		switch strings.ToLower(strings.TrimSpace(part)) {
+		case "common", "x11", "wayland":
 		default:
 			return false
 		}

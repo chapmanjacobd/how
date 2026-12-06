@@ -123,6 +123,30 @@ func TestQueryShellFiltering(t *testing.T) {
 	}
 }
 
+func TestQueryDisplayServerFiltering(t *testing.T) {
+	c, stdout, stderr := testCLI(t)
+	t.Setenv("XDG_SESSION_TYPE", "wayland")
+	t.Setenv("WAYLAND_DISPLAY", "wayland-0")
+	t.Setenv("DISPLAY", "")
+
+	code := c.Run(context.Background(), []string{"--lexical", "record", "the", "screen"})
+	if code != 0 {
+		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
+	}
+	if got := strings.TrimSpace(stdout.String()); got != "wf-recorder -f {{destination}}" {
+		t.Errorf("stdout = %q, want the Wayland recorder", got)
+	}
+
+	stdout.Reset()
+	code = c.Run(context.Background(), []string{"--lexical", "--display-server", "x11", "record", "the", "screen"})
+	if code != 0 {
+		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
+	}
+	if got := strings.TrimSpace(stdout.String()); !strings.Contains(got, "ffmpeg -f x11grab") {
+		t.Errorf("stdout = %q, want the X11 recorder", got)
+	}
+}
+
 func TestInit(t *testing.T) {
 	c, stdout, stderr := testCLI(t)
 	if code := c.Run(context.Background(), []string{"init", "zsh"}); code != 0 {

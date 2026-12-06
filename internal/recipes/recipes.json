@@ -1760,13 +1760,32 @@
     "title": "ffmpeg",
     "description": "Record the screen to a video file",
     "command": "ffmpeg -f x11grab -i :0.0 -c:v libx264 -preset ultrafast {{destination}}",
+    "display_server": "x11",
     "keywords": [
       "record",
       "screen",
       "desktop",
       "video",
       "capture",
-      "screencast"
+      "screencast",
+      "x11",
+      "xorg"
+    ]
+  },
+  {
+    "title": "wf-recorder",
+    "description": "Record the screen to a video file on Wayland",
+    "command": "wf-recorder -f {{destination}}",
+    "display_server": "wayland",
+    "keywords": [
+      "record",
+      "screen",
+      "desktop",
+      "video",
+      "capture",
+      "screencast",
+      "wayland",
+      "wlroots"
     ]
   },
   {
@@ -3108,28 +3127,40 @@
   },
   {
     "title": "magick",
-    "description": "Rotate an image 90 degrees",
+    "description": "Rotate an image 90 degrees clockwise",
     "command": "magick {{path}} -rotate 90 {{destination}}",
     "keywords": [
       "image",
       "photo",
       "picture",
-      "portrait",
+      "rotate",
+      "right",
+      "clockwise",
+      "cw",
       "orientation",
       "quarter",
       "turn",
-      "crop",
-      "border",
-      "aspect",
-      "resolution",
-      "pixels",
-      "dimensions",
-      "photography",
-      "resize",
-      "sharpen",
-      "grayscale",
-      "watermark",
-      "contrast"
+      "portrait",
+      "landscape"
+    ]
+  },
+  {
+    "title": "magick",
+    "description": "Rotate an image 90 degrees counterclockwise",
+    "command": "magick {{path}} -rotate -90 {{destination}}",
+    "keywords": [
+      "image",
+      "photo",
+      "picture",
+      "rotate",
+      "left",
+      "counterclockwise",
+      "ccw",
+      "orientation",
+      "quarter",
+      "turn",
+      "portrait",
+      "landscape"
     ]
   },
   {
@@ -9203,7 +9234,7 @@
     ]
   },
   {
-    "title": "bash",
+    "title": "shell",
     "description": "Organize files into folders by extension",
     "command": "for f in *.*; do mkdir -p \"${f##*.}\"; mv -- \"$f\" \"${f##*.}/\"; done",
     "shell": "posix",
@@ -9217,7 +9248,7 @@
     ]
   },
   {
-    "title": "bash",
+    "title": "shell",
     "description": "Replace spaces with underscores in filenames",
     "command": "for f in *; do mv -- \"$f\" \"${f// /_}\"; done",
     "shell": "bash,zsh",
@@ -9231,7 +9262,7 @@
     ]
   },
   {
-    "title": "bash",
+    "title": "shell",
     "description": "Add a prefix to every filename",
     "command": "for f in *; do mv -- \"$f\" \"{{prefix}}$f\"; done",
     "shell": "posix",
@@ -9244,7 +9275,7 @@
     ]
   },
   {
-    "title": "bash",
+    "title": "shell",
     "description": "Lowercase every filename",
     "command": "for f in *; do mv -- \"$f\" \"$(printf '%s' \"$f\" | tr '[:upper:]' '[:lower:]')\"; done",
     "shell": "posix",
@@ -9785,24 +9816,60 @@
     "title": "import",
     "description": "Take a screenshot",
     "command": "import -window root {{destination}}",
+    "display_server": "x11",
     "keywords": [
       "screenshot",
       "take",
       "screen",
       "capture",
-      "image"
+      "image",
+      "x11",
+      "xorg"
+    ]
+  },
+  {
+    "title": "grim",
+    "description": "Take a screenshot on Wayland",
+    "command": "grim {{destination}}",
+    "display_server": "wayland",
+    "keywords": [
+      "screenshot",
+      "take",
+      "screen",
+      "capture",
+      "image",
+      "wayland",
+      "wlroots"
     ]
   },
   {
     "title": "xrandr",
     "description": "Show screen resolutions and outputs",
     "command": "xrandr",
+    "display_server": "x11",
     "keywords": [
       "screen",
       "resolution",
       "monitor",
       "display",
-      "outputs"
+      "outputs",
+      "x11",
+      "xorg"
+    ]
+  },
+  {
+    "title": "wlr-randr",
+    "description": "Show screen resolutions and outputs on Wayland",
+    "command": "wlr-randr",
+    "display_server": "wayland",
+    "keywords": [
+      "screen",
+      "resolution",
+      "monitor",
+      "display",
+      "outputs",
+      "wayland",
+      "wlroots"
     ]
   },
   {
@@ -9857,22 +9924,54 @@
     "title": "xclip",
     "description": "Copy a file's contents to the clipboard",
     "command": "xclip -selection clipboard < {{path}}",
+    "display_server": "x11",
     "keywords": [
       "copy",
       "clipboard",
       "file",
-      "contents"
+      "contents",
+      "x11",
+      "xorg"
     ]
   },
   {
     "title": "xclip",
     "description": "Paste the clipboard to a file",
     "command": "xclip -selection clipboard -o > {{destination}}",
+    "display_server": "x11",
     "keywords": [
       "paste",
       "clipboard",
       "save",
-      "file"
+      "file",
+      "x11",
+      "xorg"
+    ]
+  },
+  {
+    "title": "wl-copy",
+    "description": "Copy a file's contents to the clipboard on Wayland",
+    "command": "wl-copy < {{path}}",
+    "display_server": "wayland",
+    "keywords": [
+      "copy",
+      "clipboard",
+      "file",
+      "contents",
+      "wayland"
+    ]
+  },
+  {
+    "title": "wl-paste",
+    "description": "Paste the clipboard to a file on Wayland",
+    "command": "wl-paste > {{destination}}",
+    "display_server": "wayland",
+    "keywords": [
+      "paste",
+      "clipboard",
+      "save",
+      "file",
+      "wayland"
     ]
   },
   {

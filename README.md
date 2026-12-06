@@ -72,7 +72,9 @@ a harmless request. **how** instead retrieves from a curated reference table:
 3. **A small recipe book** of common tasks, so frequent requests do not depend
    on whether a reference page happens to include the exact example. Recipes
    that use a particular shell's syntax are tagged with that shell family, so
-   bash loops are hidden in fish and fish builtins are hidden in bash.
+   bash loops are hidden in fish and fish builtins are hidden in bash. Recipes
+   that need X11 or Wayland are tagged with that display server, so desktop
+   commands match the session you are actually running.
 4. **Placeholder filling** for URLs, hosts, ports, sizes, and file extensions
    that appear in the request. Paths, sources, and destinations are always left
    as `{{placeholders}}` for you to fill in.
@@ -135,6 +137,8 @@ how --json <description>          print machine-readable results
 how --lexical <description>       rank with BM25 only
 how --platform osx <description>  search macOS tldr pages
 how --shell fish <description>    show recipes for a specific shell family
+how --display-server x11 <description>
+                                  show recipes for a specific display server
 ```
 
 Queries can also come from stdin:
@@ -149,6 +153,14 @@ are filtered out elsewhere: `fish_add_path` is hidden in bash, and bash loops
 are hidden in fish. Use `--shell common` to keep only shell-independent recipes,
 or `--shell bash`, `--shell zsh`, `--shell fish`, or `--shell posix` to inspect
 another family.
+
+The active display server comes from `$XDG_SESSION_TYPE`, then
+`$WAYLAND_DISPLAY` and `$DISPLAY`. Recipes that only work on X11 or only on
+Wayland are filtered out elsewhere: `xclip` and `x11grab` are hidden in a
+Wayland session, while `wl-copy` and `wf-recorder` are hidden in X11. Use
+`--display-server common` to keep only display-server-independent recipes, or
+`--display-server x11` and `--display-server wayland` to inspect another
+environment.
 
 ### Shell integration
 

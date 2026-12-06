@@ -244,7 +244,7 @@ func (c *CLI) runQuery(ctx context.Context, args []string) int {
 
 	var results int
 	var asJSON, explain, lexical bool
-	var platform, shellName string
+	var platform, shellName, displayServer string
 	fs.IntVar(&results, "n", 0, "number of commands to print")
 	fs.IntVar(&results, "results", 0, "number of commands to print")
 	fs.BoolVar(&asJSON, "json", false, "print JSON")
@@ -252,6 +252,7 @@ func (c *CLI) runQuery(ctx context.Context, args []string) int {
 	fs.BoolVar(&lexical, "lexical", false, "rank with BM25 only")
 	fs.StringVar(&platform, "platform", "", "tldr platform: auto, common, linux, osx, windows, android, freebsd, netbsd, openbsd, sunos")
 	fs.StringVar(&shellName, "shell", "", "shell family: auto, common, posix, bash, zsh, fish")
+	fs.StringVar(&displayServer, "display-server", "", "display server: auto, common, x11, wayland")
 	if err := fs.Parse(args); err != nil {
 		return 2
 	}
@@ -289,11 +290,12 @@ func (c *CLI) runQuery(ctx context.Context, args []string) int {
 	}
 
 	res, err := a.Search(ctx, app.SearchOptions{
-		Query:    query,
-		Limit:    limit,
-		Lexical:  lexical,
-		Platform: platform,
-		Shell:    shellName,
+		Query:         query,
+		Limit:         limit,
+		Lexical:       lexical,
+		Platform:      platform,
+		Shell:         shellName,
+		DisplayServer: displayServer,
 	})
 	if err != nil {
 		c.println(c.Stderr, "how:", err)
@@ -422,6 +424,8 @@ Usage:
   how --lexical <description>          rank with BM25 only
   how --platform NAME <description>    search a specific tldr platform
   how --shell NAME <description>       search a shell family (auto, common, posix, bash, zsh, fish)
+  how --display-server NAME <description>
+                                       search a display server (auto, common, x11, wayland)
   how init [zsh|bash|fish]             print shell integration
   how model [--force] [--list]         download or inspect the embedding model
   how index [--rebuild] [--tldr DIR] [--cheat DIR]

@@ -18,8 +18,8 @@ import (
 )
 
 const (
-	magic         = "HOWIDX5\n"
-	FormatVersion = 5
+	magic         = "HOWIDX6\n"
+	FormatVersion = 6
 	// MetricCosine is the only similarity metric stored in an index. Vectors
 	// are normalized before quantization, so a dot product with a normalized
 	// query is the cosine similarity.
@@ -42,10 +42,14 @@ type Entry struct {
 	// Shell restricts an entry to one or more shell families, such as
 	// "bash", "zsh", "fish", "posix", or a comma-separated combination.
 	// Empty and "common" mean the command is shell-independent.
-	Shell    string   `json:"shell,omitempty"`
-	Source   string   `json:"source,omitempty"`
-	Keywords []string `json:"keywords,omitempty"`
-	Recipe   bool     `json:"recipe,omitempty"`
+	Shell string `json:"shell,omitempty"`
+	// DisplayServer restricts an entry to X11 or Wayland, or a
+	// comma-separated combination. Empty and "common" mean the command works
+	// on either display server.
+	DisplayServer string   `json:"display_server,omitempty"`
+	Source        string   `json:"source,omitempty"`
+	Keywords      []string `json:"keywords,omitempty"`
+	Recipe        bool     `json:"recipe,omitempty"`
 }
 
 // Index is a compiled reference table.

@@ -80,11 +80,12 @@ func TestCleanRemovesExactDuplicateEntries(t *testing.T) {
 func TestFormatRoundTrip(t *testing.T) {
 	entries := []entry{
 		{
-			Title:       "find",
-			Description: "Find files",
-			Command:     `find {{path}} -name "<pattern>"`,
-			Shell:       "bash,zsh",
-			Keywords:    []string{"find", "files"},
+			Title:         "find",
+			Description:   "Find files",
+			Command:       `find {{path}} -name "<pattern>"`,
+			Shell:         "bash,zsh",
+			DisplayServer: "x11",
+			Keywords:      []string{"find", "files"},
 		},
 		{
 			Title:       "pdfunite",
@@ -107,5 +108,8 @@ func TestFormatOmitsEmptyShell(t *testing.T) {
 	data := string(format([]entry{{Title: "echo", Description: "Say hi", Command: "echo hi", Keywords: []string{"echo"}}}))
 	if strings.Contains(data, `"shell"`) {
 		t.Errorf("format() emitted an empty shell field:\n%s", data)
+	}
+	if strings.Contains(data, `"display_server"`) {
+		t.Errorf("format() emitted an empty display server field:\n%s", data)
 	}
 }

@@ -42,7 +42,7 @@ func TestRecipesRankCommonRequests(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	s := New(&index.Index{Entries: entries}, nil, "linux")
+	s := New(&index.Index{Entries: entries}, nil, "linux").WithDisplayServer("x11")
 
 	tests := []struct {
 		query string
@@ -219,6 +219,63 @@ func TestRecipesRankAdditionalRequests(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.query, func(t *testing.T) {
+			results := s.Search(tt.query, 1)
+			if len(results) == 0 {
+				t.Fatalf("Search(%q) returned no results", tt.query)
+			}
+			if !strings.Contains(results[0].Entry.Command, tt.want) {
+				t.Errorf("Search(%q) top = %q, want it to contain %q", tt.query, results[0].Entry.Command, tt.want)
+			}
+		})
+	}
+}
+
+func TestRecipesRotateImageLeftAndRight(t *testing.T) {
+	entries, err := recipes.Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := New(&index.Index{Entries: entries}, nil, "linux").WithDisplayServer("x11")
+
+	tests := []struct {
+		query string
+		want  string
+	}{
+		{"rotate image left", "magick {{path}} -rotate -90 {{destination}}"},
+		{"rotate image right", "magick {{path}} -rotate 90 {{destination}}"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.query, func(t *testing.T) {
+			results := s.Search(tt.query, 1)
+			if len(results) == 0 {
+				t.Fatalf("Search(%q) returned no results", tt.query)
+			}
+			if results[0].Entry.Command != tt.want {
+				t.Errorf("Search(%q) top = %q, want %q", tt.query, results[0].Entry.Command, tt.want)
+			}
+		})
+	}
+}
+
+func TestRecipesFilterDisplayServerCommands(t *testing.T) {
+	entries, err := recipes.Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	tests := []struct {
+		displayServer string
+		query         string
+		want          string
+	}{
+		{"x11", "record the screen", "ffmpeg -f x11grab"},
+		{"wayland", "record the screen", "wf-recorder -f {{destination}}"},
+		{"x11", "copy to the clipboard", "xclip -selection clipboard < {{path}}"},
+		{"wayland", "copy to the clipboard", "wl-copy < {{path}}"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.displayServer+"/"+tt.query, func(t *testing.T) {
+			s := New(&index.Index{Entries: entries}, nil, "linux").WithDisplayServer(tt.displayServer)
 			results := s.Search(tt.query, 1)
 			if len(results) == 0 {
 				t.Fatalf("Search(%q) returned no results", tt.query)
