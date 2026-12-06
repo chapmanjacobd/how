@@ -8,24 +8,37 @@ import (
 	"github.com/chapmanjacobd/how/internal/index"
 )
 
-type bm25Doc struct {
-	tf     map[string]int
-	length int
+type posting struct {
+	entryIx int32
+	tf      int32
 }
 
 type bm25 struct {
-	docs  []bm25Doc
-	idf   map[string]float64
-	avgdl float64
+	postings map[string][]posting
+	idf      map[string]float64
+	norm     []float64
+	scores   []float64
 }
 
+const (
+	bm25K1     = 1.2
+	bm25BParam = 0.75
+)
+
 func newBM25(entries []index.Entry) *bm25 {
-	docs := make([]bm25Doc, len(entries))
+	b := &bm25{
+		postings: make(map[string][]posting),
+		idf:      make(map[string]float64),
+		scores:   make([]float64, len(entries)),
+		norm:     make([]float64, len(entries)),
+	}
 	df := make(map[string]int)
+	lengths := make([]int, len(entries))
 	total := 0
 
+	tf := make(map[string]int)
 	for i, entry := range entries {
-		tf := make(map[string]int)
+		clear(tf)
 		addTokens(tf, entry.Title, 3)
 		addTokens(tf, entry.Description, 4)
 		addTokens(tf, entry.Command, 1)
@@ -34,23 +47,25 @@ func newBM25(entries []index.Entry) *bm25 {
 		}
 		length := 0
 		for term, count := range tf {
-			length += count
+			b.postings[term] = append(b.postings[term], posting{entryIx: int32(i), tf: int32(count)})
 			df[term]++
+			length += count
 		}
-		docs[i] = bm25Doc{tf: tf, length: length}
+		lengths[i] = length
 		total += length
 	}
 
 	avgdl := 1.0
-	if len(docs) > 0 && total > 0 {
-		avgdl = float64(total) / float64(len(docs))
+	if len(entries) > 0 && total > 0 {
+		avgdl = float64(total) / float64(len(entries))
 	}
-	idf := make(map[string]float64, len(df))
-	n := float64(len(docs))
 	for term, freq := range df {
-		idf[term] = math.Log(1 + (n-float64(freq)+0.5)/(float64(freq)+0.5))
+		b.idf[term] = math.Log(1 + (float64(len(entries))-float64(freq)+0.5)/(float64(freq)+0.5))
 	}
-	return &bm25{docs: docs, idf: idf, avgdl: avgdl}
+	for i, length := range lengths {
+		b.norm[i] = 1 - bm25BParam + bm25BParam*float64(length)/avgdl
+	}
+	return b
 }
 
 func addTokens(tf map[string]int, text string, weight int) {
@@ -59,27 +74,23 @@ func addTokens(tf map[string]int, text string, weight int) {
 	}
 }
 
-func (b *bm25) score(query map[string]float64, i int) float64 {
-	if i < 0 || i >= len(b.docs) {
-		return 0
+// scoreAll returns one BM25 score per entry. The returned slice is reused by
+// the next call, so callers must consume it before scoring another query.
+func (b *bm25) scoreAll(query map[string]float64) []float64 {
+	for i := range b.scores {
+		b.scores[i] = 0
 	}
-	doc := b.docs[i]
-	const k1 = 1.2
-	const bParam = 0.75
-	dl := float64(doc.length)
-	denomNorm := 1 - bParam + bParam*dl/b.avgdl
-
-	var score float64
 	for term, weight := range query {
-		f := doc.tf[term]
-		if f == 0 {
+		idf := b.idf[term]
+		if idf == 0 {
 			continue
 		}
-		idf := b.idf[term]
-		freq := float64(f)
-		score += weight * idf * freq * (k1 + 1) / (freq + k1*denomNorm)
+		for _, p := range b.postings[term] {
+			freq := float64(p.tf)
+			b.scores[p.entryIx] += weight * idf * freq * (bm25K1 + 1) / (freq + bm25K1*b.norm[p.entryIx])
+		}
 	}
-	return score
+	return b.scores
 }
 
 var stopWords = map[string]bool{

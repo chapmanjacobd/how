@@ -24,12 +24,33 @@ type Result struct {
 	Generated bool
 }
 
+// entryView holds the lowercased and tokenized forms of one entry that
+// ranking uses. Building them once per searcher avoids re-normalizing every
+// description for every query.
+type entryView struct {
+	titleTokens      []string
+	description      string
+	titleDesc        string
+	titleDescCommand string
+	all              string
+	commandPrefix    string
+	firstCommandWord string
+}
+
+type scoredEntry struct {
+	entryIx  int32
+	score    float64
+	semantic float64
+	lexical  float64
+}
+
 // Searcher ranks entries from one reference index.
 type Searcher struct {
 	idx      *index.Index
 	bm25     *bm25
 	model    *model.Model
 	platform string
+	views    []entryView
 }
 
 // New prepares a searcher. A nil model disables semantic ranking.
@@ -38,8 +59,47 @@ func New(idx *index.Index, m *model.Model, platform string) *Searcher {
 	if idx != nil && idx.Count() > 0 {
 		s.idx = idx
 		s.bm25 = newBM25(idx.Entries)
+		s.views = newEntryViews(idx.Entries)
 	}
 	return s
+}
+
+func newEntryViews(entries []index.Entry) []entryView {
+	views := make([]entryView, len(entries))
+	for i, entry := range entries {
+		title := strings.ToLower(entry.Title)
+		description := strings.ToLower(entry.Description)
+		command := strings.ToLower(entry.Command)
+
+		titleDesc := joinText(title, description)
+		titleDescCommand := joinText(titleDesc, command)
+		all := titleDescCommand
+		for _, keyword := range entry.Keywords {
+			all = joinText(all, strings.ToLower(keyword))
+		}
+
+		views[i] = entryView{
+			titleTokens:      tokenize(title),
+			description:      description,
+			titleDesc:        titleDesc,
+			titleDescCommand: titleDescCommand,
+			all:              all,
+			commandPrefix:    commandPrefix(entry.Command),
+			firstCommandWord: firstCommandWord(entry.Command),
+		}
+	}
+	return views
+}
+
+func joinText(left, right string) string {
+	switch {
+	case left == "":
+		return right
+	case right == "":
+		return left
+	default:
+		return left + " " + right
+	}
 }
 
 // Search returns up to limit commands, best first.
@@ -60,17 +120,20 @@ func (s *Searcher) Search(query string, limit int) []Result {
 	wantsSize := sizeTokenRE.MatchString(query)
 	extensionHints := fileExtensionHints(query)
 	queryLower := strings.ToLower(query)
-	queryWords := rawWords(query)
+	queryWords := make(map[string]bool)
+	for _, word := range wordList(query) {
+		queryWords[word] = true
+	}
 	wantsContainerList := queryTokens[stem("container")] && !strings.Contains(queryLower, "container image")
 	queryNegative := hasNegation(queryLower)
 	modifiers := modifierWords(query)
 
 	type candidate struct {
-		entryIx  int
+		entryIx  int32
 		lexical  float64
 		semantic float64
 	}
-	var candidates []candidate
+	candidates := make([]candidate, 0, s.idx.Count())
 
 	useSemantic := s.model != nil && s.idx.Dim > 0
 	var queryVec []float32
@@ -82,13 +145,14 @@ func (s *Searcher) Search(query string, limit int) []Result {
 		queryVec = s.model.Embed(semanticText)
 	}
 
+	lexicalScores := s.bm25.scoreAll(terms)
 	for j, entry := range s.idx.Entries {
 		if !s.platformOK(entry.Platform) {
 			continue
 		}
 		c := candidate{
-			entryIx: j,
-			lexical: s.bm25.score(terms, j),
+			entryIx: int32(j),
+			lexical: lexicalScores[j],
 		}
 		if useSemantic && len(queryVec) == s.idx.Dim {
 			c.semantic = s.idx.Similarity(queryVec, j)
@@ -102,16 +166,17 @@ func (s *Searcher) Search(query string, limit int) []Result {
 	// Calibrate scores so a weak best match does not look as confident as a
 	// strong one. BM25 growth is unbounded; cosine similarity is roughly
 	// bounded but model-specific.
-	results := make([]Result, 0, len(candidates))
+	scored := make([]scoredEntry, 0, len(candidates))
 	for _, c := range candidates {
 		entry := s.idx.Entries[c.entryIx]
+		view := &s.views[c.entryIx]
 		lexNorm := clamp(c.lexical/18, 0, 1)
 		semNorm := 0.0
 		if useSemantic {
 			semNorm = clamp((c.semantic-0.30)/0.50, 0, 1)
 		}
 
-		description := strings.ToLower(entry.Description)
+		description := view.description
 		if !queryNegative && negatesQuery(description, queryWords) {
 			lexNorm *= 0.25
 			semNorm *= 0.5
@@ -123,17 +188,16 @@ func (s *Searcher) Search(query string, limit int) []Result {
 		}
 		if entry.Recipe {
 			score += 0.22
-		} else if s.hasTitleBoost(entry, queryTokens) {
+		} else if hasTitleBoost(view, queryTokens) {
 			score += 0.08
 		}
-		if commonCommands[firstCommandWord(entry.Command)] {
+		if commonCommands[view.firstCommandWord] {
 			score += 0.03
 		}
 
 		descriptionHits := 0
-		titleAndDescription := strings.ToLower(entry.Title + " " + entry.Description)
 		for word := range queryWords {
-			if len(word) >= 5 && textContainsWord(titleAndDescription, word) {
+			if len(word) >= 5 && textContainsWord(view.titleDesc, word) {
 				descriptionHits++
 			}
 		}
@@ -145,10 +209,8 @@ func (s *Searcher) Search(query string, limit int) []Result {
 			score += 0.08
 		}
 		if len(extensionHints) > 0 {
-			text := strings.ToLower(entry.Title + " " + entry.Description + " " +
-				entry.Command + " " + strings.Join(entry.Keywords, " "))
 			for _, extension := range extensionHints {
-				if textContainsWord(text, extension) {
+				if textContainsWord(view.all, extension) {
 					score += 0.08
 				}
 			}
@@ -171,16 +233,15 @@ func (s *Searcher) Search(query string, limit int) []Result {
 			strings.Contains(entry.Command, "podman ps")) {
 			score += 0.10
 		}
-		if prefix := commandPrefix(entry.Command); prefix != "" && strings.Contains(prefix, " ") {
+		if prefix := view.commandPrefix; prefix != "" && strings.Contains(prefix, " ") {
 			if queryStartsWithCommand(queryLower, prefix) {
 				score += 0.30
 			}
 		}
 		if len(modifiers) > 0 {
-			text := strings.ToLower(entry.Title + " " + entry.Description + " " + entry.Command)
 			hits := 0
 			for _, modifier := range modifiers {
-				if textContainsWord(text, modifier) {
+				if textContainsWord(view.titleDescCommand, modifier) {
 					hits++
 				}
 			}
@@ -188,23 +249,22 @@ func (s *Searcher) Search(query string, limit int) []Result {
 				score += math.Min(0.12, 0.06*float64(hits))
 			}
 		}
-		results = append(results, Result{
-			Entry:    entry,
-			Score:    score,
-			Semantic: semNorm,
-			Lexical:  lexNorm,
-			Recipe:   entry.Recipe,
+		scored = append(scored, scoredEntry{
+			entryIx:  c.entryIx,
+			score:    score,
+			semantic: semNorm,
+			lexical:  lexNorm,
 		})
 	}
 
-	sort.SliceStable(results, func(i, j int) bool {
-		if results[i].Score != results[j].Score {
-			return results[i].Score > results[j].Score
+	sort.SliceStable(scored, func(i, j int) bool {
+		if scored[i].score != scored[j].score {
+			return scored[i].score > scored[j].score
 		}
-		return results[i].Lexical > results[j].Lexical
+		return scored[i].lexical > scored[j].lexical
 	})
 
-	return dedupe(results, limit)
+	return s.topResults(scored, limit)
 }
 
 func (s *Searcher) platformOK(platform string) bool {
@@ -214,12 +274,8 @@ func (s *Searcher) platformOK(platform string) bool {
 	return s.platform != "" && s.platform != "common" && platform == s.platform
 }
 
-func (s *Searcher) hasTitleBoost(entry index.Entry, queryTokens map[string]bool) bool {
-	title := strings.ToLower(strings.TrimSpace(entry.Title))
-	if title == "" {
-		return false
-	}
-	parts := tokenize(title)
+func hasTitleBoost(view *entryView, queryTokens map[string]bool) bool {
+	parts := view.titleTokens
 	if len(parts) == 0 || !commonCommands[parts[0]] {
 		return false
 	}
@@ -255,16 +311,23 @@ var commonCommands = map[string]bool{
 	"uptime": true, "useradd": true, "uuidgen": true, "wc": true, "zip": true,
 }
 
-func dedupe(results []Result, limit int) []Result {
+func (s *Searcher) topResults(scored []scoredEntry, limit int) []Result {
 	out := make([]Result, 0, limit)
 	seen := make(map[string]bool, limit)
-	for _, result := range results {
-		key := result.Entry.Command
+	for _, item := range scored {
+		entry := s.idx.Entries[item.entryIx]
+		key := entry.Command
 		if key == "" || seen[key] {
 			continue
 		}
 		seen[key] = true
-		out = append(out, result)
+		out = append(out, Result{
+			Entry:    entry,
+			Score:    item.score,
+			Semantic: item.semantic,
+			Lexical:  item.lexical,
+			Recipe:   entry.Recipe,
+		})
 		if len(out) == limit {
 			break
 		}
@@ -373,12 +436,30 @@ func isCommandWord(word string) bool {
 	return true
 }
 
-func rawWords(text string) map[string]bool {
-	words := make(map[string]bool)
-	for _, word := range wordList(text) {
-		words[word] = true
+// eachWord calls fn for each ASCII alphanumeric word in text. fn returns true
+// to stop the scan. The callback receives a substring of text, so scans of
+// pre-lowercased fields do not allocate.
+func eachWord(text string, fn func(string) bool) bool {
+	start := -1
+	for i := 0; i < len(text); i++ {
+		c := text[i]
+		if c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' {
+			if start < 0 {
+				start = i
+			}
+			continue
+		}
+		if start >= 0 {
+			if fn(text[start:i]) {
+				return true
+			}
+			start = -1
+		}
 	}
-	return words
+	if start >= 0 {
+		return fn(text[start:])
+	}
+	return false
 }
 
 var negationWords = map[string]bool{
@@ -388,31 +469,37 @@ var negationWords = map[string]bool{
 }
 
 func hasNegation(text string) bool {
-	words := rawWords(text)
-	for word := range negationWords {
-		if words[word] {
+	found := false
+	eachWord(text, func(word string) bool {
+		if negationWords[word] {
+			found = true
 			return true
 		}
-	}
-	return false
+		return false
+	})
+	return found
 }
 
 // negatesQuery reports whether the description uses a negation word directly
 // on a term from the query, as in "copy without preserving permissions" for
 // the request "copy files preserving permissions".
 func negatesQuery(description string, queryWords map[string]bool) bool {
-	words := wordList(description)
-	for i, word := range words {
-		if !negationWords[word] {
-			continue
-		}
-		for j := i + 1; j < len(words) && j <= i+6; j++ {
-			if queryWords[words[j]] {
+	remaining := 0
+	found := false
+	eachWord(description, func(word string) bool {
+		if remaining > 0 {
+			if queryWords[word] {
+				found = true
 				return true
 			}
+			remaining--
 		}
-	}
-	return false
+		if negationWords[word] {
+			remaining = 6
+		}
+		return false
+	})
+	return found
 }
 
 func wordList(text string) []string {
@@ -464,15 +551,15 @@ func modifierWords(query string) []string {
 }
 
 func textContainsWord(text, word string) bool {
-	for candidate := range rawWords(text) {
+	if word == "" {
+		return false
+	}
+	return eachWord(text, func(candidate string) bool {
 		if candidate == word {
 			return true
 		}
-		if len(word) >= 4 && (strings.HasPrefix(candidate, word) || strings.HasPrefix(word, candidate)) {
-			return true
-		}
-	}
-	return false
+		return len(word) >= 4 && (strings.HasPrefix(candidate, word) || strings.HasPrefix(word, candidate))
+	})
 }
 
 func queryStartsWithCommand(queryLower, prefix string) bool {
