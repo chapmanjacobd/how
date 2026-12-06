@@ -13,13 +13,13 @@ import (
 
 	"golang.org/x/term"
 
-	"github.com/xk/how/internal/app"
-	"github.com/xk/how/internal/config"
-	"github.com/xk/how/internal/fetch"
-	"github.com/xk/how/internal/manifest"
-	"github.com/xk/how/internal/search"
-	"github.com/xk/how/internal/shell"
-	"github.com/xk/how/internal/xdg"
+	"github.com/chapmanjacobd/how/internal/app"
+	"github.com/chapmanjacobd/how/internal/config"
+	"github.com/chapmanjacobd/how/internal/fetch"
+	"github.com/chapmanjacobd/how/internal/manifest"
+	"github.com/chapmanjacobd/how/internal/search"
+	"github.com/chapmanjacobd/how/internal/shell"
+	"github.com/chapmanjacobd/how/internal/xdg"
 )
 
 // CLI holds the streams and environment for one invocation.

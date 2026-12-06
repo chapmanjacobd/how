@@ -3,7 +3,7 @@ package compose
 import (
 	"testing"
 
-	"github.com/xk/how/internal/docs"
+	"github.com/chapmanjacobd/how/internal/docs"
 )
 
 func testDoc(options ...docs.Option) *docs.Docs {

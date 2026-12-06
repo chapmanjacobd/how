@@ -7,7 +7,7 @@ import (
 	"runtime/debug"
 	"syscall"
 
-	"github.com/xk/how/internal/cli"
+	"github.com/chapmanjacobd/how/internal/cli"
 )
 
 func main() {

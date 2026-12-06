@@ -10,8 +10,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/xk/how/internal/index"
-	"github.com/xk/how/internal/model"
+	"github.com/chapmanjacobd/how/internal/index"
+	"github.com/chapmanjacobd/how/internal/model"
 )
 
 // Source is one searchable reference table.

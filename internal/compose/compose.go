@@ -7,7 +7,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/xk/how/internal/index"
+	"github.com/chapmanjacobd/how/internal/index"
 )
 
 // Command returns a composed command when the request adds a modifier that

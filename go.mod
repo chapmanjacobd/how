@@ -1,4 +1,4 @@
-module github.com/xk/how
+module github.com/chapmanjacobd/how
 
 go 1.24.0
 

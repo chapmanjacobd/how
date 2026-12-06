@@ -22,13 +22,13 @@ matching command.
 ## Install
 
 ```console
-go install github.com/xk/how@latest
+go install github.com/chapmanjacobd/how@latest
 ```
 
 Requires Go 1.24 or newer. Or build from a checkout:
 
 ```console
-git clone https://github.com/xk/how
+git clone https://github.com/chapmanjacobd/how
 cd how
 go install .
 ```

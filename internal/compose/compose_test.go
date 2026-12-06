@@ -3,7 +3,7 @@ package compose
 import (
 	"testing"
 
-	"github.com/xk/how/internal/index"
+	"github.com/chapmanjacobd/how/internal/index"
 )
 
 func TestDockerPSAddsRequestedField(t *testing.T) {

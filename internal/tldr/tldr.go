@@ -11,7 +11,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/xk/how/internal/index"
+	"github.com/chapmanjacobd/how/internal/index"
 )
 
 // EntriesFromArchive reads a tldr source archive (tar.gz) and returns entries

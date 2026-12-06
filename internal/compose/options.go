@@ -4,7 +4,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/xk/how/internal/docs"
+	"github.com/chapmanjacobd/how/internal/docs"
 )
 
 // optionTarget is one requested modifier and the words to look for in local

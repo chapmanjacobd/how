@@ -5,7 +5,7 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/xk/how/internal/index"
+	"github.com/chapmanjacobd/how/internal/index"
 )
 
 type bm25Doc struct {

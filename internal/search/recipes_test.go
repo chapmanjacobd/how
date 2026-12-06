@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/xk/how/internal/index"
-	"github.com/xk/how/internal/recipes"
+	"github.com/chapmanjacobd/how/internal/index"
+	"github.com/chapmanjacobd/how/internal/recipes"
 )
 
 func TestRecipesRankCommonRequests(t *testing.T) {

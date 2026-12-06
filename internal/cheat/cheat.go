@@ -14,7 +14,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/xk/how/internal/index"
+	"github.com/chapmanjacobd/how/internal/index"
 )
 
 // EntriesFromArchive reads a cheat/cheatsheets source archive (tar.gz) and

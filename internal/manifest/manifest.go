@@ -6,7 +6,7 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/xk/how/internal/fetch"
+	"github.com/chapmanjacobd/how/internal/fetch"
 )
 
 // Model describes one downloadable Model2Vec static embedding model.

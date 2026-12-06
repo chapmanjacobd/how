@@ -3,7 +3,7 @@ package search
 import (
 	"testing"
 
-	"github.com/xk/how/internal/index"
+	"github.com/chapmanjacobd/how/internal/index"
 )
 
 func testEntries() []index.Entry {

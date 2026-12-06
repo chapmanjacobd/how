@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/xk/how/internal/xdg"
+	"github.com/chapmanjacobd/how/internal/xdg"
 )
 
 func testCLI(t *testing.T) (*CLI, *bytes.Buffer, *bytes.Buffer) {

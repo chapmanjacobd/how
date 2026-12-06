@@ -12,7 +12,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/xk/how/internal/xdg"
+	"github.com/chapmanjacobd/how/internal/xdg"
 )
 
 // ErrNotFound means no usable local documentation was found.
