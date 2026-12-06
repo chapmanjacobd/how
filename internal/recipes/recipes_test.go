@@ -127,6 +127,54 @@ func TestWindowsRecipesRankShellRequests(t *testing.T) {
 	}
 }
 
+func TestPowerShellRecipeTricksRank(t *testing.T) {
+	entries, err := Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := search.New(&index.Index{Entries: entries}, nil, "windows", "powershell")
+
+	tests := []struct {
+		query string
+		want  string
+	}{
+		{"replace text in a file", "(Get-Content {{path}} -Raw) -replace"},
+		{"remove blank lines from a file", "(Get-Content {{path}}) | Where-Object"},
+		{"follow a log file", "Get-Content {{path}} -Tail 20 -Wait"},
+		{"find files by extension", "-Filter '*.{{ext}}'"},
+		{"find empty files", "Where-Object Length -eq 0"},
+		{"find duplicate files", "Group-Object Hash"},
+		{"show total size of a directory", "Measure-Object Length -Sum"},
+		{"show disk usage by subdirectory", "[PSCustomObject]"},
+		{"rename files by replacing text", "Rename-Item -NewName"},
+		{"convert json to csv", "ConvertTo-Csv"},
+		{"show public ip address", "api.ipify.org"},
+		{"show drive letter of mounted iso", "Get-DiskImage"},
+		{"show powershell version", "$PSVersionTable.PSVersion"},
+		{"list local groups", "Get-LocalGroup"},
+		{"list installed programs", "CurrentVersion\\Uninstall"},
+		{"show windows defender status", "Get-MpComputerStatus"},
+		{"list installed updates", "Get-HotFix"},
+		{"show system uptime", "LastBootUpTime"},
+		{"base64 encode a string", "[Convert]::ToBase64String"},
+		{"map a network drive", "New-PSDrive"},
+		{"generate a battery report", "powercfg /batteryreport"},
+		{"list printers", "Get-Printer"},
+		{"run commands in parallel", "ForEach-Object -Parallel"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.query, func(t *testing.T) {
+			results := s.Search(tt.query, 1)
+			if len(results) == 0 {
+				t.Fatalf("Search(%q) returned no results", tt.query)
+			}
+			if got := results[0].Entry.Command; !strings.Contains(got, tt.want) {
+				t.Errorf("Search(%q) top = %q, want it to contain %q", tt.query, got, tt.want)
+			}
+		})
+	}
+}
+
 func TestFingerprintIsStable(t *testing.T) {
 	first := Fingerprint()
 	if len(first) != 16 {
