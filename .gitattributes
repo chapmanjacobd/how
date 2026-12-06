@@ -1,0 +1,3 @@
+# Check out every text file with LF endings on every platform. cleanrecipes
+# compares raw file bytes, so CRLF checkouts on Windows look like stale files.
+* text=auto eol=lf
