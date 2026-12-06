@@ -10,5 +10,11 @@
     "description": "Load a 1Password secret into an environment variable",
     "command": "export {{name}}=$(op item get '{{item}}' --fields password | jq -r)",
     "keywords": ["1password", "secret", "environment", "variable", "export", "op"]
+  },
+  {
+    "title": "read",
+    "description": "List usernames from the password file",
+    "command": "while IFS=: read -r user pass uid gid gecos home shell; do echo \"$user\"; done < /etc/passwd",
+    "keywords": ["list", "users", "usernames", "passwd", "read", "fields", "colon", "posix"]
   }
 ]

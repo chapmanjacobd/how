@@ -250,6 +250,70 @@ func TestBashRecipeTricksRank(t *testing.T) {
 	}
 }
 
+func TestPosixRecipeTricksRank(t *testing.T) {
+	entries, err := Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := search.New(&index.Index{Entries: entries}, nil, "linux", "posix")
+
+	tests := []struct {
+		query string
+		want  string
+	}{
+		{"use a default value for an unset variable", "${var:-"},
+		{"use an alternate value when a variable is set", "${var:+"},
+		{"get the length of a string", "${#var}"},
+		{"extract a substring from a string", "${var:"},
+		{"remove the longest prefix from a variable", "${var##"},
+		{"remove the longest suffix from a variable", "${var%%"},
+		{"access the tenth argument", "${10}"},
+		{"split a string on commas", "IFS=,"},
+		{"convert a relative path to an absolute path", "$PWD/$path"},
+		{"get the directory of a script", "CDPATH="},
+		{"check if a command is a builtin", "command -V"},
+		{"check if a variable is set even if empty", "${var+x}"},
+		{"test if a string starts with a prefix", "{{prefix}}*"},
+		{"test if a string ends with a suffix", "*{{suffix}}"},
+		{"test if a string contains a substring", "*{{pattern}}*"},
+		{"validate an integer", "*[!0-9]*"},
+		{"check if stdin is a terminal", "[ -t 0 ]"},
+		{"check if stdout is a terminal", "[ -t 1 ]"},
+		{"check if running as root", "id -u"},
+		{"check if a file is non-empty", "[ -s "},
+		{"check if a path is a symlink", "[ -L "},
+		{"check if a file is readable", "[ -r "},
+		{"check if a file is writable", "[ -w "},
+		{"check if a file is executable", "[ -x "},
+		{"loop over files only if they exist", "[ -e \"$f\" ] || continue"},
+		{"read a file line by line without a subshell", "done < {{path}}"},
+		{"loop a fixed number of times", "i=$((i + 1))"},
+		{"retry until success", "until "},
+		{"check if a process is running", "kill -0"},
+		{"save the pid of a background process", "pid=$!"},
+		{"kill background jobs on exit", "jobs -p"},
+		{"redirect a group of commands to a file", "} > {{path}}"},
+		{"log all output from a script", "exec >"},
+		{"print an error message to stderr", ">&2"},
+		{"exit on errors and unset variables", "set -eu"},
+		{"sort a file in the C locale", "LC_ALL=C sort"},
+		{"pass a filename that starts with a dash", "-- {{path}}"},
+		{"draw a separator line", "printf '%*s"},
+		{"prompt for input in POSIX sh", "printf '{{prompt}} '; read -r"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.query, func(t *testing.T) {
+			results := s.Search(tt.query, 1)
+			if len(results) == 0 {
+				t.Fatalf("Search(%q) returned no results", tt.query)
+			}
+			if got := results[0].Entry.Command; !strings.Contains(got, tt.want) {
+				t.Errorf("Search(%q) top = %q, want it to contain %q", tt.query, got, tt.want)
+			}
+		})
+	}
+}
+
 func TestFingerprintIsStable(t *testing.T) {
 	first := Fingerprint()
 	if len(first) != 16 {

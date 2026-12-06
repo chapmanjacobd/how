@@ -34,5 +34,239 @@
     "description": "Add a directory to the PATH for this session",
     "command": "export PATH=\"{{path}}:$PATH\"",
     "keywords": ["add", "path", "directory", "environment", "export", "session", "bash", "zsh"]
+  },
+  {
+    "title": "sh",
+    "description": "Use a default value when a variable is unset or empty",
+    "command": "echo \"${var:-{{default}}}\"",
+    "keywords": ["default", "unset", "empty", "variable", "parameter", "expansion", "posix"]
+  },
+  {
+    "title": "sh",
+    "description": "Use an alternate value when a variable is set and non-empty",
+    "command": "echo \"${var:+{{alternate}}}\"",
+    "keywords": ["alternate", "set", "variable", "parameter", "expansion", "posix"]
+  },
+  {
+    "title": "sh",
+    "description": "Get the length of a string",
+    "command": "echo \"${#var}\"",
+    "keywords": ["length", "string", "characters", "count", "variable", "posix"]
+  },
+  {
+    "title": "sh",
+    "description": "Extract a substring from a variable",
+    "command": "echo \"${var:{{offset}}:{{length}}}\"",
+    "keywords": ["substring", "extract", "slice", "characters", "variable", "posix"]
+  },
+  {
+    "title": "sh",
+    "description": "Remove the longest matching prefix from a variable",
+    "command": "echo \"${var##{{pattern}}}\"",
+    "keywords": ["remove", "longest", "prefix", "variable", "parameter", "expansion", "posix"]
+  },
+  {
+    "title": "sh",
+    "description": "Remove the longest matching suffix from a variable",
+    "command": "echo \"${var%%{{pattern}}}\"",
+    "keywords": ["remove", "longest", "suffix", "variable", "parameter", "expansion", "posix"]
+  },
+  {
+    "title": "sh",
+    "description": "Access a positional parameter above nine",
+    "command": "echo \"${10}\"",
+    "keywords": ["positional", "parameter", "argument", "tenth", "ten", "posix"]
+  },
+  {
+    "title": "sh",
+    "description": "Split a string on a delimiter into positional parameters",
+    "command": "(IFS=,; set -f; set -- $var; printf '%s\\n' \"$@\")",
+    "keywords": ["split", "string", "delimiter", "comma", "arguments", "posix"]
+  },
+  {
+    "title": "sh",
+    "description": "Convert a relative path to an absolute path",
+    "command": "case $path in /*) ;; *) path=$PWD/$path ;; esac; printf '%s\\n' \"$path\"",
+    "keywords": ["absolute", "path", "relative", "resolve", "posix"]
+  },
+  {
+    "title": "sh",
+    "description": "Get the directory of the current script in POSIX sh",
+    "command": "script_dir=$(CDPATH= cd -- \"$(dirname -- \"$0\")\" && pwd)",
+    "keywords": ["script", "directory", "location", "posix", "sh"]
+  },
+  {
+    "title": "command",
+    "description": "Show how the shell will interpret a command",
+    "command": "command -V {{command}}",
+    "keywords": ["check", "command", "type", "builtin", "function", "alias", "posix"]
+  },
+  {
+    "title": "test",
+    "description": "Test whether a variable is set, even when it is empty",
+    "command": "[ -n \"${var+x}\" ] && echo set",
+    "keywords": ["test", "variable", "set", "defined", "empty", "posix"]
+  },
+  {
+    "title": "case",
+    "description": "Test whether a string starts with a prefix",
+    "command": "case $var in {{prefix}}*) echo match ;; esac",
+    "keywords": ["test", "string", "starts", "prefix", "case", "posix"]
+  },
+  {
+    "title": "case",
+    "description": "Test whether a string ends with a suffix",
+    "command": "case $var in *{{suffix}}) echo match ;; esac",
+    "keywords": ["test", "string", "ends", "suffix", "case", "posix"]
+  },
+  {
+    "title": "case",
+    "description": "Test whether a string contains a substring",
+    "command": "case $var in *{{pattern}}*) echo match ;; esac",
+    "keywords": ["test", "string", "contains", "substring", "case", "posix"]
+  },
+  {
+    "title": "case",
+    "description": "Validate that a value is a non-negative integer",
+    "command": "case $var in ''|*[!0-9]*) echo invalid ;; *) echo valid ;; esac",
+    "keywords": ["validate", "integer", "number", "numeric", "input", "case", "posix"]
+  },
+  {
+    "title": "test",
+    "description": "Check whether standard input is a terminal",
+    "command": "[ -t 0 ] && echo interactive",
+    "keywords": ["check", "stdin", "terminal", "tty", "interactive", "posix"]
+  },
+  {
+    "title": "test",
+    "description": "Check whether standard output is a terminal",
+    "command": "[ -t 1 ] && echo terminal",
+    "keywords": ["check", "stdout", "terminal", "tty", "color", "posix"]
+  },
+  {
+    "title": "test",
+    "description": "Check whether the script is running as root",
+    "command": "[ \"$(id -u)\" -eq 0 ] && echo root",
+    "keywords": ["check", "root", "user", "uid", "privilege", "posix"]
+  },
+  {
+    "title": "test",
+    "description": "Check whether a file is non-empty",
+    "command": "[ -s {{path}} ]",
+    "keywords": ["check", "file", "non-empty", "size", "empty", "posix"]
+  },
+  {
+    "title": "test",
+    "description": "Check whether a path is a symbolic link",
+    "command": "[ -L {{path}} ]",
+    "keywords": ["check", "symlink", "symbolic", "link", "path", "posix"]
+  },
+  {
+    "title": "test",
+    "description": "Check whether a file is readable",
+    "command": "[ -r {{path}} ]",
+    "keywords": ["check", "file", "readable", "permission", "posix"]
+  },
+  {
+    "title": "test",
+    "description": "Check whether a file is writable",
+    "command": "[ -w {{path}} ]",
+    "keywords": ["check", "file", "writable", "permission", "posix"]
+  },
+  {
+    "title": "test",
+    "description": "Check whether a file is executable",
+    "command": "[ -x {{path}} ]",
+    "keywords": ["check", "file", "executable", "permission", "posix"]
+  },
+  {
+    "title": "for",
+    "description": "Loop over files without acting on an unmatched glob",
+    "command": "for f in *.{{ext}}; do [ -e \"$f\" ] || continue; {{command}} \"$f\"; done",
+    "keywords": ["loop", "files", "glob", "unmatched", "guard", "extension", "posix"]
+  },
+  {
+    "title": "read",
+    "description": "Read a file line by line without a subshell",
+    "command": "while IFS= read -r line; do {{command}} \"$line\"; done < {{path}}",
+    "keywords": ["read", "file", "line", "loop", "subshell", "whitespace", "posix"]
+  },
+  {
+    "title": "while",
+    "description": "Loop a fixed number of times in POSIX sh",
+    "command": "i=0; while [ \"$i\" -lt {{count}} ]; do {{command}}; i=$((i + 1)); done",
+    "keywords": ["loop", "count", "number", "times", "counter", "posix"]
+  },
+  {
+    "title": "until",
+    "description": "Retry a command until it succeeds",
+    "command": "until {{command}}; do sleep 1; done",
+    "keywords": ["retry", "until", "succeed", "wait", "loop", "posix"]
+  },
+  {
+    "title": "kill",
+    "description": "Check whether a process is still running",
+    "command": "kill -0 \"$pid\" 2>/dev/null && echo running",
+    "keywords": ["check", "process", "pid", "running", "alive", "kill", "posix"]
+  },
+  {
+    "title": "sh",
+    "description": "Save the PID of a background command",
+    "command": "{{command}} & pid=$!",
+    "keywords": ["save", "pid", "background", "process", "job", "posix"]
+  },
+  {
+    "title": "trap",
+    "description": "Kill background jobs when the script exits",
+    "command": "trap 'kill $(jobs -p) 2>/dev/null' EXIT",
+    "keywords": ["kill", "background", "jobs", "cleanup", "exit", "trap", "posix"]
+  },
+  {
+    "title": "sh",
+    "description": "Redirect a group of commands to a file",
+    "command": "{ {{command1}}; {{command2}}; } > {{path}}",
+    "keywords": ["redirect", "group", "commands", "output", "file", "posix"]
+  },
+  {
+    "title": "exec",
+    "description": "Redirect all output from the rest of a script",
+    "command": "exec >{{path}} 2>&1",
+    "keywords": ["redirect", "script", "output", "errors", "log", "exec", "posix"]
+  },
+  {
+    "title": "printf",
+    "description": "Print a message to standard error",
+    "command": "printf '%s\\n' '{{message}}' >&2",
+    "keywords": ["print", "message", "stderr", "error", "diagnostic", "posix"]
+  },
+  {
+    "title": "set",
+    "description": "Exit on errors and unset variables in a POSIX script",
+    "command": "set -eu",
+    "keywords": ["strict", "mode", "errors", "unset", "variables", "script", "posix"]
+  },
+  {
+    "title": "sort",
+    "description": "Sort a file in the C locale for stable byte order",
+    "command": "LC_ALL=C sort {{path}}",
+    "keywords": ["sort", "locale", "stable", "deterministic", "bytes", "posix"]
+  },
+  {
+    "title": "sh",
+    "description": "Pass a filename that starts with a dash",
+    "command": "{{command}} -- {{path}}",
+    "keywords": ["dash", "hyphen", "filename", "options", "end", "posix"]
+  },
+  {
+    "title": "printf",
+    "description": "Repeat a character to draw a separator line",
+    "command": "printf '%*s\\n' {{count}} '' | tr ' ' '='",
+    "keywords": ["repeat", "character", "separator", "line", "divider", "printf", "posix"]
+  },
+  {
+    "title": "read",
+    "description": "Prompt for input without bash-specific read options",
+    "command": "printf '{{prompt}} '; read -r {{var}}",
+    "keywords": ["prompt", "input", "read", "portable", "posix"]
   }
 ]
