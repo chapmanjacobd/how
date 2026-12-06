@@ -314,6 +314,116 @@ func TestPosixRecipeTricksRank(t *testing.T) {
 	}
 }
 
+func TestFishRecipeTricksRank(t *testing.T) {
+	entries, err := Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := search.New(&index.Index{Entries: entries}, nil, "linux", "fish")
+
+	tests := []struct {
+		query string
+		want  string
+	}{
+		{"split a string on commas", "string split"},
+		{"join a list into a string", "string join"},
+		{"replace all occurrences of text in a string", "string replace -a"},
+		{"replace text with a regex", "string replace -r"},
+		{"extract a regex capture group", "string match -rg"},
+		{"test if a string matches a regex", "string match -qr"},
+		{"extract a substring", "string sub -s"},
+		{"escape a string for the shell", "string escape -- "},
+		{"url encode a string", "string escape --style=url"},
+		{"uppercase a string", "string upper"},
+		{"trim whitespace from a string", "string trim"},
+		{"collect multiline output into a variable", "string collect"},
+		{"split nul separated output", "string split0"},
+		{"print a nul separated list", "string join0"},
+		{"get the basename of a path", "path basename {{path}}"},
+		{"get the filename without extension", "path basename -E"},
+		{"get the dirname of a path", "path dirname"},
+		{"get the extension of a path", "path extension"},
+		{"change the extension of a file", "path change-extension"},
+		{"normalize a path", "path normalize"},
+		{"resolve a path", "path resolve"},
+		{"check if a path is a file", "path is -f"},
+		{"check if a path is a directory", "path is -d"},
+		{"filter a list to files", "path filter -f"},
+		{"evaluate a math expression", "math '{{expression}}'"},
+		{"round a number to the nearest integer", "math 'round("},
+		{"generate a random number", "random {{start}}"},
+		{"pick a random item from a list", "random choice"},
+		{"get the last item in a list", "echo $list[-1]"},
+		{"get a slice of a list", "echo $list["},
+		{"count items in a list", "count $list"},
+		{"check if a list contains an item", "contains --"},
+		{"find the index of an item in a list", "contains -i"},
+		{"append an item to a list", "set -a"},
+		{"prepend an item to a list", "set -p"},
+		{"remove an item from a list by index", "set -e {{name}}["},
+		{"show variable scope", "set --show"},
+		{"check if a variable is set", "set -q"},
+		{"erase a variable", "set -e {{name}}"},
+		{"check if a command exists", "command -sq"},
+		{"list functions", "functions --names"},
+		{"check if a function exists", "functions -q"},
+		{"copy a function", "functions -c"},
+		{"edit a function interactively", "funced"},
+		{"create an alias and save it", "alias --save"},
+		{"get the directory of the current script", "status dirname"},
+		{"check if running in a command substitution", "status is-command-substitution"},
+		{"show the exit status of the last command", "echo $status"},
+		{"show the exit status of a pipeline", "echo $pipestatus"},
+		{"show how long the last command took", "echo $CMD_DURATION"},
+		{"loop over a list", "for x in $list"},
+		{"read a file line by line", "while read -l"},
+		{"loop a fixed number of times", "for i in (seq"},
+		{"loop over files recursively", "**/*.{{ext}}"},
+		{"use a switch statement", "switch $var"},
+		{"run a command only if the previous command succeeds", "; and "},
+		{"retry a command until it succeeds", "while not"},
+		{"read nul separated input", "read -z"},
+		{"search history with a prefix", "history search --prefix"},
+		{"delete a command from history", "history delete --exact"},
+		{"merge history from other sessions", "history merge"},
+		{"add a command to history without running it", "history append"},
+		{"create an abbreviation that expands anywhere", "abbr --add {{name}} --position anywhere"},
+		{"create an abbreviation with the cursor in the middle", "--set-cursor"},
+		{"bind a key to a command", "bind {{key}}"},
+		{"erase a key binding", "bind --erase"},
+		{"show the name of a key", "fish_key_reader"},
+		{"use vi key bindings", "fish_vi_key_bindings"},
+		{"add a completion for a command", "complete -c {{command}} -a"},
+		{"inherit completions from another command", "complete -c {{command}} -w"},
+		{"change the fish prompt theme", "fish_config prompt choose"},
+		{"format a fish script", "fish_indent --write"},
+		{"copy a file to the clipboard", "fish_clipboard_copy"},
+		{"run fish without loading config", "fish --no-config"},
+		{"profile fish startup", "fish --profile-startup"},
+		{"move a directory to the front of path", "fish_add_path --move"},
+		{"run a function when a variable changes", "--on-variable"},
+		{"run a function on a custom event", "--on-event"},
+		{"emit a custom event", "emit {{event}}"},
+		{"get the current command line", "commandline"},
+		{"replace the current command line", "commandline -r"},
+		{"insert text at the cursor", "commandline -i"},
+		{"accept the autosuggestion", "accept-autosuggestion"},
+		{"set a custom prompt", "function fish_prompt"},
+		{"set the window title", "function fish_title"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.query, func(t *testing.T) {
+			results := s.Search(tt.query, 1)
+			if len(results) == 0 {
+				t.Fatalf("Search(%q) returned no results", tt.query)
+			}
+			if got := results[0].Entry.Command; !strings.Contains(got, tt.want) {
+				t.Errorf("Search(%q) top = %q, want it to contain %q", tt.query, got, tt.want)
+			}
+		})
+	}
+}
+
 func TestFingerprintIsStable(t *testing.T) {
 	first := Fingerprint()
 	if len(first) != 16 {
