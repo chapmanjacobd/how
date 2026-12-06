@@ -19,6 +19,9 @@ func testCLI(t *testing.T) (*CLI, *bytes.Buffer, *bytes.Buffer) {
 	t.Helper()
 	t.Setenv("SHELL", "/bin/bash")
 	t.Setenv("HOW_PLATFORM", "linux")
+	// Composition consults locally installed man pages, so hide them: their
+	// options differ across operating systems and would change query output.
+	t.Setenv("PATH", t.TempDir())
 	dir := t.TempDir()
 	stdout := &bytes.Buffer{}
 	stderr := &bytes.Buffer{}
