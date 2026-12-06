@@ -207,6 +207,16 @@ Always read a command before running it, especially anything involving
 ## Development
 
 ```console
+make            # build ./bin/how
+make check      # gofmt check, go vet, and tests
+make test-race  # tests with the race detector
+make install    # go install
+make install-local  # install to ~/.local/bin (override with PREFIX)
+```
+
+Or call the Go tools directly:
+
+```console
 go test ./...
 go vet ./...
 go build -o how .

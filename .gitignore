@@ -1,4 +1,5 @@
 /how
+/bin/
 /dist/
 *.test
 *.out
