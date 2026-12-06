@@ -97,7 +97,9 @@ func (a *App) EnsureModel(ctx context.Context, allowDownload, force bool) (*mode
 func (a *App) EnsureIndex(ctx context.Context, m *model.Model, allowDownload, force bool, tldrDir, cheatDir string) (*index.Index, error) {
 	path := a.IndexFile()
 	if !force && tldrDir == "" && cheatDir == "" {
-		if idx, err := index.Load(path); err == nil && indexUsable(idx, m, allowDownload) {
+		if idx, err := index.Load(path); err == nil &&
+			indexUsable(idx, m, allowDownload) &&
+			(idx.Reference || !a.snapshotsReady(allowDownload)) {
 			return idx, nil
 		}
 	}
@@ -197,12 +199,7 @@ func readCheatArchive(path string) (entries []index.Entry, err error) {
 }
 
 func (a *App) ensureSnapshot(ctx context.Context, name string, snapshot manifest.Snapshot, allowDownload bool) (string, error) {
-	file := fetch.File{
-		Name:   name + "-" + manifest.ShortRevision(snapshot.Revision) + ".tar.gz",
-		URL:    snapshot.URL,
-		SHA256: snapshot.SHA256,
-		Size:   snapshot.Size,
-	}
+	file := snapshotFile(name, snapshot)
 	downloader := a.downloader()
 	if !allowDownload {
 		if path, ok := downloader.Cached(a.Paths.CacheDir(), file); ok {
@@ -211,6 +208,25 @@ func (a *App) ensureSnapshot(ctx context.Context, name string, snapshot manifest
 		return "", ErrNotCached
 	}
 	return downloader.Ensure(ctx, a.Paths.CacheDir(), file, false)
+}
+
+func snapshotFile(name string, snapshot manifest.Snapshot) fetch.File {
+	return fetch.File{
+		Name:   name + "-" + manifest.ShortRevision(snapshot.Revision) + ".tar.gz",
+		URL:    snapshot.URL,
+		SHA256: snapshot.SHA256,
+		Size:   snapshot.Size,
+	}
+}
+
+func (a *App) snapshotsReady(allowDownload bool) bool {
+	if allowDownload {
+		return true
+	}
+	downloader := a.downloader()
+	_, tldrReady := downloader.Cached(a.Paths.CacheDir(), snapshotFile("tldr", manifest.TldrSnapshot))
+	_, cheatReady := downloader.Cached(a.Paths.CacheDir(), snapshotFile("cheat", manifest.CheatSnapshot))
+	return tldrReady && cheatReady
 }
 
 // indexUsable reports whether a cached index can serve this request without a
