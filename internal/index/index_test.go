@@ -136,6 +136,15 @@ func TestSaveLoadPreservesDocsCatalog(t *testing.T) {
 			Flags: []Flag{
 				{Long: "--all", Short: "-a", Cues: []string{"hidden"}},
 				{Long: "--recursive", Short: "-R", Cues: []string{"recursive"}},
+				{
+					Long:       "--sort",
+					TakesValue: true,
+					ValueName:  "WORD",
+					Values:     []string{"none", "size", "time"},
+					Cues:       []string{"sort"},
+					Keywords:   []string{"largest", "first"},
+				},
+				{Long: "--output", TakesValue: true, ValueName: "FILE", ValueKind: "file", Attached: true},
 			},
 		},
 	}

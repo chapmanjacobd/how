@@ -10,6 +10,7 @@ import (
 	"sync"
 
 	"github.com/chapmanjacobd/how/internal/docs"
+	"github.com/chapmanjacobd/how/internal/fill"
 	"github.com/chapmanjacobd/how/internal/index"
 	"github.com/chapmanjacobd/how/internal/xdg"
 )
@@ -20,13 +21,14 @@ import (
 type optionTarget struct {
 	words        []string
 	descriptions bool
+	// value is a value supplied explicitly in the query, such as the size in
+	// --sort=size.
+	value string
+	// weak targets participate only in the description-keyword fallback.
+	weak bool
 }
 
 func optionAugment(ctx context.Context, paths xdg.Paths, catalog index.DocsCatalog, query, command string) (string, bool) {
-	targets := optionTargets(query)
-	if len(targets) == 0 {
-		return "", false
-	}
 	path := parseCommandPath(command)
 	if path.base == "" {
 		return "", false
@@ -43,7 +45,13 @@ func optionAugment(ctx context.Context, paths xdg.Paths, catalog index.DocsCatal
 		// "git log --graph" does not become "git --graph log".
 		insertAt = path.subEnd
 	}
-	return applyOptions(command, insertAt, targets, doc)
+
+	targets := optionTargets(query)
+	targets = append(targets, valueOptionTargets(query, doc)...)
+	if generated, ok := applyOptionsForQuery(command, insertAt, query, targets, doc); ok {
+		return generated, true
+	}
+	return applyKeywordOptions(command, insertAt, query, doc)
 }
 
 // lookupDocs prefers the catalog captured during index building and falls back
@@ -176,13 +184,20 @@ func commandDocs(doc *docs.Docs) index.CommandDocs {
 			Long:       option.Long,
 			Short:      option.Short,
 			TakesValue: option.TakesValue,
+			ValueName:  option.ValueName,
+			Values:     option.Values,
+			ValueKind:  option.ValueKind,
+			Attached:   option.Attached,
 		}
-		if !option.TakesValue && option.Description != "" {
-			for _, word := range descriptionCueWords {
-				if descriptionMatches(option.Description, word) {
-					flag.Cues = append(flag.Cues, word)
+		if !option.TakesValue {
+			if !descriptionHasNegation(option.Description) {
+				for _, word := range descriptionCueWords {
+					if descriptionMatches(option.Description, word) {
+						flag.Cues = append(flag.Cues, word)
+					}
 				}
 			}
+			flag.Keywords = descriptionKeywords(option.Description)
 		}
 		flags = append(flags, flag)
 	}
@@ -217,17 +232,29 @@ func plausibleBase(name string) bool {
 	return err == nil
 }
 
+type selectedFlag struct {
+	flag  index.Flag
+	value string
+}
+
 func applyOptions(command string, insertAt int, targets []optionTarget, doc index.CommandDocs) (string, bool) {
+	return applyOptionsForQuery(command, insertAt, "", targets, doc)
+}
+
+func applyOptionsForQuery(command string, insertAt int, query string, targets []optionTarget, doc index.CommandDocs) (string, bool) {
 	if len(doc.Flags) == 0 || insertAt < 0 || insertAt > len(command) {
 		return "", false
 	}
 
-	var picked []index.Flag
+	var picked []selectedFlag
 	for _, target := range targets {
 		if len(picked) >= 2 {
 			break
 		}
-		best := index.Flag{}
+		if target.weak {
+			continue
+		}
+		best := selectedFlag{}
 		bestScore := 0
 		useDescriptions := target.descriptions
 		if useDescriptions {
@@ -243,8 +270,20 @@ func applyOptions(command string, insertAt int, targets []optionTarget, doc inde
 			}
 		}
 		for _, option := range doc.Flags {
-			if option.TakesValue || flagPresent(command, option) || optionPicked(picked, option) {
+			if flagPresent(command, option) || optionPicked(picked, option) {
 				continue
+			}
+			value := ""
+			if option.TakesValue || len(option.Values) > 0 || option.ValueKind != "" {
+				found, ok := optionValueFor(option, query, target)
+				if !ok {
+					if option.TakesValue {
+						continue
+					}
+					// Optional values such as --color[=WHEN] may be omitted.
+				} else {
+					value = found
+				}
 			}
 			score := 0
 			for _, word := range target.words {
@@ -256,7 +295,7 @@ func applyOptions(command string, insertAt int, targets []optionTarget, doc inde
 				}
 			}
 			if score > bestScore {
-				best = option
+				best = selectedFlag{flag: option, value: value}
 				bestScore = score
 			}
 		}
@@ -267,13 +306,15 @@ func applyOptions(command string, insertAt int, targets []optionTarget, doc inde
 	if len(picked) == 0 {
 		return "", false
 	}
+	return insertSelected(command, insertAt, picked)
+}
 
+func insertSelected(command string, insertAt int, picked []selectedFlag) (string, bool) {
 	flags := make([]string, 0, len(picked))
-	for _, option := range picked {
-		if option.Long != "" {
-			flags = append(flags, option.Long)
-		} else if option.Short != "" {
-			flags = append(flags, option.Short)
+	for _, selected := range picked {
+		rendered := renderSelected(selected)
+		if rendered != "" {
+			flags = append(flags, rendered)
 		}
 	}
 	if len(flags) == 0 {
@@ -283,11 +324,53 @@ func applyOptions(command string, insertAt int, targets []optionTarget, doc inde
 	return command[:insertAt] + insertion + command[insertAt:], true
 }
 
+func renderSelected(selected selectedFlag) string {
+	flag := selected.flag
+	value := selected.value
+	if value == "" {
+		if flag.Long != "" {
+			return flag.Long
+		}
+		return flag.Short
+	}
+	placeholder := isPlaceholderValue(value)
+	if flag.Long != "" {
+		if placeholder || !strings.HasPrefix(flag.Long, "--") {
+			return flag.Long + " " + valueForShell(value)
+		}
+		return flag.Long + "=" + fill.ShellQuote(value)
+	}
+	if flag.Short != "" {
+		if flag.Attached {
+			if placeholder {
+				return flag.Short + value
+			}
+			return flag.Short + fill.ShellQuote(value)
+		}
+		return flag.Short + " " + valueForShell(value)
+	}
+	return ""
+}
+
+func valueForShell(value string) string {
+	if isPlaceholderValue(value) {
+		return value
+	}
+	return fill.ShellQuote(value)
+}
+
+func isPlaceholderValue(value string) bool {
+	return strings.Contains(value, "{{") && strings.Contains(value, "}}")
+}
+
 func flagNameMatches(option index.Flag, word string) bool {
 	word = strings.Trim(word, "-")
-	long := strings.TrimPrefix(option.Long, "--")
+	long := strings.TrimLeft(option.Long, "-")
 	short := strings.TrimPrefix(option.Short, "-")
-	return word == long || word == short
+	if long != "" && strings.EqualFold(word, long) {
+		return true
+	}
+	return short != "" && word == short
 }
 
 func optionNameExists(options []index.Flag, word string) bool {
@@ -341,16 +424,249 @@ func flagPresent(command string, option index.Flag) bool {
 	return false
 }
 
-func optionPicked(picked []index.Flag, option index.Flag) bool {
+func optionPicked(picked []selectedFlag, option index.Flag) bool {
 	for _, current := range picked {
-		if current.Long != "" && current.Long == option.Long {
+		if current.flag.Long != "" && current.flag.Long == option.Long {
 			return true
 		}
-		if current.Short != "" && current.Short == option.Short {
+		if current.flag.Short != "" && current.flag.Short == option.Short {
 			return true
 		}
 	}
 	return false
+}
+
+// valueOptionTargets adds targets for value-taking options whose names appear
+// in the query. This is deliberately narrower than matching every query word
+// against every flag: only options that need a value, expose a typed value, or
+// document a closed set of choices are considered.
+func valueOptionTargets(query string, doc index.CommandDocs) []optionTarget {
+	var targets []optionTarget
+	seen := make(map[string]bool)
+	for _, flag := range doc.Flags {
+		if !flag.TakesValue && len(flag.Values) == 0 && flag.ValueKind == "" && flag.ValueName == "" {
+			continue
+		}
+		name, ok := flagNameInQuery(flag, query)
+		if !ok {
+			continue
+		}
+		target := optionTarget{words: []string{name}}
+		if _, ok := optionValueFor(flag, query, target); !ok && flag.TakesValue {
+			continue
+		}
+		key := strings.ToLower(name)
+		if seen[key] {
+			continue
+		}
+		seen[key] = true
+		targets = append(targets, target)
+	}
+	return targets
+}
+
+func flagNameInQuery(flag index.Flag, query string) (string, bool) {
+	if long := strings.TrimLeft(flag.Long, "-"); long != "" {
+		for _, word := range splitWords(query) {
+			if strings.EqualFold(word, long) {
+				return strings.ToLower(word), true
+			}
+		}
+	}
+	short := strings.TrimPrefix(flag.Short, "-")
+	if short == "" {
+		return "", false
+	}
+	for _, token := range scanTokens(query) {
+		text := strings.Trim(token.text, `"'`)
+		switch {
+		case text == flag.Short:
+			return short, true
+		case strings.HasPrefix(text, flag.Short+"="):
+			return short, true
+		case flag.Attached && len(text) > len(flag.Short) && strings.HasPrefix(text, flag.Short):
+			return short, true
+		}
+	}
+	return "", false
+}
+
+func optionValueFor(flag index.Flag, query string, target optionTarget) (string, bool) {
+	if target.value != "" {
+		return cleanQueryValue(target.value), true
+	}
+	if len(flag.Values) > 0 {
+		if value, ok := documentedValueInQuery(flag.Values, query); ok {
+			return value, true
+		}
+	}
+	if value, ok := valueAfterFlag(flag, query); ok {
+		return value, true
+	}
+	if value, ok := placeholderForKind(flag.ValueKind); ok {
+		return value, true
+	}
+	if value, ok := placeholderForName(flag.ValueName); ok {
+		return value, true
+	}
+	return "", false
+}
+
+func documentedValueInQuery(values []string, query string) (string, bool) {
+	for _, token := range scanTokens(query) {
+		word := strings.ToLower(strings.Trim(token.text, `"'.,;:()[]{}`))
+		for _, value := range values {
+			if strings.EqualFold(word, value) {
+				return value, true
+			}
+		}
+	}
+	return "", false
+}
+
+var valueStopWords = map[string]bool{
+	"a": true, "an": true, "the": true, "to": true, "into": true,
+	"for": true, "with": true, "using": true, "by": true, "from": true,
+	"in": true, "on": true, "at": true, "as": true, "and": true, "or": true,
+	"than": true, "then": true, "that": true, "this": true,
+}
+
+func valueAfterFlag(flag index.Flag, query string) (string, bool) {
+	tokens := scanTokens(query)
+	longName := strings.TrimLeft(flag.Long, "-")
+	shortName := strings.TrimPrefix(flag.Short, "-")
+	for i, token := range tokens {
+		text := strings.Trim(token.text, `"'`)
+		longEq := longName + "="
+		switch {
+		case longName != "" && strings.HasPrefix(text, longEq):
+			return cleanQueryValue(strings.TrimPrefix(text, longEq)), true
+		case longName != "" && strings.EqualFold(text, longName):
+			return valueAtToken(flag, query, tokens, i+1)
+		case shortName != "" && text == shortName:
+			return valueAtToken(flag, query, tokens, i+1)
+		case shortName != "" && strings.HasPrefix(text, shortName+"="):
+			return cleanQueryValue(strings.TrimPrefix(text, shortName+"=")), true
+		case flag.Attached && shortName != "" && strings.HasPrefix(text, shortName) && len(text) > len(shortName):
+			return cleanQueryValue(text[len(shortName):]), true
+		}
+	}
+	return "", false
+}
+
+func valueAtToken(flag index.Flag, query string, tokens []shellToken, index int) (string, bool) {
+	for index < len(tokens) {
+		text := tokens[index].text
+		clean := strings.ToLower(strings.Trim(text, `"'.,;:()[]{}`))
+		if clean == "" || valueStopWords[clean] {
+			index++
+			continue
+		}
+		if isQuotedToken(text) {
+			return cleanQueryValue(text), true
+		}
+		if valueNameIsDate(flag.ValueName) {
+			if value, ok := dateValueInQuery(query); ok {
+				return value, true
+			}
+		}
+		if valueTokenLooksConcrete(flag, text) {
+			return cleanQueryValue(text), true
+		}
+		return "", false
+	}
+	return "", false
+}
+
+func isQuotedToken(text string) bool {
+	if len(text) < 2 {
+		return false
+	}
+	return (text[0] == '\'' && text[len(text)-1] == '\'') ||
+		(text[0] == '"' && text[len(text)-1] == '"')
+}
+
+func cleanQueryValue(value string) string {
+	value = strings.TrimSpace(value)
+	value = strings.Trim(value, `"'`)
+	value = strings.TrimRight(value, `.,;:)]}`)
+	return strings.TrimSpace(value)
+}
+
+func valueNameIsDate(name string) bool {
+	name = strings.ToLower(strings.TrimSpace(name))
+	return strings.Contains(name, "date") || strings.Contains(name, "time")
+}
+
+var dateValueRE = regexp.MustCompile(`(?i)\b(?:yesterday|today|tomorrow|now|last\s+(?:week|month|year|monday|tuesday|wednesday|thursday|friday|saturday|sunday)|\d{4}-\d{2}-\d{2}|\d+\s+(?:second|minute|hour|day|week|month|year)s?\s+ago)\b`)
+
+func dateValueInQuery(query string) (string, bool) {
+	match := dateValueRE.FindString(query)
+	if match == "" {
+		return "", false
+	}
+	return match, true
+}
+
+var numberValueRE = regexp.MustCompile(`^\d+(?:\.\d+)?$`)
+var fileExtensionRE = regexp.MustCompile(`\.[A-Za-z0-9]{1,5}$`)
+
+func valueTokenLooksConcrete(flag index.Flag, token string) bool {
+	token = cleanQueryValue(token)
+	if token == "" {
+		return false
+	}
+	lower := strings.ToLower(token)
+	kind := strings.ToLower(flag.ValueKind)
+	name := strings.ToLower(flag.ValueName)
+	switch {
+	case kind == docs.ValueKindURL || strings.Contains(name, "url") || strings.Contains(name, "uri"):
+		return strings.HasPrefix(lower, "http://") || strings.HasPrefix(lower, "https://")
+	case kind == docs.ValueKindFile || kind == docs.ValueKindPath || kind == docs.ValueKindDirectory ||
+		strings.Contains(name, "file") || strings.Contains(name, "path") || strings.Contains(name, "dir"):
+		return looksLikePath(token)
+	case kind == docs.ValueKindPattern || strings.Contains(name, "pattern") || strings.Contains(name, "regex"):
+		return strings.ContainsAny(token, "*?[]")
+	case kind == docs.ValueKindUser || kind == docs.ValueKindHost || kind == docs.ValueKindCommand:
+		return false
+	case strings.Contains(name, "num") || name == "int" || strings.Contains(name, "count"):
+		return numberValueRE.MatchString(token)
+	default:
+		return false
+	}
+}
+
+func looksLikePath(value string) bool {
+	return strings.ContainsAny(value, `/\`) ||
+		strings.HasPrefix(value, "~") ||
+		strings.HasPrefix(value, ".") ||
+		fileExtensionRE.MatchString(value)
+}
+
+func placeholderForKind(kind string) (string, bool) {
+	switch strings.ToLower(kind) {
+	case docs.ValueKindFile, docs.ValueKindPath:
+		return "{{path}}", true
+	case docs.ValueKindDirectory:
+		return "{{path}}", true
+	case docs.ValueKindUser:
+		return "{{user}}", true
+	case docs.ValueKindGroup:
+		return "{{group}}", true
+	case docs.ValueKindHost:
+		return "{{host}}", true
+	case docs.ValueKindCommand:
+		return "{{command}}", true
+	case docs.ValueKindURL:
+		return "{{url}}", true
+	case docs.ValueKindPattern:
+		return "{{pattern}}", true
+	}
+	return "", false
+}
+
+func placeholderForName(name string) (string, bool) {
+	return placeholderForKind(docs.ValueKindFromName(name))
 }
 
 func optionTargets(query string) []optionTarget {
@@ -359,14 +675,17 @@ func optionTargets(query string) []optionTarget {
 	var targets []optionTarget
 	seen := make(map[string]bool)
 
+	addOne := func(word string, descriptions bool, value string) {
+		word = normalizeTargetWord(word)
+		if word == "" || seen[word] {
+			return
+		}
+		seen[word] = true
+		targets = append(targets, optionTarget{words: []string{word}, descriptions: descriptions, value: value})
+	}
 	add := func(words []string, descriptions bool) {
 		for _, word := range words {
-			word = strings.ToLower(strings.Trim(word, "-"))
-			if word == "" || seen[word] {
-				continue
-			}
-			seen[word] = true
-			targets = append(targets, optionTarget{words: []string{word}, descriptions: descriptions})
+			addOne(word, descriptions, "")
 		}
 	}
 	addMany := func(words []string) {
@@ -387,7 +706,7 @@ func optionTargets(query string) []optionTarget {
 	}
 
 	for _, match := range explicitFlagRE.FindAllStringSubmatch(query, -1) {
-		add([]string{match[1]}, false)
+		addOne(match[1], false, cleanQueryValue(match[2]))
 	}
 	for _, phrase := range optionPhrases {
 		if strings.Contains(lower, phrase.phrase) {
@@ -420,7 +739,19 @@ func optionTargets(query string) []optionTarget {
 	return targets
 }
 
-var explicitFlagRE = regexp.MustCompile(`(?:^|\s)(--[A-Za-z0-9][A-Za-z0-9-]*|-[A-Za-z0-9])(?:\s|$)`)
+var explicitFlagRE = regexp.MustCompile(`(?:^|\s)(--[A-Za-z0-9][A-Za-z0-9-]*|-[A-Za-z0-9])(?:=("[^"]*"|'[^']*'|\S+))?`)
+
+func normalizeTargetWord(word string) string {
+	word = strings.Trim(word, "-")
+	if word == "" {
+		return ""
+	}
+	if len(word) == 1 {
+		// Single-letter short flags are case-sensitive.
+		return word
+	}
+	return strings.ToLower(word)
+}
 
 var optionCues = []struct {
 	words   []string
@@ -495,6 +826,147 @@ var descriptionCueWords = func() []string {
 	sort.Strings(words)
 	return words
 }()
+
+// descriptionKeywords reduces a man page option description to a small set of
+// words that can participate in the conservative keyword fallback. It is a
+// proof of concept: descriptions with a negation are skipped entirely, and the
+// fallback requires at least two distinct keyword matches before it adds a
+// flag.
+func descriptionKeywords(description string) []string {
+	if description == "" || descriptionHasNegation(description) {
+		return nil
+	}
+	seen := make(map[string]bool)
+	var keywords []string
+	for _, word := range splitWords(description) {
+		if len(word) < 4 || keywordStopWords[word] || seen[word] {
+			continue
+		}
+		seen[word] = true
+		keywords = append(keywords, word)
+		if len(keywords) == 8 {
+			break
+		}
+	}
+	return keywords
+}
+
+var descriptionNegationWords = map[string]bool{
+	"not": true, "no": true, "never": true, "without": true, "non": true,
+	"exclude": true, "excludes": true, "excluding": true,
+	"ignore": true, "ignores": true, "ignoring": true, "ignored": true,
+	"skip": true, "skips": true, "skipping": true,
+	"omit": true, "omits": true, "omitting": true,
+	"disable": true, "disables": true, "disabled": true,
+	"unless": true, "except": true,
+}
+
+func descriptionHasNegation(description string) bool {
+	lower := strings.ToLower(description)
+	for _, phrase := range []string{"don't", "doesn't", "isn't", "aren't", "won't", "can't", "cannot"} {
+		if strings.Contains(lower, phrase) {
+			return true
+		}
+	}
+	for _, word := range splitWords(description) {
+		if descriptionNegationWords[word] {
+			return true
+		}
+	}
+	return false
+}
+
+func applyKeywordOptions(command string, insertAt int, query string, doc index.CommandDocs) (string, bool) {
+	if len(doc.Flags) == 0 || insertAt < 0 || insertAt > len(command) {
+		return "", false
+	}
+	words := splitWords(query)
+	type candidate struct {
+		flag  index.Flag
+		score int
+	}
+	var best []candidate
+	bestScore := 0
+	for _, flag := range doc.Flags {
+		if flag.TakesValue || len(flag.Keywords) == 0 || flagPresent(command, flag) {
+			continue
+		}
+		score := 0
+		for _, word := range words {
+			if len(word) < 4 || keywordStopWords[word] {
+				continue
+			}
+			if flagKeywordMatches(flag, word) {
+				score++
+			}
+		}
+		if score < 2 {
+			continue
+		}
+		switch {
+		case score > bestScore:
+			bestScore = score
+			best = []candidate{{flag: flag, score: score}}
+		case score == bestScore:
+			best = append(best, candidate{flag: flag, score: score})
+		}
+	}
+	if len(best) != 1 {
+		// An ambiguous keyword match is not safe enough to compose.
+		return "", false
+	}
+	return insertSelected(command, insertAt, []selectedFlag{{flag: best[0].flag}})
+}
+
+func flagKeywordMatches(flag index.Flag, word string) bool {
+	for _, keyword := range flag.Keywords {
+		if keywordMatches(keyword, word) {
+			return true
+		}
+	}
+	return false
+}
+
+func keywordMatches(keyword, word string) bool {
+	keyword = strings.ToLower(keyword)
+	word = strings.ToLower(word)
+	if keyword == word {
+		return true
+	}
+	if len(word) >= 4 && strings.HasPrefix(keyword, word) &&
+		isInflection(strings.TrimPrefix(keyword, word)) {
+		return true
+	}
+	if len(keyword) >= 4 && strings.HasPrefix(word, keyword) &&
+		isInflection(strings.TrimPrefix(word, keyword)) {
+		return true
+	}
+	return false
+}
+
+var keywordStopWords = map[string]bool{
+	"with": true, "without": true, "including": true, "using": true, "and": true,
+	"the": true, "a": true, "an": true, "of": true, "to": true, "in": true,
+	"on": true, "at": true, "by": true, "as": true, "or": true, "if": true,
+	"file": true, "files": true, "directory": true, "directories": true,
+	"path": true, "paths": true, "command": true, "commands": true,
+	"option": true, "options": true, "show": true, "shows": true,
+	"list": true, "lists": true, "display": true, "displays": true,
+	"print": true, "prints": true, "output": true, "outputs": true,
+	"value": true, "values": true, "all": true, "any": true, "each": true,
+	"every": true, "some": true, "this": true, "that": true, "these": true,
+	"those": true, "from": true, "into": true, "onto": true, "over": true,
+	"under": true, "when": true, "where": true, "which": true, "while": true,
+	"also": true, "only": true, "just": true, "like": true, "such": true,
+	"more": true, "most": true, "less": true, "least": true, "very": true,
+	"same": true, "other": true, "another": true, "instead": true,
+	"rather": true, "than": true, "then": true, "there": true, "their": true,
+	"them": true, "they": true, "your": true, "yours": true, "our": true,
+	"ours": true, "you": true, "use": true, "used": true, "uses": true,
+	"make": true, "makes": true, "made": true, "can": true, "may": true,
+	"will": true, "should": true, "must": true, "does": true, "doesn't": true,
+	"don't": true, "not": true, "never": true, "no": true,
+}
 
 var optionStopWords = map[string]bool{
 	"with": true, "including": true, "and": true, "using": true,

@@ -18,8 +18,8 @@ import (
 )
 
 const (
-	magic         = "HOWIDX7\n"
-	FormatVersion = 7
+	magic         = "HOWIDX8\n"
+	FormatVersion = 8
 	// MetricCosine is the only similarity metric stored in an index. Vectors
 	// are normalized before quantization, so a dot product with a normalized
 	// query is the cosine similarity.
@@ -54,14 +54,30 @@ type Entry struct {
 }
 
 // Flag is one documented command-line option. Man page prose is reduced to the
-// cue words its description matched before the option reaches the index.
+// cue words and keywords its description matched before the option reaches the
+// index.
 type Flag struct {
 	Long       string
 	Short      string
 	TakesValue bool
+	// ValueName is the documented name of the option's value, such as WORD,
+	// PATTERN, FILE, or date.
+	ValueName string
+	// Values holds a closed set of documented choices for a value-taking
+	// option.
+	Values []string
+	// ValueKind identifies a typed value, such as file, directory, user, or
+	// host. It lets the composer leave a placeholder instead of guessing.
+	ValueKind string
+	// Attached is true for a short option whose value is written directly
+	// after it, such as -Olevel.
+	Attached bool
 	// Cues holds the query words whose meaning this flag's documentation
 	// matched, such as "recursive" for --recursive.
 	Cues []string
+	// Keywords holds a compact, bounded set of description words used only as
+	// a conservative fallback when no named modifier matched.
+	Keywords []string
 }
 
 // CommandDocs is the option vocabulary for one command or subcommand.

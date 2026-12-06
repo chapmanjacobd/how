@@ -2,6 +2,8 @@ package compose
 
 import (
 	"context"
+	"reflect"
+	"sync"
 	"testing"
 
 	"github.com/chapmanjacobd/how/internal/docs"
@@ -79,6 +81,141 @@ func TestApplyOptionsMatchesDescriptionCues(t *testing.T) {
 	}
 }
 
+func TestOptionsAddsDocumentedValueFlag(t *testing.T) {
+	doc := testCommandDoc(
+		docs.Option{
+			Long:        "--sort",
+			Description: "sort by WORD instead of name: none, size, time",
+			TakesValue:  true,
+			ValueName:   "WORD",
+			Values:      []string{"none", "size", "time"},
+		},
+	)
+	catalog := index.DocsCatalog{"ls": doc}
+	got, ok := Options(context.Background(), xdg.Paths{}, catalog, "list files sort by size", "ls -l")
+	if !ok {
+		t.Fatal("Options() returned no change")
+	}
+	if got != "ls --sort=size -l" {
+		t.Errorf("Options() = %q, want ls --sort=size -l", got)
+	}
+}
+
+func TestOptionsAddsQuerySuppliedValueFlag(t *testing.T) {
+	doc := testCommandDoc(
+		docs.Option{
+			Long:        "--since",
+			Description: "show commits more recent than <date>",
+			TakesValue:  true,
+			ValueName:   "date",
+		},
+	)
+	doc.Name = "git-log"
+	catalog := index.DocsCatalog{"git-log": doc}
+	got, ok := Options(context.Background(), xdg.Paths{}, catalog, "git log since yesterday", "git log --oneline")
+	if !ok {
+		t.Fatal("Options() returned no change")
+	}
+	if got != "git log --since=yesterday --oneline" {
+		t.Errorf("Options() = %q, want git log --since=yesterday --oneline", got)
+	}
+}
+
+func TestOptionsAddsTypedPlaceholder(t *testing.T) {
+	doc := testCommandDoc(
+		docs.Option{
+			Long:        "--output",
+			Description: "write output to FILE",
+			TakesValue:  true,
+			ValueName:   "FILE",
+			ValueKind:   docs.ValueKindFile,
+		},
+	)
+	catalog := index.DocsCatalog{"curl": doc}
+	got, ok := Options(context.Background(), xdg.Paths{}, catalog, "download output to file", "curl -O {{url}}")
+	if !ok {
+		t.Fatal("Options() returned no change")
+	}
+	if got != "curl --output {{path}} -O {{url}}" {
+		t.Errorf("Options() = %q, want curl --output {{path}} -O {{url}}", got)
+	}
+}
+
+func TestOptionsAddsOptionalValueFlagWithoutValue(t *testing.T) {
+	doc := testCommandDoc(
+		docs.Option{Long: "--color", ValueName: "WHEN", OptionalValue: true},
+	)
+	catalog := index.DocsCatalog{"ls": doc}
+	got, ok := Options(context.Background(), xdg.Paths{}, catalog, "ls color output", "ls -l")
+	if !ok {
+		t.Fatal("Options() returned no change")
+	}
+	if got != "ls --color -l" {
+		t.Errorf("Options() = %q, want ls --color -l", got)
+	}
+}
+
+func TestOptionsQuotesQuerySuppliedValue(t *testing.T) {
+	doc := testCommandDoc(
+		docs.Option{Long: "--since", TakesValue: true, ValueName: "date"},
+	)
+	doc.Name = "git-log"
+	catalog := index.DocsCatalog{"git-log": doc}
+	got, ok := Options(context.Background(), xdg.Paths{}, catalog, "git log since '2 weeks ago'", "git log --oneline")
+	if !ok {
+		t.Fatal("Options() returned no change")
+	}
+	if got != "git log --since='2 weeks ago' --oneline" {
+		t.Errorf("Options() = %q, want git log --since='2 weeks ago' --oneline", got)
+	}
+}
+
+func TestOptionsSkipsFreeFormValueWithoutValue(t *testing.T) {
+	doc := testCommandDoc(
+		docs.Option{Long: "--format", TakesValue: true, ValueName: "FORMAT"},
+	)
+	catalog := index.DocsCatalog{"tool": doc}
+	if got, ok := Options(context.Background(), xdg.Paths{}, catalog, "tool format output", "tool"); ok {
+		t.Errorf("Options() = %q, want no change without a grounded format value", got)
+	}
+}
+
+func TestOptionsSkipsUndocumentedValueFlag(t *testing.T) {
+	doc := testCommandDoc(
+		docs.Option{
+			Long:        "--sort",
+			Description: "sort by WORD instead of name: none, size, time",
+			TakesValue:  true,
+			ValueName:   "WORD",
+			Values:      []string{"none", "size", "time"},
+		},
+	)
+	catalog := index.DocsCatalog{"ls": doc}
+	if got, ok := Options(context.Background(), xdg.Paths{}, catalog, "list files sort by color", "ls -l"); ok {
+		t.Errorf("Options() = %q, want no change for an undocumented value", got)
+	}
+}
+
+func TestOptionsDoesNotDuplicateExistingValueFlag(t *testing.T) {
+	doc := testCommandDoc(
+		docs.Option{Long: "--since", TakesValue: true, ValueName: "date"},
+	)
+	catalog := index.DocsCatalog{"git-log": doc}
+	if got, ok := Options(context.Background(), xdg.Paths{}, catalog, "git log since yesterday", "git log --since=lastweek --oneline"); ok {
+		t.Errorf("Options() = %q, want no change for an existing flag", got)
+	}
+}
+
+func TestOptionTargetsCapturesExplicitValue(t *testing.T) {
+	targets := optionTargets("list --sort=size")
+	if len(targets) != 1 {
+		t.Fatalf("optionTargets() = %+v, want one target", targets)
+	}
+	if got := targets[0].value; got != "size" {
+		t.Errorf("target value = %q, want size", got)
+	}
+}
+
 func TestDescriptionMatchesRejectsUnrelatedPrefix(t *testing.T) {
 	if descriptionMatches("reorder predicates to speed up execution", "recursive") {
 		t.Error("descriptionMatches() matched an unrelated word prefix")
@@ -122,6 +259,60 @@ func TestCommandDocsReplacesDescriptionsWithCues(t *testing.T) {
 	}
 	if got := byLong["--output"].Cues; len(got) != 0 {
 		t.Errorf("--output cues = %v, want none for a value option", got)
+	}
+}
+
+func TestOptionsAddsKeywordFallback(t *testing.T) {
+	doc := testCommandDoc(
+		docs.Option{Short: "-S", Description: "sort by file size, largest first"},
+	)
+	catalog := index.DocsCatalog{"ls": doc}
+	got, ok := Options(context.Background(), xdg.Paths{}, catalog, "list files largest first", "ls -l")
+	if !ok {
+		t.Fatal("Options() returned no change")
+	}
+	if got != "ls -S -l" {
+		t.Errorf("Options() = %q, want ls -S -l", got)
+	}
+}
+
+func TestOptionsSkipsAmbiguousKeywordFallback(t *testing.T) {
+	doc := testCommandDoc(
+		docs.Option{Long: "--first", Description: "sort largest first"},
+		docs.Option{Long: "--largest", Description: "sort largest first"},
+	)
+	catalog := index.DocsCatalog{"ls": doc}
+	if got, ok := Options(context.Background(), xdg.Paths{}, catalog, "list largest first", "ls -l"); ok {
+		t.Errorf("Options() = %q, want no change for an ambiguous keyword match", got)
+	}
+}
+
+func TestOptionsSkipsSingleKeywordMatch(t *testing.T) {
+	doc := testCommandDoc(
+		docs.Option{Long: "--size", Description: "print allocated size"},
+	)
+	catalog := index.DocsCatalog{"ls": doc}
+	if got, ok := Options(context.Background(), xdg.Paths{}, catalog, "list files by size", "ls -l"); ok {
+		t.Errorf("Options() = %q, want no change for a single generic keyword", got)
+	}
+}
+
+func TestOptionsSkipsNegatedDescriptionKeywords(t *testing.T) {
+	doc := testCommandDoc(
+		docs.Option{Long: "--no-follow", Description: "do not follow symbolic links"},
+	)
+	catalog := index.DocsCatalog{"find": doc}
+	if got, ok := Options(context.Background(), xdg.Paths{}, catalog, "follow symbolic links", "find . -type f"); ok {
+		t.Errorf("Options() = %q, want no change for a negated description", got)
+	}
+}
+
+func TestCommandDocsStoresDescriptionKeywords(t *testing.T) {
+	doc := testCommandDoc(
+		docs.Option{Long: "--sort", Description: "sort by file size, largest first"},
+	)
+	if got, want := doc.Flags[0].Keywords, []string{"sort", "size", "largest", "first"}; !reflect.DeepEqual(got, want) {
+		t.Errorf("keywords = %v, want %v", got, want)
 	}
 }
 
@@ -187,6 +378,7 @@ func TestBuildCatalogReportsProgress(t *testing.T) {
 
 func TestBuildCatalogUsesResolvedNameAndSkipsUnknownCommands(t *testing.T) {
 	lookedUp := make(map[string]bool)
+	var mu sync.Mutex
 	catalog := buildCatalog(context.Background(), xdg.Paths{}, []string{
 		"go log --oneline",
 		"go log --graph",
@@ -194,7 +386,9 @@ func TestBuildCatalogUsesResolvedNameAndSkipsUnknownCommands(t *testing.T) {
 		"not-a-real-command-xyz",
 		"{{placeholder}}",
 	}, func(_ context.Context, _ xdg.Paths, base, sub string) (*docs.Docs, error) {
+		mu.Lock()
 		lookedUp[base+" "+sub] = true
+		mu.Unlock()
 		if base != "go" {
 			return nil, docs.ErrNotFound
 		}
