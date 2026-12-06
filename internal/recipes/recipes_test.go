@@ -424,6 +424,137 @@ func TestFishRecipeTricksRank(t *testing.T) {
 	}
 }
 
+func TestZshRecipeTricksRank(t *testing.T) {
+	entries, err := Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := search.New(&index.Index{Entries: entries}, nil, "linux", "zsh")
+
+	tests := []struct {
+		query string
+		want  string
+	}{
+		{"lowercase a string", `${(L)var}`},
+		{"quote a value for the shell", `${(q)var}`},
+		{"split a string into lines", `${(f)text}`},
+		{"split a command line into words", `${(z)line}`},
+		{"list associative array keys", `${(k)map}`},
+		{"loop over an associative array", `for k v in ${(kv)map}`},
+		{"sort an array alphabetically", `${(o)arr}`},
+		{"keep only array elements matching a pattern", `${(M)arr:#`},
+		{"replace text in every array element", `${arr//`},
+		{"convert a path to an absolute path", `${var:a}`},
+		{"count the elements in an array", `${#arr}`},
+		{"get the last element of an array", `$arr[-1]`},
+		{"get a slice of an array", `$arr[`},
+		{"append an item to an array", `arr+=(`},
+		{"remove an array element by index", `arr[{{index}}]=()`},
+		{"check if an array contains an element", `arr[(I)`},
+		{"check if a variable is set", `${+var}`},
+		{"check if a command exists", `${+commands`},
+		{"list all shell functions", `${(k)functions}`},
+		{"show a function definition", `functions {{name}}`},
+		{"show the function call stack", `$funcstack`},
+		{"print command history without line numbers", `fc -ln`},
+		{"show the exit status of each command in a pipeline", `$pipestatus`},
+		{"extract a regex capture group", `$match[1]`},
+		{"use pcre in a regex match", `rematch_pcre`},
+
+		{"prompt for input in zsh", `?{{prompt}}`},
+		{"ask a yes or no question", `read -q`},
+		{"read a single keypress", `read -k 1`},
+		{"read a password without echoing", `read -s`},
+		{"read words into an array", `read -A`},
+		{"read input with a timeout", `read -t`},
+		{"read input until a delimiter", `read -d`},
+		{"edit a variable interactively", `vared`},
+
+		{"print text without interpreting backslashes", `print -r`},
+		{"print colored text", `%F{red}`},
+		{"add a command to history without running it", `print -s`},
+		{"store formatted output in a variable", `print -v`},
+		{"expand prompt escapes in a string", `print -P '{{format}}'`},
+
+		{"enable extended zsh glob operators", `setopt extended_glob`},
+		{"match globs case-insensitively", `unsetopt case_glob`},
+		{"include dotfiles in glob expansion", `setopt glob_dots`},
+		{"remove unmatched globs instead of failing", `setopt null_glob`},
+		{"list symbolic links", `*(@)`},
+		{"list executable files", `*(*)`},
+		{"list files including dotfiles", `*(D)`},
+		{"show the three largest files", `(.OL[1,3])`},
+		{"list files not ending in an extension", `*~*.`},
+
+		{"prevent redirection from overwriting files", `setopt no_clobber`},
+		{"change directory by typing its name", `setopt auto_cd`},
+		{"share history between zsh sessions", `setopt share_history`},
+		{"omit commands that start with a space from history", `setopt hist_ignore_space`},
+		{"ignore duplicate commands in history", `setopt hist_ignore_dups`},
+		{"add timestamps to history entries", `setopt extended_history`},
+		{"make a pipeline fail when any command fails", `setopt pipe_fail`},
+		{"free ctrl-s and ctrl-q from terminal flow control", `unsetopt flow_control`},
+		{"cycle through completion candidates", `setopt menu_complete`},
+		{"correct misspelled commands automatically", `setopt correct`},
+		{"enable variables in the prompt", `setopt prompt_subst`},
+
+		{"add a directory to path", `path+=({{path}})`},
+		{"remove duplicate entries from path", `path=(${(u)path})`},
+		{"create a named directory", `hash -d`},
+		{"change to a named directory", `cd ~{{name}}`},
+
+		{"initialize zsh completions quickly", `compinit -C`},
+		{"assign a completion function to a command", `compdef _`},
+		{"use generic gnu completion", `_gnu_generic`},
+		{"make completion case-insensitive", `matcher-list`},
+		{"select completions from a menu", `menu select`},
+		{"color completion listings", `list-colors`},
+		{"add spelling correction to completion", `completer`},
+
+		{"remove a key binding", `bindkey -r`},
+		{"bind a key in a specific keymap", `bindkey -M`},
+		{"display a message below the command line", `zle -M`},
+
+		{"run a function before each prompt", `add-zsh-hook precmd`},
+		{"run a function after changing directories", `add-zsh-hook chpwd`},
+		{"run a function before executing a command", `add-zsh-hook preexec`},
+		{"remove a function from a hook", `add-zsh-hook -d`},
+
+		{"print the current epoch time", `$EPOCHSECONDS`},
+		{"measure how long a command takes", `EPOCHREALTIME - start`},
+		{"format a date with strftime", `strftime`},
+		{"read a file into a variable without a subshell", `$mapfile[`},
+		{"calculate a square root", `sqrt(`},
+		{"run a command on each glob match", `zargs --`},
+		{"run a command on files in parallel", `zargs -P`},
+		{"rename files with a wildcard pattern", `zmv -W`},
+		{"evaluate a math expression with zcalc", `zcalc -e`},
+
+		{"show the current directory in the prompt", `PROMPT='%~`},
+		{"color the current directory in the prompt", `%F{green}`},
+		{"show the last command's exit status in the prompt", `PROMPT='%?`},
+		{"show the current git branch in the prompt", `git branch --show-current`},
+
+		{"create a global alias", `alias -g`},
+		{"open files by extension with a suffix alias", `alias -s`},
+		{"write output to two files", `> {{path}} > {{destination}}`},
+		{"expand a command name to its full path", `={{command}}`},
+		{"convert a number to hexadecimal", `[##16]`},
+		{"pad a number with leading zeros", `${(l:{{width}}::0:)`},
+	}
+	for _, tt := range tests {
+		t.Run(tt.query, func(t *testing.T) {
+			results := s.Search(tt.query, 1)
+			if len(results) == 0 {
+				t.Fatalf("Search(%q) returned no results", tt.query)
+			}
+			if got := results[0].Entry.Command; !strings.Contains(got, tt.want) {
+				t.Errorf("Search(%q) top = %q, want it to contain %q", tt.query, got, tt.want)
+			}
+		})
+	}
+}
+
 func TestFingerprintIsStable(t *testing.T) {
 	first := Fingerprint()
 	if len(first) != 16 {

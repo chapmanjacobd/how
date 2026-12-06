@@ -22,5 +22,575 @@
     "description": "Reload the zsh configuration",
     "command": "source ~/.zshrc",
     "keywords": ["reload", "shell", "config", "zshrc", "profile"]
+  },
+  {
+    "title": "zsh",
+    "description": "Lowercase a string with a zsh expansion flag",
+    "command": "print -r -- ${(L)var}",
+    "keywords": ["lowercase", "lower", "string", "variable", "expansion", "flag", "zsh"]
+  },
+  {
+    "title": "zsh",
+    "description": "Quote a value for safe reuse in the shell",
+    "command": "print -r -- ${(q)var}",
+    "keywords": ["quote", "escape", "shell", "string", "safe", "reuse", "zsh"]
+  },
+  {
+    "title": "zsh",
+    "description": "Split a string into lines",
+    "command": "lines=(${(f)text})",
+    "keywords": ["split", "string", "lines", "newline", "array", "zsh"]
+  },
+  {
+    "title": "zsh",
+    "description": "Split a command line into words using shell quoting rules",
+    "command": "words=(${(z)line})",
+    "keywords": ["split", "command", "line", "words", "shell", "parsing", "quotes", "zsh"]
+  },
+  {
+    "title": "zsh",
+    "description": "Print the keys of an associative array",
+    "command": "print -l ${(k)map}",
+    "keywords": ["list", "print", "keys", "associative", "array", "zsh"]
+  },
+  {
+    "title": "zsh",
+    "description": "Loop over an associative array",
+    "command": "for k v in ${(kv)map}; do print -r -- \"$k=$v\"; done",
+    "keywords": ["loop", "iterate", "keys", "values", "associative", "array", "zsh"]
+  },
+  {
+    "title": "zsh",
+    "description": "Sort an array alphabetically",
+    "command": "print -l ${(o)arr}",
+    "keywords": ["sort", "array", "alphabetically", "lexical", "zsh"]
+  },
+  {
+    "title": "zsh",
+    "description": "Keep only array elements matching a pattern",
+    "command": "print -l ${(M)arr:#{{pattern}}}",
+    "keywords": ["keep", "filter", "array", "elements", "matching", "pattern", "zsh"]
+  },
+  {
+    "title": "zsh",
+    "description": "Replace text in every array element",
+    "command": "print -l ${arr//{{old}}/{{new}}}",
+    "keywords": ["replace", "text", "every", "array", "element", "zsh"]
+  },
+  {
+    "title": "zsh",
+    "description": "Convert a path to an absolute path",
+    "command": "print -r -- ${var:a}",
+    "keywords": ["convert", "absolute", "path", "variable", "zsh"]
+  },
+  {
+    "title": "zsh",
+    "description": "Count the elements in an array",
+    "command": "print ${#arr}",
+    "keywords": ["count", "elements", "length", "array", "zsh"]
+  },
+  {
+    "title": "zsh",
+    "description": "Get the last element of an array",
+    "command": "print -r -- $arr[-1]",
+    "keywords": ["get", "last", "element", "array", "zsh"]
+  },
+  {
+    "title": "zsh",
+    "description": "Get a slice of an array",
+    "command": "print -l $arr[{{start}},{{end}}]",
+    "keywords": ["get", "slice", "subset", "range", "array", "zsh"]
+  },
+  {
+    "title": "zsh",
+    "description": "Append an item to an array",
+    "command": "arr+=({{item}})",
+    "keywords": ["append", "add", "item", "array", "zsh"]
+  },
+  {
+    "title": "zsh",
+    "description": "Remove an array element by index",
+    "command": "arr[{{index}}]=()",
+    "keywords": ["remove", "delete", "element", "index", "array", "zsh"]
+  },
+  {
+    "title": "zsh",
+    "description": "Check whether an array contains an element",
+    "command": "(( ${arr[(I){{item}}]} )) && print found",
+    "keywords": ["check", "contains", "element", "array", "zsh"]
+  },
+  {
+    "title": "zsh",
+    "description": "Check whether a variable is set",
+    "command": "(( ${+var} )) && print set",
+    "keywords": ["check", "variable", "set", "defined", "zsh"]
+  },
+  {
+    "title": "zsh",
+    "description": "Check whether a command exists",
+    "command": "(( ${+commands[{{command}}]} )) && print found",
+    "keywords": ["check", "command", "exists", "found", "zsh"]
+  },
+  {
+    "title": "zsh",
+    "description": "List all shell functions",
+    "command": "print -l ${(k)functions}",
+    "keywords": ["list", "all", "shell", "functions", "names", "zsh"]
+  },
+  {
+    "title": "functions",
+    "description": "Show a function definition",
+    "command": "functions {{name}}",
+    "keywords": ["show", "function", "definition", "body", "zsh"]
+  },
+  {
+    "title": "zsh",
+    "description": "Show the function call stack",
+    "command": "print -l $funcstack",
+    "keywords": ["show", "function", "call", "stack", "trace", "zsh"]
+  },
+  {
+    "title": "fc",
+    "description": "Print zsh command history without line numbers",
+    "command": "fc -ln",
+    "keywords": ["print", "command", "history", "without", "line", "numbers", "zsh"]
+  },
+  {
+    "title": "zsh",
+    "description": "Show the exit status of each command in a pipeline",
+    "command": "print -l $pipestatus",
+    "keywords": ["show", "exit", "status", "each", "command", "pipeline", "zsh"]
+  },
+  {
+    "title": "zsh",
+    "description": "Extract a regex capture group",
+    "command": "[[ $str =~ {{regex}} ]] && print -r -- $match[1]",
+    "keywords": ["extract", "regex", "capture", "group", "match", "zsh"]
+  },
+  {
+    "title": "zsh",
+    "description": "Use PCRE syntax in a regex match",
+    "command": "setopt rematch_pcre; [[ $str =~ '{{regex}}' ]] && print match",
+    "keywords": ["use", "pcre", "perl", "regex", "match", "zsh"]
+  },
+  {
+    "title": "read",
+    "description": "Prompt for input in zsh",
+    "command": "read \"{{name}}?{{prompt}} \"",
+    "keywords": ["prompt", "input", "read", "variable", "zsh"]
+  },
+  {
+    "title": "read",
+    "description": "Ask a yes or no question",
+    "command": "read -q \"?{{prompt}} \" && {{command}}",
+    "keywords": ["ask", "yes", "no", "confirmation", "prompt", "read", "zsh"]
+  },
+  {
+    "title": "read",
+    "description": "Read a single keypress",
+    "command": "read -k 1 \"{{name}}?{{prompt}} \"",
+    "keywords": ["read", "single", "keypress", "key", "character", "input", "zsh"]
+  },
+  {
+    "title": "read",
+    "description": "Read a password without echoing it",
+    "command": "read -s \"{{name}}?{{prompt}} \"",
+    "keywords": ["read", "password", "silent", "hidden", "secret", "input", "zsh"]
+  },
+  {
+    "title": "read",
+    "description": "Read words into an array",
+    "command": "read -A {{name}}",
+    "keywords": ["read", "words", "array", "input", "zsh"]
+  },
+  {
+    "title": "read",
+    "description": "Read input with a timeout",
+    "command": "read -t {{seconds}} \"{{name}}?{{prompt}} \"",
+    "keywords": ["read", "input", "timeout", "prompt", "zsh"]
+  },
+  {
+    "title": "read",
+    "description": "Read input until a delimiter",
+    "command": "read -d '{{delimiter}}' \"{{name}}?{{prompt}} \"",
+    "keywords": ["read", "input", "until", "delimiter", "prompt", "zsh"]
+  },
+  {
+    "title": "vared",
+    "description": "Edit a variable interactively",
+    "command": "vared -p '{{prompt}} ' {{name}}",
+    "keywords": ["edit", "variable", "interactively", "prompt", "zsh"]
+  },
+  {
+    "title": "print",
+    "description": "Print text without interpreting backslashes",
+    "command": "print -r -- '{{text}}'",
+    "keywords": ["print", "raw", "text", "backslash", "escape", "literal", "zsh"]
+  },
+  {
+    "title": "print",
+    "description": "Print colored text with prompt escapes",
+    "command": "print -P '%F{red}{{text}}%f'",
+    "keywords": ["print", "colored", "color", "text", "prompt", "escape", "zsh"]
+  },
+  {
+    "title": "print",
+    "description": "Add a command to zsh history without running it",
+    "command": "print -s '{{command}}'",
+    "keywords": ["add", "command", "history", "without", "running", "zsh"]
+  },
+  {
+    "title": "print",
+    "description": "Store formatted output in a variable",
+    "command": "print -v {{name}} '{{format}}' {{args}}",
+    "keywords": ["store", "formatted", "output", "variable", "print", "zsh"]
+  },
+  {
+    "title": "print",
+    "description": "Expand prompt escapes in a string",
+    "command": "print -P '{{format}}'",
+    "keywords": ["expand", "prompt", "escapes", "format", "string", "zsh"]
+  },
+  {
+    "title": "setopt",
+    "description": "Enable extended zsh glob operators",
+    "command": "setopt extended_glob",
+    "keywords": ["enable", "extended", "glob", "operators", "pattern", "zsh"]
+  },
+  {
+    "title": "setopt",
+    "description": "Match globs case-insensitively",
+    "command": "unsetopt case_glob",
+    "keywords": ["match", "glob", "case", "insensitive", "case-insensitive", "zsh"]
+  },
+  {
+    "title": "setopt",
+    "description": "Include dotfiles in glob expansion",
+    "command": "setopt glob_dots",
+    "keywords": ["include", "hidden", "dotfiles", "glob", "expansion", "zsh"]
+  },
+  {
+    "title": "setopt",
+    "description": "Remove unmatched globs instead of failing",
+    "command": "setopt null_glob",
+    "keywords": ["remove", "unmatched", "glob", "null", "ignore", "zsh"]
+  },
+  {
+    "title": "zsh",
+    "description": "List symbolic links",
+    "command": "print -l *(@)",
+    "keywords": ["list", "symbolic", "links", "symlinks", "glob", "qualifier", "zsh"]
+  },
+  {
+    "title": "zsh",
+    "description": "List executable files",
+    "command": "print -l *(*)",
+    "keywords": ["list", "executable", "files", "glob", "qualifier", "zsh"]
+  },
+  {
+    "title": "zsh",
+    "description": "List files including dotfiles",
+    "command": "print -l *(D)",
+    "keywords": ["list", "files", "including", "dotfiles", "hidden", "glob", "qualifier", "zsh"]
+  },
+  {
+    "title": "zsh",
+    "description": "Show the three largest files",
+    "command": "print -l *(.OL[1,3])",
+    "keywords": ["show", "three", "largest", "files", "size", "glob", "qualifier", "zsh"]
+  },
+  {
+    "title": "zsh",
+    "description": "List files not ending in an extension",
+    "command": "setopt extended_glob; print -l *~*.{{ext}}",
+    "keywords": ["list", "files", "not", "ending", "extension", "exclude", "glob", "zsh"]
+  },
+  {
+    "title": "setopt",
+    "description": "Prevent redirection from overwriting files",
+    "command": "setopt no_clobber",
+    "keywords": ["prevent", "overwrite", "redirection", "file", "clobber", "zsh"]
+  },
+  {
+    "title": "setopt",
+    "description": "Change directory by typing its name",
+    "command": "setopt auto_cd",
+    "keywords": ["change", "directory", "typing", "name", "autocd", "cd", "zsh"]
+  },
+  {
+    "title": "setopt",
+    "description": "Share history between zsh sessions",
+    "command": "setopt share_history",
+    "keywords": ["share", "history", "sessions", "sync", "zsh"]
+  },
+  {
+    "title": "setopt",
+    "description": "Omit commands that start with a space from history",
+    "command": "setopt hist_ignore_space",
+    "keywords": ["omit", "ignore", "space", "history", "privacy", "zsh"]
+  },
+  {
+    "title": "setopt",
+    "description": "Ignore duplicate commands in history",
+    "command": "setopt hist_ignore_dups",
+    "keywords": ["ignore", "duplicate", "commands", "history", "zsh"]
+  },
+  {
+    "title": "setopt",
+    "description": "Add timestamps to history entries",
+    "command": "setopt extended_history",
+    "keywords": ["add", "timestamps", "history", "entries", "zsh"]
+  },
+  {
+    "title": "setopt",
+    "description": "Make a pipeline fail when any command fails",
+    "command": "setopt pipe_fail",
+    "keywords": ["make", "pipeline", "fail", "any", "command", "pipefail", "zsh"]
+  },
+  {
+    "title": "setopt",
+    "description": "Free Ctrl-S and Ctrl-Q from terminal flow control",
+    "command": "unsetopt flow_control",
+    "keywords": ["free", "ctrl-s", "ctrl-q", "terminal", "flow", "control", "zsh"]
+  },
+  {
+    "title": "setopt",
+    "description": "Cycle through completion candidates with Tab",
+    "command": "setopt menu_complete",
+    "keywords": ["cycle", "completion", "candidates", "menu", "tab", "zsh"]
+  },
+  {
+    "title": "setopt",
+    "description": "Correct misspelled commands automatically",
+    "command": "setopt correct",
+    "keywords": ["correct", "misspelled", "commands", "automatically", "autocorrect", "zsh"]
+  },
+  {
+    "title": "setopt",
+    "description": "Enable variables and commands in the prompt",
+    "command": "setopt prompt_subst",
+    "keywords": ["enable", "variables", "commands", "prompt", "substitution", "zsh"]
+  },
+  {
+    "title": "path",
+    "description": "Add a directory to the zsh PATH",
+    "command": "path+=({{path}})",
+    "keywords": ["add", "directory", "path", "environment", "zsh"]
+  },
+  {
+    "title": "path",
+    "description": "Remove duplicate entries from PATH",
+    "command": "path=(${(u)path})",
+    "keywords": ["remove", "duplicate", "entries", "path", "unique", "zsh"]
+  },
+  {
+    "title": "hash",
+    "description": "Create a named directory",
+    "command": "hash -d {{name}}={{path}}",
+    "keywords": ["create", "named", "directory", "shortcut", "hash", "zsh"]
+  },
+  {
+    "title": "cd",
+    "description": "Change to a named directory",
+    "command": "cd ~{{name}}",
+    "keywords": ["change", "named", "directory", "shortcut", "cd", "zsh"]
+  },
+  {
+    "title": "compinit",
+    "description": "Initialize zsh completions quickly",
+    "command": "autoload -Uz compinit && compinit -C",
+    "keywords": ["initialize", "completion", "completions", "compinit", "fast", "speed", "zsh"]
+  },
+  {
+    "title": "compdef",
+    "description": "Assign a completion function to a command",
+    "command": "compdef _{{completion}} {{command}}",
+    "keywords": ["assign", "completion", "function", "command", "compdef", "zsh"]
+  },
+  {
+    "title": "compdef",
+    "description": "Use generic GNU-style completion for a command",
+    "command": "compdef _gnu_generic {{command}}",
+    "keywords": ["use", "generic", "gnu", "completion", "command", "compdef", "zsh"]
+  },
+  {
+    "title": "zstyle",
+    "description": "Make completion case-insensitive",
+    "command": "zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'",
+    "keywords": ["completion", "case", "insensitive", "case-insensitive", "matcher", "zstyle", "zsh"]
+  },
+  {
+    "title": "zstyle",
+    "description": "Select completions from a menu",
+    "command": "zstyle ':completion:*' menu select",
+    "keywords": ["completion", "menu", "select", "choose", "zstyle", "zsh"]
+  },
+  {
+    "title": "zstyle",
+    "description": "Color completion listings like ls",
+    "command": "zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}",
+    "keywords": ["completion", "color", "list", "ls", "colors", "zstyle", "zsh"]
+  },
+  {
+    "title": "zstyle",
+    "description": "Add spelling correction to completion",
+    "command": "zstyle ':completion:*' completer _complete _correct _approximate",
+    "keywords": ["completion", "spelling", "correction", "correct", "approximate", "zstyle", "zsh"]
+  },
+  {
+    "title": "bindkey",
+    "description": "Remove a key binding",
+    "command": "bindkey -r '{{key}}'",
+    "keywords": ["remove", "delete", "key", "binding", "bindkey", "zsh"]
+  },
+  {
+    "title": "bindkey",
+    "description": "Bind a key in a specific keymap",
+    "command": "bindkey -M {{keymap}} '{{key}}' {{widget}}",
+    "keywords": ["bind", "key", "keymap", "widget", "bindkey", "zsh"]
+  },
+  {
+    "title": "zle",
+    "description": "Display a message below the command line",
+    "command": "zle -M '{{message}}'",
+    "keywords": ["display", "message", "below", "command", "line", "zle", "zsh"]
+  },
+  {
+    "title": "add-zsh-hook",
+    "description": "Run a function before each prompt",
+    "command": "autoload -Uz add-zsh-hook; add-zsh-hook precmd {{function}}",
+    "keywords": ["run", "function", "before", "prompt", "precmd", "hook", "zsh"]
+  },
+  {
+    "title": "add-zsh-hook",
+    "description": "Run a function after changing directories",
+    "command": "autoload -Uz add-zsh-hook; add-zsh-hook chpwd {{function}}",
+    "keywords": ["run", "function", "after", "changing", "directories", "chpwd", "hook", "zsh"]
+  },
+  {
+    "title": "add-zsh-hook",
+    "description": "Run a function before each command",
+    "command": "autoload -Uz add-zsh-hook; add-zsh-hook preexec {{function}}",
+    "keywords": ["run", "function", "before", "command", "preexec", "hook", "zsh"]
+  },
+  {
+    "title": "add-zsh-hook",
+    "description": "Remove a function from a hook",
+    "command": "autoload -Uz add-zsh-hook; add-zsh-hook -d precmd {{function}}",
+    "keywords": ["remove", "function", "hook", "precmd", "zsh"]
+  },
+  {
+    "title": "zmodload",
+    "description": "Print the current Unix time with zsh",
+    "command": "zmodload zsh/datetime; print $EPOCHSECONDS",
+    "keywords": ["print", "current", "unix", "time", "epoch", "seconds", "zmodload", "zsh"]
+  },
+  {
+    "title": "zmodload",
+    "description": "Measure how long a command takes",
+    "command": "zmodload zsh/datetime; start=$EPOCHREALTIME; {{command}}; print $(( EPOCHREALTIME - start ))",
+    "keywords": ["measure", "time", "duration", "command", "benchmark", "zmodload", "zsh"]
+  },
+  {
+    "title": "zmodload",
+    "description": "Format a date with strftime",
+    "command": "zmodload zsh/datetime; strftime '%Y-%m-%d %H:%M:%S' $EPOCHSECONDS",
+    "keywords": ["format", "date", "time", "strftime", "zmodload", "zsh"]
+  },
+  {
+    "title": "zmodload",
+    "description": "Read a file into a variable without a subshell",
+    "command": "zmodload zsh/mapfile; content=$mapfile[{{path}}]",
+    "keywords": ["read", "file", "variable", "mapfile", "without", "subshell", "zmodload", "zsh"]
+  },
+  {
+    "title": "zmodload",
+    "description": "Calculate a square root",
+    "command": "zmodload zsh/mathfunc; (( result = sqrt({{number}}) ))",
+    "keywords": ["calculate", "square", "root", "sqrt", "number", "math", "zmodload", "zsh"]
+  },
+  {
+    "title": "zargs",
+    "description": "Run a command on each glob match",
+    "command": "autoload -Uz zargs; zargs -- **/*.{{ext}} -- {{command}}",
+    "keywords": ["run", "command", "each", "glob", "match", "files", "zargs", "zsh"]
+  },
+  {
+    "title": "zargs",
+    "description": "Run a command on files in parallel",
+    "command": "autoload -Uz zargs; zargs -P {{jobs}} -- **/*.{{ext}} -- {{command}}",
+    "keywords": ["run", "command", "files", "parallel", "jobs", "zargs", "zsh"]
+  },
+  {
+    "title": "zmv",
+    "description": "Rename files with a wildcard pattern",
+    "command": "autoload -Uz zmv; zmv -W '*.{{old_ext}}' '*.{{new_ext}}'",
+    "keywords": ["rename", "files", "wildcard", "pattern", "extension", "zmv", "zsh"]
+  },
+  {
+    "title": "zcalc",
+    "description": "Evaluate a math expression with zcalc",
+    "command": "autoload -Uz zcalc; zcalc -e '{{expression}}'",
+    "keywords": ["evaluate", "math", "expression", "calculator", "zcalc", "zsh"]
+  },
+  {
+    "title": "PROMPT",
+    "description": "Show the current directory in the prompt",
+    "command": "PROMPT='%~ %# '",
+    "keywords": ["show", "current", "directory", "prompt", "path", "zsh"]
+  },
+  {
+    "title": "PROMPT",
+    "description": "Color the current directory in the prompt",
+    "command": "PROMPT='%F{green}%~%f %# '",
+    "keywords": ["color", "current", "directory", "prompt", "green", "zsh"]
+  },
+  {
+    "title": "PROMPT",
+    "description": "Show the last command's exit status in the prompt",
+    "command": "PROMPT='%? %# '",
+    "keywords": ["show", "last", "command", "exit", "status", "prompt", "zsh"]
+  },
+  {
+    "title": "PROMPT",
+    "description": "Show the current git branch in the prompt",
+    "command": "setopt prompt_subst; PROMPT='%~ $(git branch --show-current) %# '",
+    "keywords": ["show", "current", "git", "branch", "prompt", "zsh"]
+  },
+  {
+    "title": "alias",
+    "description": "Create a global alias",
+    "command": "alias -g {{name}}='{{command}}'",
+    "keywords": ["create", "global", "alias", "expansion", "anywhere", "zsh"]
+  },
+  {
+    "title": "alias",
+    "description": "Open files by extension with a suffix alias",
+    "command": "alias -s {{ext}}={{command}}",
+    "keywords": ["create", "suffix", "alias", "open", "files", "extension", "zsh"]
+  },
+  {
+    "title": "zsh",
+    "description": "Write output to two files in one command",
+    "command": "{{command}} > {{path}} > {{destination}}",
+    "keywords": ["write", "output", "two", "multiple", "files", "multios", "redirection", "zsh"]
+  },
+  {
+    "title": "zsh",
+    "description": "Expand a command name to its full path",
+    "command": "print -r -- ={{command}}",
+    "keywords": ["expand", "command", "name", "full", "path", "equals", "zsh"]
+  },
+  {
+    "title": "zsh",
+    "description": "Convert a number to hexadecimal",
+    "command": "print $(( [##16] {{number}} ))",
+    "keywords": ["convert", "number", "hexadecimal", "hex", "format", "zsh"]
+  },
+  {
+    "title": "zsh",
+    "description": "Pad a number with leading zeros",
+    "command": "print ${(l:{{width}}::0:)number}",
+    "keywords": ["pad", "number", "leading", "zeros", "width", "format", "zsh"]
   }
 ]
