@@ -143,12 +143,14 @@ func TestLookupRealManPage(t *testing.T) {
 	}
 	found := false
 	for _, option := range doc.Options {
-		if option.Long == "--all" {
+		// GNU ls documents --all with -a; BSD ls, such as the one on macOS,
+		// documents only -a.
+		if option.Long == "--all" || option.Short == "-a" {
 			found = true
 			break
 		}
 	}
 	if !found {
-		t.Errorf("Lookup(ls) did not find --all: %+v", doc.Options[:min(5, len(doc.Options))])
+		t.Errorf("Lookup(ls) did not find --all or -a: %+v", doc.Options[:min(5, len(doc.Options))])
 	}
 }
