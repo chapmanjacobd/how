@@ -59,12 +59,15 @@ $ how "convert png to jpg"      # downloads and indexes on first use
 
 Setup is idempotent: **how** reuses cached model files and source archives. It
 downloads only missing files and writes the index only after a complete build,
-so a partial index never exists. **how** removes superseded indexes and
-snapshot archives from the default cache locations after a cache hit or a
-successful rebuild. The index name includes the recipe-book fingerprint, so
-upgrading **how** rebuilds the index when its built-in recipes change. After
-setup, queries access the network only when the index is missing, or when a
-model or snapshot changes.
+so a partial index never exists.
+
+**how** removes superseded indexes and snapshot archives from the default
+cache locations after a cache hit or a successful rebuild. The index name
+includes the recipe-book fingerprint, so upgrading **how** rebuilds the
+index when its built-in recipes change.
+
+After setup, queries access the network only when the index is missing,
+or when a model or snapshot changes.
 
 ## Why this design
 
@@ -76,13 +79,16 @@ a harmless request. **how** instead retrieves from a curated reference table:
 2. Static embeddings from [Model2Vec](https://github.com/MinishLab/model2vec)
    for paraphrase matching (`movie` → video, `folder` → directory).
 3. A small recipe book of common tasks, so frequent requests do not depend
-   on whether a reference page includes the exact example. Recipes that use a
-   particular shell's syntax carry that shell family tag: bash loops are hidden
-   in fish, and fish builtins are hidden in bash. PowerShell cmdlets and cmd
-   builtins have the same tags, as do elvish, xonsh, and Murex recipes. Recipes
-   that only run on Unix-like systems carry a Unix platform tag. Recipes that
-   need a particular desktop environment carry an X11, Wayland, Windows, or
-   macOS tag, so desktop commands match your session.
+   on whether a reference page includes the exact example.
+
+   Recipes that use a particular shell's syntax carry that shell family tag:
+   bash loops are hidden in fish, and fish builtins are hidden in bash.
+   PowerShell cmdlets and cmd builtins have the same tags, as do elvish,
+   xonsh, and Murex recipes.
+
+   Recipes that only run on Unix-like systems carry a Unix platform tag.
+   Recipes that need a particular desktop environment carry an X11, Wayland,
+   Windows, or macOS tag, so desktop commands match your session.
 4. Placeholder filling for URLs, hosts, ports, sizes, and file extensions
    that appear in the request. Paths, sources, and destinations are always left
    as `{{placeholders}}` for you to fill in.
@@ -104,8 +110,10 @@ docker ps -a --format '{{.Names}}\t{{.Ports}}'
 The base command, allowed flags, and column vocabulary come from the reference
 table and a small family-specific grammar for `docker ps --format`. If the
 request does not name a supported field, `how` returns the matched entry
-unchanged. This is deliberately not free-form generation: the composer can
-rearrange known fields, but it cannot invent a new command or flag.
+unchanged.
+
+This is deliberately not free-form generation: the composer can rearrange
+known fields, but it cannot invent a new command or flag.
 
 ### Local man pages and completions
 
@@ -123,34 +131,44 @@ $ how "git log with graph"
 git log --graph --oneline ...
 ```
 
-Only options found in local documentation are eligible. Options that require a
-value are skipped. A flag already present in the command is not added twice. If
-no local documentation exists, the table entry is unchanged. The lookup uses
-`man` and the standard bash, zsh, and fish completion directories. It downloads
-nothing.
+Only options found in local documentation are eligible. Options that require
+a value are skipped. A flag already present in the command is not added
+twice. If no local documentation exists, the table entry is unchanged.
+
+The lookup uses `man` and the standard bash, zsh, and fish completion
+directories. It downloads nothing.
 
 The index is compiled from the [tldr-pages](https://github.com/tldr-pages/tldr)
-and [cheat/cheatsheets](https://github.com/cheat/cheatsheets) snapshots pinned
-in `internal/manifest/manifest.go`, plus the curated recipes in
-`internal/recipes/book/`. Each recipe file name declares the platform, shell,
-or display environment it applies to, so recipe entries contain only a title,
-description, command, and keywords. For example,
-`platform-unix--shell-posix.json` holds Unix POSIX recipes,
+and [cheat/cheatsheets](https://github.com/cheat/cheatsheets) snapshots
+pinned in `internal/manifest/manifest.go`, plus the curated recipes in
+`internal/recipes/book/`.
+
+Each recipe file name declares the platform, shell, or display environment
+it applies to, so recipe entries contain only a title, description, command,
+and keywords.
+
+For example, `platform-unix--shell-posix.json` holds Unix POSIX recipes,
 `shell-bash+zsh.json` holds recipes that work in bash and zsh,
 `display-windows--shell-powershell.json` holds the Windows clipboard recipes
-for PowerShell, and `platform-windows--shell-cmd.json` holds cmd upgrades and
-debloat tweaks. Distro-specific package-manager recipes from Fedora, openSUSE,
-and Debian setup notes live in `platform-linux.json` with the distribution name
-in their keywords, so `how "enable rpmfusion on fedora"` finds the Fedora
-command. Recipes for quality-of-life CLI replacements such as eza, bat, fd,
-ripgrep, fzf, zoxide, delta, btop, and dust cover the modern tooling the setup
-notes install. Some recipes are adapted from public TIL collections such as
+for PowerShell, and `platform-windows--shell-cmd.json` holds cmd upgrades
+and debloat tweaks.
+
+Distro-specific package-manager recipes from Fedora, openSUSE, and Debian
+setup notes live in `platform-linux.json` with the distribution name in
+their keywords, so `how "enable rpmfusion on fedora"` finds the Fedora
+command.
+
+Recipes for quality-of-life CLI replacements such as eza, bat, fd, ripgrep,
+fzf, zoxide, delta, btop, and dust cover the modern tooling the setup notes
+install.
+
+Some recipes are adapted from public TIL collections such as
 [simonw/til](https://github.com/simonw/til) and
-[woodruffw/til](https://github.com/woodruffw/til), and from the author's setup
-notes in
-[chapmanjacobd/computer](https://github.com/chapmanjacobd/computer). Commands
-that appear in more than one source are indexed once, with tldr taking
-precedence over cheat.
+[woodruffw/til](https://github.com/woodruffw/til), and from the author's
+setup notes in
+[chapmanjacobd/computer](https://github.com/chapmanjacobd/computer).
+Commands that appear in more than one source are indexed once, with tldr
+taking precedence over cheat.
 
 ## Usage
 
@@ -173,32 +191,39 @@ $ echo "list open ports" | how
 ss -tulpn
 ```
 
-The active shell comes from `$SHELL` when it is set. On Windows, where `$SHELL`
-is usually unset, **how** checks the parent process first, then `PSModulePath`
-and `ComSpec`. This distinguishes PowerShell from cmd even though
-`PSModulePath` is defined system-wide. The executable name in `$SHELL` also
-selects elvish, xonsh, and Murex recipes. Recipes that need a specific shell
-family are filtered out: `fish_add_path` is hidden in bash, bash loops are
-hidden in fish, and PowerShell cmdlets are hidden in both. Use `--shell common`
-to keep only shell-independent recipes, or `--shell bash`, `--shell zsh`,
-`--shell fish`, `--shell nushell`, `--shell elvish`, `--shell xonsh`,
-`--shell murex`, `--shell powershell`, `--shell cmd`, or `--shell posix` to
-inspect another family.
+The active shell comes from `$SHELL` when it is set. On Windows, where
+`$SHELL` is usually unset, **how** checks the parent process first, then
+`PSModulePath` and `ComSpec`. This distinguishes PowerShell from cmd even
+though `PSModulePath` is defined system-wide.
+
+The executable name in `$SHELL` also selects elvish, xonsh, and Murex
+recipes. Recipes that need a specific shell family are filtered out:
+`fish_add_path` is hidden in bash, bash loops are hidden in fish, and
+PowerShell cmdlets are hidden in both.
+
+Use `--shell common` to keep only shell-independent recipes, or
+`--shell bash`, `--shell zsh`, `--shell fish`, `--shell nushell`,
+`--shell elvish`, `--shell xonsh`, `--shell murex`, `--shell powershell`,
+`--shell cmd`, or `--shell posix` to inspect another family.
 
 Recipes that only run on Unix-like systems are tagged `unix` or `linux`, so a
 Windows session does not suggest `find`, `systemctl`, or POSIX-only pipelines.
 Commands that also work on Windows, such as Git, Docker, and FFmpeg, remain
 available.
 
-The active display environment is `windows` on Windows, `macos` on macOS, and
-on other systems comes from `$XDG_SESSION_TYPE`, with `$WAYLAND_DISPLAY` and
-`$DISPLAY` as fallbacks. Recipes that only work in one environment are filtered
-out: `xclip` and `x11grab` are hidden outside X11, while `wl-copy` and
-`wf-recorder` are hidden outside Wayland. Windows sessions use `clip` in cmd or
-`Set-Clipboard` in PowerShell, and macOS sessions use `pbcopy`. Use
-`--display-server common` to keep only environment-independent recipes, or
-`--display-server x11`, `--display-server wayland`, `--display-server windows`,
-and `--display-server macos` to inspect another environment.
+The active display environment is `windows` on Windows, `macos` on macOS,
+and on other systems comes from `$XDG_SESSION_TYPE`, with `$WAYLAND_DISPLAY`
+and `$DISPLAY` as fallbacks.
+
+Recipes that only work in one environment are filtered out: `xclip` and
+`x11grab` are hidden outside X11, while `wl-copy` and `wf-recorder` are
+hidden outside Wayland. Windows sessions use `clip` in cmd or
+`Set-Clipboard` in PowerShell, and macOS sessions use `pbcopy`.
+
+Use `--display-server common` to keep only environment-independent
+recipes, or `--display-server x11`, `--display-server wayland`,
+`--display-server windows`, and `--display-server macos` to inspect another
+environment.
 
 ### Shell integration
 
