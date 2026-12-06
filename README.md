@@ -136,13 +136,21 @@ in `internal/manifest/manifest.go`, plus the curated recipes in
 or display environment it applies to, so recipe entries contain only a title,
 description, command, and keywords. For example,
 `platform-unix--shell-posix.json` holds Unix POSIX recipes,
-`shell-bash+zsh.json` holds recipes that work in bash and zsh, and
+`shell-bash+zsh.json` holds recipes that work in bash and zsh,
 `display-windows--shell-powershell.json` holds the Windows clipboard recipes
-for PowerShell. Some
-recipes are adapted from public TIL collections such as
+for PowerShell, and `platform-windows--shell-cmd.json` holds cmd upgrades and
+debloat tweaks. Distro-specific package-manager recipes from Fedora, openSUSE,
+and Debian setup notes live in `platform-linux.json` with the distribution name
+in their keywords, so `how "enable rpmfusion on fedora"` finds the Fedora
+command. Recipes for quality-of-life CLI replacements such as eza, bat, fd,
+ripgrep, fzf, zoxide, delta, btop, and dust cover the modern tooling the setup
+notes install. Some recipes are adapted from public TIL collections such as
 [simonw/til](https://github.com/simonw/til) and
-[woodruffw/til](https://github.com/woodruffw/til). Commands that appear in more
-than one source are indexed once, with tldr taking precedence over cheat.
+[woodruffw/til](https://github.com/woodruffw/til), and from the author's setup
+notes in
+[chapmanjacobd/computer](https://github.com/chapmanjacobd/computer). Commands
+that appear in more than one source are indexed once, with tldr taking
+precedence over cheat.
 
 ## Usage
 
@@ -440,6 +448,9 @@ entries, and the tldr and cheat parser tests use small synthetic pages.
   commands derived from tldr-pages. See [NOTICE](NOTICE).
 - **cheat/cheatsheets** data: CC0 1.0. The compiled index contains descriptions
   and commands derived from cheat/cheatsheets. See [NOTICE](NOTICE).
+- **chapmanjacobd/computer** setup notes: ISC. Some recipes are adapted from
+  the Fedora, openSUSE, Debian, and Windows setup scripts in that repository.
+  See [NOTICE](NOTICE).
 - **Model2Vec `potion-base-8M`** and **`potion-retrieval-32M`**: MIT.
 - The tokenizer fixture in `internal/model/testdata/` comes from the
   `potion-base-8M` model.
