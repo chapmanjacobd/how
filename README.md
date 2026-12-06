@@ -62,8 +62,10 @@ Setup is idempotent: cached model files and source archives are reused, and
 only missing files are downloaded. The index is written only after a complete
 build, so there is no partial-index state. Superseded indexes and snapshot
 archives are removed from the default cache locations after a cache hit or a
-successful rebuild. After setup, queries only touch the network if the index
-itself is missing or the model or snapshots change.
+successful rebuild. The index name includes the recipe-book fingerprint, so
+upgrading **how** rebuilds the index when its built-in recipes change. After
+setup, queries only touch the network if the index itself is missing or the
+model or snapshots change.
 
 ## Why this design
 
@@ -194,6 +196,26 @@ how init fish | source
 how init powershell | Out-String | Invoke-Expression
 ```
 
+Add `--pick` to choose from the top results with
+[fzf](https://github.com/junegunn/fzf) instead of inserting the best match:
+
+```console
+# zsh
+eval "$(how init zsh --pick)"
+
+# bash
+eval "$(how init bash --pick)"
+
+# fish
+how init fish --pick | source
+
+# PowerShell
+how init powershell --pick | Out-String | Invoke-Expression
+```
+
+If `fzf` is not installed the picker falls back to the best match, so the
+integration still works without it.
+
 For a permanent installation, put the same command in your shell startup file:
 
 ```zsh
@@ -224,9 +246,9 @@ pressing Enter.
 $ how -n 5 "find files larger than 100mb" | fzf
 ```
 
-The built-in widget always inserts the best match. To choose from the top
-results instead, wire the same command through fzf in your own widget. For
-zsh:
+The built-in widget inserts the best match by default. Run `how init <shell>
+--pick` to choose from the top five with fzf instead, or wire your own picker.
+For zsh:
 
 ```zsh
 _how_pick() {
@@ -236,6 +258,25 @@ _how_pick() {
 }
 zle -N _how_pick; bindkey '^G' _how_pick
 ```
+
+### Completions
+
+```console
+# zsh
+eval "$(how completions zsh)"
+
+# bash
+eval "$(how completions bash)"
+
+# fish
+how completions fish | source
+
+# PowerShell
+how completions powershell | Out-String | Invoke-Expression
+```
+
+The scripts complete **how**'s own subcommands, flags, platform names, shell
+families, and display servers.
 
 ## Configuration
 
