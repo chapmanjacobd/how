@@ -162,29 +162,56 @@ func chooseAlternative(key, query string) (string, bool) {
 	if strings.HasPrefix(inner, "[") && strings.HasSuffix(inner, "]") {
 		inner = inner[1 : len(inner)-1]
 	}
-	options := strings.Split(inner, "|")
+
+	var options []string
+	for _, option := range strings.Split(inner, "|") {
+		if option = strings.TrimSpace(option); option != "" {
+			options = append(options, option)
+		}
+	}
 	if len(options) == 0 {
 		return "", false
 	}
 
-	queryLower := strings.ToLower(query)
+	// Flag alternatives have a safe default: prefer the long spelling so the
+	// output is readable. Value alternatives do not have a default; choosing
+	// one silently would invent a shell, format, or destination.
+	allFlags := true
 	for _, option := range options {
-		option = strings.TrimSpace(option)
-		if option == "" {
-			continue
+		if !strings.HasPrefix(option, "-") {
+			allFlags = false
+			break
 		}
-		if strings.HasPrefix(option, "--") {
+	}
+	if allFlags {
+		for _, option := range options {
+			if strings.HasPrefix(option, "--") {
+				return option, true
+			}
+		}
+		return options[0], true
+	}
+
+	for _, option := range options {
+		if queryMentionsWord(query, option) {
 			return option, true
 		}
 	}
-	for _, option := range options {
-		option = strings.TrimSpace(option)
-		if option != "" && strings.Contains(queryLower, strings.ToLower(option)) {
-			return option, true
+	return "", false
+}
+
+func queryMentionsWord(query, word string) bool {
+	word = strings.ToLower(strings.TrimSpace(word))
+	if word == "" {
+		return false
+	}
+	for _, field := range strings.Fields(strings.ToLower(query)) {
+		token := strings.Trim(field, `"'()[]{}.,;:`)
+		if token == word {
+			return true
 		}
 	}
-	first := strings.TrimSpace(options[0])
-	return first, first != ""
+	return false
 }
 
 func isExtensionKey(key string) bool {

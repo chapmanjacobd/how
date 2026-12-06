@@ -64,6 +64,30 @@ func TestFill(t *testing.T) {
 			want:    "du --all --human-readable {{path}}",
 		},
 		{
+			name:    "value alternative follows the query",
+			command: "zoxide init {{bash|elvish|fish|zsh}}",
+			query:   "init zoxide for fish",
+			want:    "zoxide init fish",
+		},
+		{
+			name:    "value alternative is left without a query choice",
+			command: "zoxide init {{bash|elvish|fish|zsh}}",
+			query:   "init zoxide",
+			want:    "zoxide init {{bash|elvish|fish|zsh}}",
+		},
+		{
+			name:    "value alternative is not matched by a substring",
+			command: "zsteg --strings {{first|all|longest|none}} {{path}}",
+			query:   "install a package",
+			want:    "zsteg --strings {{first|all|longest|none}} {{path}}",
+		},
+		{
+			name:    "value alternative matches a whole word",
+			command: "zsteg --strings {{first|all|longest|none}} {{path}}",
+			query:   "show all strings",
+			want:    "zsteg --strings all {{path}}",
+		},
+		{
 			name:    "quoted pattern stays quoted",
 			command: `grep -r "{{pattern}}" {{path}}`,
 			query:   `search for TODO in ./src`,
