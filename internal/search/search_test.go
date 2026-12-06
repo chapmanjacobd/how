@@ -140,6 +140,29 @@ func TestSearchUsesFileExtensionHint(t *testing.T) {
 	}
 }
 
+func TestSearchPrefersConversionDirection(t *testing.T) {
+	entries := []index.Entry{
+		{Title: "yq", Description: "Convert JSON to YAML", Command: "yq -P file", Platform: "common"},
+		{Title: "yq", Description: "Convert YAML to JSON", Command: "yq -o=json file", Platform: "common"},
+	}
+	s := New(&index.Index{Entries: entries}, nil, "linux")
+	tests := []struct {
+		query string
+		want  string
+	}{
+		{"convert yaml to json", "yq -o=json file"},
+		{"convert json to yaml", "yq -P file"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.query, func(t *testing.T) {
+			results := s.Search(tt.query, 1)
+			if len(results) == 0 || results[0].Entry.Command != tt.want {
+				t.Errorf("Search(%q) = %+v, want %q", tt.query, results, tt.want)
+			}
+		})
+	}
+}
+
 func TestSearchEmptyQuery(t *testing.T) {
 	s := newTestSearcher()
 	if results := s.Search("   ", 3); len(results) != 0 {

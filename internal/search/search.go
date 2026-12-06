@@ -127,6 +127,7 @@ func (s *Searcher) Search(query string, limit int) []Result {
 	wantsContainerList := queryTokens[stem("container")] && !strings.Contains(queryLower, "container image")
 	queryNegative := hasNegation(queryLower)
 	modifiers := modifierWords(query)
+	convertSource, convertTarget, hasConversion := conversionPair(queryLower)
 
 	type candidate struct {
 		entryIx  int32
@@ -211,7 +212,7 @@ func (s *Searcher) Search(query string, limit int) []Result {
 		if len(extensionHints) > 0 {
 			for _, extension := range extensionHints {
 				if textContainsWord(view.all, extension) {
-					score += 0.08
+					score += 0.15
 				}
 			}
 		}
@@ -248,6 +249,11 @@ func (s *Searcher) Search(query string, limit int) []Result {
 			if hits > 0 {
 				score += math.Min(0.12, 0.06*float64(hits))
 			}
+		}
+		if hasConversion && strings.Contains(description, "convert "+convertSource+" to "+convertTarget) {
+			// "convert json to yaml" and "convert yaml to json" share the same
+			// words. Prefer the entry whose description names the direction.
+			score += 0.20
 		}
 		scored = append(scored, scoredEntry{
 			entryIx:  c.entryIx,
@@ -584,7 +590,19 @@ var (
 	fileExtRE         = regexp.MustCompile(`\.[A-Za-z0-9]{1,5}$`)
 	sizeTokenRE       = regexp.MustCompile(`(?i)\b\d+(?:\.\d+)?\s*(?:[kmgt]i?b?|bytes?)\b`)
 	renameExtensionRE = regexp.MustCompile(`(?i)\brename\s+(?:all\s+)?(?:\*?\.?)([a-z0-9]+)\s+files?\s+(?:to|as)\s+(?:\*?\.?)([a-z0-9]+)\b`)
+	conversionRE      = regexp.MustCompile(`(?i)\bconvert\s+(?:a\s+|an\s+|the\s+)?([a-z0-9]+)\s+(?:to|into|as)\s+([a-z0-9]+)\b`)
 )
+
+// conversionPair returns the source and target of an explicit
+// "convert X to Y" request. Query order is otherwise lost to the bag-of-words
+// ranker, so conversion recipes use it to prefer the matching direction.
+func conversionPair(queryLower string) (string, string, bool) {
+	match := conversionRE.FindStringSubmatch(queryLower)
+	if len(match) != 3 {
+		return "", "", false
+	}
+	return match[1], match[2], true
+}
 
 // fileExtensionHints extracts extensions such as tar or png from queries that
 // ask how to process that kind of file, so the matching command family gets a
@@ -593,7 +611,7 @@ func fileExtensionHints(query string) []string {
 	action := false
 	for _, word := range wordList(query) {
 		switch word {
-		case "extract", "unpack", "decompress", "convert":
+		case "create", "make", "extract", "unpack", "decompress", "convert":
 			action = true
 		}
 	}
