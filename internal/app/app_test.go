@@ -1,10 +1,16 @@
 package app
 
 import (
+	"context"
+	"io"
+	"path/filepath"
+	"strings"
 	"testing"
 
+	"github.com/chapmanjacobd/how/internal/config"
 	"github.com/chapmanjacobd/how/internal/index"
 	"github.com/chapmanjacobd/how/internal/model"
+	"github.com/chapmanjacobd/how/internal/xdg"
 )
 
 func TestIndexUsable(t *testing.T) {
@@ -25,5 +31,39 @@ func TestIndexUsable(t *testing.T) {
 				t.Errorf("indexUsable() = %v, want %v", got, tt.want)
 			}
 		})
+	}
+}
+
+func TestSearchReturnsIndexError(t *testing.T) {
+	a := &App{
+		Paths: xdg.Paths{
+			ConfigHome: t.TempDir(),
+			DataHome:   t.TempDir(),
+			CacheHome:  t.TempDir(),
+		},
+		Config: config.Config{
+			Model:    "custom",
+			ModelDir: t.TempDir(),
+			Index:    filepath.Join(t.TempDir(), "missing.idx"),
+		},
+		Err: io.Discard,
+	}
+
+	results, err := a.Search(context.Background(), SearchOptions{
+		Query:   "list files",
+		Limit:   1,
+		Lexical: true,
+	})
+	if err == nil {
+		t.Fatal("Search() error = nil, want an index error")
+	}
+	if !strings.Contains(err.Error(), "reference index unavailable") {
+		t.Errorf("Search() error = %q, want the index failure", err)
+	}
+	if strings.Contains(err.Error(), "no matching command") {
+		t.Errorf("Search() error = %q, want the underlying index failure", err)
+	}
+	if len(results) != 0 {
+		t.Errorf("Search() results = %d, want 0", len(results))
 	}
 }

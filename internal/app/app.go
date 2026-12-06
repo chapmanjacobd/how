@@ -263,13 +263,11 @@ func (a *App) Search(ctx context.Context, opts SearchOptions) ([]search.Result, 
 		}
 	}
 
-	var referenceIndex *index.Index
-	if idx, err := a.EnsureIndex(ctx, m, false, "", ""); err == nil {
-		referenceIndex = idx
-	} else {
-		warnings = append(warnings, "reference index unavailable: "+err.Error())
+	referenceIndex, err := a.EnsureIndex(ctx, m, false, "", "")
+	if err != nil {
+		return nil, fmt.Errorf("reference index unavailable: %w", err)
 	}
-	if referenceIndex != nil && !indexMatchesModel(referenceIndex, m) {
+	if !indexMatchesModel(referenceIndex, m) {
 		// Use the lexical half rather than mixing vectors from another model.
 		m = nil
 	}
