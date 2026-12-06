@@ -33,6 +33,10 @@ type Config struct {
 	Results int `toml:"results"`
 }
 
+// MaxResults is the largest result count accepted from configuration or the
+// command line. It keeps a mistyped -n from requesting a huge allocation.
+const MaxResults = 1000
+
 // Default returns the built-in configuration.
 func Default() Config {
 	return Config{
@@ -75,6 +79,9 @@ func (c *Config) Validate() error {
 	}
 	if c.Results < 1 {
 		return errors.New("results must be at least 1")
+	}
+	if c.Results > MaxResults {
+		return fmt.Errorf("results must be at most %d", MaxResults)
 	}
 	return ValidatePlatform(c.Platform)
 }

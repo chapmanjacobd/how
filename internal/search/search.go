@@ -329,8 +329,12 @@ var commonCommands = map[string]bool{
 }
 
 func (s *Searcher) topResults(scored []scoredEntry, limit int) []Result {
-	out := make([]Result, 0, limit)
-	seen := make(map[string]bool, limit)
+	capacity := limit
+	if capacity > len(scored) {
+		capacity = len(scored)
+	}
+	out := make([]Result, 0, capacity)
+	seen := make(map[string]bool, capacity)
 	for _, item := range scored {
 		entry := s.idx.Entries[item.entryIx]
 		key := entry.Command

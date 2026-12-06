@@ -191,6 +191,14 @@ func TestHasRelevanceRequiresLexicalEvidenceOrAScoreFloor(t *testing.T) {
 	}
 }
 
+func TestSearchHandlesHugeLimitWithoutHugePreallocation(t *testing.T) {
+	s := newTestSearcher()
+	results := s.Search("follow a log file", 1<<30)
+	if len(results) > len(testEntries()) {
+		t.Errorf("len(results) = %d, want at most %d", len(results), len(testEntries()))
+	}
+}
+
 func TestSearchRejectsQueriesWithoutEvidence(t *testing.T) {
 	s := newTestSearcher()
 	tests := []string{

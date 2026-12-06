@@ -140,6 +140,21 @@ func TestEmptyQuery(t *testing.T) {
 	}
 }
 
+func TestQueryRejectsOutOfRangeResultCount(t *testing.T) {
+	tests := [][]string{
+		{"-n", "-1", "list", "files"},
+		{"-n", "1001", "list", "files"},
+	}
+	for _, args := range tests {
+		t.Run(strings.Join(args, " "), func(t *testing.T) {
+			c, _, _ := testCLI(t)
+			if code := c.Run(context.Background(), args); code != 2 {
+				t.Errorf("Run(%v) code = %d, want 2", args, code)
+			}
+		})
+	}
+}
+
 func TestReservedWordsDoNotShadowQueries(t *testing.T) {
 	t.Setenv("HOW_MODEL", "custom")
 	tests := []struct {

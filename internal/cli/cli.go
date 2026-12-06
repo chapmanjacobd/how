@@ -251,6 +251,10 @@ func (c *CLI) runQuery(ctx context.Context, args []string) int {
 	if err := fs.Parse(args); err != nil {
 		return 2
 	}
+	if results < 0 || results > config.MaxResults {
+		c.println(c.Stderr, "how: -n must be between 0 and", config.MaxResults)
+		return 2
+	}
 
 	query := strings.Join(fs.Args(), " ")
 	if query == "" {

@@ -95,6 +95,26 @@ func TestResolvePath(t *testing.T) {
 	}
 }
 
+func TestValidateRejectsOutOfRangeResults(t *testing.T) {
+	tests := []struct {
+		results int
+		ok      bool
+	}{
+		{0, false},
+		{1, true},
+		{MaxResults, true},
+		{MaxResults + 1, false},
+	}
+	for _, tt := range tests {
+		cfg := Default()
+		cfg.Results = tt.results
+		err := cfg.Validate()
+		if (err == nil) != tt.ok {
+			t.Errorf("Validate() with results=%d error = %v, want ok=%v", tt.results, err, tt.ok)
+		}
+	}
+}
+
 func TestValidatePlatform(t *testing.T) {
 	tests := []struct {
 		value string
