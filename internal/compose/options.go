@@ -272,7 +272,6 @@ var optionCues = []struct {
 	{[]string{"untracked"}, []string{"untracked"}},
 	{[]string{"ignored"}, []string{"ignored"}},
 	{[]string{"merge"}, []string{"merge"}},
-	{[]string{"squash"}, []string{"squash"}},
 	{[]string{"amend"}, []string{"amend"}},
 	{[]string{"full"}, []string{"no-trunc"}},
 	{[]string{"untruncated"}, []string{"no-trunc"}},

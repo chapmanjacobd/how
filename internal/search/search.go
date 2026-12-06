@@ -42,6 +42,7 @@ type scoredEntry struct {
 	score    float64
 	semantic float64
 	lexical  float64
+	action   float64
 }
 
 // Searcher ranks entries from one reference index.
@@ -187,6 +188,15 @@ func (s *Searcher) Search(query string, limit int) []Result {
 	queryNegative := hasNegation(queryLower)
 	modifiers := modifierWords(query)
 	convertSource, convertTarget, hasConversion := conversionPair(queryLower)
+	action := queryAction(queryLower)
+	wantsAll := queryWantsAll(queryLower)
+	asksForMessage := queryAsksForMessage(queryWords)
+	wantsDirectoryRemoval := queryRemovesDirectory(queryLower)
+	wantsDirectoryEmptied := queryEmptiesDirectory(queryLower)
+	wantsArchiveExtract := action == "extract"
+	wantsDirectoryArchive := action == "compress" && queryMentionsDirectory(queryLower)
+	archiveFamilies := archiveFormatFamilies(queryLower)
+	genericFile := queryMentionsGenericFile(queryLower) && !queryMentionsFormat(queryLower)
 
 	type candidate struct {
 		entryIx  int32
@@ -214,6 +224,9 @@ func (s *Searcher) Search(query string, limit int) []Result {
 			continue
 		}
 		if !s.displayServerOK(entry.DisplayServer) {
+			continue
+		}
+		if !entryAllowed(&s.views[j], query) {
 			continue
 		}
 		c := candidate{
@@ -339,6 +352,57 @@ func (s *Searcher) Search(query string, limit int) []Result {
 			// words. Prefer the entry whose description names the direction.
 			score += 0.20
 		}
+		if queryNamesCommand(queryLower, view.firstCommandWord) {
+			// "extract an archive with cpio" should use cpio even when a more
+			// common tool shares the same action words.
+			score += 0.30
+		}
+		if wantsAll && operatesOnAll(view, entry.Command) {
+			// "remove all containers" needs a command that acts on every
+			// container, not one that names a single target.
+			score += 0.12
+		}
+		if family := archiveFamily(entry.Command); family != "" && containsString(archiveFamilies, family) {
+			// "extract a tar.gz" should not hand back unzip just because
+			// "extract an archive" is a close semantic match.
+			score += 0.25
+		}
+		if wantsDirectoryRemoval && isRecursiveRemove(entry.Command) {
+			// "remove a directory and everything in it" removes the directory
+			// itself, not only the files inside it.
+			score += 0.35
+		}
+		if wantsDirectoryEmptied && isEmptyDirectoryCleanup(entry.Command) {
+			// Emptying a directory keeps the directory and deletes its
+			// contents; listing empty directories does not do that.
+			score += 0.30
+		}
+		if wantsDirectoryArchive && isArchiveCreator(entry.Command) {
+			// gzip compresses one file; a folder request needs an archiver.
+			score += 0.22
+		}
+		if wantsArchiveExtract && isArchiveExtractor(entry.Command) {
+			// "extract a tar archive" must not return the command that
+			// creates one, even when both mention the same archive format.
+			score += 0.22
+		}
+		if genericFile && mentionsFormat(view) {
+			// A generic "encrypt a file" request should not prefer a
+			// PDF-specific tool merely because the model scores it closely.
+			score -= 0.08
+		}
+		if !asksForMessage && commandHasMessageFlag(entry.Command) {
+			// "stash my changes" does not ask for a message; prefer the plain
+			// command over one that leaves an unrequested {{pattern}}.
+			score -= 0.08
+		}
+		affinity := actionAffinity(action, view)
+		if affinity > 0 {
+			// A small amount of the action match participates in the score so
+			// a close winner that performs a different action cannot edge out
+			// the command that does what was asked.
+			score += 0.05 * affinity
+		}
 		if !hasRelevance(lexNorm, score) {
 			continue
 		}
@@ -347,12 +411,16 @@ func (s *Searcher) Search(query string, limit int) []Result {
 			score:    score,
 			semantic: semNorm,
 			lexical:  lexNorm,
+			action:   affinity,
 		})
 	}
 
 	sort.SliceStable(scored, func(i, j int) bool {
 		if scored[i].score != scored[j].score {
 			return scored[i].score > scored[j].score
+		}
+		if scored[i].action != scored[j].action {
+			return scored[i].action > scored[j].action
 		}
 		return scored[i].lexical > scored[j].lexical
 	})
@@ -508,7 +576,8 @@ func hasTitleBoost(view *entryView, queryTokens map[string]bool) bool {
 // merely contain an English word matching their title.
 var commonCommands = map[string]bool{
 	"7z": true, "apt": true, "awk": true, "base64": true, "cargo": true,
-	"cat": true, "cd": true, "chmod": true, "chown": true, "cp": true,
+	"cat": true, "cd": true, "chmod": true, "chown": true, "chsh": true,
+	"cp": true, "dd": true, "mkfs": true, "time": true,
 	"curl": true, "cut": true, "date": true, "df": true, "dig": true,
 	"diff": true, "docker": true, "du": true, "export": true, "ffmpeg": true, "ffprobe": true,
 	"find": true, "free": true, "fuser": true, "git": true, "go": true, "gofmt": true,
