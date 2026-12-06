@@ -175,6 +175,81 @@ func TestPowerShellRecipeTricksRank(t *testing.T) {
 	}
 }
 
+func TestBashRecipeTricksRank(t *testing.T) {
+	entries, err := Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := search.New(&index.Index{Entries: entries}, nil, "linux", "bash")
+
+	tests := []struct {
+		query string
+		want  string
+	}{
+		{"replace text in a variable", "${var//"},
+		{"uppercase a variable", "${var^^}"},
+		{"lowercase a variable", "${var,,}"},
+		{"capitalize the first letter of a variable", "${var^}"},
+		{"remove prefix from variable", "${var#"},
+		{"get filename from path", "${var##*/}"},
+		{"remove extension from filename", "${var%.*}"},
+		{"fail if variable is unset", "${var:?"},
+		{"quote a string for the shell", "printf '%q"},
+		{"check if string contains substring", "[[ $str == *"},
+		{"extract regex capture group", "BASH_REMATCH"},
+		{"split string into array", "read -ra"},
+		{"append to array", "arr+=("},
+		{"print array elements one per line", "${arr[@]}"},
+		{"count array elements", "${#arr[@]}"},
+		{"loop over associative array", "${!map[@]}"},
+		{"read filenames into array", "mapfile -d ''"},
+		{"read file into variable", "var=$(<"},
+		{"prompt with timeout", "read -r -t"},
+		{"log command output and errors", "2>&1 | tee"},
+		{"log all script output", "exec > >(tee -a"},
+		{"open file descriptor dynamically", "exec {fd}<"},
+		{"check if tcp port is open", "/dev/tcp/"},
+		{"check script syntax", "bash -n"},
+		{"strict mode", "set -euo pipefail"},
+		{"run command on error", "trap '{{command}}' ERR"},
+		{"use aliases in script", "shopt -s expand_aliases"},
+		{"append history instead of overwriting it", "shopt -s histappend"},
+		{"case insensitive glob", "shopt -s nocaseglob"},
+		{"change directory by typing its name", "shopt -s autocd"},
+		{"last pipeline command in current shell", "shopt -s lastpipe"},
+		{"ignore selected commands in history", "HISTIGNORE="},
+		{"search history with up arrow", "history-search-backward"},
+		{"run commands in parallel", "& wait"},
+		{"run a command only if it is not already running", "pgrep -f"},
+		{"retry command", "for i in {1..5}"},
+		{"print unix time", "%(%s)T"},
+		{"wait for file to exist", "while [[ ! -e"},
+		{"get script directory", "BASH_SOURCE"},
+		{"random alphanumeric string", "/dev/urandom"},
+		{"check if variable is set", "[[ -v"},
+		{"check if command exists", "command -v"},
+		{"copy file with backup", "cp {{path}}{,.bak}"},
+		{"uppercase filenames", "${f^^}"},
+		{"remove comments and blank lines", "grep -vE"},
+		{"print lines between patterns", "sed -n '/{{start}}"},
+		{"extract urls", "https?"},
+		{"url encode string", "@uri"},
+		{"json array to csv", "@csv"},
+		{"show lines only in second file", "comm -13"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.query, func(t *testing.T) {
+			results := s.Search(tt.query, 1)
+			if len(results) == 0 {
+				t.Fatalf("Search(%q) returned no results", tt.query)
+			}
+			if got := results[0].Entry.Command; !strings.Contains(got, tt.want) {
+				t.Errorf("Search(%q) top = %q, want it to contain %q", tt.query, got, tt.want)
+			}
+		})
+	}
+}
+
 func TestFingerprintIsStable(t *testing.T) {
 	first := Fingerprint()
 	if len(first) != 16 {
