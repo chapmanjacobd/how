@@ -27,6 +27,20 @@
   },
   {
     "title": "find",
+    "description": "Find files modified today",
+    "command": "find {{path}} -type f -mtime 0",
+    "platform": "unix",
+    "keywords": [
+      "find",
+      "modified",
+      "changed",
+      "today",
+      "files",
+      "recent"
+    ]
+  },
+  {
+    "title": "find",
     "description": "Find files modified in the last N days",
     "command": "find {{path}} -type f -mtime -{{days}}",
     "platform": "unix",
@@ -212,6 +226,24 @@
     ]
   },
   {
+    "title": "find",
+    "description": "Remove all files and directories inside a directory",
+    "command": "find {{path}} -mindepth 1 -delete",
+    "platform": "unix",
+    "keywords": [
+      "remove",
+      "delete",
+      "all",
+      "files",
+      "everything",
+      "contents",
+      "empty",
+      "directory",
+      "folder",
+      "bulk"
+    ]
+  },
+  {
     "title": "cp",
     "description": "Copy a file or directory recursively",
     "command": "cp -a {{path}} {{destination}}",
@@ -269,6 +301,20 @@
       "symlink",
       "resolve",
       "target"
+    ]
+  },
+  {
+    "title": "chmod",
+    "description": "Change file permissions",
+    "command": "chmod {{mode}} {{path}}",
+    "platform": "unix",
+    "keywords": [
+      "change",
+      "permissions",
+      "mode",
+      "chmod",
+      "access",
+      "file"
     ]
   },
   {
@@ -386,7 +432,10 @@
       "archive",
       "compress",
       "tar",
-      "gzip"
+      "gzip",
+      "folder",
+      "directory",
+      "dir"
     ]
   },
   {
@@ -853,6 +902,22 @@
       "hash",
       "string",
       "text"
+    ]
+  },
+  {
+    "title": "ps",
+    "description": "List all running processes",
+    "command": "ps aux",
+    "platform": "unix",
+    "keywords": [
+      "list",
+      "show",
+      "see",
+      "all",
+      "running",
+      "processes",
+      "ps",
+      "tasks"
     ]
   },
   {
@@ -1639,6 +1704,21 @@
   },
   {
     "title": "git",
+    "description": "Delete all local branches except the current one",
+    "command": "git branch | grep -v '\\*' | xargs -r git branch -d",
+    "platform": "unix",
+    "keywords": [
+      "delete",
+      "remove",
+      "all",
+      "local",
+      "branches",
+      "cleanup",
+      "bulk"
+    ]
+  },
+  {
+    "title": "git",
     "description": "Push the current branch and set its upstream",
     "command": "git push -u origin HEAD",
     "keywords": [
@@ -2222,13 +2302,14 @@
   },
   {
     "title": "gpg",
-    "description": "Encrypt a file with a passphrase",
+    "description": "Encrypt a file with a password",
     "command": "gpg -c {{path}}",
     "keywords": [
       "encrypt",
       "file",
       "gpg",
       "password",
+      "passphrase",
       "secret"
     ]
   },
@@ -2853,6 +2934,35 @@
   },
   {
     "title": "docker",
+    "description": "Remove all Docker containers",
+    "command": "docker rm -f $(docker ps -aq)",
+    "platform": "unix",
+    "keywords": [
+      "remove",
+      "delete",
+      "all",
+      "containers",
+      "docker",
+      "force",
+      "bulk"
+    ]
+  },
+  {
+    "title": "docker",
+    "description": "Delete all Docker images",
+    "command": "docker rmi $(docker images -q)",
+    "platform": "unix",
+    "keywords": [
+      "delete",
+      "remove",
+      "all",
+      "images",
+      "docker",
+      "bulk"
+    ]
+  },
+  {
+    "title": "docker",
     "description": "Restart a container",
     "command": "docker restart {{name}}",
     "keywords": [
@@ -3044,6 +3154,21 @@
       "user",
       "group",
       "permissions"
+    ]
+  },
+  {
+    "title": "chsh",
+    "description": "Change your login shell",
+    "command": "chsh -s {{path/to/shell}}",
+    "platform": "unix",
+    "keywords": [
+      "change",
+      "shell",
+      "login",
+      "chsh",
+      "bash",
+      "zsh",
+      "fish"
     ]
   },
   {
@@ -3775,6 +3900,22 @@
       "commands",
       "shell",
       "grep"
+    ]
+  },
+  {
+    "title": "time",
+    "description": "Measure how long a command takes",
+    "command": "time {{command}}",
+    "platform": "unix",
+    "keywords": [
+      "measure",
+      "time",
+      "how",
+      "long",
+      "takes",
+      "duration",
+      "benchmark",
+      "command"
     ]
   },
   {
@@ -5933,6 +6074,7 @@
     "description": "Decode a QR code from an image",
     "command": "zbarimg {{path}}",
     "keywords": [
+      "scan",
       "decode",
       "read",
       "qr",
@@ -6709,9 +6851,36 @@
     "keywords": [
       "discard",
       "revert",
+      "undo",
       "changes",
       "file",
       "restore",
+      "git"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Restore a deleted file from a previous commit",
+    "command": "git checkout {{commit}} -- {{path}}",
+    "keywords": [
+      "restore",
+      "recover",
+      "deleted",
+      "removed",
+      "file",
+      "undo",
+      "git"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Remove a Git submodule",
+    "command": "git submodule deinit -f {{path}} && git rm -f {{path}}",
+    "keywords": [
+      "remove",
+      "delete",
+      "submodule",
+      "module",
       "git"
     ]
   },
@@ -6930,12 +7099,27 @@
   },
   {
     "title": "git",
-    "description": "Interactive rebase over the last N commits",
+    "description": "Rebase the current branch onto another branch",
+    "command": "git rebase {{branch}}",
+    "keywords": [
+      "rebase",
+      "onto",
+      "branch",
+      "main",
+      "current",
+      "git"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Squash or edit the last N commits with an interactive rebase",
     "command": "git rebase -i HEAD~{{count}}",
     "keywords": [
       "interactive",
       "rebase",
+      "squash",
       "edit",
+      "last",
       "commits",
       "history",
       "git"
@@ -8192,6 +8376,77 @@
       "table",
       "disks",
       "fdisk"
+    ]
+  },
+  {
+    "title": "mkfs",
+    "description": "Create or format a filesystem on a disk partition",
+    "command": "sudo mkfs {{/dev/sdXY}}",
+    "platform": "linux",
+    "keywords": [
+      "create",
+      "format",
+      "filesystem",
+      "disk",
+      "partition",
+      "mkfs"
+    ]
+  },
+  {
+    "title": "mkfs.ext4",
+    "description": "Format a partition with the ext4 filesystem",
+    "command": "sudo mkfs.ext4 {{/dev/sdXY}}",
+    "platform": "linux",
+    "keywords": [
+      "format",
+      "create",
+      "filesystem",
+      "ext4",
+      "disk",
+      "partition"
+    ]
+  },
+  {
+    "title": "mkfs.vfat",
+    "description": "Format a USB drive as FAT32",
+    "command": "sudo mkfs.vfat {{/dev/sdX}}",
+    "platform": "linux",
+    "keywords": [
+      "format",
+      "usb",
+      "drive",
+      "fat32",
+      "filesystem",
+      "disk"
+    ]
+  },
+  {
+    "title": "dd",
+    "description": "Back up a disk to an image file",
+    "command": "dd if={{/dev/source}} of={{path/to/image.img}} status=progress",
+    "platform": "unix",
+    "keywords": [
+      "clone",
+      "copy",
+      "backup",
+      "disk",
+      "image",
+      "drive",
+      "dd"
+    ]
+  },
+  {
+    "title": "dd",
+    "description": "Clone a disk to another disk",
+    "command": "dd bs=4M status=progress conv=fsync if={{/dev/source}} of={{/dev/dest}}",
+    "platform": "unix",
+    "keywords": [
+      "clone",
+      "copy",
+      "duplicate",
+      "disk",
+      "drive",
+      "dd"
     ]
   },
   {

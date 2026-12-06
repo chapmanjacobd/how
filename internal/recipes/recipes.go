@@ -3,7 +3,9 @@
 package recipes
 
 import (
+	"crypto/sha256"
 	"embed"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"strings"
@@ -15,6 +17,18 @@ import (
 var files embed.FS
 
 //go:generate go run ./cmd/cleanrecipes
+
+// Fingerprint identifies the embedded recipe book. It is part of the index
+// cache name so upgrading how rebuilds an index that was built from older
+// recipes, even when the downloaded snapshots have not changed.
+func Fingerprint() string {
+	data, err := files.ReadFile("recipes.json")
+	if err != nil {
+		return "unknown"
+	}
+	sum := sha256.Sum256(data)
+	return hex.EncodeToString(sum[:8])
+}
 
 // Load returns the built-in recipes.
 func Load() ([]index.Entry, error) {

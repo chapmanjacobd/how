@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	"github.com/chapmanjacobd/how/internal/fetch"
+	"github.com/chapmanjacobd/how/internal/recipes"
 )
 
 // Model describes one downloadable Model2Vec static embedding model.
@@ -102,13 +103,14 @@ func AllPlatforms() []string {
 }
 
 // IndexName returns the cache key for a reference index built with model.
-// Both source revisions are part of the name, so updating either snapshot
-// builds a fresh index instead of reusing a stale one.
+// Both source revisions and the recipe book are part of the name, so updating
+// any of them builds a fresh index instead of reusing a stale one.
 func IndexName(model string) string {
-	return fmt.Sprintf("reference-%s-%s-%s",
+	return fmt.Sprintf("reference-%s-%s-%s-%s",
 		ShortRevision(TldrSnapshot.Revision),
 		ShortRevision(CheatSnapshot.Revision),
-		sanitize(model))
+		sanitize(model),
+		recipes.Fingerprint())
 }
 
 // ShortRevision returns the first twelve characters of a git revision.
