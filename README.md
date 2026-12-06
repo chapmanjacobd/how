@@ -1,7 +1,7 @@
 # how
 
 **how** turns a natural-language request into a shell command. It is a local,
-offline-first alternative to API-backed terminal helpers: no API keys, no
+offline-first alternative to [API-backed terminal helpers](https://github.com/antonmedv/howto): no API keys, no
 telemetry, and no network requests after the first run.
 
 ```console
