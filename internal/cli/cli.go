@@ -217,6 +217,9 @@ func (c *CLI) runIndex(ctx context.Context, args []string) int {
 	var idxPath string
 	var count int
 	if rebuild || tldrDir != "" || cheatDir != "" {
+		if tldrDir != "" || cheatDir != "" {
+			c.println(c.Stderr, "how: local sources replace the cached index; run how index --rebuild to restore pinned snapshots")
+		}
 		idxPath, count, err = a.BuildIndex(ctx, tldrDir, cheatDir)
 	} else {
 		idx, indexErr := a.EnsureIndex(ctx, nil, false, "", "")

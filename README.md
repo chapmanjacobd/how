@@ -208,6 +208,10 @@ platform = "auto"
 # index = "index/my-index.idx"
 ```
 
+A custom `index` path is treated as user-managed: `how` reuses it when its
+model and format match, and does not rebuild or prune it automatically. Delete
+it or point `index` elsewhere to pick up new snapshot revisions.
+
 Environment variables override the file:
 
 | Variable | Meaning |
