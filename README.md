@@ -145,13 +145,14 @@ pinned in `internal/manifest/manifest.go`, plus the curated recipes in
 
 Each recipe file name declares the platform, shell, or display environment
 it applies to, so recipe entries contain only a title, description, command,
-and keywords.
+and keywords. Fields appear in platform, shell, display order.
 
 For example, `platform-unix--shell-posix.json` holds Unix POSIX recipes,
 `shell-bash+zsh.json` holds recipes that work in bash and zsh,
-`display-windows--shell-powershell.json` holds the Windows clipboard recipes
-for PowerShell, and `platform-windows--shell-cmd.json` holds cmd upgrades
-and debloat tweaks.
+`platform-windows--shell-powershell.json` holds PowerShell recipes on Windows,
+and `platform-windows--shell-cmd.json` holds cmd upgrades and debloat tweaks.
+The display field covers X11 and Wayland; Windows and macOS desktop recipes
+live in their platform files.
 
 Distro-specific package-manager recipes from Fedora, openSUSE, and Debian
 setup notes live in `platform-linux.json` with the distribution name in

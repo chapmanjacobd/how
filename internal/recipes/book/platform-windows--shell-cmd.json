@@ -130,5 +130,17 @@
     "description": "Set Windows visual effects to best performance",
     "command": "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VisualEffects\" /v VisualFXSetting /t REG_DWORD /d 3 /f",
     "keywords": ["set", "visual", "effects", "performance", "animations", "windows"]
+  },
+  {
+    "title": "clip",
+    "description": "Copy a file's contents to the clipboard with cmd",
+    "command": "clip < {{path}}",
+    "keywords": ["copy", "clipboard", "file", "contents", "windows", "cmd"]
+  },
+  {
+    "title": "powershell",
+    "description": "Paste the clipboard to a file from cmd",
+    "command": "powershell -NoProfile -Command Get-Clipboard > {{destination}}",
+    "keywords": ["paste", "clipboard", "save", "file", "windows", "cmd"]
   }
 ]

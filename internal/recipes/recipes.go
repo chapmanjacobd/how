@@ -36,8 +36,9 @@ type Constraints struct {
 // one or more field-value segments separated by "--". Values for a single field
 // are joined with "+". For example, platform-unix--shell-posix.json declares
 // the Unix platform and the POSIX shell, while shell-bash+zsh.json declares
-// both the bash and zsh shells. The recipe entries themselves carry no
-// platform, shell, or display-server fields.
+// both the bash and zsh shells. Segments must appear in the order platform,
+// shell, display. The recipe entries themselves carry no platform, shell, or
+// display-server fields.
 func ParseFilename(name string) (Constraints, error) {
 	const suffix = ".json"
 	if !strings.HasSuffix(name, suffix) {
@@ -53,6 +54,7 @@ func ParseFilename(name string) (Constraints, error) {
 
 	var constraints Constraints
 	seen := make(map[string]bool)
+	lastField := ""
 	for _, segment := range strings.Split(base, "--") {
 		field, value, ok := strings.Cut(segment, "-")
 		if !ok || field == "" || value == "" {
@@ -62,6 +64,11 @@ func ParseFilename(name string) (Constraints, error) {
 			return Constraints{}, fmt.Errorf("recipe file %q declares %s more than once", name, field)
 		}
 		seen[field] = true
+		if lastField != "" && fieldRank(field) < fieldRank(lastField) {
+			return Constraints{}, fmt.Errorf("recipe file %q declares %s after %s; use platform, shell, display order",
+				name, field, lastField)
+		}
+		lastField = field
 
 		if strings.Contains(value, ",") {
 			return Constraints{}, fmt.Errorf("recipe file %q joins multiple %s values with +, not ,", name, field)
@@ -88,6 +95,19 @@ func ParseFilename(name string) (Constraints, error) {
 		}
 	}
 	return constraints, nil
+}
+
+func fieldRank(field string) int {
+	switch field {
+	case "platform":
+		return 0
+	case "shell":
+		return 1
+	case "display":
+		return 2
+	default:
+		return -1
+	}
 }
 
 // String describes the constraints for error messages.
@@ -256,7 +276,7 @@ func ValidDisplayServer(value string) bool {
 	}
 	for _, part := range strings.Split(value, ",") {
 		switch strings.ToLower(strings.TrimSpace(part)) {
-		case "common", "x11", "wayland", "windows", "macos":
+		case "common", "x11", "wayland":
 		default:
 			return false
 		}

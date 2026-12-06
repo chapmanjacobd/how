@@ -70,5 +70,17 @@
     "description": "Install the GNU Rust toolchain on Windows",
     "command": "rustup set default-host x86_64-pc-windows-gnu; rustup toolchain install stable-gnu; rustup default stable-x86_64-pc-windows-gnu",
     "keywords": ["install", "gnu", "rust", "toolchain", "rustup", "windows", "powershell"]
+  },
+  {
+    "title": "Set-Clipboard",
+    "description": "Copy a file's contents to the clipboard with PowerShell",
+    "command": "Get-Content {{path}} -Raw | Set-Clipboard",
+    "keywords": ["copy", "clipboard", "file", "contents", "windows", "powershell"]
+  },
+  {
+    "title": "Get-Clipboard",
+    "description": "Paste the clipboard to a file with PowerShell",
+    "command": "Get-Clipboard > {{destination}}",
+    "keywords": ["paste", "clipboard", "save", "file", "windows", "powershell"]
   }
 ]
