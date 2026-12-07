@@ -140,11 +140,9 @@ func TestQueryShellFiltering(t *testing.T) {
 
 func TestQueryDisplayServerFiltering(t *testing.T) {
 	c, stdout, stderr := testCLI(t)
-	t.Setenv("XDG_SESSION_TYPE", "wayland")
-	t.Setenv("WAYLAND_DISPLAY", "wayland-0")
-	t.Setenv("DISPLAY", "")
-
-	code := c.Run(context.Background(), []string{"--lexical", "record", "the", "screen"})
+	// Pass the display environment explicitly: auto detection follows
+	// runtime.GOOS, so it differs between CI runners. Detect has its own tests.
+	code := c.Run(context.Background(), []string{"--lexical", "--display-server", "wayland", "record", "the", "screen"})
 	if code != 0 {
 		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
 	}
