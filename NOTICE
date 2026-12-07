@@ -227,6 +227,18 @@ the papanito/cheats navi cheat sheet collection.
     Released under the Creative Commons CC0 1.0 Universal License.
     https://creativecommons.org/publicdomain/zero/1.0/
 
+jayamorin/rtfm
+==============
+
+Some recipes are adapted from the Bash parameter-expansion, array, file-test,
+ERR-trap, shell-option, glob-ignore, and HashiCorp Vault command examples in
+the jayamorin/rtfm personal cheat sheet.
+
+    https://github.com/jayamorin/rtfm
+    Copyright (c) jayamorin
+    Licensed under the MIT License.
+    https://opensource.org/licenses/MIT
+
 johannst/notes
 ==============
 
