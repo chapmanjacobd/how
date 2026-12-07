@@ -108,3 +108,43 @@ func TestWindowsToolchainCommandsRank(t *testing.T) {
 		})
 	}
 }
+
+// TestScoopUpdateRank checks that refreshing Scoop itself and
+// its buckets resolves to the bare command, while upgrading installed apps
+// still resolves to the --all form. Exact matching keeps "scoop update --all"
+// from satisfying the bare-command expectation.
+func TestScoopUpdateRank(t *testing.T) {
+	entries, err := Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	tests := []struct {
+		name  string
+		query string
+		want  string
+	}{
+		{
+			name:  "update scoop itself",
+			query: "update scoop itself and its buckets",
+			want:  "scoop update",
+		},
+		{
+			name:  "update all scoop packages",
+			query: "update all scoop packages",
+			want:  "scoop update --all",
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			s := search.New(&index.Index{Entries: entries}, nil, "windows", "cmd")
+			results := s.Search(tt.query, 1)
+			if len(results) == 0 {
+				t.Fatalf("Search(%q) returned no results", tt.query)
+			}
+			if got := results[0].Entry.Command; got != tt.want {
+				t.Errorf("Search(%q) top = %q, want %q", tt.query, got, tt.want)
+			}
+		})
+	}
+}

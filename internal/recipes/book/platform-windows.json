@@ -25,6 +25,18 @@
   },
   {
     "title": "scoop",
+    "description": "Update Scoop itself along with its buckets.",
+    "command": "scoop update",
+    "keywords": [
+      "update",
+      "refresh",
+      "buckets",
+      "scoop",
+      "windows"
+    ]
+  },
+  {
+    "title": "scoop",
     "description": "Add the scoop extras bucket",
     "command": "scoop bucket add extras",
     "keywords": [
