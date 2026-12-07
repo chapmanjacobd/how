@@ -3603,5 +3603,260 @@
       "xls2csv",
       "spreadsheet"
     ]
+  },
+  {
+    "title": "script",
+    "description": "Start a clean bash shell without recording the session to a file",
+    "command": "script /dev/null -c bash",
+    "keywords": [
+      "start",
+      "clean",
+      "bash",
+      "shell",
+      "without",
+      "recording",
+      "session",
+      "script"
+    ]
+  },
+  {
+    "title": "shred",
+    "description": "Overwrite a file ten times, zero the final pass, then remove it",
+    "command": "shred -vfuz -n 10 {{path}}",
+    "keywords": [
+      "overwrite",
+      "file",
+      "ten",
+      "times",
+      "zero",
+      "final",
+      "remove",
+      "shred"
+    ]
+  },
+  {
+    "title": "shred",
+    "description": "Overwrite a device with one random pass",
+    "command": "shred --verbose --random-source=/dev/urandom -n 1 {{device}}",
+    "keywords": [
+      "overwrite",
+      "device",
+      "random",
+      "pass",
+      "shred",
+      "urandom"
+    ]
+  },
+  {
+    "title": "badblocks",
+    "description": "Destructively test a device with random patterns",
+    "command": "badblocks -s -w -t random -v {{device}}",
+    "keywords": [
+      "destructively",
+      "test",
+      "device",
+      "random",
+      "patterns",
+      "badblocks"
+    ]
+  },
+  {
+    "title": "vmstat",
+    "description": "Show event counters and memory statistics",
+    "command": "vmstat -s",
+    "keywords": [
+      "show",
+      "event",
+      "counters",
+      "memory",
+      "statistics",
+      "vmstat"
+    ]
+  },
+  {
+    "title": "vmstat",
+    "description": "Show kernel slab cache usage",
+    "command": "vmstat -m",
+    "keywords": [
+      "show",
+      "kernel",
+      "slab",
+      "cache",
+      "usage",
+      "memory",
+      "vmstat"
+    ]
+  },
+  {
+    "title": "last",
+    "description": "Compare the previous and current wtmp files to tell an expected reboot from a panic",
+    "command": "(last -x -f $(ls -1t /var/log/wtmp* | head -2 | tail -1); last -x -f /var/log/wtmp) | grep -A1 reboot | head -2 | grep -q shutdown && echo \"Expected reboot\" || echo \"Panic reboot\"",
+    "keywords": [
+      "compare",
+      "previous",
+      "current",
+      "wtmp",
+      "files",
+      "expected",
+      "reboot",
+      "panic",
+      "last"
+    ]
+  },
+  {
+    "title": "init",
+    "description": "Reboot by re-executing init at runlevel 6",
+    "command": "exec /sbin/init 6",
+    "keywords": [
+      "reboot",
+      "re-executing",
+      "init",
+      "runlevel",
+      "exec",
+      "restart"
+    ]
+  },
+  {
+    "title": "setfacl",
+    "description": "Restore execute permission on chmod using an ACL",
+    "command": "setfacl --set u::rwx,g::---,o::--- /bin/chmod",
+    "keywords": [
+      "restore",
+      "execute",
+      "permission",
+      "chmod",
+      "acl",
+      "setfacl",
+      "recovery"
+    ]
+  },
+  {
+    "title": "strace",
+    "description": "Trace network syscalls for matching processes with timing and long string limits",
+    "command": "ps auxw | grep '[i]init_policy' | awk '{print \" -p \" $2}' | xargs strace -f -e trace=network -T -s 10000",
+    "keywords": [
+      "trace",
+      "network",
+      "syscalls",
+      "matching",
+      "processes",
+      "timing",
+      "long",
+      "string",
+      "strace"
+    ]
+  },
+  {
+    "title": "strace",
+    "description": "Trace the bind syscall while opening a listener",
+    "command": "strace -f -e trace=bind nc -l {{port}}",
+    "keywords": [
+      "trace",
+      "bind",
+      "syscall",
+      "opening",
+      "listener",
+      "strace",
+      "nc"
+    ]
+  },
+  {
+    "title": "scrub",
+    "description": "Overwrite a device with the DoD pattern",
+    "command": "scrub -p dod {{device}}",
+    "keywords": [
+      "overwrite",
+      "device",
+      "dod",
+      "pattern",
+      "scrub",
+      "wipe"
+    ]
+  },
+  {
+    "title": "scrub",
+    "description": "Recursively scrub files with the DoD pattern",
+    "command": "scrub -p dod -r {{path}}",
+    "keywords": [
+      "recursively",
+      "scrub",
+      "files",
+      "dod",
+      "pattern",
+      "wipe"
+    ]
+  },
+  {
+    "title": "srm",
+    "description": "Securely remove a file",
+    "command": "srm -vz {{path}}",
+    "keywords": [
+      "securely",
+      "remove",
+      "file",
+      "srm",
+      "delete"
+    ]
+  },
+  {
+    "title": "sfill",
+    "description": "Securely fill the free space on a filesystem",
+    "command": "sfill -vz {{path}}",
+    "keywords": [
+      "securely",
+      "fill",
+      "free",
+      "space",
+      "filesystem",
+      "sfill",
+      "wipe"
+    ]
+  },
+  {
+    "title": "sdmem",
+    "description": "Wipe free RAM",
+    "command": "sdmem -v",
+    "keywords": [
+      "wipe",
+      "free",
+      "ram",
+      "memory",
+      "sdmem"
+    ]
+  },
+  {
+    "title": "sswap",
+    "description": "Disable swap and wipe the swap device",
+    "command": "swapoff {{device}} && sswap -vz {{device}}",
+    "keywords": [
+      "disable",
+      "swap",
+      "wipe",
+      "device",
+      "sswap",
+      "swapoff"
+    ]
+  },
+  {
+    "title": "dump",
+    "description": "Dump a filesystem to a file",
+    "command": "dump -y -u -f {{destination}} /",
+    "keywords": [
+      "dump",
+      "filesystem",
+      "file",
+      "backup"
+    ]
+  },
+  {
+    "title": "restore",
+    "description": "Restore a dump archive",
+    "command": "restore -rf {{path}}",
+    "keywords": [
+      "restore",
+      "dump",
+      "archive",
+      "backup"
+    ]
   }
 ]

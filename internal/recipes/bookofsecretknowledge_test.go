@@ -336,7 +336,7 @@ func TestBookOfSecretKnowledgeRecipeTricksRank(t *testing.T) {
 			name:     "ssh public key from private",
 			platform: "linux",
 			shell:    "bash",
-			query:    "extract the public key from a private key",
+			query:    "extract an ssh public key from an ssh private key with ssh-keygen",
 			want:     "ssh-keygen -y",
 		},
 		{

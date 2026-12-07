@@ -3660,7 +3660,6 @@
       "remove",
       "cleanup",
       "stopped",
-      "containers",
       "docker",
       "prune"
     ]
@@ -12115,6 +12114,339 @@
       "script",
       "instead",
       "translating"
+    ]
+  },
+  {
+    "title": "curl",
+    "description": "Follow redirects and print response headers with a custom user agent",
+    "command": "curl -Iks --location -X GET -A \"x-agent\" {{url}}",
+    "keywords": [
+      "follow",
+      "redirects",
+      "print",
+      "response",
+      "headers",
+      "custom",
+      "user-agent",
+      "curl"
+    ]
+  },
+  {
+    "title": "curl",
+    "description": "Print response headers through a local HTTP proxy",
+    "command": "curl -Iks --location -X GET -A \"x-agent\" --proxy http://127.0.0.1:{{port}} {{url}}",
+    "keywords": [
+      "print",
+      "response",
+      "headers",
+      "local",
+      "http",
+      "proxy",
+      "curl"
+    ]
+  },
+  {
+    "title": "curl",
+    "description": "Resume a partial download",
+    "command": "curl -o {{destination}} -C - {{url}}",
+    "keywords": [
+      "resume",
+      "partial",
+      "download",
+      "continue",
+      "curl"
+    ]
+  },
+  {
+    "title": "curl",
+    "description": "Request a numbered range of URLs with curl globbing",
+    "command": "curl -ks '{{url}}?[1-20]'",
+    "keywords": [
+      "request",
+      "numbered",
+      "range",
+      "urls",
+      "globbing",
+      "curl"
+    ]
+  },
+  {
+    "title": "ssh",
+    "description": "Force password authentication for one SSH connection",
+    "command": "ssh -o PreferredAuthentications=password -o PubkeyAuthentication=no {{user}}@{{host}}",
+    "keywords": [
+      "force",
+      "password",
+      "authentication",
+      "ssh",
+      "connection",
+      "publickey",
+      "login"
+    ]
+  },
+  {
+    "title": "ssh",
+    "description": "Connect an interactive shell without running the remote login scripts",
+    "command": "ssh -tt {{user}}@{{host}} bash",
+    "keywords": [
+      "open",
+      "interactive",
+      "shell",
+      "without",
+      "remote",
+      "login",
+      "scripts",
+      "ssh"
+    ]
+  },
+  {
+    "title": "ssh",
+    "description": "Connect over SSH and keep a local port forward without starting a shell",
+    "command": "ssh -nNT -L {{local_port}}:{{remote_host}}:{{remote_port}} {{host}}",
+    "keywords": [
+      "keep",
+      "local",
+      "port",
+      "forward",
+      "open",
+      "without",
+      "shell",
+      "ssh",
+      "tunnel"
+    ]
+  },
+  {
+    "title": "ssh",
+    "description": "Connect over SSH and keep a remote port forward without starting a shell",
+    "command": "ssh -nNT -R {{remote_port}}:{{remote_host}}:{{remote_port}} {{host}}",
+    "keywords": [
+      "keep",
+      "remote",
+      "port",
+      "forward",
+      "open",
+      "without",
+      "shell",
+      "ssh",
+      "tunnel"
+    ]
+  },
+  {
+    "title": "ssh",
+    "description": "Run commands read from a local file on a remote host",
+    "command": "ssh {{host}} -l {{user}} $(<{{path}})",
+    "keywords": [
+      "run",
+      "commands",
+      "read",
+      "local",
+      "file",
+      "remote",
+      "host",
+      "ssh"
+    ]
+  },
+  {
+    "title": "ssh",
+    "description": "Record an SSH session to a dated log file",
+    "command": "ssh {{user}}@{{host}} 2>&1 | tee -a {{path}}/$(date +%Y%m%d).log",
+    "keywords": [
+      "record",
+      "ssh",
+      "session",
+      "dated",
+      "log",
+      "file",
+      "tee"
+    ]
+  },
+  {
+    "title": "gpg",
+    "description": "List the packets inside an encrypted file",
+    "command": "gpg --batch --list-packets {{path}}",
+    "keywords": [
+      "list",
+      "packets",
+      "inside",
+      "encrypted",
+      "file",
+      "gpg"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Show a compact colored commit graph with refs, age, and author",
+    "command": "git log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit",
+    "keywords": [
+      "show",
+      "compact",
+      "colored",
+      "commit",
+      "graph",
+      "refs",
+      "age",
+      "author",
+      "git"
+    ]
+  },
+  {
+    "title": "python",
+    "description": "Base64-encode text with Python's base64 module",
+    "command": "python -m base64 -e <<< \"{{text}}\"",
+    "keywords": [
+      "base64",
+      "encode",
+      "string",
+      "python"
+    ]
+  },
+  {
+    "title": "python",
+    "description": "Base64-decode text with Python's base64 module",
+    "command": "python -m base64 -d <<< \"{{base64}}\"",
+    "keywords": [
+      "base64",
+      "decode",
+      "string",
+      "python"
+    ]
+  },
+  {
+    "title": "python",
+    "description": "Serve the current directory with Python 2's built-in HTTP server",
+    "command": "python -m SimpleHTTPServer {{port}}",
+    "keywords": [
+      "serve",
+      "current",
+      "directory",
+      "python",
+      "built-in",
+      "http",
+      "server"
+    ]
+  },
+  {
+    "title": "perl",
+    "description": "Replace newlines with spaces",
+    "command": "perl -p -e 's/\\n/ /' {{path}}",
+    "keywords": [
+      "replace",
+      "newlines",
+      "spaces",
+      "perl"
+    ]
+  },
+  {
+    "title": "perl",
+    "description": "Print only the first 20 lines of each matching file",
+    "command": "perl -pe 'exit if $. > 20' *.conf",
+    "keywords": [
+      "print",
+      "only",
+      "first",
+      "20",
+      "lines",
+      "each",
+      "matching",
+      "file",
+      "perl"
+    ]
+  },
+  {
+    "title": "perl",
+    "description": "Replace tabs with two spaces in place",
+    "command": "perl -p -i -e 's/\\t/  /g' {{path}}",
+    "keywords": [
+      "replace",
+      "tabs",
+      "two",
+      "spaces",
+      "in-place",
+      "perl"
+    ]
+  },
+  {
+    "title": "perl",
+    "description": "Count lines and characters in a file",
+    "command": "perl -lne '$i++; $in += length($_); END { print \"$i lines, $in characters\"; }' {{path}}",
+    "keywords": [
+      "count",
+      "lines",
+      "characters",
+      "file",
+      "perl",
+      "statistics"
+    ]
+  },
+  {
+    "title": "nmap",
+    "description": "Fast-scan a subnet and show only open ports",
+    "command": "nmap -F --open {{subnet}}",
+    "keywords": [
+      "fast",
+      "scan",
+      "subnet",
+      "show",
+      "only",
+      "open",
+      "ports",
+      "nmap"
+    ]
+  },
+  {
+    "title": "nmap",
+    "description": "Pass grepable nmap output to Nikto",
+    "command": "nmap -p80,443 {{subnet}} -oG - | nikto.pl -h -",
+    "keywords": [
+      "pass",
+      "grepable",
+      "nmap",
+      "output",
+      "nikto",
+      "scan"
+    ]
+  },
+  {
+    "title": "curl",
+    "description": "Resolve a domain through the DNS-over-HTTPS JSON API",
+    "command": "curl -s \"https://dns.google.com/resolve?name={{domain}}&type=A\" | jq .",
+    "keywords": [
+      "resolve",
+      "domain",
+      "dns-over-https",
+      "json",
+      "api",
+      "curl",
+      "jq"
+    ]
+  },
+  {
+    "title": "curl",
+    "description": "Extract the first resolved IP from dns.google",
+    "command": "curl -ks -m 15 \"https://dns.google.com/resolve?name={{domain}}&type=A\" | jq -r '.Answer[0].data'",
+    "keywords": [
+      "extract",
+      "first",
+      "resolved",
+      "ip",
+      "dns.google",
+      "curl",
+      "jq"
+    ]
+  },
+  {
+    "title": "curl",
+    "description": "Look up the autonomous system for an IP address",
+    "command": "curl -ks -m 15 \"http://ip-api.com/line/{{ip}}?fields=as\"",
+    "keywords": [
+      "lookup",
+      "autonomous",
+      "system",
+      "asn",
+      "ip",
+      "address",
+      "curl",
+      "ip-api"
     ]
   }
 ]

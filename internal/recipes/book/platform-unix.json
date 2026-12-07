@@ -1514,11 +1514,11 @@
     "description": "Remove trailing whitespace from a file",
     "command": "sed -i 's/[[:space:]]*$//' {{path}}",
     "keywords": [
-      "remove",
       "trailing",
       "whitespace",
       "file",
-      "sed"
+      "sed",
+      "strip"
     ]
   },
   {
@@ -7110,6 +7110,1231 @@
       "page",
       "pandoc",
       "curl"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Print selected fields with labels on separate lines",
+    "command": "awk -F' ' '{print \"ip:\\t\" $2 \"\\nport:\\t\" $3}' {{path}}",
+    "keywords": [
+      "print",
+      "selected",
+      "fields",
+      "labels",
+      "separate",
+      "lines",
+      "awk"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Remove blank lines",
+    "command": "awk NF {{path}}",
+    "keywords": [
+      "remove",
+      "blank",
+      "lines",
+      "empty",
+      "awk"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Print the last hour of an Apache access log",
+    "command": "awk '/'$(date -d \"1 hours ago\" \"+%d\\/%b\\/%Y:%H:%M\")'/,/'$(date \"+%d\\/%b\\/%Y:%H:%M\")'/ { print $0 }' /var/log/httpd/access_log",
+    "keywords": [
+      "print",
+      "last",
+      "hour",
+      "apache",
+      "access",
+      "log",
+      "awk",
+      "date"
+    ]
+  },
+  {
+    "title": "sed",
+    "description": "Delete a numeric line range in place",
+    "command": "sed -i -re '{{start}},{{end}}d' {{path}}",
+    "keywords": [
+      "delete",
+      "numeric",
+      "line",
+      "range",
+      "in-place",
+      "sed"
+    ]
+  },
+  {
+    "title": "grep",
+    "description": "Recursively search case-insensitively, suppress errors, and ignore binary files",
+    "command": "grep -RnisI '{{pattern}}' *",
+    "keywords": [
+      "recursive",
+      "case-insensitive",
+      "ignore-case",
+      "binary",
+      "silent",
+      "errors",
+      "grep",
+      "files"
+    ]
+  },
+  {
+    "title": "grep",
+    "description": "Search with grep for a literal double dash.",
+    "command": "grep -- -- {{path}}",
+    "keywords": [
+      "search",
+      "literal",
+      "double",
+      "hyphen",
+      "dash",
+      "grep",
+      "literal-hyphen",
+      "double-dash",
+      "grep search"
+    ]
+  },
+  {
+    "title": "grep",
+    "description": "Drop blank lines and save the result to a new file",
+    "command": "grep . {{path}} > {{destination}}",
+    "keywords": [
+      "drop",
+      "blank",
+      "lines",
+      "save",
+      "new",
+      "file",
+      "output",
+      "destination",
+      "grep"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Change permissions only for files",
+    "command": "find {{path}} -type f -exec chmod 664 {} +",
+    "keywords": [
+      "change",
+      "permissions",
+      "files",
+      "chmod",
+      "find"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Change permissions only for directories",
+    "command": "find {{path}} -type d -exec chmod g+rwx {} +",
+    "keywords": [
+      "change",
+      "permissions",
+      "directories",
+      "chmod",
+      "find"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Find a user's configuration files",
+    "command": "find {{path}} -type f -user {{user}} -name '*.conf'",
+    "keywords": [
+      "find",
+      "user",
+      "configuration",
+      "files",
+      "conf"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Find configuration files by group, ignoring case",
+    "command": "find {{path}} -type f -group {{group}} -iname '*.conf'",
+    "keywords": [
+      "find",
+      "configuration",
+      "files",
+      "group",
+      "ignore",
+      "case"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Find files not owned by a user",
+    "command": "find {{path}} \\! -user {{user}} -print",
+    "keywords": [
+      "find",
+      "files",
+      "not",
+      "owned",
+      "user",
+      "owner"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Find files not owned by a group",
+    "command": "find {{path}} \\! -group {{group}}",
+    "keywords": [
+      "find",
+      "files",
+      "not",
+      "owned",
+      "group",
+      "owner"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Find a user's files with owner read and write permission",
+    "command": "find {{path}} -user {{user}} -perm -u+rw",
+    "keywords": [
+      "find",
+      "user",
+      "files",
+      "owner",
+      "read",
+      "write",
+      "permission"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Find hard links to a file on the same filesystem",
+    "command": "find {{directory}} -xdev -samefile {{path}}",
+    "keywords": [
+      "find",
+      "hard",
+      "links",
+      "file",
+      "same",
+      "filesystem",
+      "xdev"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "List the most recently modified files with timestamps",
+    "command": "find . -type f -exec stat --format '%Y :%y %n' \"{}\" \\; | sort -nr | cut -d: -f2- | head",
+    "keywords": [
+      "list",
+      "most",
+      "recently",
+      "modified",
+      "files",
+      "timestamps",
+      "find",
+      "stat"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Replace text recursively while skipping .git and handling odd filenames",
+    "command": "find . -not -path '*/\\.git*' -type f -print0 | xargs -0 sed -i 's/{{old}}/{{new}}/g'",
+    "keywords": [
+      "replace",
+      "text",
+      "recursively",
+      "skipping",
+      "git",
+      "odd",
+      "filenames",
+      "find",
+      "xargs"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Rename matching files in place while walking a tree",
+    "command": "find . -depth -name '*test*' -execdir bash -c 'mv -v \"$1\" \"${1//foo/bar}\"' _ {} \\;",
+    "keywords": [
+      "rename",
+      "matching",
+      "files",
+      "in-place",
+      "walking",
+      "tree",
+      "find",
+      "execdir"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "List SUID and SGID executables",
+    "command": "find / \\( -perm -4000 -o -perm -2000 \\) -type f -exec ls -la {} \\;",
+    "keywords": [
+      "list",
+      "suid",
+      "sgid",
+      "executables",
+      "permissions",
+      "find"
+    ]
+  },
+  {
+    "title": "tar",
+    "description": "Archive the system while excluding virtual filesystems and mounts",
+    "command": "tar -czvpf /mnt/system$(date +%d%m%Y%s).tgz --directory=/ --exclude=proc/* --exclude=sys/* --exclude=dev/* --exclude=mnt/* .",
+    "keywords": [
+      "archive",
+      "system",
+      "excluding",
+      "virtual",
+      "filesystems",
+      "mounts",
+      "tar",
+      "backup"
+    ]
+  },
+  {
+    "title": "dd",
+    "description": "Write standard input to the file using dd.",
+    "command": "echo \"string\" | dd of={{path}}",
+    "keywords": [
+      "write",
+      "standard",
+      "input",
+      "file",
+      "dd",
+      "pipe",
+      "stdin"
+    ]
+  },
+  {
+    "title": "fuser",
+    "description": "Interactively kill the processes using a file",
+    "command": "fuser -ki {{path}}",
+    "keywords": [
+      "interactively",
+      "kill",
+      "processes",
+      "using",
+      "file",
+      "fuser"
+    ]
+  },
+  {
+    "title": "fuser",
+    "description": "Send SIGHUP to the processes using a file",
+    "command": "fuser -k -HUP {{path}}",
+    "keywords": [
+      "send",
+      "sighup",
+      "processes",
+      "using",
+      "file",
+      "fuser",
+      "reload"
+    ]
+  },
+  {
+    "title": "fuser",
+    "description": "Show the processes using a filesystem or block device",
+    "command": "fuser -mv {{path}}",
+    "keywords": [
+      "show",
+      "processes",
+      "using",
+      "filesystem",
+      "block",
+      "device",
+      "fuser"
+    ]
+  },
+  {
+    "title": "lsof",
+    "description": "List IPv4 listening sockets in aligned columns",
+    "command": "lsof -Pni4 | grep LISTEN | column -t",
+    "keywords": [
+      "list",
+      "ipv4",
+      "listening",
+      "sockets",
+      "aligned",
+      "columns",
+      "lsof"
+    ]
+  },
+  {
+    "title": "lsof",
+    "description": "Show one user's open files under a directory",
+    "command": "lsof -u {{user}} -a +D {{path}}",
+    "keywords": [
+      "show",
+      "user",
+      "open",
+      "files",
+      "under",
+      "directory",
+      "lsof"
+    ]
+  },
+  {
+    "title": "ps",
+    "description": "Count running processes per user",
+    "command": "ps hax -o user | sort | uniq -c | sort -r",
+    "keywords": [
+      "count",
+      "running",
+      "processes",
+      "per",
+      "user",
+      "ps"
+    ]
+  },
+  {
+    "title": "dig",
+    "description": "Print every DNS answer record for a domain",
+    "command": "dig {{domain}} ANY +noall +answer",
+    "keywords": [
+      "print",
+      "every",
+      "dns",
+      "answer",
+      "record",
+      "domain",
+      "dig",
+      "any"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Inspect a TLS endpoint's certificate chain, extensions, and OCSP status",
+    "command": "echo | openssl s_client -connect {{host}}:443 -showcerts -tlsextdebug -status",
+    "keywords": [
+      "inspect",
+      "tls",
+      "endpoint",
+      "certificate",
+      "chain",
+      "extensions",
+      "ocsp",
+      "status",
+      "openssl"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Test a specific TLS cipher against a host",
+    "command": "openssl s_client -cipher 'AES128-SHA' -connect {{host}}:443",
+    "keywords": [
+      "test",
+      "specific",
+      "tls",
+      "cipher",
+      "host",
+      "openssl"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Generate an RSA private key that is encrypted.",
+    "command": "openssl genrsa -aes128 -out {{destination}} 2048",
+    "keywords": [
+      "generate",
+      "rsa",
+      "private",
+      "key",
+      "openssl",
+      "encrypted"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Remove a passphrase from a private key",
+    "command": "openssl rsa -in {{path}} -out {{destination}}",
+    "keywords": [
+      "remove",
+      "passphrase",
+      "private",
+      "key",
+      "decrypt",
+      "openssl"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Encrypt an existing private key with a passphrase",
+    "command": "openssl rsa -aes128 -in {{path}} -out {{destination}}",
+    "keywords": [
+      "encrypt",
+      "existing",
+      "private",
+      "key",
+      "passphrase",
+      "openssl"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Check that a private key is valid",
+    "command": "openssl rsa -check -in {{path}}",
+    "keywords": [
+      "check",
+      "private",
+      "key",
+      "valid",
+      "validate",
+      "openssl"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Extract the public key from a private key",
+    "command": "openssl rsa -pubout -in {{path}} -out {{destination}}",
+    "keywords": [
+      "extract",
+      "public",
+      "key",
+      "private",
+      "openssl"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Generate a private key and a CSR in one command",
+    "command": "openssl req -out {{destination}} -new -newkey rsa:2048 -nodes -keyout {{path}}",
+    "keywords": [
+      "generate",
+      "private",
+      "key",
+      "csr",
+      "one",
+      "command",
+      "openssl"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Generate a CSR from an existing certificate",
+    "command": "openssl x509 -x509toreq -in {{path}} -out {{destination}} -signkey {{key}}",
+    "keywords": [
+      "generate",
+      "csr",
+      "existing",
+      "certificate",
+      "x509toreq",
+      "openssl"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "List the available elliptic curves",
+    "command": "openssl ecparam -list_curves",
+    "keywords": [
+      "list",
+      "available",
+      "elliptic",
+      "curves",
+      "ecparam",
+      "openssl"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Print an ECDSA private key and its parameters",
+    "command": "openssl ec -in {{path}} -noout -text",
+    "keywords": [
+      "print",
+      "ecdsa",
+      "private",
+      "key",
+      "parameters",
+      "openssl"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Extract an ECDSA public key",
+    "command": "openssl pkey -in {{path}} -pubout -out {{destination}}",
+    "keywords": [
+      "extract",
+      "ecdsa",
+      "public",
+      "key",
+      "pkey",
+      "openssl"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Generate an ECDSA key on the prime256v1 curve",
+    "command": "openssl ecparam -out {{destination}} -name prime256v1 -genkey",
+    "keywords": [
+      "generate",
+      "ecdsa",
+      "key",
+      "prime256v1",
+      "curve",
+      "openssl"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Generate an X25519 private key",
+    "command": "openssl genpkey -algorithm x25519 -out {{destination}}",
+    "keywords": [
+      "generate",
+      "x25519",
+      "private",
+      "key",
+      "genpkey",
+      "openssl"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Generate an ECC private key and a CSR in sequence",
+    "command": "openssl ecparam -out {{key}} -name prime256v1 -genkey; openssl req -new -key {{key}} -out {{csr}} -sha256",
+    "keywords": [
+      "generate",
+      "ecc",
+      "private",
+      "key",
+      "csr",
+      "sequence",
+      "openssl"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Generate a self-signed certificate from an existing private key",
+    "command": "openssl req -key {{path}} -nodes -x509 -days 365 -out {{destination}}",
+    "keywords": [
+      "generate",
+      "self-signed",
+      "certificate",
+      "existing",
+      "private",
+      "key",
+      "openssl"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Sign a CSR into a self-signed certificate",
+    "command": "openssl x509 -signkey {{key}} -nodes -in {{csr}} -req -days 365 -out {{destination}}",
+    "keywords": [
+      "sign",
+      "csr",
+      "self-signed",
+      "certificate",
+      "x509",
+      "openssl"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Generate Diffie-Hellman parameters",
+    "command": "openssl dhparam -out {{destination}} 2048",
+    "keywords": [
+      "generate",
+      "diffie-hellman",
+      "parameters",
+      "dhparam",
+      "openssl"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Display Diffie-Hellman parameters",
+    "command": "openssl pkeyparam -in {{path}} -text",
+    "keywords": [
+      "display",
+      "diffie-hellman",
+      "parameters",
+      "pkeyparam",
+      "openssl"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Extract only the private key from a PFX file",
+    "command": "openssl pkcs12 -in {{path}} -nocerts -nodes -out {{destination}}",
+    "keywords": [
+      "extract",
+      "only",
+      "private",
+      "key",
+      "pfx",
+      "pkcs12",
+      "openssl"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Extract certificates from a P7B file",
+    "command": "openssl pkcs7 -inform DER -outform PEM -in {{path}} -print_certs > {{destination}}",
+    "keywords": [
+      "extract",
+      "certificates",
+      "p7b",
+      "pkcs7",
+      "der",
+      "pem",
+      "openssl"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Convert DER to PEM certificate encoding",
+    "command": "openssl x509 -in {{path}} -inform der -outform pem -out {{destination}}",
+    "keywords": [
+      "convert",
+      "der",
+      "pem",
+      "certificate",
+      "encoding",
+      "x509",
+      "openssl"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Convert PEM to DER certificate encoding",
+    "command": "openssl x509 -in {{path}} -outform der -out {{destination}}",
+    "keywords": [
+      "convert",
+      "pem",
+      "der",
+      "certificate",
+      "encoding",
+      "x509",
+      "openssl"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Print an RSA private key",
+    "command": "openssl rsa -noout -text -in {{path}}",
+    "keywords": [
+      "print",
+      "rsa",
+      "private",
+      "key",
+      "text",
+      "openssl"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Print a public key",
+    "command": "openssl pkey -noout -text -pubin -in {{path}}",
+    "keywords": [
+      "print",
+      "public",
+      "key",
+      "text",
+      "pubin",
+      "openssl"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Verify that a public key parses and print OK",
+    "command": "openssl rsa -inform PEM -noout -in {{path}} &> /dev/null; if [ $? = 0 ]; then echo -en \"OK\\n\"; fi",
+    "keywords": [
+      "verify",
+      "public",
+      "key",
+      "parses",
+      "print",
+      "ok",
+      "openssl"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Print a certificate signing request",
+    "command": "openssl req -text -noout -in {{path}}",
+    "keywords": [
+      "print",
+      "certificate",
+      "signing",
+      "request",
+      "csr",
+      "text",
+      "openssl"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Check that a private key and a CSR match",
+    "command": "(openssl rsa -noout -modulus -in {{key}} | openssl md5; openssl req -noout -modulus -in {{csr}} | openssl md5) | uniq",
+    "keywords": [
+      "check",
+      "private",
+      "key",
+      "csr",
+      "match",
+      "modulus",
+      "openssl"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Save a TLS 1.3 session so a later connection can resume it",
+    "command": "openssl s_client -connect {{host}}:443 -tls1_3 -sess_out session.pem -ign_eof < req.in",
+    "keywords": [
+      "save",
+      "tls",
+      "session",
+      "later",
+      "connection",
+      "resume",
+      "sess_out",
+      "openssl"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Send TLS 1.3 early data from a saved session",
+    "command": "openssl s_client -connect {{host}}:443 -tls1_3 -sess_in session.pem -early_data req.in",
+    "keywords": [
+      "send",
+      "tls",
+      "early",
+      "data",
+      "saved",
+      "session",
+      "sess_in",
+      "openssl"
+    ]
+  },
+  {
+    "title": "vimdiff",
+    "description": "Compare two binaries by their hex dumps",
+    "command": "vimdiff <(hexdump -C {{path}} | cut -d' ' -f3- | tr -s ' ') <(hexdump -C {{destination}} | cut -d' ' -f3- | tr -s ' ')",
+    "keywords": [
+      "compare",
+      "binaries",
+      "hex",
+      "dumps",
+      "vimdiff",
+      "hexdump"
+    ]
+  },
+  {
+    "title": "tcpdump",
+    "description": "Capture only ICMP packets",
+    "command": "tcpdump -nei {{interface}} icmp",
+    "keywords": [
+      "capture",
+      "only",
+      "icmp",
+      "packets",
+      "tcpdump"
+    ]
+  },
+  {
+    "title": "tcpdump",
+    "description": "Decode traffic and check whether a service uses TCP or UDP",
+    "command": "tcpdump -nei {{interface}} tcp port 22 -vv -X | egrep \"TCP|UDP\"",
+    "keywords": [
+      "decode",
+      "traffic",
+      "check",
+      "whether",
+      "service",
+      "uses",
+      "tcp",
+      "udp",
+      "tcpdump"
+    ]
+  },
+  {
+    "title": "tcpdump",
+    "description": "Extract packet data between two keywords",
+    "command": "tcpdump -i {{interface}} port 80 -X | sed -n -e '/username/,/=ldap/ p'",
+    "keywords": [
+      "extract",
+      "packet",
+      "data",
+      "between",
+      "two",
+      "keywords",
+      "tcpdump",
+      "sed"
+    ]
+  },
+  {
+    "title": "tcpdump",
+    "description": "Capture cleartext HTTP credentials",
+    "command": "tcpdump -i {{interface}} port http -l -A | egrep -i 'pass=|pwd=|log=|login=|user=|username=|pw=|passw=|passwd=|password=|pass:|user:|username:|password:|login:|pass |user ' --color=auto --line-buffered -B20",
+    "keywords": [
+      "capture",
+      "cleartext",
+      "http",
+      "credentials",
+      "passwords",
+      "tcpdump",
+      "egrep"
+    ]
+  },
+  {
+    "title": "tcpdump",
+    "description": "Capture only HTTP GET and POST requests by matching the first payload bytes",
+    "command": "tcpdump -ei {{interface}} -s 0 -A -vv 'tcp[((tcp[12:1] & 0xf0) >> 2):4] = 0x47455420' or 'tcp[((tcp[12:1] & 0xf0) >> 2):4] = 0x504f5354'",
+    "keywords": [
+      "capture",
+      "only",
+      "http",
+      "get",
+      "post",
+      "requests",
+      "matching",
+      "payload",
+      "tcpdump"
+    ]
+  },
+  {
+    "title": "tcpdump",
+    "description": "Show only HTTP requests and Host headers",
+    "command": "tcpdump -ei {{interface}} -s 0 -v -n -l | egrep -i \"POST /|GET /|Host:\"",
+    "keywords": [
+      "show",
+      "only",
+      "http",
+      "requests",
+      "host",
+      "headers",
+      "tcpdump"
+    ]
+  },
+  {
+    "title": "tcpdump",
+    "description": "Rank hosts by packet count",
+    "command": "tcpdump -ei {{interface}} -nnn -t -c 200 | cut -f 1,2,3,4 -d '.' | sort | uniq -c | sort -nr | head -n 20",
+    "keywords": [
+      "rank",
+      "hosts",
+      "packet",
+      "count",
+      "tcpdump",
+      "traffic"
+    ]
+  },
+  {
+    "title": "tcpdump",
+    "description": "Exclude traffic that both starts and ends on RFC 1918 networks",
+    "command": "tcpdump -nei {{interface}} 'not (src net (10 or 172.16/12 or 192.168/16) and dst net (10 or 172.16/12 or 192.168/16))'",
+    "keywords": [
+      "exclude",
+      "traffic",
+      "both",
+      "starts",
+      "ends",
+      "rfc1918",
+      "private",
+      "networks",
+      "tcpdump"
+    ]
+  },
+  {
+    "title": "tcpick",
+    "description": "Replay a packet capture continuously in the terminal",
+    "command": "while true ; do tcpick -a -C -r {{path}} ; sleep 2 ; clear ; done",
+    "keywords": [
+      "replay",
+      "packet",
+      "capture",
+      "continuously",
+      "terminal",
+      "tcpick"
+    ]
+  },
+  {
+    "title": "ngrep",
+    "description": "Match a pattern in traffic on port 443",
+    "command": "ngrep -d {{interface}} \"{{pattern}}\" port 443",
+    "keywords": [
+      "match",
+      "pattern",
+      "traffic",
+      "port",
+      "443",
+      "ngrep"
+    ]
+  },
+  {
+    "title": "ngrep",
+    "description": "Match a pattern from one source host and port",
+    "command": "ngrep -d {{interface}} \"{{pattern}}\" src host {{host}} and port 443",
+    "keywords": [
+      "match",
+      "pattern",
+      "source",
+      "host",
+      "port",
+      "ngrep"
+    ]
+  },
+  {
+    "title": "ngrep",
+    "description": "Save matching packets to a file",
+    "command": "ngrep -d {{interface}} -qt -O {{path}} \"{{pattern}}\" port 443",
+    "keywords": [
+      "save",
+      "matching",
+      "packets",
+      "file",
+      "ngrep"
+    ]
+  },
+  {
+    "title": "ngrep",
+    "description": "Show HTTP traffic over TCP",
+    "command": "ngrep -d {{interface}} -qt 'HTTP' 'tcp'",
+    "keywords": [
+      "show",
+      "http",
+      "traffic",
+      "tcp",
+      "ngrep"
+    ]
+  },
+  {
+    "title": "ngrep",
+    "description": "Match HTTP user-agent strings",
+    "command": "ngrep -l -q -d {{interface}} -i \"User-Agent: curl*\"",
+    "keywords": [
+      "match",
+      "http",
+      "user-agent",
+      "strings",
+      "ngrep",
+      "curl"
+    ]
+  },
+  {
+    "title": "hping3",
+    "description": "Run a SYN flood against an authorized test host",
+    "command": "hping3 -V -c 1000000 -d 120 -S -w 64 -p 80 --flood --rand-source {{host}}",
+    "keywords": [
+      "run",
+      "syn",
+      "flood",
+      "authorized",
+      "test",
+      "host",
+      "hping3"
+    ]
+  },
+  {
+    "title": "netstat",
+    "description": "Grab banners from local IPv4 listening ports",
+    "command": "netstat -nlt | grep 'tcp ' | grep -Eo \"[1-9][0-9]*\" | xargs -I {} sh -c \"echo '' | nc -v -n -w1 127.0.0.1 {}\"",
+    "keywords": [
+      "grab",
+      "banners",
+      "local",
+      "ipv4",
+      "listening",
+      "ports",
+      "netstat",
+      "nc"
+    ]
+  },
+  {
+    "title": "nc",
+    "description": "Listen for connections and keep accepting after each one",
+    "command": "nc -kl {{port}}",
+    "keywords": [
+      "listen",
+      "connections",
+      "keep",
+      "accepting",
+      "after",
+      "each",
+      "one",
+      "nc",
+      "netcat"
+    ]
+  },
+  {
+    "title": "nc",
+    "description": "Scan a host's UDP ports",
+    "command": "nc -vzu {{host}} 1-65535",
+    "keywords": [
+      "scan",
+      "host",
+      "udp",
+      "ports",
+      "nc",
+      "netcat"
+    ]
+  },
+  {
+    "title": "nc",
+    "description": "Serve a shell on a listening port",
+    "command": "nc -l {{port}} -e /bin/bash",
+    "keywords": [
+      "serve",
+      "shell",
+      "listening",
+      "port",
+      "nc",
+      "netcat"
+    ]
+  },
+  {
+    "title": "nc",
+    "description": "Reverse shell backed by a FIFO",
+    "command": "rm -f /tmp/f; mkfifo /tmp/f; cat /tmp/f | /bin/bash -i 2>&1 | nc -l 127.0.0.1 {{port}} > /tmp/f",
+    "keywords": [
+      "reverse",
+      "shell",
+      "fifo",
+      "backed",
+      "nc",
+      "netcat",
+      "mkfifo"
+    ]
+  },
+  {
+    "title": "nc",
+    "description": "Listen with netcat and repeatedly receive and extract tar archives",
+    "command": "while true ; do nc -l {{port}} | tar -xvf - ; done",
+    "keywords": [
+      "listen",
+      "listening",
+      "stream",
+      "receive",
+      "extract",
+      "tar",
+      "archives",
+      "repeatedly",
+      "nc",
+      "netcat"
+    ]
+  },
+  {
+    "title": "nc",
+    "description": "Run a minimal HTTP server that responds with the date",
+    "command": "while true ; do nc -l -p 1500 -c 'echo -e \"HTTP/1.1 200 OK\\n\\n $(date)\"' ; done",
+    "keywords": [
+      "run",
+      "minimal",
+      "http",
+      "server",
+      "returns",
+      "date",
+      "nc",
+      "netcat"
+    ]
+  },
+  {
+    "title": "nc",
+    "description": "Serve index.html repeatedly over netcat",
+    "command": "while : ; do (echo -ne \"HTTP/1.1 200 OK\\r\\nContent-Length: $(wc -c <index.html)\\r\\n\\r\\n\" ; cat index.html;) | nc -l -p {{port}} ; done",
+    "keywords": [
+      "serve",
+      "index.html",
+      "repeatedly",
+      "netcat",
+      "nc",
+      "http",
+      "server"
+    ]
+  },
+  {
+    "title": "nc",
+    "description": "Create a single-use TCP proxy",
+    "command": "nc -l -p 2000 -c \"nc {{host}} 3000\"",
+    "keywords": [
+      "create",
+      "single-use",
+      "tcp",
+      "proxy",
+      "nc",
+      "netcat"
+    ]
+  },
+  {
+    "title": "nc",
+    "description": "Create a single-use UDP proxy",
+    "command": "nc -l -u -p 2000 -c \"nc -u {{host}} 3000\"",
+    "keywords": [
+      "create",
+      "single-use",
+      "udp",
+      "proxy",
+      "nc",
+      "netcat"
+    ]
+  },
+  {
+    "title": "busybox",
+    "description": "Start a static HTTP server with busybox",
+    "command": "busybox httpd -p {{port}} -h {{path}}",
+    "keywords": [
+      "start",
+      "static",
+      "http",
+      "server",
+      "busybox",
+      "httpd"
+    ]
+  },
+  {
+    "title": "busybox",
+    "description": "Restore chmod execute permission with busybox",
+    "command": "/bin/busybox chmod 0700 /bin/chmod",
+    "keywords": [
+      "restore",
+      "chmod",
+      "execute",
+      "permission",
+      "busybox",
+      "recovery"
+    ]
+  },
+  {
+    "title": "certbot",
+    "description": "Request one certificate for a domain and its www host",
+    "command": "certbot certonly -d {{domain}} -d www.{{domain}}",
+    "keywords": [
+      "request",
+      "one",
+      "certificate",
+      "domain",
+      "www",
+      "certbot",
+      "letsencrypt"
+    ]
+  },
+  {
+    "title": "certbot",
+    "description": "Request a wildcard certificate with a manual DNS challenge",
+    "command": "certbot certonly --manual --preferred-challenges=dns -d {{domain}} -d '*.{{domain}}'",
+    "keywords": [
+      "request",
+      "wildcard",
+      "certificate",
+      "manual",
+      "dns",
+      "challenge",
+      "certbot",
+      "letsencrypt"
+    ]
+  },
+  {
+    "title": "whois",
+    "description": "List the subnets announced by an autonomous system",
+    "command": "whois -h whois.radb.net -- \"-i origin {{asn}}\" | grep \"^route:\" | cut -d \":\" -f2 | sed -e 's/^[ \\t]//' | sort -n -t . -k 1,1 -k 2,2 -k 3,3 -k 4,4 | cut -d \":\" -f2 | sed -e 's/^[ \\t]/allow /' | sed 's/$/;/' | sed 's/allow  */subnet -> /g'",
+    "keywords": [
+      "list",
+      "subnets",
+      "announced",
+      "autonomous",
+      "system",
+      "asn",
+      "whois",
+      "routing"
     ]
   }
 ]

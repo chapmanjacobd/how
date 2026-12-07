@@ -310,5 +310,11 @@
     "description": "Create a directory only when changing into it fails",
     "command": "cd {{dir}} || mkdir -p {{dir}}",
     "keywords": ["create", "directory", "only", "when", "changing", "into", "fails", "cd", "mkdir", "missing"]
+  },
+  {
+    "title": "while",
+    "description": "Join a file's lines into one space-separated line without newlines",
+    "command": "while read line ; do printf \"%s\" \"$line \" ; done < {{path}}",
+    "keywords": ["join", "lines", "space", "separated", "newlines", "while", "read"]
   }
 ]

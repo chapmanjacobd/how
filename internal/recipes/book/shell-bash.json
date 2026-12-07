@@ -1926,5 +1926,127 @@
       "group",
       "bash"
     ]
+  },
+  {
+    "title": "bash",
+    "description": "Kill the current shell process",
+    "command": "kill -9 $$",
+    "keywords": [
+      "kill",
+      "current",
+      "shell",
+      "process",
+      "signal",
+      "bash"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Send stdout and stderr to separate commands with process substitution",
+    "command": "some_command > >(/bin/cmd_for_stdout) 2> >(/bin/cmd_for_stderr)",
+    "keywords": [
+      "redirect",
+      "stdout",
+      "stderr",
+      "separate",
+      "process",
+      "substitution",
+      "bash"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Save stdout and stderr to separate logs while still printing both",
+    "command": "(some_command 2>&1 1>&3 | tee errorlog ) 3>&1 1>&2 | tee stdoutlog",
+    "keywords": [
+      "save",
+      "stdout",
+      "stderr",
+      "separate",
+      "logs",
+      "tee",
+      "bash"
+    ]
+  },
+  {
+    "title": "rm",
+    "description": "Delete files whose names do not end with the listed extensions",
+    "command": "rm !(*.foo|*.bar|*.baz)",
+    "keywords": [
+      "delete",
+      "files",
+      "names",
+      "extensions",
+      "extglob",
+      "rm"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Loop over a numeric range with a step",
+    "command": "for ((i=1; i<=10; i+=2)) ; do echo $i ; done",
+    "keywords": [
+      "loop",
+      "numeric",
+      "range",
+      "step",
+      "for",
+      "bash"
+    ]
+  },
+  {
+    "title": "who",
+    "description": "Detect when the current shell was entered through su",
+    "command": "[[ $(who -m | awk '{ print $1 }') == $(whoami) ]] || echo \"You are su-ed to $(whoami)\"",
+    "keywords": [
+      "detect",
+      "shell",
+      "su",
+      "who",
+      "whoami",
+      "bash"
+    ]
+  },
+  {
+    "title": "stty",
+    "description": "Return a backgrounded shell to the foreground with raw input",
+    "command": "stty raw -echo; fg",
+    "keywords": [
+      "background",
+      "shell",
+      "foreground",
+      "raw",
+      "input",
+      "stty",
+      "fg"
+    ]
+  },
+  {
+    "title": "export",
+    "description": "Set a usable terminal type and login environment in a restricted context",
+    "command": "export TERM=xterm; export SHELL=bash",
+    "keywords": [
+      "terminal",
+      "type",
+      "limited",
+      "export",
+      "term",
+      "login",
+      "environment"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Use bash mail checking to watch a file for changes",
+    "command": "unset MAIL; export MAILCHECK=1; export MAILPATH='$FILE_TO_WATCH?$MESSAGE'",
+    "keywords": [
+      "mail",
+      "checking",
+      "watch",
+      "file",
+      "changes",
+      "mailpath",
+      "bash"
+    ]
   }
 ]
