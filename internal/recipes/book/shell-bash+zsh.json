@@ -70,5 +70,11 @@
     "description": "Translate a literal string and let DeepL detect the source language.",
     "command": "deepl -T {{target_lang}} -s <<< '{{text}}'",
     "keywords": ["deepl", "deepl-cli", "-T", "-s", "translate", "literal", "string", "let", "detect", "source"]
+  },
+  {
+    "title": "column",
+    "description": "Pad TSV fields into aligned columns",
+    "command": "column -t -s $'\\t'",
+    "keywords": ["align", "columns", "tsv", "padded", "fields", "column"]
   }
 ]

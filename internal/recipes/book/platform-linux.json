@@ -3193,7 +3193,9 @@
       "profiles",
       "disk",
       "nmcli",
-      "network"
+      "network",
+      "profile",
+      "network profile"
     ]
   },
   {
@@ -3857,6 +3859,1031 @@
       "dump",
       "archive",
       "backup"
+    ]
+  },
+  {
+    "title": "cp",
+    "description": "Copy a tree with copy-on-write when supported",
+    "command": "cp --reflink=auto -r {{source}} {{destination}}",
+    "keywords": [
+      "copy",
+      "tree",
+      "copy-on-write",
+      "reflink",
+      "btrfs",
+      "xfs"
+    ]
+  },
+  {
+    "title": "df",
+    "description": "Show real filesystems with types and sizes",
+    "command": "df -x tmpfs -x efivarfs -x devtmpfs -Th",
+    "keywords": [
+      "show",
+      "filesystems",
+      "types",
+      "sizes",
+      "disk",
+      "space",
+      "virtual"
+    ]
+  },
+  {
+    "title": "timeout",
+    "description": "Stop a command after a duration",
+    "command": "timeout --preserve-status --signal INT {{duration}} {{command}}",
+    "keywords": [
+      "stop",
+      "command",
+      "timeout",
+      "duration",
+      "interrupt",
+      "status",
+      "sigint",
+      "preserve status",
+      "exit status"
+    ]
+  },
+  {
+    "title": "cat",
+    "description": "Show tabs and line endings in a file",
+    "command": "cat -A {{path}}",
+    "keywords": [
+      "show",
+      "tabs",
+      "line",
+      "endings",
+      "control",
+      "characters",
+      "cat"
+    ]
+  },
+  {
+    "title": "split",
+    "description": "Split a file into size-limited parts without breaking lines",
+    "command": "split -d -C 50MB {{file}} {{prefix}}",
+    "keywords": [
+      "split",
+      "file",
+      "size",
+      "parts",
+      "numeric",
+      "suffix",
+      "chunks"
+    ]
+  },
+  {
+    "title": "date",
+    "description": "Print an ISO minute timestamp",
+    "command": "date -Iminutes",
+    "keywords": [
+      "print",
+      "iso",
+      "minute",
+      "timestamp",
+      "date",
+      "time",
+      "format"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Flatten files into the current directory",
+    "command": "find {{path}} -mindepth 2 -type f -exec mv --backup=numbered -t \"$(pwd)\" {} +",
+    "keywords": [
+      "flatten",
+      "files",
+      "move",
+      "subdirectories",
+      "backup",
+      "numbered",
+      "collision"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "List files with modification timestamps",
+    "command": "find {{path}} -type f -printf '%TY-%Tm-%Td %TT %p\\n'",
+    "keywords": [
+      "list",
+      "files",
+      "modification",
+      "timestamps",
+      "date",
+      "sortable"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Delete broken symlinks",
+    "command": "find {{path}} -xtype l -delete",
+    "keywords": [
+      "delete",
+      "broken",
+      "symlinks",
+      "dangling",
+      "remove",
+      "links"
+    ]
+  },
+  {
+    "title": "flock",
+    "description": "Run a command under an exclusive lock",
+    "command": "flock -n -E 75 {{lockfile}} {{command}}",
+    "keywords": [
+      "run",
+      "command",
+      "exclusive",
+      "lock",
+      "flock",
+      "timeout",
+      "busy"
+    ]
+  },
+  {
+    "title": "lsfd",
+    "description": "Summarize open file descriptors",
+    "command": "lsfd --summary",
+    "keywords": [
+      "summarize",
+      "open",
+      "file",
+      "descriptors",
+      "counts",
+      "lsfd",
+      "sockets",
+      "fd types"
+    ]
+  },
+  {
+    "title": "ps",
+    "description": "Show child process command lines",
+    "command": "ps -o command= --ppid {{pid}}",
+    "keywords": [
+      "show",
+      "child",
+      "process",
+      "command",
+      "lines",
+      "children",
+      "pid"
+    ]
+  },
+  {
+    "title": "ps",
+    "description": "Show elapsed time and resource use for matching processes",
+    "command": "ps -o etime,state,%mem,%cpu -p $(pgrep {{pattern}})",
+    "keywords": [
+      "show",
+      "elapsed",
+      "time",
+      "resource",
+      "memory",
+      "cpu",
+      "matching",
+      "processes",
+      "pid"
+    ]
+  },
+  {
+    "title": "ps",
+    "description": "Show a process's parent PID",
+    "command": "ps -o ppid --no-headers {{pid}}",
+    "keywords": [
+      "show",
+      "parent",
+      "pid",
+      "process",
+      "ppid",
+      "no headers"
+    ]
+  },
+  {
+    "title": "ps",
+    "description": "Show process wait channels",
+    "command": "ps -weo pid,stat,wchan:20,args",
+    "keywords": [
+      "show",
+      "process",
+      "wait",
+      "channel",
+      "wchan",
+      "blocked",
+      "kernel"
+    ]
+  },
+  {
+    "title": "tar",
+    "description": "Create a zstd-compressed tar archive with the zstd filter",
+    "command": "tar cf {{archive}}.tzst -I zstd {{path}}",
+    "keywords": [
+      "create",
+      "zstd",
+      "compressed",
+      "archive",
+      "tar",
+      "filter",
+      "tzst"
+    ]
+  },
+  {
+    "title": "systemctl",
+    "description": "List all user systemd timers",
+    "command": "systemctl --user list-timers --all --no-pager",
+    "keywords": [
+      "list",
+      "all",
+      "user",
+      "systemd",
+      "timers",
+      "inactive",
+      "pager"
+    ]
+  },
+  {
+    "title": "journalctl",
+    "description": "Show logs since a time",
+    "command": "journalctl --since '{{time}}'",
+    "keywords": [
+      "show",
+      "logs",
+      "since",
+      "time",
+      "journal",
+      "journalctl"
+    ]
+  },
+  {
+    "title": "dmesg",
+    "description": "Show decoded kernel logs with readable timestamps",
+    "command": "dmesg --human --nopager --decode",
+    "keywords": [
+      "show",
+      "decoded",
+      "kernel",
+      "logs",
+      "timestamps",
+      "facility",
+      "dmesg",
+      "decode"
+    ]
+  },
+  {
+    "title": "dnf",
+    "description": "Add a repository from a .repo file",
+    "command": "sudo dnf config-manager addrepo -y --from-repofile={{url}}",
+    "keywords": [
+      "add",
+      "repository",
+      "repo",
+      "file",
+      "dnf",
+      "enable",
+      "fedora"
+    ]
+  },
+  {
+    "title": "dnf",
+    "description": "Replace one package with another",
+    "command": "sudo dnf swap {{old_package}} {{new_package}}",
+    "keywords": [
+      "replace",
+      "swap",
+      "package",
+      "dnf",
+      "remove",
+      "install",
+      "dnf swap",
+      "replace package"
+    ]
+  },
+  {
+    "title": "firewall-cmd",
+    "description": "Trust the Tailscale interface",
+    "command": "firewall-cmd --permanent --zone=trusted --add-interface=tailscale0",
+    "keywords": [
+      "trust",
+      "tailscale",
+      "interface",
+      "firewall",
+      "zone",
+      "permanent"
+    ]
+  },
+  {
+    "title": "journalctl",
+    "description": "Show recent journal lines with the hostname hidden",
+    "command": "journalctl --no-hostname -n12000 -a",
+    "keywords": [
+      "show",
+      "recent",
+      "journal",
+      "lines",
+      "hostname",
+      "unprintable",
+      "journalctl",
+      "last lines",
+      "hide hostname",
+      "hostname hidden",
+      "omit hostname"
+    ]
+  },
+  {
+    "title": "journalctl",
+    "description": "Show recent logs for a user unit",
+    "command": "journalctl --user -n5000 --pager-end -u {{unit}}",
+    "keywords": [
+      "show",
+      "recent",
+      "logs",
+      "user",
+      "unit",
+      "journal",
+      "pager"
+    ]
+  },
+  {
+    "title": "journalctl",
+    "description": "Delete journal entries older than ten days",
+    "command": "journalctl --vacuum-time=10d",
+    "keywords": [
+      "delete",
+      "journal",
+      "entries",
+      "older",
+      "days",
+      "vacuum",
+      "cleanup"
+    ]
+  },
+  {
+    "title": "rpm",
+    "description": "Import an RPM signing key",
+    "command": "rpm --import {{url}}",
+    "keywords": [
+      "import",
+      "rpm",
+      "signing",
+      "key",
+      "trust",
+      "repository"
+    ]
+  },
+  {
+    "title": "rpm",
+    "description": "Show details for every installed package",
+    "command": "rpm -qia",
+    "keywords": [
+      "show",
+      "details",
+      "every",
+      "installed",
+      "package",
+      "rpm",
+      "license"
+    ]
+  },
+  {
+    "title": "systemctl",
+    "description": "Enable and start a user timer",
+    "command": "systemctl --user enable --now {{unit}}.timer",
+    "keywords": [
+      "enable",
+      "start",
+      "user",
+      "timer",
+      "systemd",
+      "now"
+    ]
+  },
+  {
+    "title": "systemctl",
+    "description": "Show the main PID of a user service",
+    "command": "systemctl --user show -p MainPID {{unit}}",
+    "keywords": [
+      "show",
+      "main",
+      "pid",
+      "user",
+      "service",
+      "systemd",
+      "mainpid"
+    ]
+  },
+  {
+    "title": "systemd-run",
+    "description": "Run a command without swap",
+    "command": "systemd-run --user --scope -p MemorySwapMax=0M {{command}}",
+    "keywords": [
+      "run",
+      "command",
+      "without",
+      "swap",
+      "memory",
+      "scope",
+      "systemd-run",
+      "swap disabled",
+      "no swap",
+      "memory swap"
+    ]
+  },
+  {
+    "title": "systemd-run",
+    "description": "Run a command with a memory limit",
+    "command": "systemd-run --user --wait --pipe --collect --same-dir -p MemoryMax=4G -- {{command}}",
+    "keywords": [
+      "run",
+      "command",
+      "memory",
+      "limit",
+      "wait",
+      "stream",
+      "systemd-run",
+      "4G",
+      "stream output",
+      "collect"
+    ]
+  },
+  {
+    "title": "dnf",
+    "description": "Show package details",
+    "command": "sudo dnf info {{package}}",
+    "keywords": [
+      "show",
+      "package",
+      "details",
+      "version",
+      "repository",
+      "size",
+      "dnf"
+    ]
+  },
+  {
+    "title": "dnf",
+    "description": "Enable a Fedora Copr repository",
+    "command": "sudo dnf copr enable {{owner/project}}",
+    "keywords": [
+      "enable",
+      "fedora",
+      "copr",
+      "repository",
+      "dnf",
+      "metadata"
+    ]
+  },
+  {
+    "title": "dnf",
+    "description": "Download a Fedora release upgrade",
+    "command": "sudo dnf system-upgrade download --releasever={{version}}",
+    "keywords": [
+      "download",
+      "fedora",
+      "release",
+      "upgrade",
+      "system-upgrade",
+      "version"
+    ]
+  },
+  {
+    "title": "rpmquery",
+    "description": "List the files in an installed package",
+    "command": "rpmquery -ql {{package}}",
+    "keywords": [
+      "list",
+      "files",
+      "installed",
+      "package",
+      "rpmquery",
+      "paths"
+    ]
+  },
+  {
+    "title": "dnf",
+    "description": "Show a dnf transaction",
+    "command": "sudo dnf history info {{id}}",
+    "keywords": [
+      "show",
+      "dnf",
+      "transaction",
+      "history",
+      "id",
+      "packages"
+    ]
+  },
+  {
+    "title": "btrfs",
+    "description": "Rebalance partly used btrfs data chunks",
+    "command": "btrfs filesystem balance start -dusage={{percent}} {{mountpoint}}",
+    "keywords": [
+      "rebalance",
+      "partly",
+      "used",
+      "btrfs",
+      "data",
+      "chunks",
+      "balance",
+      "dusage"
+    ]
+  },
+  {
+    "title": "btrfs",
+    "description": "Show btrfs exclusive and shared size",
+    "command": "btrfs filesystem du -s {{path}}",
+    "keywords": [
+      "show",
+      "btrfs",
+      "exclusive",
+      "shared",
+      "size",
+      "space",
+      "usage"
+    ]
+  },
+  {
+    "title": "compsize",
+    "description": "Show btrfs compression ratios",
+    "command": "compsize {{path}}",
+    "keywords": [
+      "show",
+      "btrfs",
+      "compression",
+      "ratios",
+      "referenced",
+      "compressed",
+      "compsize"
+    ]
+  },
+  {
+    "title": "lsblk",
+    "description": "List block devices with mount and filesystem details",
+    "command": "lsblk -o HCTL,NAME,SIZE,FSTYPE,MOUNTPOINT,UUID",
+    "keywords": [
+      "list",
+      "block",
+      "devices",
+      "mount",
+      "filesystem",
+      "details",
+      "uuid",
+      "lsblk"
+    ]
+  },
+  {
+    "title": "fstrim",
+    "description": "Trim unused blocks on a filesystem",
+    "command": "fstrim -v {{mountpoint}}",
+    "keywords": [
+      "trim",
+      "unused",
+      "blocks",
+      "filesystem",
+      "discard",
+      "ssd",
+      "fstrim"
+    ]
+  },
+  {
+    "title": "mkfs.ext4",
+    "description": "Format ext4 for large files",
+    "command": "mkfs.ext4 -T largefile -m 0 -e continue {{device}}",
+    "keywords": [
+      "format",
+      "ext4",
+      "large",
+      "files",
+      "inodes",
+      "reserved",
+      "mkfs"
+    ]
+  },
+  {
+    "title": "parted",
+    "description": "Print free and used sectors in an image as JSON",
+    "command": "parted --script {{image}} unit b print free --json",
+    "keywords": [
+      "print",
+      "free",
+      "used",
+      "sectors",
+      "image",
+      "partition",
+      "json",
+      "parted"
+    ]
+  },
+  {
+    "title": "udisksctl",
+    "description": "Mount a device as the desktop user",
+    "command": "udisksctl mount -b {{device}}",
+    "keywords": [
+      "mount",
+      "device",
+      "desktop",
+      "user",
+      "udisks",
+      "udisksctl"
+    ]
+  },
+  {
+    "title": "wipefs",
+    "description": "Erase filesystem signatures before repartitioning",
+    "command": "wipefs -a {{device}}",
+    "keywords": [
+      "erase",
+      "filesystem",
+      "signatures",
+      "device",
+      "repartition",
+      "wipefs"
+    ]
+  },
+  {
+    "title": "btrfs",
+    "description": "Create a read-only btrfs snapshot",
+    "command": "btrfs subvolume snapshot -r {{source}} {{destination}}",
+    "keywords": [
+      "create",
+      "read-only",
+      "btrfs",
+      "snapshot",
+      "subvolume",
+      "backup"
+    ]
+  },
+  {
+    "title": "btrfs",
+    "description": "Show btrfs scrub progress",
+    "command": "btrfs scrub status {{mountpoint}}",
+    "keywords": [
+      "show",
+      "btrfs",
+      "scrub",
+      "progress",
+      "status",
+      "errors",
+      "checksum"
+    ]
+  },
+  {
+    "title": "btrfs",
+    "description": "Send only btrfs metadata changes",
+    "command": "btrfs send --no-data -p {{parent}} {{subvolume}}",
+    "keywords": [
+      "send",
+      "only",
+      "btrfs",
+      "metadata",
+      "changes",
+      "incremental",
+      "parent"
+    ]
+  },
+  {
+    "title": "btrfs",
+    "description": "Show btrfs space allocation",
+    "command": "btrfs filesystem usage {{mountpoint}}",
+    "keywords": [
+      "show",
+      "btrfs",
+      "space",
+      "allocation",
+      "data",
+      "metadata",
+      "usage"
+    ]
+  },
+  {
+    "title": "btrfs",
+    "description": "Start a btrfs scrub",
+    "command": "btrfs scrub start {{device}}",
+    "keywords": [
+      "start",
+      "btrfs",
+      "scrub",
+      "verify",
+      "checksums",
+      "repair",
+      "device"
+    ]
+  },
+  {
+    "title": "btrfs",
+    "description": "Delete btrfs snapshots one commit at a time",
+    "command": "btrfs subvolume delete --commit-each {{path}}",
+    "keywords": [
+      "delete",
+      "btrfs",
+      "snapshots",
+      "commit",
+      "subvolume",
+      "each"
+    ]
+  },
+  {
+    "title": "btrfs",
+    "description": "Defragment a btrfs tree recursively",
+    "command": "btrfs filesystem defragment -r {{path}}",
+    "keywords": [
+      "defragment",
+      "btrfs",
+      "tree",
+      "recursively",
+      "extents",
+      "path"
+    ]
+  },
+  {
+    "title": "btrfs",
+    "description": "Show btrfs balance progress",
+    "command": "btrfs balance status {{mountpoint}}",
+    "keywords": [
+      "show",
+      "btrfs",
+      "balance",
+      "progress",
+      "status",
+      "running"
+    ]
+  },
+  {
+    "title": "btrfs",
+    "description": "Show btrfs device error counts",
+    "command": "btrfs device stats {{mountpoint}}",
+    "keywords": [
+      "show",
+      "btrfs",
+      "device",
+      "error",
+      "counts",
+      "read",
+      "write",
+      "checksum"
+    ]
+  },
+  {
+    "title": "btrfs",
+    "description": "Dump a btrfs superblock",
+    "command": "btrfs inspect-internal dump-super {{device}}",
+    "keywords": [
+      "dump",
+      "btrfs",
+      "superblock",
+      "inspect",
+      "recovery",
+      "fields"
+    ]
+  },
+  {
+    "title": "btrfs-find-root",
+    "description": "Find btrfs root tree candidates",
+    "command": "btrfs-find-root {{device}}",
+    "keywords": [
+      "find",
+      "btrfs",
+      "root",
+      "tree",
+      "candidates",
+      "generations",
+      "recovery"
+    ]
+  },
+  {
+    "title": "parted",
+    "description": "Print a partition table",
+    "command": "parted --script {{device}} print",
+    "keywords": [
+      "print",
+      "partition",
+      "table",
+      "partitions",
+      "script",
+      "parted"
+    ]
+  },
+  {
+    "title": "blkzone",
+    "description": "Report the zones of a zoned block device.",
+    "command": "blkzone report {{device}}",
+    "keywords": [
+      "report",
+      "zoned",
+      "block",
+      "device",
+      "zones",
+      "write",
+      "pointer",
+      "information",
+      "zone-information"
+    ]
+  },
+  {
+    "title": "nmcli",
+    "description": "Connect to a Wi-Fi network",
+    "command": "nmcli -a device wifi connect '{{ssid}}'",
+    "keywords": [
+      "connect",
+      "wi-fi",
+      "wifi",
+      "network",
+      "ssid",
+      "credentials",
+      "nmcli",
+      "prompt",
+      "ask",
+      "interactive"
+    ]
+  },
+  {
+    "title": "ip",
+    "description": "Watch for changes to IPv4 neighbours.",
+    "command": "ip -4 monitor neigh",
+    "keywords": [
+      "watch",
+      "ipv4",
+      "neighbour",
+      "changes",
+      "arp",
+      "ndp",
+      "monitor",
+      "table"
+    ]
+  },
+  {
+    "title": "ip",
+    "description": "Bring a network interface up",
+    "command": "ip link set dev {{interface}} up",
+    "keywords": [
+      "bring",
+      "network",
+      "interface",
+      "up",
+      "enable",
+      "link"
+    ]
+  },
+  {
+    "title": "nmcli",
+    "description": "Rescan Wi-Fi networks",
+    "command": "nmcli -d wifi rescan",
+    "keywords": [
+      "rescan",
+      "wi-fi",
+      "networks",
+      "refresh",
+      "access",
+      "points",
+      "nmcli"
+    ]
+  },
+  {
+    "title": "nmcli",
+    "description": "Set DNS servers for a connection",
+    "command": "nmcli con mod '{{connection}}' ipv4.dns '1.1.1.1 8.8.8.8'",
+    "keywords": [
+      "set",
+      "dns",
+      "servers",
+      "connection",
+      "networkmanager",
+      "nmcli"
+    ]
+  },
+  {
+    "title": "nmcli",
+    "description": "Ignore DHCP-provided DNS",
+    "command": "nmcli con mod '{{connection}}' ipv4.ignore-auto-dns yes",
+    "keywords": [
+      "ignore",
+      "dhcp",
+      "dns",
+      "connection",
+      "manual",
+      "networkmanager",
+      "nmcli"
+    ]
+  },
+  {
+    "title": "nmcli",
+    "description": "Activate a NetworkManager connection",
+    "command": "nmcli con up '{{connection}}'",
+    "keywords": [
+      "activate",
+      "networkmanager",
+      "connection",
+      "up",
+      "bring",
+      "nmcli"
+    ]
+  },
+  {
+    "title": "nstat",
+    "description": "Show all network stack counters",
+    "command": "nstat -az",
+    "keywords": [
+      "show",
+      "all",
+      "network",
+      "stack",
+      "counters",
+      "statistics",
+      "zero",
+      "nstat"
+    ]
+  },
+  {
+    "title": "sshd",
+    "description": "Validate the SSH server configuration",
+    "command": "sshd -t",
+    "keywords": [
+      "validate",
+      "ssh",
+      "server",
+      "configuration",
+      "syntax",
+      "test",
+      "sshd"
+    ]
+  },
+  {
+    "title": "ss",
+    "description": "List TCP sockets",
+    "command": "ss -t",
+    "keywords": [
+      "list",
+      "tcp",
+      "sockets",
+      "connections",
+      "network",
+      "ss"
+    ]
+  },
+  {
+    "title": "setfont",
+    "description": "Set a large console font",
+    "command": "setfont ter-132n.psf.gz",
+    "keywords": [
+      "set",
+      "large",
+      "console",
+      "font",
+      "virtual",
+      "terminal",
+      "setfont"
+    ]
+  },
+  {
+    "title": "setkeycodes",
+    "description": "Map a scancode to a keycode",
+    "command": "setkeycodes 6e 97",
+    "keywords": [
+      "map",
+      "scancode",
+      "keycode",
+      "keyboard",
+      "laptop",
+      "setkeycodes"
+    ]
+  },
+  {
+    "title": "symlinks",
+    "description": "Delete dangling symlinks recursively",
+    "command": "symlinks -r -d {{path}}",
+    "keywords": [
+      "delete",
+      "dangling",
+      "symlinks",
+      "recursively",
+      "broken",
+      "links",
+      "symlinks command"
+    ]
+  },
+  {
+    "title": "showconsolefont",
+    "description": "Show the current console font",
+    "command": "showconsolefont",
+    "keywords": [
+      "show",
+      "current",
+      "console",
+      "font",
+      "glyphs",
+      "virtual",
+      "terminal"
+    ]
+  },
+  {
+    "title": "exportfs",
+    "description": "Show exported NFS filesystems",
+    "command": "exportfs -v",
+    "keywords": [
+      "show",
+      "exported",
+      "nfs",
+      "filesystems",
+      "exports",
+      "options",
+      "exportfs"
     ]
   }
 ]

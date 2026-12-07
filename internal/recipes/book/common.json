@@ -11803,7 +11803,10 @@
       "text",
       "solid",
       "background",
-      "black"
+      "black",
+      "png",
+      "image",
+      "solid background"
     ]
   },
   {
@@ -12447,6 +12450,147 @@
       "address",
       "curl",
       "ip-api"
+    ]
+  },
+  {
+    "title": "zstdcat",
+    "description": "Decompress a zstd file to stdout",
+    "command": "zstdcat {{archive}}",
+    "keywords": [
+      "decompress",
+      "zstd",
+      "file",
+      "stdout",
+      "zst",
+      "read",
+      "cat"
+    ]
+  },
+  {
+    "title": "wget",
+    "description": "Mirror a website without parent pages or tag archives",
+    "command": "wget --force-directories -np -r -l inf --reject-regex '/tag/|/tags/|\\?tag' --continue {{url}}",
+    "keywords": [
+      "mirror",
+      "website",
+      "parent",
+      "pages",
+      "tag",
+      "archives",
+      "recursive",
+      "wget"
+    ]
+  },
+  {
+    "title": "curl",
+    "description": "Follow redirects with curl",
+    "command": "curl -L {{url}}",
+    "keywords": [
+      "follow",
+      "redirects",
+      "download",
+      "http",
+      "url",
+      "curl",
+      "body",
+      "print response"
+    ]
+  },
+  {
+    "title": "curl",
+    "description": "Measure a URL's transfer size",
+    "command": "curl -H 'Accept-Encoding: gzip' -so /dev/null {{url}} -w '%{size_download} bytes\\n'",
+    "keywords": [
+      "measure",
+      "url",
+      "transfer",
+      "size",
+      "bytes",
+      "download",
+      "gzip",
+      "curl"
+    ]
+  },
+  {
+    "title": "curl",
+    "description": "Measure a URL's size and response time",
+    "command": "curl -sS -o /dev/null -L --max-time {{duration}} -w '%{size_download} %{time_total}\\n' {{url}}",
+    "keywords": [
+      "measure",
+      "url",
+      "size",
+      "response",
+      "time",
+      "download",
+      "seconds",
+      "curl"
+    ]
+  },
+  {
+    "title": "wget",
+    "description": "Download a URL to a named file quietly",
+    "command": "wget --no-verbose -O {{path}} {{url}}",
+    "keywords": [
+      "download",
+      "url",
+      "named",
+      "file",
+      "quiet",
+      "output",
+      "wget"
+    ]
+  },
+  {
+    "title": "curl",
+    "description": "Download a byte range with curl",
+    "command": "curl -s -r {{range}} {{url}}",
+    "keywords": [
+      "download",
+      "byte",
+      "range",
+      "partial",
+      "file",
+      "curl"
+    ]
+  },
+  {
+    "title": "curl",
+    "description": "Send a custom HTTP header",
+    "command": "curl -s -H '{{header}}' {{url}}",
+    "keywords": [
+      "send",
+      "custom",
+      "http",
+      "header",
+      "request",
+      "curl"
+    ]
+  },
+  {
+    "title": "curl",
+    "description": "Download a file atomically through a .part file",
+    "command": "curl -fsSL --retry 3 --connect-timeout 15 -o '{{destination}}.part' {{url}}",
+    "keywords": [
+      "download",
+      "file",
+      "atomically",
+      "part",
+      "retry",
+      "resume",
+      "curl"
+    ]
+  },
+  {
+    "title": "curl",
+    "description": "Upload a file over FTP",
+    "command": "curl -T {{path}} ftp://{{host}} --globoff -k",
+    "keywords": [
+      "upload",
+      "file",
+      "ftp",
+      "globoff",
+      "insecure",
+      "curl"
     ]
   }
 ]

@@ -642,7 +642,7 @@ var commonCommands = map[string]bool{
 	"jot": true, "journalctl": true, "jq": true, "kill": true, "killall": true, "ln": true,
 	"lsof": true, "ls": true, "magick": true, "make": true, "mkdir": true,
 	"mount": true, "mpv": true, "mv": true, "nc": true, "nmap": true,
-	"npm": true, "open": true, "osascript": true, "pwgen": true, "qrencode": true, "sleep": true, "source": true,
+	"nmcli": true, "npm": true, "open": true, "osascript": true, "pwgen": true, "qrencode": true, "sleep": true, "source": true,
 	"openssl": true, "passwd": true, "pgrep": true, "ping": true, "pip": true,
 	"pkill": true, "printf": true, "ps": true, "python": true, "readlink": true, "rm": true,
 	"rmdir": true, "rsync": true, "scp": true, "sed": true, "sha256sum": true,

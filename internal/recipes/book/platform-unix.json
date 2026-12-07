@@ -8336,5 +8336,414 @@
       "whois",
       "routing"
     ]
+  },
+  {
+    "title": "tee",
+    "description": "Show output while appending it to a file",
+    "command": "tee -a {{path}}",
+    "keywords": [
+      "show",
+      "append",
+      "output",
+      "file",
+      "log",
+      "tee",
+      "stdin"
+    ]
+  },
+  {
+    "title": "file",
+    "description": "Show a file's MIME type and charset in brief form",
+    "command": "file -bi {{path}}",
+    "keywords": [
+      "show",
+      "mime",
+      "type",
+      "charset",
+      "encoding",
+      "brief",
+      "file",
+      "mime encoding"
+    ]
+  },
+  {
+    "title": "sudoedit",
+    "description": "Edit a root-owned file safely",
+    "command": "sudoedit {{path}}",
+    "keywords": [
+      "edit",
+      "root",
+      "privileged",
+      "file",
+      "sudo",
+      "safe"
+    ]
+  },
+  {
+    "title": "zip",
+    "description": "Zip a directory quietly and recursively",
+    "command": "zip -qr {{archive}} {{path}}",
+    "keywords": [
+      "zip",
+      "compress",
+      "archive",
+      "directory",
+      "quiet",
+      "recursive"
+    ]
+  },
+  {
+    "title": "less",
+    "description": "Page through a file without clearing the screen",
+    "command": "less -FSRXc {{path}}",
+    "keywords": [
+      "page",
+      "file",
+      "view",
+      "quit",
+      "colors",
+      "chop",
+      "less",
+      "raw colors",
+      "long lines",
+      "no clear"
+    ]
+  },
+  {
+    "title": "sort",
+    "description": "Sort human-readable sizes descending",
+    "command": "sort -r -h {{path}}",
+    "keywords": [
+      "sort",
+      "human-readable",
+      "sizes",
+      "descending",
+      "reverse",
+      "largest"
+    ]
+  },
+  {
+    "title": "sort",
+    "description": "Sort and deduplicate case-insensitively",
+    "command": "sort --unique --ignore-case {{path}}",
+    "keywords": [
+      "sort",
+      "deduplicate",
+      "unique",
+      "case-insensitive",
+      "lines",
+      "ignore case"
+    ]
+  },
+  {
+    "title": "rsync",
+    "description": "Copy with one overall progress line",
+    "command": "rsync -auh --info=progress2 --no-inc-recursive {{source}} {{destination}}",
+    "keywords": [
+      "copy",
+      "overall",
+      "progress",
+      "rsync",
+      "update",
+      "incremental"
+    ]
+  },
+  {
+    "title": "ps",
+    "description": "Show elapsed time and state for a process",
+    "command": "ps -o pid,etime,stat,command -p {{pid}}",
+    "keywords": [
+      "show",
+      "elapsed",
+      "time",
+      "state",
+      "process",
+      "status",
+      "pid",
+      "elapsed time",
+      "process state",
+      "command line"
+    ]
+  },
+  {
+    "title": "rsync",
+    "description": "Move files with rsync and show progress",
+    "command": "rsync -ah --info=progress2 --no-inc-recursive --remove-source-files {{source}} {{destination}}",
+    "keywords": [
+      "move",
+      "files",
+      "rsync",
+      "progress",
+      "remove",
+      "source",
+      "transfer"
+    ]
+  },
+  {
+    "title": "rsync",
+    "description": "Resume an interrupted copy with a partial directory",
+    "command": "rsync -ah --info=progress2 --no-inc-recursive --partial-dir=.rsync-partial {{source}} {{destination}}",
+    "keywords": [
+      "resume",
+      "interrupted",
+      "copy",
+      "partial",
+      "rsync",
+      "continue"
+    ]
+  },
+  {
+    "title": "kill",
+    "description": "Pause and resume a process",
+    "command": "kill -STOP {{pid}}; kill -CONT {{pid}}",
+    "keywords": [
+      "pause",
+      "resume",
+      "process",
+      "stop",
+      "continue",
+      "signal",
+      "pid"
+    ]
+  },
+  {
+    "title": "lsof",
+    "description": "List processes listening on a port",
+    "command": "lsof +c 0 -i :{{port}}",
+    "keywords": [
+      "list",
+      "processes",
+      "listening",
+      "port",
+      "socket",
+      "command",
+      "lsof"
+    ]
+  },
+  {
+    "title": "lsof",
+    "description": "List PIDs using a file",
+    "command": "lsof -n -t {{path}}",
+    "keywords": [
+      "list",
+      "pids",
+      "process",
+      "ids",
+      "using",
+      "open",
+      "file",
+      "lsof"
+    ]
+  },
+  {
+    "title": "tar",
+    "description": "Extract one file from a tar archive to stdout",
+    "command": "tar -xf {{archive}} {{entry}} -O",
+    "keywords": [
+      "extract",
+      "one",
+      "file",
+      "tar",
+      "archive",
+      "stdout",
+      "member"
+    ]
+  },
+  {
+    "title": "xz",
+    "description": "Compress stdin with maximum xz settings",
+    "command": "xz -cze7 > {{archive}}.xz",
+    "keywords": [
+      "compress",
+      "stdin",
+      "maximum",
+      "xz",
+      "preset",
+      "extreme",
+      "archive"
+    ]
+  },
+  {
+    "title": "rsync",
+    "description": "Copy through sudo on a remote host",
+    "command": "rsync -ah --info=progress2 --no-inc-recursive --rsync-path='sudo rsync' {{source}} {{destination}}",
+    "keywords": [
+      "copy",
+      "sudo",
+      "remote",
+      "host",
+      "rsync",
+      "root",
+      "progress"
+    ]
+  },
+  {
+    "title": "rsync",
+    "description": "Move only the files named in a list",
+    "command": "rsync -a --remove-source-files --files-from={{list}} {{source}} {{destination}}",
+    "keywords": [
+      "move",
+      "files",
+      "list",
+      "rsync",
+      "files-from",
+      "remove",
+      "source"
+    ]
+  },
+  {
+    "title": "ssh-keygen",
+    "description": "Create an SSH key without a passphrase",
+    "command": "ssh-keygen -t ed25519 -C '{{comment}}' -f {{path}} -q -N ''",
+    "keywords": [
+      "create",
+      "ssh",
+      "key",
+      "ed25519",
+      "passphrase",
+      "quiet",
+      "ssh-keygen"
+    ]
+  },
+  {
+    "title": "ssh",
+    "description": "Test whether an SSH host is reachable",
+    "command": "ssh -o BatchMode=yes -o ConnectTimeout=5 {{host}} exit",
+    "keywords": [
+      "test",
+      "ssh",
+      "host",
+      "reachable",
+      "batch",
+      "timeout",
+      "connect"
+    ]
+  },
+  {
+    "title": "ssh",
+    "description": "Run an SSH session with X11 forwarding",
+    "command": "ssh -X {{host}}",
+    "keywords": [
+      "run",
+      "ssh",
+      "session",
+      "x11",
+      "forwarding",
+      "remote",
+      "gui",
+      "x11 forwarding",
+      "remote gui"
+    ]
+  },
+  {
+    "title": "dig",
+    "description": "Look up your public IPv4 address",
+    "command": "dig -4 +short myip.opendns.com @resolver1.opendns.com",
+    "keywords": [
+      "look",
+      "public",
+      "ipv4",
+      "address",
+      "opendns",
+      "resolver",
+      "dig"
+    ]
+  },
+  {
+    "title": "ssh",
+    "description": "Close an SSH connection multiplexing master",
+    "command": "ssh -O exit {{host}}",
+    "keywords": [
+      "close",
+      "ssh",
+      "connection",
+      "multiplexing",
+      "master",
+      "exit",
+      "control"
+    ]
+  },
+  {
+    "title": "tabs",
+    "description": "Show or set terminal tab stops",
+    "command": "tabs",
+    "keywords": [
+      "show",
+      "set",
+      "terminal",
+      "tab",
+      "stops",
+      "tabs"
+    ]
+  },
+  {
+    "title": "dd",
+    "description": "Copy a device or file with progress",
+    "command": "dd status=progress if={{source}} of={{destination}}",
+    "keywords": [
+      "copy",
+      "device",
+      "file",
+      "progress",
+      "image",
+      "dd"
+    ]
+  },
+  {
+    "title": "locate",
+    "description": "Find paths without updating the locate database",
+    "command": "locate -N -i {{pattern}}",
+    "keywords": [
+      "find",
+      "paths",
+      "search",
+      "database",
+      "case-insensitive",
+      "locate",
+      "mtimes",
+      "file database",
+      "no update"
+    ]
+  },
+  {
+    "title": "numfmt",
+    "description": "Format numbers from stdin as IEC sizes",
+    "command": "numfmt --to=iec",
+    "keywords": [
+      "format",
+      "numbers",
+      "iec",
+      "sizes",
+      "bytes",
+      "human-readable"
+    ]
+  },
+  {
+    "title": "smartctl",
+    "description": "Set SCT error recovery timeouts",
+    "command": "smartctl -l scterc,70,70 {{device}}",
+    "keywords": [
+      "set",
+      "sct",
+      "error",
+      "recovery",
+      "timeouts",
+      "drive",
+      "smartctl"
+    ]
+  },
+  {
+    "title": "smartctl",
+    "description": "Show SMART attributes",
+    "command": "smartctl -A {{device}}",
+    "keywords": [
+      "show",
+      "smart",
+      "attributes",
+      "drive",
+      "health",
+      "counters",
+      "smartctl"
+    ]
   }
 ]
