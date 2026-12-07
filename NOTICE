@@ -75,6 +75,17 @@ site deployment scripts in kevinslin/static-s3-cloudfront-site.
     Licensed under the Apache License, Version 2.0.
     https://www.apache.org/licenses/LICENSE-2.0
 
+the-book-of-secret-knowledge
+============================
+
+Some recipes are adapted from the shell one-liners, networking diagnostics,
+TLS, DNS, process, and text-processing tips in the-book-of-secret-knowledge.
+
+    https://github.com/trimstray/the-book-of-secret-knowledge
+    Copyright (c) 2017 trimstray
+    Licensed under the MIT License.
+    https://opensource.org/licenses/MIT
+
 chapmanjacobd/computer setup notes
 ==================================
 
