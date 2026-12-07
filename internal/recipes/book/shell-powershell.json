@@ -2973,5 +2973,116 @@
       "policy",
       "session"
     ]
+  },
+  {
+    "title": "PowerShell",
+    "description": "Show the short inline help for a command in PowerShell.",
+    "command": "{{command}} -?",
+    "keywords": [
+      "show",
+      "short",
+      "help",
+      "inline",
+      "command",
+      "powershell"
+    ]
+  },
+  {
+    "title": "Select-Object",
+    "description": "Show every property of a PowerShell object rather than the default table view.",
+    "command": "{{command}} | Select-Object *",
+    "keywords": [
+      "show",
+      "every",
+      "property",
+      "object",
+      "wildcard",
+      "select",
+      "powershell"
+    ]
+  },
+  {
+    "title": "Get-Module",
+    "description": "List the modules that are loaded in the current PowerShell session.",
+    "command": "Get-Module",
+    "keywords": [
+      "list",
+      "loaded",
+      "modules",
+      "current",
+      "session",
+      "powershell"
+    ]
+  },
+  {
+    "title": "Get-Module",
+    "description": "Show the loaded module that has the given name.",
+    "command": "Get-Module {{name}}",
+    "keywords": [
+      "show",
+      "loaded",
+      "module",
+      "name",
+      "powershell"
+    ]
+  },
+  {
+    "title": "Get-Module",
+    "description": "Show every property of one module, including properties the default view hides.",
+    "command": "Get-Module {{name}} | Format-List *",
+    "keywords": [
+      "show",
+      "every",
+      "property",
+      "module",
+      "hidden",
+      "format",
+      "list",
+      "powershell"
+    ]
+  },
+  {
+    "title": "Get-NetFirewallRule",
+    "description": "With PowerShell, find a firewall rule by its display name.",
+    "command": "Get-NetFirewallRule -DisplayName '{{name}}'",
+    "keywords": [
+      "find",
+      "firewall",
+      "rule",
+      "display",
+      "name",
+      "powershell"
+    ]
+  },
+  {
+    "title": "Get-NetFirewallRule",
+    "description": "Use PowerShell to filter firewall rules by their direction and action.",
+    "command": "Get-NetFirewallRule -Direction {{Inbound|Outbound}} -Action {{Allow|Block}}",
+    "keywords": [
+      "filter",
+      "firewall",
+      "rules",
+      "direction",
+      "action",
+      "inbound",
+      "outbound",
+      "allow",
+      "block",
+      "powershell"
+    ]
+  },
+  {
+    "title": "Set-NetFirewallRule",
+    "description": "With PowerShell, enable or disable a firewall rule that already exists.",
+    "command": "Set-NetFirewallRule -Name '{{name}}' -Enabled {{True|False}}",
+    "keywords": [
+      "enable",
+      "disable",
+      "existing",
+      "firewall",
+      "rule",
+      "name",
+      "powershell"
+    ]
   }
 ]

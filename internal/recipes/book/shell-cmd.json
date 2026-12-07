@@ -3,132 +3,816 @@
     "title": "dir",
     "description": "List files in a directory with cmd",
     "command": "dir {{path}}",
-    "keywords": ["list", "files", "directory", "folder", "contents", "cmd"]
+    "keywords": [
+      "list",
+      "files",
+      "directory",
+      "folder",
+      "contents",
+      "cmd"
+    ]
   },
   {
     "title": "dir",
     "description": "List files recursively with cmd",
     "command": "dir /s /b {{path}}",
-    "keywords": ["list", "files", "recursive", "directory", "folder", "cmd"]
+    "keywords": [
+      "list",
+      "files",
+      "recursive",
+      "directory",
+      "folder",
+      "cmd"
+    ]
   },
   {
     "title": "where",
     "description": "Find files by name with cmd",
     "command": "where /r {{path}} {{pattern}}",
-    "keywords": ["find", "search", "files", "name", "glob", "cmd"]
+    "keywords": [
+      "find",
+      "search",
+      "files",
+      "name",
+      "glob",
+      "cmd"
+    ]
   },
   {
     "title": "rmdir",
     "description": "Delete a directory and its contents with cmd",
     "command": "rmdir /s /q {{path}}",
-    "keywords": ["remove", "delete", "directory", "folder", "recursive", "cmd"]
+    "keywords": [
+      "remove",
+      "delete",
+      "directory",
+      "folder",
+      "recursive",
+      "cmd"
+    ]
   },
   {
     "title": "del",
     "description": "Delete a file with cmd",
     "command": "del {{path}}",
-    "keywords": ["remove", "delete", "file", "cmd"]
+    "keywords": [
+      "remove",
+      "delete",
+      "file",
+      "cmd"
+    ]
   },
   {
     "title": "xcopy",
     "description": "Copy a directory recursively with cmd",
     "command": "xcopy /e /i {{path}} {{destination}}",
-    "keywords": ["copy", "duplicate", "recursive", "folder", "cmd"]
+    "keywords": [
+      "copy",
+      "duplicate",
+      "recursive",
+      "folder",
+      "cmd"
+    ]
   },
   {
     "title": "move",
     "description": "Move or rename a file or directory with cmd",
     "command": "move {{path}} {{destination}}",
-    "keywords": ["move", "rename", "file", "folder", "cmd"]
+    "keywords": [
+      "move",
+      "rename",
+      "file",
+      "folder",
+      "cmd"
+    ]
   },
   {
     "title": "mkdir",
     "description": "Create a directory with cmd",
     "command": "mkdir {{path}}",
-    "keywords": ["create", "make", "folder", "directory", "cmd"]
+    "keywords": [
+      "create",
+      "make",
+      "folder",
+      "directory",
+      "cmd"
+    ]
   },
   {
     "title": "echo",
     "description": "Show an environment variable with cmd",
     "command": "echo %{{name}}%",
-    "keywords": ["show", "environment", "variable", "env", "value", "cmd"]
+    "keywords": [
+      "show",
+      "environment",
+      "variable",
+      "env",
+      "value",
+      "cmd"
+    ]
   },
   {
     "title": "set",
     "description": "Set an environment variable for this session with cmd",
     "command": "set {{name}}={{pattern}}",
-    "keywords": ["set", "environment", "variable", "export", "session", "cmd"]
+    "keywords": [
+      "set",
+      "environment",
+      "variable",
+      "export",
+      "session",
+      "cmd"
+    ]
   },
   {
     "title": "tasklist",
     "description": "List running processes with cmd",
     "command": "tasklist",
-    "keywords": ["list", "show", "processes", "running", "cmd"]
+    "keywords": [
+      "list",
+      "show",
+      "processes",
+      "running",
+      "cmd"
+    ]
   },
   {
     "title": "taskkill",
     "description": "Kill a process by name with cmd",
     "command": "taskkill /IM {{pattern}}",
-    "keywords": ["kill", "stop", "process", "name", "cmd"]
+    "keywords": [
+      "kill",
+      "stop",
+      "process",
+      "name",
+      "cmd"
+    ]
   },
   {
     "title": "netstat",
     "description": "List open ports with cmd",
     "command": "netstat -ano",
-    "keywords": ["list", "open", "ports", "listening", "network", "cmd"]
+    "keywords": [
+      "list",
+      "open",
+      "ports",
+      "listening",
+      "network",
+      "cmd"
+    ]
   },
   {
     "title": "ipconfig",
     "description": "Show IP addresses with cmd",
     "command": "ipconfig",
-    "keywords": ["show", "ip", "addresses", "network", "interface", "cmd"]
+    "keywords": [
+      "show",
+      "ip",
+      "addresses",
+      "network",
+      "interface",
+      "cmd"
+    ]
   },
   {
     "title": "curl",
     "description": "Download a file with cmd",
     "command": "curl -o {{destination}} {{url}}",
-    "keywords": ["download", "fetch", "save", "file", "url", "http", "cmd"]
+    "keywords": [
+      "download",
+      "fetch",
+      "save",
+      "file",
+      "url",
+      "http",
+      "cmd"
+    ]
   },
   {
     "title": "type",
     "description": "Show the contents of a file with cmd",
     "command": "type {{path}}",
-    "keywords": ["show", "contents", "file", "cat", "cmd"]
+    "keywords": [
+      "show",
+      "contents",
+      "file",
+      "cat",
+      "cmd"
+    ]
   },
   {
     "title": "findstr",
     "description": "Search files for a pattern with cmd",
     "command": "findstr /s /n /c:\"{{pattern}}\" *",
-    "keywords": ["search", "grep", "find", "text", "pattern", "files", "cmd"]
+    "keywords": [
+      "search",
+      "grep",
+      "find",
+      "text",
+      "pattern",
+      "files",
+      "cmd"
+    ]
   },
   {
     "title": "systeminfo",
     "description": "Show system information with cmd",
     "command": "systeminfo",
-    "keywords": ["show", "system", "kernel", "version", "info", "windows", "cmd"]
+    "keywords": [
+      "show",
+      "system",
+      "kernel",
+      "version",
+      "info",
+      "windows",
+      "cmd"
+    ]
   },
   {
     "title": "tree",
     "description": "Show the directory tree with cmd",
     "command": "tree {{path}}",
-    "keywords": ["show", "directory", "tree", "files", "recursive", "cmd"]
+    "keywords": [
+      "show",
+      "directory",
+      "tree",
+      "files",
+      "recursive",
+      "cmd"
+    ]
   },
   {
     "title": "forfiles",
     "description": "Find files larger than a size with cmd",
     "command": "forfiles /P {{path}} /S /M * /C \"cmd /c if @fsize GTR {{bytes}} echo @path\"",
-    "keywords": ["find", "large", "bigger", "files", "size", "bytes", "cmd"]
+    "keywords": [
+      "find",
+      "large",
+      "bigger",
+      "files",
+      "size",
+      "bytes",
+      "cmd"
+    ]
   },
   {
     "title": "fsutil",
     "description": "Show free disk space with cmd",
     "command": "fsutil volume diskfree %SystemDrive%",
-    "keywords": ["disk", "free", "space", "volume", "usage", "cmd"]
+    "keywords": [
+      "disk",
+      "free",
+      "space",
+      "volume",
+      "usage",
+      "cmd"
+    ]
   },
   {
     "title": "tar",
     "description": "Extract a zip or tar archive with cmd",
     "command": "tar -xf {{path}} -C {{destination}}",
-    "keywords": ["extract", "unzip", "untar", "archive", "zip", "cmd"]
+    "keywords": [
+      "extract",
+      "unzip",
+      "untar",
+      "archive",
+      "zip",
+      "cmd"
+    ]
+  },
+  {
+    "title": "nul",
+    "description": "Redirect standard output and standard error to nul in cmd.",
+    "command": "{{command}} >nul 2>&1",
+    "keywords": [
+      "redirect",
+      "silence",
+      "suppress",
+      "discard",
+      "output",
+      "error",
+      "nul",
+      "cmd"
+    ]
+  },
+  {
+    "title": "ERRORLEVEL",
+    "description": "Print the previous command's exit code in cmd.",
+    "command": "echo %ERRORLEVEL%",
+    "keywords": [
+      "print",
+      "exit",
+      "code",
+      "status",
+      "errorlevel",
+      "cmd"
+    ]
+  },
+  {
+    "title": "if",
+    "description": "Print an error message in cmd when the previous exit code is at least one.",
+    "command": "if errorlevel 1 echo ERROR",
+    "keywords": [
+      "check",
+      "exit",
+      "code",
+      "errorlevel",
+      "compare",
+      "error",
+      "cmd"
+    ]
+  },
+  {
+    "title": "call",
+    "description": "Run another batch program in cmd, then return to the caller.",
+    "command": "call {{program}}",
+    "keywords": [
+      "run",
+      "another",
+      "batch",
+      "script",
+      "call",
+      "return",
+      "cmd"
+    ]
+  },
+  {
+    "title": "findstr",
+    "description": "Print lines that do not contain a pattern, using cmd.",
+    "command": "findstr /v \"{{pattern}}\" {{path}}",
+    "keywords": [
+      "print",
+      "lines",
+      "not",
+      "contain",
+      "pattern",
+      "invert",
+      "exclude",
+      "findstr",
+      "cmd"
+    ]
+  },
+  {
+    "title": "tasklist",
+    "description": "Show verbose information about processes with cmd.",
+    "command": "tasklist /v",
+    "keywords": [
+      "show",
+      "verbose",
+      "process",
+      "status",
+      "user",
+      "cpu",
+      "window",
+      "tasklist",
+      "cmd"
+    ]
+  },
+  {
+    "title": "tasklist",
+    "description": "Filter the process list in cmd by image name.",
+    "command": "tasklist /fi \"imagename eq {{pattern}}\"",
+    "keywords": [
+      "filter",
+      "process",
+      "list",
+      "image",
+      "name",
+      "tasklist",
+      "cmd"
+    ]
+  },
+  {
+    "title": "taskkill",
+    "description": "Kill every process matching an image-name filter in cmd.",
+    "command": "taskkill /fi \"imagename eq {{pattern}}\"",
+    "keywords": [
+      "kill",
+      "stop",
+      "every",
+      "process",
+      "image",
+      "name",
+      "filter",
+      "taskkill",
+      "cmd"
+    ]
+  },
+  {
+    "title": "net",
+    "description": "List the local user accounts using net.",
+    "command": "net user",
+    "keywords": [
+      "list",
+      "local",
+      "user",
+      "accounts",
+      "net",
+      "cmd"
+    ]
+  },
+  {
+    "title": "net",
+    "description": "Show one local account's details and group memberships with net.",
+    "command": "net user {{username}}",
+    "keywords": [
+      "show",
+      "details",
+      "group",
+      "memberships",
+      "local",
+      "account",
+      "user",
+      "net",
+      "cmd"
+    ]
+  },
+  {
+    "title": "ipconfig",
+    "description": "Refresh every DHCP lease, then re-register the computer's DNS names.",
+    "command": "ipconfig /registerdns",
+    "keywords": [
+      "refresh",
+      "dhcp",
+      "leases",
+      "register",
+      "dns",
+      "names",
+      "ipconfig",
+      "cmd"
+    ]
+  },
+  {
+    "title": "netstat",
+    "description": "Show every endpoint with its owning executable and PID.",
+    "command": "netstat -bao",
+    "keywords": [
+      "show",
+      "every",
+      "active",
+      "listening",
+      "endpoint",
+      "executable",
+      "pid",
+      "netstat",
+      "cmd"
+    ]
+  },
+  {
+    "title": "netstat",
+    "description": "Refresh the connection list every second until it is interrupted.",
+    "command": "netstat 1",
+    "keywords": [
+      "refresh",
+      "connection",
+      "list",
+      "every",
+      "second",
+      "continuous",
+      "interval",
+      "netstat",
+      "cmd"
+    ]
+  },
+  {
+    "title": "netsh",
+    "description": "Show a stored wireless profile and its security key in plaintext.",
+    "command": "netsh wlan show profile name=\"{{ssid}}\" key=clear",
+    "keywords": [
+      "show",
+      "stored",
+      "wireless",
+      "wifi",
+      "profile",
+      "security",
+      "key",
+      "password",
+      "plaintext",
+      "netsh",
+      "cmd"
+    ]
+  },
+  {
+    "title": "netsh",
+    "description": "List the wireless profiles that are stored.",
+    "command": "netsh wlan show profile",
+    "keywords": [
+      "list",
+      "stored",
+      "wireless",
+      "wifi",
+      "profiles",
+      "netsh",
+      "cmd"
+    ]
+  },
+  {
+    "title": "netsh",
+    "description": "Show each wireless device, interface, profile, and visible network.",
+    "command": "netsh wlan show all",
+    "keywords": [
+      "show",
+      "every",
+      "wireless",
+      "device",
+      "interface",
+      "profile",
+      "visible",
+      "network",
+      "netsh",
+      "cmd"
+    ]
+  },
+  {
+    "title": "netsh",
+    "description": "Show the details for every stored wireless profile.",
+    "command": "netsh wlan show profile *",
+    "keywords": [
+      "show",
+      "details",
+      "every",
+      "stored",
+      "wireless",
+      "wifi",
+      "profile",
+      "all",
+      "netsh",
+      "cmd"
+    ]
+  },
+  {
+    "title": "netsh",
+    "description": "Show every domain, private, and public firewall profile.",
+    "command": "netsh advfirewall show allprofiles",
+    "keywords": [
+      "show",
+      "domain",
+      "private",
+      "public",
+      "firewall",
+      "profiles",
+      "netsh",
+      "cmd"
+    ]
+  },
+  {
+    "title": "netsh",
+    "description": "Show all firewall rules using netsh.",
+    "command": "netsh advfirewall firewall show rule name=all",
+    "keywords": [
+      "show",
+      "every",
+      "firewall",
+      "rule",
+      "rules",
+      "all",
+      "netsh",
+      "cmd"
+    ]
+  },
+  {
+    "title": "netsh",
+    "description": "Allow inbound TCP traffic to a local port using netsh.",
+    "command": "netsh advfirewall firewall add rule name=\"{{name}}\" action=allow localport={{port}} protocol=TCP dir=in",
+    "keywords": [
+      "allow",
+      "inbound",
+      "tcp",
+      "traffic",
+      "local",
+      "port",
+      "firewall",
+      "rule",
+      "add",
+      "netsh",
+      "cmd"
+    ]
+  },
+  {
+    "title": "netsh",
+    "description": "Show a single named firewall rule with netsh.",
+    "command": "netsh advfirewall firewall show rule name=\"{{name}}\"",
+    "keywords": [
+      "show",
+      "named",
+      "firewall",
+      "rule",
+      "name",
+      "netsh",
+      "cmd"
+    ]
+  },
+  {
+    "title": "netsh",
+    "description": "Delete a single named firewall rule using netsh.",
+    "command": "netsh advfirewall firewall delete rule name=\"{{name}}\"",
+    "keywords": [
+      "delete",
+      "remove",
+      "named",
+      "firewall",
+      "rule",
+      "name",
+      "netsh",
+      "cmd"
+    ]
+  },
+  {
+    "title": "netsh",
+    "description": "Allow inbound traffic for a single program with netsh.",
+    "command": "netsh advfirewall firewall add rule name=\"{{name}}\" action=allow program=\"{{path}}\" dir=in",
+    "keywords": [
+      "allow",
+      "inbound",
+      "traffic",
+      "program",
+      "executable",
+      "firewall",
+      "rule",
+      "add",
+      "netsh",
+      "cmd"
+    ]
+  },
+  {
+    "title": "netsh",
+    "description": "Allow inbound traffic that comes from one remote address with netsh.",
+    "command": "netsh advfirewall firewall add rule name=\"{{name}}\" action=allow remoteip={{ip}} dir=in",
+    "keywords": [
+      "allow",
+      "inbound",
+      "traffic",
+      "remote",
+      "address",
+      "ip",
+      "firewall",
+      "rule",
+      "add",
+      "netsh",
+      "cmd"
+    ]
+  },
+  {
+    "title": "netsh",
+    "description": "Show every interface's IP configuration with netsh.",
+    "command": "netsh interface ip show config",
+    "keywords": [
+      "show",
+      "ip",
+      "configuration",
+      "every",
+      "interface",
+      "netsh",
+      "cmd"
+    ]
+  },
+  {
+    "title": "netsh",
+    "description": "List the network interfaces and the states they are in with netsh.",
+    "command": "netsh interface show interface",
+    "keywords": [
+      "list",
+      "network",
+      "interfaces",
+      "states",
+      "netsh",
+      "cmd"
+    ]
+  },
+  {
+    "title": "netsh",
+    "description": "Disable a network interface by using netsh.",
+    "command": "netsh interface set interface name=\"{{interface}}\" admin=disabled",
+    "keywords": [
+      "disable",
+      "network",
+      "interface",
+      "admin",
+      "netsh",
+      "cmd"
+    ]
+  },
+  {
+    "title": "netsh",
+    "description": "Configure an interface with netsh to obtain its address from DHCP.",
+    "command": "netsh interface ip set address name=\"{{interface}}\" source=dhcp",
+    "keywords": [
+      "configure",
+      "interface",
+      "obtain",
+      "address",
+      "dhcp",
+      "netsh",
+      "cmd"
+    ]
+  },
+  {
+    "title": "netsh",
+    "description": "Assign a static IPv4 address, subnet mask, and default gateway with netsh.",
+    "command": "netsh interface ip set address name=\"{{interface}}\" static {{address}} {{mask}} {{gateway}}",
+    "keywords": [
+      "assign",
+      "static",
+      "ipv4",
+      "address",
+      "subnet",
+      "mask",
+      "default",
+      "gateway",
+      "interface",
+      "netsh",
+      "cmd",
+      "fixed"
+    ]
+  },
+  {
+    "title": "defrag",
+    "description": "Run the optimization that is appropriate for the media on drive C.",
+    "command": "defrag c: /o",
+    "keywords": [
+      "run",
+      "media",
+      "appropriate",
+      "optimization",
+      "optimize",
+      "ssd",
+      "trim",
+      "retrim",
+      "drive",
+      "defrag",
+      "cmd"
+    ]
+  },
+  {
+    "title": "defrag",
+    "description": "Analyze fragmentation with progress and verbose output only.",
+    "command": "defrag c: /a /u /v",
+    "keywords": [
+      "analyze",
+      "fragmentation",
+      "only",
+      "progress",
+      "verbose",
+      "read",
+      "drive",
+      "defrag",
+      "cmd"
+    ]
+  },
+  {
+    "title": "fsutil",
+    "description": "Read the reparse-point data of a path using fsutil.",
+    "command": "fsutil reparsepoint query {{path}}",
+    "keywords": [
+      "read",
+      "reparse",
+      "point",
+      "data",
+      "path",
+      "fsutil",
+      "cmd"
+    ]
+  },
+  {
+    "title": "fsutil",
+    "description": "Show, with fsutil, whether a file is marked sparse.",
+    "command": "fsutil sparse queryflag {{path}}",
+    "keywords": [
+      "show",
+      "file",
+      "marked",
+      "sparse",
+      "flag",
+      "fsutil",
+      "cmd"
+    ]
+  },
+  {
+    "title": "fsutil",
+    "description": "Dismount a volume with fsutil so it can be serviced.",
+    "command": "fsutil volume dismount {{drive}}:",
+    "keywords": [
+      "dismount",
+      "volume",
+      "serviced",
+      "drive",
+      "fsutil",
+      "cmd"
+    ]
+  },
+  {
+    "title": "fltmc",
+    "description": "List the minifilter drivers that are loaded, with fltmc.",
+    "command": "fltmc filters",
+    "keywords": [
+      "list",
+      "loaded",
+      "minifilter",
+      "drivers",
+      "filter",
+      "fltmc",
+      "cmd"
+    ]
   }
 ]

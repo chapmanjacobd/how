@@ -215,5 +215,378 @@
       "choco",
       "windows"
     ]
+  },
+  {
+    "title": "control",
+    "description": "Open the Windows Control Panel.",
+    "command": "control",
+    "keywords": [
+      "open",
+      "control",
+      "panel",
+      "windows"
+    ]
+  },
+  {
+    "title": "eventvwr",
+    "description": "Open the Windows Event Viewer.",
+    "command": "eventvwr",
+    "keywords": [
+      "open",
+      "event",
+      "viewer",
+      "logs",
+      "windows"
+    ]
+  },
+  {
+    "title": "control",
+    "description": "Open Windows Programs and Features.",
+    "command": "control appwiz.cpl",
+    "keywords": [
+      "open",
+      "programs",
+      "features",
+      "uninstall",
+      "windows"
+    ]
+  },
+  {
+    "title": "compmgmt.msc",
+    "description": "Open the Windows Computer Management console.",
+    "command": "compmgmt.msc",
+    "keywords": [
+      "open",
+      "computer",
+      "management",
+      "console",
+      "windows"
+    ]
+  },
+  {
+    "title": "diskmgmt.msc",
+    "description": "Open the Disk Management console for disks, partitions, and volumes.",
+    "command": "diskmgmt.msc",
+    "keywords": [
+      "open",
+      "disk",
+      "management",
+      "partitions",
+      "volumes",
+      "windows"
+    ]
+  },
+  {
+    "title": "msinfo32",
+    "description": "Open Windows System Information.",
+    "command": "msinfo32",
+    "keywords": [
+      "open",
+      "system",
+      "information",
+      "hardware",
+      "windows"
+    ]
+  },
+  {
+    "title": "msconfig",
+    "description": "Open System Configuration, including its boot options.",
+    "command": "msconfig",
+    "keywords": [
+      "open",
+      "system",
+      "configuration",
+      "boot",
+      "options",
+      "startup",
+      "windows"
+    ]
+  },
+  {
+    "title": "wf.msc",
+    "description": "Open Advanced Security for Windows Defender Firewall.",
+    "command": "wf.msc",
+    "keywords": [
+      "open",
+      "windows",
+      "defender",
+      "firewall",
+      "advanced",
+      "security"
+    ]
+  },
+  {
+    "title": "winget",
+    "description": "Install a package with winget, without license or source prompts.",
+    "command": "winget install {{package}} --accept-package-agreements --accept-source-agreements",
+    "keywords": [
+      "install",
+      "package",
+      "winget",
+      "non-interactive",
+      "accept",
+      "license",
+      "source",
+      "agreements",
+      "windows"
+    ]
+  },
+  {
+    "title": "sigcheck",
+    "description": "Show a file's version, signature, and metadata with sigcheck.",
+    "command": "sigcheck -a {{path}}",
+    "keywords": [
+      "show",
+      "version",
+      "signature",
+      "metadata",
+      "file",
+      "sigcheck",
+      "sysinternals"
+    ]
+  },
+  {
+    "title": "sigcheck",
+    "description": "Submit a file hash to VirusTotal with sigcheck, then show the scan result.",
+    "command": "sigcheck -vt {{path}}",
+    "keywords": [
+      "submit",
+      "file",
+      "hash",
+      "virustotal",
+      "scan",
+      "result",
+      "sigcheck",
+      "sysinternals"
+    ]
+  },
+  {
+    "title": "autorunsc",
+    "description": "Dump every autostart entry from the command line using autorunsc.",
+    "command": "autorunsc -accepteula -a *",
+    "keywords": [
+      "dump",
+      "every",
+      "autostart",
+      "entry",
+      "command",
+      "line",
+      "autorunsc",
+      "sysinternals"
+    ]
+  },
+  {
+    "title": "listdlls",
+    "description": "Report the DLLs that a process has loaded, with listdlls.",
+    "command": "listdlls {{process}}",
+    "keywords": [
+      "report",
+      "dlls",
+      "loaded",
+      "process",
+      "listdlls",
+      "sysinternals"
+    ]
+  },
+  {
+    "title": "tcpvcon",
+    "description": "List every TCP and UDP endpoint without resolving addresses, using tcpvcon.",
+    "command": "tcpvcon -a -n",
+    "keywords": [
+      "list",
+      "every",
+      "tcp",
+      "udp",
+      "endpoint",
+      "resolve",
+      "addresses",
+      "tcpvcon",
+      "sysinternals"
+    ]
+  },
+  {
+    "title": "contig",
+    "description": "Defragment one file with contig.",
+    "command": "contig {{path}}",
+    "keywords": [
+      "defragment",
+      "single",
+      "file",
+      "contig",
+      "sysinternals"
+    ]
+  },
+  {
+    "title": "psloglist",
+    "description": "Dump an event log, such as application, system, or security, with psloglist.",
+    "command": "psloglist {{log}}",
+    "keywords": [
+      "dump",
+      "event",
+      "log",
+      "application",
+      "system",
+      "security",
+      "psloglist",
+      "sysinternals"
+    ]
+  },
+  {
+    "title": "procexp",
+    "description": "Launch the Process Explorer application.",
+    "command": "procexp",
+    "keywords": [
+      "launch",
+      "process",
+      "explorer",
+      "procexp",
+      "sysinternals"
+    ]
+  },
+  {
+    "title": "procmon",
+    "description": "Launch the Process Monitor application.",
+    "command": "procmon",
+    "keywords": [
+      "launch",
+      "process",
+      "monitor",
+      "procmon",
+      "sysinternals"
+    ]
+  },
+  {
+    "title": "autoruns",
+    "description": "Launch the Autoruns utility.",
+    "command": "autoruns",
+    "keywords": [
+      "launch",
+      "autoruns",
+      "startup",
+      "autostart",
+      "sysinternals"
+    ]
+  },
+  {
+    "title": "tcpview",
+    "description": "Launch the TCPView utility.",
+    "command": "tcpview",
+    "keywords": [
+      "launch",
+      "tcpview",
+      "tcp",
+      "connections",
+      "sysinternals"
+    ]
+  },
+  {
+    "title": "diskview",
+    "description": "Launch the DiskView utility.",
+    "command": "diskview",
+    "keywords": [
+      "launch",
+      "diskview",
+      "disk",
+      "sysinternals"
+    ]
+  },
+  {
+    "title": "dumpbin",
+    "description": "Show, with dumpbin, a summary of the sections and their sizes.",
+    "command": "dumpbin /summary {{path}}",
+    "keywords": [
+      "show",
+      "summary",
+      "sections",
+      "sizes",
+      "dumpbin",
+      "visual",
+      "studio"
+    ]
+  },
+  {
+    "title": "dumpbin",
+    "description": "Show every view that dumpbin makes available.",
+    "command": "dumpbin /all {{path}}",
+    "keywords": [
+      "show",
+      "every",
+      "available",
+      "view",
+      "dumpbin",
+      "visual",
+      "studio"
+    ]
+  },
+  {
+    "title": "dumpbin",
+    "description": "Show the COFF header and optional headers with dumpbin.",
+    "command": "dumpbin /headers {{path}}",
+    "keywords": [
+      "show",
+      "coff",
+      "optional",
+      "headers",
+      "dumpbin",
+      "visual",
+      "studio"
+    ]
+  },
+  {
+    "title": "dumpbin",
+    "description": "Display a DLL's or executable's exported symbols with dumpbin.",
+    "command": "dumpbin /exports {{path}}",
+    "keywords": [
+      "show",
+      "exported",
+      "symbols",
+      "dll",
+      "executable",
+      "dumpbin",
+      "visual",
+      "studio"
+    ]
+  },
+  {
+    "title": "dumpbin",
+    "description": "Display the COFF symbol table using dumpbin.",
+    "command": "dumpbin /symbols {{path}}",
+    "keywords": [
+      "show",
+      "coff",
+      "symbol",
+      "table",
+      "dumpbin",
+      "visual",
+      "studio"
+    ]
+  },
+  {
+    "title": "dumpbin",
+    "description": "Disassemble the code section by using dumpbin.",
+    "command": "dumpbin /disasm {{path}}",
+    "keywords": [
+      "disassemble",
+      "code",
+      "section",
+      "dumpbin",
+      "visual",
+      "studio"
+    ]
+  },
+  {
+    "title": "dumpbin",
+    "description": "Display a raw-data dump in hexadecimal with dumpbin.",
+    "command": "dumpbin /rawdata {{path}}",
+    "keywords": [
+      "show",
+      "hexadecimal",
+      "raw",
+      "data",
+      "dump",
+      "dumpbin",
+      "visual",
+      "studio"
+    ]
   }
 ]

@@ -356,5 +356,66 @@
       "registry",
       "key"
     ]
+  },
+  {
+    "title": "setx",
+    "description": "Append a directory to the machine PATH using an intermediate variable.",
+    "command": "set \"NEW_PATH=%PATH%;{{path}}\"\nsetx /M PATH \"%NEW_PATH%\"",
+    "keywords": [
+      "append",
+      "directory",
+      "machine",
+      "path",
+      "environment",
+      "variable",
+      "setx",
+      "cmd"
+    ]
+  },
+  {
+    "title": "reg",
+    "description": "Switch the system theme of Windows to dark mode.",
+    "command": "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize\" /v SystemUsesLightTheme /t REG_DWORD /d 0 /f",
+    "keywords": [
+      "switch",
+      "windows",
+      "system",
+      "theme",
+      "dark",
+      "mode",
+      "personalize",
+      "reg"
+    ]
+  },
+  {
+    "title": "reg",
+    "description": "Switch the windows of apps to dark mode.",
+    "command": "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize\" /v AppsUseLightTheme /t REG_DWORD /d 0 /f",
+    "keywords": [
+      "switch",
+      "apps",
+      "app",
+      "windows",
+      "dark",
+      "mode",
+      "theme",
+      "personalize",
+      "reg"
+    ]
+  },
+  {
+    "title": "taskkill",
+    "description": "Restart Explorer so the desktop picks up registry and theme changes.",
+    "command": "taskkill /f /im explorer.exe && start explorer.exe",
+    "keywords": [
+      "restart",
+      "explorer",
+      "desktop",
+      "theme",
+      "registry",
+      "changes",
+      "taskkill",
+      "cmd"
+    ]
   }
 ]
