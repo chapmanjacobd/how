@@ -9,7 +9,7 @@ var actionFamilyWords = map[string][]string{
 	"compress": {"compress", "archive", "zip", "tar", "pack", "bundle"},
 	"extract":  {"extract", "unpack", "decompress", "untar", "unzip"},
 	"convert":  {"convert", "transcode", "transform", "resize", "scale"},
-	"change":   {"change", "modify", "set", "update", "edit", "replace", "rename", "chmod", "chown"},
+	"change":   {"change", "modify", "set", "update", "edit", "replace", "rename", "chmod", "chown", "hide"},
 	"move":     {"move", "relocate"},
 	"copy":     {"copy", "duplicate", "clone", "backup", "sync"},
 	"create":   {"create", "make", "generate", "new", "init", "initialize", "add", "write"},
