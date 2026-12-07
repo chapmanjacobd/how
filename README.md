@@ -33,12 +33,8 @@ cd how
 go install .
 ```
 
-Make sure `$(go env GOPATH)/bin` is on `PATH`. On Windows, for the current
-PowerShell session:
-
-```powershell
-$env:Path += ";$(go env GOPATH)\bin"
-```
+If the shell cannot find `how` after installing, see
+[Troubleshooting](#troubleshooting).
 
 ## First run
 
@@ -461,6 +457,41 @@ Absolute `XDG_*` variables still override those defaults on every platform.
 
 Always read a command before running it, especially anything involving
 `sudo`, `rm`, `dd`, `mkfs`, or a remote host.
+
+## Troubleshooting
+
+### `how` is not found after install
+
+`go install` writes binaries to `$(go env GOPATH)/bin`, which is not on `PATH`
+by default. Add it for your shell:
+
+```bash
+# bash — ~/.bashrc
+export PATH="$PATH:$(go env GOPATH)/bin"
+```
+
+```zsh
+# zsh — ~/.zshrc
+export PATH="$PATH:$(go env GOPATH)/bin"
+```
+
+```fish
+# fish — run once; fish_add_path persists the change
+fish_add_path (go env GOPATH)/bin
+```
+
+```powershell
+# PowerShell — $PROFILE
+$env:Path += ";$(go env GOPATH)\bin"
+```
+
+```bat
+:: cmd — current session only
+for /f "delims=" %i in ('go env GOPATH') do set "PATH=%PATH%;%i\bin"
+```
+
+Restart the shell or reload the startup file, then run `how doctor` to confirm
+that `how` resolves and the expected paths are in use.
 
 ## Development
 
