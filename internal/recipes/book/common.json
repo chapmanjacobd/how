@@ -21631,5 +21631,376 @@
       "scala",
       "version"
     ]
+  },
+  {
+    "title": "git",
+    "description": "Summarize, across history, the lines one author added and deleted.",
+    "command": "git log --author='{{author}}' --pretty=tformat: --numstat | awk '{add += $1; del += $2} END {printf \"added: %d, deleted: %d, net: %d\\n\", add, del, add - del}'",
+    "keywords": [
+      "git",
+      "log",
+      "--author",
+      "--pretty",
+      "tformat",
+      "--numstat",
+      "awk",
+      "summarize",
+      "author",
+      "added",
+      "deleted",
+      "lines",
+      "history",
+      "total",
+      "net"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Show a compact graph of branches and tags, with the commits that define them.",
+    "command": "git log --graph --decorate --oneline --simplify-by-decoration --all",
+    "keywords": [
+      "git",
+      "log",
+      "graph",
+      "decorate",
+      "oneline",
+      "--simplify-by-decoration",
+      "--all",
+      "branches",
+      "tags",
+      "refs",
+      "overview",
+      "compact"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Print the diffstat of a patch without applying the patch.",
+    "command": "git apply --stat {{patch}}",
+    "keywords": [
+      "git",
+      "apply",
+      "--stat",
+      "patch",
+      "diffstat",
+      "summary",
+      "without",
+      "applying",
+      "preview"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Apply a patch from a mailbox and add its Signed-off-by line.",
+    "command": "git am -s < {{patch}}",
+    "keywords": [
+      "git",
+      "am",
+      "-s",
+      "mailbox",
+      "patch",
+      "signed-off-by",
+      "signoff",
+      "stdin",
+      "apply"
+    ]
+  },
+  {
+    "title": "gitk",
+    "description": "Open gitk with the decoration-only view for every ref.",
+    "command": "gitk --simplify-by-decoration --all",
+    "keywords": [
+      "gitk",
+      "--simplify-by-decoration",
+      "--all",
+      "gui",
+      "decorate",
+      "refs",
+      "branches",
+      "tags",
+      "overview"
+    ]
+  },
+  {
+    "title": "ffmpeg",
+    "description": "Split media into TS segments of fixed length and write an HLS playlist.",
+    "command": "ffmpeg -i {{input}} -c copy -map 0 -f segment -segment_list {{playlist.m3u8}} -segment_time {{seconds}} {{output}}%03d.ts",
+    "keywords": [
+      "ffmpeg",
+      "hls",
+      "segment",
+      "-f",
+      "segment_list",
+      "segment_time",
+      "ts",
+      "playlist",
+      "m3u8",
+      "split",
+      "copy",
+      "map"
+    ]
+  },
+  {
+    "title": "ffmpeg",
+    "description": "Send a raw H.264 stream at native rate over RTP, saving the SDP.",
+    "command": "ffmpeg -re -i {{input.h264}} -c:v copy -f rtp rtp://{{host}}:{{port}} > {{output.sdp}}",
+    "keywords": [
+      "ffmpeg",
+      "rtp",
+      "-re",
+      "h264",
+      "copy",
+      "-f",
+      "sdp",
+      "stream",
+      "send",
+      "real",
+      "time"
+    ]
+  },
+  {
+    "title": "ffmpeg",
+    "description": "At a fixed frame rate, re-time a raw H.264 stream and send it over RTP.",
+    "command": "ffmpeg -re -fflags +genpts -i {{input.h264}} -vf fps={{fps}} -f rtp rtp://{{host}}:{{port}} > {{output.sdp}}",
+    "keywords": [
+      "ffmpeg",
+      "rtp",
+      "-re",
+      "fflags",
+      "genpts",
+      "h264",
+      "fps",
+      "frame",
+      "rate",
+      "sdp",
+      "stream",
+      "retime"
+    ]
+  },
+  {
+    "title": "ffmpeg",
+    "description": "Receive an RTP stream described by SDP and save segmented MPEG-TS alongside a playlist.",
+    "command": "ffmpeg -protocol_whitelist rtp,udp,sdp,file -i {{input.sdp}} -c:v libx264 -c:a copy -f segment -segment_time {{seconds}} -segment_list {{playlist.m3u8}} -segment_format mpegts {{output}}%05d.ts",
+    "keywords": [
+      "ffmpeg",
+      "rtp",
+      "sdp",
+      "protocol_whitelist",
+      "receive",
+      "segment",
+      "mpegts",
+      "playlist",
+      "libx264",
+      "segment_time",
+      "segment_list"
+    ]
+  },
+  {
+    "title": "ffmpeg",
+    "description": "Receive an RTP stream described in SDP, then write its VOD HLS playlist.",
+    "command": "ffmpeg -protocol_whitelist rtp,udp,sdp,file -i {{input.sdp}} -vf fps={{fps}} -f hls -hls_time {{seconds}} -hls_playlist_type vod {{output.m3u8}}",
+    "keywords": [
+      "ffmpeg",
+      "rtp",
+      "sdp",
+      "protocol_whitelist",
+      "hls",
+      "hls_time",
+      "hls_playlist_type",
+      "vod",
+      "playlist",
+      "receive",
+      "fps"
+    ]
+  },
+  {
+    "title": "keytool",
+    "description": "Compute the Android key hash that Facebook and Google SDKs use.",
+    "command": "keytool -exportcert -alias {{alias}} -keystore {{keystore}} | openssl sha1 -binary | openssl base64",
+    "keywords": [
+      "keytool",
+      "openssl",
+      "sha1",
+      "base64",
+      "android",
+      "key",
+      "hash",
+      "facebook",
+      "google",
+      "sdk",
+      "exportcert",
+      "certificate"
+    ]
+  },
+  {
+    "title": "keytool",
+    "description": "Print the signing certificate held inside an APK.",
+    "command": "keytool -printcert -jarfile {{apk}}",
+    "keywords": [
+      "keytool",
+      "printcert",
+      "jarfile",
+      "apk",
+      "android",
+      "certificate",
+      "signing",
+      "print",
+      "inspect"
+    ]
+  },
+  {
+    "title": "adb",
+    "description": "Without CRLF corruption, save a screenshot from a device to the host.",
+    "command": "adb -s {{device}} shell screencap -p /sdcard/{{name}}.png && adb -s {{device}} pull /sdcard/{{name}}.png {{destination}} && adb -s {{device}} shell rm /sdcard/{{name}}.png",
+    "keywords": [
+      "adb",
+      "screencap",
+      "screenshot",
+      "pull",
+      "device",
+      "android",
+      "screen",
+      "capture",
+      "crlf",
+      "rm",
+      "sdcard"
+    ]
+  },
+  {
+    "title": "adb",
+    "description": "Using the launcher category, launch an installed app by its package name.",
+    "command": "adb -s {{device}} shell monkey -p {{package}} -c android.intent.category.LAUNCHER 1",
+    "keywords": [
+      "adb",
+      "monkey",
+      "launch",
+      "start",
+      "app",
+      "package",
+      "android",
+      "launcher",
+      "category",
+      "intent"
+    ]
+  },
+  {
+    "title": "adb",
+    "description": "Print the stack of running activities from dumpsys.",
+    "command": "adb -s {{device}} shell dumpsys activity activities | sed -En '/Running activities/,/Run #0/p'",
+    "keywords": [
+      "adb",
+      "dumpsys",
+      "activity",
+      "activities",
+      "stack",
+      "running",
+      "sed",
+      "android",
+      "tasks",
+      "backstack"
+    ]
+  },
+  {
+    "title": "adb",
+    "description": "Show the line for the top activity.",
+    "command": "adb -s {{device}} shell dumpsys activity top | grep ACTIVITY",
+    "keywords": [
+      "adb",
+      "dumpsys",
+      "top",
+      "activity",
+      "grep",
+      "android",
+      "foreground",
+      "current",
+      "screen"
+    ]
+  },
+  {
+    "title": "keytool",
+    "description": "List one keystore alias in detail, giving the password on the command line.",
+    "command": "keytool -list -v -keystore {{keystore}} -alias {{alias}} -storepass {{password}}",
+    "keywords": [
+      "keytool",
+      "-list",
+      "-v",
+      "keystore",
+      "alias",
+      "storepass",
+      "password",
+      "certificate",
+      "fingerprint",
+      "non-interactive",
+      "android"
+    ]
+  },
+  {
+    "title": "bundletool",
+    "description": "From an app bundle, build an APK set, install it, and remove the temporary file.",
+    "command": "bundletool build-apks --bundle {{bundle.aab}} --output {{bundle.apks}} --ks {{keystore}} --ks-key-alias {{alias}} --ks-pass pass:{{password}} --key-pass pass:{{password}} && bundletool install-apks --apks {{bundle.apks}} && rm {{bundle.apks}}",
+    "keywords": [
+      "bundletool",
+      "build-apks",
+      "install-apks",
+      "bundle",
+      "aab",
+      "apks",
+      "android",
+      "install",
+      "sign",
+      "keystore",
+      "split"
+    ]
+  },
+  {
+    "title": "apktool",
+    "description": "Decode an APK into a specific directory, overwriting it.",
+    "command": "apktool d {{apk}} -o {{directory}} -f",
+    "keywords": [
+      "apktool",
+      "decode",
+      "disassemble",
+      "apk",
+      "android",
+      "directory",
+      "output",
+      "force",
+      "overwrite",
+      "-o",
+      "-f"
+    ]
+  },
+  {
+    "title": "apktool",
+    "description": "Rebuild an APK to a specific path from a decoded directory.",
+    "command": "apktool b {{directory}} -o {{apk}}",
+    "keywords": [
+      "apktool",
+      "build",
+      "rebuild",
+      "apk",
+      "android",
+      "directory",
+      "output",
+      "path",
+      "-o"
+    ]
+  },
+  {
+    "title": "retrace",
+    "description": "With its mapping file, deobfuscate a crash log from R8 or ProGuard.",
+    "command": "retrace {{mapping}} {{crash_log}}",
+    "keywords": [
+      "retrace",
+      "deobfuscate",
+      "r8",
+      "proguard",
+      "mapping",
+      "crash",
+      "log",
+      "stacktrace",
+      "android",
+      "obfuscated"
+    ]
   }
 ]

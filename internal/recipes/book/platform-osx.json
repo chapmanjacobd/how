@@ -4175,5 +4175,23 @@
       "brew",
       "legacy"
     ]
+  },
+  {
+    "title": "ffmpeg",
+    "description": "Capture an AVFoundation camera or screen device, then send it over RTP.",
+    "command": "ffmpeg -f avfoundation -framerate {{fps}} -i \"{{device}}\" -f rtp rtp://{{host}}:{{port}} > {{output.sdp}}",
+    "keywords": [
+      "ffmpeg",
+      "avfoundation",
+      "macos",
+      "camera",
+      "screen",
+      "capture",
+      "rtp",
+      "framerate",
+      "sdp",
+      "webcam",
+      "device"
+    ]
   }
 ]

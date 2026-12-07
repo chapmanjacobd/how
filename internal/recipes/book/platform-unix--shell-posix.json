@@ -3,66 +3,254 @@
     "title": "git",
     "description": "Clone a repository without downloading Git LFS files",
     "command": "GIT_LFS_SKIP_SMUDGE=1 git clone {{url}}",
-    "keywords": ["clone", "lfs", "large", "files", "skip", "download"]
+    "keywords": [
+      "clone",
+      "lfs",
+      "large",
+      "files",
+      "skip",
+      "download"
+    ]
   },
   {
     "title": "op",
     "description": "Load a 1Password secret into an environment variable",
     "command": "export {{name}}=$(op item get '{{item}}' --fields password | jq -r)",
-    "keywords": ["1password", "secret", "environment", "variable", "export", "op"]
+    "keywords": [
+      "1password",
+      "secret",
+      "environment",
+      "variable",
+      "export",
+      "op"
+    ]
   },
   {
     "title": "read",
     "description": "List usernames from the password file",
     "command": "while IFS=: read -r user pass uid gid gecos home shell; do echo \"$user\"; done < /etc/passwd",
-    "keywords": ["list", "users", "usernames", "passwd", "read", "fields", "colon", "posix"]
+    "keywords": [
+      "list",
+      "users",
+      "usernames",
+      "passwd",
+      "read",
+      "fields",
+      "colon",
+      "posix"
+    ]
   },
   {
     "title": "minikube",
     "description": "Use minikube's Docker daemon",
     "command": "eval $(minikube docker-env)",
-    "keywords": ["use", "minikube", "docker", "daemon", "environment", "eval", "shell"]
+    "keywords": [
+      "use",
+      "minikube",
+      "docker",
+      "daemon",
+      "environment",
+      "eval",
+      "shell"
+    ]
   },
   {
     "title": "git",
     "description": "Diff against the commit before a date. Compare the worktree with a historical commit",
     "command": "git diff --no-textconv \"$(git rev-list -n 1 --before='{{date}}' HEAD)\"",
-    "keywords": ["git", "diff", "against", "commit", "before", "date", "compare", "worktree", "historical", "rev-list"]
+    "keywords": [
+      "git",
+      "diff",
+      "against",
+      "commit",
+      "before",
+      "date",
+      "compare",
+      "worktree",
+      "historical",
+      "rev-list"
+    ]
   },
   {
     "title": "git",
     "description": "List files with only added lines. Keep files whose diff has additions and no deletions",
     "command": "git diff --numstat HEAD | awk '$1 != 0 && $2 == 0 {print $3}'",
-    "keywords": ["git", "list", "files", "only", "added", "lines", "keep", "whose", "diff", "has", "additions", "no", "deletions", "head", "awk"]
+    "keywords": [
+      "git",
+      "list",
+      "files",
+      "only",
+      "added",
+      "lines",
+      "keep",
+      "whose",
+      "diff",
+      "has",
+      "additions",
+      "no",
+      "deletions",
+      "head",
+      "awk"
+    ]
   },
   {
     "title": "git",
     "description": "List files with only deleted lines. Keep files whose diff has deletions and no additions",
     "command": "git diff --numstat HEAD | awk '$1 == 0 && $2 != 0 {print $3}'",
-    "keywords": ["git", "list", "files", "only", "deleted", "lines", "keep", "whose", "diff", "has", "deletions", "no", "additions", "head", "awk"]
+    "keywords": [
+      "git",
+      "list",
+      "files",
+      "only",
+      "deleted",
+      "lines",
+      "keep",
+      "whose",
+      "diff",
+      "has",
+      "deletions",
+      "no",
+      "additions",
+      "head",
+      "awk"
+    ]
   },
   {
     "title": "git",
     "description": "Write a patch series to one file. Include full blob indexes and send the whole series to stdout",
     "command": "git format-patch --full-index --stdout {{range}} > {{patch}}",
-    "keywords": ["git", "write", "patch", "series", "one", "file", "include", "full", "blob", "indexes", "send", "whole", "stdout", "format-patch"]
+    "keywords": [
+      "git",
+      "write",
+      "patch",
+      "series",
+      "one",
+      "file",
+      "include",
+      "full",
+      "blob",
+      "indexes",
+      "send",
+      "whole",
+      "stdout",
+      "format-patch"
+    ]
   },
   {
     "title": "git",
     "description": "List every path ever deleted in the repository. Collect deleted paths across all branches",
     "command": "git log --all --pretty=format: --name-only --diff-filter=D | sort -u",
-    "keywords": ["git", "list", "every", "path", "ever", "deleted", "repository", "collect", "paths", "across", "all", "branches", "log", "sort"]
+    "keywords": [
+      "git",
+      "list",
+      "every",
+      "path",
+      "ever",
+      "deleted",
+      "repository",
+      "collect",
+      "paths",
+      "across",
+      "all",
+      "branches",
+      "log",
+      "sort"
+    ]
   },
   {
     "title": "git",
     "description": "List skip-worktree files. Show paths marked with the skip-worktree bit",
     "command": "git ls-files -v | grep '^S'",
-    "keywords": ["git", "list", "skip-worktree", "files", "show", "paths", "marked", "bit", "ls-files", "grep"]
+    "keywords": [
+      "git",
+      "list",
+      "skip-worktree",
+      "files",
+      "show",
+      "paths",
+      "marked",
+      "bit",
+      "ls-files",
+      "grep"
+    ]
   },
   {
     "title": "docker",
     "description": "Run a throwaway shell in a container with the current directory attached at /wd",
     "command": "docker run --rm -it -v $(pwd):/wd {{image}} /bin/bash",
-    "keywords": ["docker", "run", "throwaway", "shell", "container", "current", "directory", "attach", "remove", "exit", "bash", "--rm", "-it", "-v"]
+    "keywords": [
+      "docker",
+      "run",
+      "throwaway",
+      "shell",
+      "container",
+      "current",
+      "directory",
+      "attach",
+      "remove",
+      "exit",
+      "bash",
+      "--rm",
+      "-it",
+      "-v"
+    ]
+  },
+  {
+    "title": "adb",
+    "description": "Watch the current window focus and print it whenever it changes.",
+    "command": "prev=''; while true; do cur=$(adb -s {{device}} shell dumpsys window | grep -e mCurrentFocus | grep -e Window); if [ \"$cur\" != \"$prev\" ]; then echo \"$cur\"; prev=\"$cur\"; fi; sleep 0.3; done",
+    "keywords": [
+      "adb",
+      "dumpsys",
+      "window",
+      "focus",
+      "monitor",
+      "watch",
+      "change",
+      "loop",
+      "android",
+      "mcurrentfocus",
+      "whenever"
+    ]
+  },
+  {
+    "title": "keytool",
+    "description": "Generate a throwaway JKS keystore using a random alias and password.",
+    "command": "R=$(openssl rand -base64 9 | tr -dc 'A-Za-z0-9'); keytool -genkeypair -alias \"$R\" -keyalg RSA -keysize 2048 -validity 3650 -keystore \"$R.jks\" -storepass \"$R\" -keypass \"$R\" -dname \"CN=Random, OU=Dev, O=Company, L=City, ST=State, C=CN\" -storetype JKS",
+    "keywords": [
+      "keytool",
+      "openssl",
+      "rand",
+      "jks",
+      "keystore",
+      "random",
+      "alias",
+      "password",
+      "genkeypair",
+      "rsa",
+      "throwaway",
+      "test",
+      "signing"
+    ]
+  },
+  {
+    "title": "jarsigner",
+    "description": "Generate a random keystore, then re-sign an APK to a signed copy.",
+    "command": "R=$(openssl rand -base64 9 | tr -dc 'A-Za-z0-9'); keytool -genkeypair -alias \"$R\" -keyalg RSA -keysize 2048 -validity 3650 -keystore \"$R.jks\" -storepass \"$R\" -keypass \"$R\" -dname \"CN=Random, OU=Dev, O=Company, L=City, ST=State, C=CN\" -storetype JKS; jarsigner -verbose -keystore \"$R.jks\" -storepass \"$R\" -keypass \"$R\" {{apk}} \"$R\"; cp {{apk}} {{apk_signed}}",
+    "keywords": [
+      "jarsigner",
+      "keytool",
+      "openssl",
+      "rand",
+      "apk",
+      "sign",
+      "resign",
+      "random",
+      "keystore",
+      "jks",
+      "android",
+      "copy",
+      "signed"
+    ]
   }
 ]

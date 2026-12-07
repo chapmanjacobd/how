@@ -10005,5 +10005,163 @@
       "wget",
       "tar"
     ]
+  },
+  {
+    "title": "find",
+    "description": "Search only the current directory for names that match a pattern.",
+    "command": "find . -maxdepth 1 -name '{{pattern}}'",
+    "keywords": [
+      "find",
+      "-maxdepth",
+      "-name",
+      "current",
+      "directory",
+      "top-level",
+      "children",
+      "search",
+      "pattern",
+      "shallow"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "List regular files, following symbolic links.",
+    "command": "find -L {{path}} -type f",
+    "keywords": [
+      "find",
+      "-L",
+      "-type",
+      "follow",
+      "symlink",
+      "symbolic",
+      "links",
+      "regular",
+      "files",
+      "list",
+      "dereference"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Zip every file under a tree, keeping its relative path.",
+    "command": "find -L {{path}} -type f | zip {{archive}} -@",
+    "keywords": [
+      "find",
+      "zip",
+      "-@",
+      "archive",
+      "tree",
+      "relative",
+      "path",
+      "symlink",
+      "stdin",
+      "file",
+      "list"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Zip every file under a tree, flattening its path.",
+    "command": "find -L {{path}} -type f | zip -j {{archive}} -@",
+    "keywords": [
+      "find",
+      "zip",
+      "-j",
+      "-@",
+      "archive",
+      "tree",
+      "flatten",
+      "basename",
+      "flat",
+      "symlink",
+      "stdin"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Zip only the files whose names match a pattern, keeping their paths.",
+    "command": "find -L {{path}} -type f -name '{{pattern}}' | zip {{archive}} -@",
+    "keywords": [
+      "find",
+      "zip",
+      "-name",
+      "-@",
+      "archive",
+      "matching",
+      "pattern",
+      "relative",
+      "path",
+      "symlink",
+      "filter"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Zip only the matching files, flattening their paths.",
+    "command": "find -L {{path}} -type f -name '{{pattern}}' | zip -j {{archive}} -@",
+    "keywords": [
+      "find",
+      "zip",
+      "-j",
+      "-name",
+      "-@",
+      "archive",
+      "matching",
+      "pattern",
+      "flatten",
+      "flat",
+      "symlink"
+    ]
+  },
+  {
+    "title": "sort",
+    "description": "Count the distinct lines that occur more than once.",
+    "command": "sort {{path}} | uniq -d | wc -l",
+    "keywords": [
+      "sort",
+      "uniq",
+      "-d",
+      "wc",
+      "-l",
+      "count",
+      "duplicate",
+      "lines",
+      "distinct",
+      "repeated"
+    ]
+  },
+  {
+    "title": "tcpdump",
+    "description": "Capture only the TCP packets carrying a payload between two hosts.",
+    "command": "tcpdump -i {{interface}} -s 0 'tcp and (ip[2:2] - ((ip[0]&0xf)<<2) - ((tcp[12]&0xf0)>>2)) != 0 and (host {{host1}} or host {{host2}})' -w {{capture.pcap}}",
+    "keywords": [
+      "tcpdump",
+      "capture",
+      "tcp",
+      "payload",
+      "host",
+      "pcap",
+      "filter",
+      "interface",
+      "packets",
+      "nonzero",
+      "between"
+    ]
+  },
+  {
+    "title": "xxd",
+    "description": "Convert a hex string into Base64 text.",
+    "command": "printf '%s' '{{hex}}' | xxd -r -p | base64",
+    "keywords": [
+      "xxd",
+      "hex",
+      "base64",
+      "convert",
+      "decode",
+      "encode",
+      "string",
+      "pipeline",
+      "printf"
+    ]
   }
 ]
