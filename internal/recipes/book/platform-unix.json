@@ -4462,5 +4462,39 @@
       "tidy",
       "find"
     ]
+  },
+  {
+    "title": "git",
+    "description": "List the largest blobs in the git repository's history by size.",
+    "command": "git rev-list --objects --all | git cat-file --batch-check='%(objecttype) %(objectname) %(objectsize) %(rest)' | awk '/^blob/ {print substr($0, 6)}' | sort --numeric-sort --key=2 | cut -f-12,41- | numfmt --field=2 --to=iec-i --suffix=B --padding=7 --round=nearest",
+    "keywords": [
+      "list",
+      "largest",
+      "biggest",
+      "blobs",
+      "objects",
+      "files",
+      "git",
+      "history",
+      "size",
+      "prune",
+      "repository"
+    ]
+  },
+  {
+    "title": "du",
+    "description": "Show the disk space consumed by the git directory of the repository.",
+    "command": "du -sh .git",
+    "keywords": [
+      "show",
+      "disk",
+      "space",
+      "size",
+      "git",
+      "directory",
+      "history",
+      "repository",
+      "du"
+    ]
   }
 ]

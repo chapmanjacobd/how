@@ -8977,5 +8977,227 @@
       "bufdo",
       "vim"
     ]
+  },
+  {
+    "title": "git",
+    "description": "Clone a repository as a bare mirror to rewrite history or keep a backup.",
+    "command": "git clone --mirror {{url}}",
+    "keywords": [
+      "clone",
+      "bare",
+      "mirror",
+      "repository",
+      "history",
+      "rewrite",
+      "backup",
+      "git"
+    ]
+  },
+  {
+    "title": "bfg",
+    "description": "With BFG, strip blobs larger than a given size from git history.",
+    "command": "java -jar bfg.jar --strip-blobs-bigger-than {{size}} {{repo}}",
+    "keywords": [
+      "strip",
+      "blobs",
+      "larger",
+      "bigger",
+      "size",
+      "git",
+      "history",
+      "bfg",
+      "prune",
+      "clean"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Expire old reflog entries, then prune unreachable objects from git history.",
+    "command": "git reflog expire --expire=now --all && git gc --prune=now --aggressive",
+    "keywords": [
+      "expire",
+      "reflog",
+      "prune",
+      "garbage",
+      "collect",
+      "unreachable",
+      "objects",
+      "shrink",
+      "git",
+      "history"
+    ]
+  },
+  {
+    "title": "aws cloudwatch",
+    "description": "Publish a custom metric to CloudWatch.",
+    "command": "aws cloudwatch put-metric-data --metric-name {{name}} --namespace {{namespace}} --value {{value}}",
+    "keywords": [
+      "publish",
+      "custom",
+      "cloudwatch",
+      "metric",
+      "put",
+      "data",
+      "aws",
+      "monitoring"
+    ]
+  },
+  {
+    "title": "aws cloudwatch",
+    "description": "Read statistics for a CloudWatch metric over a time range.",
+    "command": "aws cloudwatch get-metric-statistics --namespace {{namespace}} --metric-name {{name}} --start-time {{start}} --end-time {{end}} --period {{seconds}} --statistics {{statistic}}",
+    "keywords": [
+      "read",
+      "get",
+      "cloudwatch",
+      "metric",
+      "statistics",
+      "range",
+      "time",
+      "aws",
+      "monitoring"
+    ]
+  },
+  {
+    "title": "datadog",
+    "description": "Search Datadog logs for a value in any object of an array field.",
+    "command": "@entries.value:\"{{value}}\"",
+    "keywords": [
+      "search",
+      "datadog",
+      "log",
+      "array",
+      "objects",
+      "field",
+      "value",
+      "query"
+    ]
+  },
+  {
+    "title": "aws s3",
+    "description": "Create a storage bucket on S3.",
+    "command": "aws s3 mb s3://{{bucket}}",
+    "keywords": [
+      "create",
+      "make",
+      "s3",
+      "bucket",
+      "storage",
+      "aws"
+    ]
+  },
+  {
+    "title": "aws s3api",
+    "description": "Disable the public access block for an S3 bucket.",
+    "command": "aws s3api put-public-access-block --bucket {{bucket}} --public-access-block-configuration BlockPublicAcls=false,IgnorePublicAcls=false,BlockPublicPolicy=false,RestrictPublicBuckets=false",
+    "keywords": [
+      "disable",
+      "public",
+      "access",
+      "block",
+      "s3",
+      "bucket",
+      "website",
+      "aws",
+      "s3api"
+    ]
+  },
+  {
+    "title": "aws s3",
+    "description": "Sync a built site to an S3 bucket, deleting files that were removed.",
+    "command": "aws s3 sync {{path}} s3://{{bucket}} --delete",
+    "keywords": [
+      "sync",
+      "upload",
+      "built",
+      "site",
+      "s3",
+      "bucket",
+      "delete",
+      "removed",
+      "files",
+      "deploy",
+      "aws"
+    ]
+  },
+  {
+    "title": "aws s3api",
+    "description": "Enable static website hosting for an S3 bucket, with index and error documents.",
+    "command": "aws s3api put-bucket-website --bucket {{bucket}} --website-configuration '{\"IndexDocument\":{\"Suffix\":\"index.html\"},\"ErrorDocument\":{\"Key\":\"error.html\"}}'",
+    "keywords": [
+      "enable",
+      "static",
+      "website",
+      "hosting",
+      "s3",
+      "bucket",
+      "index",
+      "error",
+      "aws",
+      "s3api"
+    ]
+  },
+  {
+    "title": "aws acm",
+    "description": "Request a DNS-validated ACM certificate for CloudFront in the us-east-1 region.",
+    "command": "aws acm request-certificate --region us-east-1 --domain-name {{domain}} --validation-method DNS",
+    "keywords": [
+      "request",
+      "create",
+      "dns",
+      "validated",
+      "acm",
+      "certificate",
+      "cloudfront",
+      "ssl",
+      "tls",
+      "aws"
+    ]
+  },
+  {
+    "title": "aws cloudfront",
+    "description": "Create a CloudFront distribution from settings in a JSON configuration file.",
+    "command": "aws cloudfront create-distribution --distribution-config file://{{path}}",
+    "keywords": [
+      "create",
+      "cloudfront",
+      "distribution",
+      "json",
+      "configuration",
+      "cdn",
+      "static",
+      "site",
+      "aws"
+    ]
+  },
+  {
+    "title": "aws route53",
+    "description": "Find the Route 53 hosted zone that matches a domain.",
+    "command": "aws route53 list-hosted-zones-by-name --dns-name {{domain}}",
+    "keywords": [
+      "find",
+      "route53",
+      "hosted",
+      "zone",
+      "domain",
+      "dns",
+      "aws"
+    ]
+  },
+  {
+    "title": "aws route53",
+    "description": "From a change batch, create or update Route 53 records in a hosted zone.",
+    "command": "aws route53 change-resource-record-sets --hosted-zone-id {{zone}} --change-batch file://{{path}}",
+    "keywords": [
+      "create",
+      "update",
+      "route53",
+      "records",
+      "change",
+      "batch",
+      "alias",
+      "dns",
+      "aws"
+    ]
   }
 ]
