@@ -136,6 +136,55 @@ func TestHistoryAndCloudCommandsRank(t *testing.T) {
 			query:    "point a route 53 record at cloudfront with a change batch",
 			want:     "aws route53 change-resource-record-sets",
 		},
+		{
+			name:     "s3 public bucket policy",
+			platform: "linux",
+			shell:    "bash",
+			query:    "make an s3 bucket publicly readable for static website hosting",
+			want:     "aws s3api put-bucket-policy",
+		},
+		{
+			name:     "acm certificate arn",
+			platform: "linux",
+			shell:    "bash",
+			query:    "request an acm certificate and output only the arn",
+			want:     "CertificateArn",
+		},
+		{
+			name:     "acm validation record",
+			platform: "linux",
+			shell:    "bash",
+			query:    "print the dns validation record for an acm certificate",
+			want:     "DomainValidationOptions",
+		},
+		{
+			name:     "acm certificate status",
+			platform: "linux",
+			shell:    "bash",
+			query:    "check the status of an acm certificate",
+			want:     "Certificate.Status",
+		},
+		{
+			name:     "route53 hosted zone id",
+			platform: "linux",
+			shell:    "bash",
+			query:    "resolve a domain to its route 53 hosted zone id",
+			want:     "--max-items 1",
+		},
+		{
+			name:     "cloudfront distribution domain",
+			platform: "linux",
+			shell:    "bash",
+			query:    "get a cloudfront distribution domain name",
+			want:     "Distribution.DomainName",
+		},
+		{
+			name:     "acm wait for validation",
+			platform: "linux",
+			shell:    "bash",
+			query:    "wait until an acm certificate is validated",
+			want:     "aws acm wait certificate-validated",
+		},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

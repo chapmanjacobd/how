@@ -9757,5 +9757,23 @@
       "cups",
       "lpr"
     ]
+  },
+  {
+    "title": "aws route53",
+    "description": "Resolve a domain to the ID of its Route 53 hosted zone.",
+    "command": "aws route53 list-hosted-zones-by-name --dns-name {{domain}} --max-items 1 | jq -r '.HostedZones[0].Id' | sed 's|/hostedzone/||'",
+    "keywords": [
+      "resolve",
+      "find",
+      "route53",
+      "hosted",
+      "zone",
+      "id",
+      "domain",
+      "dns",
+      "jq",
+      "sed",
+      "aws"
+    ]
   }
 ]

@@ -9200,6 +9200,113 @@
     ]
   },
   {
+    "title": "aws s3api",
+    "description": "Make every object in an S3 bucket publicly readable to host a static website.",
+    "command": "aws s3api put-bucket-policy --bucket {{bucket}} --policy '{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"PublicReadGetObject\",\"Effect\":\"Allow\",\"Principal\":\"*\",\"Action\":\"s3:GetObject\",\"Resource\":\"arn:aws:s3:::{{bucket}}/*\"}]}'",
+    "keywords": [
+      "make",
+      "public",
+      "read",
+      "objects",
+      "s3",
+      "bucket",
+      "policy",
+      "static",
+      "website",
+      "hosting",
+      "aws",
+      "s3api"
+    ]
+  },
+  {
+    "title": "aws acm",
+    "description": "Request a DNS-validated ACM certificate and print only the resulting ARN.",
+    "command": "aws acm request-certificate --region us-east-1 --domain-name {{domain}} --validation-method DNS --query 'CertificateArn' --output text",
+    "keywords": [
+      "request",
+      "create",
+      "dns",
+      "validated",
+      "acm",
+      "certificate",
+      "arn",
+      "print",
+      "cloudfront",
+      "ssl",
+      "tls",
+      "aws"
+    ]
+  },
+  {
+    "title": "aws acm",
+    "description": "Print the name and value of the DNS validation record for an ACM certificate.",
+    "command": "aws acm describe-certificate --region us-east-1 --certificate-arn {{arn}} --query 'Certificate.DomainValidationOptions[0].ResourceRecord.[Name,Value]' --output text",
+    "keywords": [
+      "print",
+      "describe",
+      "dns",
+      "validation",
+      "record",
+      "name",
+      "value",
+      "acm",
+      "certificate",
+      "cloudfront",
+      "aws"
+    ]
+  },
+  {
+    "title": "aws acm",
+    "description": "Print the current status of an ACM certificate.",
+    "command": "aws acm describe-certificate --region us-east-1 --certificate-arn {{arn}} --query 'Certificate.Status' --output text",
+    "keywords": [
+      "print",
+      "status",
+      "describe",
+      "check",
+      "acm",
+      "certificate",
+      "pending",
+      "validation",
+      "issued",
+      "poll",
+      "aws"
+    ]
+  },
+  {
+    "title": "aws cloudfront",
+    "description": "Print the domain name that CloudFront assigned to a distribution.",
+    "command": "aws cloudfront get-distribution --id {{id}} --query 'Distribution.DomainName' --output text",
+    "keywords": [
+      "print",
+      "get",
+      "cloudfront",
+      "distribution",
+      "domain",
+      "name",
+      "alias",
+      "dns",
+      "cdn",
+      "aws"
+    ]
+  },
+  {
+    "title": "aws acm",
+    "description": "Wait until ACM reports that a certificate is validated.",
+    "command": "aws acm wait certificate-validated --region us-east-1 --certificate-arn {{arn}}",
+    "keywords": [
+      "wait",
+      "block",
+      "until",
+      "validated",
+      "acm",
+      "certificate",
+      "dns",
+      "cloudfront",
+      "aws"
+    ]
+  },
+  {
     "title": "gpg",
     "description": "Export a public key in ASCII armor",
     "command": "gpg --export --armor '{{user}}' > {{destination}}",
