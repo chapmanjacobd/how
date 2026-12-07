@@ -195,6 +195,9 @@ Recipes for quality-of-life CLI replacements such as eza, bat, fd, ripgrep,
 fzf, zoxide, delta, btop, and dust cover the modern tooling the setup notes
 install.
 
+Some recipes are also adapted from the command examples in
+[srsudar/eg](https://github.com/srsudar/eg).
+
 ## Usage
 
 ```console
