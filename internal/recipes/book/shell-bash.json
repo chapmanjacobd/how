@@ -1377,13 +1377,13 @@
   },
   {
     "title": "zoxide",
-    "description": "Enable zoxide directory jumping in bash",
+    "description": "Enable zoxide directory navigation in bash",
     "command": "eval \"$(zoxide init bash)\"",
     "keywords": [
       "enable",
       "zoxide",
       "directory",
-      "jumping",
+      "navigation",
       "init",
       "bash"
     ]

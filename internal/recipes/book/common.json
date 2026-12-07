@@ -22002,5 +22002,1664 @@
       "android",
       "obfuscated"
     ]
+  },
+  {
+    "title": "ls",
+    "description": "List YAML files, or all files when none exist. Use a shell fallback instead of an empty listing.",
+    "command": "ls *.yml || ls",
+    "keywords": [
+      "ls",
+      "fly",
+      "concourse",
+      "pipeline",
+      "target",
+      "ci"
+    ]
+  },
+  {
+    "title": "echo",
+    "description": "Render a QR code in the terminal with a remote service. Post the content to qrenco.de and print the result.",
+    "command": "echo '{{content}}' | curl -F-='<-' qrenco.de",
+    "keywords": [
+      "-F-=",
+      "F-=",
+      "curl"
+    ]
+  },
+  {
+    "title": "curl",
+    "description": "Show the weather for the current location. Strip the service announcement lines from wttr.in.",
+    "command": "curl -s 'wttr.in' | grep -v 'New feature' | grep -v Follow",
+    "keywords": [
+      "-s",
+      "-v",
+      "grep"
+    ]
+  },
+  {
+    "title": "curl",
+    "description": "Show the weather for a named location. Strip the service announcement lines from wttr.in.",
+    "command": "curl -s 'wttr.in/{{location}}' | grep -v 'New feature' | grep -v Follow",
+    "keywords": [
+      "-s",
+      "-v",
+      "grep"
+    ]
+  },
+  {
+    "title": "curl",
+    "description": "Send an HTTP request with an explicit method. Use GET, POST, PUT, PATCH, or DELETE without a body.",
+    "command": "curl -X {{method}} {{url}}",
+    "keywords": [
+      "-X",
+      "curl",
+      "http",
+      "request",
+      "url"
+    ]
+  },
+  {
+    "title": "curl",
+    "description": "Show the request and response details. Print the HTTP exchange while transferring.",
+    "command": "curl -v {{url}}",
+    "keywords": [
+      "-v",
+      "curl",
+      "http",
+      "request",
+      "url"
+    ]
+  },
+  {
+    "title": "curl",
+    "description": "Send a request and save the response body. Write the reply to a named file instead of standard output.",
+    "command": "curl -X {{method}} -o {{path}} {{url}}",
+    "keywords": [
+      "-X",
+      "-o",
+      "curl",
+      "http",
+      "request",
+      "url"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Shallow clone every branch and its submodules. Fetch one commit deep.",
+    "command": "git clone --depth=1 --no-single-branch --recurse-submodules {{repository}} {{directory}}",
+    "keywords": [
+      "--depth=1",
+      "depth=1",
+      "--no-single-branch",
+      "no-single-branch",
+      "--recurse-submodules",
+      "recurse-submodules",
+      "git",
+      "repository",
+      "branch",
+      "commit"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Turn a shallow clone into a full clone. Fetch the missing history from origin.",
+    "command": "git fetch --unshallow origin",
+    "keywords": [
+      "--unshallow",
+      "unshallow",
+      "git",
+      "repository",
+      "branch",
+      "commit"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Pull only when the merge can fast-forward. Refuse to create a merge commit.",
+    "command": "git pull --ff-only",
+    "keywords": [
+      "--ff-only",
+      "ff-only",
+      "git",
+      "repository",
+      "branch",
+      "commit"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Create a backdated commit. Set the author date while committing the staged files.",
+    "command": "git commit --date='{{days}} days ago' -m '{{message}}'",
+    "keywords": [
+      "--date=",
+      "date=",
+      "-m",
+      "git",
+      "repository",
+      "branch",
+      "commit"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Skip the pre-commit and commit-msg hooks.",
+    "command": "git commit --no-verify",
+    "keywords": [
+      "--no-verify",
+      "no-verify",
+      "git",
+      "repository",
+      "branch",
+      "commit"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Rebase onto master and sign every rewritten commit. Force the signed history onto the branch.",
+    "command": "git rebase master -S -f",
+    "keywords": [
+      "-S",
+      "-f",
+      "git",
+      "repository",
+      "branch",
+      "commit"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Pull master in every submodule. Run the pull once per registered submodule.",
+    "command": "git submodule foreach git pull origin master",
+    "keywords": [
+      "git",
+      "repository",
+      "branch",
+      "commit"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "List branch names. Strip the marker and whitespace from the branch listing.",
+    "command": "git branch | awk '{print $NF}'",
+    "keywords": [
+      "awk",
+      "git",
+      "repository",
+      "branch",
+      "commit"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "List unstaged and staged files without untracked files. Print only the paths.",
+    "command": "git status --untracked-files=no -s --porcelain | awk '{print $NF}'",
+    "keywords": [
+      "--untracked-files=no",
+      "untracked-files=no",
+      "-s",
+      "--porcelain",
+      "porcelain",
+      "awk",
+      "git",
+      "repository",
+      "branch",
+      "commit"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "List all changed files including untracked ones. Print only the paths.",
+    "command": "git status --untracked-files=all -s --porcelain | awk '{print $NF}'",
+    "keywords": [
+      "--untracked-files=all",
+      "untracked-files=all",
+      "-s",
+      "--porcelain",
+      "porcelain",
+      "awk",
+      "git",
+      "repository",
+      "branch",
+      "commit"
+    ]
+  },
+  {
+    "title": "docker",
+    "description": "Stop a container immediately with SIGKILL. Skip the graceful SIGTERM stop.",
+    "command": "docker kill {{container}}",
+    "keywords": [
+      "docker",
+      "container",
+      "compose"
+    ]
+  },
+  {
+    "title": "docker",
+    "description": "Follow a container's last hundred log lines. Show recent output and keep streaming.",
+    "command": "docker logs --tail 100 -f {{container}}",
+    "keywords": [
+      "--tail",
+      "tail",
+      "-f",
+      "docker",
+      "container",
+      "compose"
+    ]
+  },
+  {
+    "title": "docker compose",
+    "description": "Start one Compose service in the background. Recreate only the named service and its dependencies.",
+    "command": "docker compose up -d {{service}}",
+    "keywords": [
+      "-d",
+      "docker",
+      "container",
+      "compose"
+    ]
+  },
+  {
+    "title": "docker compose",
+    "description": "Follow one Compose service's recent logs. Show the last hundred lines and keep streaming.",
+    "command": "docker compose logs -f --tail 100 {{service}}",
+    "keywords": [
+      "-f",
+      "--tail",
+      "tail",
+      "docker",
+      "container",
+      "compose"
+    ]
+  },
+  {
+    "title": "npm",
+    "description": "Install a project's dependencies in another directory. Run the install against a different package root.",
+    "command": "npm install --prefix {{directory}}",
+    "keywords": [
+      "--prefix",
+      "prefix",
+      "node",
+      "javascript",
+      "package",
+      "dependency"
+    ]
+  },
+  {
+    "title": "npm",
+    "description": "Install a package into another project directory. Write the dependency to that package root.",
+    "command": "npm install {{package}} --prefix {{directory}}",
+    "keywords": [
+      "--prefix",
+      "prefix",
+      "node",
+      "javascript",
+      "package",
+      "dependency"
+    ]
+  },
+  {
+    "title": "npm",
+    "description": "Install a development dependency into another project directory. Write it to that package root.",
+    "command": "npm install {{package}} --save-dev --prefix {{directory}}",
+    "keywords": [
+      "--save-dev",
+      "save-dev",
+      "--prefix",
+      "prefix",
+      "node",
+      "javascript",
+      "package",
+      "dependency"
+    ]
+  },
+  {
+    "title": "npm",
+    "description": "Run a package script in another project directory. Use that directory's package.json.",
+    "command": "npm run {{script}} --prefix {{directory}}",
+    "keywords": [
+      "--prefix",
+      "prefix",
+      "node",
+      "javascript",
+      "package",
+      "dependency"
+    ]
+  },
+  {
+    "title": "node",
+    "description": "List the scripts in package.json. Print one script name per line.",
+    "command": "node -p \"Object.keys(require('./package.json').scripts).join('\\n')\"",
+    "keywords": [
+      "-p",
+      "node",
+      "javascript",
+      "package",
+      "dependency"
+    ]
+  },
+  {
+    "title": "yarn",
+    "description": "Add a package as a development dependency with yarn.",
+    "command": "yarn add {{package}} --dev",
+    "keywords": [
+      "yarn"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Follow a pod's logs in a namespace. Stream the named pod's output from the selected namespace.",
+    "command": "kubectl logs -f pods/{{name}} -n {{namespace}}",
+    "keywords": [
+      "-f",
+      "-n",
+      "kubectl",
+      "kubens",
+      "kubernetes",
+      "k8s",
+      "pod"
+    ]
+  },
+  {
+    "title": "kubens",
+    "description": "Show the current namespace. Print the active namespace for the current context.",
+    "command": "kubens -c",
+    "keywords": [
+      "-c",
+      "kubectl",
+      "kubens",
+      "kubernetes",
+      "k8s",
+      "pod"
+    ]
+  },
+  {
+    "title": "firebase",
+    "description": "Log out of Firebase. Remove the stored CLI credentials.",
+    "command": "firebase logout",
+    "keywords": [
+      "firebase",
+      "google",
+      "deploy"
+    ]
+  },
+  {
+    "title": "firebase",
+    "description": "Select the current Firebase project. Set the project alias or ID for subsequent commands.",
+    "command": "firebase use {{project}}",
+    "keywords": [
+      "firebase",
+      "google",
+      "deploy"
+    ]
+  },
+  {
+    "title": "firebase",
+    "description": "Serve one Firebase feature locally. Restrict the local server to hosting, functions, or another feature.",
+    "command": "firebase serve --only {{feature}}",
+    "keywords": [
+      "--only",
+      "firebase",
+      "google",
+      "deploy"
+    ]
+  },
+  {
+    "title": "firebase",
+    "description": "Serve one feature from a content folder. Point the local Firebase server at a specific directory.",
+    "command": "firebase serve --only {{feature}}:{{content_folder}}",
+    "keywords": [
+      "--only",
+      "firebase",
+      "google",
+      "deploy"
+    ]
+  },
+  {
+    "title": "firebase",
+    "description": "Deploy one Firebase feature. Upload only the selected feature.",
+    "command": "firebase deploy --only {{feature}}",
+    "keywords": [
+      "--only",
+      "firebase",
+      "google",
+      "deploy"
+    ]
+  },
+  {
+    "title": "firebase",
+    "description": "Deploy one feature from a content folder. Restrict the deployment to a specific directory.",
+    "command": "firebase deploy --only {{feature}}:{{content_folder}}",
+    "keywords": [
+      "--only",
+      "firebase",
+      "google",
+      "deploy"
+    ]
+  },
+  {
+    "title": "firebase",
+    "description": "Generate a Firebase CI token. Print a token for non-interactive deployments.",
+    "command": "firebase login:ci",
+    "keywords": [
+      "firebase",
+      "google",
+      "deploy"
+    ]
+  },
+  {
+    "title": "firebase",
+    "description": "Deploy with a CI token. Authenticate a non-interactive deployment without a browser login.",
+    "command": "firebase deploy --token {{token}}",
+    "keywords": [
+      "--token",
+      "token",
+      "firebase",
+      "google",
+      "deploy"
+    ]
+  },
+  {
+    "title": "http",
+    "description": "Send an HTTP request with an explicit method. Use HTTPie's shorthand for GET, POST, PUT, PATCH, or DELETE.",
+    "command": "http {{method}} {{url}}",
+    "keywords": [
+      "http",
+      "httpie",
+      "request",
+      "api"
+    ]
+  },
+  {
+    "title": "http",
+    "description": "Send a JSON body with HTTPie. Add a key-value pair without the form flag.",
+    "command": "http {{method}} {{url}} {{key}}={{value}}",
+    "keywords": [
+      "http",
+      "httpie",
+      "request",
+      "api"
+    ]
+  },
+  {
+    "title": "http",
+    "description": "Show the request and response. Print the HTTP exchange verbosely.",
+    "command": "http -v {{url}}",
+    "keywords": [
+      "-v",
+      "http",
+      "httpie",
+      "request",
+      "api"
+    ]
+  },
+  {
+    "title": "http",
+    "description": "Send a request body from a file. Read the body from standard input.",
+    "command": "http {{method}} {{url}} < {{file}}",
+    "keywords": [
+      "http",
+      "httpie",
+      "request",
+      "api"
+    ]
+  },
+  {
+    "title": "mysql",
+    "description": "Create a UTF-8 MySQL database. Set the character set and binary collation in one statement.",
+    "command": "mysql -u {{user}} -p -e \"create database {{database}} character set UTF8mb4 collate utf8mb4_bin\"",
+    "keywords": [
+      "-u",
+      "-p",
+      "-e",
+      "mysql",
+      "database",
+      "sql"
+    ]
+  },
+  {
+    "title": "ruby",
+    "description": "Turn JSON into YAML with Ruby. Parse standard input as JSON and print YAML.",
+    "command": "cat {{file}}.json | ruby -ryaml -rjson -e 'puts YAML.dump(JSON.load(ARGF))'",
+    "keywords": [
+      "-ryaml",
+      "ryaml",
+      "-rjson",
+      "rjson",
+      "-e",
+      "ruby",
+      "json",
+      "yaml",
+      "convert"
+    ]
+  },
+  {
+    "title": "adb",
+    "description": "List attached Android device IDs. Strip the header and the device state column.",
+    "command": "adb devices | grep -v devices | grep device | cut -f 1",
+    "keywords": [
+      "-v",
+      "-f",
+      "grep",
+      "cut",
+      "adb",
+      "android",
+      "device",
+      "emulator"
+    ]
+  },
+  {
+    "title": "adb",
+    "description": "Show Android logs with timestamps. Target one device and use the time format.",
+    "command": "adb -s {{device}} logcat -v time",
+    "keywords": [
+      "-s",
+      "-v",
+      "adb",
+      "android",
+      "device",
+      "emulator"
+    ]
+  },
+  {
+    "title": "adb",
+    "description": "Reinstall an APK on one Android device. Keep the app's data and target a specific serial.",
+    "command": "adb -s {{device}} install -r {{path}}",
+    "keywords": [
+      "-s",
+      "-r",
+      "adb",
+      "android",
+      "device",
+      "emulator"
+    ]
+  },
+  {
+    "title": "adb",
+    "description": "Read one Android system property. Query a property on a specific device.",
+    "command": "adb -s {{device}} shell getprop {{property}}",
+    "keywords": [
+      "-s",
+      "adb",
+      "android",
+      "device",
+      "emulator"
+    ]
+  },
+  {
+    "title": "adb",
+    "description": "Clear an Android app's user data. Remove the package's local state on one device.",
+    "command": "adb -s {{device}} shell pm clear {{package}}",
+    "keywords": [
+      "-s",
+      "adb",
+      "android",
+      "device",
+      "emulator"
+    ]
+  },
+  {
+    "title": "adb",
+    "description": "Open a deep link on Android. Start an activity from a URI on a specific device.",
+    "command": "adb -s {{device}} shell am start {{uri}}",
+    "keywords": [
+      "-s",
+      "adb",
+      "android",
+      "device",
+      "emulator"
+    ]
+  },
+  {
+    "title": "adb",
+    "description": "Enable debug logging for one Android log tag. Raise the tag's log level on a device.",
+    "command": "adb -s {{device}} shell setprop log.tag.{{tag}} DEBUG",
+    "keywords": [
+      "-s",
+      "adb",
+      "android",
+      "device",
+      "emulator"
+    ]
+  },
+  {
+    "title": "emulator",
+    "description": "Start an Android emulator. Launch the named AVD with no simulated network delay and full network speed.",
+    "command": "\"$ANDROID_HOME/tools/emulator\" -avd {{emulator}} -netdelay none -netspeed full",
+    "keywords": [
+      "-avd",
+      "avd",
+      "-netdelay",
+      "netdelay",
+      "-netspeed",
+      "netspeed",
+      "adb",
+      "android",
+      "device",
+      "emulator"
+    ]
+  },
+  {
+    "title": "emulator",
+    "description": "List available Android emulators. Print the AVD names known to the SDK emulator.",
+    "command": "\"$ANDROID_HOME/tools/emulator\" -list-avds",
+    "keywords": [
+      "-list-avds",
+      "list-avds",
+      "adb",
+      "android",
+      "device",
+      "emulator"
+    ]
+  },
+  {
+    "title": "keytool",
+    "description": "Generate a certificate signing request from a keystore entry. Write the CSR to a file.",
+    "command": "keytool -certreq -alias {{alias}} -keystore {{keystore}} -file {{csr}}",
+    "keywords": [
+      "-certreq",
+      "certreq",
+      "-alias",
+      "alias",
+      "-keystore",
+      "keystore",
+      "-file",
+      "file",
+      "keytool",
+      "java",
+      "jks",
+      "certificate"
+    ]
+  },
+  {
+    "title": "keytool",
+    "description": "Import a root CA certificate into a Java keystore. Trust the certificate under the root alias.",
+    "command": "keytool -import -trustcacerts -alias root -file {{cert}} -keystore {{keystore}}",
+    "keywords": [
+      "-import",
+      "import",
+      "-trustcacerts",
+      "trustcacerts",
+      "-alias",
+      "alias",
+      "-file",
+      "file",
+      "-keystore",
+      "keystore",
+      "keytool",
+      "java",
+      "jks",
+      "certificate"
+    ]
+  },
+  {
+    "title": "keytool",
+    "description": "Import a signed certificate into a Java keystore. Replace or add the entry under its alias.",
+    "command": "keytool -import -trustcacerts -alias {{alias}} -file {{cert}} -keystore {{keystore}}",
+    "keywords": [
+      "-import",
+      "import",
+      "-trustcacerts",
+      "trustcacerts",
+      "-alias",
+      "alias",
+      "-file",
+      "file",
+      "-keystore",
+      "keystore",
+      "keytool",
+      "java",
+      "jks",
+      "certificate"
+    ]
+  },
+  {
+    "title": "keytool",
+    "description": "Export a certificate from a Java keystore. Write the entry to a certificate file.",
+    "command": "keytool -export -alias {{alias}} -file {{cert}} -keystore {{keystore}}",
+    "keywords": [
+      "-export",
+      "export",
+      "-alias",
+      "alias",
+      "-file",
+      "file",
+      "-keystore",
+      "keystore",
+      "keytool",
+      "java",
+      "jks",
+      "certificate"
+    ]
+  },
+  {
+    "title": "keytool",
+    "description": "Change a keystore password non-interactively. Supply the new password on the command line.",
+    "command": "keytool -storepasswd -keystore {{keystore}} -new {{password}}",
+    "keywords": [
+      "-storepasswd",
+      "storepasswd",
+      "-keystore",
+      "keystore",
+      "-new",
+      "keytool",
+      "java",
+      "jks",
+      "certificate"
+    ]
+  },
+  {
+    "title": "keytool",
+    "description": "List the default Java truststore. Inspect the JDK's trusted CA certificates.",
+    "command": "keytool -list -v -keystore $JAVA_HOME/jre/lib/security/cacerts",
+    "keywords": [
+      "-list",
+      "-v",
+      "-keystore",
+      "keystore",
+      "keytool",
+      "java",
+      "jks",
+      "certificate"
+    ]
+  },
+  {
+    "title": "keytool",
+    "description": "Add a CA certificate to the default Java truststore. Make the JDK trust a new certificate authority.",
+    "command": "keytool -import -trustcacerts -file {{cert}} -alias {{alias}} -keystore $JAVA_HOME/jre/lib/security/cacerts",
+    "keywords": [
+      "-import",
+      "import",
+      "-trustcacerts",
+      "trustcacerts",
+      "-file",
+      "file",
+      "-alias",
+      "alias",
+      "-keystore",
+      "keystore",
+      "keytool",
+      "java",
+      "jks",
+      "certificate"
+    ]
+  },
+  {
+    "title": "cf",
+    "description": "Show the current Cloud Foundry organization. Print the active org details.",
+    "command": "cf org",
+    "keywords": [
+      "cf",
+      "cloudfoundry",
+      "cloud",
+      "foundry"
+    ]
+  },
+  {
+    "title": "cf",
+    "description": "Show the current Cloud Foundry space. Print the active space details.",
+    "command": "cf space",
+    "keywords": [
+      "cf",
+      "cloudfoundry",
+      "cloud",
+      "foundry"
+    ]
+  },
+  {
+    "title": "cf",
+    "description": "Show the current Cloud Foundry target. Print the API, org, space, and user.",
+    "command": "cf target",
+    "keywords": [
+      "cf",
+      "cloudfoundry",
+      "cloud",
+      "foundry"
+    ]
+  },
+  {
+    "title": "cf",
+    "description": "List applications. Show the apps in the current space.",
+    "command": "cf apps",
+    "keywords": [
+      "cf",
+      "cloudfoundry",
+      "cloud",
+      "foundry"
+    ]
+  },
+  {
+    "title": "cf",
+    "description": "List service instances. Show the services in the current space.",
+    "command": "cf services",
+    "keywords": [
+      "cf",
+      "cloudfoundry",
+      "cloud",
+      "foundry"
+    ]
+  },
+  {
+    "title": "cf",
+    "description": "List routes. Show the routes in the current space.",
+    "command": "cf routes",
+    "keywords": [
+      "cf",
+      "cloudfoundry",
+      "cloud",
+      "foundry"
+    ]
+  },
+  {
+    "title": "cf",
+    "description": "List network policies. Show the allowed app-to-app traffic.",
+    "command": "cf network-policies",
+    "keywords": [
+      "cf",
+      "cloudfoundry",
+      "cloud",
+      "foundry"
+    ]
+  },
+  {
+    "title": "cf",
+    "description": "List the source apps of network policies. Skip the table header and collapse repeated app names.",
+    "command": "cf network-policies | awk 'NR>3 {print $1}' | uniq",
+    "keywords": [
+      "awk",
+      "uniq",
+      "cf",
+      "cloudfoundry",
+      "cloud",
+      "foundry"
+    ]
+  },
+  {
+    "title": "cf",
+    "description": "Log in with explicit credentials. Authenticate to a Cloud Foundry API without prompts.",
+    "command": "cf login -a {{api_url}} -u {{username}} -p {{password}}",
+    "keywords": [
+      "cf",
+      "login",
+      "log in",
+      "authenticate",
+      "credentials",
+      "explicit",
+      "cloud foundry",
+      "api",
+      "prompts",
+      "without"
+    ]
+  },
+  {
+    "title": "cf",
+    "description": "Log in and select an org and space. Set the full Cloud Foundry target in one command.",
+    "command": "cf login -a {{api_url}} -u {{username}} -p {{password}} -o {{org}} -s {{space}}",
+    "keywords": [
+      "-a",
+      "-u",
+      "-p",
+      "-o",
+      "-s",
+      "cf",
+      "cloudfoundry",
+      "cloud",
+      "foundry"
+    ]
+  },
+  {
+    "title": "cf",
+    "description": "Select an organization. Change the current org without changing the space.",
+    "command": "cf target -o {{org}}",
+    "keywords": [
+      "-o",
+      "cf",
+      "cloudfoundry",
+      "cloud",
+      "foundry"
+    ]
+  },
+  {
+    "title": "cf",
+    "description": "Select an organization and space. Set both levels of the Cloud Foundry target.",
+    "command": "cf target -o {{org}} -s {{space}}",
+    "keywords": [
+      "-o",
+      "-s",
+      "cf",
+      "cloudfoundry",
+      "cloud",
+      "foundry"
+    ]
+  },
+  {
+    "title": "cf",
+    "description": "Show an application's GUID. Print the internal identifier used by the API.",
+    "command": "cf app {{app}} --guid",
+    "keywords": [
+      "--guid",
+      "guid",
+      "cf",
+      "cloudfoundry",
+      "cloud",
+      "foundry"
+    ]
+  },
+  {
+    "title": "cf",
+    "description": "Show an application's status. Print its state, routes, and instance health.",
+    "command": "cf app {{app}}",
+    "keywords": [
+      "cf",
+      "cloudfoundry",
+      "cloud",
+      "foundry"
+    ]
+  },
+  {
+    "title": "cf",
+    "description": "Start an application. Bring a stopped app online.",
+    "command": "cf start {{app}}",
+    "keywords": [
+      "cf",
+      "cloudfoundry",
+      "cloud",
+      "foundry"
+    ]
+  },
+  {
+    "title": "cf",
+    "description": "Stop an application. Take a running app offline.",
+    "command": "cf stop {{app}}",
+    "keywords": [
+      "cf",
+      "cloudfoundry",
+      "cloud",
+      "foundry"
+    ]
+  },
+  {
+    "title": "cf",
+    "description": "Restart an application. Stop and start the app without restaging it.",
+    "command": "cf restart {{app}}",
+    "keywords": [
+      "cf",
+      "cloudfoundry",
+      "cloud",
+      "foundry"
+    ]
+  },
+  {
+    "title": "cf",
+    "description": "Restage an application. Rebuild the droplet and restart the app.",
+    "command": "cf restage {{app}}",
+    "keywords": [
+      "cf",
+      "cloudfoundry",
+      "cloud",
+      "foundry"
+    ]
+  },
+  {
+    "title": "cf",
+    "description": "Delete an application. Remove the app after a confirmation prompt.",
+    "command": "cf delete {{app}}",
+    "keywords": [
+      "cf",
+      "cloudfoundry",
+      "cloud",
+      "foundry"
+    ]
+  },
+  {
+    "title": "cf",
+    "description": "Delete an application without prompting. Force the removal.",
+    "command": "cf delete {{app}} -f",
+    "keywords": [
+      "-f",
+      "cf",
+      "cloudfoundry",
+      "cloud",
+      "foundry"
+    ]
+  },
+  {
+    "title": "cf",
+    "description": "Delete an application and its routes. Remove the app and the associated routes.",
+    "command": "cf delete {{app}} -r",
+    "keywords": [
+      "-r",
+      "cf",
+      "cloudfoundry",
+      "cloud",
+      "foundry"
+    ]
+  },
+  {
+    "title": "cf",
+    "description": "Allow app-to-app traffic. Add a network policy from one app to another.",
+    "command": "cf add-network-policy {{source}} --destination-app {{destination}} --protocol {{protocol}} --port {{port}}",
+    "keywords": [
+      "--destination-app",
+      "destination-app",
+      "--protocol",
+      "protocol",
+      "--port",
+      "port",
+      "cf",
+      "cloudfoundry",
+      "cloud",
+      "foundry"
+    ]
+  },
+  {
+    "title": "cf",
+    "description": "Remove app-to-app traffic. Delete a network policy between two apps.",
+    "command": "cf remove-network-policy {{source}} --destination-app {{destination}} --protocol {{protocol}} --port {{port}}",
+    "keywords": [
+      "--destination-app",
+      "destination-app",
+      "--protocol",
+      "protocol",
+      "--port",
+      "port",
+      "cf",
+      "cloudfoundry",
+      "cloud",
+      "foundry"
+    ]
+  },
+  {
+    "title": "cf",
+    "description": "Unbind a service from an application. Detach the service instance.",
+    "command": "cf unbind-service {{app}} {{service}}",
+    "keywords": [
+      "cf",
+      "cloudfoundry",
+      "cloud",
+      "foundry"
+    ]
+  },
+  {
+    "title": "cf",
+    "description": "Share a service instance with another space. Make the service available across spaces.",
+    "command": "cf share-service {{service}} -o {{org}} -s {{space}}",
+    "keywords": [
+      "-o",
+      "-s",
+      "cf",
+      "cloudfoundry",
+      "cloud",
+      "foundry"
+    ]
+  },
+  {
+    "title": "cf",
+    "description": "Stop sharing a service instance. Remove it from another space.",
+    "command": "cf unshare-service {{service}} -o {{org}} -s {{space}}",
+    "keywords": [
+      "-o",
+      "-s",
+      "cf",
+      "cloudfoundry",
+      "cloud",
+      "foundry"
+    ]
+  },
+  {
+    "title": "cf",
+    "description": "List organization names. Skip the table header and print the rows.",
+    "command": "cf orgs | awk 'NR>3 {print}'",
+    "keywords": [
+      "awk",
+      "cf",
+      "cloudfoundry",
+      "cloud",
+      "foundry"
+    ]
+  },
+  {
+    "title": "cf",
+    "description": "List spaces in an organization. Change the org quietly, then extract the space names.",
+    "command": "cf target -o {{org}} > /dev/null && cf spaces | awk 'NR>3 {print $1}'",
+    "keywords": [
+      "-o",
+      "/dev/null",
+      "awk",
+      "cf",
+      "cloudfoundry",
+      "cloud",
+      "foundry"
+    ]
+  },
+  {
+    "title": "cf",
+    "description": "List service instance names. Skip the header and the CLI tip line.",
+    "command": "cf services | awk 'NR>3 {print $1}' | sed '/TIP:/d'",
+    "keywords": [
+      "awk",
+      "sed",
+      "cf",
+      "cloudfoundry",
+      "cloud",
+      "foundry"
+    ]
+  },
+  {
+    "title": "cf",
+    "description": "List routes as host-domain-path strings. Reconstruct the route from the table columns.",
+    "command": "cf routes | awk 'NR>3 {if ($4 ~ /^\\//){ print $2 \".\" $3 $4} else {print $2 \".\" $3}}'",
+    "keywords": [
+      "///",
+      "awk",
+      "cf",
+      "cloudfoundry",
+      "cloud",
+      "foundry"
+    ]
+  },
+  {
+    "title": "cf",
+    "description": "List application names. Skip the table header and print the first column.",
+    "command": "cf apps | awk 'NR>4 {print $1}'",
+    "keywords": [
+      "awk",
+      "cf",
+      "cloudfoundry",
+      "cloud",
+      "foundry"
+    ]
+  },
+  {
+    "title": "cf",
+    "description": "List application names other than one. Skip the header and remove the named app from the list.",
+    "command": "cf apps | awk 'NR>4 {print $1}' | sed \"/{{app}}/d\"",
+    "keywords": [
+      "awk",
+      "sed",
+      "cf",
+      "cloudfoundry",
+      "cloud",
+      "foundry"
+    ]
+  },
+  {
+    "title": "k3d",
+    "description": "Check the k3d prerequisites. Verify that Docker and the other required tools are available.",
+    "command": "k3d check-tools",
+    "keywords": [
+      "k3d",
+      "k3s",
+      "kubernetes",
+      "cluster"
+    ]
+  },
+  {
+    "title": "k3d",
+    "description": "Open a subshell for the current k3d cluster. Use the cluster's kubeconfig in a child shell.",
+    "command": "k3d shell",
+    "keywords": [
+      "k3d",
+      "k3s",
+      "kubernetes",
+      "cluster"
+    ]
+  },
+  {
+    "title": "k3d",
+    "description": "Create a multi-node k3s cluster. Start one server container and the requested worker containers.",
+    "command": "k3d create --name {{cluster}} --workers {{count}}",
+    "keywords": [
+      "--name",
+      "name",
+      "--workers",
+      "workers",
+      "k3d",
+      "k3s",
+      "kubernetes",
+      "cluster"
+    ]
+  },
+  {
+    "title": "k3d",
+    "description": "Stop a k3d cluster. Keep the cluster definition while stopping its containers.",
+    "command": "k3d stop --name {{cluster}}",
+    "keywords": [
+      "--name",
+      "name",
+      "k3d",
+      "k3s",
+      "kubernetes",
+      "cluster"
+    ]
+  },
+  {
+    "title": "k3d",
+    "description": "Start a stopped k3d cluster. Restart the existing cluster containers.",
+    "command": "k3d start --name {{cluster}}",
+    "keywords": [
+      "--name",
+      "name",
+      "k3d",
+      "k3s",
+      "kubernetes",
+      "cluster"
+    ]
+  },
+  {
+    "title": "k3d",
+    "description": "Print a k3d cluster's kubeconfig path. Locate the file generated for the cluster.",
+    "command": "k3d get-kubeconfig --name {{cluster}}",
+    "keywords": [
+      "--name",
+      "name",
+      "k3d",
+      "k3s",
+      "kubernetes",
+      "cluster"
+    ]
+  },
+  {
+    "title": "k3d",
+    "description": "List k3d cluster names. Drop blank lines and the table header from the cluster listing.",
+    "command": "k3d list | awk '{print $2}' | awk 'NF {print $0}' | tail -n +2",
+    "keywords": [
+      "-n",
+      "awk",
+      "tail",
+      "k3d",
+      "k3s",
+      "kubernetes",
+      "cluster"
+    ]
+  },
+  {
+    "title": "fly",
+    "description": "Delete a saved Concourse target. Remove its URL and credentials from fly.",
+    "command": "fly --target {{target}} delete-target",
+    "keywords": [
+      "--target",
+      "target",
+      "fly",
+      "concourse",
+      "pipeline",
+      "ci"
+    ]
+  },
+  {
+    "title": "fly",
+    "description": "List the teams in a Concourse target. Show the teams available to the logged-in user.",
+    "command": "fly --target {{target}} teams",
+    "keywords": [
+      "--target",
+      "target",
+      "fly",
+      "concourse",
+      "pipeline",
+      "ci"
+    ]
+  },
+  {
+    "title": "fly",
+    "description": "Show a Concourse team's configuration. Print the team record.",
+    "command": "fly --target {{target}} get-team --team-name {{team}}",
+    "keywords": [
+      "--target",
+      "target",
+      "--team-name",
+      "team-name",
+      "fly",
+      "concourse",
+      "pipeline",
+      "ci"
+    ]
+  },
+  {
+    "title": "fly",
+    "description": "Delete a Concourse team. Remove the team from the installation.",
+    "command": "fly --target {{target}} destroy-team -n {{team}}",
+    "keywords": [
+      "--target",
+      "target",
+      "-n",
+      "fly",
+      "concourse",
+      "pipeline",
+      "ci"
+    ]
+  },
+  {
+    "title": "fly",
+    "description": "Make a pipeline public. Allow unauthenticated access to the pipeline.",
+    "command": "fly --target {{target}} expose-pipeline --pipeline {{pipeline}}",
+    "keywords": [
+      "--target",
+      "target",
+      "--pipeline",
+      "pipeline",
+      "fly",
+      "concourse",
+      "ci"
+    ]
+  },
+  {
+    "title": "fly",
+    "description": "Make a pipeline private. Restore authenticated access.",
+    "command": "fly --target {{target}} hide-pipeline --pipeline {{pipeline}}",
+    "keywords": [
+      "--target",
+      "target",
+      "--pipeline",
+      "pipeline",
+      "fly",
+      "concourse",
+      "ci"
+    ]
+  },
+  {
+    "title": "fly",
+    "description": "Pause a pipeline. Stop the pipeline from scheduling new jobs.",
+    "command": "fly --target {{target}} pause-pipeline --pipeline {{pipeline}}",
+    "keywords": [
+      "--target",
+      "target",
+      "--pipeline",
+      "pipeline",
+      "fly",
+      "concourse",
+      "ci"
+    ]
+  },
+  {
+    "title": "fly",
+    "description": "Rename a pipeline. Move the pipeline configuration to a new name.",
+    "command": "fly --target {{target}} rename-pipeline --old-name {{pipeline}} --new-name {{new_pipeline}}",
+    "keywords": [
+      "--target",
+      "target",
+      "--old-name",
+      "old-name",
+      "--new-name",
+      "new-name",
+      "fly",
+      "concourse",
+      "pipeline",
+      "ci"
+    ]
+  },
+  {
+    "title": "fly",
+    "description": "Create or update a pipeline with variables. Load the variable file while applying the pipeline config.",
+    "command": "fly --target {{target}} set-pipeline --pipeline {{pipeline}} --config {{pipeline_yaml}} --load-vars-from {{pipeline_vars}}",
+    "keywords": [
+      "--target",
+      "target",
+      "--pipeline",
+      "pipeline",
+      "--config",
+      "config",
+      "--load-vars-from",
+      "load-vars-from",
+      "fly",
+      "concourse",
+      "ci"
+    ]
+  },
+  {
+    "title": "fly",
+    "description": "Validate a pipeline configuration. Check the YAML before applying it.",
+    "command": "fly validate-pipeline --config {{pipeline_yaml}}",
+    "keywords": [
+      "--config",
+      "config",
+      "fly",
+      "concourse",
+      "pipeline",
+      "target",
+      "ci"
+    ]
+  },
+  {
+    "title": "fly",
+    "description": "Validate a pipeline with variables. Check the config after substituting the variable file.",
+    "command": "fly validate-pipeline --config {{pipeline_yaml}} --load-vars-from {{pipeline_vars}}",
+    "keywords": [
+      "--config",
+      "config",
+      "--load-vars-from",
+      "load-vars-from",
+      "fly",
+      "concourse",
+      "pipeline",
+      "target",
+      "ci"
+    ]
+  },
+  {
+    "title": "fly",
+    "description": "List a pipeline's jobs. Show the job names in the selected pipeline.",
+    "command": "fly --target {{target}} jobs --pipeline {{pipeline}}",
+    "keywords": [
+      "--target",
+      "target",
+      "--pipeline",
+      "pipeline",
+      "fly",
+      "concourse",
+      "ci"
+    ]
+  },
+  {
+    "title": "fly",
+    "description": "Pause one Concourse job. Stop the job from scheduling new builds.",
+    "command": "fly --target {{target}} pause-job --job={{pipeline}}/{{job}}",
+    "keywords": [
+      "--target",
+      "target",
+      "--job=",
+      "job=",
+      "fly",
+      "concourse",
+      "pipeline",
+      "ci"
+    ]
+  },
+  {
+    "title": "fly",
+    "description": "Resume one Concourse job. Allow the job to schedule builds again.",
+    "command": "fly --target {{target}} unpause-job --job={{pipeline}}/{{job}}",
+    "keywords": [
+      "--target",
+      "target",
+      "--job=",
+      "job=",
+      "fly",
+      "concourse",
+      "pipeline",
+      "ci"
+    ]
+  },
+  {
+    "title": "fly",
+    "description": "Trigger a Concourse job. Start a build manually.",
+    "command": "fly --target {{target}} trigger-job --job={{pipeline}}/{{job}}",
+    "keywords": [
+      "--target",
+      "target",
+      "--job=",
+      "job=",
+      "fly",
+      "concourse",
+      "pipeline",
+      "ci"
+    ]
+  },
+  {
+    "title": "fly",
+    "description": "List a job's latest builds. Limit the output to the requested number of builds.",
+    "command": "fly --target {{target}} builds --job={{pipeline}}/{{job}} --count={{amount}}",
+    "keywords": [
+      "--target",
+      "target",
+      "--job=",
+      "job=",
+      "--count=",
+      "count=",
+      "fly",
+      "concourse",
+      "pipeline",
+      "ci"
+    ]
+  },
+  {
+    "title": "fly",
+    "description": "Hijack a build container. Open a shell inside a running job for debugging.",
+    "command": "fly --target {{target}} hijack --job={{pipeline}}/{{job}} --build {{build}}",
+    "keywords": [
+      "--target",
+      "target",
+      "--job=",
+      "job=",
+      "--build",
+      "build",
+      "fly",
+      "concourse",
+      "pipeline",
+      "ci"
+    ]
+  },
+  {
+    "title": "fly",
+    "description": "Watch a running build. Stream its log output.",
+    "command": "fly --target {{target}} watch --job={{pipeline}}/{{job}} --build {{build}}",
+    "keywords": [
+      "--target",
+      "target",
+      "--job=",
+      "job=",
+      "--build",
+      "build",
+      "fly",
+      "concourse",
+      "pipeline",
+      "ci"
+    ]
+  },
+  {
+    "title": "fly",
+    "description": "Abort a running build. Stop the selected build and its tasks.",
+    "command": "fly --target {{target}} abort-build --job={{pipeline}}/{{job}} --build {{build}}",
+    "keywords": [
+      "--target",
+      "target",
+      "--job=",
+      "job=",
+      "--build",
+      "build",
+      "fly",
+      "concourse",
+      "pipeline",
+      "ci"
+    ]
+  },
+  {
+    "title": "fly",
+    "description": "List recently active Concourse users. Show users active during the past two months.",
+    "command": "fly --target {{target}} active-users",
+    "keywords": [
+      "--target",
+      "target",
+      "fly",
+      "concourse",
+      "pipeline",
+      "ci"
+    ]
+  },
+  {
+    "title": "fly",
+    "description": "Show the current user's access. Print the logged-in user's permissions.",
+    "command": "fly --target {{target}} userinfo",
+    "keywords": [
+      "--target",
+      "target",
+      "fly",
+      "concourse",
+      "pipeline",
+      "ci"
+    ]
+  },
+  {
+    "title": "fly",
+    "description": "List a pipeline's resources. Show the resource names.",
+    "command": "fly --target {{target}} resources --pipeline {{pipeline}}",
+    "keywords": [
+      "--target",
+      "target",
+      "--pipeline",
+      "pipeline",
+      "fly",
+      "concourse",
+      "ci"
+    ]
+  },
+  {
+    "title": "fly",
+    "description": "Check a pipeline resource. Force a resource check.",
+    "command": "fly --target {{target}} check-resource --resource={{pipeline}}/{{resource}}",
+    "keywords": [
+      "--target",
+      "target",
+      "--resource=",
+      "resource=",
+      "fly",
+      "concourse",
+      "pipeline",
+      "ci"
+    ]
+  },
+  {
+    "title": "fly",
+    "description": "List a resource's versions. Show the versions recorded for the resource.",
+    "command": "fly --target {{target}} resource-versions --resource={{pipeline}}/{{resource}}",
+    "keywords": [
+      "--target",
+      "target",
+      "--resource=",
+      "resource=",
+      "fly",
+      "concourse",
+      "pipeline",
+      "ci"
+    ]
+  },
+  {
+    "title": "fly",
+    "description": "Pin a resource version. Keep the pipeline on the selected version.",
+    "command": "fly --target {{target}} pin-resource --resource={{pipeline}}/{{resource}} --version {{version}}",
+    "keywords": [
+      "--target",
+      "target",
+      "--resource=",
+      "resource=",
+      "--version",
+      "version",
+      "fly",
+      "concourse",
+      "pipeline",
+      "ci"
+    ]
+  },
+  {
+    "title": "fly",
+    "description": "Unpin a resource version. Allow the pipeline to use new versions again.",
+    "command": "fly --target {{target}} unpin-resource --resource={{pipeline}}/{{resource}}",
+    "keywords": [
+      "--target",
+      "target",
+      "--resource=",
+      "resource=",
+      "fly",
+      "concourse",
+      "pipeline",
+      "ci"
+    ]
   }
 ]

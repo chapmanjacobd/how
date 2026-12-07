@@ -2110,13 +2110,13 @@
   },
   {
     "title": "zoxide",
-    "description": "Enable zoxide directory jumping in fish",
+    "description": "Enable zoxide directory navigation in fish",
     "command": "zoxide init fish | source",
     "keywords": [
       "enable",
       "zoxide",
       "directory",
-      "jumping",
+      "navigation",
       "init",
       "fish"
     ]

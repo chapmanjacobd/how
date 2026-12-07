@@ -43,9 +43,9 @@
   },
   {
     "title": "zoxide",
-    "description": "Enable zoxide directory jumping in PowerShell",
+    "description": "Enable zoxide directory navigation in PowerShell",
     "command": "Invoke-Expression (& { (zoxide init powershell | Out-String) })",
-    "keywords": ["enable", "zoxide", "directory", "jumping", "init", "powershell"]
+    "keywords": ["enable", "zoxide", "directory", "navigation", "init", "powershell"]
   },
   {
     "title": "starship",

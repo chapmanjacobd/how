@@ -6224,5 +6224,1209 @@
       "awk",
       "xargs"
     ]
+  },
+  {
+    "title": "tar",
+    "description": "Hash a directory tree. Stream the tar archive to md5sum without writing it to disk.",
+    "command": "tar c {{directory}} | md5sum",
+    "keywords": [
+      "md5sum"
+    ]
+  },
+  {
+    "title": "systemctl",
+    "description": "List enabled service unit files. Show services enabled by default.",
+    "command": "systemctl list-unit-files --type=service --state=enabled",
+    "keywords": [
+      "--type=service",
+      "type=service",
+      "--state=enabled",
+      "state=enabled",
+      "systemctl",
+      "systemd",
+      "service",
+      "unit",
+      "linux"
+    ]
+  },
+  {
+    "title": "systemctl",
+    "description": "List disabled service unit files. Show the services that are installed but not enabled.",
+    "command": "systemctl list-unit-files --type=service --state=disabled",
+    "keywords": [
+      "--type=service",
+      "type=service",
+      "--state=disabled",
+      "state=disabled",
+      "systemctl",
+      "systemd",
+      "service",
+      "unit",
+      "linux"
+    ]
+  },
+  {
+    "title": "systemctl",
+    "description": "List active service names. Strip the unit suffix and table columns from the active units.",
+    "command": "systemctl list-units --type=service --state=active | awk '{print $1}' | grep .service | sed 's/\\.service$//'",
+    "keywords": [
+      "--type=service",
+      "type=service",
+      "--state=active",
+      "state=active",
+      "awk",
+      "grep",
+      "sed",
+      "systemctl",
+      "systemd",
+      "service",
+      "unit",
+      "linux"
+    ]
+  },
+  {
+    "title": "systemctl",
+    "description": "List inactive service names. Strip the unit suffix and table columns from the inactive units.",
+    "command": "systemctl list-units --type=service --state=inactive | awk '{print $1}' | grep .service | sed 's/\\.service$//'",
+    "keywords": [
+      "--type=service",
+      "type=service",
+      "--state=inactive",
+      "state=inactive",
+      "awk",
+      "grep",
+      "sed",
+      "systemctl",
+      "systemd",
+      "service",
+      "unit",
+      "linux"
+    ]
+  },
+  {
+    "title": "systemctl",
+    "description": "List every service name. Include loaded, active, and inactive units.",
+    "command": "systemctl list-units --type=service --all | awk '{print $1}' | grep .service | sed 's/\\.service$//'",
+    "keywords": [
+      "--type=service",
+      "type=service",
+      "--all",
+      "awk",
+      "grep",
+      "sed",
+      "systemctl",
+      "systemd",
+      "service",
+      "unit",
+      "linux"
+    ]
+  },
+  {
+    "title": "systemctl",
+    "description": "List enabled service names. Extract names from the unit-file table.",
+    "command": "systemctl list-unit-files --type=service --state=enabled | awk '{print $1}' | grep .service | sed 's/\\.service$//'",
+    "keywords": [
+      "--type=service",
+      "type=service",
+      "--state=enabled",
+      "state=enabled",
+      "awk",
+      "grep",
+      "sed",
+      "systemctl",
+      "systemd",
+      "service",
+      "unit",
+      "linux"
+    ]
+  },
+  {
+    "title": "systemctl",
+    "description": "List disabled service names. Extract names from the unit-file table.",
+    "command": "systemctl list-unit-files --type=service --state=disabled | awk '{print $1}' | grep .service | sed 's/\\.service$//'",
+    "keywords": [
+      "--type=service",
+      "type=service",
+      "--state=disabled",
+      "state=disabled",
+      "awk",
+      "grep",
+      "sed",
+      "systemctl",
+      "systemd",
+      "service",
+      "unit",
+      "linux"
+    ]
+  },
+  {
+    "title": "apt",
+    "description": "List all available versions of a package. Show every candidate from the configured repositories.",
+    "command": "apt list -a {{package}}",
+    "keywords": [
+      "-a",
+      "apt",
+      "debian",
+      "ubuntu",
+      "package",
+      "repository"
+    ]
+  },
+  {
+    "title": "apt",
+    "description": "Upgrade one installed package without installing it when absent. Restrict the operation to an existing package.",
+    "command": "apt install --only-upgrade {{package}}",
+    "keywords": [
+      "--only-upgrade",
+      "only-upgrade",
+      "apt",
+      "debian",
+      "ubuntu",
+      "package",
+      "repository"
+    ]
+  },
+  {
+    "title": "apt",
+    "description": "Install a specific package version. Pin the candidate selected from the available versions.",
+    "command": "apt install {{package}}={{version}}",
+    "keywords": [
+      "apt",
+      "debian",
+      "ubuntu",
+      "package",
+      "repository"
+    ]
+  },
+  {
+    "title": "apt",
+    "description": "List packages that depend on a package.",
+    "command": "apt rdepends {{package}}",
+    "keywords": [
+      "apt",
+      "debian",
+      "ubuntu",
+      "package",
+      "repository"
+    ]
+  },
+  {
+    "title": "yum",
+    "description": "List available packages. Show packages that can be installed from the enabled repositories.",
+    "command": "yum list available",
+    "keywords": [
+      "yum",
+      "rhel",
+      "centos",
+      "fedora",
+      "package",
+      "rpm"
+    ]
+  },
+  {
+    "title": "yum",
+    "description": "List installed packages. Show the local package set without searching the repositories.",
+    "command": "yum list installed",
+    "keywords": [
+      "yum",
+      "rhel",
+      "centos",
+      "fedora",
+      "package",
+      "rpm"
+    ]
+  },
+  {
+    "title": "yum",
+    "description": "Show yum transaction history. List previous installs, updates, and removals.",
+    "command": "yum history list",
+    "keywords": [
+      "yum",
+      "rhel",
+      "centos",
+      "fedora",
+      "package",
+      "rpm"
+    ]
+  },
+  {
+    "title": "yum",
+    "description": "Check for available updates. Exit with a status that indicates whether updates exist.",
+    "command": "yum check-update",
+    "keywords": [
+      "yum",
+      "rhel",
+      "centos",
+      "fedora",
+      "package",
+      "rpm"
+    ]
+  },
+  {
+    "title": "yum",
+    "description": "Update one package. Apply the available upgrade without touching the rest of the system.",
+    "command": "yum update {{package}}",
+    "keywords": [
+      "yum",
+      "rhel",
+      "centos",
+      "fedora",
+      "package",
+      "rpm"
+    ]
+  },
+  {
+    "title": "yum",
+    "description": "Downgrade a package. Install an older version from the repositories.",
+    "command": "yum downgrade {{package}}",
+    "keywords": [
+      "yum",
+      "rhel",
+      "centos",
+      "fedora",
+      "package",
+      "rpm"
+    ]
+  },
+  {
+    "title": "yum",
+    "description": "Remove unneeded dependencies. Delete packages that were installed as dependencies and are no longer required.",
+    "command": "yum autoremove",
+    "keywords": [
+      "yum",
+      "rhel",
+      "centos",
+      "fedora",
+      "package",
+      "rpm"
+    ]
+  },
+  {
+    "title": "pacman",
+    "description": "Remove packages that are no longer in any repository. Feed the foreign-package list into the recursive removal command.",
+    "command": "sudo pacman -Qmq | pacman -Rs -",
+    "keywords": [
+      "-Qmq",
+      "Qmq",
+      "-Rs",
+      "Rs",
+      "pacman",
+      "arch",
+      "archlinux",
+      "package",
+      "aur"
+    ]
+  },
+  {
+    "title": "pacman",
+    "description": "Install a package as a dependency. Do not mark it as explicitly requested.",
+    "command": "sudo pacman -S --asdeps {{package}}",
+    "keywords": [
+      "-S",
+      "--asdeps",
+      "asdeps",
+      "pacman",
+      "arch",
+      "archlinux",
+      "package",
+      "aur"
+    ]
+  },
+  {
+    "title": "pacman",
+    "description": "Download a package without installing it. Keep the package file in the cache.",
+    "command": "sudo pacman -Sw {{package}}",
+    "keywords": [
+      "-Sw",
+      "Sw",
+      "pacman",
+      "arch",
+      "archlinux",
+      "package",
+      "aur"
+    ]
+  },
+  {
+    "title": "pacman",
+    "description": "Show a package changelog. Print the changelog recorded in the local package metadata.",
+    "command": "sudo pacman -Qc {{package}}",
+    "keywords": [
+      "-Qc",
+      "Qc",
+      "pacman",
+      "arch",
+      "archlinux",
+      "package",
+      "aur"
+    ]
+  },
+  {
+    "title": "pacman",
+    "description": "List packages in all repositories. Show every package available to the package manager.",
+    "command": "sudo pacman -Sl",
+    "keywords": [
+      "-Sl",
+      "Sl",
+      "pacman",
+      "arch",
+      "archlinux",
+      "package",
+      "aur"
+    ]
+  },
+  {
+    "title": "pacman",
+    "description": "Search locally installed packages. Match names or descriptions without querying the repositories.",
+    "command": "sudo pacman -Qs {{keyword}}",
+    "keywords": [
+      "-Qs",
+      "Qs",
+      "pacman",
+      "arch",
+      "archlinux",
+      "package",
+      "aur"
+    ]
+  },
+  {
+    "title": "pacman",
+    "description": "List packages not required by another package. Show orphaned dependencies.",
+    "command": "sudo pacman -Qt",
+    "keywords": [
+      "-Qt",
+      "Qt",
+      "pacman",
+      "arch",
+      "archlinux",
+      "package",
+      "aur"
+    ]
+  },
+  {
+    "title": "pacman",
+    "description": "List packages installed as dependencies. Show the packages that were not explicitly requested.",
+    "command": "sudo pacman -Qd",
+    "keywords": [
+      "-Qd",
+      "Qd",
+      "pacman",
+      "arch",
+      "archlinux",
+      "package",
+      "aur"
+    ]
+  },
+  {
+    "title": "pacman",
+    "description": "Show package information and reverse dependencies. Print the detailed record for a repository package.",
+    "command": "sudo pacman -Sii {{package}}",
+    "keywords": [
+      "-Sii",
+      "Sii",
+      "pacman",
+      "arch",
+      "archlinux",
+      "package",
+      "aur"
+    ]
+  },
+  {
+    "title": "pacman",
+    "description": "Refresh the package databases. Download repository metadata without upgrading installed packages.",
+    "command": "sudo pacman -Sy",
+    "keywords": [
+      "-Sy",
+      "Sy",
+      "pacman",
+      "arch",
+      "archlinux",
+      "package",
+      "aur"
+    ]
+  },
+  {
+    "title": "pacman",
+    "description": "Verify installed package files. Check that the files recorded in the database still exist.",
+    "command": "sudo pacman -Qk",
+    "keywords": [
+      "-Qk",
+      "Qk",
+      "pacman",
+      "arch",
+      "archlinux",
+      "package",
+      "aur"
+    ]
+  },
+  {
+    "title": "pacman",
+    "description": "Query a package file. Inspect an uninstalled package without touching the database.",
+    "command": "sudo pacman -Qp {{package}}",
+    "keywords": [
+      "-Qp",
+      "Qp",
+      "pacman",
+      "arch",
+      "archlinux",
+      "package",
+      "aur"
+    ]
+  },
+  {
+    "title": "pacman",
+    "description": "List the contents of a package file. Print the paths inside an uninstalled package.",
+    "command": "sudo pacman -Qpl {{package}}",
+    "keywords": [
+      "-Qpl",
+      "Qpl",
+      "pacman",
+      "arch",
+      "archlinux",
+      "package",
+      "aur"
+    ]
+  },
+  {
+    "title": "makepkg",
+    "description": "Build dependencies only, then clean up. Install missing build dependencies and remove leftovers after the build.",
+    "command": "makepkg -seoc",
+    "keywords": [
+      "-seoc",
+      "seoc",
+      "pacman",
+      "arch",
+      "archlinux",
+      "package",
+      "aur"
+    ]
+  },
+  {
+    "title": "makepkg",
+    "description": "Download the sources for a PKGBUILD. Fetch the source files without building the package.",
+    "command": "makepkg -o",
+    "keywords": [
+      "-o",
+      "pacman",
+      "arch",
+      "archlinux",
+      "package",
+      "aur"
+    ]
+  },
+  {
+    "title": "pacman",
+    "description": "Show the pacman configuration. Read the enabled repositories and package options without editing the file.",
+    "command": "less /etc/pacman.conf",
+    "keywords": [
+      "/etc/pacman.conf",
+      "pacman",
+      "arch",
+      "archlinux",
+      "package",
+      "aur"
+    ]
+  },
+  {
+    "title": "pacman",
+    "description": "List the configured package mirrors. Show the mirror servers pacman uses for downloads.",
+    "command": "less /etc/pacman.d/mirrorlist",
+    "keywords": [
+      "/etc/pacman.d/mirrorlist",
+      "pacman",
+      "arch",
+      "archlinux",
+      "package",
+      "aur"
+    ]
+  },
+  {
+    "title": "pacman",
+    "description": "Show the package transaction log. Read previous installs, upgrades, and removals recorded by pacman.",
+    "command": "sudo less /var/log/pacman.log",
+    "keywords": [
+      "/var/log/pacman.log",
+      "pacman",
+      "arch",
+      "archlinux",
+      "package",
+      "aur"
+    ]
+  },
+  {
+    "title": "pacman",
+    "description": "Edit the pacman configuration. Open the repository and package-option file in the configured editor.",
+    "command": "sudo $EDITOR /etc/pacman.conf",
+    "keywords": [
+      "/etc/pacman.conf",
+      "pacman",
+      "arch",
+      "archlinux",
+      "package",
+      "aur"
+    ]
+  },
+  {
+    "title": "pacman",
+    "description": "Add a package file to the pacman cache. Place a locally built or downloaded package where pacman can reuse it.",
+    "command": "sudo cp {{package_file}} /var/cache/pacman/pkg/",
+    "keywords": [
+      "/var/cache/pacman/pkg/",
+      "pacman",
+      "arch",
+      "archlinux",
+      "package",
+      "aur"
+    ]
+  },
+  {
+    "title": "zypper",
+    "description": "Download a package without installing it. Keep the RPM in the local cache.",
+    "command": "sudo zypper install --download-only {{package}}",
+    "keywords": [
+      "--download-only",
+      "download-only",
+      "zypper",
+      "opensuse",
+      "suse",
+      "package",
+      "rpm"
+    ]
+  },
+  {
+    "title": "zypper",
+    "description": "Force-install a package version. Allow a downgrade or an otherwise refused install.",
+    "command": "sudo zypper install --force {{package}}={{version}}",
+    "keywords": [
+      "--force",
+      "force",
+      "zypper",
+      "opensuse",
+      "suse",
+      "package",
+      "rpm"
+    ]
+  },
+  {
+    "title": "zypper",
+    "description": "Install and remove packages in one transaction. Add one package and drop another with a single command.",
+    "command": "sudo zypper install {{package1}} -{{package2}}",
+    "keywords": [
+      "zypper",
+      "opensuse",
+      "suse",
+      "package",
+      "rpm"
+    ]
+  },
+  {
+    "title": "zypper",
+    "description": "Remove a package and its unneeded dependencies. Clean up the dependency chain in one step.",
+    "command": "sudo zypper remove --clean-deps {{package}}",
+    "keywords": [
+      "--clean-deps",
+      "clean-deps",
+      "zypper",
+      "opensuse",
+      "suse",
+      "package",
+      "rpm"
+    ]
+  },
+  {
+    "title": "zypper",
+    "description": "Download updates without installing them. Fetch the available package updates into the cache.",
+    "command": "sudo zypper update --download-only",
+    "keywords": [
+      "--download-only",
+      "download-only",
+      "zypper",
+      "opensuse",
+      "suse",
+      "package",
+      "rpm"
+    ]
+  },
+  {
+    "title": "zypper",
+    "description": "List available package updates. Show the candidate versions without installing them.",
+    "command": "sudo zypper list-updates",
+    "keywords": [
+      "zypper",
+      "opensuse",
+      "suse",
+      "package",
+      "rpm"
+    ]
+  },
+  {
+    "title": "zypper",
+    "description": "Update one package. Apply the available version for a single package.",
+    "command": "sudo zypper update {{package}}",
+    "keywords": [
+      "zypper",
+      "opensuse",
+      "suse",
+      "package",
+      "rpm"
+    ]
+  },
+  {
+    "title": "zypper",
+    "description": "Search the package file lists. Find packages that contain a matching file.",
+    "command": "sudo zypper search --file-list {{query}}",
+    "keywords": [
+      "--file-list",
+      "file-list",
+      "zypper",
+      "opensuse",
+      "suse",
+      "package",
+      "rpm"
+    ]
+  },
+  {
+    "title": "zypper",
+    "description": "List packages that require a capability. Show reverse dependencies in the repository.",
+    "command": "sudo zypper search --requires {{package}}",
+    "keywords": [
+      "--requires",
+      "requires",
+      "zypper",
+      "opensuse",
+      "suse",
+      "package",
+      "rpm"
+    ]
+  },
+  {
+    "title": "zypper",
+    "description": "Find the package that provides a capability. Resolve a command, library, or virtual name.",
+    "command": "sudo zypper what-provides {{query}}",
+    "keywords": [
+      "zypper",
+      "opensuse",
+      "suse",
+      "package",
+      "rpm"
+    ]
+  },
+  {
+    "title": "zypper",
+    "description": "Show package information. Print the version, repository, and description.",
+    "command": "sudo zypper info {{package}}",
+    "keywords": [
+      "zypper",
+      "opensuse",
+      "suse",
+      "package",
+      "rpm"
+    ]
+  },
+  {
+    "title": "zypper",
+    "description": "List a package's dependencies. Print the capabilities required by the package.",
+    "command": "sudo zypper info --requires {{package}}",
+    "keywords": [
+      "--requires",
+      "requires",
+      "zypper",
+      "opensuse",
+      "suse",
+      "package",
+      "rpm"
+    ]
+  },
+  {
+    "title": "zypper",
+    "description": "List what a package provides. Print the capabilities supplied by the package.",
+    "command": "sudo zypper info --provides {{package}}",
+    "keywords": [
+      "--provides",
+      "provides",
+      "zypper",
+      "opensuse",
+      "suse",
+      "package",
+      "rpm"
+    ]
+  },
+  {
+    "title": "zypper",
+    "description": "List all available packages. Print the packages known to the repositories.",
+    "command": "sudo zypper packages",
+    "keywords": [
+      "zypper",
+      "opensuse",
+      "suse",
+      "package",
+      "rpm"
+    ]
+  },
+  {
+    "title": "zypper",
+    "description": "List installed packages. Restrict the package inventory to local installs.",
+    "command": "sudo zypper packages --installed-only",
+    "keywords": [
+      "--installed-only",
+      "installed-only",
+      "zypper",
+      "opensuse",
+      "suse",
+      "package",
+      "rpm"
+    ]
+  },
+  {
+    "title": "zypper",
+    "description": "Clean the local package caches. Remove cached metadata and packages.",
+    "command": "sudo zypper clean",
+    "keywords": [
+      "zypper",
+      "opensuse",
+      "suse",
+      "package",
+      "rpm"
+    ]
+  },
+  {
+    "title": "zypper",
+    "description": "Clean both metadata and package caches. Remove all cached repository data.",
+    "command": "sudo zypper clean --all",
+    "keywords": [
+      "--all",
+      "zypper",
+      "opensuse",
+      "suse",
+      "package",
+      "rpm"
+    ]
+  },
+  {
+    "title": "zypper",
+    "description": "Start an interactive zypper shell. Enter several package-manager commands in one session.",
+    "command": "sudo zypper shell",
+    "keywords": [
+      "zypper",
+      "opensuse",
+      "suse",
+      "package",
+      "rpm"
+    ]
+  },
+  {
+    "title": "eopkg",
+    "description": "Add a package repository. Register a repository name with its index URI.",
+    "command": "eopkg ar {{repo}} {{indexuri}}",
+    "keywords": [
+      "eopkg",
+      "solus",
+      "package"
+    ]
+  },
+  {
+    "title": "eopkg",
+    "description": "Remove a package repository. Unregister a repository from the package manager.",
+    "command": "eopkg rr {{repo}}",
+    "keywords": [
+      "eopkg",
+      "solus",
+      "package"
+    ]
+  },
+  {
+    "title": "eopkg",
+    "description": "Enable a package repository. Make a disabled repository active again.",
+    "command": "eopkg er {{repo}}",
+    "keywords": [
+      "eopkg",
+      "solus",
+      "package"
+    ]
+  },
+  {
+    "title": "eopkg",
+    "description": "Disable a package repository. Stop using a repository without removing it.",
+    "command": "eopkg dr {{repo}}",
+    "keywords": [
+      "eopkg",
+      "solus",
+      "package"
+    ]
+  },
+  {
+    "title": "eopkg",
+    "description": "Update a repository index. Refresh the package list for one repository.",
+    "command": "eopkg ur {{repo}}",
+    "keywords": [
+      "eopkg",
+      "solus",
+      "package"
+    ]
+  },
+  {
+    "title": "eopkg",
+    "description": "Update all repository indexes. Refresh the package lists for every configured repository.",
+    "command": "eopkg ur",
+    "keywords": [
+      "eopkg",
+      "solus",
+      "package"
+    ]
+  },
+  {
+    "title": "eopkg",
+    "description": "Install packages. Add one or more packages from the configured repositories.",
+    "command": "eopkg it {{package}}",
+    "keywords": [
+      "eopkg",
+      "solus",
+      "package"
+    ]
+  },
+  {
+    "title": "eopkg",
+    "description": "Remove packages. Delete one or more installed packages.",
+    "command": "eopkg rm {{package}}",
+    "keywords": [
+      "eopkg",
+      "solus",
+      "package"
+    ]
+  },
+  {
+    "title": "eopkg",
+    "description": "Force-remove packages. Delete packages even when dependency checks complain.",
+    "command": "eopkg rmf {{package}}",
+    "keywords": [
+      "eopkg",
+      "solus",
+      "package"
+    ]
+  },
+  {
+    "title": "eopkg",
+    "description": "Remove orphaned packages. Delete dependencies that are no longer needed.",
+    "command": "eopkg rmo",
+    "keywords": [
+      "eopkg",
+      "solus",
+      "package"
+    ]
+  },
+  {
+    "title": "eopkg",
+    "description": "Upgrade all installed packages. Apply every available repository update.",
+    "command": "eopkg up",
+    "keywords": [
+      "eopkg",
+      "solus",
+      "package"
+    ]
+  },
+  {
+    "title": "eopkg",
+    "description": "Update one installed package. Apply the repository candidate for a single package.",
+    "command": "eopkg up {{package}}",
+    "keywords": [
+      "eopkg",
+      "solus",
+      "package"
+    ]
+  },
+  {
+    "title": "eopkg",
+    "description": "Fetch a package. Download a package into the local cache without installing it.",
+    "command": "eopkg fc {{package}}",
+    "keywords": [
+      "eopkg",
+      "solus",
+      "package"
+    ]
+  },
+  {
+    "title": "eopkg",
+    "description": "Configure pending packages. Finish the configuration step for packages that need it.",
+    "command": "eopkg cp",
+    "keywords": [
+      "eopkg",
+      "solus",
+      "package"
+    ]
+  },
+  {
+    "title": "eopkg",
+    "description": "Delete cached packages. Clear the local package cache.",
+    "command": "eopkg dc",
+    "keywords": [
+      "eopkg",
+      "solus",
+      "package"
+    ]
+  },
+  {
+    "title": "eopkg",
+    "description": "Clean stale locks. Remove leftover package-manager lock files.",
+    "command": "eopkg clean",
+    "keywords": [
+      "eopkg",
+      "solus",
+      "package"
+    ]
+  },
+  {
+    "title": "eopkg",
+    "description": "Rebuild the package databases. Regenerate the local eopkg metadata.",
+    "command": "eopkg rdb",
+    "keywords": [
+      "eopkg",
+      "solus",
+      "package"
+    ]
+  },
+  {
+    "title": "eopkg",
+    "description": "Verify installed packages. Check the package database and installed files.",
+    "command": "eopkg check",
+    "keywords": [
+      "eopkg",
+      "solus",
+      "package"
+    ]
+  },
+  {
+    "title": "eopkg",
+    "description": "Show eopkg transaction history. List previous installs, removals, and upgrades.",
+    "command": "eopkg hs",
+    "keywords": [
+      "eopkg",
+      "solus",
+      "package"
+    ]
+  },
+  {
+    "title": "eopkg",
+    "description": "Show package owner and release information. Print the package build metadata.",
+    "command": "eopkg bl",
+    "keywords": [
+      "eopkg",
+      "solus",
+      "package"
+    ]
+  },
+  {
+    "title": "eopkg",
+    "description": "Show package information. Print the description, version, and dependencies.",
+    "command": "eopkg info {{package}}",
+    "keywords": [
+      "eopkg",
+      "solus",
+      "package"
+    ]
+  },
+  {
+    "title": "eopkg",
+    "description": "List installed packages. Print the local package inventory.",
+    "command": "eopkg li",
+    "keywords": [
+      "eopkg",
+      "solus",
+      "package"
+    ]
+  },
+  {
+    "title": "eopkg",
+    "description": "List available packages. Print the packages in all repositories.",
+    "command": "eopkg la",
+    "keywords": [
+      "eopkg",
+      "solus",
+      "package"
+    ]
+  },
+  {
+    "title": "eopkg",
+    "description": "List available packages in one repository. Restrict the package inventory to a named repository.",
+    "command": "eopkg la {{repo}}",
+    "keywords": [
+      "eopkg",
+      "solus",
+      "package"
+    ]
+  },
+  {
+    "title": "eopkg",
+    "description": "List the newest packages. Show recently added repository packages.",
+    "command": "eopkg ln",
+    "keywords": [
+      "eopkg",
+      "solus",
+      "package"
+    ]
+  },
+  {
+    "title": "eopkg",
+    "description": "List the newest packages in one repository. Show recently added packages in a named repository.",
+    "command": "eopkg ln {{repo}}",
+    "keywords": [
+      "eopkg",
+      "solus",
+      "package"
+    ]
+  },
+  {
+    "title": "eopkg",
+    "description": "List available components. Show the component groups used by the repository.",
+    "command": "eopkg lc",
+    "keywords": [
+      "eopkg",
+      "solus",
+      "package"
+    ]
+  },
+  {
+    "title": "eopkg",
+    "description": "List pending packages. Show packages waiting to be configured or processed.",
+    "command": "eopkg lp",
+    "keywords": [
+      "eopkg",
+      "solus",
+      "package"
+    ]
+  },
+  {
+    "title": "eopkg",
+    "description": "List repositories. Print the configured package sources.",
+    "command": "eopkg lr",
+    "keywords": [
+      "eopkg",
+      "solus",
+      "package"
+    ]
+  },
+  {
+    "title": "eopkg",
+    "description": "List available sources. Print the package source records.",
+    "command": "eopkg ls",
+    "keywords": [
+      "eopkg",
+      "solus",
+      "package"
+    ]
+  },
+  {
+    "title": "eopkg",
+    "description": "List packages that can be upgraded. Show the installed packages with newer candidates.",
+    "command": "eopkg lu",
+    "keywords": [
+      "eopkg",
+      "solus",
+      "package"
+    ]
+  },
+  {
+    "title": "eopkg",
+    "description": "Search the repositories for a package. Match names and descriptions in the configured package sources.",
+    "command": "eopkg sr {{query}}",
+    "keywords": [
+      "eopkg",
+      "solus",
+      "package"
+    ]
+  },
+  {
+    "title": "eopkg",
+    "description": "Find the installed package that owns a file. Resolve one or more paths to their packages.",
+    "command": "eopkg sf {{path}}",
+    "keywords": [
+      "eopkg",
+      "solus",
+      "package"
+    ]
+  },
+  {
+    "title": "eopkg",
+    "description": "Index package files in a directory. Build the metadata for a local repository.",
+    "command": "eopkg ix {{directory}}",
+    "keywords": [
+      "eopkg",
+      "solus",
+      "package"
+    ]
+  },
+  {
+    "title": "eopkg",
+    "description": "Build and install a source package from a repository. Compile the source package and install the result.",
+    "command": "eopkg em {{package}}",
+    "keywords": [
+      "eopkg",
+      "solus",
+      "package"
+    ]
+  },
+  {
+    "title": "eopkg",
+    "description": "Create a delta package. Generate a smaller update from two package versions.",
+    "command": "eopkg dt",
+    "keywords": [
+      "eopkg",
+      "solus",
+      "package"
+    ]
+  },
+  {
+    "title": "eopkg",
+    "description": "Build an eopkg package. Create a package from the current build description.",
+    "command": "eopkg bi",
+    "keywords": [
+      "eopkg",
+      "solus",
+      "package"
+    ]
+  },
+  {
+    "title": "flatpak",
+    "description": "Stop a running Flatpak application. Terminate the application by its ID.",
+    "command": "flatpak kill {{app}}",
+    "keywords": [
+      "flatpak",
+      "linux",
+      "application"
+    ]
+  },
+  {
+    "title": "flatpak",
+    "description": "List installed Flatpak application IDs. Extract the application column from the tab-separated table.",
+    "command": "flatpak list --app | awk -F '\\t' '{print $2}'",
+    "keywords": [
+      "--app",
+      "app",
+      "-F",
+      "awk",
+      "flatpak",
+      "linux",
+      "application"
+    ]
+  },
+  {
+    "title": "flatpak",
+    "description": "List remote names. Print the first column of the configured Flatpak remotes.",
+    "command": "flatpak remote-list | awk '{print $1}'",
+    "keywords": [
+      "awk",
+      "flatpak",
+      "linux",
+      "application"
+    ]
+  },
+  {
+    "title": "flatpak",
+    "description": "List running Flatpak application IDs. Extract the application column from the process table.",
+    "command": "flatpak ps | awk '{print $3}'",
+    "keywords": [
+      "awk",
+      "flatpak",
+      "linux",
+      "application"
+    ]
   }
 ]

@@ -1315,13 +1315,13 @@
   },
   {
     "title": "zoxide",
-    "description": "Enable zoxide directory jumping in zsh",
+    "description": "Enable zoxide directory navigation in zsh",
     "command": "eval \"$(zoxide init zsh)\"",
     "keywords": [
       "enable",
       "zoxide",
       "directory",
-      "jumping",
+      "navigation",
       "init",
       "zsh"
     ]

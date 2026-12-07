@@ -885,5 +885,17 @@
       "date",
       "posix"
     ]
+  },
+  {
+    "title": "ssh-agent",
+    "description": "Start an SSH agent and add the default keys. Load the agent variables into the shell and then add identities.",
+    "command": "eval \"$(ssh-agent -s)\"; ssh-add",
+    "keywords": [
+      "-s",
+      "ssh",
+      "agent",
+      "key",
+      "identity"
+    ]
   }
 ]

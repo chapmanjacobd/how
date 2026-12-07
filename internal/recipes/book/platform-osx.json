@@ -4193,5 +4193,219 @@
       "webcam",
       "device"
     ]
+  },
+  {
+    "title": "cp",
+    "description": "Copy on macOS without preserving extended attributes. Remove quarantine and resource-fork metadata from the copy.",
+    "command": "cp -RX {{source}} {{destination}}",
+    "keywords": [
+      "-RX",
+      "RX",
+      "macos",
+      "mac",
+      "finder",
+      "osx"
+    ]
+  },
+  {
+    "title": "xattr",
+    "description": "Clear extended attributes recursively. Remove macOS metadata such as quarantine flags from a tree.",
+    "command": "xattr -rc {{path}}",
+    "keywords": [
+      "-rc",
+      "rc",
+      "macos",
+      "mac",
+      "finder",
+      "osx"
+    ]
+  },
+  {
+    "title": "defaults",
+    "description": "Show desktop icons in Finder. Write the preference and restart Finder.",
+    "command": "defaults write com.apple.finder CreateDesktop -bool true; killall Finder",
+    "keywords": [
+      "-bool",
+      "bool",
+      "macos",
+      "mac",
+      "finder",
+      "osx"
+    ]
+  },
+  {
+    "title": "defaults",
+    "description": "Hide desktop icons in Finder. Write the preference and restart Finder.",
+    "command": "defaults write com.apple.finder CreateDesktop -bool false; killall Finder",
+    "keywords": [
+      "-bool",
+      "bool",
+      "macos",
+      "mac",
+      "finder",
+      "osx"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "List macOS disk devices. Find raw and partition device nodes under /dev.",
+    "command": "find /dev -maxdepth 1 -name 'disk*s*'",
+    "keywords": [
+      "-maxdepth",
+      "maxdepth",
+      "-name",
+      "name",
+      "/dev",
+      "macos",
+      "mac",
+      "finder",
+      "osx"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "List mounted volumes. Enumerate the directories under /Volumes without including the parent.",
+    "command": "find /Volumes ! -path /Volumes -maxdepth 1 -type d -name '*'",
+    "keywords": [
+      "-path",
+      "path",
+      "-maxdepth",
+      "maxdepth",
+      "-type",
+      "type",
+      "-name",
+      "name",
+      "/Volumes",
+      "macos",
+      "mac",
+      "finder",
+      "osx"
+    ]
+  },
+  {
+    "title": "brew",
+    "description": "Edit a formula. Open the formula's source in the configured editor.",
+    "command": "brew edit {{formula}}",
+    "keywords": [
+      "brew",
+      "homebrew",
+      "formula",
+      "macos"
+    ]
+  },
+  {
+    "title": "brew",
+    "description": "List registered Homebrew service names. Skip the table header and print one name per line.",
+    "command": "brew services list | awk '{if (NR>1){printf \"%s\\n\", $1}}'",
+    "keywords": [
+      "awk",
+      "brew",
+      "homebrew",
+      "formula",
+      "macos"
+    ]
+  },
+  {
+    "title": "brew",
+    "description": "Run a service once without registering it at login. Start the formula under brew services for this session only.",
+    "command": "brew services run {{service}}",
+    "keywords": [
+      "brew",
+      "homebrew",
+      "formula",
+      "macos"
+    ]
+  },
+  {
+    "title": "brew",
+    "description": "Link a keg-only formula. Add its files to the Homebrew prefix even when the formula is normally unlinked.",
+    "command": "brew link --force {{formula}}",
+    "keywords": [
+      "--force",
+      "force",
+      "brew",
+      "homebrew",
+      "formula",
+      "macos"
+    ]
+  },
+  {
+    "title": "brew",
+    "description": "Link a formula and replace conflicting files. Delete files that already exist in the Homebrew prefix while linking.",
+    "command": "brew link --overwrite {{formula}}",
+    "keywords": [
+      "--overwrite",
+      "overwrite",
+      "brew",
+      "homebrew",
+      "formula",
+      "macos"
+    ]
+  },
+  {
+    "title": "brew",
+    "description": "Start a Homebrew service as root. Register the formula at login for the system-wide service manager.",
+    "command": "sudo brew services start {{service}}",
+    "keywords": [
+      "brew",
+      "homebrew",
+      "formula",
+      "macos"
+    ]
+  },
+  {
+    "title": "brew",
+    "description": "List Homebrew services as root. Show the system-wide service state.",
+    "command": "sudo brew services list",
+    "keywords": [
+      "brew",
+      "homebrew",
+      "formula",
+      "macos"
+    ]
+  },
+  {
+    "title": "brew",
+    "description": "Run a Homebrew service as root without registering it at login. Start the system-wide service for this session only.",
+    "command": "sudo brew services run {{service}}",
+    "keywords": [
+      "brew",
+      "homebrew",
+      "formula",
+      "macos"
+    ]
+  },
+  {
+    "title": "brew",
+    "description": "Stop a Homebrew service as root. Unregister the system-wide service and stop it.",
+    "command": "sudo brew services stop {{service}}",
+    "keywords": [
+      "brew",
+      "homebrew",
+      "formula",
+      "macos"
+    ]
+  },
+  {
+    "title": "brew",
+    "description": "Restart a Homebrew service as root. Reload the system-wide service and keep it registered.",
+    "command": "sudo brew services restart {{service}}",
+    "keywords": [
+      "brew",
+      "homebrew",
+      "formula",
+      "macos"
+    ]
+  },
+  {
+    "title": "brew",
+    "description": "Remove unused root-owned Homebrew services. Clean up service registrations that no longer have a formula.",
+    "command": "sudo brew services cleanup",
+    "keywords": [
+      "brew",
+      "homebrew",
+      "formula",
+      "macos"
+    ]
   }
 ]

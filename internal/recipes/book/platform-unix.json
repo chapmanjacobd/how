@@ -10219,5 +10219,220 @@
       "format",
       "owner"
     ]
+  },
+  {
+    "title": "ps",
+    "description": "List every process. Show all processes without a controlling terminal filter.",
+    "command": "ps -A",
+    "keywords": [
+      "-A"
+    ]
+  },
+  {
+    "title": "ps",
+    "description": "Find matching processes without the grep process itself. Combine the full process listing with two filters.",
+    "command": "ps -ef | grep {{pattern}} | grep -v grep",
+    "keywords": [
+      "-ef",
+      "ef",
+      "-v",
+      "grep"
+    ]
+  },
+  {
+    "title": "ln",
+    "description": "Replace a symlink without dereferencing it. Force a new link and treat the destination as a directory only when it exists.",
+    "command": "ln -sfn {{source}} {{destination}}",
+    "keywords": [
+      "replace",
+      "symlink",
+      "link",
+      "force",
+      "destination",
+      "directory",
+      "without",
+      "dereferencing"
+    ]
+  },
+  {
+    "title": "tail",
+    "description": "Follow a log from the next line. Skip the existing contents and wait for new output.",
+    "command": "tail -n 0 -f {{path}}",
+    "keywords": [
+      "-n",
+      "-f"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Encrypt a file with a password. Write an AES-256-CBC ciphertext and prompt for the passphrase.",
+    "command": "openssl enc -aes-256-cbc -e -in {{path}} -out {{path}}.enc",
+    "keywords": [
+      "-aes-256-cbc",
+      "aes-256-cbc",
+      "-e",
+      "-in",
+      "-out",
+      "out"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Decrypt a password-protected file. Reverse the AES-256-CBC encryption.",
+    "command": "openssl enc -aes-256-cbc -d -in {{path}}.enc -out {{path}}",
+    "keywords": [
+      "-aes-256-cbc",
+      "aes-256-cbc",
+      "-d",
+      "-in",
+      "-out",
+      "out"
+    ]
+  },
+  {
+    "title": "ssh",
+    "description": "List SSH host aliases. Extract the names from the Host lines in the SSH client configuration.",
+    "command": "cat ~/.ssh/config | grep -i 'host ' | sed 's/^[ \\t]*//g' | awk '{print $2}'",
+    "keywords": [
+      "-i",
+      "grep",
+      "sed",
+      "awk"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Bundle a certificate and private key as PKCS#12. Create a .p12 file from a PEM key and certificate.",
+    "command": "openssl pkcs12 -export -out {{keystore}}.p12 -inkey {{key}} -in {{cert}} -certfile {{cert}}",
+    "keywords": [
+      "-export",
+      "export",
+      "-out",
+      "out",
+      "-inkey",
+      "inkey",
+      "-in",
+      "-certfile",
+      "certfile",
+      "openssl",
+      "certificate",
+      "pki",
+      "tls"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Extract only the certificate from PKCS#12. Leave the private key out and write an unencrypted PEM certificate.",
+    "command": "openssl pkcs12 -in {{keystore}}.p12 -nodes -nokeys -out {{cert}}.pem",
+    "keywords": [
+      "-in",
+      "-nodes",
+      "nodes",
+      "-nokeys",
+      "nokeys",
+      "-out",
+      "out",
+      "openssl",
+      "certificate",
+      "pki",
+      "tls"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Inspect a PKCS#12 file. Print its certificates, key, and metadata.",
+    "command": "openssl pkcs12 -info -in {{keystore}}.p12",
+    "keywords": [
+      "-info",
+      "info",
+      "-in",
+      "openssl",
+      "certificate",
+      "pki",
+      "tls"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Verify and inspect a certificate signing request. Check the signature and print the request fields.",
+    "command": "openssl req -text -noout -verify -in {{csr}}",
+    "keywords": [
+      "-text",
+      "text",
+      "-noout",
+      "noout",
+      "-verify",
+      "verify",
+      "-in",
+      "openssl",
+      "certificate",
+      "pki",
+      "tls"
+    ]
+  },
+  {
+    "title": "gpg",
+    "description": "Encrypt a file for one recipient. Write the ciphertext to a named output file.",
+    "command": "gpg --output {{file}}.gpg --encrypt --recipient {{recipient}} {{file}}",
+    "keywords": [
+      "--output",
+      "output",
+      "--encrypt",
+      "encrypt",
+      "--recipient",
+      "recipient",
+      "gpg",
+      "gnupg",
+      "signature"
+    ]
+  },
+  {
+    "title": "gpg",
+    "description": "Create a signed copy of a file. Sign the document and write the signed message to a named output file.",
+    "command": "gpg --output {{file}}.sig --sign {{file}}",
+    "keywords": [
+      "--output",
+      "output",
+      "--sign",
+      "sign",
+      "gpg",
+      "gnupg",
+      "encrypt",
+      "signature"
+    ]
+  },
+  {
+    "title": "lsof",
+    "description": "Kill the process listening on a port. Extract the PID from lsof and send it a signal.",
+    "command": "lsof -i :{{port}} | awk '{l=$2} END {print l}' | xargs kill",
+    "keywords": [
+      "-i",
+      "awk",
+      "xargs",
+      "network",
+      "tcp",
+      "port"
+    ]
+  },
+  {
+    "title": "netstat",
+    "description": "Count remote addresses connected to a port. Show the most frequent peers from the TCP table.",
+    "command": "netstat -tn 2>/dev/null | grep :{{port}} | awk '{print $5}' | cut -d: -f1 | sort | uniq -c | sort -nr | head",
+    "keywords": [
+      "-tn",
+      "tn",
+      "-d",
+      "-f1",
+      "f1",
+      "-c",
+      "-nr",
+      "nr",
+      "grep",
+      "awk",
+      "cut",
+      "sort",
+      "uniq",
+      "head"
+    ]
   }
 ]
