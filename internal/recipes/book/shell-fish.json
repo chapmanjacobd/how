@@ -2245,5 +2245,59 @@
       "map",
       "fish"
     ]
+  },
+  {
+    "title": "fish",
+    "description": "Select non-contiguous fish list elements.",
+    "command": "echo $foo[1 3]",
+    "keywords": []
+  },
+  {
+    "title": "fish",
+    "description": "Dereference the variable name stored in a fish variable.",
+    "command": "echo $$foo",
+    "keywords": []
+  },
+  {
+    "title": "fish",
+    "description": "Show how a fish *PATH variable splits on colons when unquoted.",
+    "command": "set -x BLA_PATH a:b:c:d",
+    "keywords": []
+  },
+  {
+    "title": "abbr",
+    "description": "Define a fish abbreviation that expands only in command position.",
+    "command": "abbr {{name}} --position command {{expansion}}",
+    "keywords": []
+  },
+  {
+    "title": "fish",
+    "description": "Write to a fish file only if it does not already exist.",
+    "command": "echo foo >? {{file}}",
+    "keywords": []
+  },
+  {
+    "title": "fish",
+    "description": "Pipe both stdout and stderr into the next fish command.",
+    "command": "{{command}} &| grep {{pattern}}",
+    "keywords": []
+  },
+  {
+    "title": "argparse",
+    "description": "Parse fish options and flags with argparse.",
+    "command": "argparse h/help color= u/user= f/file=+ -- $argv",
+    "keywords": []
+  },
+  {
+    "title": "complete",
+    "description": "Add a fixed-value fish completion that takes an argument and does not fall back to file completion.",
+    "command": "complete -c {{command}} -x -l {{option}} -a \"{{values}}\"",
+    "keywords": []
+  },
+  {
+    "title": "math",
+    "description": "Print a decimal number in hexadecimal with fish's math.",
+    "command": "math -b hex 4096",
+    "keywords": []
   }
 ]

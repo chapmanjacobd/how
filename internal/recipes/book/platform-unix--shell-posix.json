@@ -305,5 +305,23 @@
       "uuidgen",
       "find"
     ]
+  },
+  {
+    "title": "bash",
+    "description": "Feed a heredoc through a filter and into a file in one pipeline.",
+    "command": "cat <<EOF | grep -v '^#' > {{file}}",
+    "keywords": []
+  },
+  {
+    "title": "bash",
+    "description": "Strip leading tabs from a heredoc body so the script can stay indented.",
+    "command": "cat <<-EOF",
+    "keywords": []
+  },
+  {
+    "title": "bash",
+    "description": "Parse short options with the getopts builtin.",
+    "command": "while getopts \"{{opts}}\" {{variable}}; do case ${{variable}} in ... esac; done",
+    "keywords": []
   }
 ]

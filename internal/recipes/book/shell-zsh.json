@@ -1610,5 +1610,35 @@
       "net",
       "module"
     ]
+  },
+  {
+    "title": "zsh",
+    "description": "Split a string on a delimiter into a zsh array.",
+    "command": "bar=(${(s:-:)foo})",
+    "keywords": []
+  },
+  {
+    "title": "zsh",
+    "description": "Declare an associative array in zsh.",
+    "command": "typeset -A {{array}}",
+    "keywords": []
+  },
+  {
+    "title": "zsh",
+    "description": "Tie an array to a string with a separator in zsh.",
+    "command": "typeset -T {{VEC}} {{vec}} '|'",
+    "keywords": []
+  },
+  {
+    "title": "zsh",
+    "description": "Declare a zsh array that drops duplicate elements automatically.",
+    "command": "typeset -U {{array}}=({{values}})",
+    "keywords": []
+  },
+  {
+    "title": "zsh",
+    "description": "Parse zsh options into an associative array.",
+    "command": "zparseopts -D -E -A opts f=flag o: -long:",
+    "keywords": []
   }
 ]

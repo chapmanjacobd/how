@@ -378,5 +378,11 @@
       "print",
       "x11"
     ]
+  },
+  {
+    "title": "ffmpeg",
+    "description": "Capture a screen region on X11 to a web-compatible MP4.",
+    "command": "ffmpeg -framerate 25 -f x11grab -video_size {{width}}x{{height}} -i :0.0+{{x}},{{y}} -pix_fmt yuv420p {{output}}.mp4",
+    "keywords": []
   }
 ]

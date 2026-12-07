@@ -13244,5 +13244,443 @@
       "network",
       "terminal"
     ]
+  },
+  {
+    "title": "awk",
+    "description": "Print every second line.",
+    "command": "awk 'NR%2 == 0 { print $0 }' {{file}}",
+    "keywords": []
+  },
+  {
+    "title": "awk",
+    "description": "Skip comment lines and print the first whitespace-separated column.",
+    "command": "awk '!/^#/ { print $1 }' {{file}}",
+    "keywords": []
+  },
+  {
+    "title": "awk",
+    "description": "Print an inclusive range between two patterns.",
+    "command": "awk '/{{start}}/,/{{end}}/ { print }' {{file}}",
+    "keywords": []
+  },
+  {
+    "title": "awk",
+    "description": "Split fields on any of several delimiter characters instead of one literal separator.",
+    "command": "awk -F'[,;:]' '{ print $1, $4 }' {{file}}",
+    "keywords": []
+  },
+  {
+    "title": "sed",
+    "description": "Delete every line that does not match a pattern, leaving only the matches.",
+    "command": "sed '/{{pattern}}/!d' {{file}}",
+    "keywords": []
+  },
+  {
+    "title": "sed",
+    "description": "Insert text before a numbered line.",
+    "command": "sed '{{line}}i{{text}}' {{file}}",
+    "keywords": []
+  },
+  {
+    "title": "sed",
+    "description": "Insert a line after a numbered line.",
+    "command": "sed '{{line}}a{{text}}' {{file}}",
+    "keywords": []
+  },
+  {
+    "title": "sed",
+    "description": "Replace a numbered line with new text.",
+    "command": "sed '{{line}}c{{text}}' {{file}}",
+    "keywords": []
+  },
+  {
+    "title": "sed",
+    "description": "Insert text before the first line that matches a pattern.",
+    "command": "sed '/{{pattern}}/i{{text}}' {{file}}",
+    "keywords": []
+  },
+  {
+    "title": "sed",
+    "description": "Apply several substitution scripts in one pass.",
+    "command": "sed -e 's/{{old}}/{{new}}/' -e 's/{{new}}/{{final}}/' {{file}}",
+    "keywords": []
+  },
+  {
+    "title": "cut",
+    "description": "Remove the last n whitespace-separated fields when the field count is unknown.",
+    "command": "rev {{file}} | cut -d ' ' -f {{n}}- | rev",
+    "keywords": []
+  },
+  {
+    "title": "awk",
+    "description": "Print an exclusive range that omits the two boundary records.",
+    "command": "awk '/{{start}}/,/{{end}}/ { if (!($1 ~ \"{{start}}\") && !($1 ~ \"{{end}}\")) { print } }' {{file}}",
+    "keywords": []
+  },
+  {
+    "title": "awk",
+    "description": "Show the last two columns in reverse order using arithmetic on NF.",
+    "command": "awk '{ print $NF $(NF-1) }' {{file}}",
+    "keywords": []
+  },
+  {
+    "title": "awk",
+    "description": "Sum values per key and print the average at END.",
+    "command": "awk '{ vals[$1] += $2; cnts[$1] += 1 } END { for (v in vals) printf \"%s %d\\n\", v, vals[v] / cnts[v] }' {{file}}",
+    "keywords": []
+  },
+  {
+    "title": "lsof",
+    "description": "List one user's TCP connections.",
+    "command": "lsof -a -u {{user}} -i TCP",
+    "keywords": []
+  },
+  {
+    "title": "lsof",
+    "description": "List one user's connections to a specific port.",
+    "command": "lsof -a -u {{user}} -i :{{port}}",
+    "keywords": []
+  },
+  {
+    "title": "lsof",
+    "description": "Show the file flags (read, write, append, create, truncate) of a process's open files.",
+    "command": "lsof +fg -p {{pid}}",
+    "keywords": []
+  },
+  {
+    "title": "lsof",
+    "description": "Show established IPv4 TCP connections.",
+    "command": "lsof -i 4TCP -s TCP:ESTABLISHED",
+    "keywords": []
+  },
+  {
+    "title": "ulimit",
+    "description": "Allow core dumps at the soft resource limit.",
+    "command": "ulimit -Sc unlimited",
+    "keywords": []
+  },
+  {
+    "title": "wireshark",
+    "description": "Capture on a remote host and stream the pcap into a local Wireshark.",
+    "command": "ssh {{host}} tcpdump -i any -w - | sudo wireshark -k -i -",
+    "keywords": []
+  },
+  {
+    "title": "gpg",
+    "description": "Upload a key to a keyserver.",
+    "command": "gpg --keyserver {{keyserver}} --send-keys {{key_id}}",
+    "keywords": []
+  },
+  {
+    "title": "gpg",
+    "description": "Export an armored private key to a named file.",
+    "command": "gpg --export-secret-key --armor --output {{private_key}} {{key_id}}",
+    "keywords": []
+  },
+  {
+    "title": "gpg",
+    "description": "Create an armored detached signature with a chosen signing key.",
+    "command": "gpg --detach-sign --armor -u {{key_id}} {{file}}",
+    "keywords": []
+  },
+  {
+    "title": "gpg",
+    "description": "Verify a detached signature against the original file.",
+    "command": "gpg --verify {{signature}} {{file}}",
+    "keywords": []
+  },
+  {
+    "title": "gpg",
+    "description": "Import a public or private key from a file.",
+    "command": "gpg --import {{file}}",
+    "keywords": []
+  },
+  {
+    "title": "gpg",
+    "description": "Create an inline signed file with a chosen signing key.",
+    "command": "gpg --sign -u {{key_id}} {{file}}",
+    "keywords": []
+  },
+  {
+    "title": "gpg",
+    "description": "Decrypt a file to a named output file instead of stdout.",
+    "command": "gpg -o {{file}} --decrypt {{file}}.gpg",
+    "keywords": []
+  },
+  {
+    "title": "gpg",
+    "description": "List the long key IDs contained in a key file.",
+    "command": "gpg --keyid-format 0xlong {{file}}",
+    "keywords": []
+  },
+  {
+    "title": "tracy-capture",
+    "description": "Record a Tracy trace to a file, overwriting an existing file.",
+    "command": "tracy-capture -o {{file}} -f",
+    "keywords": []
+  },
+  {
+    "title": "tracy-profiler",
+    "description": "Open a Tracy capture or connect to a client on a port.",
+    "command": "tracy-profiler {{file}} -p {{port}}",
+    "keywords": []
+  },
+  {
+    "title": "tmux",
+    "description": "Print session names only, one per line.",
+    "command": "tmux list-sessions -F '#S'",
+    "keywords": []
+  },
+  {
+    "title": "tmux",
+    "description": "Print window indexes for a session.",
+    "command": "tmux list-windows -F '#I' -t {{session}}",
+    "keywords": []
+  },
+  {
+    "title": "tmux",
+    "description": "Print pane indexes for a window.",
+    "command": "tmux list-panes -F '#P' -t {{session}}:{{window}}",
+    "keywords": []
+  },
+  {
+    "title": "tmux",
+    "description": "Type a command into a pane and press Enter.",
+    "command": "tmux send -t {{target}} \"{{command}}\" C-m",
+    "keywords": []
+  },
+  {
+    "title": "tmux",
+    "description": "Run a shell command in the background and display its output in a pane.",
+    "command": "tmux run -t {{pane}} {{command}}",
+    "keywords": []
+  },
+  {
+    "title": "tmux",
+    "description": "Send input to every pane in the window.",
+    "command": "tmux setw synchronize-panes on",
+    "keywords": []
+  },
+  {
+    "title": "tmux",
+    "description": "Show the global tmux environment.",
+    "command": "tmux showenv -g",
+    "keywords": []
+  },
+  {
+    "title": "tmux",
+    "description": "Set a global tmux environment variable.",
+    "command": "tmux setenv -g {{variable}} {{value}}",
+    "keywords": []
+  },
+  {
+    "title": "tmux",
+    "description": "List available tmux commands.",
+    "command": "tmux lscm",
+    "keywords": []
+  },
+  {
+    "title": "tmux",
+    "description": "Show global tmux options.",
+    "command": "tmux show -g",
+    "keywords": []
+  },
+  {
+    "title": "tmux",
+    "description": "Show a message in the tmux status line.",
+    "command": "tmux display \"{{message}}\"",
+    "keywords": []
+  },
+  {
+    "title": "screen",
+    "description": "Enable session logging to a named file.",
+    "command": "screen -L -Logfile {{file}}",
+    "keywords": []
+  },
+  {
+    "title": "emacs",
+    "description": "Start a named Emacs server in the background.",
+    "command": "emacs --daemon={{name}}",
+    "keywords": []
+  },
+  {
+    "title": "emacsclient",
+    "description": "Open a file in a new frame from a named Emacs server.",
+    "command": "emacsclient -s {{name}} -c {{file}}",
+    "keywords": []
+  },
+  {
+    "title": "ls",
+    "description": "List the sockets of all running Emacs servers for the current user.",
+    "command": "ls /run/user/$(id -u)/emacs",
+    "keywords": []
+  },
+  {
+    "title": "vim",
+    "description": "Diff two filtered streams without creating temporary files.",
+    "command": "vim -d <(grep {{pattern}} {{file1}}) <(grep {{pattern}} {{file2}})",
+    "keywords": []
+  },
+  {
+    "title": "nix",
+    "description": "Print the effective Nix configuration.",
+    "command": "nix config show",
+    "keywords": []
+  },
+  {
+    "title": "nix",
+    "description": "Show the profile's generation history.",
+    "command": "nix profile history",
+    "keywords": []
+  },
+  {
+    "title": "nix",
+    "description": "Roll the profile back to a specific generation.",
+    "command": "nix profile rollback --to {{generation}}",
+    "keywords": []
+  },
+  {
+    "title": "nix-store",
+    "description": "List store paths that are still reachable from a garbage-collection root.",
+    "command": "nix-store --gc --print-live",
+    "keywords": []
+  },
+  {
+    "title": "nix",
+    "description": "Create a new flake from a template.",
+    "command": "nix flake new -t {{template}} {{name}}",
+    "keywords": []
+  },
+  {
+    "title": "nix",
+    "description": "Show a flake's store path, inputs, and description.",
+    "command": "nix flake metadata {{flake}}",
+    "keywords": []
+  },
+  {
+    "title": "nix",
+    "description": "Show an installable's derivation in JSON.",
+    "command": "nix derivation show {{installable}}",
+    "keywords": []
+  },
+  {
+    "title": "nix",
+    "description": "Enter a development shell with a clean environment except for three kept variables.",
+    "command": "nix develop -i -k USER -k HOME -k DISPLAY",
+    "keywords": []
+  },
+  {
+    "title": "nix",
+    "description": "Run a configure-and-build command inside a development shell.",
+    "command": "nix develop --command bash -c \"mkdir build && cd build && cmake .. && make\"",
+    "keywords": []
+  },
+  {
+    "title": "nix",
+    "description": "Show the build log of an installable.",
+    "command": "nix log {{installable}}",
+    "keywords": []
+  },
+  {
+    "title": "nix",
+    "description": "List the flakes in the global registry.",
+    "command": "nix registry list",
+    "keywords": []
+  },
+  {
+    "title": "pdfseparate",
+    "description": "Extract a page range into one PDF per page.",
+    "command": "pdfseparate -f {{first}} -l {{last}} {{input}} {{output}}%d.pdf",
+    "keywords": []
+  },
+  {
+    "title": "gnuplot",
+    "description": "Run a gnuplot script and keep the plot window open after exit.",
+    "command": "gnuplot -p -c {{script}}",
+    "keywords": []
+  },
+  {
+    "title": "tshark",
+    "description": "List every field name that can be used in a display filter.",
+    "command": "tshark -G fields",
+    "keywords": []
+  },
+  {
+    "title": "tshark",
+    "description": "Capture filtered TCP traffic to a pcap file.",
+    "command": "tshark -i {{interface}} -f 'tcp and port {{port}}' -w {{file}}",
+    "keywords": []
+  },
+  {
+    "title": "tshark",
+    "description": "Apply a display filter while reading a capture.",
+    "command": "tshark -r {{file}} -Y '{{display_filter}}'",
+    "keywords": []
+  },
+  {
+    "title": "restic",
+    "description": "Create a repository on a remote host over SFTP.",
+    "command": "restic -r sftp:{{user}}@{{host}}:{{path}} init",
+    "keywords": []
+  },
+  {
+    "title": "restic",
+    "description": "Interactively restore a file pattern from the latest snapshot.",
+    "command": "restic -r {{repo}} restore -i {{pattern}} --target {{destination}} latest",
+    "keywords": []
+  },
+  {
+    "title": "restic",
+    "description": "Mount snapshots as a FUSE filesystem.",
+    "command": "restic -r {{repo}} mount {{mountpoint}}",
+    "keywords": []
+  },
+  {
+    "title": "restic",
+    "description": "Mount only one host's snapshots.",
+    "command": "restic -r {{repo}} mount --host {{host}} {{mountpoint}}",
+    "keywords": []
+  },
+  {
+    "title": "restic",
+    "description": "Mount only snapshots that contain a given absolute path.",
+    "command": "restic -r {{repo}} mount --path {{absolute_path}} {{mountpoint}}",
+    "keywords": []
+  },
+  {
+    "title": "restic",
+    "description": "Check the repository for errors.",
+    "command": "restic -r {{repo}} check",
+    "keywords": []
+  },
+  {
+    "title": "restic",
+    "description": "Remove unreferenced data from the repository.",
+    "command": "restic -r {{repo}} prune",
+    "keywords": []
+  },
+  {
+    "title": "rasm2",
+    "description": "List the architectures radare2's assembler supports.",
+    "command": "rasm2 -L",
+    "keywords": []
+  },
+  {
+    "title": "rasm2",
+    "description": "Assemble one instruction to hex.",
+    "command": "rasm2 -a x86 '{{assembly}}'",
+    "keywords": []
+  },
+  {
+    "title": "rasm2",
+    "description": "Disassemble hex bytes as one x86 instruction.",
+    "command": "rasm2 -a x86 -d '{{hex_bytes}}'",
+    "keywords": []
+  },
+  {
+    "title": "r2",
+    "description": "Open an executable mapped at a chosen base address.",
+    "command": "r2 -B {{base_address}} {{executable}}",
+    "keywords": []
   }
 ]

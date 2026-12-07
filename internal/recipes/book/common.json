@@ -18275,7 +18275,7 @@
   },
   {
     "title": "uv",
-    "description": "Upgrade a lockfile with a release cooldown. Ignore package releases younger than sixty hours",
+    "description": "Upgrade all packages in a lockfile with a release cooldown. Ignore package releases younger than sixty hours",
     "command": "uv lock --upgrade --exclude-newer '60 hours'",
     "keywords": [
       "uv",
@@ -27839,5 +27839,245 @@
       "table",
       "filesystem"
     ]
+  },
+  {
+    "title": "git",
+    "description": "Show a remote's branches and tracking mapping without contacting the remote.",
+    "command": "git remote show -n {{remote}}",
+    "keywords": []
+  },
+  {
+    "title": "git",
+    "description": "Stop the current branch from tracking a remote branch.",
+    "command": "git branch --unset-upstream",
+    "keywords": []
+  },
+  {
+    "title": "git",
+    "description": "Remove ignored files while excluding a pattern from deletion.",
+    "command": "git clean -X -e {{pattern}}",
+    "keywords": []
+  },
+  {
+    "title": "git",
+    "description": "Trace the history of a line range in one file.",
+    "command": "git log -L{{start}},{{end}}:{{file}}",
+    "keywords": []
+  },
+  {
+    "title": "git",
+    "description": "Trace the history of a function in one file.",
+    "command": "git log -L:{{function}}:{{file}}",
+    "keywords": []
+  },
+  {
+    "title": "git",
+    "description": "Show a whole-file diff by setting the context to the file's line count.",
+    "command": "git diff -U$(wc -l <{{file}}) {{file}}",
+    "keywords": []
+  },
+  {
+    "title": "git",
+    "description": "Test whether a patch applies cleanly without changing anything.",
+    "command": "git apply --check {{patch}}",
+    "keywords": []
+  },
+  {
+    "title": "git",
+    "description": "Apply a patch with a three-way merge when it does not apply cleanly.",
+    "command": "git apply -3 {{patch}}",
+    "keywords": []
+  },
+  {
+    "title": "git",
+    "description": "Turn every commit since the root into a numbered patch series.",
+    "command": "git format-patch -N $(git rev-list --max-parents=0 HEAD)",
+    "keywords": []
+  },
+  {
+    "title": "gcc",
+    "description": "Preprocess a file and list only its #define statements.",
+    "command": "gcc -E -dM {{file}}",
+    "keywords": []
+  },
+  {
+    "title": "gcc",
+    "description": "List target options with their values as configured for the current CPU.",
+    "command": "gcc -march=native -Q --help=target",
+    "keywords": []
+  },
+  {
+    "title": "gcc",
+    "description": "List available warnings with short descriptions.",
+    "command": "gcc --help=warnings",
+    "keywords": []
+  },
+  {
+    "title": "gcc",
+    "description": "List available optimization flags with short descriptions.",
+    "command": "gcc --help=optimizers",
+    "keywords": []
+  },
+  {
+    "title": "gcc",
+    "description": "Dry-run the compiler driver and print the exact compile and link commands.",
+    "command": "gcc -### {{source}} -o {{output}}",
+    "keywords": []
+  },
+  {
+    "title": "gcc",
+    "description": "Print every file the linker touches.",
+    "command": "gcc -Wl,--trace {{source}} -o {{output}}",
+    "keywords": []
+  },
+  {
+    "title": "gcc",
+    "description": "Build with the address sanitizer for out-of-bounds and use-after-free detection.",
+    "command": "gcc -fsanitize=address {{source}} -o {{output}}",
+    "keywords": []
+  },
+  {
+    "title": "gcc",
+    "description": "Build with the leak sanitizer.",
+    "command": "gcc -fsanitize=leak {{source}} -o {{output}}",
+    "keywords": []
+  },
+  {
+    "title": "gcc",
+    "description": "Build with the undefined-behavior sanitizer.",
+    "command": "gcc -fsanitize=undefined {{source}} -o {{output}}",
+    "keywords": []
+  },
+  {
+    "title": "gcc",
+    "description": "Build with the thread sanitizer for data races.",
+    "command": "gcc -fsanitize=thread {{source}} -o {{output}}",
+    "keywords": []
+  },
+  {
+    "title": "gcc",
+    "description": "Compile source from stdin and write Intel-syntax assembly to stdout.",
+    "command": "echo \"{{source}}\" | gcc -O2 -S -masm=intel -o /dev/stdout -xc -",
+    "keywords": []
+  },
+  {
+    "title": "gcc",
+    "description": "Build a position-independent shared library.",
+    "command": "gcc -shared -fPIC -o {{library}} {{source}}",
+    "keywords": []
+  },
+  {
+    "title": "gcc",
+    "description": "Build a shared library with an ELF symbol-version script.",
+    "command": "gcc -shared -fPIC -o {{library}} {{source}} -Wl,--version-script={{script}}",
+    "keywords": []
+  },
+  {
+    "title": "gcc",
+    "description": "Link with two linker-script fragments at once.",
+    "command": "gcc -o {{output}} {{source}} -T {{script1}} -T {{script2}}",
+    "keywords": []
+  },
+  {
+    "title": "ld",
+    "description": "Link objects with an explicit linker script.",
+    "command": "ld -T {{script}} -o {{output}} {{objects}}",
+    "keywords": []
+  },
+  {
+    "title": "ld",
+    "description": "Dump the linker's default script.",
+    "command": "ld --verbose",
+    "keywords": []
+  },
+  {
+    "title": "ld",
+    "description": "Search a group of static archives repeatedly until no new undefined references remain.",
+    "command": "ld --start-group {{archives}} --end-group",
+    "keywords": []
+  },
+  {
+    "title": "make",
+    "description": "Print every rule and variable, including built-in and implicit definitions.",
+    "command": "make -p",
+    "keywords": []
+  },
+  {
+    "title": "make",
+    "description": "Print the Make database without built-in rules.",
+    "command": "make -R -p",
+    "keywords": []
+  },
+  {
+    "title": "cmake",
+    "description": "Configure a project out of tree with the Ninja generator.",
+    "command": "cmake -B build -S . -G Ninja",
+    "keywords": []
+  },
+  {
+    "title": "clang",
+    "description": "Build an instrumented binary for LLVM profile-guided optimization.",
+    "command": "clang -o {{output}} {{source}} -O3 -fprofile-instr-generate",
+    "keywords": []
+  },
+  {
+    "title": "llvm-profdata",
+    "description": "Merge raw LLVM profiles into one profile database.",
+    "command": "llvm-profdata merge -o {{profile}} {{directory}}/*.profraw",
+    "keywords": []
+  },
+  {
+    "title": "clang",
+    "description": "Rebuild with an LLVM profile database.",
+    "command": "clang -o {{output}} {{source}} -O3 -fprofile-use={{profile}}",
+    "keywords": []
+  },
+  {
+    "title": "gcc",
+    "description": "Build an instrumented binary for GCC profile-guided optimization.",
+    "command": "gcc -o {{output}} {{source}} -O3 -fprofile-generate",
+    "keywords": []
+  },
+  {
+    "title": "gcc",
+    "description": "Rebuild with the .gcda profile data collected by the instrumented run.",
+    "command": "gcc -o {{output}} {{source}} -O3 -fprofile-use",
+    "keywords": []
+  },
+  {
+    "title": "python3",
+    "description": "Run a unittest module directly from the command line.",
+    "command": "python3 -m unittest -v {{test}}",
+    "keywords": []
+  },
+  {
+    "title": "python3",
+    "description": "Run only the unittest cases whose names match a pattern.",
+    "command": "python3 -m unittest -k {{pattern}} -v {{test}}",
+    "keywords": []
+  },
+  {
+    "title": "python",
+    "description": "Run the examples embedded in a module's docstrings.",
+    "command": "python -m doctest -v {{file}}",
+    "keywords": []
+  },
+  {
+    "title": "python",
+    "description": "Micro-benchmark a Python statement.",
+    "command": "python -m timeit '{{statement}}'",
+    "keywords": []
+  },
+  {
+    "title": "ctags",
+    "description": "Generate an Emacs TAGS file recursively.",
+    "command": "ctags -R -e .",
+    "keywords": []
+  },
+  {
+    "title": "ffmpeg",
+    "description": "Turn a numbered image sequence into a GIF at a fixed frame rate.",
+    "command": "ffmpeg -framerate 25 -i img%02d.png {{output}}.gif",
+    "keywords": []
   }
 ]

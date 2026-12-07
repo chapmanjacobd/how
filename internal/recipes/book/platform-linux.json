@@ -9318,5 +9318,935 @@
       "tui",
       "root"
     ]
+  },
+  {
+    "title": "sed",
+    "description": "Edit the target of a symlink in place instead of replacing the symlink with a regular file.",
+    "command": "sed -i --follow-symlinks '1i{{text}}' {{symlink}}",
+    "keywords": []
+  },
+  {
+    "title": "cut",
+    "description": "Remove a character range and keep everything else.",
+    "command": "cut --complement -c {{range}} {{file}}",
+    "keywords": []
+  },
+  {
+    "title": "sort",
+    "description": "Show which part of each line the sort key selects.",
+    "command": "sort --debug -k2,2 {{file}}",
+    "keywords": []
+  },
+  {
+    "title": "awk",
+    "description": "Capture two fields from a status file and print one formatted summary line.",
+    "command": "awk '/^VmRSS/ { rss = $2/1024 } /^Name/ { name = $2 } END { printf \"%16s %6d MB\\n\", name, rss }' /proc/{{pid}}/status",
+    "keywords": []
+  },
+  {
+    "title": "awk",
+    "description": "Run a shell command from inside awk and capture its first output line.",
+    "command": "awk '/^Pid/ { \"ps --no-header -o user \" $2 | getline user; print user }' /proc/{{pid}}/status",
+    "keywords": []
+  },
+  {
+    "title": "ps",
+    "description": "Print only thread IDs for one process.",
+    "command": "ps -o tid --no-header -T -p {{pid}}",
+    "keywords": []
+  },
+  {
+    "title": "ps",
+    "description": "Print signal masks and handlers for a process.",
+    "command": "ps -o pid,user,sig,sigcatch,sigignore,sigmask,comm -p {{pid}}",
+    "keywords": []
+  },
+  {
+    "title": "ps",
+    "description": "Print the same signal information with signal names instead of bitmasks.",
+    "command": "ps --signames -o pid,user,sig,sigcatch,sigignore,sigmask,comm -p {{pid}}",
+    "keywords": []
+  },
+  {
+    "title": "watch",
+    "description": "Refresh a custom process table for one command name every second.",
+    "command": "watch -n1 ps -o pid,pcpu,pmem,rss,vsz,state,user,comm -C {{name}}",
+    "keywords": []
+  },
+  {
+    "title": "taskset",
+    "description": "Pin all tasks of a new command to a CPU list.",
+    "command": "taskset -ac {{cpu-list}} {{command}}",
+    "keywords": []
+  },
+  {
+    "title": "taskset",
+    "description": "Pin all tasks of an already running process.",
+    "command": "taskset -ac {{cpu-list}} -p {{pid}}",
+    "keywords": []
+  },
+  {
+    "title": "systemctl",
+    "description": "List failed units in the current user's service manager.",
+    "command": "systemctl --user --failed",
+    "keywords": []
+  },
+  {
+    "title": "coredumpctl",
+    "description": "Open the debugger on a saved core dump selected by process ID.",
+    "command": "coredumpctl debug {{pid}}",
+    "keywords": []
+  },
+  {
+    "title": "mount",
+    "description": "Mount a size-limited in-memory filesystem whose root is owned by a regular user.",
+    "command": "mount -t tmpfs -o size=1G,uid=1000,gid=1000,mode=0755 none {{directory}}",
+    "keywords": []
+  },
+  {
+    "title": "mount",
+    "description": "Bind-mount a tree recursively, including its nested mount points.",
+    "command": "mount --rbind {{source}} {{destination}}",
+    "keywords": []
+  },
+  {
+    "title": "dd",
+    "description": "Write an ISO to a block device with synchronous writes and progress output.",
+    "command": "dd bs=4M if={{iso}} of={{device}} oflag=sync status=progress",
+    "keywords": []
+  },
+  {
+    "title": "printf",
+    "description": "Patch bytes at a byte position without truncating the rest of the file.",
+    "command": "printf '{{data}}' | dd of={{file}} bs=1 seek={{offset}} conv=notrunc",
+    "keywords": []
+  },
+  {
+    "title": "echo",
+    "description": "Persist a swap file across reboots.",
+    "command": "echo \"/swapfile none swap sw 0 0\" | sudo tee -a /etc/fstab",
+    "keywords": []
+  },
+  {
+    "title": "setfacl",
+    "description": "Grant a group read and execute access through a POSIX ACL.",
+    "command": "setfacl -m \"g:{{group}}:rx\" {{path}}",
+    "keywords": []
+  },
+  {
+    "title": "setfacl",
+    "description": "Set the ACL entry for others.",
+    "command": "setfacl -m \"o:rx\" {{path}}",
+    "keywords": []
+  },
+  {
+    "title": "setfacl",
+    "description": "Lower the ACL mask, which caps the effective rights of named users and groups.",
+    "command": "setfacl -m \"m:rx\" {{path}}",
+    "keywords": []
+  },
+  {
+    "title": "cryptsetup",
+    "description": "Add another passphrase or key file to a LUKS volume.",
+    "command": "cryptsetup luksAddKey {{device}}",
+    "keywords": []
+  },
+  {
+    "title": "cryptsetup",
+    "description": "Remove an existing passphrase or key file from a LUKS volume.",
+    "command": "cryptsetup luksRemoveKey {{device}}",
+    "keywords": []
+  },
+  {
+    "title": "od",
+    "description": "Inspect the raw three-byte mouse event stream.",
+    "command": "sudo cat /dev/input/mice | od -tx1 -w3 -v",
+    "keywords": []
+  },
+  {
+    "title": "od",
+    "description": "Inspect the raw 24-byte input events from one evdev device.",
+    "command": "sudo cat /dev/input/event{{n}} | od -tx1 -w24 -v",
+    "keywords": []
+  },
+  {
+    "title": "cat",
+    "description": "Map /dev/input/event* nodes to their device names and handlers.",
+    "command": "cat /proc/bus/input/devices",
+    "keywords": []
+  },
+  {
+    "title": "ss",
+    "description": "Show IPv4 sockets whose destination port matches.",
+    "command": "ss -4 'dport {{port}}'",
+    "keywords": []
+  },
+  {
+    "title": "ss",
+    "description": "Combine a port inequality and an address match with or.",
+    "command": "ss -4 'dport != {{port}} or dst {{address}}'",
+    "keywords": []
+  },
+  {
+    "title": "firewall-cmd",
+    "description": "Open a service in the runtime firewalld configuration.",
+    "command": "firewall-cmd --add-service {{service}}",
+    "keywords": []
+  },
+  {
+    "title": "firewall-cmd",
+    "description": "Open one TCP port at runtime.",
+    "command": "firewall-cmd --add-port {{port}}/tcp",
+    "keywords": []
+  },
+  {
+    "title": "nft",
+    "description": "Delete every table, chain, and rule in the current nftables ruleset.",
+    "command": "nft flush ruleset",
+    "keywords": []
+  },
+  {
+    "title": "nft",
+    "description": "Load a complete ruleset from a file.",
+    "command": "nft -f {{ruleset}}",
+    "keywords": []
+  },
+  {
+    "title": "nft",
+    "description": "Print nftables packet-evaluation traces for rules marked with meta nftrace set 1.",
+    "command": "nft monitor trace",
+    "keywords": []
+  },
+  {
+    "title": "ip",
+    "description": "Run a command in a named network namespace.",
+    "command": "ip netns exec {{namespace}} {{command}}",
+    "keywords": []
+  },
+  {
+    "title": "ip",
+    "description": "Create a named network namespace.",
+    "command": "ip netns add {{namespace}}",
+    "keywords": []
+  },
+  {
+    "title": "ip",
+    "description": "Move a network interface into a namespace.",
+    "command": "ip link set dev {{interface}} netns {{namespace}}",
+    "keywords": []
+  },
+  {
+    "title": "ip",
+    "description": "Configure an address inside a namespace without entering it first.",
+    "command": "ip -n {{namespace}} addr add {{address}}/{{prefix}} dev {{interface}}",
+    "keywords": []
+  },
+  {
+    "title": "ip",
+    "description": "Kill every process attached to a namespace.",
+    "command": "ip netns pids {{namespace}} | xargs kill",
+    "keywords": []
+  },
+  {
+    "title": "ip",
+    "description": "Delete a named network namespace.",
+    "command": "ip netns del {{namespace}}",
+    "keywords": []
+  },
+  {
+    "title": "lpadmin",
+    "description": "Add a network printer with the driverless IPP Everywhere model.",
+    "command": "lpadmin -p {{printer}} -m everywhere -v {{device_uri}}",
+    "keywords": []
+  },
+  {
+    "title": "lpoptions",
+    "description": "Set a printer option for one queue, such as Duplex=DuplexNoTumble.",
+    "command": "lpoptions -p {{printer}} -o '{{option}}={{value}}'",
+    "keywords": []
+  },
+  {
+    "title": "lpstat",
+    "description": "List printers plus whether each accepts jobs.",
+    "command": "lpstat -a",
+    "keywords": []
+  },
+  {
+    "title": "lp",
+    "description": "Print selected pages, multiple copies, two pages per sheet, and duplex long edge in one job.",
+    "command": "lp -d {{printer}} -n {{copies}} -P {{pages}} -o media=a4 -o number-up=2 -o sides=two-sided-long-edge {{file}}",
+    "keywords": []
+  },
+  {
+    "title": "bash",
+    "description": "Lock a file descriptor with flock and wait for an exclusive lock.",
+    "command": "exec 100>{{lockfile}}; flock -w 3600 -x 100",
+    "keywords": []
+  },
+  {
+    "title": "xxd",
+    "description": "Render a binary as a C array.",
+    "command": "xxd -i {{file}}",
+    "keywords": []
+  },
+  {
+    "title": "xxd",
+    "description": "Edit a binary as hex text and convert it back.",
+    "command": "xxd {{file}} > {{file}}.hex; xxd -r {{file}}.hex > {{file}}",
+    "keywords": []
+  },
+  {
+    "title": "objdump",
+    "description": "Disassemble only the .plt section.",
+    "command": "objdump -j .plt -d {{elf}}",
+    "keywords": []
+  },
+  {
+    "title": "objdump",
+    "description": "Disassemble a raw binary with no ELF headers.",
+    "command": "objdump -D -b binary -m i386:x86-64 {{binary}}",
+    "keywords": []
+  },
+  {
+    "title": "objdump",
+    "description": "Disassemble one demangled function.",
+    "command": "objdump -C --disassemble={{function}} {{elf}}",
+    "keywords": []
+  },
+  {
+    "title": "readelf",
+    "description": "Demangle a wide dynamic symbol table in one pipeline.",
+    "command": "readelf -W --dyn-syms {{elf}} | c++filt",
+    "keywords": []
+  },
+  {
+    "title": "readelf",
+    "description": "Print relocation sections.",
+    "command": "readelf -W -r {{elf}}",
+    "keywords": []
+  },
+  {
+    "title": "readelf",
+    "description": "Print symbol version definitions and requirements alongside the dynamic symbols.",
+    "command": "readelf -W --version-info --dyn-syms {{elf}}",
+    "keywords": []
+  },
+  {
+    "title": "objcopy",
+    "description": "Extract one section into a raw binary.",
+    "command": "objcopy -O binary --only-section .text {{elf}} {{binary}}",
+    "keywords": []
+  },
+  {
+    "title": "c++filt",
+    "description": "Demangle a symbol and turn encoded type names back into readable types.",
+    "command": "c++filt -t {{symbol}}",
+    "keywords": []
+  },
+  {
+    "title": "ld.so",
+    "description": "Load a shared library before the program's normal dependencies.",
+    "command": "LD_PRELOAD=./{{library}} {{binary}}",
+    "keywords": []
+  },
+  {
+    "title": "ld.so",
+    "description": "Print the dynamic linker's library search path and load order.",
+    "command": "LD_DEBUG=libs {{binary}}",
+    "keywords": []
+  },
+  {
+    "title": "ld.so",
+    "description": "Trace symbol lookup and the definition each symbol binds to.",
+    "command": "LD_DEBUG=symbols,bindings {{binary}}",
+    "keywords": []
+  },
+  {
+    "title": "mtrace",
+    "description": "Interpret a malloc trace written by a binary preloaded with libmtrace.",
+    "command": "mtrace {{binary}} $MALLOC_TRACE",
+    "keywords": []
+  },
+  {
+    "title": "glibc",
+    "description": "Make glibc print a diagnostic and abort when it detects heap corruption.",
+    "command": "MALLOC_CHECK_=3 {{program}}",
+    "keywords": []
+  },
+  {
+    "title": "gdb",
+    "description": "Collect thread 1's backtrace from a running process in batch mode.",
+    "command": "gdb --batch -ex 'thread 1' -ex 'bt' -p {{pid}}",
+    "keywords": []
+  },
+  {
+    "title": "gdb",
+    "description": "Run a gdb command script against a running process and exit.",
+    "command": "gdb --batch -x {{script}} -p {{pid}}",
+    "keywords": []
+  },
+  {
+    "title": "gdb",
+    "description": "Connect gdb to a remote gdbserver.",
+    "command": "gdb -ex 'target remote localhost:{{port}}'",
+    "keywords": []
+  },
+  {
+    "title": "gdbserver",
+    "description": "Serve a program for remote debugging.",
+    "command": "gdbserver localhost:{{port}} {{program}}",
+    "keywords": []
+  },
+  {
+    "title": "gdbserver",
+    "description": "Run the debuggee through an environment wrapper before serving it.",
+    "command": "gdbserver --wrapper env FOO=123 BAR=321 -- :{{port}} {{program}}",
+    "keywords": []
+  },
+  {
+    "title": "gdb",
+    "description": "Connect gdb to Valgrind's built-in gdbserver.",
+    "command": "gdb -q -ex 'target remote | vgdb' {{program}}",
+    "keywords": []
+  },
+  {
+    "title": "gdb",
+    "description": "Attach to the newest process of a given name owned by one user.",
+    "command": "gdb -p \"$(pgrep -n -u {{user}} {{process}})\"",
+    "keywords": []
+  },
+  {
+    "title": "time",
+    "description": "Print the full resource-usage report for a command.",
+    "command": "/usr/bin/time -v {{command}}",
+    "keywords": []
+  },
+  {
+    "title": "strace",
+    "description": "Trace open and socket calls in a running process and its children.",
+    "command": "strace -f -e trace=open,socket -p {{pid}}",
+    "keywords": []
+  },
+  {
+    "title": "strace",
+    "description": "Follow threads until execve, then detach.",
+    "command": "strace -f -b execve -p {{pid}}",
+    "keywords": []
+  },
+  {
+    "title": "strace",
+    "description": "Trace only signals delivered to a running process.",
+    "command": "strace -e signal -e 'trace=!all' -p {{pid}}",
+    "keywords": []
+  },
+  {
+    "title": "strace",
+    "description": "Show successful perf_event_open calls without abbreviating arguments.",
+    "command": "strace -v -z -e trace=perf_event_open {{command}}",
+    "keywords": []
+  },
+  {
+    "title": "ltrace",
+    "description": "Log and demangle calls into libstdc++.",
+    "command": "ltrace -l '*libstdc++*' -C -o {{log}} {{program}}",
+    "keywords": []
+  },
+  {
+    "title": "ltrace",
+    "description": "Trace symbols from libraries loaded with dlopen.",
+    "command": "ltrace -x '@{{library}}'",
+    "keywords": []
+  },
+  {
+    "title": "valgrind",
+    "description": "Run a full leak check with origin tracking and a separate log file.",
+    "command": "valgrind --leak-check=full --show-error-list=yes --track-origins=yes --log-file={{log}} {{program}}",
+    "keywords": []
+  },
+  {
+    "title": "valgrind",
+    "description": "Generate suppression records for the errors that occur.",
+    "command": "valgrind --gen-suppressions=yes {{program}}",
+    "keywords": []
+  },
+  {
+    "title": "valgrind",
+    "description": "Stop in gdb before the first Valgrind error.",
+    "command": "valgrind --vgdb=yes --vgdb-error=0 {{program}}",
+    "keywords": []
+  },
+  {
+    "title": "valgrind",
+    "description": "Collect a callgrind instruction trace.",
+    "command": "valgrind --tool=callgrind -- {{program}}",
+    "keywords": []
+  },
+  {
+    "title": "callgrind_annotate",
+    "description": "Show only selected callgrind event counters.",
+    "command": "callgrind_annotate --show=Ir,Dr,Dw {{file}}",
+    "keywords": []
+  },
+  {
+    "title": "callgrind_control",
+    "description": "Print the current backtrace of a running callgrind process.",
+    "command": "callgrind_control -b",
+    "keywords": []
+  },
+  {
+    "title": "callgrind_control",
+    "description": "Dump the current callgrind collection to a named file.",
+    "command": "callgrind_control --dump={{file}}",
+    "keywords": []
+  },
+  {
+    "title": "perf",
+    "description": "List the hardware and software events the kernel exposes.",
+    "command": "perf list",
+    "keywords": []
+  },
+  {
+    "title": "perf",
+    "description": "Count selected events for a running process.",
+    "command": "perf stat -e {{events}} -p {{pid}}",
+    "keywords": []
+  },
+  {
+    "title": "perf",
+    "description": "Print event counts periodically while a command runs.",
+    "command": "perf stat -I {{interval}} -e {{event}} {{command}}",
+    "keywords": []
+  },
+  {
+    "title": "perf",
+    "description": "Sample one process at a chosen frequency without kernel threads.",
+    "command": "perf top -p {{pid}} -F {{hz}} -K",
+    "keywords": []
+  },
+  {
+    "title": "perf",
+    "description": "Record a running process with DWARF call graphs.",
+    "command": "perf record -F {{hz}} --call-graph dwarf -p {{pid}}",
+    "keywords": []
+  },
+  {
+    "title": "perf",
+    "description": "Record CPU cycles with frame-pointer call graphs.",
+    "command": "perf record -g -e cpu-cycles -p {{pid}}",
+    "keywords": []
+  },
+  {
+    "title": "perf",
+    "description": "Turn a perf recording into an SVG flame graph.",
+    "command": "perf script | FlameGraph/stackcollapse-perf.pl | FlameGraph/flamegraph.pl > {{output}}",
+    "keywords": []
+  },
+  {
+    "title": "perf",
+    "description": "Print caller-based call chains instead of the interactive TUI.",
+    "command": "perf report --stdio -g graph,caller",
+    "keywords": []
+  },
+  {
+    "title": "perf",
+    "description": "Count cycles and instructions in user space only.",
+    "command": "perf stat --all-user -e cycles,instructions -- {{command}}",
+    "keywords": []
+  },
+  {
+    "title": "perf",
+    "description": "Count a raw performance event by its umask and event code.",
+    "command": "perf stat -e r1024 -- {{command}}",
+    "keywords": []
+  },
+  {
+    "title": "operf",
+    "description": "Profile a running process with OProfile and capture call graphs.",
+    "command": "operf -g -p {{pid}}",
+    "keywords": []
+  },
+  {
+    "title": "opreport",
+    "description": "Show time spent per symbol in an OProfile capture.",
+    "command": "opreport -l {{file}}",
+    "keywords": []
+  },
+  {
+    "title": "ophelp",
+    "description": "List the hardware and software events OProfile supports.",
+    "command": "ophelp",
+    "keywords": []
+  },
+  {
+    "title": "vtune",
+    "description": "Run a command under Intel VTune's hotspot analysis.",
+    "command": "vtune -collect hotspots -- {{command}}",
+    "keywords": []
+  },
+  {
+    "title": "vtune",
+    "description": "Attach hotspot collection to a running process.",
+    "command": "vtune -collect hotspots -target-pid {{pid}}",
+    "keywords": []
+  },
+  {
+    "title": "vtune-gui",
+    "description": "Open a VTune result directory in the GUI.",
+    "command": "vtune-gui {{directory}}",
+    "keywords": []
+  },
+  {
+    "title": "screen",
+    "description": "Open a serial console with explicit baud, data-bit, stop-bit, and parity settings.",
+    "command": "screen /dev/ttyUSB0 1500000,cs8,-cstopb,-parenb",
+    "keywords": []
+  },
+  {
+    "title": "stty",
+    "description": "Print every terminal setting for a serial device.",
+    "command": "stty -F /dev/ttyUSB0 -a",
+    "keywords": []
+  },
+  {
+    "title": "pacman",
+    "description": "Refresh the package database without upgrading.",
+    "command": "pacman -Sy",
+    "keywords": []
+  },
+  {
+    "title": "pacman",
+    "description": "Upgrade installed packages without refreshing the database first.",
+    "command": "pacman -Su",
+    "keywords": []
+  },
+  {
+    "title": "pacman",
+    "description": "Sort explicitly installed, non-dependency packages by installed size.",
+    "command": "pacman -Qetq | xargs pacman -Qi | awk '/Name/ { name=$3 } /Installed Size/ { printf \"%8.2f%s %s\\n\", $4, $5, name }' | sort -h",
+    "keywords": []
+  },
+  {
+    "title": "pacman",
+    "description": "Install into an alternate root while keeping the host package database.",
+    "command": "pacman --root {{directory}} --dbpath /var/lib/pacman -S {{package}}",
+    "keywords": []
+  },
+  {
+    "title": "qrencode",
+    "description": "Render a scannable WPA2 Wi-Fi QR code in the terminal.",
+    "command": "qrencode -t ansiutf8 'WIFI:S:{{ssid}};T:WPA2;P:{{password}};;'",
+    "keywords": []
+  },
+  {
+    "title": "awk",
+    "description": "Print the vendor, family, and model string used to look up a CPU's performance-event database.",
+    "command": "awk '/^vendor_id/ { V=$3 } /^cpu family/ { F=$4 } /^model\\s*:/ { printf \"%s-%d-%x\\n\", V, F, $3 }' /proc/cpuinfo",
+    "keywords": []
+  },
+  {
+    "title": "cpupower",
+    "description": "Show the current frequency of all cores in human-readable units.",
+    "command": "cpupower -c all frequency-info -f -m",
+    "keywords": []
+  },
+  {
+    "title": "cpupower",
+    "description": "Show the current frequency governor for all cores.",
+    "command": "cpupower -c all frequency-info -p",
+    "keywords": []
+  },
+  {
+    "title": "cpupower",
+    "description": "List the available frequency governors.",
+    "command": "cpupower -c all frequency-info -g",
+    "keywords": []
+  },
+  {
+    "title": "cpupower",
+    "description": "Switch every core to the powersave governor.",
+    "command": "cpupower -c all frequency-set -g powersave",
+    "keywords": []
+  },
+  {
+    "title": "watch",
+    "description": "Refresh a two-column frequency table every second.",
+    "command": "watch -n1 \"cpupower -c all frequency-info -f -m | xargs -n2 -d'\\n'\"",
+    "keywords": []
+  },
+  {
+    "title": "pidstat",
+    "description": "Report page faults and memory use for one process at an interval.",
+    "command": "pidstat -r -p {{pid}} {{interval}} {{count}}",
+    "keywords": []
+  },
+  {
+    "title": "pidstat",
+    "description": "Report I/O statistics for one process.",
+    "command": "pidstat -d -p {{pid}}",
+    "keywords": []
+  },
+  {
+    "title": "pstack",
+    "description": "Dump the stack of every thread in a process.",
+    "command": "pstack {{pid}}",
+    "keywords": []
+  },
+  {
+    "title": "apport-unpack",
+    "description": "Unpack an Ubuntu crash report and extract its raw CoreDump.",
+    "command": "apport-unpack {{crash_report}} {{directory}}",
+    "keywords": []
+  },
+  {
+    "title": "podman",
+    "description": "Run a container through pasta with IPv4-only outbound traffic bound to a host interface.",
+    "command": "podman run --rm -it --network pasta:--ipv4-only,--outbound-if4,{{interface}},--ns-ifname,{{tap}} {{image}}",
+    "keywords": []
+  },
+  {
+    "title": "nsenter",
+    "description": "Enter a container's namespaces through the host nsenter.",
+    "command": "nsenter -t $(podman inspect -f '{{.State.Pid}}' {{container}}) --all /bin/sh",
+    "keywords": []
+  },
+  {
+    "title": "zpool",
+    "description": "Add a RAID-Z1 vdev to an existing pool.",
+    "command": "zpool add {{pool}} raidz1 {{device1}} {{device2}} {{device3}}",
+    "keywords": []
+  },
+  {
+    "title": "zpool",
+    "description": "Remove a vdev from a pool.",
+    "command": "zpool remove {{pool}} {{vdev}}",
+    "keywords": []
+  },
+  {
+    "title": "zpool",
+    "description": "Destroy a pool and its datasets.",
+    "command": "zpool destroy {{pool}}",
+    "keywords": []
+  },
+  {
+    "title": "zpool",
+    "description": "Add a device to an existing mirror vdev.",
+    "command": "zpool attach {{pool}} {{device}} {{new_device}}",
+    "keywords": []
+  },
+  {
+    "title": "zpool",
+    "description": "Import a pool using stable by-id device names.",
+    "command": "zpool import -d /dev/disk/by-id {{pool}}",
+    "keywords": []
+  },
+  {
+    "title": "zpool",
+    "description": "Show per-device statistics for all pools.",
+    "command": "zpool list -v",
+    "keywords": []
+  },
+  {
+    "title": "zfs",
+    "description": "List snapshots only.",
+    "command": "zfs list -t snapshot",
+    "keywords": []
+  },
+  {
+    "title": "zfs",
+    "description": "Create a writable dataset from a snapshot.",
+    "command": "zfs clone {{dataset}}@{{snapshot}} {{new_dataset}}",
+    "keywords": []
+  },
+  {
+    "title": "zfs",
+    "description": "Mount an encrypted dataset and load its key first.",
+    "command": "zfs mount -l {{dataset}}",
+    "keywords": []
+  },
+  {
+    "title": "zfs",
+    "description": "Unmount a dataset and unload its encryption key.",
+    "command": "zfs umount -u {{dataset}}",
+    "keywords": []
+  },
+  {
+    "title": "zfs",
+    "description": "Preload encryption keys for all datasets.",
+    "command": "zfs load-key -a",
+    "keywords": []
+  },
+  {
+    "title": "zfs",
+    "description": "Change the encryption key of a dataset.",
+    "command": "zfs change-key {{dataset}}",
+    "keywords": []
+  },
+  {
+    "title": "zfs",
+    "description": "Limit a dataset to 10 GiB.",
+    "command": "zfs set quota=10G {{dataset}}",
+    "keywords": []
+  },
+  {
+    "title": "zfs",
+    "description": "Expose snapshots through the dataset's .zfs/snapshot directory.",
+    "command": "zfs set snapdir=visible {{dataset}}",
+    "keywords": []
+  },
+  {
+    "title": "zfs",
+    "description": "Use POSIX ACLs on a dataset.",
+    "command": "zfs set acltype=posixacl {{dataset}}",
+    "keywords": []
+  },
+  {
+    "title": "iw",
+    "description": "Find the physical radio behind a wireless interface.",
+    "command": "iw dev {{interface}} info | grep phy",
+    "keywords": []
+  },
+  {
+    "title": "iw",
+    "description": "Move a whole wireless radio into a network namespace.",
+    "command": "iw phy {{phy}} set netns name {{namespace}}",
+    "keywords": []
+  },
+  {
+    "title": "qemu-img",
+    "description": "Create a 10 GiB qcow2 disk image.",
+    "command": "qemu-img create -f qcow2 {{disk}} 10G",
+    "keywords": []
+  },
+  {
+    "title": "qemu-system-x86_64",
+    "description": "Start a KVM-accelerated VM with a host CPU, virtio display, and boot menu.",
+    "command": "qemu-system-x86_64 -cpu host -enable-kvm -smp {{cpus}} -m {{ram}} -vga virtio -display sdl,gl=on -boot menu=on -cdrom {{iso}} -hda {{disk}}",
+    "keywords": []
+  },
+  {
+    "title": "qemu-system-x86_64",
+    "description": "Pass a host USB device through to the guest on an XHCI bus.",
+    "command": "qemu-system-x86_64 -device qemu-xhci,id=xhci -device usb-host,bus=xhci.0,vendorid={{vendor_id}},productid={{product_id}}",
+    "keywords": []
+  },
+  {
+    "title": "qemu-system-x86_64",
+    "description": "List the devices the emulator supports.",
+    "command": "qemu-system-x86_64 -device help",
+    "keywords": []
+  },
+  {
+    "title": "qemu-system-x86_64",
+    "description": "Serve the guest display over VNC on a chosen display number.",
+    "command": "qemu-system-x86_64 -display vnc=localhost:{{display}}",
+    "keywords": []
+  },
+  {
+    "title": "qemu-system-x86_64",
+    "description": "Share a host directory through QEMU's built-in SMB server.",
+    "command": "qemu-system-x86_64 -nic user,smb={{path}}",
+    "keywords": []
+  },
+  {
+    "title": "qemu-system-x86_64",
+    "description": "Log every executed guest instruction to a file.",
+    "command": "qemu-system-x86_64 -d in_asm -D {{log}}",
+    "keywords": []
+  },
+  {
+    "title": "qemu-system-x86_64",
+    "description": "Forward SeaBIOS debug output to stdio through an ISA debug console.",
+    "command": "qemu-system-x86_64 -chardev stdio,id=seabios -device isa-debugcon,iobase=0x402,chardev=seabios",
+    "keywords": []
+  },
+  {
+    "title": "qemu-system-x86_64",
+    "description": "Open a gdb stub and freeze the guest at startup.",
+    "command": "qemu-system-x86_64 -gdb tcp::{{port}} -S",
+    "keywords": []
+  },
+  {
+    "title": "qemu-system-x86_64",
+    "description": "Serve the guest serial console over TCP and wait for a client.",
+    "command": "qemu-system-x86_64 -serial tcp:localhost:{{port}},server,wait",
+    "keywords": []
+  },
+  {
+    "title": "qemu-system-x86_64",
+    "description": "Forward a host TCP port to a guest port through user-mode networking.",
+    "command": "qemu-system-x86_64 -nic user,hostfwd=tcp:localhost:{{host_port}}-:{{guest_port}}",
+    "keywords": []
+  },
+  {
+    "title": "qemu-system-x86_64",
+    "description": "Share a host directory with the guest through virtio-9p.",
+    "command": "qemu-system-x86_64 -virtfs local,id={{name}},path={{path}},mount_tag={{name}},security_model=none",
+    "keywords": []
+  },
+  {
+    "title": "mount",
+    "description": "Mount a QEMU 9p share inside the guest.",
+    "command": "mount -t 9p -o trans=virtio {{tag}} /mnt",
+    "keywords": []
+  },
+  {
+    "title": "mount",
+    "description": "Mount QEMU's built-in SMB share inside the guest.",
+    "command": "mount -t cifs //10.0.2.4/qemu /mnt",
+    "keywords": []
+  },
+  {
+    "title": "qemu-system-x86_64",
+    "description": "List all QEMU trace points.",
+    "command": "qemu-system-x86_64 -trace help",
+    "keywords": []
+  },
+  {
+    "title": "qemu-system-x86_64",
+    "description": "Put a QEMU instance into migration-target mode.",
+    "command": "qemu-system-x86_64 -incoming tcp:0.0.0.0:{{port}}",
+    "keywords": []
+  },
+  {
+    "title": "qemu-system-x86_64",
+    "description": "Load a gzipped VM migration state from a file.",
+    "command": "qemu-system-x86_64 -incoming \"exec: gzip -d -c {{file}}\"",
+    "keywords": []
+  },
+  {
+    "title": "qemu-system-x86_64",
+    "description": "Boot a kernel and initrd directly without a disk image.",
+    "command": "qemu-system-x86_64 -kernel {{kernel}} -append \"{{kernel_cmdline}}\" -initrd {{initrd}}",
+    "keywords": []
+  },
+  {
+    "title": "qemu-system-i386",
+    "description": "Boot with an explicit SeaBIOS and VGA option ROM.",
+    "command": "qemu-system-i386 -bios {{bios}} -device VGA,romfile={{vgabios}}",
+    "keywords": []
+  },
+  {
+    "title": "qemu-system-x86_64",
+    "description": "Load an internal VM snapshot at startup.",
+    "command": "qemu-system-x86_64 -loadvm {{snapshot}}",
+    "keywords": []
+  },
+  {
+    "title": "aarch64-linux-gnu-g++",
+    "description": "Cross-compile an AArch64 assembly program and run it under user-mode QEMU.",
+    "command": "aarch64-linux-gnu-g++ -o {{output}} {{source}} -nostartfiles -nostdlib -Wl,--dynamic-linker=/usr/aarch64-linux-gnu/lib/ld-linux-aarch64.so.1 && qemu-aarch64 ./{{output}}",
+    "keywords": []
+  },
+  {
+    "title": "arm-linux-gnueabi-gcc",
+    "description": "Cross-compile an ARMv7 assembly program and run it under user-mode QEMU.",
+    "command": "arm-linux-gnueabi-gcc -o {{output}} {{source}} -nostartfiles -nostdlib -Wl,--dynamic-linker=/usr/arm-linux-gnueabi/lib/ld-linux.so.3 && qemu-arm ./{{output}}",
+    "keywords": []
+  },
+  {
+    "title": "riscv64-linux-gnu-gcc",
+    "description": "Cross-compile a RISC-V assembly program and run it under user-mode QEMU.",
+    "command": "riscv64-linux-gnu-gcc -o {{output}} {{source}} -nostartfiles -nostdlib -Wl,--dynamic-linker=/usr/riscv64-linux-gnu/lib/ld-linux-riscv64-lp64d.so.1 && qemu-riscv64 ./{{output}}",
+    "keywords": []
   }
 ]
