@@ -116,6 +116,31 @@
   },
   {
     "title": "bash",
+    "description": "Substitute text at the start of a bash parameter",
+    "command": "echo \"${var/#{{old}}/{{new}}}\"",
+    "keywords": [
+      "substitute",
+      "start",
+      "beginning",
+      "parameter",
+      "expansion",
+      "bash"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Substitute text at the end of a bash parameter",
+    "command": "echo \"${var/%{{old}}/{{new}}}\"",
+    "keywords": [
+      "substitute",
+      "end",
+      "parameter",
+      "expansion",
+      "bash"
+    ]
+  },
+  {
+    "title": "bash",
     "description": "Convert a variable to uppercase",
     "command": "echo \"${var^^}\"",
     "keywords": [
@@ -148,6 +173,51 @@
       "letter",
       "variable",
       "string",
+      "bash"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Lowercase the first character of a variable",
+    "command": "echo \"${var,}\"",
+    "keywords": [
+      "lowercase",
+      "first",
+      "character",
+      "variable",
+      "string",
+      "case",
+      "bash"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Toggle the case of the first character of a variable",
+    "command": "echo \"${var~}\"",
+    "keywords": [
+      "toggle",
+      "case",
+      "first",
+      "character",
+      "variable",
+      "string",
+      "bash"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Toggle the case of every character in a variable",
+    "command": "echo \"${var~~}\"",
+    "keywords": [
+      "toggle",
+      "case",
+      "every",
+      "all",
+      "character",
+      "variable",
+      "string",
+      "parameter",
+      "expansion",
       "bash"
     ]
   },
@@ -218,6 +288,22 @@
     "keywords": [
       "extension",
       "filename",
+      "variable",
+      "bash"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Extract a substring counting backward from the end of a variable",
+    "command": "echo \"${var: -{{offset}}:{{length}}}\"",
+    "keywords": [
+      "substring",
+      "slice",
+      "extract",
+      "negative",
+      "index",
+      "backward",
+      "end",
       "variable",
       "bash"
     ]
@@ -351,6 +437,33 @@
   },
   {
     "title": "bash",
+    "description": "Copy a bash array into a new array",
+    "command": "copy=(\"${arr[@]}\")",
+    "keywords": [
+      "copy",
+      "duplicate",
+      "clone",
+      "array",
+      "bash"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Concatenate two bash arrays into a new array",
+    "command": "all=(\"${a[@]}\" \"${b[@]}\")",
+    "keywords": [
+      "concatenate",
+      "combine",
+      "merge",
+      "join",
+      "two",
+      "arrays",
+      "array",
+      "bash"
+    ]
+  },
+  {
+    "title": "bash",
     "description": "Print each element of a bash array on its own line",
     "command": "printf '%s\\n' \"${arr[@]}\"",
     "keywords": [
@@ -369,6 +482,18 @@
       "count",
       "length",
       "elements",
+      "array",
+      "bash"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Print the size of one element in a bash array",
+    "command": "echo \"${#arr[{{index}}]}\"",
+    "keywords": [
+      "size",
+      "one",
+      "element",
       "array",
       "bash"
     ]
@@ -407,6 +532,21 @@
       "element",
       "index",
       "array",
+      "bash"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Remove array elements that match a glob pattern",
+    "command": "for i in \"${!arr[@]}\"; do [[ ${arr[i]} == {{pattern}} ]] && unset 'arr[i]'; done",
+    "keywords": [
+      "remove",
+      "delete",
+      "array",
+      "elements",
+      "matching",
+      "glob",
+      "pattern",
       "bash"
     ]
   },
@@ -629,6 +769,19 @@
     ]
   },
   {
+    "title": "test",
+    "description": "Verify that a shell option is enabled",
+    "command": "[ -o {{option}} ]",
+    "keywords": [
+      "verify",
+      "shell",
+      "option",
+      "enabled",
+      "active",
+      "bash"
+    ]
+  },
+  {
     "title": "set",
     "description": "Inherit the ERR trap in functions and subshells",
     "command": "set -E",
@@ -650,6 +803,22 @@
       "command",
       "error",
       "fail",
+      "trap",
+      "bash"
+    ]
+  },
+  {
+    "title": "trap",
+    "description": "Report the source file and line when a command fails",
+    "command": "trap 'printf \"ERROR: %s at about %s\\n\" \"${BASH_SOURCE[1]}\" \"${BASH_LINENO[0]}\"' ERR",
+    "keywords": [
+      "report",
+      "source",
+      "file",
+      "line",
+      "command",
+      "fails",
+      "error",
       "trap",
       "bash"
     ]
@@ -773,6 +942,19 @@
       "path",
       "source",
       "security",
+      "bash"
+    ]
+  },
+  {
+    "title": "GLOBIGNORE",
+    "description": "Skip filenames during shell wildcard expansion with GLOBIGNORE",
+    "command": "GLOBIGNORE='{{pattern}}:{{pattern}}'",
+    "keywords": [
+      "globignore",
+      "wildcard",
+      "filename",
+      "expansion",
+      "shell",
       "bash"
     ]
   },

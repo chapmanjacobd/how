@@ -389,6 +389,84 @@
     ]
   },
   {
+    "title": "test",
+    "description": "Test whether the first file is newer than the second",
+    "command": "[ {{path1}} -nt {{path2}} ]",
+    "keywords": [
+      "test",
+      "file",
+      "newer",
+      "than",
+      "modification",
+      "time",
+      "mtime",
+      "posix"
+    ]
+  },
+  {
+    "title": "test",
+    "description": "Test whether the first file is older than the second",
+    "command": "[ {{path1}} -ot {{path2}} ]",
+    "keywords": [
+      "test",
+      "file",
+      "older",
+      "than",
+      "modification",
+      "time",
+      "mtime",
+      "posix"
+    ]
+  },
+  {
+    "title": "test",
+    "description": "Test whether two paths refer to the same file",
+    "command": "[ {{path1}} -ef {{path2}} ]",
+    "keywords": [
+      "test",
+      "same",
+      "file",
+      "hard",
+      "link",
+      "inode",
+      "path",
+      "equivalent",
+      "posix"
+    ]
+  },
+  {
+    "title": "test",
+    "description": "Combine two test expressions with the -a conjunction",
+    "command": "[ -f {{path}} -a -r {{path}} ]",
+    "keywords": [
+      "combine",
+      "test",
+      "expressions",
+      "and",
+      "conjunction",
+      "file",
+      "readable",
+      "obsolescent",
+      "posix"
+    ]
+  },
+  {
+    "title": "test",
+    "description": "Combine two test expressions with the -o disjunction",
+    "command": "[ -f {{path}} -o -d {{path}} ]",
+    "keywords": [
+      "combine",
+      "test",
+      "expressions",
+      "or",
+      "disjunction",
+      "file",
+      "directory",
+      "obsolescent",
+      "posix"
+    ]
+  },
+  {
     "title": "for",
     "description": "Loop over files without acting on an unmatched glob",
     "command": "for f in *.{{ext}}; do [ -e \"$f\" ] || continue; {{command}} \"$f\"; done",

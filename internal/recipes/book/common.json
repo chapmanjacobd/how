@@ -32173,5 +32173,50 @@
       "shortest",
       "album"
     ]
+  },
+  {
+    "title": "vault",
+    "description": "Create or update a HashiCorp Vault policy from stdin",
+    "command": "vault policy write {{name}} - <<EOF",
+    "keywords": [
+      "vault",
+      "hashicorp",
+      "policy",
+      "write",
+      "create",
+      "update",
+      "stdin",
+      "heredoc",
+      "hcl",
+      "secrets"
+    ]
+  },
+  {
+    "title": "vault",
+    "description": "List HashiCorp Vault policy names",
+    "command": "vault policies",
+    "keywords": [
+      "vault",
+      "hashicorp",
+      "list",
+      "policy",
+      "policies",
+      "names",
+      "secrets"
+    ]
+  },
+  {
+    "title": "vault",
+    "description": "Create a HashiCorp Vault token bound to a policy",
+    "command": "vault token create -policy={{policy}}",
+    "keywords": [
+      "vault",
+      "hashicorp",
+      "create",
+      "token",
+      "policy",
+      "bound",
+      "secrets"
+    ]
   }
 ]
