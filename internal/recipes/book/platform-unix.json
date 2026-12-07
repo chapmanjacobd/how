@@ -1203,6 +1203,21 @@
     ]
   },
   {
+    "title": "ls",
+    "description": "List all files with details, including hidden ones, sorted by modification time with the newest first.",
+    "command": "ls -alt",
+    "keywords": [
+      "list",
+      "all",
+      "hidden",
+      "details",
+      "modified",
+      "newest",
+      "time",
+      "sort"
+    ]
+  },
+  {
     "title": "fuser",
     "description": "Kill the process listening on a port",
     "command": "fuser -k {{port}}/tcp",
@@ -13682,5 +13697,17 @@
     "description": "Open an executable mapped at a chosen base address.",
     "command": "r2 -B {{base_address}} {{executable}}",
     "keywords": []
+  },
+  {
+    "title": "pkg",
+    "description": "Count the packages installed on FreeBSD.",
+    "command": "pkg info | wc -l",
+    "keywords": [
+      "count",
+      "installed",
+      "packages",
+      "pkg",
+      "freebsd"
+    ]
   }
 ]

@@ -339,6 +339,21 @@
   },
   {
     "title": "git",
+    "description": "Show a Git diff from the repository root for a path.",
+    "command": "git -C \"$(git rev-parse --show-toplevel)\" diff {{path}}",
+    "keywords": [
+      "diff",
+      "unstaged",
+      "repository",
+      "root",
+      "toplevel",
+      "path",
+      "git",
+      "show"
+    ]
+  },
+  {
+    "title": "git",
     "description": "Show the history of a file",
     "command": "git log -p -- {{path}}",
     "keywords": [
@@ -4427,6 +4442,18 @@
       "packages",
       "pip",
       "updates"
+    ]
+  },
+  {
+    "title": "pip",
+    "description": "Count the installed Python packages with pip.",
+    "command": "pip list --format=freeze | wc -l",
+    "keywords": [
+      "count",
+      "installed",
+      "python",
+      "packages",
+      "pip"
     ]
   },
   {
@@ -22864,6 +22891,67 @@
     "description": "List the source apps of network policies. Skip the table header and collapse repeated app names.",
     "command": "cf network-policies | awk 'NR>3 {print $1}' | uniq",
     "keywords": [
+      "awk",
+      "uniq",
+      "cf",
+      "cloudfoundry",
+      "cloud",
+      "foundry"
+    ]
+  },
+  {
+    "title": "cf",
+    "description": "List the destination apps for one source app, matching the source at the start of each row and collapsing repeated destinations.",
+    "command": "cf network-policies | grep '^{{source}}' | awk '{print $2}' | uniq",
+    "keywords": [
+      "network",
+      "policy",
+      "policies",
+      "destination",
+      "source",
+      "apps",
+      "awk",
+      "uniq",
+      "cf",
+      "cloudfoundry",
+      "cloud",
+      "foundry"
+    ]
+  },
+  {
+    "title": "cf",
+    "description": "List the protocols allowed from one source app to one destination app by filtering the network-policy table on both names.",
+    "command": "cf network-policies | grep '^{{source}}' | grep '{{destination}}' | awk '{print $3}' | uniq",
+    "keywords": [
+      "network",
+      "policy",
+      "policies",
+      "protocol",
+      "protocols",
+      "destination",
+      "source",
+      "apps",
+      "awk",
+      "uniq",
+      "cf",
+      "cloudfoundry",
+      "cloud",
+      "foundry"
+    ]
+  },
+  {
+    "title": "cf",
+    "description": "List the ports allowed from one source app to one destination app by filtering the network-policy table on both names.",
+    "command": "cf network-policies | grep '^{{source}}' | grep '{{destination}}' | awk '{print $4}' | uniq",
+    "keywords": [
+      "network",
+      "policy",
+      "policies",
+      "port",
+      "ports",
+      "destination",
+      "source",
+      "apps",
       "awk",
       "uniq",
       "cf",

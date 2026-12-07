@@ -1715,6 +1715,20 @@
     ]
   },
   {
+    "title": "rpm",
+    "description": "Count the RPM packages installed on the system.",
+    "command": "rpm -qa | wc -l",
+    "keywords": [
+      "count",
+      "installed",
+      "rpm",
+      "packages",
+      "fedora",
+      "opensuse",
+      "suse"
+    ]
+  },
+  {
     "title": "restorecon",
     "description": "Restore SELinux contexts in the home directory",
     "command": "sudo restorecon -vR ~",
@@ -1902,6 +1916,19 @@
     "command": "apt list --installed",
     "keywords": [
       "list",
+      "installed",
+      "packages",
+      "apt",
+      "debian",
+      "ubuntu"
+    ]
+  },
+  {
+    "title": "apt",
+    "description": "Count how many apt packages are installed.",
+    "command": "apt list --installed 2>/dev/null | tail -n +2 | wc -l",
+    "keywords": [
+      "count",
       "installed",
       "packages",
       "apt",
@@ -6576,6 +6603,19 @@
   },
   {
     "title": "pacman",
+    "description": "Count the packages that pacman installed.",
+    "command": "pacman -Qq | wc -l",
+    "keywords": [
+      "count",
+      "installed",
+      "packages",
+      "pacman",
+      "arch",
+      "archlinux"
+    ]
+  },
+  {
+    "title": "pacman",
     "description": "Search locally installed packages. Match names or descriptions without querying the repositories.",
     "command": "sudo pacman -Qs {{keyword}}",
     "keywords": [
@@ -7231,6 +7271,18 @@
       "eopkg",
       "solus",
       "package"
+    ]
+  },
+  {
+    "title": "eopkg",
+    "description": "Count the packages installed on Solus.",
+    "command": "eopkg list-installed | wc -l",
+    "keywords": [
+      "count",
+      "installed",
+      "packages",
+      "eopkg",
+      "solus"
     ]
   },
   {
@@ -10248,5 +10300,55 @@
     "description": "Cross-compile a RISC-V assembly program and run it under user-mode QEMU.",
     "command": "riscv64-linux-gnu-gcc -o {{output}} {{source}} -nostartfiles -nostdlib -Wl,--dynamic-linker=/usr/riscv64-linux-gnu/lib/ld-linux-riscv64-lp64d.so.1 && qemu-riscv64 ./{{output}}",
     "keywords": []
+  },
+  {
+    "title": "dnf",
+    "description": "Count the packages installed with dnf.",
+    "command": "dnf -q list installed 2>/dev/null | tail -n +2 | wc -l",
+    "keywords": [
+      "count",
+      "installed",
+      "packages",
+      "dnf",
+      "fedora"
+    ]
+  },
+  {
+    "title": "apk",
+    "description": "Count the installed packages on Alpine.",
+    "command": "apk info | wc -l",
+    "keywords": [
+      "count",
+      "installed",
+      "packages",
+      "apk",
+      "alpine"
+    ]
+  },
+  {
+    "title": "xbps-query",
+    "description": "Count the installed packages on Void Linux.",
+    "command": "xbps-query -l | wc -l",
+    "keywords": [
+      "count",
+      "installed",
+      "packages",
+      "xbps",
+      "void",
+      "voidlinux"
+    ]
+  },
+  {
+    "title": "qlist",
+    "description": "Count the installed packages on Gentoo.",
+    "command": "qlist -I | wc -l",
+    "keywords": [
+      "count",
+      "installed",
+      "packages",
+      "qlist",
+      "gentoo",
+      "portage"
+    ]
   }
 ]
