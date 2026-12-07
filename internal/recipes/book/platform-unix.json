@@ -5372,5 +5372,171 @@
       "stty",
       "fix"
     ]
+  },
+  {
+    "title": "mv",
+    "description": "Move files and show each move",
+    "command": "mv -v {{source}} {{destination}}",
+    "keywords": [
+      "move",
+      "rename",
+      "verbose",
+      "show",
+      "files",
+      "directory"
+    ]
+  },
+  {
+    "title": "curl",
+    "description": "Preview a URL's contents without saving it",
+    "command": "curl {{url}} | less",
+    "keywords": [
+      "preview",
+      "url",
+      "contents",
+      "download",
+      "view",
+      "less",
+      "curl"
+    ]
+  },
+  {
+    "title": "man",
+    "description": "Open the file formats section of a manual page",
+    "command": "man 5 {{page}}",
+    "keywords": [
+      "open",
+      "manual",
+      "page",
+      "section",
+      "man",
+      "documentation",
+      "file formats"
+    ]
+  },
+  {
+    "title": "kill",
+    "description": "Pause a process by PID",
+    "command": "kill -STOP {{pid}}",
+    "keywords": [
+      "pause",
+      "suspend",
+      "stop",
+      "process",
+      "pid",
+      "signal",
+      "kill"
+    ]
+  },
+  {
+    "title": "echo",
+    "description": "Print the PID of the current shell",
+    "command": "echo $$",
+    "keywords": [
+      "print",
+      "show",
+      "pid",
+      "current",
+      "shell",
+      "process",
+      "id"
+    ]
+  },
+  {
+    "title": "echo",
+    "description": "Print the exit code of the last command",
+    "command": "echo $?",
+    "keywords": [
+      "print",
+      "show",
+      "exit",
+      "code",
+      "status",
+      "last",
+      "command"
+    ]
+  },
+  {
+    "title": "alias",
+    "description": "List all shell aliases",
+    "command": "alias",
+    "keywords": [
+      "list",
+      "show",
+      "all",
+      "aliases",
+      "shell"
+    ]
+  },
+  {
+    "title": "hexdump",
+    "description": "Show the bytes of a string",
+    "command": "echo '{{text}}' | hexdump -C",
+    "keywords": [
+      "show",
+      "bytes",
+      "string",
+      "hex",
+      "hexadecimal",
+      "encoding",
+      "hexdump"
+    ]
+  },
+  {
+    "title": "iconv",
+    "description": "Show a string encoded as UTF-16 bytes",
+    "command": "echo '{{text}}' | iconv -f utf-8 -t utf-16 | hexdump -C",
+    "keywords": [
+      "show",
+      "string",
+      "utf-16",
+      "utf16",
+      "encoding",
+      "bytes",
+      "hexdump",
+      "iconv"
+    ]
+  },
+  {
+    "title": "sudo",
+    "description": "Switch to the root user with a login shell",
+    "command": "sudo su -",
+    "keywords": [
+      "switch",
+      "become",
+      "root",
+      "user",
+      "login",
+      "shell",
+      "sudo",
+      "su"
+    ]
+  },
+  {
+    "title": "nix-env",
+    "description": "List packages installed in the Nix user environment",
+    "command": "nix-env -q",
+    "keywords": [
+      "list",
+      "installed",
+      "packages",
+      "nix",
+      "nix packages",
+      "nixos",
+      "nix-env",
+      "nix-env -q"
+    ]
+  },
+  {
+    "title": "nix-env",
+    "description": "Install a Nix package by attribute name",
+    "command": "nix-env -iA {{package}}",
+    "keywords": [
+      "install",
+      "package",
+      "attribute",
+      "nix",
+      "nix-env"
+    ]
   }
 ]

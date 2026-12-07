@@ -1420,5 +1420,95 @@
     "description": "Show installed versions of a Homebrew formula",
     "command": "brew info {{formula}}",
     "keywords": ["show", "installed", "versions", "homebrew", "formula", "brew", "package"]
+  },
+  {
+    "title": "screencapture",
+    "description": "Take an interactive screenshot and save it to the Desktop with a timestamp",
+    "command": "screencapture -ixoa -t jpg \"$HOME/Desktop/$(date +%Y-%m-%d_%H-%M-%S).jpg\"",
+    "keywords": ["take", "interactive", "screenshot", "save", "desktop", "timestamp", "date", "macos", "screencapture", "mac"]
+  },
+  {
+    "title": "ipconfig",
+    "description": "Copy the local IP address of the Wi-Fi interface to the clipboard",
+    "command": "ipconfig getifaddr en0 | pbcopy",
+    "keywords": ["copy", "local", "ip", "address", "wifi", "interface", "clipboard", "macos", "ipconfig", "mac"]
+  },
+  {
+    "title": "defaults",
+    "description": "Show the macOS version",
+    "command": "defaults read loginwindow SystemVersionStampAsString",
+    "keywords": ["show", "macos", "version", "system", "release", "defaults", "mac"]
+  },
+  {
+    "title": "defaults",
+    "description": "Reset Launchpad to its default layout",
+    "command": "defaults write com.apple.dock ResetLaunchPad -bool true; killall Dock",
+    "keywords": ["reset", "launchpad", "default", "layout", "dock", "macos", "defaults", "mac"]
+  },
+  {
+    "title": "osascript",
+    "description": "List the URLs of all open Safari tabs",
+    "command": "osascript -e 'tell application \"Safari\" to get URL of tabs of windows'",
+    "keywords": ["list", "urls", "open", "safari", "tabs", "windows", "macos", "osascript", "mac"]
+  },
+  {
+    "title": "osascript",
+    "description": "Show the source of the current Safari page",
+    "command": "osascript -e 'tell application \"Safari\" to get source of front document'",
+    "keywords": ["show", "source", "html", "current", "safari", "page", "document", "macos", "osascript", "mac"]
+  },
+  {
+    "title": "osascript",
+    "description": "Type text into the frontmost application",
+    "command": "osascript -e 'tell application \"System Events\" to keystroke \"{{text}}\"'",
+    "keywords": ["type", "text", "frontmost", "application", "keyboard", "keystroke", "macos", "osascript", "mac"]
+  },
+  {
+    "title": "osascript",
+    "description": "Press Return in the frontmost application",
+    "command": "osascript -e 'tell application \"System Events\" to key code 36'",
+    "keywords": ["press", "return", "enter", "key", "frontmost", "application", "keyboard", "macos", "osascript", "mac"]
+  },
+  {
+    "title": "osascript",
+    "description": "Select all text in the frontmost application",
+    "command": "osascript -e 'tell application \"System Events\" to keystroke \"a\" using command down'",
+    "keywords": ["select", "all", "text", "command", "a", "frontmost", "application", "keyboard", "macos", "osascript", "mac"]
+  },
+  {
+    "title": "osascript",
+    "description": "Run a shell command with administrator privileges",
+    "command": "osascript -e 'do shell script \"{{command}}\" with administrator privileges'",
+    "keywords": ["run", "shell", "command", "administrator", "privileges", "root", "sudo", "macos", "osascript", "mac"]
+  },
+  {
+    "title": "osascript",
+    "description": "Show the filesystem path of a macOS application bundle",
+    "command": "osascript -e 'POSIX path of (path to application \"{{app}}\")'",
+    "keywords": ["show", "path", "application", "bundle", "app path", "bundle path", "application location", "where installed", "macos", "osascript", "mac"]
+  },
+  {
+    "title": "osascript",
+    "description": "Open Alfred with a search query",
+    "command": "osascript -e 'tell application \"Alfred 4\" to search \"{{query}}\"'",
+    "keywords": ["open", "search", "query", "alfred", "launcher", "macos", "osascript", "mac"]
+  },
+  {
+    "title": "osascript",
+    "description": "Get the URL of the active Google Chrome tab",
+    "command": "osascript -l JavaScript -e 'Application(\"Google Chrome\").windows[0].activeTab.url()'",
+    "keywords": ["get", "url", "active", "google chrome", "chrome", "tab", "macos", "osascript", "jxa", "mac"]
+  },
+  {
+    "title": "osascript",
+    "description": "Run JavaScript in the active Google Chrome tab",
+    "command": "osascript -l JavaScript -e 'Application(\"Google Chrome\").windows[0].activeTab.execute({javascript: \"{{javascript}}\"})'",
+    "keywords": ["run", "javascript", "active", "google chrome", "chrome", "tab", "execute", "macos", "osascript", "jxa", "mac"]
+  },
+  {
+    "title": "osascript",
+    "description": "Minimize all Safari windows except the frontmost one",
+    "command": "osascript -l JavaScript -e 'safari=Application(\"Safari\");for(i=1;i<safari.windows.length;i++){safari.windows[i].miniaturized=true}'",
+    "keywords": ["minimize", "all", "safari", "windows", "except", "frontmost", "macos", "osascript", "jxa", "mac"]
   }
 ]

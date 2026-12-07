@@ -9462,5 +9462,247 @@
       "dns.google",
       "jq"
     ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Show details and failure reasons for Kubernetes pods",
+    "command": "kubectl describe pods",
+    "keywords": [
+      "describe",
+      "details",
+      "failure",
+      "reason",
+      "kubernetes",
+      "pods",
+      "kubectl",
+      "debug"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "List Kubernetes services across all namespaces",
+    "command": "kubectl get svc --all-namespaces",
+    "keywords": [
+      "list",
+      "services",
+      "all",
+      "namespaces",
+      "kubernetes",
+      "kubectl",
+      "svc"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Forward a local port to a port on a Kubernetes pod",
+    "command": "kubectl port-forward {{pod}} 5300:5432",
+    "keywords": [
+      "forward",
+      "port",
+      "local",
+      "pod",
+      "kubernetes",
+      "kubectl",
+      "tunnel"
+    ]
+  },
+  {
+    "title": "code",
+    "description": "List installed VS Code extensions",
+    "command": "code --list-extensions",
+    "keywords": [
+      "list",
+      "installed",
+      "vs code",
+      "vscode",
+      "extensions",
+      "code"
+    ]
+  },
+  {
+    "title": "ngrok",
+    "description": "Expose a local web server to the internet with ngrok",
+    "command": "ngrok http {{port}}",
+    "keywords": [
+      "expose",
+      "local",
+      "web server",
+      "localhost",
+      "port",
+      "internet",
+      "public url",
+      "tunnel",
+      "ngrok",
+      "share"
+    ]
+  },
+  {
+    "title": "gpg",
+    "description": "List public GPG keys",
+    "command": "gpg --list-keys",
+    "keywords": [
+      "list",
+      "public",
+      "keys",
+      "gpg",
+      "keyring"
+    ]
+  },
+  {
+    "title": "gpg",
+    "description": "List GPG secret keys with long key IDs",
+    "command": "gpg --list-secret-keys --keyid-format LONG",
+    "keywords": [
+      "list",
+      "secret",
+      "private",
+      "keys",
+      "gpg",
+      "keyid",
+      "long"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Repack a Git repository with deeper delta compression",
+    "command": "git repack -a -d --depth=250 --window=250",
+    "keywords": [
+      "repack",
+      "compact",
+      "shrink",
+      "repository",
+      "delta",
+      "compression",
+      "git",
+      "size"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Check out the previous commit in detached HEAD state",
+    "command": "git checkout HEAD~",
+    "keywords": [
+      "checkout",
+      "previous",
+      "commit",
+      "detached",
+      "head",
+      "git"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Create a new branch with no commit history",
+    "command": "git checkout --orphan {{branch}}",
+    "keywords": [
+      "create",
+      "new",
+      "branch",
+      "orphan",
+      "without",
+      "history",
+      "git"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Show Git config values and the files that define them",
+    "command": "git config --show-origin -l",
+    "keywords": [
+      "show",
+      "config",
+      "values",
+      "origin",
+      "files",
+      "source",
+      "git"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Pull a GitHub pull request by number",
+    "command": "git pull origin pull/{{id}}/head",
+    "keywords": [
+      "pull",
+      "fetch",
+      "checkout",
+      "pull request",
+      "pr",
+      "number",
+      "github",
+      "git"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Rename a Git remote",
+    "command": "git remote rename {{old}} {{new}}",
+    "keywords": [
+      "rename",
+      "remote",
+      "origin",
+      "upstream",
+      "git"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Set the GPG key used to sign Git commits",
+    "command": "git config --global user.signingkey {{key}}",
+    "keywords": [
+      "set",
+      "gpg",
+      "signing",
+      "key",
+      "sign",
+      "commits",
+      "git",
+      "global"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Reset a remote branch to a specific commit",
+    "command": "git push -f origin {{commit}}:{{branch}}",
+    "keywords": [
+      "reset",
+      "remote",
+      "branch",
+      "specific",
+      "commit",
+      "force",
+      "push",
+      "git"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Compare two Git commits and show the changes between them",
+    "command": "git diff {{commit1}} {{commit2}}",
+    "keywords": [
+      "compare",
+      "show",
+      "changes",
+      "between",
+      "two",
+      "commits",
+      "changes between commits",
+      "git diff",
+      "git"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Reset the current branch to a specific commit",
+    "command": "git reset --hard {{commit}}",
+    "keywords": [
+      "reset",
+      "branch",
+      "specific",
+      "commit",
+      "hard",
+      "discard",
+      "git"
+    ]
   }
 ]

@@ -640,5 +640,59 @@
     "description": "Read the manual page for zsh builtins",
     "command": "man zshbuiltins",
     "keywords": ["read", "manual", "page", "zsh", "builtins", "builtin", "help", "documentation"]
+  },
+  {
+    "title": "whence",
+    "description": "Show how zsh resolves a command",
+    "command": "whence -v {{command}}",
+    "keywords": ["show", "where", "command", "defined", "resolve", "whence", "zsh"]
+  },
+  {
+    "title": "bindkey",
+    "description": "Bind a command to an Alt key sequence",
+    "command": "bindkey -s '\\e{{key}}' '{{command}}^M'",
+    "keywords": ["bind", "command", "alt", "key", "sequence", "bindkey", "zsh"]
+  },
+  {
+    "title": "bindkey",
+    "description": "Show what a key is bound to",
+    "command": "bindkey '^{{key}}'",
+    "keywords": ["show", "key", "binding", "bound", "bindkey", "zsh"]
+  },
+  {
+    "title": "bindkey",
+    "description": "List all zsh key bindings",
+    "command": "bindkey",
+    "keywords": ["list", "all", "key", "bindings", "bindkey", "zsh"]
+  },
+  {
+    "title": "zsh",
+    "description": "Start zsh without loading configuration files",
+    "command": "zsh -f",
+    "keywords": ["start", "run", "zsh", "without", "config", "rc", "clean"]
+  },
+  {
+    "title": "zsh",
+    "description": "Trace the commands zsh runs at startup",
+    "command": "zsh -x",
+    "keywords": ["trace", "commands", "startup", "debug", "zsh"]
+  },
+  {
+    "title": "print",
+    "description": "List all external commands on the zsh PATH",
+    "command": "print -l $commands",
+    "keywords": ["list", "all", "external", "commands", "path", "zsh"]
+  },
+  {
+    "title": "whence",
+    "description": "List all zsh commands and aliases",
+    "command": "whence -m '*'",
+    "keywords": ["list", "all", "commands", "aliases", "whence", "zsh"]
+  },
+  {
+    "title": "print",
+    "description": "List zsh builtins, functions, and commands",
+    "command": "print -rl - ${(k)builtins} ${(k)functions} ${(k)commands}",
+    "keywords": ["list", "builtins", "functions", "commands", "zsh", "print"]
   }
 ]
