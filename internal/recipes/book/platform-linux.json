@@ -9287,5 +9287,19 @@
       "password",
       "wipe"
     ]
+  },
+  {
+    "title": "ip",
+    "description": "Show the IPv4 address assigned to a network interface",
+    "command": "ip -br addr show dev {{interface}} | awk '{print $3}' | cut -d/ -f1",
+    "keywords": [
+      "ip",
+      "address",
+      "interface",
+      "ipv4",
+      "local",
+      "network",
+      "extract"
+    ]
   }
 ]

