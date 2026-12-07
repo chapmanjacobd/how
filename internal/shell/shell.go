@@ -157,7 +157,7 @@ _how_widget() {
   local query="$BUFFER"
   [[ -z "$query" ]] && return
   local result
-  result=$(command how -- "$query") || { zle -M "how: no command found"; return }
+  result=$(command how --no-description -- "$query") || { zle -M "how: no command found"; return }
   BUFFER="$result"
   CURSOR=${#BUFFER}
   zle reset-prompt
@@ -171,7 +171,7 @@ _how_widget() {
   local query="$READLINE_LINE"
   [[ -z "$query" ]] && return
   local result
-  result=$(command how -- "$query") || { printf 'how: no command found\n'; return; }
+  result=$(command how --no-description -- "$query") || { printf 'how: no command found\n'; return; }
   READLINE_LINE="$result"
   READLINE_POINT=${#READLINE_LINE}
 }
@@ -184,9 +184,9 @@ _how_widget() {
   [[ -z "$query" ]] && return
   local result
   if command -v fzf >/dev/null 2>&1; then
-    result=$(command how -n 5 -- "$query" | fzf --height 40% --reverse --no-multi)
+    result=$(command how -n 5 --no-description -- "$query" | fzf --height 40% --reverse --no-multi)
   else
-    result=$(command how -- "$query")
+    result=$(command how --no-description -- "$query")
   fi
   [[ -z "$result" ]] && return
   BUFFER="$result"
@@ -203,9 +203,9 @@ _how_widget() {
   [[ -z "$query" ]] && return
   local result
   if command -v fzf >/dev/null 2>&1; then
-    result=$(command how -n 5 -- "$query" | fzf --height 40% --reverse --no-multi)
+    result=$(command how -n 5 --no-description -- "$query" | fzf --height 40% --reverse --no-multi)
   else
-    result=$(command how -- "$query")
+    result=$(command how --no-description -- "$query")
   fi
   [[ -z "$result" ]] && return
   READLINE_LINE="$result"
@@ -220,9 +220,9 @@ function _how_widget
     test -z "$query"; and return
     set -l result
     if command -q fzf
-        set result (command how -n 5 -- "$query" | fzf --height 40% --reverse --no-multi)
+        set result (command how -n 5 --no-description -- "$query" | fzf --height 40% --reverse --no-multi)
     else
-        set result (command how -- "$query")
+        set result (command how --no-description -- "$query")
     end
     test -z "$result"; and return
     commandline -r -- "$result"
@@ -240,9 +240,9 @@ Set-PSReadLineKeyHandler -Chord 'Ctrl+g' -ScriptBlock {
         return
     }
     if (Get-Command fzf -ErrorAction SilentlyContinue) {
-        $result = & how -n 5 -- $line | fzf --height 40% --reverse --no-multi
+        $result = & how -n 5 --no-description -- $line | fzf --height 40% --reverse --no-multi
     } else {
-        $result = & how -- $line
+        $result = & how --no-description -- $line
     }
     if ($LASTEXITCODE -ne 0 -or $null -eq $result) {
         return
@@ -259,7 +259,7 @@ const fish = `# Add to ~/.config/fish/config.fish.
 function _how_widget
     set -l query (commandline)
     test -z "$query"; and return
-    set -l result (command how -- "$query")
+    set -l result (command how --no-description -- "$query")
     or return
     commandline -r -- "$result"
     commandline -f end-of-line
@@ -275,7 +275,7 @@ Set-PSReadLineKeyHandler -Chord 'Ctrl+g' -ScriptBlock {
     if ([string]::IsNullOrWhiteSpace($line)) {
         return
     }
-    $result = & how -- $line
+    $result = & how --no-description -- $line
     if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($result)) {
         return
     }

@@ -30,6 +30,20 @@ func TestScriptContainsBinding(t *testing.T) {
 	}
 }
 
+func TestWidgetScriptsSuppressDescriptions(t *testing.T) {
+	for _, name := range []string{"zsh", "bash", "fish", "powershell"} {
+		for _, pick := range []bool{false, true} {
+			script, err := ScriptWithOptions(name, Options{Pick: pick})
+			if err != nil {
+				t.Fatalf("ScriptWithOptions(%q, pick=%v) error = %v", name, pick, err)
+			}
+			if !strings.Contains(script, "--no-description") {
+				t.Errorf("%s widget (pick=%v) does not suppress descriptions:\n%s", name, pick, script)
+			}
+		}
+	}
+}
+
 func TestPickScriptUsesFzfAndFallsBack(t *testing.T) {
 	for _, name := range []string{"zsh", "bash", "fish", "powershell"} {
 		t.Run(name, func(t *testing.T) {
@@ -54,7 +68,7 @@ func TestCompletionContainsSubcommands(t *testing.T) {
 			if err != nil {
 				t.Fatalf("Completion(%q) error = %v", name, err)
 			}
-			for _, want := range []string{"init", "index", "doctor", "platform"} {
+			for _, want := range []string{"init", "index", "random", "doctor", "platform", "table", "no-description"} {
 				if !strings.Contains(script, want) {
 					t.Errorf("%s completion does not contain %q:\n%s", name, want, script)
 				}

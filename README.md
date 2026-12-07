@@ -202,12 +202,21 @@ how <description>                 print the best command
 how -n 3 <description>            print three candidates
 how --explain <description>       show the matched entry and score
 how --json <description>          print machine-readable results
+how --table <description>         print a description and command table
+how --no-description <description>
+                                  print only commands on stdout
 how --lexical <description>       rank with BM25 only
 how --platform osx <description>  search macOS tldr pages
 how --shell fish <description>    show recipes for a specific shell family
 how --display-server x11 <description>
                                   show recipes for a specific display environment
+how random [-n 3] [--table]      print random commands from the index
 ```
+
+Each command printed on stdout is preceded by its `# title — description` line
+on stderr. Pass `--no-description` when another program consumes stdout and the
+descriptions would be noise. `--table` keeps the description beside the command
+on stdout instead.
 
 Queries can also come from stdin:
 
@@ -215,6 +224,11 @@ Queries can also come from stdin:
 $ echo "list open ports" | how
 ss -tulpn
 ```
+
+`how random` picks commands at random from the same reference table. It honors
+the platform, shell, and display-environment filters, so `how random --shell
+fish` only prints recipes that run in fish. Add `-n 3` for several commands or
+`--table` to browse descriptions and commands together.
 
 The active shell comes from `$SHELL` when it is set. On Windows, where
 `$SHELL` is usually unset, **how** checks the parent process first, then
