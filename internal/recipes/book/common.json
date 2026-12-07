@@ -12175,7 +12175,7 @@
   },
   {
     "title": "deepl",
-    "description": "Translate a text file.",
+    "description": "Translate the contents of a text file listed by path.",
     "command": "deepl -f {{path}} -F {{source_lang}} -T {{target_lang}}",
     "keywords": [
       "deepl",
@@ -12187,7 +12187,9 @@
       "file",
       "document",
       "path",
-      "disk"
+      "disk",
+      "contents",
+      "listed"
     ]
   },
   {
@@ -20260,6 +20262,846 @@
       "argv",
       "new",
       "processes"
+    ]
+  },
+  {
+    "title": "curl",
+    "description": "Check the kubelet health endpoint with a read-only HTTP request",
+    "command": "curl -L http://{{host}}:10250/healthz",
+    "keywords": [
+      "curl",
+      "check",
+      "kubelet",
+      "health",
+      "healthz",
+      "endpoint",
+      "read-only",
+      "diagnostic",
+      "kubernetes",
+      "cluster"
+    ]
+  },
+  {
+    "title": "curl",
+    "description": "Download a remote installer script and run it with bash",
+    "command": "curl -fsSL {{url}} | bash",
+    "keywords": [
+      "curl",
+      "download",
+      "remote",
+      "installer",
+      "script",
+      "run",
+      "bash",
+      "install",
+      "pipeline"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Validate a Kubernetes manifest and render it locally without sending it to the cluster",
+    "command": "kubectl create --dry-run=client -f {{path}}",
+    "keywords": [
+      "kubectl",
+      "create",
+      "validate",
+      "manifest",
+      "dry-run",
+      "client",
+      "render",
+      "without",
+      "sending",
+      "cluster",
+      "check"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Change an existing Kubernetes service to a load balancer with an inline merge patch",
+    "command": "kubectl patch svc {{service}} -p '{\"spec\": {\"type\": \"LoadBalancer\"}}'",
+    "keywords": [
+      "kubectl",
+      "patch",
+      "svc",
+      "service",
+      "change",
+      "loadbalancer",
+      "load",
+      "balancer",
+      "merge",
+      "inline",
+      "type",
+      "spec"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Dump every Kubernetes pod in every namespace as JSON for another processor",
+    "command": "kubectl get pods --all-namespaces -o json",
+    "keywords": [
+      "kubectl",
+      "get",
+      "pods",
+      "all",
+      "every",
+      "namespaces",
+      "json",
+      "dump",
+      "processor",
+      "output"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "List Kubernetes pods with their labels as an extra column",
+    "command": "kubectl get pods --show-labels",
+    "keywords": [
+      "kubectl",
+      "get",
+      "pods",
+      "show",
+      "labels",
+      "list",
+      "column",
+      "extra"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Filter Kubernetes pods by a label selector",
+    "command": "kubectl get pods -l {{label}}",
+    "keywords": [
+      "kubectl",
+      "get",
+      "pods",
+      "filter",
+      "label",
+      "selector",
+      "list",
+      "matching"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Print the YAML manifest of one Kubernetes deployment in a namespace",
+    "command": "kubectl -n {{namespace}} get deployment {{name}} -o yaml",
+    "keywords": [
+      "kubectl",
+      "namespace",
+      "get",
+      "deployment",
+      "yaml",
+      "manifest",
+      "print",
+      "one"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Read the kubeadm bootstrap ConfigMap from kube-system",
+    "command": "kubectl -n kube-system get configmap kubeadm-config -o yaml",
+    "keywords": [
+      "kubectl",
+      "kube-system",
+      "get",
+      "configmap",
+      "config",
+      "map",
+      "kubeadm",
+      "bootstrap",
+      "yaml",
+      "read",
+      "cluster"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "List Kubernetes ReplicaSets including old revisions kept by a deployment",
+    "command": "kubectl get rs",
+    "keywords": [
+      "kubectl",
+      "get",
+      "rs",
+      "replicasets",
+      "replica",
+      "sets",
+      "list",
+      "old",
+      "including",
+      "revisions",
+      "rollback",
+      "deployment"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Print only the names of Kubernetes pods matching a label selector",
+    "command": "kubectl get pods --selector={{label}} -o jsonpath='{.items[*].metadata.name}'",
+    "keywords": [
+      "kubectl",
+      "get",
+      "pods",
+      "selector",
+      "jsonpath",
+      "print",
+      "only",
+      "names",
+      "matching",
+      "label",
+      "pipeline"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Print a custom two-column table of Kubernetes pod names and container images",
+    "command": "kubectl get pods -o 'custom-columns=PODS:.metadata.name,IMAGES:.spec.containers[*].image'",
+    "keywords": [
+      "kubectl",
+      "get",
+      "pods",
+      "show",
+      "custom-columns",
+      "custom",
+      "columns",
+      "table",
+      "pod",
+      "names",
+      "container",
+      "images"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Render the init-container status object for a Kubernetes pod stuck in initialization",
+    "command": "kubectl get pod {{pod}} --template '{{.status.initContainerStatuses}}'",
+    "keywords": [
+      "kubectl",
+      "get",
+      "pod",
+      "show",
+      "template",
+      "init",
+      "container",
+      "status",
+      "object",
+      "stuck",
+      "initialization",
+      "initializing",
+      "go",
+      "statuses"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Sort Kubernetes pods by the first container's restart count to surface crash loops",
+    "command": "kubectl get pods --sort-by='.status.containerStatuses[0].restartCount'",
+    "keywords": [
+      "kubectl",
+      "get",
+      "pods",
+      "sort",
+      "sort-by",
+      "restart",
+      "count",
+      "crash",
+      "loop",
+      "containerstatuses",
+      "status"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Sort Kubernetes services by name for stable output",
+    "command": "kubectl get services --sort-by=.metadata.name",
+    "keywords": [
+      "kubectl",
+      "get",
+      "services",
+      "sort",
+      "sort-by",
+      "name",
+      "stable",
+      "output",
+      "metadata"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "List Kubernetes pods that are not in the Running phase in every namespace",
+    "command": "kubectl get pods --field-selector=status.phase!=Running --all-namespaces",
+    "keywords": [
+      "kubectl",
+      "get",
+      "pods",
+      "field-selector",
+      "status",
+      "phase",
+      "not",
+      "running",
+      "pending",
+      "failed",
+      "succeeded",
+      "every",
+      "all",
+      "namespaces"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Show CPU and memory usage per container for every Kubernetes pod",
+    "command": "kubectl top pod --all-namespaces --containers",
+    "keywords": [
+      "kubectl",
+      "top",
+      "pod",
+      "all",
+      "every",
+      "namespaces",
+      "containers",
+      "cpu",
+      "memory",
+      "usage",
+      "per"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Show a Kubernetes deployment's selector, strategy, conditions, and recent events",
+    "command": "kubectl describe deployment {{name}}",
+    "keywords": [
+      "kubectl",
+      "describe",
+      "deployment",
+      "selector",
+      "strategy",
+      "conditions",
+      "events",
+      "details",
+      "status"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Show a Kubernetes service's type, cluster IP, ports, selector, and endpoints",
+    "command": "kubectl describe service {{name}}",
+    "keywords": [
+      "kubectl",
+      "describe",
+      "service",
+      "type",
+      "cluster",
+      "ip",
+      "ports",
+      "selector",
+      "endpoints",
+      "details"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Show a Kubernetes Job's completion state, active pods, and events",
+    "command": "kubectl describe job {{name}}",
+    "keywords": [
+      "kubectl",
+      "describe",
+      "job",
+      "completion",
+      "state",
+      "active",
+      "pods",
+      "events",
+      "migration",
+      "details"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "List Kubernetes service endpoints and the pod IPs behind them",
+    "command": "kubectl get endpoints",
+    "keywords": [
+      "kubectl",
+      "get",
+      "endpoints",
+      "list",
+      "service",
+      "pod",
+      "ips",
+      "selector",
+      "ready"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Print the YAML manifest of one Kubernetes service",
+    "command": "kubectl get service {{name}} -o yaml",
+    "keywords": [
+      "kubectl",
+      "get",
+      "service",
+      "yaml",
+      "manifest",
+      "print",
+      "one"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Expose an existing Kubernetes service through a cloud load balancer",
+    "command": "kubectl expose service {{name}} --type=LoadBalancer --name={{service}}",
+    "keywords": [
+      "kubectl",
+      "expose",
+      "service",
+      "existing",
+      "load",
+      "balancer",
+      "loadbalancer",
+      "cloud",
+      "type",
+      "name"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Open a Rails console inside a running Kubernetes pod",
+    "command": "kubectl exec -it {{pod}} -- rails console",
+    "keywords": [
+      "kubectl",
+      "exec",
+      "interactive",
+      "pod",
+      "rails",
+      "console",
+      "running",
+      "shell"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Pass a Rails environment argument to a console inside a Kubernetes pod",
+    "command": "kubectl exec -it {{pod}} -- rails console -e {{environment}}",
+    "keywords": [
+      "kubectl",
+      "exec",
+      "pod",
+      "rails",
+      "console",
+      "environment",
+      "argument",
+      "pass",
+      "-e",
+      "separator"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Run a non-interactive Rake task inside a Kubernetes pod",
+    "command": "kubectl exec {{pod}} -- rake {{task}}",
+    "keywords": [
+      "kubectl",
+      "exec",
+      "pod",
+      "rake",
+      "task",
+      "run",
+      "non-interactive",
+      "exit",
+      "status"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Append a command's output to a file inside a Kubernetes pod with sh -c",
+    "command": "kubectl exec -it -n {{namespace}} {{pod}} -- sh -c '{{command}} >>{{path}}'",
+    "keywords": [
+      "kubectl",
+      "kubernetes",
+      "exec",
+      "namespace",
+      "pod",
+      "sh",
+      "sh -c",
+      "append",
+      "output",
+      "file",
+      "redirection",
+      "inside"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Create a Kubernetes secret from a file's contents",
+    "command": "kubectl create secret generic {{name}} --from-file={{path}}",
+    "keywords": [
+      "kubectl",
+      "kubernetes",
+      "create",
+      "secret",
+      "generic",
+      "from-file",
+      "file",
+      "contents"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Create a namespaced Kubernetes secret with more than one literal value",
+    "command": "kubectl create secret generic {{name}} --from-literal={{key1}}={{value1}} --from-literal={{key2}}={{value2}} -n {{namespace}}",
+    "keywords": [
+      "kubectl",
+      "kubernetes",
+      "create",
+      "secret",
+      "generic",
+      "from-literal",
+      "literal",
+      "multiple",
+      "values",
+      "namespaced",
+      "namespace"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "List Kubernetes secrets in every namespace without printing their values",
+    "command": "kubectl get secrets --all-namespaces",
+    "keywords": [
+      "kubectl",
+      "get",
+      "secrets",
+      "list",
+      "all",
+      "namespaces",
+      "audit",
+      "credentials",
+      "values"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "List Kubernetes StatefulSets",
+    "command": "kubectl get sts",
+    "keywords": [
+      "kubectl",
+      "get",
+      "sts",
+      "statefulsets",
+      "list",
+      "identity",
+      "storage",
+      "controller"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "List the cluster's Kubernetes storage classes",
+    "command": "kubectl get storageclass",
+    "keywords": [
+      "kubectl",
+      "get",
+      "storageclass",
+      "storage",
+      "classes",
+      "list",
+      "cluster",
+      "persistentvolumeclaim",
+      "pending"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Show a persistent volume's capacity, access modes, reclaim policy, and claim binding",
+    "command": "kubectl describe pv {{name}}",
+    "keywords": [
+      "kubectl",
+      "describe",
+      "pv",
+      "persistent",
+      "volume",
+      "capacity",
+      "access",
+      "modes",
+      "reclaim",
+      "policy",
+      "claim",
+      "binding"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "List Kubernetes resource quotas and their hard limits in a namespace",
+    "command": "kubectl get resourcequota",
+    "keywords": [
+      "kubectl",
+      "get",
+      "resourcequota",
+      "resource",
+      "quotas",
+      "list",
+      "hard",
+      "limits",
+      "namespace"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "List Kubernetes LimitRanges that set default and maximum resources",
+    "command": "kubectl get limitrange",
+    "keywords": [
+      "kubectl",
+      "get",
+      "limitrange",
+      "limit",
+      "ranges",
+      "list",
+      "default",
+      "maximum",
+      "resources",
+      "namespace"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "List Kubernetes network policies",
+    "command": "kubectl get networkpolicy",
+    "keywords": [
+      "kubectl",
+      "get",
+      "networkpolicy",
+      "network",
+      "policies",
+      "list",
+      "traffic"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "List Kubernetes certificate signing requests including pending node and user certificates",
+    "command": "kubectl get csr",
+    "keywords": [
+      "kubectl",
+      "get",
+      "csr",
+      "certificate",
+      "signing",
+      "requests",
+      "list",
+      "pending",
+      "node",
+      "user",
+      "certificates"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Delete every Kubernetes pod matching a label selector",
+    "command": "kubectl delete pod -l {{label}}",
+    "keywords": [
+      "kubectl",
+      "delete",
+      "remove",
+      "every",
+      "pod",
+      "pods",
+      "matching",
+      "label",
+      "selector",
+      "recreate"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Delete every Kubernetes deployment matching a label selector",
+    "command": "kubectl delete deployment -l {{label}}",
+    "keywords": [
+      "kubectl",
+      "delete",
+      "remove",
+      "every",
+      "deployment",
+      "deployments",
+      "matching",
+      "label",
+      "selector"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Delete Kubernetes PersistentVolumeClaims by label",
+    "command": "kubectl delete pvc -l {{label}}",
+    "keywords": [
+      "kubectl",
+      "delete",
+      "remove",
+      "pvc",
+      "persistent",
+      "volume",
+      "claims",
+      "label",
+      "cleanup"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Delete a completed Kubernetes Job and its pod",
+    "command": "kubectl delete job {{name}}",
+    "keywords": [
+      "kubectl",
+      "delete",
+      "remove",
+      "completed",
+      "job",
+      "pod",
+      "migration",
+      "cleanup"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Delete a Kubernetes StatefulSet with cascade=false but leave its pods running",
+    "command": "kubectl delete sts {{name}} --cascade=false",
+    "keywords": [
+      "kubectl",
+      "delete",
+      "remove",
+      "sts",
+      "statefulset",
+      "leave",
+      "pods",
+      "running",
+      "cascade=false",
+      "controller"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Scale a Kubernetes StatefulSet to a replica count",
+    "command": "kubectl scale sts/{{name}} --replicas={{count}}",
+    "keywords": [
+      "kubectl",
+      "scale",
+      "sts",
+      "statefulset",
+      "replicas",
+      "count",
+      "replica"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Pause a Kubernetes deployment rollout before applying several changes",
+    "command": "kubectl rollout pause deployment/{{name}}",
+    "keywords": [
+      "kubectl",
+      "rollout",
+      "pause",
+      "deployment",
+      "changes",
+      "before",
+      "pods"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Resume a paused Kubernetes deployment rollout",
+    "command": "kubectl rollout resume deployment/{{name}}",
+    "keywords": [
+      "kubectl",
+      "rollout",
+      "resume",
+      "paused",
+      "deployment",
+      "pods"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Create a generated Kubernetes deployment with a replica count and container port",
+    "command": "kubectl run {{name}} --image={{image}} --replicas={{count}} --port={{port}}",
+    "keywords": [
+      "kubectl",
+      "run",
+      "create",
+      "generated",
+      "deployment",
+      "image",
+      "replicas",
+      "count",
+      "port",
+      "legacy"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Create a generated Kubernetes deployment and service in one step",
+    "command": "kubectl run {{name}} --image={{image}} --port={{port}} --expose",
+    "keywords": [
+      "kubectl",
+      "run",
+      "create",
+      "generated",
+      "deployment",
+      "service",
+      "expose",
+      "port",
+      "image",
+      "one",
+      "step",
+      "legacy"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Create a bare Kubernetes pod instead of a deployment and expose it",
+    "command": "kubectl run {{name}} --restart=Never --image={{image}} --port={{port}} --expose",
+    "keywords": [
+      "kubectl",
+      "run",
+      "create",
+      "bare",
+      "pod",
+      "instead",
+      "deployment",
+      "expose",
+      "restart",
+      "restart=never",
+      "port",
+      "image",
+      "legacy"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Forward a local port to a Kubernetes ReplicaSet",
+    "command": "kubectl port-forward rs/{{name}} {{local_port}}:{{remote_port}}",
+    "keywords": [
+      "kubectl",
+      "port-forward",
+      "forward",
+      "port",
+      "local",
+      "replicaset",
+      "rs",
+      "tunnel",
+      "remote"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Query control-plane component status through an alternate kubeconfig",
+    "command": "kubectl get cs --kubeconfig {{path}}",
+    "keywords": [
+      "kubectl",
+      "get",
+      "cs",
+      "componentstatuses",
+      "control",
+      "plane",
+      "component",
+      "status",
+      "alternate",
+      "kubeconfig",
+      "deprecated"
     ]
   }
 ]
