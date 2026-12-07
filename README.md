@@ -200,8 +200,9 @@ fzf, zoxide, delta, btop, and dust cover the modern tooling the setup notes
 install.
 
 Some recipes are adapted from public TIL collections such as
-[simonw/til](https://github.com/simonw/til) and
-[woodruffw/til](https://github.com/woodruffw/til), and from the author's
+[simonw/til](https://github.com/simonw/til),
+[woodruffw/til](https://github.com/woodruffw/til), and
+[ryancheley/til](https://github.com/ryancheley/til), and from the author's
 setup notes in
 [chapmanjacobd/computer](https://github.com/chapmanjacobd/computer).
 Commands that appear in more than one source are indexed once, with tldr

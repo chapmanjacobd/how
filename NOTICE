@@ -31,6 +31,17 @@ The pinned snapshot revision is recorded in internal/manifest/manifest.go.
 The cheat source is downloaded at runtime; it is not redistributed in this
 repository.
 
+ryancheley/til
+==============
+
+Some recipes are adapted from the shell, Git, GitHub, Atuin, just, Python, and
+command-line tips in ryancheley/til.
+
+    https://github.com/ryancheley/til
+    Copyright (c) Ryan Cheley
+    Licensed under the Apache License, Version 2.0.
+    https://www.apache.org/licenses/LICENSE-2.0
+
 chapmanjacobd/computer setup notes
 ==================================
 
