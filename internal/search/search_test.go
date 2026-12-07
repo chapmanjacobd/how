@@ -68,6 +68,82 @@ func TestSearchFiltersPlatform(t *testing.T) {
 	}
 }
 
+func TestRandomFiltersEntries(t *testing.T) {
+	entries := []index.Entry{
+		{Title: "linux", Command: "linux-command", Platform: "linux"},
+		{Title: "osx", Command: "osx-command", Platform: "osx"},
+		{Title: "bash", Command: "bash-command", Shell: "bash"},
+		{Title: "fish", Command: "fish-command", Shell: "fish"},
+		{Title: "x11", Command: "x11-command", DisplayServer: "x11"},
+		{Title: "wayland", Command: "wayland-command", DisplayServer: "wayland"},
+		{Title: "common", Command: "common-command"},
+		{Title: "unix", Command: "unix-command", Platform: "unix"},
+	}
+	idx := &index.Index{Entries: entries}
+	tests := []struct {
+		name          string
+		platform      string
+		shell         string
+		displayServer string
+		want          []string
+	}{
+		{
+			name:          "linux bash x11",
+			platform:      "linux",
+			shell:         "bash",
+			displayServer: "x11",
+			want:          []string{"linux-command", "bash-command", "x11-command", "common-command", "unix-command"},
+		},
+		{
+			name:          "osx fish wayland",
+			platform:      "osx",
+			shell:         "fish",
+			displayServer: "wayland",
+			want:          []string{"osx-command", "fish-command", "wayland-command", "common-command", "unix-command"},
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			results := Random(idx, tt.platform, tt.shell, tt.displayServer, len(entries))
+			if len(results) != len(tt.want) {
+				t.Fatalf("len(results) = %d, want %d", len(results), len(tt.want))
+			}
+			got := make(map[string]bool, len(results))
+			for _, result := range results {
+				got[result.Entry.Command] = true
+			}
+			for _, command := range tt.want {
+				if !got[command] {
+					t.Errorf("Random() missed %q; got %v", command, got)
+				}
+			}
+		})
+	}
+}
+
+func TestRandomLimitsAndDeduplicatesCommands(t *testing.T) {
+	entries := []index.Entry{
+		{Command: "same-command"},
+		{Command: "same-command"},
+		{Command: "one-command"},
+		{Command: "two-command"},
+	}
+	results := Random(&index.Index{Entries: entries}, "linux", "bash", "common", 2)
+	if len(results) != 2 {
+		t.Fatalf("len(results) = %d, want 2", len(results))
+	}
+	seen := make(map[string]bool, len(results))
+	for _, result := range results {
+		if result.Entry.Command == "" {
+			t.Error("Random() returned an empty command")
+		}
+		if seen[result.Entry.Command] {
+			t.Errorf("Random() returned duplicate command %q", result.Entry.Command)
+		}
+		seen[result.Entry.Command] = true
+	}
+}
+
 func TestSearchDeduplicatesCommands(t *testing.T) {
 	entries := []index.Entry{
 		{Title: "a", Description: "show disk usage", Command: "du -sh .", Platform: "common"},

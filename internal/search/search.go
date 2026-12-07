@@ -5,6 +5,7 @@ package search
 
 import (
 	"math"
+	"math/rand/v2"
 	"regexp"
 	"sort"
 	"strconv"
@@ -77,6 +78,42 @@ func New(idx *index.Index, m *model.Model, platform string, shells ...string) *S
 func (s *Searcher) WithDisplayServer(name string) *Searcher {
 	s.displayServer = name
 	return s
+}
+
+// Random returns up to limit randomly chosen entries that are compatible with
+// the active platform, shell, and display environment. It does not build the
+// ranking structures, so displaying a sample stays cheap.
+func Random(idx *index.Index, platform, shellName, displayServer string, limit int) []Result {
+	if idx == nil || limit <= 0 || idx.Count() == 0 {
+		return nil
+	}
+	s := &Searcher{idx: idx, platform: platform, shell: normalizeShell(shellName), displayServer: displayServer}
+	candidates := make([]index.Entry, 0, idx.Count())
+	seen := make(map[string]bool, idx.Count())
+	for _, entry := range idx.Entries {
+		if strings.TrimSpace(entry.Command) == "" || seen[entry.Command] {
+			continue
+		}
+		if !s.platformOK(entry.Platform) || !s.shellOK(entry.Shell) || !s.displayServerOK(entry.DisplayServer) {
+			continue
+		}
+		seen[entry.Command] = true
+		candidates = append(candidates, entry)
+	}
+	if len(candidates) == 0 {
+		return nil
+	}
+	if limit > len(candidates) {
+		limit = len(candidates)
+	}
+	rand.Shuffle(len(candidates), func(i, j int) {
+		candidates[i], candidates[j] = candidates[j], candidates[i]
+	})
+	results := make([]Result, limit)
+	for i := range results {
+		results[i] = Result{Entry: candidates[i], Recipe: candidates[i].Recipe}
+	}
+	return results
 }
 
 func normalizeShell(name string) string {

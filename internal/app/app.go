@@ -286,24 +286,34 @@ func (a *App) BuildIndex(ctx context.Context, tldrDir, cheatDir string) (string,
 	return a.IndexFile(), idx.Count(), nil
 }
 
-// Search runs a query and returns ranked, placeholder-filled commands.
-func (a *App) Search(ctx context.Context, opts SearchOptions) ([]search.Result, error) {
-	platform := opts.Platform
+// resolveFilters applies the configured defaults to the platform, shell, and
+// display environment, then validates the result.
+func (a *App) resolveFilters(opts SearchOptions) (platform, shellName, displayServer string, err error) {
+	platform = opts.Platform
 	if platform == "" || platform == "auto" {
 		platform = config.ResolvePlatform(a.Config.Platform)
 	}
 	if err := config.ValidatePlatform(platform); err != nil {
-		return nil, err
+		return "", "", "", err
 	}
-	shellName := opts.Shell
+	shellName = opts.Shell
 	if shellName == "" || shellName == "auto" {
 		shellName = shell.DetectFamily()
 	}
-	displayServer := opts.DisplayServer
+	displayServer = opts.DisplayServer
 	if displayServer == "" || displayServer == "auto" {
 		displayServer = display.Detect()
 	}
 	if err := display.Validate(displayServer); err != nil {
+		return "", "", "", err
+	}
+	return platform, shellName, displayServer, nil
+}
+
+// Search runs a query and returns ranked, placeholder-filled commands.
+func (a *App) Search(ctx context.Context, opts SearchOptions) ([]search.Result, error) {
+	platform, shellName, displayServer, err := a.resolveFilters(opts)
+	if err != nil {
 		return nil, err
 	}
 
@@ -349,6 +359,25 @@ func (a *App) Search(ctx context.Context, opts SearchOptions) ([]search.Result, 
 			results[i].Generated = true
 		}
 		results[i].Entry.Command = command
+	}
+	return results, nil
+}
+
+// Random returns up to opts.Limit randomly chosen commands that match the
+// active platform, shell, and display environment. It never loads the model:
+// sampling the reference table does not use embeddings.
+func (a *App) Random(ctx context.Context, opts SearchOptions) ([]search.Result, error) {
+	platform, shellName, displayServer, err := a.resolveFilters(opts)
+	if err != nil {
+		return nil, err
+	}
+	referenceIndex, err := a.EnsureIndex(ctx, nil, false, "", "")
+	if err != nil {
+		return nil, fmt.Errorf("reference index unavailable: %w", err)
+	}
+	results := search.Random(referenceIndex, platform, shellName, displayServer, opts.Limit)
+	if len(results) == 0 {
+		return nil, errors.New("no matching command")
 	}
 	return results, nil
 }
