@@ -1201,5 +1201,18 @@
       "settings",
       "active"
     ]
+  },
+  {
+    "title": "echo",
+    "description": "Check whether a variable is set before returning text",
+    "command": "echo ${variable:+variable is set and contains $variable}",
+    "keywords": [
+      "echo",
+      "check",
+      "whether",
+      "variable",
+      "returning",
+      "text"
+    ]
   }
 ]

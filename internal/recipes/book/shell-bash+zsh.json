@@ -119,15 +119,14 @@
   },
   {
     "title": "textimg",
-    "description": "Render ANSI-colored text directly to a PNG.",
+    "description": "Convert ANSI-colored text to a PNG.",
     "command": "textimg $'\\x1b[31mRED\\x1b[0m' -o {{destination}}",
     "keywords": [
       "textimg",
       "-o",
-      "render",
+      "convert",
       "ansi-colored",
       "text",
-      "directly",
       "png",
       "output",
       "format",
@@ -280,6 +279,70 @@
       "bash",
       "zsh",
       "string"
+    ]
+  },
+  {
+    "title": "history",
+    "description": "Recall a command from history by searching for a substring",
+    "command": "!?{{string}}?",
+    "keywords": [
+      "history",
+      "recall",
+      "command",
+      "searching",
+      "substring"
+    ]
+  },
+  {
+    "title": "history",
+    "description": "Run the previous command with one string replaced by another",
+    "command": "^{{string1}}^{{string2}}^",
+    "keywords": [
+      "history",
+      "previous",
+      "command",
+      "string",
+      "replaced",
+      "another"
+    ]
+  },
+  {
+    "title": "history",
+    "description": "Show the command at a negative history position and skip execution",
+    "command": "!-{{n}}:p",
+    "keywords": [
+      "history",
+      "command",
+      "negative",
+      "position",
+      "skip",
+      "execution"
+    ]
+  },
+  {
+    "title": "let",
+    "description": "Use the conditional operator in a shell arithmetic expression",
+    "command": "let \"{{result}} = ({{x}} > 10) ? {{x}} : 0\"",
+    "keywords": [
+      "let",
+      "conditional",
+      "operator",
+      "shell",
+      "arithmetic",
+      "expression"
+    ]
+  },
+  {
+    "title": "nvm",
+    "description": "Launch the Node.js REPL for a specific version",
+    "command": "nvm run {{node_version}} --version",
+    "keywords": [
+      "nvm",
+      "launch",
+      "node.js",
+      "repl",
+      "specific",
+      "version"
     ]
   }
 ]

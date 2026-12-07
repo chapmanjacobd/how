@@ -40,5 +40,41 @@
     "description": "Read the Wayland clipboard without a trailing newline. Print clipboard data of a specific type",
     "command": "wl-paste --no-newline --type {{mime}}",
     "keywords": ["wl-paste", "read", "wayland", "clipboard", "without", "trailing", "newline", "print", "data", "specific", "type"]
+  },
+  {
+    "title": "grim",
+    "description": "Screenshot a specific region under Wayland",
+    "command": "grim -g \"{{x_position}},{{y_position}} {{width}}x{{height}}\"",
+    "keywords": ["grim", "screenshot", "specific", "region", "wayland"]
+  },
+  {
+    "title": "swww",
+    "description": "Set a Wayland wallpaper with swww",
+    "command": "swww img {{path_to_image}}",
+    "keywords": ["swww", "wayland", "wallpaper"]
+  },
+  {
+    "title": "swww",
+    "description": "Set the wallpaper on specific outputs",
+    "command": "swww img -o {{output1,output2}} {{path_to_image}}",
+    "keywords": ["swww", "wallpaper", "specific", "outputs"]
+  },
+  {
+    "title": "swww",
+    "description": "Restore the last wallpaper",
+    "command": "swww restore",
+    "keywords": ["swww", "restore", "last", "wallpaper"]
+  },
+  {
+    "title": "swww",
+    "description": "Kill the swww daemon",
+    "command": "swww kill",
+    "keywords": ["swww", "kill", "daemon"]
+  },
+  {
+    "title": "swww",
+    "description": "Display output information from swww",
+    "command": "swww query",
+    "keywords": ["swww", "output", "information"]
   }
 ]

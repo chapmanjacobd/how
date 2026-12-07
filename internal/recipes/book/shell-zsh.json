@@ -1640,5 +1640,31 @@
     "description": "Parse zsh options into an associative array.",
     "command": "zparseopts -D -E -A opts f=flag o: -long:",
     "keywords": []
+  },
+  {
+    "title": "noglob",
+    "description": "Run a command in zsh with glob expansion disabled",
+    "command": "noglob {{command}}",
+    "keywords": [
+      "noglob",
+      "command",
+      "zsh",
+      "glob",
+      "expansion",
+      "disabled"
+    ]
+  },
+  {
+    "title": "antibody",
+    "description": "Bundle zsh plugins for static loading",
+    "command": "antibody bundle < {{~/.zsh_plugins.txt}} > {{~/.zsh_plugins.sh}}",
+    "keywords": [
+      "antibody",
+      "bundle",
+      "zsh",
+      "plugins",
+      "static",
+      "loading"
+    ]
   }
 ]

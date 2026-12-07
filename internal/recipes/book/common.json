@@ -28265,5 +28265,968 @@
       "ratio",
       "upscaling"
     ]
+  },
+  {
+    "title": "alacritty",
+    "description": "Run Alacritty with live configuration reload enabled",
+    "command": "alacritty --live-config-reload --config-file {{path_to_config.toml}}",
+    "keywords": [
+      "alacritty",
+      "live",
+      "configuration",
+      "reload",
+      "enabled"
+    ]
+  },
+  {
+    "title": "helix",
+    "description": "Open a file in the Helix editor",
+    "command": "helix {{path_to_file}}",
+    "keywords": [
+      "helix",
+      "open",
+      "file",
+      "editor"
+    ]
+  },
+  {
+    "title": "helix",
+    "description": "Open two files side by side in Helix",
+    "command": "helix --vsplit {{file1}} {{file2}}",
+    "keywords": [
+      "helix",
+      "open",
+      "two",
+      "files",
+      "side"
+    ]
+  },
+  {
+    "title": "huggingface-cli",
+    "description": "Log in to the Hugging Face Hub",
+    "command": "huggingface-cli login",
+    "keywords": [
+      "huggingface-cli",
+      "log",
+      "hugging",
+      "face",
+      "hub"
+    ]
+  },
+  {
+    "title": "huggingface-cli",
+    "description": "Show the logged-in Hugging Face user",
+    "command": "huggingface-cli whoami",
+    "keywords": [
+      "huggingface-cli",
+      "logged-in",
+      "hugging",
+      "face",
+      "user"
+    ]
+  },
+  {
+    "title": "huggingface-cli",
+    "description": "Log out of the Hugging Face Hub",
+    "command": "huggingface-cli logout",
+    "keywords": [
+      "huggingface-cli",
+      "log",
+      "out",
+      "hugging",
+      "face",
+      "hub"
+    ]
+  },
+  {
+    "title": "huggingface-cli",
+    "description": "Print information about the Hugging Face environment",
+    "command": "huggingface-cli env",
+    "keywords": [
+      "huggingface-cli",
+      "information",
+      "about",
+      "hugging",
+      "face",
+      "environment"
+    ]
+  },
+  {
+    "title": "huggingface-cli",
+    "description": "Download files from a Hugging Face repository",
+    "command": "huggingface-cli download --repo-type {{repo_type}} {{repo_id}} {{filename...}}",
+    "keywords": [
+      "huggingface-cli",
+      "download",
+      "files",
+      "hugging",
+      "face",
+      "repository"
+    ]
+  },
+  {
+    "title": "huggingface-cli",
+    "description": "Upload a file or directory to the Hugging Face Hub",
+    "command": "huggingface-cli upload --repo-type {{repo_type}} {{repo_id}} {{local_path}} {{repo_path}}",
+    "keywords": [
+      "huggingface-cli",
+      "upload",
+      "file",
+      "directory",
+      "hugging",
+      "face",
+      "hub"
+    ]
+  },
+  {
+    "title": "huggingface-cli",
+    "description": "Show downloaded Hugging Face repositories and their disk usage",
+    "command": "huggingface-cli scan-cache",
+    "keywords": [
+      "huggingface-cli",
+      "downloaded",
+      "hugging",
+      "face",
+      "repositories",
+      "disk",
+      "usage"
+    ]
+  },
+  {
+    "title": "huggingface-cli",
+    "description": "Delete Hugging Face cache entries interactively",
+    "command": "huggingface-cli delete-cache",
+    "keywords": [
+      "huggingface-cli",
+      "delete",
+      "hugging",
+      "face",
+      "cache",
+      "entries",
+      "interactively"
+    ]
+  },
+  {
+    "title": "exercism",
+    "description": "Configure the Exercism token and workspace",
+    "command": "exercism configure --token={{token}} --workspace={{path_to_workspace}}",
+    "keywords": [
+      "exercism",
+      "configure",
+      "token",
+      "workspace"
+    ]
+  },
+  {
+    "title": "rustup",
+    "description": "List installed Rust toolchains",
+    "command": "rustup list",
+    "keywords": [
+      "rustup",
+      "installed",
+      "rust",
+      "toolchains"
+    ]
+  },
+  {
+    "title": "ya",
+    "description": "Upgrade all Yandex Cloud CLI packages",
+    "command": "ya pack -u",
+    "keywords": [
+      "ya",
+      "upgrade",
+      "yandex",
+      "cloud",
+      "cli",
+      "packages"
+    ]
+  },
+  {
+    "title": "ya",
+    "description": "Publish a string message to a Yandex Cloud instance",
+    "command": "ya pub-to --str {{message}} {{receiver}} {{kind}}",
+    "keywords": [
+      "ya",
+      "publish",
+      "string",
+      "message",
+      "yandex",
+      "cloud",
+      "instance"
+    ]
+  },
+  {
+    "title": "eol",
+    "description": "Look up end-of-life dates for one or more products",
+    "command": "eol {{product...}} --format {{format}}",
+    "keywords": [
+      "eol",
+      "look",
+      "up",
+      "end-of-life",
+      "dates",
+      "products"
+    ]
+  },
+  {
+    "title": "conan",
+    "description": "Display the Conan frogarian",
+    "command": "conan frogarian",
+    "keywords": [
+      "conan",
+      "frogarian"
+    ]
+  },
+  {
+    "title": "grafana-cli",
+    "description": "List installed Grafana plugins",
+    "command": "grafana-cli plugins ls",
+    "keywords": [
+      "grafana-cli",
+      "installed",
+      "grafana",
+      "plugins"
+    ]
+  },
+  {
+    "title": "grafana-cli",
+    "description": "Install, update, or remove Grafana plugins",
+    "command": "grafana-cli plugins {{install|update|remove}} {{plugin...}}",
+    "keywords": [
+      "grafana-cli",
+      "install",
+      "update",
+      "grafana",
+      "plugins"
+    ]
+  },
+  {
+    "title": "ibmcloud",
+    "description": "Install the Cloud Foundry module for the IBM Cloud CLI",
+    "command": "ibmcloud cf install",
+    "keywords": [
+      "ibmcloud",
+      "install",
+      "cloud",
+      "foundry",
+      "module",
+      "ibm",
+      "cli"
+    ]
+  },
+  {
+    "title": "locust",
+    "description": "Run a headless Locust load test",
+    "command": "locust --no-web --clients={{100}} --hatch-rate={{1}} --host={{url}}",
+    "keywords": [
+      "locust",
+      "headless",
+      "load",
+      "test"
+    ]
+  },
+  {
+    "title": "meson",
+    "description": "Configure a Meson build directory",
+    "command": "meson setup {{build_dir}}",
+    "keywords": [
+      "meson",
+      "configure",
+      "build",
+      "directory"
+    ]
+  },
+  {
+    "title": "ohdear-cli",
+    "description": "Show the authenticated Oh Dear user",
+    "command": "ohdear-cli me",
+    "keywords": [
+      "ohdear-cli",
+      "authenticated",
+      "oh",
+      "dear",
+      "user"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Show changes since a relative date or date expression",
+    "command": "git diff 'HEAD@{3 months ago}'",
+    "keywords": [
+      "git",
+      "changes",
+      "since",
+      "relative",
+      "date",
+      "expression"
+    ]
+  },
+  {
+    "title": "git-imerge",
+    "description": "Abort an imerge operation and return to the previous branch",
+    "command": "git-imerge remove && git checkout {{previous_branch}}",
+    "keywords": [
+      "git-imerge",
+      "abort",
+      "imerge",
+      "operation",
+      "return",
+      "previous",
+      "branch"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Update every submodule to its latest commit",
+    "command": "git submodule foreach git pull",
+    "keywords": [
+      "git",
+      "update",
+      "submodule",
+      "latest",
+      "commit"
+    ]
+  },
+  {
+    "title": "gh",
+    "description": "Squash-merge a pull request with a custom subject",
+    "command": "gh pr merge {{pr_number}} --squash --subject {{commit_message}}",
+    "keywords": [
+      "gh",
+      "squash-merge",
+      "pull",
+      "request",
+      "custom",
+      "subject",
+      "commit",
+      "message",
+      "pr_number",
+      "commit_message"
+    ]
+  },
+  {
+    "title": "ssh",
+    "description": "Forward a local port without allocating a remote shell",
+    "command": "ssh -L {{9999}}:{{example.org}}:{{80}} -N -T {{user}}@{{host}}",
+    "keywords": [
+      "ssh",
+      "forward",
+      "local",
+      "port",
+      "allocating",
+      "remote",
+      "shell",
+      "9999",
+      "example.org",
+      "80",
+      "-N",
+      "-T"
+    ]
+  },
+  {
+    "title": "cloudflared",
+    "description": "Run a Cloudflare tunnel and write its logs to a file",
+    "command": "cloudflared tunnel --hostname {{hostname}} http://localhost:{{port}} --loglevel {{level}} --logfile {{path_to_file}}",
+    "keywords": [
+      "cloudflared",
+      "cloudflare",
+      "tunnel",
+      "write",
+      "logs",
+      "file"
+    ]
+  },
+  {
+    "title": "docker-slim",
+    "description": "Analyze Docker image layers with DockerSlim",
+    "command": "docker-slim xray --target {{image:tag}}",
+    "keywords": [
+      "docker-slim",
+      "analyze",
+      "docker",
+      "image",
+      "layers",
+      "dockerslim"
+    ]
+  },
+  {
+    "title": "docker-slim",
+    "description": "Lint a Dockerfile with DockerSlim",
+    "command": "docker-slim lint --target {{path_to_Dockerfile}}",
+    "keywords": [
+      "docker-slim",
+      "lint",
+      "dockerfile",
+      "dockerslim"
+    ]
+  },
+  {
+    "title": "docker-slim",
+    "description": "Build an optimized image with DockerSlim",
+    "command": "docker-slim build {{image:tag}}",
+    "keywords": [
+      "docker-slim",
+      "build",
+      "optimized",
+      "image",
+      "dockerslim"
+    ]
+  },
+  {
+    "title": "warp-cli",
+    "description": "Switch Cloudflare WARP to a specific mode",
+    "command": "warp-cli set-mode {{mode}}",
+    "keywords": [
+      "warp-cli",
+      "switch",
+      "cloudflare",
+      "warp",
+      "specific",
+      "mode"
+    ]
+  },
+  {
+    "title": "mlr",
+    "description": "Pretty-print JSON with Miller",
+    "command": "mlr --ijson --opprint cat",
+    "keywords": [
+      "mlr",
+      "pretty-print",
+      "json",
+      "miller"
+    ]
+  },
+  {
+    "title": "mlr",
+    "description": "Format JSON vertically with Miller",
+    "command": "mlr --ijson --ojson --jvstack cat",
+    "keywords": [
+      "mlr",
+      "format",
+      "json",
+      "vertically",
+      "miller"
+    ]
+  },
+  {
+    "title": "jello",
+    "description": "Build a JSON object from selected input keys",
+    "command": "jello '{\"{{key1}}\": _.{{key1}}, \"{{key2}}\": _.{{key2}}}'",
+    "keywords": [
+      "jello",
+      "build",
+      "json",
+      "object",
+      "selected",
+      "input",
+      "keys"
+    ]
+  },
+  {
+    "title": "pdftk",
+    "description": "Merge several PDF files into one",
+    "command": "pdftk {{file1.pdf file2.pdf ...}} cat output {{output.pdf}}",
+    "keywords": [
+      "pdftk",
+      "merge",
+      "several",
+      "pdf",
+      "files"
+    ]
+  },
+  {
+    "title": "libreoffice",
+    "description": "Open one or more files read-only",
+    "command": "libreoffice --view {{file...}}",
+    "keywords": [
+      "libreoffice",
+      "open",
+      "files",
+      "read-only"
+    ]
+  },
+  {
+    "title": "libreoffice",
+    "description": "Print file contents to stdout",
+    "command": "libreoffice --cat {{file...}}",
+    "keywords": [
+      "libreoffice",
+      "file",
+      "contents",
+      "stdout"
+    ]
+  },
+  {
+    "title": "libreoffice",
+    "description": "Print files with a specific printer",
+    "command": "libreoffice --pt {{printer_name}} {{file...}}",
+    "keywords": [
+      "libreoffice",
+      "files",
+      "specific",
+      "printer"
+    ]
+  },
+  {
+    "title": "sd",
+    "description": "Replace text across all files in a project",
+    "command": "sd '{{from}}' '{{to}}' \"$(find . -type f)\"",
+    "keywords": [
+      "sd",
+      "replace",
+      "text",
+      "across",
+      "files",
+      "project"
+    ]
+  },
+  {
+    "title": "rg",
+    "description": "Search filenames with ripgrep",
+    "command": "rg --files | rg {{regular_expression}}",
+    "keywords": [
+      "rg",
+      "search",
+      "filenames",
+      "ripgrep"
+    ]
+  },
+  {
+    "title": "yapf",
+    "description": "Format a Python file in place and show the diff",
+    "command": "yapf --diff --in-place {{path_to_file}}",
+    "keywords": [
+      "yapf",
+      "format",
+      "python",
+      "file",
+      "place",
+      "diff"
+    ]
+  },
+  {
+    "title": "czkawka-cli",
+    "description": "List duplicate or similar files in directories",
+    "command": "czkawka-cli {{dup|image}} --directories {{path_to_directory...}}",
+    "keywords": [
+      "czkawka-cli",
+      "duplicate",
+      "similar",
+      "files",
+      "directories"
+    ]
+  },
+  {
+    "title": "czkawka-cli",
+    "description": "Find duplicate files and delete them with a chosen method",
+    "command": "czkawka-cli dup --directories {{path_to_directory...}} --delete-method {{AEN|AEO|ON|OO|HARD|NONE}}",
+    "keywords": [
+      "czkawka-cli",
+      "find",
+      "duplicate",
+      "files",
+      "delete",
+      "chosen",
+      "method"
+    ]
+  },
+  {
+    "title": "fclones",
+    "description": "Dry-run soft links from a fclones file list",
+    "command": "fclones link --soft < {{path_to_file.txt}} --dry-run",
+    "keywords": [
+      "fclones",
+      "dry-run",
+      "soft",
+      "links",
+      "file"
+    ]
+  },
+  {
+    "title": "phan",
+    "description": "Analyze one or more PHP directories",
+    "command": "phan --directory {{path_to_directory}} --directory {{path_to_another_directory}}",
+    "keywords": [
+      "phan",
+      "analyze",
+      "php",
+      "directories"
+    ]
+  },
+  {
+    "title": "hledger",
+    "description": "Show historical end balances for a period",
+    "command": "hledger balance --historical --period '{{quarterly in 2024}}' {{assets}} {{liabilities}}",
+    "keywords": [
+      "hledger",
+      "historical",
+      "end",
+      "balances",
+      "period"
+    ]
+  },
+  {
+    "title": "minetest",
+    "description": "Host a Minetest world in server mode",
+    "command": "minetest --server --world {{name}}",
+    "keywords": [
+      "minetest",
+      "host",
+      "world",
+      "server",
+      "mode"
+    ]
+  },
+  {
+    "title": "minetest",
+    "description": "Write Minetest logs to a file",
+    "command": "minetest --logfile {{path_to_file}}",
+    "keywords": [
+      "minetest",
+      "write",
+      "logs",
+      "file"
+    ]
+  },
+  {
+    "title": "minetest",
+    "description": "Only write Minetest errors to the console",
+    "command": "minetest --quiet",
+    "keywords": [
+      "minetest",
+      "only",
+      "write",
+      "errors",
+      "console"
+    ]
+  },
+  {
+    "title": "minetestserver",
+    "description": "List available Minetest worlds",
+    "command": "minetestserver --world list",
+    "keywords": [
+      "minetestserver",
+      "available",
+      "minetest",
+      "worlds"
+    ]
+  },
+  {
+    "title": "minetestserver",
+    "description": "List available Minetest game IDs",
+    "command": "minetestserver --gameid list",
+    "keywords": [
+      "minetestserver",
+      "available",
+      "minetest",
+      "game",
+      "ids"
+    ]
+  },
+  {
+    "title": "minetestserver",
+    "description": "Migrate a Minetest world to another backend",
+    "command": "minetestserver --migrate {{sqlite3|leveldb|redis}}",
+    "keywords": [
+      "minetestserver",
+      "migrate",
+      "minetest",
+      "world",
+      "another",
+      "backend"
+    ]
+  },
+  {
+    "title": "mosquitto_pub",
+    "description": "Publish the contents of a file from stdin",
+    "command": "mosquitto_pub -t {{sensors/temperature}} -s < {{data.txt}}",
+    "keywords": [
+      "mosquitto_pub",
+      "publish",
+      "contents",
+      "file",
+      "stdin"
+    ]
+  },
+  {
+    "title": "zoxide",
+    "description": "Remove a directory from zoxide interactively",
+    "command": "zoxide remove {{path_to_directory}} --interactive",
+    "keywords": [
+      "zoxide",
+      "directory",
+      "interactively"
+    ]
+  },
+  {
+    "title": "cjxl",
+    "description": "Encode a lossless JPEG XL image with maximum effort",
+    "command": "cjxl --distance 0 --effort 9 {{path_to_image.ext}} {{path_to_output.jxl}}",
+    "keywords": [
+      "cjxl",
+      "encode",
+      "lossless",
+      "jpeg",
+      "xl",
+      "image",
+      "maximum",
+      "effort"
+    ]
+  },
+  {
+    "title": "stl2gts",
+    "description": "Convert an STL file to GTS and revert face normals",
+    "command": "stl2gts --revert < {{path_to_file.stl}} > {{path_to_file.gts}}",
+    "keywords": [
+      "stl2gts",
+      "convert",
+      "stl",
+      "file",
+      "gts",
+      "revert",
+      "face",
+      "normals"
+    ]
+  },
+  {
+    "title": "stl2gts",
+    "description": "Convert an STL file to GTS without merging vertices",
+    "command": "stl2gts --nomerge < {{path_to_file.stl}} > {{path_to_file.gts}}",
+    "keywords": [
+      "stl2gts",
+      "convert",
+      "stl",
+      "file",
+      "gts",
+      "merging",
+      "vertices"
+    ]
+  },
+  {
+    "title": "ppmditherbw",
+    "description": "Dither a PGM image",
+    "command": "ppmditherbw {{path_to_image.pgm}} > {{path_to_output.pgm}}",
+    "keywords": [
+      "ppmditherbw",
+      "dither",
+      "pgm",
+      "image"
+    ]
+  },
+  {
+    "title": "ppmditherbw",
+    "description": "Dither with the Atkinson method and a fixed seed",
+    "command": "ppmditherbw -atkinson -randomseed {{1337}} {{path_to_image.pgm}} > {{path_to_output.pgm}}",
+    "keywords": [
+      "ppmditherbw",
+      "dither",
+      "atkinson",
+      "method",
+      "fixed",
+      "seed"
+    ]
+  },
+  {
+    "title": "pampick",
+    "description": "Pick images from a PAM stream",
+    "command": "pampick {{image_number...}} < {{path_to_image.pam}} > {{path_to_output.pam}}",
+    "keywords": [
+      "pampick",
+      "pick",
+      "images",
+      "pam",
+      "stream"
+    ]
+  },
+  {
+    "title": "pamshadedrelief",
+    "description": "Apply a gamma-adjusted shaded relief effect",
+    "command": "pamshadedrelief -gamma {{factor}} < {{path_to_input.pam}} > {{path_to_output.pam}}",
+    "keywords": [
+      "pamshadedrelief",
+      "apply",
+      "gamma-adjusted",
+      "shaded",
+      "relief",
+      "effect"
+    ]
+  },
+  {
+    "title": "pgmtexture",
+    "description": "Generate an elliptical grayscale map",
+    "command": "pgmtexture -ellipse {{path_to_image.pgm}} > {{path_to_output.pgm}}",
+    "keywords": [
+      "pgmtexture",
+      "generate",
+      "elliptical",
+      "grayscale",
+      "map"
+    ]
+  },
+  {
+    "title": "pgmtexture",
+    "description": "Generate a diagonal grayscale map",
+    "command": "pgmtexture -diagonal {{path_to_image.pgm}} > {{path_to_output.pgm}}",
+    "keywords": [
+      "pgmtexture",
+      "generate",
+      "diagonal",
+      "grayscale",
+      "map"
+    ]
+  },
+  {
+    "title": "pi1topbm",
+    "description": "Convert an Atari Degas PI3 image to PBM",
+    "command": "pi1topbm {{path_to_atari_image.pi3}} > {{path_to_output_image.pbm}}",
+    "keywords": [
+      "pi1topbm",
+      "convert",
+      "atari",
+      "degas",
+      "pi3",
+      "image",
+      "pbm"
+    ]
+  },
+  {
+    "title": "ippeveps",
+    "description": "Print a file to stdout through an IPP Everywhere printer",
+    "command": "ippeveps {{path_to_file}}",
+    "keywords": [
+      "ippeveps",
+      "file",
+      "stdout",
+      "through",
+      "ipp",
+      "everywhere",
+      "printer"
+    ]
+  },
+  {
+    "title": "msfconsole",
+    "description": "Start Metasploit without the banner",
+    "command": "msfconsole --quiet",
+    "keywords": [
+      "msfconsole",
+      "start",
+      "metasploit",
+      "banner"
+    ]
+  },
+  {
+    "title": "msfconsole",
+    "description": "Start Metasploit without database support",
+    "command": "msfconsole --no-database",
+    "keywords": [
+      "msfconsole",
+      "start",
+      "metasploit",
+      "database",
+      "support"
+    ]
+  },
+  {
+    "title": "katana",
+    "description": "Discover URLs passively from subfinder output",
+    "command": "katana -passive",
+    "keywords": [
+      "katana",
+      "discover",
+      "urls",
+      "passively",
+      "subfinder",
+      "output"
+    ]
+  },
+  {
+    "title": "zlib-flate",
+    "description": "Compress a file with zlib",
+    "command": "zlib-flate -compress < {{path_to_input_file}} > {{path_to_compressed.zlib}}",
+    "keywords": [
+      "zlib-flate",
+      "compress",
+      "file",
+      "zlib"
+    ]
+  },
+  {
+    "title": "zlib-flate",
+    "description": "Uncompress a zlib file",
+    "command": "zlib-flate -uncompress < {{path_to_compressed.zlib}} > {{path_to_output_file}}",
+    "keywords": [
+      "zlib-flate",
+      "uncompress",
+      "zlib",
+      "file"
+    ]
+  },
+  {
+    "title": "zlib-flate",
+    "description": "Compress with a specific zlib level",
+    "command": "zlib-flate -compress={{compression_level}} < {{path_to_input_file}} > {{path_to_compressed.zlib}}",
+    "keywords": [
+      "zlib-flate",
+      "compress",
+      "specific",
+      "zlib",
+      "level"
+    ]
+  },
+  {
+    "title": "kosmorro",
+    "description": "Get ephemerides for a location",
+    "command": "kosmorro --latitude={{latitude}} --longitude={{longitude}}",
+    "keywords": [
+      "kosmorro",
+      "ephemerides",
+      "location"
+    ]
+  },
+  {
+    "title": "kosmorro",
+    "description": "Get ephemerides in a specific timezone",
+    "command": "kosmorro --latitude={{latitude}} --longitude={{longitude}} --timezone={{timezone}}",
+    "keywords": [
+      "kosmorro",
+      "ephemerides",
+      "specific",
+      "timezone"
+    ]
+  },
+  {
+    "title": "kosmorro",
+    "description": "Get ephemerides for a specific date",
+    "command": "kosmorro --latitude={{latitude}} --longitude={{longitude}} --date={{date}}",
+    "keywords": [
+      "kosmorro",
+      "ephemerides",
+      "specific",
+      "date"
+    ]
+  },
+  {
+    "title": "kosmorro",
+    "description": "Generate a PDF ephemeris",
+    "command": "kosmorro --format={{pdf}} --output={{path_to_file.pdf}}",
+    "keywords": [
+      "kosmorro",
+      "generate",
+      "pdf",
+      "ephemeris"
+    ]
+  },
+  {
+    "title": "roll",
+    "description": "Roll dice until the result is greater than a threshold",
+    "command": "roll \"{{2d20}}>{{10}}\"",
+    "keywords": [
+      "roll",
+      "dice",
+      "until",
+      "result",
+      "greater",
+      "threshold"
+    ]
   }
 ]

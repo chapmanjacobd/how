@@ -588,5 +588,122 @@
       "visual",
       "studio"
     ]
+  },
+  {
+    "title": "sc.exe",
+    "description": "Show the status of a Windows service",
+    "command": "sc.exe query {{service_name}}",
+    "keywords": [
+      "sc.exe",
+      "status",
+      "windows",
+      "service"
+    ]
+  },
+  {
+    "title": "sc.exe",
+    "description": "Create a Windows service",
+    "command": "sc.exe create {{service_name}} binpath= {{path\\to\\service_binary}}",
+    "keywords": [
+      "sc.exe",
+      "windows",
+      "service"
+    ]
+  },
+  {
+    "title": "sc.exe",
+    "description": "Delete a Windows service",
+    "command": "sc.exe delete {{service_name}}",
+    "keywords": [
+      "sc.exe",
+      "delete",
+      "windows",
+      "service"
+    ]
+  },
+  {
+    "title": "sc.exe",
+    "description": "Set the type of a Windows service",
+    "command": "sc.exe config {{service_name}} type= {{service_type}}",
+    "keywords": [
+      "sc.exe",
+      "type",
+      "windows",
+      "service"
+    ]
+  },
+  {
+    "title": "slmgr.vbs",
+    "description": "Display current Windows license information",
+    "command": "slmgr.vbs /dli",
+    "keywords": [
+      "slmgr.vbs",
+      "current",
+      "windows",
+      "license",
+      "information"
+    ]
+  },
+  {
+    "title": "slmgr.vbs",
+    "description": "Display the installation ID for the current device",
+    "command": "slmgr.vbs /dti",
+    "keywords": [
+      "slmgr.vbs",
+      "installation",
+      "id",
+      "current",
+      "device"
+    ]
+  },
+  {
+    "title": "slmgr.vbs",
+    "description": "Display the license expiration date and time",
+    "command": "slmgr.vbs /xpr",
+    "keywords": [
+      "slmgr.vbs",
+      "license",
+      "expiration",
+      "date",
+      "time"
+    ]
+  },
+  {
+    "title": "slmgr.vbs",
+    "description": "Install a new Windows product key",
+    "command": "slmgr.vbs /ipk {{product_key}}",
+    "keywords": [
+      "slmgr.vbs",
+      "install",
+      "new",
+      "windows",
+      "product",
+      "key"
+    ]
+  },
+  {
+    "title": "slmgr.vbs",
+    "description": "Activate the Windows license online",
+    "command": "slmgr.vbs /ato",
+    "keywords": [
+      "slmgr.vbs",
+      "activate",
+      "windows",
+      "license",
+      "online"
+    ]
+  },
+  {
+    "title": "slmgr.vbs",
+    "description": "Uninstall the current Windows product key",
+    "command": "slmgr.vbs /upk",
+    "keywords": [
+      "slmgr.vbs",
+      "uninstall",
+      "current",
+      "windows",
+      "product",
+      "key"
+    ]
   }
 ]

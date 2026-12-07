@@ -10350,5 +10350,753 @@
       "gentoo",
       "portage"
     ]
+  },
+  {
+    "title": "mkfs.ext2",
+    "description": "Create an ext2 filesystem on a partition",
+    "command": "mkfs.ext2 {{/dev/sdb1}}",
+    "keywords": [
+      "mkfs.ext2",
+      "ext2",
+      "filesystem",
+      "partition"
+    ]
+  },
+  {
+    "title": "mkfs.ext3",
+    "description": "Create an ext3 filesystem on a partition",
+    "command": "mkfs.ext3 {{/dev/sdb1}}",
+    "keywords": [
+      "mkfs.ext3",
+      "ext3",
+      "filesystem",
+      "partition"
+    ]
+  },
+  {
+    "title": "mkfs.vfat",
+    "description": "Create a FAT filesystem with a volume label",
+    "command": "mkfs.vfat -n {{volume_name}} {{/dev/sdb1}}",
+    "keywords": [
+      "mkfs.vfat",
+      "fat",
+      "filesystem",
+      "volume",
+      "label"
+    ]
+  },
+  {
+    "title": "mkfs.vfat",
+    "description": "Create a FAT filesystem with five file allocation tables",
+    "command": "mkfs.vfat -f 5 {{/dev/sdb1}}",
+    "keywords": [
+      "mkfs.vfat",
+      "fat",
+      "filesystem",
+      "five",
+      "file",
+      "allocation",
+      "tables"
+    ]
+  },
+  {
+    "title": "tune2fs",
+    "description": "Toggle a filesystem mount option without rewriting the filesystem",
+    "command": "tune2fs -o^{{nobarrier}} {{/dev/sdXN}}",
+    "keywords": [
+      "tune2fs",
+      "toggle",
+      "filesystem",
+      "mount",
+      "option",
+      "rewriting"
+    ]
+  },
+  {
+    "title": "loadkeys",
+    "description": "Load the keyboard map without printing output",
+    "command": "loadkeys --quiet",
+    "keywords": [
+      "loadkeys",
+      "load",
+      "keyboard",
+      "map",
+      "printing",
+      "output"
+    ]
+  },
+  {
+    "title": "fuser",
+    "description": "Identify processes using a TCP socket",
+    "command": "fuser --namespace tcp {{port}}",
+    "keywords": [
+      "fuser",
+      "identify",
+      "processes",
+      "tcp",
+      "socket"
+    ]
+  },
+  {
+    "title": "journalctl",
+    "description": "Show errors from the current boot",
+    "command": "journalctl -b --priority=3",
+    "keywords": [
+      "journalctl",
+      "errors",
+      "current",
+      "boot"
+    ]
+  },
+  {
+    "title": "bootctl",
+    "description": "Show firmware and bootloader information",
+    "command": "bootctl status",
+    "keywords": [
+      "bootctl",
+      "firmware",
+      "bootloader",
+      "information"
+    ]
+  },
+  {
+    "title": "busctl",
+    "description": "List peers on the D-Bus system bus",
+    "command": "busctl list",
+    "keywords": [
+      "busctl",
+      "peers",
+      "d-bus",
+      "system",
+      "bus"
+    ]
+  },
+  {
+    "title": "networkctl",
+    "description": "List network links and their status",
+    "command": "networkctl list",
+    "keywords": [
+      "networkctl",
+      "network",
+      "links",
+      "status"
+    ]
+  },
+  {
+    "title": "nmcli",
+    "description": "Activate a NetworkManager connection by UUID",
+    "command": "nmcli connection up uuid {{uuid}}",
+    "keywords": [
+      "nmcli",
+      "activate",
+      "networkmanager",
+      "connection",
+      "uuid"
+    ]
+  },
+  {
+    "title": "nmcli",
+    "description": "Deactivate a NetworkManager connection by UUID",
+    "command": "nmcli connection down uuid {{uuid}}",
+    "keywords": [
+      "nmcli",
+      "deactivate",
+      "networkmanager",
+      "connection",
+      "uuid"
+    ]
+  },
+  {
+    "title": "systemd-inhibit",
+    "description": "List active inhibition locks and their reasons",
+    "command": "systemd-inhibit --list",
+    "keywords": [
+      "systemd-inhibit",
+      "active",
+      "inhibition",
+      "locks",
+      "reasons"
+    ]
+  },
+  {
+    "title": "oomctl",
+    "description": "Show the cgroup and system state held by systemd-oomd",
+    "command": "oomctl dump",
+    "keywords": [
+      "oomctl",
+      "cgroup",
+      "system",
+      "state",
+      "held",
+      "systemd-oomd"
+    ]
+  },
+  {
+    "title": "rc-update",
+    "description": "List OpenRC services and the runlevels they belong to",
+    "command": "rc-update show",
+    "keywords": [
+      "rc-update",
+      "openrc",
+      "services",
+      "runlevels",
+      "belong"
+    ]
+  },
+  {
+    "title": "ntpq",
+    "description": "Start the NTP query tool in interactive mode",
+    "command": "ntpq --interactive",
+    "keywords": [
+      "ntpq",
+      "start",
+      "ntp",
+      "query",
+      "tool",
+      "interactive",
+      "mode"
+    ]
+  },
+  {
+    "title": "apt-add-repository",
+    "description": "Add an APT repository",
+    "command": "apt-add-repository {{repository_spec}}",
+    "keywords": [
+      "apt-add-repository",
+      "apt",
+      "repository"
+    ]
+  },
+  {
+    "title": "apt-add-repository",
+    "description": "Remove an APT repository",
+    "command": "apt-add-repository --remove {{repository_spec}}",
+    "keywords": [
+      "apt-add-repository",
+      "apt",
+      "repository"
+    ]
+  },
+  {
+    "title": "apt-add-repository",
+    "description": "Add an APT repository and update the package cache",
+    "command": "apt-add-repository --update {{repository_spec}}",
+    "keywords": [
+      "apt-add-repository",
+      "apt",
+      "repository",
+      "update",
+      "package",
+      "cache"
+    ]
+  },
+  {
+    "title": "apt-add-repository",
+    "description": "Enable source packages for an APT repository",
+    "command": "apt-add-repository --enable-source {{repository_spec}}",
+    "keywords": [
+      "apt-add-repository",
+      "enable",
+      "source",
+      "packages",
+      "apt",
+      "repository"
+    ]
+  },
+  {
+    "title": "dnf5",
+    "description": "Upgrade installed Fedora packages",
+    "command": "dnf5 upgrade",
+    "keywords": [
+      "dnf5",
+      "upgrade",
+      "installed",
+      "fedora",
+      "packages"
+    ]
+  },
+  {
+    "title": "dnf5",
+    "description": "Search Fedora packages by keyword",
+    "command": "dnf5 search {{keyword...}}",
+    "keywords": [
+      "dnf5",
+      "search",
+      "fedora",
+      "packages",
+      "keyword"
+    ]
+  },
+  {
+    "title": "dnf5",
+    "description": "Show details about a Fedora package",
+    "command": "dnf5 info {{package}}",
+    "keywords": [
+      "dnf5",
+      "details",
+      "about",
+      "fedora",
+      "package"
+    ]
+  },
+  {
+    "title": "dnf5",
+    "description": "Install one or more Fedora packages",
+    "command": "dnf5 install {{package...}}",
+    "keywords": [
+      "dnf5",
+      "install",
+      "fedora",
+      "packages"
+    ]
+  },
+  {
+    "title": "dnf5",
+    "description": "Remove one or more Fedora packages",
+    "command": "dnf5 remove {{package...}}",
+    "keywords": [
+      "dnf5",
+      "fedora",
+      "packages"
+    ]
+  },
+  {
+    "title": "dnf5",
+    "description": "List installed Fedora packages",
+    "command": "dnf5 list --installed",
+    "keywords": [
+      "dnf5",
+      "installed",
+      "fedora",
+      "packages"
+    ]
+  },
+  {
+    "title": "dnf5",
+    "description": "Find the package that provides a command",
+    "command": "dnf5 provides {{command}}",
+    "keywords": [
+      "dnf5",
+      "find",
+      "package",
+      "provides",
+      "command"
+    ]
+  },
+  {
+    "title": "dnf5",
+    "description": "Remove or expire all cached package data",
+    "command": "dnf5 clean all",
+    "keywords": [
+      "dnf5",
+      "expire",
+      "cached",
+      "package",
+      "data"
+    ]
+  },
+  {
+    "title": "yum",
+    "description": "Install a package on an older RPM distribution without prompting",
+    "command": "yum -y install {{package}}",
+    "keywords": [
+      "yum",
+      "install",
+      "package",
+      "older",
+      "rpm",
+      "distribution",
+      "prompting"
+    ]
+  },
+  {
+    "title": "yum",
+    "description": "Upgrade installed packages on an older RPM distribution",
+    "command": "yum upgrade",
+    "keywords": [
+      "yum",
+      "upgrade",
+      "installed",
+      "packages",
+      "older",
+      "rpm",
+      "distribution"
+    ]
+  },
+  {
+    "title": "pacman-mirrors",
+    "description": "Generate a Manjaro mirrorlist using only local mirrors",
+    "command": "pacman-mirrors --geoip",
+    "keywords": [
+      "pacman-mirrors",
+      "generate",
+      "manjaro",
+      "mirrorlist",
+      "only",
+      "local",
+      "mirrors"
+    ]
+  },
+  {
+    "title": "see",
+    "description": "View a file with the default mailcap viewer",
+    "command": "see {{file}}",
+    "keywords": [
+      "see",
+      "view",
+      "file",
+      "default",
+      "mailcap",
+      "viewer"
+    ]
+  },
+  {
+    "title": "compose",
+    "description": "Compose a file with the default mailcap editor",
+    "command": "compose {{file}}",
+    "keywords": [
+      "compose",
+      "file",
+      "default",
+      "mailcap",
+      "editor"
+    ]
+  },
+  {
+    "title": "qemu-img",
+    "description": "Convert a disk image between formats",
+    "command": "qemu-img convert -f {{vmdk}} -O {{qcow2}} {{input}} {{output}}",
+    "keywords": [
+      "qemu-img",
+      "convert",
+      "disk",
+      "image",
+      "between",
+      "formats"
+    ]
+  },
+  {
+    "title": "virt-sysprep",
+    "description": "Reset a VM's machine-id and prepare it for cloning",
+    "command": "virt-sysprep --domain {{vm_name}} --enable {{customizations}} --hostname {{host_name}} --operation machine-id",
+    "keywords": [
+      "virt-sysprep",
+      "reset",
+      "vm",
+      "s",
+      "machine-id",
+      "prepare",
+      "cloning"
+    ]
+  },
+  {
+    "title": "virt-viewer",
+    "description": "Select and display a running virtual machine",
+    "command": "virt-viewer",
+    "keywords": [
+      "virt-viewer",
+      "select",
+      "virtual",
+      "machine"
+    ]
+  },
+  {
+    "title": "mssh",
+    "description": "Open multiple SSH sessions in separate windows",
+    "command": "mssh {{user@host1}} {{user@host2}}",
+    "keywords": [
+      "mssh",
+      "open",
+      "multiple",
+      "ssh",
+      "sessions",
+      "separate",
+      "windows"
+    ]
+  },
+  {
+    "title": "journalctl",
+    "description": "Read the boot log and colorize it with tspin",
+    "command": "journalctl -b --follow | tspin",
+    "keywords": [
+      "journalctl",
+      "read",
+      "boot",
+      "log",
+      "colorize",
+      "tspin"
+    ]
+  },
+  {
+    "title": "pw-play",
+    "description": "Play a WAV file over the default PipeWire target",
+    "command": "pw-play {{path_to_file.wav}}",
+    "keywords": [
+      "pw-play",
+      "play",
+      "wav",
+      "file",
+      "default",
+      "pipewire",
+      "target"
+    ]
+  },
+  {
+    "title": "pw-play",
+    "description": "Play a WAV file at a specific volume",
+    "command": "pw-play --volume={{0.1}} {{path_to_file.wav}}",
+    "keywords": [
+      "pw-play",
+      "play",
+      "wav",
+      "file",
+      "specific",
+      "volume"
+    ]
+  },
+  {
+    "title": "pw-record",
+    "description": "Record audio with PipeWire",
+    "command": "pw-record {{path_to_file.wav}}",
+    "keywords": [
+      "pw-record",
+      "record",
+      "audio",
+      "pipewire"
+    ]
+  },
+  {
+    "title": "pw-record",
+    "description": "Record audio at a specific volume",
+    "command": "pw-record --volume={{0.1}} {{path_to_file.wav}}",
+    "keywords": [
+      "pw-record",
+      "record",
+      "audio",
+      "specific",
+      "volume"
+    ]
+  },
+  {
+    "title": "pw-record",
+    "description": "Record audio at a specific sample rate",
+    "command": "pw-record --rate={{6000}} {{path_to_file.wav}}",
+    "keywords": [
+      "pw-record",
+      "record",
+      "audio",
+      "specific",
+      "sample",
+      "rate"
+    ]
+  },
+  {
+    "title": "waydroid",
+    "description": "Start Waydroid",
+    "command": "waydroid",
+    "keywords": [
+      "waydroid",
+      "start"
+    ]
+  },
+  {
+    "title": "waydroid",
+    "description": "Launch an Android app by package name",
+    "command": "waydroid app launch {{com.example.app}}",
+    "keywords": [
+      "waydroid",
+      "launch",
+      "android",
+      "app",
+      "package",
+      "name"
+    ]
+  },
+  {
+    "title": "hwinfo",
+    "description": "List disks and CD-ROM drives in short form",
+    "command": "hwinfo --short --disk --cdrom",
+    "keywords": [
+      "hwinfo",
+      "disks",
+      "cd-rom",
+      "drives",
+      "short",
+      "form"
+    ]
+  },
+  {
+    "title": "krfb-virtualmonitor",
+    "description": "Create a virtual KRFB monitor",
+    "command": "krfb-virtualmonitor --resolution {{1920}}x{{1080}} --name {{monitor_name}} --password {{password}} --port {{5900}}",
+    "keywords": [
+      "krfb-virtualmonitor",
+      "virtual",
+      "krfb",
+      "monitor"
+    ]
+  },
+  {
+    "title": "genisoimage",
+    "description": "Create an ISO with files larger than 2 GiB",
+    "command": "genisoimage -o {{image.iso}} -allow-limited-size {{path_to_source_directory}}",
+    "keywords": [
+      "genisoimage",
+      "iso",
+      "files",
+      "larger",
+      "2",
+      "gib"
+    ]
+  },
+  {
+    "title": "wodim",
+    "description": "List optical drives available to wodim",
+    "command": "wodim --devices",
+    "keywords": [
+      "wodim",
+      "optical",
+      "drives",
+      "available"
+    ]
+  },
+  {
+    "title": "wodim",
+    "description": "Burn an audio-only disc",
+    "command": "wodim dev={{dev_optical_drive}} -audio {{track.cdaudio}}",
+    "keywords": [
+      "wodim",
+      "burn",
+      "audio-only",
+      "disc"
+    ]
+  },
+  {
+    "title": "wodim",
+    "description": "Burn a data disc and eject it when done",
+    "command": "wodim -eject dev={{dev_optical_drive}} -data {{file.iso}}",
+    "keywords": [
+      "wodim",
+      "burn",
+      "data",
+      "disc",
+      "eject",
+      "done"
+    ]
+  },
+  {
+    "title": "wodim",
+    "description": "Burn a data disc track-at-once",
+    "command": "wodim -tao dev={{dev_optical_drive}} -data {{file.iso}}",
+    "keywords": [
+      "wodim",
+      "burn",
+      "data",
+      "disc",
+      "track-at-once"
+    ]
+  },
+  {
+    "title": "fprint-verify",
+    "description": "Verify fingerprints for a specific user",
+    "command": "fprint-verify {{username}}",
+    "keywords": [
+      "fprint-verify",
+      "verify",
+      "fingerprints",
+      "specific",
+      "user"
+    ]
+  },
+  {
+    "title": "fprint-verify",
+    "description": "Fail when a fingerprint does not match",
+    "command": "fprint-verify --g-fatal-warnings",
+    "keywords": [
+      "fprint-verify",
+      "fail",
+      "fingerprint",
+      "does",
+      "not",
+      "match"
+    ]
+  },
+  {
+    "title": "makepkg",
+    "description": "Build an Arch package without checking source hashes",
+    "command": "makepkg --skipchecksums",
+    "keywords": [
+      "makepkg",
+      "build",
+      "arch",
+      "package",
+      "checking",
+      "source",
+      "hashes"
+    ]
+  },
+  {
+    "title": "yay",
+    "description": "Update only AUR packages with yay",
+    "command": "yay -Sua",
+    "keywords": [
+      "yay",
+      "update",
+      "only",
+      "aur",
+      "packages"
+    ]
+  },
+  {
+    "title": "protonvpn",
+    "description": "Connect to ProtonVPN with a specific server and protocol",
+    "command": "protonvpn connect {{server_name}} -p {{udp|tcp}}",
+    "keywords": [
+      "protonvpn",
+      "connect",
+      "specific",
+      "server",
+      "protocol"
+    ]
+  },
+  {
+    "title": "protonvpn",
+    "description": "Connect to a random ProtonVPN server",
+    "command": "protonvpn connect -r -p {{udp|tcp}}",
+    "keywords": [
+      "protonvpn",
+      "connect",
+      "random",
+      "server",
+      "-r",
+      "-p",
+      "r",
+      "p"
+    ]
+  },
+  {
+    "title": "protonvpn",
+    "description": "Refresh ProtonVPN configuration and server data",
+    "command": "protonvpn refresh",
+    "keywords": [
+      "protonvpn",
+      "refresh",
+      "configuration",
+      "server",
+      "data"
+    ]
+  },
+  {
+    "title": "steamos-session-select",
+    "description": "Switch a SteamOS session to game mode",
+    "command": "steamos-session-select gamescope",
+    "keywords": [
+      "steamos-session-select",
+      "switch",
+      "steamos",
+      "session",
+      "game",
+      "mode"
+    ]
   }
 ]

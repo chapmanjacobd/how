@@ -13834,5 +13834,84 @@
       "expression",
       "default.nix"
     ]
+  },
+  {
+    "title": "awk",
+    "description": "Print each line's fields in reverse order",
+    "command": "awk '{ for (i=NF; i>1; i--) printf(\"%s \", $i); print $1 }'",
+    "keywords": [
+      "awk",
+      "line",
+      "s",
+      "fields",
+      "reverse",
+      "order",
+      "loop"
+    ]
+  },
+  {
+    "title": "tac",
+    "description": "Reverse files and print the separator before each file",
+    "command": "tac -b {{path...}}",
+    "keywords": [
+      "tac",
+      "reverse",
+      "files",
+      "separator",
+      "file"
+    ]
+  },
+  {
+    "title": "parted",
+    "description": "Create a new partition table with a specified label type",
+    "command": "parted --script {{/dev/sdX}} mklabel {{gpt|msdos}}",
+    "keywords": [
+      "parted",
+      "new",
+      "partition",
+      "table",
+      "specified",
+      "label",
+      "type"
+    ]
+  },
+  {
+    "title": "lpoptions",
+    "description": "Remove the options of a specific printer",
+    "command": "lpoptions -d {{printer}} -x",
+    "keywords": [
+      "lpoptions",
+      "options",
+      "specific",
+      "printer"
+    ]
+  },
+  {
+    "title": "ssh-keygen",
+    "description": "Change a private key's format in place",
+    "command": "ssh-keygen -p -N \"\" -m PEM -f {{~/.ssh/key}}",
+    "keywords": [
+      "ssh-keygen",
+      "change",
+      "private",
+      "key",
+      "s",
+      "format",
+      "place"
+    ]
+  },
+  {
+    "title": "perldoc",
+    "description": "Read Perl's inline and module documentation",
+    "command": "perldoc perlrun ; perldoc {{module}} ; perldoc -f {{function}} ; perldoc -q {{faq}}",
+    "keywords": [
+      "perldoc",
+      "read",
+      "perl",
+      "s",
+      "inline",
+      "module",
+      "documentation"
+    ]
   }
 ]

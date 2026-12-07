@@ -323,5 +323,18 @@
     "description": "Parse short options with the getopts builtin.",
     "command": "while getopts \"{{opts}}\" {{variable}}; do case ${{variable}} in ... esac; done",
     "keywords": []
+  },
+  {
+    "title": "kubectl",
+    "description": "List contexts from a merged custom KUBECONFIG file",
+    "command": "export KUBECONFIG=\"{{$HOME/.kube/config:path/to/custom/kubeconfig.yaml}}\" kubectl config get-contexts",
+    "keywords": [
+      "kubectl",
+      "contexts",
+      "merged",
+      "custom",
+      "kubeconfig",
+      "file"
+    ]
   }
 ]

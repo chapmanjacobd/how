@@ -1997,7 +1997,7 @@
   },
   {
     "title": "who",
-    "description": "Detect when the current shell was entered through su",
+    "description": "Detect when the current shell was started with su",
     "command": "[[ $(who -m | awk '{ print $1 }') == $(whoami) ]] || echo \"You are su-ed to $(whoami)\"",
     "keywords": [
       "detect",
@@ -2005,7 +2005,9 @@
       "su",
       "who",
       "whoami",
-      "bash"
+      "bash",
+      "entered",
+      "through"
     ]
   },
   {
@@ -2648,6 +2650,21 @@
       "shell",
       "startup",
       "configuration"
+    ]
+  },
+  {
+    "title": "rbash",
+    "description": "Start a restricted Bash shell that reads commands from stdin",
+    "command": "rbash -s",
+    "keywords": [
+      "rbash",
+      "start",
+      "restricted",
+      "bash",
+      "shell",
+      "reads",
+      "commands",
+      "stdin"
     ]
   }
 ]
