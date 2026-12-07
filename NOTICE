@@ -86,6 +86,19 @@ TLS, DNS, process, and text-processing tips in the-book-of-secret-knowledge.
     Licensed under the MIT License.
     https://opensource.org/licenses/MIT
 
+ixartz/knowledge
+================
+
+Some recipes are adapted from the command-line, Git, macOS automation,
+Kubernetes, Nix, GPG, and zsh tips in the ixartz fork of Nikita Voloboev's
+knowledge wiki.
+
+    https://github.com/ixartz/knowledge
+    https://wiki.nikitavoloboev.xyz
+    Copyright (c) Nikita Voloboev
+    Licensed under the Creative Commons Attribution 4.0 International License.
+    https://creativecommons.org/licenses/by/4.0/
+
 chapmanjacobd/computer setup notes
 ==================================
 
