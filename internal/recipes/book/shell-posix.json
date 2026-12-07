@@ -837,5 +837,53 @@
       "terminal",
       "colors"
     ]
+  },
+  {
+    "title": "test",
+    "description": "Check whether a file is missing before continuing",
+    "command": "if [ ! -f {{path}} ]; then echo \"File not found!\"; fi",
+    "keywords": [
+      "check",
+      "file",
+      "missing",
+      "absent",
+      "not",
+      "exists",
+      "negated",
+      "test",
+      "condition",
+      "posix"
+    ]
+  },
+  {
+    "title": "sh",
+    "description": "Print a usage message when a script receives no arguments",
+    "command": "if [ $# -eq 0 ]; then echo \"usage: $0\"; fi",
+    "keywords": [
+      "check",
+      "arguments",
+      "script",
+      "usage",
+      "none",
+      "missing",
+      "parameter",
+      "posix"
+    ]
+  },
+  {
+    "title": "sh",
+    "description": "Save a command's output in a variable",
+    "command": "now=$(date)",
+    "keywords": [
+      "capture",
+      "save",
+      "command",
+      "output",
+      "variable",
+      "assignment",
+      "substitution",
+      "date",
+      "posix"
+    ]
   }
 ]

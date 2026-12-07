@@ -1567,5 +1567,20 @@
       "files",
       "zsh"
     ]
+  },
+  {
+    "title": "whence",
+    "description": "Print the body of a zsh function",
+    "command": "whence -f {{name}}",
+    "keywords": [
+      "print",
+      "show",
+      "body",
+      "definition",
+      "source",
+      "function",
+      "zsh",
+      "whence"
+    ]
   }
 ]

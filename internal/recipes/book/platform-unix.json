@@ -9623,5 +9623,125 @@
       "two",
       "weeks"
     ]
+  },
+  {
+    "title": "find",
+    "description": "Search multiple directory roots in one find call",
+    "command": "find {{path}} {{path2}} -name '{{pattern}}'",
+    "keywords": [
+      "search",
+      "multiple",
+      "directories",
+      "roots",
+      "two",
+      "find",
+      "name",
+      "pattern"
+    ]
+  },
+  {
+    "title": "sudo",
+    "description": "Start a root login shell with root's environment",
+    "command": "sudo -i",
+    "keywords": [
+      "start",
+      "root",
+      "login",
+      "shell",
+      "environment",
+      "home",
+      "sudo"
+    ]
+  },
+  {
+    "title": "dig",
+    "description": "Find your public IPv4 address with OpenDNS",
+    "command": "dig +short -4 A myip.opendns.com @resolver1.opendns.com",
+    "keywords": [
+      "public",
+      "ipv4",
+      "address",
+      "external",
+      "opendns",
+      "resolver",
+      "dns",
+      "dig"
+    ]
+  },
+  {
+    "title": "dig",
+    "description": "Find your public IPv6 address with the OpenDNS sandbox",
+    "command": "dig +short -6 AAAA myip.opendns.com @resolver1.ipv6-sandbox.opendns.com",
+    "keywords": [
+      "public",
+      "ipv6",
+      "address",
+      "external",
+      "opendns",
+      "sandbox",
+      "dns",
+      "dig"
+    ]
+  },
+  {
+    "title": "nix-build",
+    "description": "Build one package from a local nixpkgs checkout",
+    "command": "nix-build -A {{package}}",
+    "keywords": [
+      "build",
+      "package",
+      "attribute",
+      "local",
+      "nixpkgs",
+      "checkout",
+      "result",
+      "nix",
+      "nix-build"
+    ]
+  },
+  {
+    "title": "nix-env",
+    "description": "Install the result of a local Nix build into the user profile",
+    "command": "nix-env -i ./result",
+    "keywords": [
+      "install",
+      "result",
+      "build",
+      "user",
+      "profile",
+      "local",
+      "nix",
+      "nix-env"
+    ]
+  },
+  {
+    "title": "nix",
+    "description": "Build a package from default.nix with the newer Nix CLI",
+    "command": "nix build -f . {{package}}",
+    "keywords": [
+      "build",
+      "package",
+      "default.nix",
+      "local",
+      "checkout",
+      "new",
+      "cli",
+      "nix"
+    ]
+  },
+  {
+    "title": "nix-prefetch-url",
+    "description": "Prefetch a Nix package source and print its SHA256 hash",
+    "command": "nix-prefetch-url -A {{package}}.src",
+    "keywords": [
+      "prefetch",
+      "package",
+      "source",
+      "hash",
+      "sha256",
+      "fetch",
+      "nix",
+      "nix-prefetch-url"
+    ]
   }
 ]

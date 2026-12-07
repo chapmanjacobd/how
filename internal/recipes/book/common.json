@@ -17443,5 +17443,178 @@
       "before",
       "editing"
     ]
+  },
+  {
+    "title": "wget",
+    "description": "Download a page with its requisites for offline reading",
+    "command": "wget -H -E -k -p {{url}}",
+    "keywords": [
+      "mirror",
+      "page",
+      "offline",
+      "reading",
+      "images",
+      "stylesheets",
+      "requisites",
+      "assets",
+      "download",
+      "wget"
+    ]
+  },
+  {
+    "title": "curl",
+    "description": "Force curl to use HTTP/1.0",
+    "command": "curl -0 {{url}}",
+    "keywords": [
+      "force",
+      "curl",
+      "http",
+      "http1.0",
+      "http/1.0",
+      "version",
+      "legacy",
+      "request"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Fetch a GitHub pull request into a local branch and check it out",
+    "command": "git fetch -fu {{remote}} refs/pull/{{id}}/head:pr/{{id}} && git checkout pr/{{id}}",
+    "keywords": [
+      "fetch",
+      "github",
+      "pull request",
+      "pr",
+      "local",
+      "branch",
+      "checkout",
+      "refspec",
+      "git"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Delete every local pull request branch",
+    "command": "git checkout {{main_branch}} && git for-each-ref refs/heads/pr/* --format='%(refname)' | while read ref; do branch=${ref#refs/heads/}; git branch -D $branch; done",
+    "keywords": [
+      "delete",
+      "remove",
+      "local",
+      "pull request",
+      "pr",
+      "branches",
+      "cleanup",
+      "for-each-ref",
+      "git"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Fetch the upstream remote and merge it into the current branch",
+    "command": "git fetch upstream && git merge upstream/master",
+    "keywords": [
+      "sync",
+      "fork",
+      "upstream",
+      "fetch",
+      "merge",
+      "current",
+      "branch",
+      "git"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "List submodules through the internal Git helper",
+    "command": "git submodule--helper list",
+    "keywords": [
+      "list",
+      "submodules",
+      "internal",
+      "helper",
+      "plumbing",
+      "git"
+    ]
+  },
+  {
+    "title": "mix",
+    "description": "Create a new Phoenix application",
+    "command": "mix phx.new {{app}}",
+    "keywords": [
+      "create",
+      "new",
+      "phoenix",
+      "application",
+      "project",
+      "elixir",
+      "mix"
+    ]
+  },
+  {
+    "title": "tsc",
+    "description": "Emit a TypeScript compiler trace for performance analysis",
+    "command": "tsc --generateTrace {{path}}",
+    "keywords": [
+      "generate",
+      "typescript",
+      "compiler",
+      "trace",
+      "performance",
+      "profile",
+      "tsc"
+    ]
+  },
+  {
+    "title": "yarn",
+    "description": "Interactively upgrade dependencies to their latest versions",
+    "command": "yarn upgrade-interactive --latest",
+    "keywords": [
+      "upgrade",
+      "update",
+      "interactive",
+      "latest",
+      "dependencies",
+      "packages",
+      "yarn"
+    ]
+  },
+  {
+    "title": "anchor",
+    "description": "Build a Solana program in verifiable form",
+    "command": "anchor build --verifiable",
+    "keywords": [
+      "build",
+      "solana",
+      "program",
+      "verifiable",
+      "anchor",
+      "blockchain"
+    ]
+  },
+  {
+    "title": "swift",
+    "description": "Build and test a Swift package inside Docker",
+    "command": "swift docker test",
+    "keywords": [
+      "build",
+      "test",
+      "swift",
+      "package",
+      "docker",
+      "plugin"
+    ]
+  },
+  {
+    "title": "mediumexporter",
+    "description": "Export a Medium article to Markdown",
+    "command": "mediumexporter {{url}} > {{path}}",
+    "keywords": [
+      "export",
+      "medium",
+      "article",
+      "markdown",
+      "save",
+      "mediumexporter"
+    ]
   }
 ]

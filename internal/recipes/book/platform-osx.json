@@ -3911,5 +3911,234 @@
       "index",
       "volume"
     ]
+  },
+  {
+    "title": "find",
+    "description": "Delete Finder .DS_Store metadata files under a directory",
+    "command": "find {{path}} -iname '.DS_Store' -delete",
+    "keywords": [
+      "delete",
+      "remove",
+      "finder",
+      "metadata",
+      "ds_store",
+      "junk",
+      "clean",
+      "recursive",
+      "macos"
+    ]
+  },
+  {
+    "title": "defaults",
+    "description": "Remove the Dock show delay and set a short autohide animation",
+    "command": "defaults write com.apple.dock autohide-delay -int 0; defaults write com.apple.dock autohide-time-modifier -float 0.4; killall Dock",
+    "keywords": [
+      "remove",
+      "dock",
+      "show",
+      "delay",
+      "autohide",
+      "animation",
+      "speed",
+      "defaults",
+      "macos"
+    ]
+  },
+  {
+    "title": "osascript",
+    "description": "Send a key code with modifier keys held down",
+    "command": "osascript -e 'tell application \"System Events\" to key code 50 using {option down, control down}'",
+    "keywords": [
+      "send",
+      "key code",
+      "modifiers",
+      "option",
+      "control",
+      "grave",
+      "tilde",
+      "system events",
+      "macos",
+      "osascript"
+    ]
+  },
+  {
+    "title": "osascript",
+    "description": "Activate an application with JavaScript for Automation",
+    "command": "osascript -l JavaScript -e 'Application(\"Safari\").activate()'",
+    "keywords": [
+      "activate",
+      "bring",
+      "front",
+      "application",
+      "safari",
+      "jxa",
+      "javascript",
+      "macos",
+      "osascript"
+    ]
+  },
+  {
+    "title": "osascript",
+    "description": "Run a named Keyboard Maestro macro from the shell",
+    "command": "osascript -e 'tell application \"Keyboard Maestro Engine\" to do script \"{{macro}}\"'",
+    "keywords": [
+      "run",
+      "keyboard maestro",
+      "macro",
+      "engine",
+      "automation",
+      "macos",
+      "osascript"
+    ]
+  },
+  {
+    "title": "osascript",
+    "description": "Expand a Typinator abbreviation from a script",
+    "command": "osascript -e 'tell application \"Typinator\" to expand string \"{{abbreviation}}\"'",
+    "keywords": [
+      "expand",
+      "typinator",
+      "abbreviation",
+      "text",
+      "automation",
+      "macos",
+      "osascript"
+    ]
+  },
+  {
+    "title": "osascript",
+    "description": "Put text on the macOS clipboard with AppleScript",
+    "command": "osascript -e 'set the clipboard to \"{{text}}\"'",
+    "keywords": [
+      "put",
+      "set",
+      "text",
+      "clipboard",
+      "applescript",
+      "macos",
+      "osascript"
+    ]
+  },
+  {
+    "title": "osascript",
+    "description": "Count the open Safari windows",
+    "command": "osascript -e 'tell application \"Safari\" to get count of windows'",
+    "keywords": [
+      "count",
+      "open",
+      "safari",
+      "windows",
+      "tabs",
+      "number",
+      "macos",
+      "osascript"
+    ]
+  },
+  {
+    "title": "defaults",
+    "description": "Shorten the Keyboard Maestro editor mouse-pick countdown",
+    "command": "defaults write com.stairways.keyboardmaestro.editor MouseGetCountdown -int 3",
+    "keywords": [
+      "shorten",
+      "keyboard maestro",
+      "editor",
+      "mouse",
+      "countdown",
+      "preference",
+      "defaults",
+      "macos"
+    ]
+  },
+  {
+    "title": "defaults",
+    "description": "Make Timing task suggestions ignore the current project",
+    "command": "defaults write info.eurocomp.Timing2 letTaskSuggestionsOverrideExistingProjects -bool true",
+    "keywords": [
+      "timing",
+      "task",
+      "suggestions",
+      "ignore",
+      "current",
+      "project",
+      "preference",
+      "defaults",
+      "macos"
+    ]
+  },
+  {
+    "title": "defaults",
+    "description": "Select the first Timing suggestion by default",
+    "command": "defaults write info.eurocomp.Timing2 TaskActivitySuggestionsTableViewController.selectFirstSuggestionByDefault -bool true",
+    "keywords": [
+      "select",
+      "first",
+      "timing",
+      "suggestion",
+      "default",
+      "preference",
+      "defaults",
+      "macos"
+    ]
+  },
+  {
+    "title": "osascript",
+    "description": "Call Hammerspoon Lua code from AppleScript",
+    "command": "osascript -e 'tell application \"Hammerspoon\" to execute lua code \"{{code}}\"'",
+    "keywords": [
+      "call",
+      "run",
+      "hammerspoon",
+      "lua",
+      "code",
+      "applescript",
+      "automation",
+      "macos",
+      "osascript"
+    ]
+  },
+  {
+    "title": "open",
+    "description": "Trigger a Hammerspoon URL event without activating the app",
+    "command": "open -g hammerspoon://someAlert",
+    "keywords": [
+      "trigger",
+      "hammerspoon",
+      "url",
+      "event",
+      "background",
+      "without",
+      "activate",
+      "open",
+      "macos"
+    ]
+  },
+  {
+    "title": "kextunload",
+    "description": "Unload the internal keyboard driver to disable the built-in keyboard",
+    "command": "sudo kextunload /System/Library/Extensions/AppleUSBTopCase.kext/Contents/PlugIns/AppleUSBTCKeyboard.kext/",
+    "keywords": [
+      "unload",
+      "internal",
+      "keyboard",
+      "driver",
+      "disable",
+      "built-in",
+      "kext",
+      "macos"
+    ]
+  },
+  {
+    "title": "kextload",
+    "description": "Reload the internal keyboard driver",
+    "command": "sudo kextload /System/Library/Extensions/AppleUSBTopCase.kext/Contents/PlugIns/AppleUSBTCKeyboard.kext/",
+    "keywords": [
+      "reload",
+      "load",
+      "internal",
+      "keyboard",
+      "driver",
+      "kext",
+      "macos"
+    ]
   }
 ]
