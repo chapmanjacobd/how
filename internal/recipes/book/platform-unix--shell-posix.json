@@ -16,5 +16,11 @@
     "description": "List usernames from the password file",
     "command": "while IFS=: read -r user pass uid gid gecos home shell; do echo \"$user\"; done < /etc/passwd",
     "keywords": ["list", "users", "usernames", "passwd", "read", "fields", "colon", "posix"]
+  },
+  {
+    "title": "minikube",
+    "description": "Use minikube's Docker daemon",
+    "command": "eval $(minikube docker-env)",
+    "keywords": ["use", "minikube", "docker", "daemon", "environment", "eval", "shell"]
   }
 ]
