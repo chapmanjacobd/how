@@ -10,6 +10,7 @@ import (
 	"os"
 	"sort"
 	"strings"
+	"text/tabwriter"
 
 	"golang.org/x/term"
 
@@ -81,6 +82,10 @@ func (c *CLI) run(ctx context.Context, args []string) int {
 	case "doctor":
 		if len(args) == 1 {
 			return c.runDoctor(ctx, args[1:])
+		}
+	case "random":
+		if isFlagInvocation(args[1:]) {
+			return c.runRandom(ctx, args[1:])
 		}
 	case "model":
 		if isFlagInvocation(args[1:]) {
@@ -287,19 +292,79 @@ func (c *CLI) runIndex(ctx context.Context, args []string) int {
 	return 0
 }
 
+func (c *CLI) runRandom(ctx context.Context, args []string) int {
+	fs := flag.NewFlagSet("random", flag.ContinueOnError)
+	fs.SetOutput(c.Stderr)
+	fs.Usage = func() { c.usage(c.Stderr) }
+
+	var results int
+	var asJSON, asTable, noDescription bool
+	var platform, shellName, displayServer string
+	fs.IntVar(&results, "n", 0, "number of commands to print")
+	fs.IntVar(&results, "results", 0, "number of commands to print")
+	fs.BoolVar(&asJSON, "json", false, "print JSON")
+	fs.BoolVar(&asTable, "table", false, "print a table with description and command")
+	fs.BoolVar(&noDescription, "no-description", false, "do not print descriptions to stderr")
+	fs.StringVar(&platform, "platform", "", "tldr platform: auto, common, linux, osx, windows, android, freebsd, netbsd, openbsd, sunos")
+	fs.StringVar(&shellName, "shell", "", "shell family: auto, common, posix, bash, zsh, fish, nushell, elvish, xonsh, murex, powershell, cmd")
+	fs.StringVar(&displayServer, "display-server", "", "display environment: auto, common, x11, wayland, windows, macos")
+	if err := fs.Parse(args); err != nil {
+		return 2
+	}
+	if fs.NArg() > 0 {
+		c.println(c.Stderr, "how random: unexpected arguments:", strings.Join(fs.Args(), " "))
+		return 2
+	}
+	if results < 0 || results > config.MaxResults {
+		c.println(c.Stderr, "how random: -n must be between 0 and", config.MaxResults)
+		return 2
+	}
+	if asJSON && asTable {
+		c.println(c.Stderr, "how random: --json and --table cannot be combined")
+		return 2
+	}
+
+	a, cfg, err := c.setup()
+	if err != nil {
+		c.println(c.Stderr, "how:", err)
+		return 1
+	}
+	limit := cfg.Results
+	if results > 0 {
+		limit = results
+	}
+	res, err := a.Random(ctx, app.SearchOptions{
+		Limit:         limit,
+		Platform:      platform,
+		Shell:         shellName,
+		DisplayServer: displayServer,
+	})
+	if err != nil {
+		c.println(c.Stderr, "how random:", err)
+		return 1
+	}
+	return c.printResults(res, resultOutput{
+		asJSON:   asJSON,
+		asTable:  asTable,
+		describe: !noDescription,
+	})
+}
+
 func (c *CLI) runQuery(ctx context.Context, args []string) int {
 	fs := flag.NewFlagSet("how", flag.ContinueOnError)
 	fs.SetOutput(c.Stderr)
 	fs.Usage = func() { c.usage(c.Stderr) }
 
 	var results int
-	var asJSON, explain, lexical bool
+	var asJSON, asTable, explain, lexical, noDescription bool
 	var platform, shellName, displayServer string
 	fs.IntVar(&results, "n", 0, "number of commands to print")
 	fs.IntVar(&results, "results", 0, "number of commands to print")
 	fs.BoolVar(&asJSON, "json", false, "print JSON")
+	fs.BoolVar(&asTable, "table", false, "print a table with description and command")
 	fs.BoolVar(&explain, "explain", false, "show the matched entry and score")
 	fs.BoolVar(&lexical, "lexical", false, "rank with BM25 only")
+	fs.BoolVar(&noDescription, "no-description", false, "do not print descriptions to stderr")
 	fs.StringVar(&platform, "platform", "", "tldr platform: auto, common, linux, osx, windows, android, freebsd, netbsd, openbsd, sunos")
 	fs.StringVar(&shellName, "shell", "", "shell family: auto, common, posix, bash, zsh, fish, nushell, elvish, xonsh, murex, powershell, cmd")
 	fs.StringVar(&displayServer, "display-server", "", "display environment: auto, common, x11, wayland, windows, macos")
@@ -308,6 +373,10 @@ func (c *CLI) runQuery(ctx context.Context, args []string) int {
 	}
 	if results < 0 || results > config.MaxResults {
 		c.println(c.Stderr, "how: -n must be between 0 and", config.MaxResults)
+		return 2
+	}
+	if asJSON && asTable {
+		c.println(c.Stderr, "how: --json and --table cannot be combined")
 		return 2
 	}
 
@@ -352,13 +421,36 @@ func (c *CLI) runQuery(ctx context.Context, args []string) int {
 		return 1
 	}
 
-	if asJSON {
-		return c.printJSON(res)
+	return c.printResults(res, resultOutput{
+		asJSON:   asJSON,
+		asTable:  asTable,
+		explain:  explain,
+		describe: !noDescription,
+	})
+}
+
+// resultOutput controls how search results are rendered.
+type resultOutput struct {
+	asJSON   bool
+	asTable  bool
+	explain  bool
+	describe bool
+}
+
+func (c *CLI) printResults(results []search.Result, opts resultOutput) int {
+	if opts.asJSON {
+		return c.printJSON(results)
 	}
-	for _, result := range res {
-		c.println(c.Stdout, result.Entry.Command)
-		if explain {
+	if opts.asTable {
+		c.printTable(results)
+		return 0
+	}
+	for _, result := range results {
+		if opts.describe || opts.explain {
 			c.print(c.Stderr, "# %s — %s\n", result.Entry.Title, result.Entry.Description)
+		}
+		c.println(c.Stdout, result.Entry.Command)
+		if opts.explain {
 			if result.Entry.Source != "" {
 				c.print(c.Stderr, "# %s\n", result.Entry.Source)
 			}
@@ -370,6 +462,34 @@ func (c *CLI) runQuery(ctx context.Context, args []string) int {
 		}
 	}
 	return 0
+}
+
+func (c *CLI) printTable(results []search.Result) {
+	var out strings.Builder
+	w := tabwriter.NewWriter(&out, 0, 0, 2, ' ', 0)
+	if _, err := fmt.Fprintln(w, "DESCRIPTION\tCOMMAND"); err != nil {
+		c.writeErr = err
+		return
+	}
+	for _, result := range results {
+		if _, err := fmt.Fprintf(w, "%s\t%s\n", tableCell(result.Entry.Description), tableCell(result.Entry.Command)); err != nil {
+			c.writeErr = err
+			return
+		}
+	}
+	if err := w.Flush(); err != nil {
+		c.writeErr = err
+		return
+	}
+	c.print(c.Stdout, "%s", out.String())
+}
+
+var tableCellReplacer = strings.NewReplacer("\t", " ", "\r", " ", "\n", " ")
+
+// tableCell keeps one entry on one table row without collapsing meaningful
+// spacing inside a command.
+func tableCell(value string) string {
+	return tableCellReplacer.Replace(value)
 }
 
 type jsonResult struct {
@@ -514,12 +634,16 @@ Usage:
   how <description>                    print the best matching command
   how -n 3 <description>               print several candidates
   how --json <description>             print JSON
+  how --table <description>            print a table with description and command
   how --explain <description>          show the matched entry and score
   how --lexical <description>          rank with BM25 only
+  how --no-description <description>   do not print descriptions to stderr
   how --platform NAME <description>    search a specific tldr platform
   how --shell NAME <description>       search a shell family (auto, common, posix, bash, zsh, fish, nushell, elvish, xonsh, murex, powershell, cmd)
   how --display-server NAME <description>
                                        search a display environment (auto, common, x11, wayland, windows, macos)
+  how random [-n N] [--table] [--json]
+                                       print random commands from the index
   how init [zsh|bash|fish|powershell] [--pick]
                                        print shell integration; --pick uses fzf
   how completions [zsh|bash|fish|powershell]
@@ -529,6 +653,9 @@ Usage:
                                        build the command index
   how doctor                           show cache paths and status
   how version                          print the version
+
+Each printed command is preceded by its "# title — description" line on
+stderr. Use --no-description to suppress it.
 
 how uses the network only when a required file is missing. Models and indexes
 live in $XDG_DATA_HOME/how. Snapshots live in $XDG_CACHE_HOME/how.

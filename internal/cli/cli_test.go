@@ -62,6 +62,88 @@ func TestQueryLexical(t *testing.T) {
 	}
 }
 
+func TestQueryPrintsDescriptionToStderr(t *testing.T) {
+	c, stdout, stderr := testCLI(t)
+	code := c.Run(context.Background(), []string{"--lexical", "follow", "a", "log", "file"})
+	if code != 0 {
+		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
+	}
+	if got := strings.TrimSpace(stdout.String()); got != "tail -f {{path}}" {
+		t.Errorf("stdout = %q, want only the command", got)
+	}
+	if got := stderr.String(); !strings.Contains(got, "# tail — Follow a log file") {
+		t.Errorf("stderr = %q, want the prefixed description", got)
+	}
+}
+
+func TestQueryNoDescription(t *testing.T) {
+	c, _, stderr := testCLI(t)
+	code := c.Run(context.Background(), []string{"--lexical", "--no-description", "follow", "a", "log", "file"})
+	if code != 0 {
+		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
+	}
+	if got := stderr.String(); got != "" {
+		t.Errorf("stderr = %q, want no descriptions", got)
+	}
+}
+
+func TestQueryTable(t *testing.T) {
+	c, stdout, stderr := testCLI(t)
+	code := c.Run(context.Background(), []string{"--lexical", "--table", "follow", "a", "log", "file"})
+	if code != 0 {
+		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
+	}
+	out := stdout.String()
+	if !strings.Contains(out, "DESCRIPTION") || !strings.Contains(out, "COMMAND") {
+		t.Errorf("table output is missing headers:\n%s", out)
+	}
+	if !strings.Contains(out, "Follow a log file") || !strings.Contains(out, "tail -f {{path}}") {
+		t.Errorf("table output is missing the description or command:\n%s", out)
+	}
+	if got := stderr.String(); got != "" {
+		t.Errorf("stderr = %q, want no descriptions in table mode", got)
+	}
+}
+
+func TestQueryRejectsConflictingOutputModes(t *testing.T) {
+	c, _, _ := testCLI(t)
+	if code := c.Run(context.Background(), []string{"--json", "--table", "list", "files"}); code != 2 {
+		t.Errorf("Run() code = %d, want 2", code)
+	}
+}
+
+func TestRandom(t *testing.T) {
+	c, stdout, stderr := testCLI(t)
+	code := c.Run(context.Background(), []string{"random"})
+	if code != 0 {
+		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
+	}
+	if got := strings.TrimSpace(stdout.String()); got == "" {
+		t.Error("stdout is empty, want a random command")
+	}
+	if got := stderr.String(); !strings.Contains(got, "# ") {
+		t.Errorf("stderr = %q, want a prefixed description", got)
+	}
+}
+
+func TestRandomJSON(t *testing.T) {
+	c, stdout, stderr := testCLI(t)
+	code := c.Run(context.Background(), []string{"random", "-n", "5", "--json"})
+	if code != 0 {
+		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
+	}
+	var results []jsonResult
+	if err := json.Unmarshal(stdout.Bytes(), &results); err != nil {
+		t.Fatalf("invalid JSON: %v\n%s", err, stdout)
+	}
+	if len(results) == 0 || len(results) > 5 {
+		t.Fatalf("len(results) = %d, want between 1 and 5", len(results))
+	}
+	if results[0].Command == "" {
+		t.Error("random result has an empty command")
+	}
+}
+
 func TestQueryFromStdin(t *testing.T) {
 	c, stdout, stderr := testCLI(t)
 	c.Stdin = strings.NewReader("list open ports\n")
