@@ -13212,5 +13212,37 @@
       "temporary",
       "connect"
     ]
+  },
+  {
+    "title": "sc",
+    "description": "Open the sc ncurses spreadsheet in the terminal",
+    "command": "sc",
+    "keywords": [
+      "sc",
+      "spreadsheet",
+      "calculator",
+      "terminal",
+      "ncurses",
+      "tui",
+      "cells",
+      "table"
+    ]
+  },
+  {
+    "title": "saidar",
+    "description": "Show live system statistics in a terminal",
+    "command": "saidar",
+    "keywords": [
+      "saidar",
+      "system",
+      "statistics",
+      "stats",
+      "live",
+      "monitor",
+      "cpu",
+      "memory",
+      "network",
+      "terminal"
+    ]
   }
 ]

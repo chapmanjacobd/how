@@ -284,5 +284,26 @@
       "stty",
       "nc"
     ]
+  },
+  {
+    "title": "magick",
+    "description": "Create blurred wallpaper backgrounds from every JPEG and PNG in the current directory",
+    "command": "mkdir -p blurrybackgrounds && find . -maxdepth 1 -type f \\( -iname '*.jpg' -o -iname '*.png' \\) -exec sh -c 'for i do magick \"$i\" -quality 75 -strip -auto-orient -resize 4x4 -resize \"1920x1080!\" \"blurrybackgrounds/$(uuidgen).jpg\"; done' sh {} +",
+    "keywords": [
+      "magick",
+      "imagemagick",
+      "blur",
+      "blurred",
+      "wallpaper",
+      "background",
+      "batch",
+      "images",
+      "jpeg",
+      "png",
+      "resize",
+      "1920x1080",
+      "uuidgen",
+      "find"
+    ]
   }
 ]

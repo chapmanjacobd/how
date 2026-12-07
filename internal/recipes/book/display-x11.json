@@ -313,5 +313,70 @@
       "exit",
       "x11"
     ]
+  },
+  {
+    "title": "scrot",
+    "description": "Capture the focused window after a delay",
+    "command": "scrot -u -d {{seconds}}",
+    "keywords": [
+      "scrot",
+      "screenshot",
+      "capture",
+      "focused",
+      "window",
+      "delay",
+      "after",
+      "timer",
+      "x11"
+    ]
+  },
+  {
+    "title": "scrot",
+    "description": "Select a screen region, then capture it after a delay",
+    "command": "scrot -s -d {{seconds}}",
+    "keywords": [
+      "scrot",
+      "screenshot",
+      "capture",
+      "select",
+      "region",
+      "area",
+      "delay",
+      "after",
+      "x11"
+    ]
+  },
+  {
+    "title": "arandr",
+    "description": "Open the graphical display-layout editor",
+    "command": "arandr",
+    "keywords": [
+      "arandr",
+      "display",
+      "layout",
+      "monitor",
+      "screen",
+      "resolution",
+      "xrandr",
+      "gui",
+      "x11"
+    ]
+  },
+  {
+    "title": "i3-msg",
+    "description": "Print the i3 window tree as formatted JSON",
+    "command": "i3-msg -t get_tree | jq",
+    "keywords": [
+      "i3",
+      "i3-msg",
+      "window",
+      "tree",
+      "json",
+      "jq",
+      "format",
+      "pretty",
+      "print",
+      "x11"
+    ]
   }
 ]

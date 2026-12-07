@@ -4359,7 +4359,7 @@
   },
   {
     "title": "dnf",
-    "description": "Show a dnf transaction",
+    "description": "Show the packages in a dnf transaction",
     "command": "sudo dnf history info {{id}}",
     "keywords": [
       "show",
@@ -9300,6 +9300,23 @@
       "local",
       "network",
       "extract"
+    ]
+  },
+  {
+    "title": "chkservice",
+    "description": "Browse systemd services and start, stop, enable, or disable them",
+    "command": "chkservice",
+    "keywords": [
+      "chkservice",
+      "systemd",
+      "services",
+      "start",
+      "stop",
+      "enable",
+      "disable",
+      "browse",
+      "tui",
+      "root"
     ]
   }
 ]

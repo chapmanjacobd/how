@@ -27805,5 +27805,39 @@
       "netexec",
       "nxc"
     ]
+  },
+  {
+    "title": "ffmpeg",
+    "description": "Downscale a video to 960x540 at 30 fps",
+    "command": "ffmpeg -i {{path}} -r 30 -s 960x540 {{destination}}",
+    "keywords": [
+      "ffmpeg",
+      "downscale",
+      "video",
+      "960x540",
+      "540p",
+      "30",
+      "fps",
+      "resize",
+      "scale",
+      "smaller"
+    ]
+  },
+  {
+    "title": "duf",
+    "description": "Show disk usage and hide the special-device table. Omit special devices from the duf filesystem list",
+    "command": "duf --hide special",
+    "keywords": [
+      "duf",
+      "disk",
+      "usage",
+      "free",
+      "space",
+      "hide",
+      "special",
+      "devices",
+      "table",
+      "filesystem"
+    ]
   }
 ]
