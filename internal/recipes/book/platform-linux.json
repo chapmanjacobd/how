@@ -6114,5 +6114,115 @@
       "byte",
       "sectors"
     ]
+  },
+  {
+    "title": "tar",
+    "description": "Extract a tar archive into a directory named after the archive",
+    "command": "tar -xvf {{tarball}} --one-top-level",
+    "keywords": [
+      "extract",
+      "unpack",
+      "untar",
+      "archive",
+      "one-top-level",
+      "directory",
+      "named",
+      "after",
+      "gnu",
+      "tar"
+    ]
+  },
+  {
+    "title": "ps",
+    "description": "Force-kill VSCode Remote server processes for the current user",
+    "command": "ps ux -u \"$USER\" | grep '{{vscode_dir}}' | grep '[n]ode' | awk '{print $2}' | xargs -r kill -9",
+    "keywords": [
+      "force",
+      "kill",
+      "vscode",
+      "remote",
+      "server",
+      "processes",
+      "current",
+      "user",
+      "grep",
+      "bracket",
+      "awk",
+      "xargs",
+      "sigkill"
+    ]
+  },
+  {
+    "title": "squeue",
+    "description": "Show a user's queue with job ID, partition, name, state, time, node count, and directory",
+    "command": "squeue -u {{user}} -o \"%.10i %.9P %.8j %.2t %.10M %.6D %Z\"",
+    "keywords": [
+      "show",
+      "user",
+      "queue",
+      "job",
+      "id",
+      "partition",
+      "name",
+      "state",
+      "elapsed",
+      "time",
+      "node",
+      "count",
+      "working",
+      "directory",
+      "formatted",
+      "slurm"
+    ]
+  },
+  {
+    "title": "squeue",
+    "description": "List the current user's queued job IDs without a header",
+    "command": "squeue -u \"$USER\" -h -o %i",
+    "keywords": [
+      "list",
+      "current",
+      "user",
+      "queued",
+      "job",
+      "ids",
+      "header",
+      "slurm",
+      "picker"
+    ]
+  },
+  {
+    "title": "squeue",
+    "description": "Count a user's queued jobs",
+    "command": "squeue -u {{user}} -h | wc -l",
+    "keywords": [
+      "count",
+      "user",
+      "queued",
+      "jobs",
+      "line",
+      "header",
+      "slurm",
+      "queue"
+    ]
+  },
+  {
+    "title": "scancel",
+    "description": "Cancel every queued job belonging to a user",
+    "command": "squeue -u {{user}} -h | awk '{print $1}' | xargs scancel",
+    "keywords": [
+      "cancel",
+      "every",
+      "queued",
+      "job",
+      "belonging",
+      "user",
+      "mass",
+      "all",
+      "slurm",
+      "scancel",
+      "awk",
+      "xargs"
+    ]
   }
 ]

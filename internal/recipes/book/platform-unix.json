@@ -10163,5 +10163,61 @@
       "pipeline",
       "printf"
     ]
+  },
+  {
+    "title": "tar",
+    "description": "Create a gzipped tarball named after the current directory",
+    "command": "tar -czf \"../$(basename \"$PWD\").tar.gz\" --exclude='*/tmp' .",
+    "keywords": [
+      "create",
+      "archive",
+      "tarball",
+      "gzip",
+      "current",
+      "directory",
+      "self-naming",
+      "basename",
+      "pwd",
+      "parent",
+      "exclude",
+      "tmp",
+      "skipping"
+    ]
+  },
+  {
+    "title": "ls",
+    "description": "Show the newest entry in a directory",
+    "command": "ls -t {{path}} | head -n 1",
+    "keywords": [
+      "newest",
+      "latest",
+      "recent",
+      "entry",
+      "file",
+      "directory",
+      "list",
+      "sort",
+      "time",
+      "head",
+      "first"
+    ]
+  },
+  {
+    "title": "ps",
+    "description": "List the PIDs of processes owned by the current user",
+    "command": "ps -u \"$USER\" -o pid=",
+    "keywords": [
+      "list",
+      "pids",
+      "processes",
+      "owned",
+      "current",
+      "user",
+      "no",
+      "header",
+      "output",
+      "format",
+      "owner"
+    ]
   }
 ]
