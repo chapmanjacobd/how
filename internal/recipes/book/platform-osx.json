@@ -3800,5 +3800,116 @@
       "syntax",
       "-i"
     ]
+  },
+  {
+    "title": "defaults",
+    "description": "Remove the single-app Dock setting on macOS.",
+    "command": "defaults delete com.apple.dock single-app",
+    "keywords": [
+      "defaults",
+      "remove",
+      "macos",
+      "single-app",
+      "dock",
+      "setting"
+    ]
+  },
+  {
+    "title": "launchctl",
+    "description": "Load a launchd job from a plist on macOS.",
+    "command": "launchctl load {{path}}",
+    "keywords": [
+      "launchctl",
+      "load",
+      "macos",
+      "launchd",
+      "job",
+      "plist"
+    ]
+  },
+  {
+    "title": "launchctl",
+    "description": "Disable a job under launchd on macOS.",
+    "command": "sudo launchctl disable system/com.example.daemon",
+    "keywords": [
+      "launchctl",
+      "disable",
+      "launchd",
+      "job",
+      "macos"
+    ]
+  },
+  {
+    "title": "mdutil",
+    "description": "Turn Spotlight indexing off on all volumes.",
+    "command": "sudo mdutil -a -i off",
+    "keywords": [
+      "mdutil",
+      "-a",
+      "-i",
+      "turn",
+      "off",
+      "spotlight",
+      "indexing",
+      "volumes"
+    ]
+  },
+  {
+    "title": "networksetup",
+    "description": "Set a SOCKS proxy for a network service on macOS.",
+    "command": "sudo networksetup -setsocksfirewallproxy Wi-Fi 127.0.0.1 9999",
+    "keywords": [
+      "networksetup",
+      "-setsocksfirewallproxy",
+      "set",
+      "socks",
+      "proxy",
+      "macos",
+      "network",
+      "service"
+    ]
+  },
+  {
+    "title": "networksetup",
+    "description": "Turn the SOCKS proxy off for a network service on macOS.",
+    "command": "sudo networksetup -setsocksfirewallproxystate Wi-Fi off",
+    "keywords": [
+      "networksetup",
+      "-setsocksfirewallproxystate",
+      "turn",
+      "off",
+      "socks",
+      "proxy",
+      "macos",
+      "network",
+      "service"
+    ]
+  },
+  {
+    "title": "mdutil",
+    "description": "Turn Spotlight indexing on for a volume.",
+    "command": "sudo mdutil -i on /Volumes/Data",
+    "keywords": [
+      "mdutil",
+      "-i",
+      "turn",
+      "spotlight",
+      "indexing",
+      "volume"
+    ]
+  },
+  {
+    "title": "mdutil",
+    "description": "Erase the Spotlight index for a volume, then rebuild it.",
+    "command": "sudo mdutil -E /Volumes/Data",
+    "keywords": [
+      "mdutil",
+      "-E",
+      "erase",
+      "rebuild",
+      "spotlight",
+      "index",
+      "volume"
+    ]
   }
 ]

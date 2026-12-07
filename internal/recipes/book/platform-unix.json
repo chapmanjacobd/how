@@ -9188,5 +9188,440 @@
       "-a",
       "-delete"
     ]
+  },
+  {
+    "title": "tig",
+    "description": "Browse the status of Git in tig.",
+    "command": "tig status",
+    "keywords": [
+      "tig",
+      "browse",
+      "git",
+      "status"
+    ]
+  },
+  {
+    "title": "tig",
+    "description": "Browse git blame with tig.",
+    "command": "tig blame {{path}}",
+    "keywords": [
+      "tig",
+      "browse",
+      "git",
+      "blame"
+    ]
+  },
+  {
+    "title": "tmux",
+    "description": "Start a tmux session with a name.",
+    "command": "tmux new -s {{name}}",
+    "keywords": [
+      "tmux",
+      "-s",
+      "start",
+      "named",
+      "session"
+    ]
+  },
+  {
+    "title": "tmux",
+    "description": "Attach to a session with the given name.",
+    "command": "tmux a -t {{name}}",
+    "keywords": [
+      "tmux",
+      "-t",
+      "attach",
+      "named",
+      "session"
+    ]
+  },
+  {
+    "title": "tmux",
+    "description": "Start a detached session that runs a command.",
+    "command": "tmux new -d -s {{name}} '{{command}}'",
+    "keywords": [
+      "tmux",
+      "-d",
+      "-s",
+      "start",
+      "detached",
+      "session",
+      "running",
+      "command"
+    ]
+  },
+  {
+    "title": "tmux",
+    "description": "Kill the session with the given name.",
+    "command": "tmux kill-session -t {{name}}",
+    "keywords": [
+      "tmux",
+      "-t",
+      "kill",
+      "named",
+      "session"
+    ]
+  },
+  {
+    "title": "tmux",
+    "description": "Send the command to a pane.",
+    "command": "tmux send-keys -t {{name}}:0 '{{command}}' Enter",
+    "keywords": [
+      "tmux",
+      "-t",
+      "send",
+      "command",
+      "pane"
+    ]
+  },
+  {
+    "title": "tmux",
+    "description": "Print the contents that are visible in a pane.",
+    "command": "tmux capture-pane -p -t {{name}}:0",
+    "keywords": [
+      "tmux",
+      "-p",
+      "-t",
+      "print",
+      "visible",
+      "contents",
+      "pane"
+    ]
+  },
+  {
+    "title": "tmux",
+    "description": "Read the last hundred lines from the tmux pane.",
+    "command": "tmux capture-pane -p -S -100 -t {{name}}:0",
+    "keywords": [
+      "tmux",
+      "-p",
+      "-S",
+      "-t",
+      "read",
+      "last",
+      "hundred",
+      "lines",
+      "pane"
+    ]
+  },
+  {
+    "title": "tmux",
+    "description": "Start a detached tmux session only if it does not exist yet.",
+    "command": "tmux has-session -t work 2>/dev/null || tmux new -d -s work",
+    "keywords": [
+      "tmux",
+      "-t",
+      "-d",
+      "-s",
+      "start",
+      "detached",
+      "session",
+      "when",
+      "exist",
+      "has-session",
+      "exists"
+    ]
+  },
+  {
+    "title": "pass",
+    "description": "Initialize the password store using a GPG key.",
+    "command": "pass init {{key_id}}",
+    "keywords": [
+      "pass",
+      "initialize",
+      "password",
+      "store",
+      "gpg",
+      "key"
+    ]
+  },
+  {
+    "title": "pass",
+    "description": "Add an entry to the password store.",
+    "command": "pass insert {{path}}",
+    "keywords": [
+      "pass",
+      "add",
+      "password",
+      "entry"
+    ]
+  },
+  {
+    "title": "pass",
+    "description": "Print an entry from the password store.",
+    "command": "pass show {{path}}",
+    "keywords": [
+      "pass",
+      "print",
+      "password",
+      "entry"
+    ]
+  },
+  {
+    "title": "pass",
+    "description": "Generate a password 32 characters long.",
+    "command": "pass generate {{path}} 32",
+    "keywords": [
+      "pass",
+      "generate",
+      "32-character",
+      "password"
+    ]
+  },
+  {
+    "title": "pass",
+    "description": "Generate a password without symbols, then copy it to the clipboard.",
+    "command": "pass generate -n -c {{path}} 20",
+    "keywords": [
+      "pass",
+      "-n",
+      "-c",
+      "generate",
+      "password",
+      "without",
+      "symbols",
+      "copy",
+      "clipboard"
+    ]
+  },
+  {
+    "title": "pass",
+    "description": "Push changes in the password store to its Git remote.",
+    "command": "pass git push -u --all",
+    "keywords": [
+      "pass",
+      "-u",
+      "--all",
+      "push",
+      "password",
+      "store",
+      "changes",
+      "git",
+      "remote"
+    ]
+  },
+  {
+    "title": "pass",
+    "description": "Initialize a subdirectory of the password store for a team.",
+    "command": "pass init -p work {{email}}",
+    "keywords": [
+      "pass",
+      "-p",
+      "initialize",
+      "password",
+      "store",
+      "subdirectory",
+      "team"
+    ]
+  },
+  {
+    "title": "nix",
+    "description": "Override an input of a Nix flake using a local path.",
+    "command": "nix build .#hello --override-input nixpkgs path:/path/to/nixpkgs",
+    "keywords": [
+      "nix",
+      "--override-input",
+      "override",
+      "flake",
+      "input",
+      "local",
+      "path"
+    ]
+  },
+  {
+    "title": "nix",
+    "description": "Run a package from Nix with the given arguments.",
+    "command": "nix run nixpkgs#hello -- --greeting Hi",
+    "keywords": [
+      "nix",
+      "--greeting",
+      "run",
+      "package",
+      "arguments"
+    ]
+  },
+  {
+    "title": "nix",
+    "description": "Run make test from within a Nix development shell.",
+    "command": "nix develop --command make test",
+    "keywords": [
+      "nix",
+      "--command",
+      "run",
+      "make",
+      "test",
+      "inside",
+      "development",
+      "shell"
+    ]
+  },
+  {
+    "title": "spf",
+    "description": "Use a custom hotkey file for superfile.",
+    "command": "spf --hotkey-file ./keys.toml",
+    "keywords": [
+      "spf",
+      "--hotkey-file",
+      "custom",
+      "superfile",
+      "hotkey",
+      "file"
+    ]
+  },
+  {
+    "title": "nix",
+    "description": "Inspect a path in the store.",
+    "command": "nix path-info -Sh ./result",
+    "keywords": [
+      "nix",
+      "-Sh",
+      "inspect",
+      "store",
+      "path"
+    ]
+  },
+  {
+    "title": "spf",
+    "description": "Rewrite the superfile configuration file using the defaults.",
+    "command": "spf --fix-config-file",
+    "keywords": [
+      "spf",
+      "--fix-config-file",
+      "rewrite",
+      "superfile",
+      "configuration",
+      "file",
+      "defaults"
+    ]
+  },
+  {
+    "title": "spf",
+    "description": "Load an alternate configuration file for superfile.",
+    "command": "spf -c ./config.toml",
+    "keywords": [
+      "spf",
+      "-c",
+      "load",
+      "alternate",
+      "superfile",
+      "configuration",
+      "file"
+    ]
+  },
+  {
+    "title": "spf",
+    "description": "Reset the hotkeys of superfile to the defaults.",
+    "command": "spf --fix-hotkeys",
+    "keywords": [
+      "spf",
+      "--fix-hotkeys",
+      "reset",
+      "superfile",
+      "hotkeys",
+      "defaults"
+    ]
+  },
+  {
+    "title": "nix",
+    "description": "Build a local Nix flake's default package.",
+    "command": "nix build .#packages.x86_64-linux.default",
+    "keywords": [
+      "nix",
+      "build",
+      "default",
+      "package",
+      "local",
+      "flake"
+    ]
+  },
+  {
+    "title": "nix",
+    "description": "Show why a Nix package depends on another one.",
+    "command": "nix why-depends nixpkgs#git nixpkgs#zlib",
+    "keywords": [
+      "nix",
+      "show",
+      "why",
+      "one",
+      "package",
+      "depends"
+    ]
+  },
+  {
+    "title": "nix",
+    "description": "Build an output of a Nix flake.",
+    "command": "nix build .#package",
+    "keywords": [
+      "nix",
+      "build",
+      "flake",
+      "output"
+    ]
+  },
+  {
+    "title": "nix",
+    "description": "Run a Nix package without installing it.",
+    "command": "nix shell nixpkgs#package",
+    "keywords": [
+      "nix",
+      "run",
+      "package",
+      "without",
+      "installing"
+    ]
+  },
+  {
+    "title": "nix",
+    "description": "Install a package from Nix into your profile.",
+    "command": "nix profile install nixpkgs#package",
+    "keywords": [
+      "nix",
+      "install",
+      "package",
+      "profile"
+    ]
+  },
+  {
+    "title": "nix-collect-garbage",
+    "description": "Delete the old Nix generations.",
+    "command": "nix-collect-garbage -d",
+    "keywords": [
+      "nix-collect-garbage",
+      "-d",
+      "delete",
+      "old",
+      "nix",
+      "generations"
+    ]
+  },
+  {
+    "title": "nix-store",
+    "description": "Preview the dead paths in the Nix store.",
+    "command": "nix-store --gc --print-dead",
+    "keywords": [
+      "nix-store",
+      "--gc",
+      "--print-dead",
+      "preview",
+      "dead",
+      "nix",
+      "store",
+      "paths"
+    ]
+  },
+  {
+    "title": "nix-collect-garbage",
+    "description": "Delete the Nix generations that are older than two weeks.",
+    "command": "nix-collect-garbage --delete-older-than 14d",
+    "keywords": [
+      "nix-collect-garbage",
+      "--delete-older-than",
+      "delete",
+      "nix",
+      "generations",
+      "older",
+      "two",
+      "weeks"
+    ]
   }
 ]

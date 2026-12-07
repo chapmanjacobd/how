@@ -640,7 +640,7 @@ var commonCommands = map[string]bool{
 	"gpg": true, "grep": true, "gunzip": true, "gzip": true, "head": true,
 	"ip":  true,
 	"jot": true, "journalctl": true, "jq": true, "kill": true, "killall": true, "ln": true,
-	"lsof": true, "ls": true, "magick": true, "make": true, "mkdir": true,
+	"lsof": true, "ls": true, "less": true, "magick": true, "make": true, "mkdir": true,
 	"mount": true, "mpv": true, "mv": true, "nc": true, "nmap": true,
 	"nmcli": true, "npm": true, "open": true, "osascript": true, "pwgen": true, "qrencode": true, "sleep": true, "source": true,
 	"openssl": true, "passwd": true, "pgrep": true, "ping": true, "pip": true,
@@ -649,7 +649,7 @@ var commonCommands = map[string]bool{
 	"shuf":   true,
 	"sample": true, "sips": true, "sort": true, "ss": true, "ssh": true, "stat": true, "systemctl": true,
 	"tail": true, "tar": true, "tcpdump": true, "top": true, "touch": true,
-	"traceroute": true, "umount": true, "uniq": true, "unzip": true,
+	"traceroute": true, "tr": true, "umount": true, "uniq": true, "unzip": true,
 	"uptime": true, "useradd": true, "uuidgen": true, "wc": true, "zip": true,
 }
 

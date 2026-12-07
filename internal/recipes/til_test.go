@@ -41,7 +41,7 @@ func TestRyanCheleyTILRecipeTricksRank(t *testing.T) {
 		{
 			name:     "atuin successful commands after a time",
 			platform: "linux",
-			shell:    "bash",
+			shell:    "common",
 			query:    "search atuin for commands that succeeded after a time",
 			want:     "atuin search --exit 0 --after",
 		},
@@ -62,7 +62,7 @@ func TestRyanCheleyTILRecipeTricksRank(t *testing.T) {
 		{
 			name:     "atuin dedup",
 			platform: "linux",
-			shell:    "bash",
+			shell:    "common",
 			query:    "deduplicate atuin history before a date",
 			want:     "atuin history dedup --before",
 		},

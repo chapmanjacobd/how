@@ -5527,5 +5527,49 @@
       "dependencies",
       "problems"
     ]
+  },
+  {
+    "title": "mysqld_safe",
+    "description": "Start MySQL in recovery mode so the root password can be reset.",
+    "command": "sudo mysqld_safe --user=mysql --skip-grant-tables --skip-networking &",
+    "keywords": [
+      "mysqld_safe",
+      "--user",
+      "--skip-grant-tables",
+      "--skip-networking",
+      "start",
+      "mysql",
+      "recovery",
+      "mode",
+      "reset",
+      "root",
+      "password"
+    ]
+  },
+  {
+    "title": "nixos-rebuild",
+    "description": "Switch a NixOS host over to a flake configuration.",
+    "command": "sudo nixos-rebuild switch --flake .#myhost",
+    "keywords": [
+      "nixos-rebuild",
+      "--flake",
+      "switch",
+      "nixos",
+      "host",
+      "flake",
+      "configuration"
+    ]
+  },
+  {
+    "title": "nixos-option",
+    "description": "Show the value of a NixOS option.",
+    "command": "nixos-option services.nginx.enable",
+    "keywords": [
+      "nixos-option",
+      "show",
+      "nixos",
+      "option",
+      "value"
+    ]
   }
 ]
