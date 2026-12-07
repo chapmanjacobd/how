@@ -10440,5 +10440,1681 @@
       "registry",
       "hub"
     ]
+  },
+  {
+    "title": "rg",
+    "description": "Print matches as JSON Lines for another program to parse.",
+    "command": "rg --json '{{pattern}}' {{path}}",
+    "keywords": [
+      "rg",
+      "ripgrep",
+      "--json",
+      "matches",
+      "json",
+      "lines",
+      "another",
+      "program",
+      "parse",
+      "record"
+    ]
+  },
+  {
+    "title": "rg",
+    "description": "Define a custom file type and search only that type.",
+    "command": "rg --type-add 'web:*.{html,css,js}' -t web '{{pattern}}' {{path}}",
+    "keywords": [
+      "rg",
+      "ripgrep",
+      "--type-add",
+      "-t",
+      "custom",
+      "type",
+      "search",
+      "only",
+      "definition",
+      "lasts"
+    ]
+  },
+  {
+    "title": "rg",
+    "description": "Search for every pattern listed on its own line in a file.",
+    "command": "rg -f {{patterns_file}} {{path}}",
+    "keywords": [
+      "rg",
+      "ripgrep",
+      "-f",
+      "search",
+      "pattern",
+      "listed",
+      "own",
+      "line",
+      "well",
+      "lines"
+    ]
+  },
+  {
+    "title": "fd",
+    "description": "Find entries modified within a relative time such as 2weeks or 10min.",
+    "command": "fd --changed-within {{duration}} {{path}}",
+    "keywords": [
+      "fd",
+      "fd-find",
+      "--changed-within",
+      "find",
+      "entries",
+      "modified",
+      "within",
+      "relative",
+      "time",
+      "such"
+    ]
+  },
+  {
+    "title": "fd",
+    "description": "Feed NUL-separated paths to xargs so names with spaces and newlines survive.",
+    "command": "fd -0 -e {{ext}} | xargs -0 {{command}}",
+    "keywords": [
+      "fd",
+      "fd-find",
+      "-e",
+      "feed",
+      "nul-separated",
+      "paths",
+      "xargs",
+      "names",
+      "spaces",
+      "newlines"
+    ]
+  },
+  {
+    "title": "fd",
+    "description": "Format every C and C++ source file in place.",
+    "command": "fd -e h -e cpp -x clang-format -i",
+    "keywords": [
+      "fd",
+      "fd-find",
+      "-e",
+      "-x",
+      "-i",
+      "format",
+      "source",
+      "place",
+      "repeat",
+      "extension"
+    ]
+  },
+  {
+    "title": "bat",
+    "description": "Show only the lines that changed in a file, with Git-style markers.",
+    "command": "bat --diff {{path}}",
+    "keywords": [
+      "bat",
+      "batcat",
+      "--diff",
+      "only",
+      "lines",
+      "changed",
+      "git-style",
+      "markers",
+      "diff-context",
+      "count"
+    ]
+  },
+  {
+    "title": "bat",
+    "description": "Treat files matching a glob as a known language.",
+    "command": "bat --map-syntax '{{glob}}:{{syntax}}' {{path}}",
+    "keywords": [
+      "bat",
+      "batcat",
+      "--map-syntax",
+      "treat",
+      "matching",
+      "glob",
+      "known",
+      "language",
+      "useful",
+      "extensionless"
+    ]
+  },
+  {
+    "title": "bat",
+    "description": "Write a commented default configuration file that documents themes, paging, and style settings.",
+    "command": "bat --generate-config-file",
+    "keywords": [
+      "bat",
+      "batcat",
+      "--generate-config-file",
+      "write",
+      "commented",
+      "default",
+      "configuration",
+      "documents",
+      "themes",
+      "paging"
+    ]
+  },
+  {
+    "title": "ag",
+    "description": "Search a tree while skipping a directory.",
+    "command": "ag --ignore-dir {{directory}} '{{pattern}}' {{path}}",
+    "keywords": [
+      "ag",
+      "silver-searcher",
+      "the-silver-searcher",
+      "--ignore-dir",
+      "search",
+      "tree",
+      "skipping",
+      "directory",
+      "repeat",
+      "option"
+    ]
+  },
+  {
+    "title": "ag",
+    "description": "Match only whole words.",
+    "command": "ag -w '{{pattern}}' {{path}}",
+    "keywords": [
+      "ag",
+      "silver-searcher",
+      "the-silver-searcher",
+      "-w",
+      "match",
+      "whole",
+      "words",
+      "only",
+      "avoids",
+      "matching"
+    ]
+  },
+  {
+    "title": "ugrep",
+    "description": "Require two patterns on the same line.",
+    "command": "ugrep -e '{{pattern1}}' --and '{{pattern2}}' {{path}}",
+    "keywords": [
+      "ugrep",
+      "-e",
+      "--and",
+      "require",
+      "two",
+      "patterns",
+      "line",
+      "form",
+      "ugrep's",
+      "boolean"
+    ]
+  },
+  {
+    "title": "ugrep",
+    "description": "Keep lines that match the first pattern but not the second.",
+    "command": "ugrep -e '{{pattern1}}' --andnot '{{pattern2}}' {{path}}",
+    "keywords": [
+      "ugrep",
+      "-e",
+      "--andnot",
+      "keep",
+      "lines",
+      "match",
+      "first",
+      "pattern",
+      "second"
+    ]
+  },
+  {
+    "title": "rich",
+    "description": "Print a Rich markup string with a horizontal rule above or below it.",
+    "command": "rich --print '{{markup}}' --rule --rule-style {{style}}",
+    "keywords": [
+      "rich",
+      "--print",
+      "--rule",
+      "--rule-style",
+      "markup",
+      "string",
+      "horizontal",
+      "rule",
+      "above",
+      "below"
+    ]
+  },
+  {
+    "title": "glow",
+    "description": "Render Markdown with a fixed line width.",
+    "command": "glow -w {{width}} {{path}}",
+    "keywords": [
+      "glow",
+      "-w",
+      "render",
+      "markdown",
+      "fixed",
+      "line",
+      "width",
+      "keeps",
+      "tables",
+      "paragraphs"
+    ]
+  },
+  {
+    "title": "glow",
+    "description": "Use a named or JSON style file when rendering Markdown.",
+    "command": "glow -s {{style}} {{path}}",
+    "keywords": [
+      "glow",
+      "-s",
+      "named",
+      "json",
+      "style",
+      "rendering",
+      "markdown"
+    ]
+  },
+  {
+    "title": "sd",
+    "description": "Replace a fixed string without interpreting regex metacharacters.",
+    "command": "sd -F '{{literal}}' '{{replacement}}' {{path}}",
+    "keywords": [
+      "sd",
+      "-F",
+      "replace",
+      "fixed",
+      "string",
+      "interpreting",
+      "regex",
+      "metacharacters",
+      "patterns",
+      "full"
+    ]
+  },
+  {
+    "title": "sd",
+    "description": "Run the replacement across the whole input instead of line by line.",
+    "command": "sd -A '{{pattern}}' '{{replacement}}' {{path}}",
+    "keywords": [
+      "sd",
+      "-A",
+      "replacement",
+      "across",
+      "whole",
+      "input",
+      "instead",
+      "line",
+      "allows",
+      "match"
+    ]
+  },
+  {
+    "title": "jq",
+    "description": "Sum a stream of JSON numbers from one or more files.",
+    "command": "jq -n 'reduce inputs as $x (0; . + $x)' {{path}}",
+    "keywords": [
+      "jq",
+      "-n",
+      "sum",
+      "stream",
+      "json",
+      "numbers",
+      "one",
+      "starts",
+      "null",
+      "input"
+    ]
+  },
+  {
+    "title": "jq",
+    "description": "Lowercase every string value in a nested document while leaving numbers, booleans, keys, and structure alone.",
+    "command": "jq 'walk(if type == \"string\" then ascii_downcase else . end)' {{path}}",
+    "keywords": [
+      "jq",
+      "lowercase",
+      "string",
+      "nested",
+      "document",
+      "leaving",
+      "numbers",
+      "booleans",
+      "keys",
+      "structure"
+    ]
+  },
+  {
+    "title": "yq",
+    "description": "Use kislyuk yq to query YAML and emit YAML instead of JSON.",
+    "command": "yq -y '.{{key}}' {{path}}",
+    "keywords": [
+      "yq",
+      "kislyuk",
+      "-y",
+      "query",
+      "yaml",
+      "emit",
+      "instead",
+      "json",
+      "wrapper's",
+      "yaml-output"
+    ]
+  },
+  {
+    "title": "yq",
+    "description": "Query YAML while preserving custom tags, styles, and comments.",
+    "command": "yq -Y '.{{key}}' {{path}}",
+    "keywords": [
+      "yq",
+      "kislyuk",
+      "-Y",
+      "query",
+      "yaml",
+      "preserving",
+      "custom",
+      "tags",
+      "styles",
+      "comments"
+    ]
+  },
+  {
+    "title": "yq",
+    "description": "Edit a YAML file in place with the kislyuk wrapper.",
+    "command": "yq -i -y '.{{key}} = \"{{value}}\"' {{path}}",
+    "keywords": [
+      "yq",
+      "kislyuk",
+      "-i",
+      "-y",
+      "edit",
+      "yaml",
+      "place",
+      "wrapper",
+      "query",
+      "passed"
+    ]
+  },
+  {
+    "title": "jo",
+    "description": "Build a pretty-printed JSON object from shell words.",
+    "command": "jo -p name={{name}} n={{count}} parser=false",
+    "keywords": [
+      "jo",
+      "json",
+      "object-builder",
+      "-p",
+      "build",
+      "pretty-printed",
+      "object",
+      "shell",
+      "words",
+      "types"
+    ]
+  },
+  {
+    "title": "jo",
+    "description": "Build a JSON array from standard input with jo.",
+    "command": "seq 1 10 | jo -a",
+    "keywords": [
+      "jo",
+      "json",
+      "object-builder",
+      "-a",
+      "build",
+      "array",
+      "one",
+      "per",
+      "input",
+      "line",
+      "stdin",
+      "lines",
+      "values",
+      "seq"
+    ]
+  },
+  {
+    "title": "jo",
+    "description": "Nest JSON objects by command substitution.",
+    "command": "jo -p name={{name}} object=$(jo fruit=Orange point=$(jo x=10 y=20) number=17) sunday=false",
+    "keywords": [
+      "jo",
+      "json",
+      "object-builder",
+      "-p",
+      "nest",
+      "objects",
+      "command",
+      "substitution",
+      "inner",
+      "returns"
+    ]
+  },
+  {
+    "title": "jql",
+    "description": "Query concatenated JSON documents.",
+    "command": "printf '{ \"a\": 1 }{ \"a\": 2 }' | jql '\"a\"'",
+    "keywords": [
+      "jql",
+      "query",
+      "concatenated",
+      "json",
+      "documents",
+      "applies",
+      "document",
+      "prints",
+      "one",
+      "result",
+      "apply",
+      "every",
+      "printf",
+      "concatenated-stream"
+    ]
+  },
+  {
+    "title": "jql",
+    "description": "Build an array from several selectors.",
+    "command": "jql '\"a\",\"b\",\"c\"' {{path}}",
+    "keywords": [
+      "jql",
+      "build",
+      "array",
+      "several",
+      "selectors",
+      "comma",
+      "group",
+      "separator",
+      "output",
+      "selected"
+    ]
+  },
+  {
+    "title": "jql",
+    "description": "Recursively walk every value in a document.",
+    "command": "jql '..' {{path}}",
+    "keywords": [
+      "jql",
+      "recursively",
+      "walk",
+      "document"
+    ]
+  },
+  {
+    "title": "jql",
+    "description": "Print a string result without the surrounding JSON quotes.",
+    "command": "jql -r '\"{{key}}\"' {{path}}",
+    "keywords": [
+      "jql",
+      "-r",
+      "string",
+      "result",
+      "surrounding",
+      "json",
+      "quotes",
+      "equivalent",
+      "raw"
+    ]
+  },
+  {
+    "title": "jql",
+    "description": "Process one JSON document per line as the stream arrives.",
+    "command": "jql -s '\"{{key}}\"' {{path}}",
+    "keywords": [
+      "jql",
+      "-s",
+      "process",
+      "one",
+      "json",
+      "document",
+      "per",
+      "line",
+      "stream",
+      "arrives"
+    ]
+  },
+  {
+    "title": "gojq",
+    "description": "Read an integer larger than 64 bits without losing precision.",
+    "command": "echo '{\"foo\": 4722366482869645213696}' | gojq .foo",
+    "keywords": [
+      "gojq",
+      "read",
+      "integer",
+      "larger",
+      "bits",
+      "losing",
+      "precision",
+      "gojq's",
+      "number",
+      "handling",
+      "64-bit",
+      "large",
+      "large-integer",
+      "big"
+    ]
+  },
+  {
+    "title": "gojq",
+    "description": "Evaluate a recursive jq function with arbitrary-precision integers.",
+    "command": "gojq -n 'def fact($n): if $n < 1 then 1 else $n * fact($n - 1) end; fact(50)'",
+    "keywords": [
+      "gojq",
+      "-n",
+      "evaluate",
+      "recursive",
+      "function",
+      "arbitrary-precision",
+      "integers"
+    ]
+  },
+  {
+    "title": "gojq",
+    "description": "Bind the same expression against different input shapes with jq's alternative destructuring operator.",
+    "command": "echo '{\"a\":1} [2] 3' | gojq '. as {$a} ?// [$a] ?// $a | $a'",
+    "keywords": [
+      "gojq",
+      "bind",
+      "expression",
+      "against",
+      "different",
+      "input",
+      "shapes",
+      "jq's",
+      "alternative",
+      "destructuring"
+    ]
+  },
+  {
+    "title": "rjo",
+    "description": "Build a pretty-printed JSON object with the Rust port of jo.",
+    "command": "rjo -p name={{name}} n={{count}} parser=false",
+    "keywords": [
+      "rjo",
+      "json",
+      "rust",
+      "-p",
+      "build",
+      "pretty-printed",
+      "object",
+      "port",
+      "argument",
+      "syntax"
+    ]
+  },
+  {
+    "title": "rjo",
+    "description": "Build a JSON array from one value per input line with the Rust jo port.",
+    "command": "seq 1 10 | rjo -a",
+    "keywords": [
+      "rjo",
+      "json",
+      "rust",
+      "-a",
+      "build",
+      "array",
+      "one",
+      "per",
+      "input",
+      "line",
+      "port",
+      "lines",
+      "values",
+      "seq"
+    ]
+  },
+  {
+    "title": "rjo",
+    "description": "Nest objects by command substitution with rjo.",
+    "command": "rjo -p name={{name}} object=$(rjo fruit=Orange point=$(rjo x=10 y=20) number=17) sunday=false",
+    "keywords": [
+      "rjo",
+      "json",
+      "rust",
+      "-p",
+      "nest",
+      "objects",
+      "command",
+      "substitution"
+    ]
+  },
+  {
+    "title": "rjo",
+    "description": "Convert multiple key=value lines into one JSON object per line.",
+    "command": "echo -e \"a=b c=d\\n e=f g=h\" | rjo",
+    "keywords": [
+      "rjo",
+      "json",
+      "rust",
+      "-e",
+      "multiple",
+      "key",
+      "lines",
+      "one",
+      "object",
+      "per"
+    ]
+  },
+  {
+    "title": "tv",
+    "description": "Sort the table rows by a key before rendering.",
+    "command": "tv -s {{key}} {{path}}",
+    "keywords": [
+      "tv",
+      "tidy-viewer",
+      "-s",
+      "sort",
+      "table",
+      "rows",
+      "key",
+      "rendering"
+    ]
+  },
+  {
+    "title": "tv",
+    "description": "Emit a Markdown table instead of an ASCII table.",
+    "command": "tv --style markdown {{path}}",
+    "keywords": [
+      "tv",
+      "tidy-viewer",
+      "--style",
+      "emit",
+      "markdown",
+      "table",
+      "instead",
+      "ascii",
+      "styles",
+      "include"
+    ]
+  },
+  {
+    "title": "csvq",
+    "description": "Query a CSV file with SQL by loading it from standard input.",
+    "command": "csvq 'select {{columns}} from stdin' < {{path}}",
+    "keywords": [
+      "csvq",
+      "query",
+      "csv",
+      "sql",
+      "loading",
+      "standard",
+      "input",
+      "infers",
+      "header",
+      "row"
+    ]
+  },
+  {
+    "title": "csvq",
+    "description": "Query tab-separated input.",
+    "command": "csvq -d '\\t' 'select count(*) from stdin' < {{path}}",
+    "keywords": [
+      "csvq",
+      "-d",
+      "query",
+      "tab-separated",
+      "input",
+      "any",
+      "single-character",
+      "delimiter"
+    ]
+  },
+  {
+    "title": "csvq",
+    "description": "Query a CSV file with no header row.",
+    "command": "csvq --no-header 'select c1, c2 from stdin' < {{path}}",
+    "keywords": [
+      "csvq",
+      "--no-header",
+      "query",
+      "headerless",
+      "csv",
+      "columns",
+      "named",
+      "no-header",
+      "c1",
+      "c2",
+      "header"
+    ]
+  },
+  {
+    "title": "csvq",
+    "description": "Emit query results as JSON.",
+    "command": "csvq -f json 'select integer({{column}}) as id, {{column}} from stdin' < {{path}}",
+    "keywords": [
+      "csvq",
+      "-f",
+      "emit",
+      "query",
+      "results",
+      "json",
+      "integer",
+      "cast",
+      "prevents",
+      "numeric"
+    ]
+  },
+  {
+    "title": "csvq",
+    "description": "Write query results to another CSV file instead of standard output.",
+    "command": "csvq -o {{destination}} 'select * from stdin' < {{path}}",
+    "keywords": [
+      "csvq",
+      "-o",
+      "write",
+      "query",
+      "results",
+      "another",
+      "csv",
+      "instead",
+      "standard",
+      "output"
+    ]
+  },
+  {
+    "title": "emmet",
+    "description": "Expand an Emmet abbreviation to HTML on standard output.",
+    "command": "emmet '#foo>span.bar*3'",
+    "keywords": [
+      "emmet",
+      "expand",
+      "abbreviation",
+      "html",
+      "standard",
+      "output"
+    ]
+  },
+  {
+    "title": "emmet",
+    "description": "Expand the ! abbreviation into a complete HTML5 document skeleton.",
+    "command": "echo '!' | emmet",
+    "keywords": [
+      "emmet",
+      "expand",
+      "abbreviation",
+      "complete",
+      "html5",
+      "document",
+      "skeleton"
+    ]
+  },
+  {
+    "title": "emmet",
+    "description": "Expand an abbreviation with LSP-style ${1} placeholders.",
+    "command": "echo '#foo>span.bar*3' | emmet -p",
+    "keywords": [
+      "emmet",
+      "-p",
+      "expand",
+      "abbreviation",
+      "lsp-style",
+      "placeholders",
+      "useful",
+      "output",
+      "feeds",
+      "editor"
+    ]
+  },
+  {
+    "title": "cell",
+    "description": "Create an XLSX file and set a cell.",
+    "command": "cell -to {{destination}} '[\"A1\"]=\"Hello, Excel\"'",
+    "keywords": [
+      "cell",
+      "-to",
+      "xlsx",
+      "set",
+      "expression",
+      "language",
+      "addresses",
+      "cells",
+      "excel",
+      "notation"
+    ]
+  },
+  {
+    "title": "cell",
+    "description": "Read a column from an existing workbook and print its non-empty rows.",
+    "command": "cell -from {{path}} -n 'puts([\"A\".NER])'",
+    "keywords": [
+      "cell",
+      "-from",
+      "-n",
+      "read",
+      "column",
+      "existing",
+      "workbook",
+      "non-empty",
+      "rows",
+      "ner"
+    ]
+  },
+  {
+    "title": "cell",
+    "description": "Write standard input into a cell of a new workbook with gets().",
+    "command": "echo \"Hello, world\" | cell -to {{destination}} '[\"A1\"]=gets()'",
+    "keywords": [
+      "cell",
+      "-to",
+      "write",
+      "standard",
+      "input",
+      "new",
+      "workbook",
+      "stdin",
+      "pipe",
+      "gets"
+    ]
+  },
+  {
+    "title": "cell",
+    "description": "Turn worksheet rows into SQL INSERT statements and pipe them to psql.",
+    "command": "cell -from {{path}} -N -s 2 'puts(\"INSERT INTO {{table}}({{columns}}) (\" . [\"A\".NER] . \",\" . [\"B\".NER] . \");\")' | psql {{database}}",
+    "keywords": [
+      "cell",
+      "-from",
+      "-N",
+      "-s",
+      "turn",
+      "worksheet",
+      "rows",
+      "sql",
+      "insert",
+      "statements"
+    ]
+  },
+  {
+    "title": "frawk",
+    "description": "Filter CSV rows by numeric fields with awk syntax.",
+    "command": "frawk -icsv '$4 > {{minimum}} && $16 > {{minimum}}' {{path}}",
+    "keywords": [
+      "frawk",
+      "awk",
+      "csv",
+      "-icsv",
+      "filter",
+      "rows",
+      "numeric",
+      "fields",
+      "syntax",
+      "icsv"
+    ]
+  },
+  {
+    "title": "frawk",
+    "description": "Sum two numeric CSV columns with one pass.",
+    "command": "frawk -icsv '{sum1 += $6; sum2 += $18;} END { print sum1,sum2}' {{path}}",
+    "keywords": [
+      "frawk",
+      "awk",
+      "csv",
+      "-icsv",
+      "sum",
+      "two",
+      "numeric",
+      "columns",
+      "one",
+      "pass"
+    ]
+  },
+  {
+    "title": "frawk",
+    "description": "Sum two numeric CSV columns in parallel.",
+    "command": "frawk -icsv -pr '{sum1 += $6; sum2 += $18;} END { print sum1,sum2}' {{path}}",
+    "keywords": [
+      "frawk",
+      "awk",
+      "csv",
+      "-icsv",
+      "-pr",
+      "aggregation",
+      "parallel",
+      "enables",
+      "frawk's",
+      "runtime",
+      "sum",
+      "columns",
+      "numeric"
+    ]
+  },
+  {
+    "title": "frawk",
+    "description": "Select columns from a TSV file and keep tab-separated output.",
+    "command": "frawk -F'\\t' 'BEGIN { OFS=\"\\t\" } { print $1,$8,$19 }' {{path}}",
+    "keywords": [
+      "frawk",
+      "awk",
+      "csv",
+      "-F",
+      "select",
+      "columns",
+      "tsv",
+      "keep",
+      "tab-separated",
+      "output"
+    ]
+  },
+  {
+    "title": "frawk",
+    "description": "Compute a group mean while skipping the header row.",
+    "command": "frawk -icsv 'BEGIN { getline; } { N[$6]++; SUM[$6]+=$2; } END { OFS=\"\\t\"; for (k in N) print k, SUM[k]/N[k]; }' {{path}}",
+    "keywords": [
+      "frawk",
+      "awk",
+      "csv",
+      "-icsv",
+      "compute",
+      "group",
+      "mean",
+      "skipping",
+      "header",
+      "row"
+    ]
+  },
+  {
+    "title": "opy",
+    "description": "Print the even input lines with an awk-like pattern.",
+    "command": "seq 10 | opy 'F1%2==0'",
+    "keywords": [
+      "opy",
+      "python",
+      "awk",
+      "even",
+      "input",
+      "lines",
+      "awk-like",
+      "pattern",
+      "first",
+      "field"
+    ]
+  },
+  {
+    "title": "opy",
+    "description": "Join the input into one line by suppressing the print newline.",
+    "command": "seq 10 | opy '{print(F1,end=\"\")}'",
+    "keywords": [
+      "opy",
+      "python",
+      "awk",
+      "join",
+      "input",
+      "one",
+      "line",
+      "suppressing",
+      "newline"
+    ]
+  },
+  {
+    "title": "opy",
+    "description": "Build a list action from fields, arithmetic, and string concatenation.",
+    "command": "echo 1 2 3 a b c | opy '[ F2, F3*3, F5+\"aaa\"]'",
+    "keywords": [
+      "opy",
+      "python",
+      "awk",
+      "build",
+      "list",
+      "action",
+      "fields",
+      "arithmetic",
+      "string",
+      "concatenation"
+    ]
+  },
+  {
+    "title": "opy",
+    "description": "Accumulate a total with BEGIN and END blocks.",
+    "command": "seq 10 | opy 'B:{a=0};{a+=F1};E:[a]'",
+    "keywords": [
+      "opy",
+      "python",
+      "awk",
+      "accumulate",
+      "total",
+      "begin",
+      "end",
+      "blocks"
+    ]
+  },
+  {
+    "title": "opy",
+    "description": "Run a Python list comprehension over selected fields.",
+    "command": "seq 1 100 | xargs -n 10 | opy '[ 1.0/x for x in F[1:3] ]'",
+    "keywords": [
+      "opy",
+      "python",
+      "awk",
+      "-n",
+      "list",
+      "comprehension",
+      "selected",
+      "fields",
+      "idiom",
+      "makes"
+    ]
+  },
+  {
+    "title": "hawk",
+    "description": "Evaluate a Haskell expression over standard input.",
+    "command": "hawk '[1..3]'",
+    "keywords": [
+      "hawk",
+      "evaluate",
+      "haskell",
+      "expression",
+      "standard",
+      "input",
+      "simple",
+      "range",
+      "does",
+      "need"
+    ]
+  },
+  {
+    "title": "grex",
+    "description": "Generate a regular expression and colorize the result.",
+    "command": "grex -c {{string1}} {{string2}}",
+    "keywords": [
+      "grex",
+      "-c",
+      "generate",
+      "regular",
+      "expression",
+      "colorize",
+      "result",
+      "regex",
+      "still",
+      "matches"
+    ]
+  },
+  {
+    "title": "grex",
+    "description": "Escape non-ASCII characters and convert astral code points to surrogate pairs.",
+    "command": "grex -e --with-surrogates {{string1}} {{string2}}",
+    "keywords": [
+      "grex",
+      "-e",
+      "--with-surrogates",
+      "escape",
+      "non-ascii",
+      "characters",
+      "astral",
+      "code",
+      "points",
+      "surrogate"
+    ]
+  },
+  {
+    "title": "align",
+    "description": "Left-justify every line to the width of the longest line.",
+    "command": "align left {{path}}",
+    "keywords": [
+      "align",
+      "left-justify",
+      "line",
+      "width",
+      "longest"
+    ]
+  },
+  {
+    "title": "align",
+    "description": "Center every line within a fixed width.",
+    "command": "align center -n {{width}} {{path}}",
+    "keywords": [
+      "align",
+      "-n",
+      "center",
+      "line",
+      "within",
+      "fixed",
+      "width",
+      "comes",
+      "longest",
+      "input"
+    ]
+  },
+  {
+    "title": "align",
+    "description": "Right-justify every line.",
+    "command": "align right {{path}}",
+    "keywords": [
+      "align",
+      "right-justify",
+      "line"
+    ]
+  },
+  {
+    "title": "tate",
+    "description": "Convert horizontal Japanese text to vertical writing on standard output.",
+    "command": "tate < {{path}}",
+    "keywords": [
+      "tate",
+      "horizontal",
+      "japanese",
+      "text",
+      "vertical",
+      "writing",
+      "standard",
+      "output"
+    ]
+  },
+  {
+    "title": "ffmpeg",
+    "description": "Mirror a video horizontally.",
+    "command": "ffmpeg -i {{path}} -vf hflip {{destination}}",
+    "keywords": [
+      "ffmpeg",
+      "-i",
+      "-vf",
+      "mirror",
+      "video",
+      "horizontally",
+      "vflip",
+      "vertical"
+    ]
+  },
+  {
+    "title": "ffmpeg",
+    "description": "Cut the first duration of a video without re-encoding.",
+    "command": "ffmpeg -i {{path}} -t {{duration}} -c copy {{destination}}",
+    "keywords": [
+      "ffmpeg",
+      "-i",
+      "-t",
+      "-c",
+      "cut",
+      "first",
+      "duration",
+      "video",
+      "re-encoding",
+      "form"
+    ]
+  },
+  {
+    "title": "magick",
+    "description": "Rotate an image according to its EXIF orientation before writing it.",
+    "command": "magick {{path}} -auto-orient {{destination}}",
+    "keywords": [
+      "magick",
+      "imagemagick",
+      "-auto-orient",
+      "rotate",
+      "image",
+      "according",
+      "exif",
+      "orientation",
+      "writing",
+      "prevents"
+    ]
+  },
+  {
+    "title": "magick",
+    "description": "Fill an exact 800x600 canvas without distortion.",
+    "command": "magick {{path}} -resize '800x600^' -gravity center -extent 800x600 {{destination}}",
+    "keywords": [
+      "magick",
+      "imagemagick",
+      "-resize",
+      "-gravity",
+      "-extent",
+      "fill",
+      "exact",
+      "x600",
+      "canvas",
+      "distortion"
+    ]
+  },
+  {
+    "title": "magick",
+    "description": "Count the pixels that differ between two images.",
+    "command": "magick compare -metric AE {{image1}} {{image2}} null:",
+    "keywords": [
+      "magick",
+      "imagemagick",
+      "-metric",
+      "count",
+      "pixels",
+      "differ",
+      "two",
+      "images",
+      "writing",
+      "null"
+    ]
+  },
+  {
+    "title": "magick",
+    "description": "Print a single EXIF timestamp without dumping the rest of the metadata.",
+    "command": "magick {{path}} -format '%[EXIF:DateTimeOriginal]' info:",
+    "keywords": [
+      "magick",
+      "imagemagick",
+      "-format",
+      "single",
+      "exif",
+      "timestamp",
+      "dumping",
+      "rest",
+      "metadata"
+    ]
+  },
+  {
+    "title": "pandoc",
+    "description": "Add a generated table of contents to the output.",
+    "command": "pandoc {{path}} -o {{destination}} --toc --toc-depth={{depth}}",
+    "keywords": [
+      "pandoc",
+      "-o",
+      "--toc",
+      "--toc-depth",
+      "add",
+      "generated",
+      "table",
+      "contents",
+      "output",
+      "toc-depth"
+    ]
+  },
+  {
+    "title": "pandoc",
+    "description": "Convert to Markdown without hard-wrapping paragraphs.",
+    "command": "pandoc {{path}} -t markdown --wrap=none -o {{destination}}",
+    "keywords": [
+      "pandoc",
+      "-t",
+      "--wrap",
+      "-o",
+      "markdown",
+      "hard-wrapping",
+      "paragraphs",
+      "keeps",
+      "generated",
+      "diffs"
+    ]
+  },
+  {
+    "title": "pandoc",
+    "description": "Use a reference DOCX or ODT file for styles and page layout.",
+    "command": "pandoc {{path}} -o {{destination}} --reference-doc={{template}}",
+    "keywords": [
+      "pandoc",
+      "-o",
+      "--reference-doc",
+      "reference",
+      "docx",
+      "odt",
+      "styles",
+      "page",
+      "layout"
+    ]
+  },
+  {
+    "title": "cpdf",
+    "description": "Print PDF page count, page size, metadata, and encryption status.",
+    "command": "cpdf -info {{path}}",
+    "keywords": [
+      "cpdf",
+      "-info",
+      "page",
+      "count",
+      "size",
+      "metadata",
+      "encryption",
+      "status",
+      "info",
+      "pdf"
+    ]
+  },
+  {
+    "title": "cpdf",
+    "description": "Shrink a PDF without changing its visible content.",
+    "command": "cpdf -compress {{path}} -o {{destination}}",
+    "keywords": [
+      "cpdf",
+      "-compress",
+      "-o",
+      "shrink",
+      "pdf",
+      "changing",
+      "visible",
+      "content"
+    ]
+  },
+  {
+    "title": "cpdf",
+    "description": "Apply cpdf's stronger, lossless PDF size reduction.",
+    "command": "cpdf -squeeze {{path}} -o {{destination}}",
+    "keywords": [
+      "cpdf",
+      "-squeeze",
+      "-o",
+      "apply",
+      "cpdf's",
+      "stronger",
+      "lossless",
+      "size",
+      "reduction",
+      "squeeze",
+      "smaller",
+      "pdf"
+    ]
+  },
+  {
+    "title": "textimg",
+    "description": "Render colored text on a solid background.",
+    "command": "echo -e '\\x1b[31mRED\\x1b[0m' | textimg --background black -o {{destination}}",
+    "keywords": [
+      "textimg",
+      "-e",
+      "--background",
+      "-o",
+      "render",
+      "colored",
+      "text",
+      "solid",
+      "background",
+      "black"
+    ]
+  },
+  {
+    "title": "textimg",
+    "description": "Turn a syntax-highlighted source file into an image.",
+    "command": "bat --color=always {{path}} | textimg -o {{destination}}",
+    "keywords": [
+      "textimg",
+      "--color",
+      "-o",
+      "turn",
+      "syntax-highlighted",
+      "source",
+      "image",
+      "syntax",
+      "highlighted",
+      "bat"
+    ]
+  },
+  {
+    "title": "pastel",
+    "description": "Lighten a color by a fraction in the HSL space.",
+    "command": "pastel lighten 0.2 {{color}}",
+    "keywords": [
+      "pastel",
+      "lighten",
+      "color",
+      "fraction",
+      "hsl",
+      "space"
+    ]
+  },
+  {
+    "title": "pastel",
+    "description": "Increase a color's saturation by a fraction.",
+    "command": "pastel saturate 0.3 {{color}}",
+    "keywords": [
+      "pastel",
+      "increase",
+      "color's",
+      "saturation",
+      "fraction"
+    ]
+  },
+  {
+    "title": "pastel",
+    "description": "Mix two colors.",
+    "command": "pastel mix {{color1}} {{color2}}",
+    "keywords": [
+      "pastel",
+      "mix",
+      "two",
+      "colors",
+      "blue",
+      "reads",
+      "first",
+      "color",
+      "standard",
+      "input"
+    ]
+  },
+  {
+    "title": "pastel",
+    "description": "Print text with explicit foreground and background colors.",
+    "command": "pastel paint -n {{color}} --on {{background}} --bold '{{text}}'",
+    "keywords": [
+      "pastel",
+      "-n",
+      "--on",
+      "--bold",
+      "text",
+      "explicit",
+      "foreground",
+      "background",
+      "colors",
+      "disables"
+    ]
+  },
+  {
+    "title": "uni",
+    "description": "Show the code point, decimal value, UTF-8 bytes, HTML entity, and name for each character in a string.",
+    "command": "uni identify {{text}}",
+    "keywords": [
+      "uni",
+      "unicode",
+      "code",
+      "point",
+      "decimal",
+      "utf-8",
+      "bytes",
+      "html",
+      "entity",
+      "name",
+      "identify",
+      "character",
+      "properties",
+      "codepoint"
+    ]
+  },
+  {
+    "title": "uni",
+    "description": "Search the Unicode database by name.",
+    "command": "uni search {{terms}}",
+    "keywords": [
+      "uni",
+      "unicode",
+      "search",
+      "database",
+      "name",
+      "multiple",
+      "words",
+      "matched",
+      "individually",
+      "quote"
+    ]
+  },
+  {
+    "title": "uni",
+    "description": "Print every code point in a range.",
+    "command": "uni print {{start}}..{{end}}",
+    "keywords": [
+      "uni",
+      "unicode",
+      "code",
+      "point",
+      "range",
+      "hex",
+      "octal",
+      "binary",
+      "bounds",
+      "accepted"
+    ]
+  },
+  {
+    "title": "uni",
+    "description": "Render a Unicode block as a compact table.",
+    "command": "uni print -as table {{block}}",
+    "keywords": [
+      "uni",
+      "unicode",
+      "-as",
+      "render",
+      "block",
+      "compact",
+      "table"
+    ]
+  },
+  {
+    "title": "uni",
+    "description": "Find emojis by CLDR keyword.",
+    "command": "uni emoji {{keyword}}",
+    "keywords": [
+      "uni",
+      "unicode",
+      "find",
+      "emojis",
+      "cldr",
+      "keyword",
+      "prefix",
+      "term",
+      "name",
+      "search"
+    ]
+  },
+  {
+    "title": "uni",
+    "description": "Search a person-themed emoji group with a specific gender presentation.",
+    "command": "uni emoji -gender man group:{{group}}",
+    "keywords": [
+      "uni",
+      "unicode",
+      "-gender",
+      "search",
+      "person-themed",
+      "emoji",
+      "group",
+      "specific",
+      "gender",
+      "presentation"
+    ]
+  },
+  {
+    "title": "uni",
+    "description": "Emit every available Unicode property as JSON for another program.",
+    "command": "uni identify -as json -f all {{text}}",
+    "keywords": [
+      "uni",
+      "unicode",
+      "-as",
+      "-f",
+      "emit",
+      "available",
+      "property",
+      "json",
+      "another",
+      "program"
+    ]
+  },
+  {
+    "title": "chr",
+    "description": "Look up the name, block, category, and Unicode age for one or more characters.",
+    "command": "chr '{{characters}}'",
+    "keywords": [
+      "chr",
+      "unicode",
+      "character",
+      "look",
+      "name",
+      "block",
+      "category",
+      "age",
+      "one",
+      "characters"
+    ]
+  },
+  {
+    "title": "chr",
+    "description": "Search characters by their official Unicode name.",
+    "command": "chr --name {{name}}",
+    "keywords": [
+      "chr",
+      "unicode",
+      "character",
+      "--name",
+      "search",
+      "characters",
+      "official",
+      "name"
+    ]
+  },
+  {
+    "title": "chr",
+    "description": "Add syntax highlighting to the character report.",
+    "command": "chr --colorize '{{characters}}'",
+    "keywords": [
+      "chr",
+      "unicode",
+      "character",
+      "--colorize",
+      "add",
+      "syntax",
+      "highlighting",
+      "report"
+    ]
+  },
+  {
+    "title": "trans",
+    "description": "Print a brief translation with no terminal escape codes.",
+    "command": "trans -b -no-ansi :{{lang}} '{{text}}'",
+    "keywords": [
+      "trans",
+      "translate-shell",
+      "-b",
+      "-no-ansi",
+      "brief",
+      "translation",
+      "terminal",
+      "escape",
+      "codes",
+      "stable"
+    ]
+  },
+  {
+    "title": "deepl",
+    "description": "Translate a text file.",
+    "command": "deepl -f {{path}} -F {{source_lang}} -T {{target_lang}}",
+    "keywords": [
+      "deepl",
+      "deepl-cli",
+      "-f",
+      "-T",
+      "translate",
+      "text",
+      "file",
+      "document",
+      "path",
+      "disk"
+    ]
+  },
+  {
+    "title": "translatepy",
+    "description": "Translate text through the translatepy service wrapper and print JSON.",
+    "command": "translatepy translate --dest-lang {{language}} --text '{{text}}'",
+    "keywords": [
+      "translatepy",
+      "translate",
+      "--dest-lang",
+      "--text",
+      "text",
+      "through",
+      "service",
+      "wrapper",
+      "json"
+    ]
+  },
+  {
+    "title": "translatepy",
+    "description": "Transliterate text into the target script instead of translating its meaning.",
+    "command": "translatepy transliterate --dest-lang {{language}} --text '{{text}}'",
+    "keywords": [
+      "translatepy",
+      "translate",
+      "--dest-lang",
+      "--text",
+      "transliterate",
+      "text",
+      "target",
+      "script",
+      "instead",
+      "translating"
+    ]
   }
 ]

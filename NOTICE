@@ -31,6 +31,17 @@ The pinned snapshot revision is recorded in internal/manifest/manifest.go.
 The cheat source is downloaded at runtime; it is not redistributed in this
 repository.
 
+sheepla/awesome-for-oneliner
+============================
+
+Some recipes are adapted from the one-liner tools and command examples linked
+from the awesome-for-oneliner curated list.
+
+    https://github.com/sheepla/awesome-for-oneliner
+    Copyright (c) sheepla
+    Licensed under the Creative Commons CC0 1.0 Universal License.
+    https://creativecommons.org/publicdomain/zero/1.0/
+
 ryancheley/til
 ==============
 

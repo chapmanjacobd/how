@@ -5599,5 +5599,702 @@
       "version",
       "tfenv"
     ]
+  },
+  {
+    "title": "rich",
+    "description": "Render Markdown from standard input instead of a file.",
+    "command": "cat {{path}} | rich - --markdown --force-terminal",
+    "keywords": [
+      "rich",
+      "--markdown",
+      "--force-terminal",
+      "render",
+      "markdown",
+      "standard",
+      "input",
+      "instead",
+      "force-terminal",
+      "keeps"
+    ]
+  },
+  {
+    "title": "sad",
+    "description": "Apply a batch edit to every file in a tree without the interactive fzf preview.",
+    "command": "find {{path}} -type f | sad '{{pattern}}' '{{replacement}}' --commit >/dev/null",
+    "keywords": [
+      "sad",
+      "batch-edit",
+      "-type",
+      "--commit",
+      "apply",
+      "batch",
+      "edit",
+      "tree",
+      "interactive",
+      "fzf"
+    ]
+  },
+  {
+    "title": "sad",
+    "description": "Use sad's exact-string mode for a tree-wide edit.",
+    "command": "find {{path}} -type f | sad -e '{{literal}}' '{{replacement}}' --commit >/dev/null",
+    "keywords": [
+      "sad",
+      "batch-edit",
+      "-type",
+      "-e",
+      "--commit",
+      "sad's",
+      "exact-string",
+      "mode",
+      "tree-wide",
+      "edit"
+    ]
+  },
+  {
+    "title": "dasel",
+    "description": "Query JSON with dasel's unified selector syntax.",
+    "command": "cat {{path}} | dasel -i json '{{selector}}'",
+    "keywords": [
+      "dasel",
+      "-i",
+      "query",
+      "json",
+      "dasel's",
+      "unified",
+      "selector",
+      "syntax",
+      "way",
+      "across"
+    ]
+  },
+  {
+    "title": "dasel",
+    "description": "Convert JSON documents to YAML with dasel's output flag.",
+    "command": "cat {{path}} | dasel -i json -o yaml",
+    "keywords": [
+      "dasel",
+      "-i",
+      "-o",
+      "json",
+      "yaml",
+      "convert",
+      "output",
+      "toml",
+      "xml"
+    ]
+  },
+  {
+    "title": "dasel",
+    "description": "Recursively find every value for a key at any depth.",
+    "command": "cat {{path}} | dasel -i json '..{{key}}'",
+    "keywords": [
+      "dasel",
+      "-i",
+      "recursively",
+      "find",
+      "key",
+      "any",
+      "depth",
+      "result",
+      "list",
+      "even"
+    ]
+  },
+  {
+    "title": "dasel",
+    "description": "Find every record whose field matches a value.",
+    "command": "cat {{path}} | dasel -i json 'search({{key}} == \"{{value}}\")'",
+    "keywords": [
+      "dasel",
+      "-i",
+      "find",
+      "record",
+      "field",
+      "matches",
+      "value"
+    ]
+  },
+  {
+    "title": "tvgo",
+    "description": "Render JSON as a table with the Go implementation of tv, then keep the header visible while scrolling.",
+    "command": "cat {{path}} | tvgo | less --header 3",
+    "keywords": [
+      "tvgo",
+      "tidy-viewer",
+      "go",
+      "--header",
+      "render",
+      "json",
+      "table",
+      "implementation",
+      "keep",
+      "header"
+    ]
+  },
+  {
+    "title": "htmlq",
+    "description": "Extract link targets from an HTML file and make relative URLs absolute.",
+    "command": "cat {{path}} | htmlq --base {{url}} --attribute href a",
+    "keywords": [
+      "htmlq",
+      "--base",
+      "--attribute",
+      "extract",
+      "link",
+      "targets",
+      "html",
+      "make",
+      "relative",
+      "urls"
+    ]
+  },
+  {
+    "title": "htmlq",
+    "description": "Print the text inside selected elements while dropping whitespace-only nodes.",
+    "command": "cat {{path}} | htmlq -w --text {{selector}}",
+    "keywords": [
+      "htmlq",
+      "-w",
+      "--text",
+      "text",
+      "inside",
+      "selected",
+      "elements",
+      "dropping",
+      "whitespace-only",
+      "nodes",
+      "html",
+      "blank",
+      "lines",
+      "whitespace"
+    ]
+  },
+  {
+    "title": "rargs",
+    "description": "Use named capture groups to build a command from each CSV line.",
+    "command": "cat {{path}} | rargs -p '(?P<url>.*),(?P<filename>.*)' wget {url} -O {filename}",
+    "keywords": [
+      "rargs",
+      "xargs",
+      "-p",
+      "-O",
+      "named",
+      "capture",
+      "groups",
+      "csv",
+      "line"
+    ]
+  },
+  {
+    "title": "rargs",
+    "description": "Split input on a custom delimiter before applying the pattern.",
+    "command": "cat /etc/passwd | rargs -d: echo -e 'id: \"{1}\" name: \"{5}\"'",
+    "keywords": [
+      "rargs",
+      "xargs",
+      "-d",
+      "-e",
+      "split",
+      "input",
+      "custom",
+      "delimiter",
+      "applying",
+      "pattern"
+    ]
+  },
+  {
+    "title": "teip",
+    "description": "Convert only the first 15 characters of each line to a Unix timestamp.",
+    "command": "cat {{path}} | teip -c 1-15 -- date -f- +%s",
+    "keywords": [
+      "teip",
+      "fields",
+      "csv",
+      "-c",
+      "-f",
+      "only",
+      "first",
+      "characters",
+      "line",
+      "unix"
+    ]
+  },
+  {
+    "title": "teip",
+    "description": "Run a replacement only on lines that match a pattern.",
+    "command": "cat {{path}} | teip -g {{pattern}} -- sed 's/{{from}}/{{to}}/'",
+    "keywords": [
+      "teip",
+      "fields",
+      "csv",
+      "-g",
+      "replacement",
+      "only",
+      "lines",
+      "match",
+      "pattern",
+      "avoids",
+      "grep",
+      "filter"
+    ]
+  },
+  {
+    "title": "teip",
+    "description": "Uppercase one field of a CSV while leaving the rest unchanged.",
+    "command": "cat {{path}} | teip --csv -f {{field}} -- tr a-z A-Z",
+    "keywords": [
+      "teip",
+      "fields",
+      "csv",
+      "--csv",
+      "-f",
+      "uppercase",
+      "one",
+      "field",
+      "leaving",
+      "rest"
+    ]
+  },
+  {
+    "title": "teip",
+    "description": "Uppercase a field range in TSV input.",
+    "command": "cat {{path}} | teip -D '\\t' -f 2-4 -- tr a-z A-Z",
+    "keywords": [
+      "teip",
+      "fields",
+      "csv",
+      "-D",
+      "-f",
+      "uppercase",
+      "field",
+      "range",
+      "tsv",
+      "input"
+    ]
+  },
+  {
+    "title": "teip",
+    "description": "Mask the lines around each match, using grep to choose the target region.",
+    "command": "cat {{path}} | teip -e 'grep -n -C 3 {{pattern}}' -- sed 's/./@/g'",
+    "keywords": [
+      "teip",
+      "fields",
+      "csv",
+      "-e",
+      "-n",
+      "-C",
+      "mask",
+      "lines",
+      "around",
+      "match"
+    ]
+  },
+  {
+    "title": "hawk",
+    "description": "Extract the first colon-separated field from every line.",
+    "command": "cat /etc/passwd | hawk -d: -m 'head'",
+    "keywords": [
+      "hawk",
+      "-d",
+      "-m",
+      "extract",
+      "first",
+      "colon-separated",
+      "field",
+      "line",
+      "maps",
+      "haskell"
+    ]
+  },
+  {
+    "title": "forest",
+    "description": "Render a list of paths as a tree.",
+    "command": "find {{path}} | forest",
+    "keywords": [
+      "forest",
+      "render",
+      "list",
+      "paths",
+      "tree",
+      "infers",
+      "hierarchy",
+      "shared",
+      "prefixes",
+      "input"
+    ]
+  },
+  {
+    "title": "pdftotext",
+    "description": "Extract PDF text in content-stream order instead of the default reading order.",
+    "command": "pdftotext -raw {{path}} -",
+    "keywords": [
+      "pdftotext",
+      "-raw",
+      "extract",
+      "text",
+      "content-stream",
+      "order",
+      "instead",
+      "default",
+      "reading",
+      "useful",
+      "pdf",
+      "raw"
+    ]
+  },
+  {
+    "title": "pdftotext",
+    "description": "Extract PDF text without form-feed characters between pages.",
+    "command": "pdftotext -nopgbrk {{path}} -",
+    "keywords": [
+      "pdftotext",
+      "-nopgbrk",
+      "extract",
+      "text",
+      "form-feed",
+      "characters",
+      "pages",
+      "pdf",
+      "nopgbrk"
+    ]
+  },
+  {
+    "title": "pdftotext",
+    "description": "Write an XHTML file with bounding boxes for every word in a PDF.",
+    "command": "pdftotext -bbox {{path}} {{destination}}",
+    "keywords": [
+      "pdftotext",
+      "-bbox",
+      "write",
+      "xhtml",
+      "bounding",
+      "boxes",
+      "word",
+      "later",
+      "step",
+      "needs",
+      "pdf",
+      "bbox"
+    ]
+  },
+  {
+    "title": "dateseq",
+    "description": "Generate every date between two endpoints, inclusive.",
+    "command": "dateseq {{start}} {{end}}",
+    "keywords": [
+      "dateseq",
+      "dateutils",
+      "generate",
+      "date",
+      "two",
+      "endpoints",
+      "inclusive",
+      "replaces",
+      "seq",
+      "loop"
+    ]
+  },
+  {
+    "title": "dateseq",
+    "description": "Generate weekdays only by skipping named days.",
+    "command": "dateseq {{start}} {{end}} --skip sat,sun",
+    "keywords": [
+      "dateseq",
+      "dateutils",
+      "--skip",
+      "generate",
+      "weekdays",
+      "only",
+      "skipping",
+      "named",
+      "days"
+    ]
+  },
+  {
+    "title": "dateseq",
+    "description": "Generate dates at a fixed interval such as 5m or 1w.",
+    "command": "dateseq {{start}} {{interval}} {{end}}",
+    "keywords": [
+      "dateseq",
+      "dateutils",
+      "generate",
+      "dates",
+      "fixed",
+      "interval",
+      "such"
+    ]
+  },
+  {
+    "title": "dateadd",
+    "description": "Add a duration to a date or timestamp.",
+    "command": "dateadd {{date}} +{{duration}}",
+    "keywords": [
+      "dateadd",
+      "dateutils",
+      "add",
+      "duration",
+      "date",
+      "timestamp"
+    ]
+  },
+  {
+    "title": "dateadd",
+    "description": "Subtract a combined day-and-hour duration from a timestamp.",
+    "command": "dateadd {{datetime}} -1d4h",
+    "keywords": [
+      "dateadd",
+      "dateutils",
+      "subtract",
+      "combined",
+      "day-and-hour",
+      "duration",
+      "timestamp"
+    ]
+  },
+  {
+    "title": "dateconv",
+    "description": "Reformat a date with dateutils' own strftime-like format language.",
+    "command": "dateconv {{date}} -f '{{format}}'",
+    "keywords": [
+      "dateconv",
+      "dateutils",
+      "-f",
+      "reformat",
+      "date",
+      "dateutils'",
+      "own",
+      "strftime-like",
+      "format",
+      "language"
+    ]
+  },
+  {
+    "title": "dateconv",
+    "description": "Convert a timestamp between time zones.",
+    "command": "dateconv --from-zone {{zone1}} --zone {{zone2}} {{datetime}}",
+    "keywords": [
+      "dateconv",
+      "dateutils",
+      "--from-zone",
+      "--zone",
+      "timestamp",
+      "time",
+      "zones"
+    ]
+  },
+  {
+    "title": "datediff",
+    "description": "Print the duration between two dates.",
+    "command": "datediff {{date1}} {{date2}}",
+    "keywords": [
+      "datediff",
+      "dateutils",
+      "duration",
+      "two",
+      "dates"
+    ]
+  },
+  {
+    "title": "datediff",
+    "description": "Control the duration format, for example %m month and %d day.",
+    "command": "datediff {{date1}} {{date2}} -f '{{format}}'",
+    "keywords": [
+      "datediff",
+      "dateutils",
+      "-f",
+      "control",
+      "duration",
+      "format",
+      "example",
+      "month",
+      "day"
+    ]
+  },
+  {
+    "title": "dateround",
+    "description": "Round a date backwards to the first of its month.",
+    "command": "dateround {{date}} -1",
+    "keywords": [
+      "dateround",
+      "dateutils",
+      "round",
+      "date",
+      "backwards",
+      "first",
+      "month"
+    ]
+  },
+  {
+    "title": "dateround",
+    "description": "Round to the named weekday.",
+    "command": "dateround today {{weekday}}",
+    "keywords": [
+      "dateround",
+      "dateutils",
+      "round",
+      "named",
+      "weekday"
+    ]
+  },
+  {
+    "title": "dategrep",
+    "description": "Print lines containing a timestamp older than a bound.",
+    "command": "dategrep '<{{date}}' {{path}}",
+    "keywords": [
+      "dategrep",
+      "dateutils",
+      "lines",
+      "containing",
+      "timestamp",
+      "older",
+      "bound",
+      "comparison",
+      "syntax",
+      "part"
+    ]
+  },
+  {
+    "title": "datesort",
+    "description": "Sort lines chronologically by the date at the start of each line.",
+    "command": "datesort {{path}}",
+    "keywords": [
+      "datesort",
+      "dateutils",
+      "sort",
+      "lines",
+      "chronologically",
+      "date",
+      "start",
+      "line"
+    ]
+  },
+  {
+    "title": "datetest",
+    "description": "Compare two dates and set the exit status.",
+    "command": "datetest {{date1}} --gt {{date2}}",
+    "keywords": [
+      "datetest",
+      "dateutils",
+      "--gt",
+      "compare",
+      "two",
+      "dates",
+      "set",
+      "exit",
+      "status",
+      "statement"
+    ]
+  },
+  {
+    "title": "datezone",
+    "description": "Show the same instants in two time zones as a matrix.",
+    "command": "datezone {{zone1}} {{zone2}} now {{datetime}}",
+    "keywords": [
+      "datezone",
+      "dateutils",
+      "instants",
+      "two",
+      "time",
+      "zones",
+      "matrix"
+    ]
+  },
+  {
+    "title": "datezone",
+    "description": "Show the next daylight-saving transition for each zone.",
+    "command": "datezone --next {{zone1}} {{zone2}} {{date}}",
+    "keywords": [
+      "datezone",
+      "dateutils",
+      "--next",
+      "next",
+      "daylight-saving",
+      "transition",
+      "zone"
+    ]
+  },
+  {
+    "title": "strptime",
+    "description": "Parse a date with an explicit input format and print the normalized result.",
+    "command": "strptime -i '{{format}}' '{{date}}'",
+    "keywords": [
+      "strptime",
+      "dateutils",
+      "-i",
+      "parse",
+      "date",
+      "explicit",
+      "input",
+      "format",
+      "normalized",
+      "result"
+    ]
+  },
+  {
+    "title": "uniname",
+    "description": "Print the offset, byte offset, code point, encoding, glyph, and Unicode name for every character in a file.",
+    "command": "uniname {{path}}",
+    "keywords": [
+      "uniname",
+      "uniutils",
+      "unicode",
+      "offset",
+      "byte",
+      "code",
+      "point",
+      "encoding",
+      "glyph",
+      "name"
+    ]
+  },
+  {
+    "title": "unidesc",
+    "description": "Report the Unicode ranges that different parts of a file belong to.",
+    "command": "unidesc {{path}}",
+    "keywords": [
+      "unidesc",
+      "uniutils",
+      "unicode",
+      "report",
+      "ranges",
+      "different",
+      "parts",
+      "belong"
+    ]
+  },
+  {
+    "title": "unihist",
+    "description": "Build a character-frequency histogram.",
+    "command": "unihist {{path}}",
+    "keywords": [
+      "unihist",
+      "uniutils",
+      "unicode",
+      "build",
+      "character-frequency",
+      "histogram",
+      "suppressing",
+      "count",
+      "percentage",
+      "columns"
+    ]
+  },
+  {
+    "title": "unireverse",
+    "description": "Reverse the order of characters in a file while keeping UTF-8 sequences intact.",
+    "command": "unireverse {{path}}",
+    "keywords": [
+      "unireverse",
+      "uniutils",
+      "unicode",
+      "reverse",
+      "order",
+      "characters",
+      "keeping",
+      "utf-8",
+      "sequences",
+      "intact"
+    ]
   }
 ]

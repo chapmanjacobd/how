@@ -2931,5 +2931,27 @@
       "command",
       "notify-send"
     ]
+  },
+  {
+    "title": "date",
+    "description": "Generate a sequence of dates with a shell loop and GNU date.",
+    "command": "for i in $(seq 0 9); do date -d \"{{start}} +${i} days\" \"+%F\"; done",
+    "keywords": [
+      "date",
+      "-d",
+      "generate",
+      "sequence",
+      "dates",
+      "coreutils",
+      "increment",
+      "start",
+      "result",
+      "iso",
+      "shell",
+      "loop",
+      "range",
+      "days",
+      "gnu"
+    ]
   }
 ]
