@@ -3,1398 +3,2933 @@
     "title": "ss",
     "description": "List open ports and listening sockets",
     "command": "ss -tulpn",
-    "keywords": ["list", "open", "ports", "listening", "sockets", "network"]
+    "keywords": [
+      "list",
+      "open",
+      "ports",
+      "listening",
+      "sockets",
+      "network"
+    ]
   },
   {
     "title": "ss",
     "description": "Show listening TCP ports",
     "command": "ss -tlnp",
-    "keywords": ["listening", "tcp", "ports", "sockets"]
+    "keywords": [
+      "listening",
+      "tcp",
+      "ports",
+      "sockets"
+    ]
   },
   {
     "title": "free",
     "description": "Show memory usage",
     "command": "free -h",
-    "keywords": ["memory", "ram", "usage", "free"]
+    "keywords": [
+      "memory",
+      "ram",
+      "usage",
+      "free"
+    ]
   },
   {
     "title": "dmesg",
     "description": "Show recent kernel messages",
     "command": "dmesg -T | tail -n 50",
-    "keywords": ["kernel", "messages", "logs", "hardware"]
+    "keywords": [
+      "kernel",
+      "messages",
+      "logs",
+      "hardware"
+    ]
   },
   {
     "title": "journalctl",
     "description": "Follow the system log",
     "command": "journalctl -f",
-    "keywords": ["follow", "system", "log", "journal", "live"]
+    "keywords": [
+      "follow",
+      "system",
+      "log",
+      "journal",
+      "live"
+    ]
   },
   {
     "title": "systemctl",
     "description": "Show the status of a service",
     "command": "systemctl status {{service}}",
-    "keywords": ["status", "service", "systemd", "running"]
+    "keywords": [
+      "status",
+      "service",
+      "systemd",
+      "running"
+    ]
   },
   {
     "title": "systemctl",
     "description": "List running services",
     "command": "systemctl list-units --type=service --state=running",
-    "keywords": ["list", "running", "services", "systemd"]
+    "keywords": [
+      "list",
+      "running",
+      "services",
+      "systemd"
+    ]
   },
   {
     "title": "lsblk",
     "description": "List block devices and partitions",
     "command": "lsblk",
-    "keywords": ["block", "devices", "partitions", "disks"]
+    "keywords": [
+      "block",
+      "devices",
+      "partitions",
+      "disks"
+    ]
   },
   {
     "title": "ip",
     "description": "Show IP addresses",
     "command": "ip addr show",
-    "keywords": ["ip", "address", "network", "interface", "show"]
+    "keywords": [
+      "ip",
+      "address",
+      "network",
+      "interface",
+      "show"
+    ]
   },
   {
     "title": "ip",
     "description": "Show network routes",
     "command": "ip route show",
-    "keywords": ["routes", "network", "gateway", "ip"]
+    "keywords": [
+      "routes",
+      "network",
+      "gateway",
+      "ip"
+    ]
   },
   {
     "title": "ss",
     "description": "Show all network connections",
     "command": "ss -tunap",
-    "keywords": ["network", "connections", "sockets", "tcp", "udp"]
+    "keywords": [
+      "network",
+      "connections",
+      "sockets",
+      "tcp",
+      "udp"
+    ]
   },
   {
     "title": "apt",
     "description": "Search for an apt package",
     "command": "apt search {{package}}",
-    "keywords": ["search", "find", "package", "apt"]
+    "keywords": [
+      "search",
+      "find",
+      "package",
+      "apt"
+    ]
   },
   {
     "title": "systemctl",
     "description": "List failed services",
     "command": "systemctl list-units --failed",
-    "keywords": ["list", "failed", "services", "systemd"]
+    "keywords": [
+      "list",
+      "failed",
+      "services",
+      "systemd"
+    ]
   },
   {
     "title": "journalctl",
     "description": "Follow the logs of a service",
     "command": "journalctl -u {{service}} -f",
-    "keywords": ["follow", "logs", "service", "journal", "systemd"]
+    "keywords": [
+      "follow",
+      "logs",
+      "service",
+      "journal",
+      "systemd"
+    ]
   },
   {
     "title": "journalctl",
     "description": "Show errors since the last boot",
     "command": "journalctl -p err -b",
-    "keywords": ["show", "errors", "boot", "journal", "logs"]
+    "keywords": [
+      "show",
+      "errors",
+      "boot",
+      "journal",
+      "logs"
+    ]
   },
   {
     "title": "lsblk",
     "description": "List disks with filesystem types and labels",
     "command": "lsblk -f",
-    "keywords": ["list", "disks", "filesystem", "types", "partitions", "labels"]
+    "keywords": [
+      "list",
+      "disks",
+      "filesystem",
+      "types",
+      "partitions",
+      "labels"
+    ]
   },
   {
     "title": "swapon",
     "description": "Show swap devices and usage",
     "command": "swapon --show",
-    "keywords": ["show", "swap", "memory", "usage"]
+    "keywords": [
+      "show",
+      "swap",
+      "memory",
+      "usage"
+    ]
   },
   {
     "title": "nmcli",
     "description": "List nearby Wi-Fi networks",
     "command": "nmcli device wifi list",
-    "keywords": ["list", "wifi", "networks", "wireless", "scan"]
+    "keywords": [
+      "list",
+      "wifi",
+      "networks",
+      "wireless",
+      "scan"
+    ]
   },
   {
     "title": "journalctl",
     "description": "Show the journal since the last boot",
     "command": "journalctl -b",
-    "keywords": ["journal", "logs", "boot", "systemd"]
+    "keywords": [
+      "journal",
+      "logs",
+      "boot",
+      "systemd"
+    ]
   },
   {
     "title": "journalctl",
     "description": "Show the journal from the previous boot",
     "command": "journalctl -b -1",
-    "keywords": ["journal", "logs", "previous", "boot", "systemd"]
+    "keywords": [
+      "journal",
+      "logs",
+      "previous",
+      "boot",
+      "systemd"
+    ]
   },
   {
     "title": "journalctl",
     "description": "Show service logs since the last boot",
     "command": "journalctl -u {{service}} -b",
-    "keywords": ["service", "logs", "boot", "journal", "systemd"]
+    "keywords": [
+      "service",
+      "logs",
+      "boot",
+      "journal",
+      "systemd"
+    ]
   },
   {
     "title": "journalctl",
     "description": "Show journal disk usage",
     "command": "journalctl --disk-usage",
-    "keywords": ["journal", "disk", "usage", "size", "logs", "systemd"]
+    "keywords": [
+      "journal",
+      "disk",
+      "usage",
+      "size",
+      "logs",
+      "systemd"
+    ]
   },
   {
     "title": "systemctl",
     "description": "List systemd timers",
     "command": "systemctl list-timers",
-    "keywords": ["list", "timers", "systemd", "schedule"]
+    "keywords": [
+      "list",
+      "timers",
+      "systemd",
+      "schedule"
+    ]
   },
   {
     "title": "systemctl",
     "description": "Check whether a service is active",
     "command": "systemctl is-enabled {{service}}",
-    "keywords": ["check", "active", "running", "status", "service", "systemd"]
+    "keywords": [
+      "check",
+      "active",
+      "running",
+      "status",
+      "service",
+      "systemd"
+    ]
   },
   {
     "title": "systemctl",
     "description": "Check whether a service is running",
     "command": "systemctl is-active {{service}}",
-    "keywords": ["check", "active", "running", "service", "systemd"]
+    "keywords": [
+      "check",
+      "active",
+      "running",
+      "service",
+      "systemd"
+    ]
   },
   {
     "title": "systemctl",
     "description": "Show service dependencies",
     "command": "systemctl list-dependencies {{service}}",
-    "keywords": ["show", "service", "dependencies", "requires", "systemd"]
+    "keywords": [
+      "show",
+      "service",
+      "dependencies",
+      "requires",
+      "systemd"
+    ]
   },
   {
     "title": "systemd-analyze",
     "description": "Show how long the last boot took",
     "command": "systemd-analyze",
-    "keywords": ["boot", "time", "startup", "duration", "systemd"]
+    "keywords": [
+      "boot",
+      "time",
+      "startup",
+      "duration",
+      "systemd"
+    ]
   },
   {
     "title": "systemd-analyze",
     "description": "Show the slowest services at boot",
     "command": "systemd-analyze blame",
-    "keywords": ["boot", "slow", "services", "startup", "blame", "systemd"]
+    "keywords": [
+      "boot",
+      "slow",
+      "services",
+      "startup",
+      "blame",
+      "systemd"
+    ]
   },
   {
     "title": "systemd-analyze",
     "description": "Show the critical boot chain",
     "command": "systemd-analyze critical-chain",
-    "keywords": ["boot", "critical", "chain", "startup", "systemd"]
+    "keywords": [
+      "boot",
+      "critical",
+      "chain",
+      "startup",
+      "systemd"
+    ]
   },
   {
     "title": "timedatectl",
     "description": "Show the system time and timezone",
     "command": "timedatectl",
-    "keywords": ["time", "date", "timezone", "clock", "ntp"]
+    "keywords": [
+      "time",
+      "date",
+      "timezone",
+      "clock",
+      "ntp"
+    ]
   },
   {
     "title": "hostnamectl",
     "description": "Show hostname and operating system information",
     "command": "hostnamectl",
-    "keywords": ["hostname", "system", "operating", "os", "info"]
+    "keywords": [
+      "hostname",
+      "system",
+      "operating",
+      "os",
+      "info"
+    ]
   },
   {
     "title": "findmnt",
     "description": "Show mounted filesystems",
     "command": "findmnt",
-    "keywords": ["show", "mounted", "filesystems", "mounts"]
+    "keywords": [
+      "show",
+      "mounted",
+      "filesystems",
+      "mounts"
+    ]
   },
   {
     "title": "findmnt",
     "description": "Find the mount point of a path",
     "command": "findmnt -T {{path}}",
-    "keywords": ["find", "mount", "point", "path", "filesystem"]
+    "keywords": [
+      "find",
+      "mount",
+      "point",
+      "path",
+      "filesystem"
+    ]
   },
   {
     "title": "mkfs",
     "description": "Create or format a filesystem on a disk partition",
     "command": "sudo mkfs {{/dev/sdXY}}",
-    "keywords": ["create", "format", "filesystem", "disk", "partition", "mkfs"]
+    "keywords": [
+      "create",
+      "format",
+      "filesystem",
+      "disk",
+      "partition",
+      "mkfs"
+    ]
   },
   {
     "title": "mkfs.ext4",
     "description": "Format a partition with the ext4 filesystem",
     "command": "sudo mkfs.ext4 {{/dev/sdXY}}",
-    "keywords": ["format", "create", "filesystem", "ext4", "disk", "partition"]
+    "keywords": [
+      "format",
+      "create",
+      "filesystem",
+      "ext4",
+      "disk",
+      "partition"
+    ]
   },
   {
     "title": "mkfs.vfat",
     "description": "Format a USB drive as FAT32",
     "command": "sudo mkfs.vfat {{/dev/sdX}}",
-    "keywords": ["format", "usb", "drive", "fat32", "filesystem", "disk"]
+    "keywords": [
+      "format",
+      "usb",
+      "drive",
+      "fat32",
+      "filesystem",
+      "disk"
+    ]
   },
   {
     "title": "lsusb",
     "description": "List USB devices",
     "command": "lsusb",
-    "keywords": ["list", "usb", "devices", "hardware"]
+    "keywords": [
+      "list",
+      "usb",
+      "devices",
+      "hardware"
+    ]
   },
   {
     "title": "lspci",
     "description": "List PCI devices",
     "command": "lspci",
-    "keywords": ["list", "pci", "devices", "hardware"]
+    "keywords": [
+      "list",
+      "pci",
+      "devices",
+      "hardware"
+    ]
   },
   {
     "title": "nmcli",
     "description": "Show network device status",
     "command": "nmcli device status",
-    "keywords": ["network", "device", "status", "wifi", "ethernet"]
+    "keywords": [
+      "network",
+      "device",
+      "status",
+      "wifi",
+      "ethernet"
+    ]
   },
   {
     "title": "nmcli",
     "description": "Connect to a Wi-Fi network",
     "command": "nmcli device wifi connect {{name}} password {{password}}",
-    "keywords": ["connect", "join", "wifi", "network", "password"]
+    "keywords": [
+      "connect",
+      "join",
+      "wifi",
+      "network",
+      "password"
+    ]
   },
   {
     "title": "ip",
     "description": "Show the ARP table",
     "command": "ip neigh",
-    "keywords": ["arp", "table", "neighbors", "ip", "mac", "addresses"]
+    "keywords": [
+      "arp",
+      "table",
+      "neighbors",
+      "ip",
+      "mac",
+      "addresses"
+    ]
   },
   {
     "title": "ip",
     "description": "Show the route to a host",
     "command": "ip route get {{host}}",
-    "keywords": ["route", "path", "host", "gateway", "ip"]
+    "keywords": [
+      "route",
+      "path",
+      "host",
+      "gateway",
+      "ip"
+    ]
   },
   {
     "title": "lsblk",
     "description": "Show disk models, serial numbers, and sizes",
     "command": "lsblk -o NAME,MODEL,SERIAL,SIZE",
-    "keywords": ["disk", "model", "serial", "size", "lsblk"]
+    "keywords": [
+      "disk",
+      "model",
+      "serial",
+      "size",
+      "lsblk"
+    ]
   },
   {
     "title": "systemctl",
     "description": "Suspend the computer",
     "command": "systemctl suspend",
-    "keywords": ["suspend", "sleep", "computer"]
+    "keywords": [
+      "suspend",
+      "sleep",
+      "computer"
+    ]
   },
   {
     "title": "systemctl",
     "description": "Hibernate the computer",
     "command": "systemctl hibernate",
-    "keywords": ["hibernate", "sleep", "computer", "disk"]
+    "keywords": [
+      "hibernate",
+      "sleep",
+      "computer",
+      "disk"
+    ]
   },
   {
     "title": "loginctl",
     "description": "Lock the current session",
     "command": "loginctl lock-session",
-    "keywords": ["lock", "screen", "session", "loginctl"]
+    "keywords": [
+      "lock",
+      "screen",
+      "session",
+      "loginctl"
+    ]
   },
   {
     "title": "loginctl",
     "description": "List logged-in sessions",
     "command": "loginctl list-sessions",
-    "keywords": ["list", "sessions", "logged", "in", "users", "loginctl"]
+    "keywords": [
+      "list",
+      "sessions",
+      "logged",
+      "in",
+      "users",
+      "loginctl"
+    ]
   },
   {
     "title": "pactl",
     "description": "List audio output devices",
     "command": "pactl list short sinks",
-    "keywords": ["list", "audio", "output", "devices", "speakers", "pactl"]
+    "keywords": [
+      "list",
+      "audio",
+      "output",
+      "devices",
+      "speakers",
+      "pactl"
+    ]
   },
   {
     "title": "pactl",
     "description": "Set the system volume to 50 percent",
     "command": "pactl set-sink-volume @DEFAULT_SINK@ 50%",
-    "keywords": ["set", "volume", "audio", "sound", "50"]
+    "keywords": [
+      "set",
+      "volume",
+      "audio",
+      "sound",
+      "50"
+    ]
   },
   {
     "title": "pactl",
     "description": "Mute or unmute the audio output",
     "command": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
-    "keywords": ["mute", "unmute", "audio", "sound", "toggle"]
+    "keywords": [
+      "mute",
+      "unmute",
+      "audio",
+      "sound",
+      "toggle"
+    ]
   },
   {
     "title": "ip",
     "description": "Show the default gateway",
     "command": "ip route show default",
-    "keywords": ["default", "gateway", "route", "network", "ip"]
+    "keywords": [
+      "default",
+      "gateway",
+      "route",
+      "network",
+      "ip"
+    ]
   },
   {
     "title": "flatpak",
     "description": "Install a Flatpak application",
     "command": "flatpak install {{package}}",
-    "keywords": ["install", "application", "flatpak"]
+    "keywords": [
+      "install",
+      "application",
+      "flatpak"
+    ]
   },
   {
     "title": "strace",
     "description": "Show system calls made by a running process",
     "command": "sudo strace -p {{pid}}",
-    "keywords": ["trace", "syscalls", "process", "debug", "linux", "strace"]
+    "keywords": [
+      "trace",
+      "syscalls",
+      "process",
+      "debug",
+      "linux",
+      "strace"
+    ]
   },
   {
     "title": "strace",
     "description": "Summarize system calls made by a running process",
     "command": "sudo strace -c -p {{pid}}",
-    "keywords": ["trace", "syscalls", "summary", "process", "debug", "strace"]
+    "keywords": [
+      "trace",
+      "syscalls",
+      "summary",
+      "process",
+      "debug",
+      "strace"
+    ]
   },
   {
     "title": "strace",
     "description": "Show system calls with stack traces",
     "command": "sudo strace -k -p {{pid}}",
-    "keywords": ["trace", "syscalls", "stack", "process", "debug", "strace"]
+    "keywords": [
+      "trace",
+      "syscalls",
+      "stack",
+      "process",
+      "debug",
+      "strace"
+    ]
   },
   {
     "title": "process",
     "description": "Show the environment variables of a process",
     "command": "tr '\\0' '\\n' < /proc/{{pid}}/environ",
-    "keywords": ["process", "environment", "variables", "environ", "running", "debug"]
+    "keywords": [
+      "process",
+      "environment",
+      "variables",
+      "environ",
+      "running",
+      "debug"
+    ]
   },
   {
     "title": "process",
     "description": "Show the working directory of a process",
     "command": "readlink /proc/{{pid}}/cwd",
-    "keywords": ["process", "working", "directory", "cwd", "proc"]
+    "keywords": [
+      "process",
+      "working",
+      "directory",
+      "cwd",
+      "proc"
+    ]
   },
   {
     "title": "process",
     "description": "Show the executable path of a process",
     "command": "readlink /proc/{{pid}}/exe",
-    "keywords": ["process", "executable", "path", "exe", "proc"]
+    "keywords": [
+      "process",
+      "executable",
+      "path",
+      "exe",
+      "proc"
+    ]
   },
   {
     "title": "process",
     "description": "List the file descriptors of a process",
     "command": "ls -l /proc/{{pid}}/fd",
-    "keywords": ["process", "file", "descriptors", "fd", "proc", "open"]
+    "keywords": [
+      "process",
+      "file",
+      "descriptors",
+      "fd",
+      "proc",
+      "open"
+    ]
   },
   {
     "title": "process",
     "description": "Show the resource limits of a process",
     "command": "cat /proc/{{pid}}/limits",
-    "keywords": ["process", "resource", "limits", "ulimit", "proc"]
+    "keywords": [
+      "process",
+      "resource",
+      "limits",
+      "ulimit",
+      "proc"
+    ]
   },
   {
     "title": "process",
     "description": "Show the I/O statistics of a process",
     "command": "cat /proc/{{pid}}/io",
-    "keywords": ["process", "io", "input", "output", "statistics", "proc"]
+    "keywords": [
+      "process",
+      "io",
+      "input",
+      "output",
+      "statistics",
+      "proc"
+    ]
   },
   {
     "title": "process",
     "description": "Show the status of a process",
     "command": "cat /proc/{{pid}}/status",
-    "keywords": ["process", "status", "memory", "state", "proc"]
+    "keywords": [
+      "process",
+      "status",
+      "memory",
+      "state",
+      "proc"
+    ]
   },
   {
     "title": "tail",
     "description": "Wait for a process to finish",
     "command": "tail --pid={{pid}} -f /dev/null",
-    "keywords": ["wait", "process", "finish", "exit", "pid", "tail"]
+    "keywords": [
+      "wait",
+      "process",
+      "finish",
+      "exit",
+      "pid",
+      "tail"
+    ]
   },
   {
     "title": "pgrep",
     "description": "List the child processes of a process",
     "command": "pgrep -P {{pid}}",
-    "keywords": ["process", "children", "child", "pgrep", "pid"]
+    "keywords": [
+      "process",
+      "children",
+      "child",
+      "pgrep",
+      "pid"
+    ]
   },
   {
     "title": "ps",
     "description": "Show how long a process has been running",
     "command": "ps -o etime= -p {{pid}}",
-    "keywords": ["process", "elapsed", "running", "time", "duration", "etime"]
+    "keywords": [
+      "process",
+      "elapsed",
+      "running",
+      "time",
+      "duration",
+      "etime"
+    ]
   },
   {
     "title": "ps",
     "description": "Show the number of threads in a process",
     "command": "ps -o nlwp= -p {{pid}}",
-    "keywords": ["process", "threads", "thread", "count", "nlwp"]
+    "keywords": [
+      "process",
+      "threads",
+      "thread",
+      "count",
+      "nlwp"
+    ]
   },
   {
     "title": "find",
     "description": "Find files modified in the last N minutes",
     "command": "find {{path}} -type f -mmin -{{minutes}}",
-    "keywords": ["find", "files", "modified", "minutes", "recent", "mmin"]
+    "keywords": [
+      "find",
+      "files",
+      "modified",
+      "minutes",
+      "recent",
+      "mmin"
+    ]
   },
   {
     "title": "find",
     "description": "Find files changed in the last N minutes",
     "command": "find {{path}} -type f -cmin -{{minutes}}",
-    "keywords": ["find", "files", "changed", "minutes", "recent", "cmin"]
+    "keywords": [
+      "find",
+      "files",
+      "changed",
+      "minutes",
+      "recent",
+      "cmin"
+    ]
   },
   {
     "title": "find",
     "description": "Find files accessed in the last N minutes",
     "command": "find {{path}} -type f -amin -{{minutes}}",
-    "keywords": ["find", "files", "accessed", "minutes", "recent", "amin"]
+    "keywords": [
+      "find",
+      "files",
+      "accessed",
+      "minutes",
+      "recent",
+      "amin"
+    ]
   },
   {
     "title": "find",
     "description": "Find files owned by no user",
     "command": "find {{path}} -nouser",
-    "keywords": ["find", "files", "owner", "user", "orphan", "nouser"]
+    "keywords": [
+      "find",
+      "files",
+      "owner",
+      "user",
+      "orphan",
+      "nouser"
+    ]
   },
   {
     "title": "find",
     "description": "Find files owned by no group",
     "command": "find {{path}} -nogroup",
-    "keywords": ["find", "files", "group", "owner", "orphan", "nogroup"]
+    "keywords": [
+      "find",
+      "files",
+      "group",
+      "owner",
+      "orphan",
+      "nogroup"
+    ]
   },
   {
     "title": "find",
     "description": "Find symbolic links pointing to a target",
     "command": "find {{path}} -lname '{{pattern}}'",
-    "keywords": ["find", "symbolic", "links", "symlink", "target", "lname"]
+    "keywords": [
+      "find",
+      "symbolic",
+      "links",
+      "symlink",
+      "target",
+      "lname"
+    ]
   },
   {
     "title": "realpath",
     "description": "Show a path relative to another directory",
     "command": "realpath --relative-to={{path}} {{destination}}",
-    "keywords": ["path", "relative", "realpath", "directory", "absolute"]
+    "keywords": [
+      "path",
+      "relative",
+      "realpath",
+      "directory",
+      "absolute"
+    ]
   },
   {
     "title": "findmnt",
     "description": "Show the mount tree",
     "command": "findmnt --tree",
-    "keywords": ["mount", "tree", "filesystems", "findmnt", "hierarchy"]
+    "keywords": [
+      "mount",
+      "tree",
+      "filesystems",
+      "findmnt",
+      "hierarchy"
+    ]
   },
   {
     "title": "findmnt",
     "description": "Show the filesystem type of a path",
     "command": "findmnt -n -o FSTYPE -T {{path}}",
-    "keywords": ["filesystem", "type", "findmnt", "path"]
+    "keywords": [
+      "filesystem",
+      "type",
+      "findmnt",
+      "path"
+    ]
   },
   {
     "title": "findmnt",
     "description": "Show the mount options of a path",
     "command": "findmnt -n -o OPTIONS -T {{path}}",
-    "keywords": ["mount", "options", "findmnt", "path"]
+    "keywords": [
+      "mount",
+      "options",
+      "findmnt",
+      "path"
+    ]
   },
   {
     "title": "findmnt",
     "description": "Show mount entries from fstab",
     "command": "findmnt --fstab",
-    "keywords": ["mount", "fstab", "entries", "findmnt", "boot"]
+    "keywords": [
+      "mount",
+      "fstab",
+      "entries",
+      "findmnt",
+      "boot"
+    ]
   },
   {
     "title": "findmnt",
     "description": "Show mounted filesystems as JSON",
     "command": "findmnt --json",
-    "keywords": ["mount", "filesystems", "json", "findmnt", "structured"]
+    "keywords": [
+      "mount",
+      "filesystems",
+      "json",
+      "findmnt",
+      "structured"
+    ]
   },
   {
     "title": "findmnt",
     "description": "Show a mount by its source device",
     "command": "findmnt -S {{device}}",
-    "keywords": ["mount", "source", "device", "findmnt", "find"]
+    "keywords": [
+      "mount",
+      "source",
+      "device",
+      "findmnt",
+      "find"
+    ]
   },
   {
     "title": "findmnt",
     "description": "Monitor mount and unmount events",
     "command": "findmnt --poll",
-    "keywords": ["mount", "unmount", "monitor", "events", "findmnt", "poll"]
+    "keywords": [
+      "mount",
+      "unmount",
+      "monitor",
+      "events",
+      "findmnt",
+      "poll"
+    ]
   },
   {
     "title": "mount",
     "description": "Create a RAM disk",
     "command": "sudo mount -t tmpfs -o size={{size}} tmpfs {{destination}}",
-    "keywords": ["ram", "disk", "tmpfs", "mount", "memory", "temporary"]
+    "keywords": [
+      "ram",
+      "disk",
+      "tmpfs",
+      "mount",
+      "memory",
+      "temporary"
+    ]
   },
   {
     "title": "mount",
     "description": "Show mounted filesystems as a table",
     "command": "mount | column -t",
-    "keywords": ["mount", "filesystems", "table", "columns", "list"]
+    "keywords": [
+      "mount",
+      "filesystems",
+      "table",
+      "columns",
+      "list"
+    ]
   },
   {
     "title": "df",
     "description": "Show filesystems above a usage percentage",
     "command": "df -h | awk '$5+0 > {{count}}'",
-    "keywords": ["filesystem", "disk", "full", "usage", "threshold", "alert"]
+    "keywords": [
+      "filesystem",
+      "disk",
+      "full",
+      "usage",
+      "threshold",
+      "alert"
+    ]
   },
   {
     "title": "df",
     "description": "Show total disk space across all filesystems",
     "command": "df -h --total",
-    "keywords": ["disk", "space", "total", "filesystems", "usage"]
+    "keywords": [
+      "disk",
+      "space",
+      "total",
+      "filesystems",
+      "usage"
+    ]
   },
   {
     "title": "stat",
     "description": "Show the inode number of a file",
     "command": "stat -c '%i %n' {{path}}",
-    "keywords": ["stat", "inode", "number", "file"]
+    "keywords": [
+      "stat",
+      "inode",
+      "number",
+      "file"
+    ]
   },
   {
     "title": "lsblk",
     "description": "Show block devices as key value pairs",
     "command": "lsblk -P",
-    "keywords": ["lsblk", "block", "devices", "key", "value", "pairs", "script"]
+    "keywords": [
+      "lsblk",
+      "block",
+      "devices",
+      "key",
+      "value",
+      "pairs",
+      "script"
+    ]
   },
   {
     "title": "lsblk",
     "description": "Show full device paths for block devices",
     "command": "lsblk -p",
-    "keywords": ["lsblk", "block", "devices", "paths", "full"]
+    "keywords": [
+      "lsblk",
+      "block",
+      "devices",
+      "paths",
+      "full"
+    ]
   },
   {
     "title": "mkswap",
     "description": "Create and enable a swap file",
     "command": "sudo fallocate -l {{size}} {{path}} && sudo chmod 600 {{path}} && sudo mkswap {{path}} && sudo swapon {{path}}",
-    "keywords": ["create", "enable", "swap", "file", "memory", "fallocate"]
+    "keywords": [
+      "create",
+      "enable",
+      "swap",
+      "file",
+      "memory",
+      "fallocate"
+    ]
   },
   {
     "title": "disk",
     "description": "Show the I/O scheduler for a disk",
     "command": "cat /sys/block/{{device}}/queue/scheduler",
-    "keywords": ["io", "scheduler", "disk", "queue", "performance"]
+    "keywords": [
+      "io",
+      "scheduler",
+      "disk",
+      "queue",
+      "performance"
+    ]
   },
   {
     "title": "disk",
     "description": "Set the I/O scheduler for a disk",
     "command": "echo {{scheduler}} | sudo tee /sys/block/{{device}}/queue/scheduler",
-    "keywords": ["set", "io", "scheduler", "disk", "performance"]
+    "keywords": [
+      "set",
+      "io",
+      "scheduler",
+      "disk",
+      "performance"
+    ]
   },
   {
     "title": "kernel",
     "description": "Show the kernel boot parameters",
     "command": "cat /proc/cmdline",
-    "keywords": ["kernel", "boot", "parameters", "cmdline", "proc"]
+    "keywords": [
+      "kernel",
+      "boot",
+      "parameters",
+      "cmdline",
+      "proc"
+    ]
   },
   {
     "title": "cpu",
     "description": "Show the current CPU frequency of all cores",
     "command": "grep 'cpu MHz' /proc/cpuinfo",
-    "keywords": ["cpu", "frequency", "mhz", "cores", "all", "proc", "cpuinfo"]
+    "keywords": [
+      "cpu",
+      "frequency",
+      "mhz",
+      "cores",
+      "all",
+      "proc",
+      "cpuinfo"
+    ]
   },
   {
     "title": "grep",
     "description": "Check whether a file contains a string",
     "command": "grep -q -- '{{pattern}}' {{path}} && echo found",
-    "keywords": ["check", "file", "contains", "string", "grep", "quiet"]
+    "keywords": [
+      "check",
+      "file",
+      "contains",
+      "string",
+      "grep",
+      "quiet"
+    ]
   },
   {
     "title": "grep",
     "description": "List files that do not contain a pattern",
     "command": "grep -rL -- '{{pattern}}' {{path}}",
-    "keywords": ["list", "files", "not", "containing", "missing", "pattern", "grep"]
+    "keywords": [
+      "list",
+      "files",
+      "not",
+      "containing",
+      "missing",
+      "pattern",
+      "grep"
+    ]
   },
   {
     "title": "grep",
     "description": "Extract text after a pattern with grep PCRE",
     "command": "grep -oP '{{pattern}}' {{path}}",
-    "keywords": ["extract", "match", "pcre", "regex", "lookbehind", "grep"]
+    "keywords": [
+      "extract",
+      "match",
+      "pcre",
+      "regex",
+      "lookbehind",
+      "grep"
+    ]
   },
   {
     "title": "sort",
     "description": "Sort months chronologically",
     "command": "sort -M {{path}}",
-    "keywords": ["sort", "months", "chronological", "date", "calendar"]
+    "keywords": [
+      "sort",
+      "months",
+      "chronological",
+      "date",
+      "calendar"
+    ]
   },
   {
     "title": "jq",
     "description": "Check whether a JSON string is valid",
     "command": "printf '%s' '{{json}}' | jq -e 'type' >/dev/null && echo valid",
-    "keywords": ["check", "validate", "json", "string", "syntax", "jq"]
+    "keywords": [
+      "check",
+      "validate",
+      "json",
+      "string",
+      "syntax",
+      "jq"
+    ]
   },
   {
     "title": "jq",
     "description": "Merge two JSON objects",
     "command": "jq -s '.[0] * .[1]' {{path}} {{destination}}",
-    "keywords": ["merge", "combine", "json", "objects", "jq"]
+    "keywords": [
+      "merge",
+      "combine",
+      "json",
+      "objects",
+      "jq"
+    ]
   },
   {
     "title": "jq",
     "description": "Convert a JSON array of arrays to TSV",
     "command": "jq -r '.[] | @tsv' {{path}}",
-    "keywords": ["convert", "json", "array", "tsv", "table", "jq"]
+    "keywords": [
+      "convert",
+      "json",
+      "array",
+      "tsv",
+      "table",
+      "jq"
+    ]
   },
   {
     "title": "hostname",
     "description": "Show all local IP addresses",
     "command": "hostname -I",
-    "keywords": ["show", "local", "ip", "addresses", "network", "hostname"]
+    "keywords": [
+      "show",
+      "local",
+      "ip",
+      "addresses",
+      "network",
+      "hostname"
+    ]
   },
   {
     "title": "ssh",
     "description": "Show the SSH configuration for a host",
     "command": "ssh -G {{host}}",
-    "keywords": ["ssh", "configuration", "config", "host", "options"]
+    "keywords": [
+      "ssh",
+      "configuration",
+      "config",
+      "host",
+      "options"
+    ]
   },
   {
     "title": "ssh-keyscan",
     "description": "Show the SSH host key fingerprint of a server",
     "command": "ssh-keyscan {{host}} 2>/dev/null | ssh-keygen -lf -",
-    "keywords": ["ssh", "host", "key", "fingerprint", "server", "keyscan"]
+    "keywords": [
+      "ssh",
+      "host",
+      "key",
+      "fingerprint",
+      "server",
+      "keyscan"
+    ]
   },
   {
     "title": "last",
     "description": "Show the last shutdown times",
     "command": "last -x | grep shutdown | head -n 5",
-    "keywords": ["show", "last", "shutdown", "times", "history", "boot"]
+    "keywords": [
+      "show",
+      "last",
+      "shutdown",
+      "times",
+      "history",
+      "boot"
+    ]
   },
   {
     "title": "gpg",
     "description": "Create a detached GPG signature for a file",
     "command": "gpg --detach-sign {{path}}",
-    "keywords": ["create", "detached", "sign", "signature", "gpg", "file"]
+    "keywords": [
+      "create",
+      "detached",
+      "sign",
+      "signature",
+      "gpg",
+      "file"
+    ]
   },
   {
     "title": "openssl",
     "description": "Verify a certificate against a CA bundle",
     "command": "openssl verify -CAfile {{ca}} {{cert}}",
-    "keywords": ["verify", "certificate", "ca", "bundle", "openssl", "tls"]
+    "keywords": [
+      "verify",
+      "certificate",
+      "ca",
+      "bundle",
+      "openssl",
+      "tls"
+    ]
   },
   {
     "title": "os",
     "description": "Show the operating system release information",
     "command": "cat /etc/os-release",
-    "keywords": ["show", "operating", "system", "release", "version", "distro", "os"]
+    "keywords": [
+      "show",
+      "operating",
+      "system",
+      "release",
+      "version",
+      "distro",
+      "os"
+    ]
   },
   {
     "title": "lspci",
     "description": "Show the GPU model and its kernel driver",
     "command": "lspci -nnk | grep -A 3 -i 'vga\\|3d'",
-    "keywords": ["show", "gpu", "graphics", "model", "driver", "lspci"]
+    "keywords": [
+      "show",
+      "gpu",
+      "graphics",
+      "model",
+      "driver",
+      "lspci"
+    ]
   },
   {
     "title": "cpu",
     "description": "Show the current CPU governor",
     "command": "cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor",
-    "keywords": ["show", "current", "cpu", "governor", "frequency", "scaling"]
+    "keywords": [
+      "show",
+      "current",
+      "cpu",
+      "governor",
+      "frequency",
+      "scaling"
+    ]
   },
   {
     "title": "cpu",
     "description": "Set the CPU governor to performance",
     "command": "echo performance | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor",
-    "keywords": ["set", "cpu", "governor", "performance", "frequency", "scaling"]
+    "keywords": [
+      "set",
+      "cpu",
+      "governor",
+      "performance",
+      "frequency",
+      "scaling"
+    ]
   },
   {
     "title": "nmcli",
     "description": "Show the password of a saved Wi-Fi network",
     "command": "sudo nmcli -s -g 802-11-wireless-security.psk connection show {{name}}",
-    "keywords": ["show", "password", "saved", "wifi", "network", "nmcli"]
+    "keywords": [
+      "show",
+      "password",
+      "saved",
+      "wifi",
+      "network",
+      "nmcli"
+    ]
   },
   {
     "title": "whois",
     "description": "Show when a domain registration expires",
     "command": "whois {{host}} | grep -i 'expiry\\|expiration'",
-    "keywords": ["show", "domain", "registration", "expires", "expiry", "whois"]
+    "keywords": [
+      "show",
+      "domain",
+      "registration",
+      "expires",
+      "expiry",
+      "whois"
+    ]
   },
   {
     "title": "curl",
     "description": "Retry a failed request",
     "command": "curl --retry 3 --retry-delay 2 -O {{url}}",
-    "keywords": ["retry", "failed", "request", "download", "curl", "network"]
+    "keywords": [
+      "retry",
+      "failed",
+      "request",
+      "download",
+      "curl",
+      "network"
+    ]
   },
   {
     "title": "curl",
     "description": "Set a timeout for a request",
     "command": "curl --connect-timeout 5 --max-time 30 -O {{url}}",
-    "keywords": ["set", "timeout", "request", "connect", "curl", "network"]
+    "keywords": [
+      "set",
+      "timeout",
+      "request",
+      "connect",
+      "curl",
+      "network"
+    ]
   },
   {
     "title": "curl",
     "description": "Send a JSON body with curl",
     "command": "curl --json '{{json}}' {{url}}",
-    "keywords": ["send", "json", "body", "post", "request", "curl"]
+    "keywords": [
+      "send",
+      "json",
+      "body",
+      "post",
+      "request",
+      "curl"
+    ]
   },
   {
     "title": "curl",
     "description": "Trust a custom CA certificate",
     "command": "curl --cacert {{path}} {{url}}",
-    "keywords": ["trust", "custom", "ca", "certificate", "tls", "curl"]
+    "keywords": [
+      "trust",
+      "custom",
+      "ca",
+      "certificate",
+      "tls",
+      "curl"
+    ]
   },
   {
     "title": "curl",
     "description": "Download a file using the server's filename",
     "command": "curl -OJ {{url}}",
-    "keywords": ["download", "file", "server", "filename", "content-disposition", "curl"]
+    "keywords": [
+      "download",
+      "file",
+      "server",
+      "filename",
+      "content-disposition",
+      "curl"
+    ]
   },
   {
     "title": "wget",
     "description": "Skip files that already exist",
     "command": "wget -nc {{url}}",
-    "keywords": ["skip", "existing", "files", "download", "no-clobber", "wget"]
+    "keywords": [
+      "skip",
+      "existing",
+      "files",
+      "download",
+      "no-clobber",
+      "wget"
+    ]
   },
   {
     "title": "journalctl",
     "description": "Search the journal for a pattern",
     "command": "journalctl -g '{{pattern}}'",
-    "keywords": ["search", "journal", "pattern", "grep", "logs", "systemd"]
+    "keywords": [
+      "search",
+      "journal",
+      "pattern",
+      "grep",
+      "logs",
+      "systemd"
+    ]
   },
   {
     "title": "journalctl",
     "description": "Rotate the system journal",
     "command": "sudo journalctl --rotate",
-    "keywords": ["rotate", "journal", "logs", "systemd"]
+    "keywords": [
+      "rotate",
+      "journal",
+      "logs",
+      "systemd"
+    ]
   },
   {
     "title": "journalctl",
     "description": "Limit the journal to a maximum size",
     "command": "sudo journalctl --vacuum-size={{size}}",
-    "keywords": ["limit", "journal", "maximum", "size", "vacuum", "systemd"]
+    "keywords": [
+      "limit",
+      "journal",
+      "maximum",
+      "size",
+      "vacuum",
+      "systemd"
+    ]
   },
   {
     "title": "journalctl",
     "description": "Show the journal as JSON",
     "command": "journalctl -o json",
-    "keywords": ["show", "journal", "json", "logs", "structured", "systemd"]
+    "keywords": [
+      "show",
+      "journal",
+      "json",
+      "logs",
+      "structured",
+      "systemd"
+    ]
   },
   {
     "title": "journalctl",
     "description": "Show the current user's journal",
     "command": "journalctl --user",
-    "keywords": ["show", "user", "journal", "logs", "systemd"]
+    "keywords": [
+      "show",
+      "user",
+      "journal",
+      "logs",
+      "systemd"
+    ]
   },
   {
     "title": "systemd-analyze",
     "description": "Verify a systemd unit file",
     "command": "systemd-analyze verify {{path}}",
-    "keywords": ["verify", "check", "systemd", "unit", "file", "syntax"]
+    "keywords": [
+      "verify",
+      "check",
+      "systemd",
+      "unit",
+      "file",
+      "syntax"
+    ]
   },
   {
     "title": "systemd-run",
     "description": "Run a command after a delay with systemd",
     "command": "systemd-run --user --on-active={{time}} {{command}}",
-    "keywords": ["run", "command", "delay", "timer", "schedule", "systemd"]
+    "keywords": [
+      "run",
+      "command",
+      "delay",
+      "timer",
+      "schedule",
+      "systemd"
+    ]
   },
   {
     "title": "systemd-run",
     "description": "Run a command in a memory-limited scope",
     "command": "systemd-run --user --scope -p MemoryMax={{size}} {{command}}",
-    "keywords": ["run", "command", "memory", "limit", "scope", "systemd"]
+    "keywords": [
+      "run",
+      "command",
+      "memory",
+      "limit",
+      "scope",
+      "systemd"
+    ]
   },
   {
     "title": "systemctl",
     "description": "Show the main PID of a service",
     "command": "systemctl show -p MainPID --value {{service}}",
-    "keywords": ["show", "main", "pid", "service", "systemd"]
+    "keywords": [
+      "show",
+      "main",
+      "pid",
+      "service",
+      "systemd"
+    ]
   },
   {
     "title": "loginctl",
     "description": "Keep the current user's services running after logout",
     "command": "sudo loginctl enable-linger $USER",
-    "keywords": ["keep", "current", "user", "services", "running", "logout", "linger", "loginctl"]
+    "keywords": [
+      "keep",
+      "current",
+      "user",
+      "services",
+      "running",
+      "logout",
+      "linger",
+      "loginctl"
+    ]
   },
   {
     "title": "dnf",
     "description": "Enable the RPM Fusion repositories on Fedora",
     "command": "sudo dnf install https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm",
-    "keywords": ["enable", "rpmfusion", "codecs", "multimedia", "fedora", "repository", "dnf"]
+    "keywords": [
+      "enable",
+      "rpmfusion",
+      "codecs",
+      "multimedia",
+      "fedora",
+      "repository",
+      "dnf"
+    ]
   },
   {
     "title": "dnf",
     "description": "Replace Fedora Mesa drivers with the freeworld codec versions",
     "command": "sudo dnf swap mesa-va-drivers mesa-va-drivers-freeworld && sudo dnf swap mesa-vdpau-drivers mesa-vdpau-drivers-freeworld",
-    "keywords": ["replace", "mesa", "vaapi", "vdpau", "codecs", "video", "acceleration", "fedora", "dnf"]
+    "keywords": [
+      "replace",
+      "mesa",
+      "vaapi",
+      "vdpau",
+      "codecs",
+      "video",
+      "acceleration",
+      "fedora",
+      "dnf"
+    ]
   },
   {
     "title": "dnf",
     "description": "Install Fedora multimedia codecs",
     "command": "sudo dnf install gstreamer1-plugins-{bad-\\*,good-\\*,base} gstreamer1-plugin-openh264 gstreamer1-libav lame\\* --exclude=lame-devel",
-    "keywords": ["install", "codecs", "multimedia", "gstreamer", "video", "audio", "fedora", "dnf"]
+    "keywords": [
+      "install",
+      "codecs",
+      "multimedia",
+      "gstreamer",
+      "video",
+      "audio",
+      "fedora",
+      "dnf"
+    ]
   },
   {
     "title": "dnf",
     "description": "Install a Fedora package group",
     "command": "sudo dnf group install {{group}}",
-    "keywords": ["install", "group", "package", "fedora", "dnf"]
+    "keywords": [
+      "install",
+      "group",
+      "package",
+      "fedora",
+      "dnf"
+    ]
   },
   {
     "title": "dnf",
     "description": "Remove a package with dnf",
     "command": "sudo dnf remove {{package}}",
-    "keywords": ["remove", "uninstall", "delete", "package", "dnf", "fedora"]
+    "keywords": [
+      "remove",
+      "uninstall",
+      "delete",
+      "package",
+      "dnf",
+      "fedora"
+    ]
   },
   {
     "title": "dnf",
     "description": "Remove unused Fedora packages",
     "command": "sudo dnf autoremove",
-    "keywords": ["remove", "unused", "orphaned", "packages", "cleanup", "dnf", "fedora"]
+    "keywords": [
+      "remove",
+      "unused",
+      "orphaned",
+      "packages",
+      "cleanup",
+      "dnf",
+      "fedora"
+    ]
   },
   {
     "title": "dnf",
     "description": "Search for a Fedora package",
     "command": "sudo dnf search {{package}}",
-    "keywords": ["search", "find", "package", "dnf", "fedora"]
+    "keywords": [
+      "search",
+      "find",
+      "package",
+      "dnf",
+      "fedora"
+    ]
   },
   {
     "title": "dnf",
     "description": "Show recent dnf transactions",
     "command": "sudo dnf history",
-    "keywords": ["show", "history", "transactions", "packages", "dnf", "fedora"]
+    "keywords": [
+      "show",
+      "history",
+      "transactions",
+      "packages",
+      "dnf",
+      "fedora"
+    ]
   },
   {
     "title": "dnf",
     "description": "Install a package from a URL with dnf",
     "command": "sudo dnf install {{url}}",
-    "keywords": ["install", "package", "url", "rpm", "dnf", "fedora"]
+    "keywords": [
+      "install",
+      "package",
+      "url",
+      "rpm",
+      "dnf",
+      "fedora"
+    ]
   },
   {
     "title": "dnf",
     "description": "Enable automatic Fedora updates",
     "command": "sudo systemctl enable --now dnf5-automatic.timer",
-    "keywords": ["enable", "automatic", "updates", "timer", "systemd", "dnf", "fedora"]
+    "keywords": [
+      "enable",
+      "automatic",
+      "updates",
+      "timer",
+      "systemd",
+      "dnf",
+      "fedora"
+    ]
   },
   {
     "title": "rpm",
     "description": "List installed RPM packages",
     "command": "rpm -qa | sort",
-    "keywords": ["list", "installed", "rpm", "packages", "fedora", "opensuse", "suse"]
+    "keywords": [
+      "list",
+      "installed",
+      "rpm",
+      "packages",
+      "fedora",
+      "opensuse",
+      "suse"
+    ]
   },
   {
     "title": "restorecon",
     "description": "Restore SELinux contexts in the home directory",
     "command": "sudo restorecon -vR ~",
-    "keywords": ["restore", "selinux", "context", "home", "permissions", "fedora"]
+    "keywords": [
+      "restore",
+      "selinux",
+      "context",
+      "home",
+      "permissions",
+      "fedora"
+    ]
   },
   {
     "title": "zypper",
     "description": "Refresh openSUSE repositories",
     "command": "sudo zypper refresh",
-    "keywords": ["refresh", "update", "repositories", "zypper", "opensuse", "suse"]
+    "keywords": [
+      "refresh",
+      "update",
+      "repositories",
+      "zypper",
+      "opensuse",
+      "suse"
+    ]
   },
   {
     "title": "zypper",
     "description": "Update all openSUSE packages",
     "command": "sudo zypper dist-upgrade",
-    "keywords": ["update", "upgrade", "all", "packages", "zypper", "opensuse", "suse"]
+    "keywords": [
+      "update",
+      "upgrade",
+      "all",
+      "packages",
+      "zypper",
+      "opensuse",
+      "suse"
+    ]
   },
   {
     "title": "zypper",
     "description": "Update openSUSE packages from the Packman repository",
     "command": "sudo zypper dist-upgrade --from packman --allow-vendor-change",
-    "keywords": ["packman", "codecs", "multimedia", "upgrade", "vendor", "change", "zypper", "opensuse", "suse"]
+    "keywords": [
+      "packman",
+      "codecs",
+      "multimedia",
+      "upgrade",
+      "vendor",
+      "change",
+      "zypper",
+      "opensuse",
+      "suse"
+    ]
   },
   {
     "title": "zypper",
     "description": "Install openSUSE multimedia codecs from Packman",
     "command": "sudo zypper install --from packman ffmpeg gstreamer-plugins-{good,bad,ugly,libav} libavcodec-full vlc-codecs",
-    "keywords": ["install", "codecs", "multimedia", "ffmpeg", "packman", "zypper", "opensuse", "suse"]
+    "keywords": [
+      "install",
+      "codecs",
+      "multimedia",
+      "ffmpeg",
+      "packman",
+      "zypper",
+      "opensuse",
+      "suse"
+    ]
   },
   {
     "title": "zypper",
     "description": "Install a package with zypper",
     "command": "sudo zypper install {{package}}",
-    "keywords": ["install", "package", "zypper", "opensuse", "suse"]
+    "keywords": [
+      "install",
+      "package",
+      "zypper",
+      "opensuse",
+      "suse"
+    ]
   },
   {
     "title": "zypper",
     "description": "Remove a package with zypper",
     "command": "sudo zypper remove {{package}}",
-    "keywords": ["remove", "uninstall", "delete", "package", "zypper", "opensuse", "suse"]
+    "keywords": [
+      "remove",
+      "uninstall",
+      "delete",
+      "package",
+      "zypper",
+      "opensuse",
+      "suse"
+    ]
   },
   {
     "title": "zypper",
     "description": "Search for an openSUSE package",
     "command": "sudo zypper search {{package}}",
-    "keywords": ["search", "find", "package", "zypper", "opensuse", "suse"]
+    "keywords": [
+      "search",
+      "find",
+      "package",
+      "zypper",
+      "opensuse",
+      "suse"
+    ]
   },
   {
     "title": "zypper",
     "description": "Add an openSUSE package repository",
     "command": "sudo zypper addrepo {{url}} {{name}}",
-    "keywords": ["add", "repository", "repo", "zypper", "opensuse", "suse"]
+    "keywords": [
+      "add",
+      "repository",
+      "repo",
+      "zypper",
+      "opensuse",
+      "suse"
+    ]
   },
   {
     "title": "zypper",
     "description": "Install a package from a URL with zypper",
     "command": "sudo zypper install {{url}}",
-    "keywords": ["install", "package", "url", "rpm", "zypper", "opensuse", "suse"]
+    "keywords": [
+      "install",
+      "package",
+      "url",
+      "rpm",
+      "zypper",
+      "opensuse",
+      "suse"
+    ]
   },
   {
     "title": "gpg",
     "description": "Add an apt repository signing key",
     "command": "curl -fsSL {{url}} | sudo gpg --dearmor -o /etc/apt/keyrings/{{name}}.gpg",
-    "keywords": ["add", "apt", "repository", "signing", "key", "gpg", "debian", "ubuntu"]
+    "keywords": [
+      "add",
+      "apt",
+      "repository",
+      "signing",
+      "key",
+      "gpg",
+      "debian",
+      "ubuntu"
+    ]
   },
   {
     "title": "tee",
     "description": "Write an apt repository source list entry",
     "command": "echo \"deb [signed-by=/etc/apt/keyrings/{{name}}.gpg] {{url}} * *\" | sudo tee /etc/apt/sources.list.d/{{name}}.list",
-    "keywords": ["add", "apt", "repository", "source", "list", "signed", "debian", "ubuntu"]
+    "keywords": [
+      "add",
+      "apt",
+      "repository",
+      "source",
+      "list",
+      "signed",
+      "debian",
+      "ubuntu"
+    ]
   },
   {
     "title": "apt",
     "description": "Remove unused Debian packages",
     "command": "sudo apt autoremove",
-    "keywords": ["remove", "unused", "orphaned", "packages", "cleanup", "apt", "debian", "ubuntu"]
+    "keywords": [
+      "remove",
+      "unused",
+      "orphaned",
+      "packages",
+      "cleanup",
+      "apt",
+      "debian",
+      "ubuntu"
+    ]
   },
   {
     "title": "apt",
     "description": "List installed apt packages",
     "command": "apt list --installed",
-    "keywords": ["list", "installed", "packages", "apt", "debian", "ubuntu"]
+    "keywords": [
+      "list",
+      "installed",
+      "packages",
+      "apt",
+      "debian",
+      "ubuntu"
+    ]
   },
   {
     "title": "apt",
     "description": "Show the installed and available versions of a package",
     "command": "apt policy {{package}}",
-    "keywords": ["show", "version", "installed", "available", "package", "apt", "debian", "ubuntu"]
+    "keywords": [
+      "show",
+      "version",
+      "installed",
+      "available",
+      "package",
+      "apt",
+      "debian",
+      "ubuntu"
+    ]
   },
   {
     "title": "apt",
     "description": "Remove a package and its configuration with apt",
     "command": "sudo apt purge {{package}}",
-    "keywords": ["remove", "purge", "delete", "package", "config", "apt", "debian", "ubuntu"]
+    "keywords": [
+      "remove",
+      "purge",
+      "delete",
+      "package",
+      "config",
+      "apt",
+      "debian",
+      "ubuntu"
+    ]
   },
   {
     "title": "apt",
     "description": "Install a local deb package",
     "command": "sudo apt install {{path}}",
-    "keywords": ["install", "local", "deb", "package", "file", "apt", "debian", "ubuntu"]
+    "keywords": [
+      "install",
+      "local",
+      "deb",
+      "package",
+      "file",
+      "apt",
+      "debian",
+      "ubuntu"
+    ]
   },
   {
     "title": "apt-mark",
     "description": "Hold a Debian package at its current version",
     "command": "sudo apt-mark hold {{package}}",
-    "keywords": ["hold", "pin", "version", "package", "apt", "debian", "ubuntu"]
+    "keywords": [
+      "hold",
+      "pin",
+      "version",
+      "package",
+      "apt",
+      "debian",
+      "ubuntu"
+    ]
   },
   {
     "title": "apt-mark",
     "description": "Unhold a Debian package",
     "command": "sudo apt-mark unhold {{package}}",
-    "keywords": ["unhold", "unpin", "version", "package", "apt", "debian", "ubuntu"]
+    "keywords": [
+      "unhold",
+      "unpin",
+      "version",
+      "package",
+      "apt",
+      "debian",
+      "ubuntu"
+    ]
   },
   {
     "title": "systemctl",
     "description": "Mask sleep, suspend, and hibernation targets",
     "command": "sudo systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target",
-    "keywords": ["disable", "mask", "sleep", "suspend", "hibernate", "systemd", "server"]
+    "keywords": [
+      "disable",
+      "mask",
+      "sleep",
+      "suspend",
+      "hibernate",
+      "systemd",
+      "server"
+    ]
   },
   {
     "title": "systemctl",
     "description": "Enable the SSD TRIM timer",
     "command": "sudo systemctl enable --now fstrim.timer",
-    "keywords": ["enable", "trim", "ssd", "fstrim", "timer", "systemd"]
+    "keywords": [
+      "enable",
+      "trim",
+      "ssd",
+      "fstrim",
+      "timer",
+      "systemd"
+    ]
   },
   {
     "title": "systemctl",
     "description": "Disable the audit journal socket",
     "command": "sudo systemctl disable --now systemd-journald-audit.socket",
-    "keywords": ["disable", "audit", "journal", "logs", "socket", "systemd"]
+    "keywords": [
+      "disable",
+      "audit",
+      "journal",
+      "logs",
+      "socket",
+      "systemd"
+    ]
   },
   {
     "title": "systemctl",
     "description": "Mask systemd-oomd and enable earlyoom",
     "command": "sudo systemctl mask systemd-oomd && sudo systemctl enable --now earlyoom",
-    "keywords": ["replace", "mask", "oom", "memory", "earlyoom", "systemd"]
+    "keywords": [
+      "replace",
+      "mask",
+      "oom",
+      "memory",
+      "earlyoom",
+      "systemd"
+    ]
   },
   {
     "title": "systemctl",
     "description": "Boot to a text console by default",
     "command": "sudo systemctl set-default multi-user.target",
-    "keywords": ["boot", "text", "console", "multi-user", "target", "systemd", "server"]
+    "keywords": [
+      "boot",
+      "text",
+      "console",
+      "multi-user",
+      "target",
+      "systemd",
+      "server"
+    ]
   },
   {
     "title": "systemctl",
     "description": "Boot to the graphical desktop by default",
     "command": "sudo systemctl set-default graphical.target",
-    "keywords": ["boot", "graphical", "desktop", "target", "systemd"]
+    "keywords": [
+      "boot",
+      "graphical",
+      "desktop",
+      "target",
+      "systemd"
+    ]
   },
   {
     "title": "localectl",
     "description": "Set the console keyboard layout",
     "command": "sudo localectl set-keymap {{keymap}}",
-    "keywords": ["set", "keyboard", "layout", "keymap", "console", "localectl"]
+    "keywords": [
+      "set",
+      "keyboard",
+      "layout",
+      "keymap",
+      "console",
+      "localectl"
+    ]
   },
   {
     "title": "chsh",
     "description": "Switch the login shell to fish",
     "command": "chsh -s \"$(command -v fish)\"",
-    "keywords": ["switch", "login", "shell", "fish", "chsh"]
+    "keywords": [
+      "switch",
+      "login",
+      "shell",
+      "fish",
+      "chsh"
+    ]
   },
   {
     "title": "firewall-cmd",
     "description": "Allow an interface in the trusted firewalld zone",
     "command": "sudo firewall-cmd --permanent --zone=trusted --add-interface={{interface}} && sudo firewall-cmd --reload",
-    "keywords": ["allow", "interface", "trusted", "zone", "firewall", "firewalld", "fedora"]
+    "keywords": [
+      "allow",
+      "interface",
+      "trusted",
+      "zone",
+      "firewall",
+      "firewalld",
+      "fedora"
+    ]
   },
   {
     "title": "firewall-cmd",
     "description": "List the active firewalld rules",
     "command": "sudo firewall-cmd --list-all",
-    "keywords": ["list", "active", "rules", "zones", "firewall", "firewalld"]
+    "keywords": [
+      "list",
+      "active",
+      "rules",
+      "zones",
+      "firewall",
+      "firewalld"
+    ]
   },
   {
     "title": "flatpak",
     "description": "Add the Flathub repository",
     "command": "flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo",
-    "keywords": ["add", "flathub", "repository", "flatpak", "apps"]
+    "keywords": [
+      "add",
+      "flathub",
+      "repository",
+      "flatpak",
+      "apps"
+    ]
   },
   {
     "title": "flatpak",
     "description": "Remove the Fedora flatpak repository",
     "command": "flatpak remote-delete fedora",
-    "keywords": ["remove", "delete", "fedora", "repository", "flatpak"]
+    "keywords": [
+      "remove",
+      "delete",
+      "fedora",
+      "repository",
+      "flatpak"
+    ]
   },
   {
     "title": "flatpak",
     "description": "Install a Flatpak application for the current user",
     "command": "flatpak install --user -y flathub {{package}}",
-    "keywords": ["install", "user", "application", "flatpak", "flathub"]
+    "keywords": [
+      "install",
+      "user",
+      "application",
+      "flatpak",
+      "flathub"
+    ]
   },
   {
     "title": "rpm-ostree",
     "description": "Install a package on an immutable Fedora system",
     "command": "sudo rpm-ostree install {{package}}",
-    "keywords": ["install", "package", "immutable", "fedora", "silverblue", "rpm-ostree"]
+    "keywords": [
+      "install",
+      "package",
+      "immutable",
+      "fedora",
+      "silverblue",
+      "rpm-ostree"
+    ]
   },
   {
     "title": "rpm-ostree",
     "description": "Upgrade an immutable Fedora system",
     "command": "sudo rpm-ostree upgrade",
-    "keywords": ["update", "upgrade", "immutable", "fedora", "silverblue", "rpm-ostree"]
+    "keywords": [
+      "update",
+      "upgrade",
+      "immutable",
+      "fedora",
+      "silverblue",
+      "rpm-ostree"
+    ]
   },
   {
     "title": "rpm-ostree",
     "description": "Apply a pending rpm-ostree deployment without rebooting",
     "command": "sudo rpm-ostree apply-live",
-    "keywords": ["apply", "live", "deployment", "reboot", "rpm-ostree"]
+    "keywords": [
+      "apply",
+      "live",
+      "deployment",
+      "reboot",
+      "rpm-ostree"
+    ]
   },
   {
     "title": "distrobox",
     "description": "Create a distrobox container",
     "command": "distrobox create --name {{name}} --additional-packages \"{{packages}}\"",
-    "keywords": ["create", "container", "distrobox", "packages"]
+    "keywords": [
+      "create",
+      "container",
+      "distrobox",
+      "packages"
+    ]
   },
   {
     "title": "distrobox",
     "description": "Enter a distrobox container",
     "command": "distrobox enter {{name}}",
-    "keywords": ["enter", "container", "distrobox", "shell"]
+    "keywords": [
+      "enter",
+      "container",
+      "distrobox",
+      "shell"
+    ]
   },
   {
     "title": "fwupdmgr",
     "description": "Install firmware updates",
     "command": "sudo fwupdmgr refresh --force && sudo fwupdmgr get-updates && sudo fwupdmgr update",
-    "keywords": ["install", "update", "firmware", "bios", "uefi", "fwupd"]
+    "keywords": [
+      "install",
+      "update",
+      "firmware",
+      "bios",
+      "uefi",
+      "fwupd"
+    ]
   },
   {
     "title": "mkdir",
     "description": "Create the SSH control directory for connection multiplexing",
     "command": "mkdir -p ~/.ssh/control",
-    "keywords": ["create", "ssh", "control", "directory", "multiplexing"]
+    "keywords": [
+      "create",
+      "ssh",
+      "control",
+      "directory",
+      "multiplexing"
+    ]
   },
   {
     "title": "systemctl",
     "description": "Restart a service",
     "command": "sudo systemctl restart {{service}}",
-    "keywords": ["restart", "service", "systemd"]
+    "keywords": [
+      "restart",
+      "service",
+      "systemd"
+    ]
   },
   {
     "title": "useradd",
     "description": "Create a new user with a home directory",
     "command": "sudo useradd -m -s /bin/bash {{user}}",
-    "keywords": ["create", "new", "user", "account", "home"]
+    "keywords": [
+      "create",
+      "new",
+      "user",
+      "account",
+      "home"
+    ]
   },
   {
     "title": "apt",
     "description": "Install a package with apt",
     "command": "sudo apt install {{package}}",
-    "keywords": ["install", "package", "apt", "debian", "ubuntu"]
+    "keywords": [
+      "install",
+      "package",
+      "apt",
+      "debian",
+      "ubuntu"
+    ]
   },
   {
     "title": "apt",
     "description": "Update installed apt packages",
     "command": "sudo apt update && sudo apt upgrade",
-    "keywords": ["update", "upgrade", "packages", "apt", "system"]
+    "keywords": [
+      "update",
+      "upgrade",
+      "packages",
+      "apt",
+      "system"
+    ]
   },
   {
     "title": "systemctl",
     "description": "Start a service",
     "command": "sudo systemctl start {{service}}",
-    "keywords": ["start", "service", "systemd"]
+    "keywords": [
+      "start",
+      "service",
+      "systemd"
+    ]
   },
   {
     "title": "systemctl",
     "description": "Stop a service",
     "command": "sudo systemctl stop {{service}}",
-    "keywords": ["stop", "service", "systemd"]
+    "keywords": [
+      "stop",
+      "service",
+      "systemd"
+    ]
   },
   {
     "title": "systemctl",
     "description": "Start a service automatically at boot",
     "command": "sudo systemctl enable {{service}}",
-    "keywords": ["enable", "service", "boot", "startup", "systemd"]
+    "keywords": [
+      "enable",
+      "service",
+      "boot",
+      "startup",
+      "systemd"
+    ]
   },
   {
     "title": "systemctl",
     "description": "Stop a service from starting at boot",
     "command": "sudo systemctl disable {{service}}",
-    "keywords": ["disable", "service", "boot", "startup", "systemd"]
+    "keywords": [
+      "disable",
+      "service",
+      "boot",
+      "startup",
+      "systemd"
+    ]
   },
   {
     "title": "systemctl",
     "description": "Reload systemd unit files after editing",
     "command": "sudo systemctl daemon-reload",
-    "keywords": ["reload", "systemd", "units", "service"]
+    "keywords": [
+      "reload",
+      "systemd",
+      "units",
+      "service"
+    ]
   },
   {
     "title": "usermod",
     "description": "Add a user to a group",
     "command": "sudo usermod -aG {{group}} {{user}}",
-    "keywords": ["add", "user", "group", "permissions"]
+    "keywords": [
+      "add",
+      "user",
+      "group",
+      "permissions"
+    ]
   },
   {
     "title": "userdel",
     "description": "Delete a user and their home directory",
     "command": "sudo userdel -r {{user}}",
-    "keywords": ["delete", "remove", "user", "account", "home"]
+    "keywords": [
+      "delete",
+      "remove",
+      "user",
+      "account",
+      "home"
+    ]
   },
   {
     "title": "inotifywait",
     "description": "Watch a directory for changes",
     "command": "inotifywait -m {{path}}",
-    "keywords": ["watch", "directory", "changes", "monitor", "files"]
+    "keywords": [
+      "watch",
+      "directory",
+      "changes",
+      "monitor",
+      "files"
+    ]
   },
   {
     "title": "journalctl",
     "description": "Vacuum journal logs older than 7 days",
     "command": "sudo journalctl --vacuum-time=7d",
-    "keywords": ["vacuum", "clean", "journal", "logs", "older", "systemd"]
+    "keywords": [
+      "vacuum",
+      "clean",
+      "journal",
+      "logs",
+      "older",
+      "systemd"
+    ]
   },
   {
     "title": "systemctl",
     "description": "Reload a service",
     "command": "sudo systemctl reload {{service}}",
-    "keywords": ["reload", "service", "systemd", "config"]
+    "keywords": [
+      "reload",
+      "service",
+      "systemd",
+      "config"
+    ]
   },
   {
     "title": "timedatectl",
     "description": "Set the system timezone",
     "command": "sudo timedatectl set-timezone {{pattern}}",
-    "keywords": ["set", "timezone", "time", "clock", "system"]
+    "keywords": [
+      "set",
+      "timezone",
+      "time",
+      "clock",
+      "system"
+    ]
   },
   {
     "title": "hostnamectl",
     "description": "Set the system hostname",
     "command": "sudo hostnamectl set-hostname {{name}}",
-    "keywords": ["set", "hostname", "system", "name"]
+    "keywords": [
+      "set",
+      "hostname",
+      "system",
+      "name"
+    ]
   },
   {
     "title": "modprobe",
     "description": "Load a kernel module",
     "command": "sudo modprobe {{name}}",
-    "keywords": ["load", "kernel", "module", "driver", "modprobe"]
+    "keywords": [
+      "load",
+      "kernel",
+      "module",
+      "driver",
+      "modprobe"
+    ]
   },
   {
     "title": "modprobe",
     "description": "Unload a kernel module",
     "command": "sudo modprobe -r {{name}}",
-    "keywords": ["unload", "remove", "kernel", "module", "driver"]
+    "keywords": [
+      "unload",
+      "remove",
+      "kernel",
+      "module",
+      "driver"
+    ]
   },
   {
     "title": "ufw",
     "description": "Show firewall rules",
     "command": "sudo ufw status verbose",
-    "keywords": ["firewall", "rules", "status", "show", "ufw"]
+    "keywords": [
+      "firewall",
+      "rules",
+      "status",
+      "show",
+      "ufw"
+    ]
   },
   {
     "title": "ufw",
     "description": "Allow a port through the firewall",
     "command": "sudo ufw allow {{port}}",
-    "keywords": ["firewall", "allow", "open", "port", "ufw"]
+    "keywords": [
+      "firewall",
+      "allow",
+      "open",
+      "port",
+      "ufw"
+    ]
   },
   {
     "title": "ufw",
     "description": "Block a port in the firewall",
     "command": "sudo ufw deny {{port}}",
-    "keywords": ["firewall", "block", "deny", "port", "ufw"]
+    "keywords": [
+      "firewall",
+      "block",
+      "deny",
+      "port",
+      "ufw"
+    ]
   },
   {
     "title": "ufw",
     "description": "Enable the firewall",
     "command": "sudo ufw enable",
-    "keywords": ["enable", "start", "firewall", "ufw"]
+    "keywords": [
+      "enable",
+      "start",
+      "firewall",
+      "ufw"
+    ]
   },
   {
     "title": "nft",
     "description": "List all firewall rules",
     "command": "sudo nft list ruleset",
-    "keywords": ["firewall", "rules", "list", "nftables"]
+    "keywords": [
+      "firewall",
+      "rules",
+      "list",
+      "nftables"
+    ]
   },
   {
     "title": "iptables",
     "description": "List all iptables rules",
     "command": "sudo iptables -L -n -v",
-    "keywords": ["firewall", "rules", "list", "iptables"]
+    "keywords": [
+      "firewall",
+      "rules",
+      "list",
+      "iptables"
+    ]
   },
   {
     "title": "resolvectl",
     "description": "Flush the DNS cache",
     "command": "sudo resolvectl flush-caches",
-    "keywords": ["flush", "clear", "dns", "cache", "resolvectl"]
+    "keywords": [
+      "flush",
+      "clear",
+      "dns",
+      "cache",
+      "resolvectl"
+    ]
   },
   {
     "title": "hdparm",
     "description": "Benchmark disk read speed",
     "command": "sudo hdparm -tT /dev/{{device}}",
-    "keywords": ["benchmark", "disk", "read", "speed", "hdparm"]
+    "keywords": [
+      "benchmark",
+      "disk",
+      "read",
+      "speed",
+      "hdparm"
+    ]
   },
   {
     "title": "strace",
     "description": "Trace the system calls of a command",
     "command": "strace -f {{command}}",
-    "keywords": ["trace", "system", "calls", "syscalls", "strace", "debug"]
+    "keywords": [
+      "trace",
+      "system",
+      "calls",
+      "syscalls",
+      "strace",
+      "debug"
+    ]
   },
   {
     "title": "chattr",
     "description": "Make a file immutable",
     "command": "sudo chattr +i {{path}}",
-    "keywords": ["immutable", "protect", "file", "chattr"]
+    "keywords": [
+      "immutable",
+      "protect",
+      "file",
+      "chattr"
+    ]
   },
   {
     "title": "service",
     "description": "Start a service using an init script",
     "command": "sudo service {{service}} start",
-    "keywords": ["start", "service", "init", "daemon"]
+    "keywords": [
+      "start",
+      "service",
+      "init",
+      "daemon"
+    ]
   },
   {
     "title": "dnf",
     "description": "Install a package with dnf",
     "command": "sudo dnf install {{package}}",
-    "keywords": ["install", "package", "dnf", "fedora"]
+    "keywords": [
+      "install",
+      "package",
+      "dnf",
+      "fedora"
+    ]
   },
   {
     "title": "dnf",
     "description": "Update installed packages with dnf",
     "command": "sudo dnf upgrade",
-    "keywords": ["update", "upgrade", "packages", "dnf"]
+    "keywords": [
+      "update",
+      "upgrade",
+      "packages",
+      "dnf"
+    ]
   },
   {
     "title": "snap",
     "description": "Install a snap package",
     "command": "sudo snap install {{package}}",
-    "keywords": ["install", "package", "snap", "ubuntu"]
+    "keywords": [
+      "install",
+      "package",
+      "snap",
+      "ubuntu"
+    ]
   },
   {
     "title": "mpstat",
     "description": "Show CPU usage for each core",
     "command": "mpstat -P ALL {{count}}",
-    "keywords": ["show", "cpu", "usage", "core", "mpstat"]
+    "keywords": [
+      "show",
+      "cpu",
+      "usage",
+      "core",
+      "mpstat"
+    ]
   },
   {
     "title": "sar",
     "description": "Show historical CPU usage",
     "command": "sar -u 1 5",
-    "keywords": ["show", "historical", "cpu", "usage", "sar"]
+    "keywords": [
+      "show",
+      "historical",
+      "cpu",
+      "usage",
+      "sar"
+    ]
   },
   {
     "title": "dmidecode",
     "description": "Show system hardware information from the BIOS",
     "command": "sudo dmidecode -t system",
-    "keywords": ["show", "system", "hardware", "bios", "dmidecode"]
+    "keywords": [
+      "show",
+      "system",
+      "hardware",
+      "bios",
+      "dmidecode"
+    ]
   },
   {
     "title": "column",
     "description": "Format a colon-separated file as a table",
     "command": "column -t -s ':' -N {{columns}} -H {{hidden}} {{path}}",
-    "keywords": ["format", "colon", "separated", "file", "table", "columns", "column"]
+    "keywords": [
+      "format",
+      "colon",
+      "separated",
+      "file",
+      "table",
+      "columns",
+      "column"
+    ]
   },
   {
     "title": "column",
     "description": "Format /etc/passwd as a table",
     "command": "column -t -s ':' -N USER,PW,UID,GID,GECOS,HOME,SHELL -H PW,GECOS /etc/passwd",
-    "keywords": ["format", "etc", "passwd", "users", "table", "columns", "column"]
+    "keywords": [
+      "format",
+      "etc",
+      "passwd",
+      "users",
+      "table",
+      "columns",
+      "column"
+    ]
   },
   {
     "title": "column",
     "description": "Output a colon-separated file as JSON",
     "command": "column -J -s ':' -N {{columns}} -H {{hidden}} {{path}}",
-    "keywords": ["output", "colon", "separated", "file", "json", "columns", "column"]
+    "keywords": [
+      "output",
+      "colon",
+      "separated",
+      "file",
+      "json",
+      "columns",
+      "column"
+    ]
   },
   {
     "title": "column",
     "description": "Output /etc/passwd as JSON",
     "command": "column -J -s ':' -N USER,PW,UID,GID,GECOS,HOME,SHELL -H PW,GECOS /etc/passwd",
-    "keywords": ["output", "etc", "passwd", "users", "json", "columns", "column"]
+    "keywords": [
+      "output",
+      "etc",
+      "passwd",
+      "users",
+      "json",
+      "columns",
+      "column"
+    ]
   },
   {
     "title": "strace",
     "description": "Trace a process and its child processes",
     "command": "strace -f -p {{pid}}",
-    "keywords": ["strace", "trace", "process", "children", "syscalls"]
+    "keywords": [
+      "strace",
+      "trace",
+      "process",
+      "children",
+      "syscalls"
+    ]
   },
   {
     "title": "strace",
     "description": "Trace a command for 30 seconds",
     "command": "timeout 30 strace {{command}}",
-    "keywords": ["strace", "trace", "command", "timeout", "30", "seconds"]
+    "keywords": [
+      "strace",
+      "trace",
+      "command",
+      "timeout",
+      "30",
+      "seconds"
+    ]
   },
   {
     "title": "strace",
     "description": "Trace network system calls with timings",
     "command": "strace -f -e trace=network -T -s 10000 {{command}}",
-    "keywords": ["strace", "network", "system", "calls", "timings", "syscalls"]
+    "keywords": [
+      "strace",
+      "network",
+      "system",
+      "calls",
+      "timings",
+      "syscalls"
+    ]
   },
   {
     "title": "script",
     "description": "Record a terminal session with timing",
     "command": "script --timing={{destination}} {{path}}",
-    "keywords": ["script", "record", "terminal", "session", "timing", "typescript"]
+    "keywords": [
+      "script",
+      "record",
+      "terminal",
+      "session",
+      "timing",
+      "typescript"
+    ]
   },
   {
     "title": "scriptreplay",
     "description": "Replay a recorded terminal session",
     "command": "scriptreplay --timing={{destination}} {{path}}",
-    "keywords": ["scriptreplay", "replay", "terminal", "session", "timing", "record"]
+    "keywords": [
+      "scriptreplay",
+      "replay",
+      "terminal",
+      "session",
+      "timing",
+      "record"
+    ]
   },
   {
     "title": "dd",
     "description": "Report progress of a running dd",
     "command": "watch --interval 5 killall -USR1 dd",
-    "keywords": ["dd", "progress", "running", "status", "watch", "signal"]
+    "keywords": [
+      "dd",
+      "progress",
+      "running",
+      "status",
+      "watch",
+      "signal"
+    ]
   },
   {
     "title": "readlink",
     "description": "Show the working directory of a process",
     "command": "readlink -f /proc/{{pid}}/cwd",
-    "keywords": ["readlink", "process", "working", "directory", "cwd", "proc"]
+    "keywords": [
+      "readlink",
+      "process",
+      "working",
+      "directory",
+      "cwd",
+      "proc"
+    ]
   },
   {
     "title": "readlink",
     "description": "Show the executable path of a process",
     "command": "readlink -f /proc/{{pid}}/exe",
-    "keywords": ["readlink", "process", "executable", "path", "exe", "proc"]
+    "keywords": [
+      "readlink",
+      "process",
+      "executable",
+      "path",
+      "exe",
+      "proc"
+    ]
   },
   {
     "title": "mount",
     "description": "Remount a filesystem as read-write",
     "command": "sudo mount -o remount,rw {{destination}}",
-    "keywords": ["mount", "remount", "filesystem", "read-write", "rw"]
+    "keywords": [
+      "mount",
+      "remount",
+      "filesystem",
+      "read-write",
+      "rw"
+    ]
   },
   {
     "title": "ps",
     "description": "Show all processes matching a command name",
     "command": "ps -lfC {{name}}",
-    "keywords": ["ps", "process", "match", "command", "name"]
+    "keywords": [
+      "ps",
+      "process",
+      "match",
+      "command",
+      "name"
+    ]
   },
   {
     "title": "top",
     "description": "Monitor only processes matching a name",
     "command": "top -p $(pgrep -d , {{pattern}})",
-    "keywords": ["top", "monitor", "process", "name", "cpu"]
+    "keywords": [
+      "top",
+      "monitor",
+      "process",
+      "name",
+      "cpu"
+    ]
   },
   {
     "title": "vmstat",
     "description": "Show system utilization with timestamps",
     "command": "vmstat 2 20 -t -w",
-    "keywords": ["vmstat", "system", "utilization", "timestamp", "memory", "cpu"]
+    "keywords": [
+      "vmstat",
+      "system",
+      "utilization",
+      "timestamp",
+      "memory",
+      "cpu"
+    ]
   },
   {
     "title": "vmstat",
     "description": "Show a summary of disk operations",
     "command": "vmstat -D",
-    "keywords": ["vmstat", "disk", "operations", "summary", "io"]
+    "keywords": [
+      "vmstat",
+      "disk",
+      "operations",
+      "summary",
+      "io"
+    ]
   },
   {
     "title": "iostat",
     "description": "Show only disk utilization",
     "command": "iostat 2 10 -t -m -d",
-    "keywords": ["iostat", "disk", "utilization", "statistics", "io"]
+    "keywords": [
+      "iostat",
+      "disk",
+      "utilization",
+      "statistics",
+      "io"
+    ]
   },
   {
     "title": "cpulimit",
     "description": "Limit a process to 50 percent CPU",
     "command": "cpulimit -p {{pid}} -l 50",
-    "keywords": ["cpulimit", "limit", "cpu", "process", "usage"]
+    "keywords": [
+      "cpulimit",
+      "limit",
+      "cpu",
+      "process",
+      "usage"
+    ]
   },
   {
     "title": "pwdx",
     "description": "Show the working directory of a process",
     "command": "pwdx {{pid}}",
-    "keywords": ["pwdx", "process", "working", "directory", "cwd"]
+    "keywords": [
+      "pwdx",
+      "process",
+      "working",
+      "directory",
+      "cwd"
+    ]
   },
   {
     "title": "taskset",
     "description": "Run a command on one CPU core",
     "command": "taskset -c 0 {{command}}",
-    "keywords": ["taskset", "cpu", "affinity", "core", "command"]
+    "keywords": [
+      "taskset",
+      "cpu",
+      "affinity",
+      "core",
+      "command"
+    ]
+  },
+  {
+    "title": "notify-send",
+    "description": "Send a notification to the desktop.",
+    "command": "notify-send '{{title}}' '{{message}}'",
+    "keywords": [
+      "send",
+      "desktop",
+      "notification",
+      "alert",
+      "notify-send"
+    ]
+  },
+  {
+    "title": "notify-send",
+    "description": "Send a notification once a long-running command finishes.",
+    "command": "{{command}}; notify-send '{{title}}' '{{message}}'",
+    "keywords": [
+      "notify",
+      "notification",
+      "finished",
+      "complete",
+      "long-running",
+      "command",
+      "notify-send"
+    ]
   }
 ]

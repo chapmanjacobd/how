@@ -5538,5 +5538,66 @@
       "nix",
       "nix-env"
     ]
+  },
+  {
+    "title": "rbenv",
+    "description": "List the latest Ruby versions you can install.",
+    "command": "rbenv install -l",
+    "keywords": [
+      "list",
+      "latest",
+      "available",
+      "ruby",
+      "versions",
+      "rbenv",
+      "install"
+    ]
+  },
+  {
+    "title": "rbenv",
+    "description": "Install the version of Ruby with rbenv.",
+    "command": "rbenv install {{version}}",
+    "keywords": [
+      "install",
+      "ruby",
+      "version",
+      "rbenv"
+    ]
+  },
+  {
+    "title": "rbenv",
+    "description": "Set the default global Ruby version.",
+    "command": "rbenv global {{version}}",
+    "keywords": [
+      "set",
+      "global",
+      "default",
+      "ruby",
+      "version",
+      "switch",
+      "rbenv"
+    ]
+  },
+  {
+    "title": "tfenv",
+    "description": "Install a version of Terraform with tfenv.",
+    "command": "tfenv install {{version}}",
+    "keywords": [
+      "install",
+      "terraform",
+      "version",
+      "tfenv"
+    ]
+  },
+  {
+    "title": "tfenv",
+    "description": "Select the Terraform version to use with tfenv.",
+    "command": "tfenv use {{version}}",
+    "keywords": [
+      "select",
+      "terraform",
+      "version",
+      "tfenv"
+    ]
   }
 ]
