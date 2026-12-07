@@ -1214,5 +1214,37 @@
       "returning",
       "text"
     ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Set the Rancher log level in every Rancher pod",
+    "command": "kubectl -n cattle-system get pods -l app=rancher --no-headers -o custom-columns=name:.metadata.name | while read rancherpod; do kubectl -n cattle-system exec \"$rancherpod\" -c rancher -- loglevel --set {{level}}; done",
+    "keywords": [
+      "kubectl",
+      "set",
+      "rancher",
+      "log",
+      "level",
+      "every",
+      "pod",
+      "loglevel"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Print the runtime user and group ID for every pod in every namespace",
+    "command": "for ns in $(kubectl get ns --no-headers -o custom-columns=:metadata.name); do for pod in $(kubectl get pods -n \"$ns\" --no-headers -o custom-columns=:metadata.name); do userid=$(kubectl exec \"$pod\" -n \"$ns\" -- /bin/sh -c 'id -u $(whoami)'); groupid=$(kubectl exec \"$pod\" -n \"$ns\" -- /bin/sh -c 'id -g $(whoami)'); echo pod \"$pod\" in ns \"$ns\": \"$userid/$groupid\"; done; done",
+    "keywords": [
+      "kubectl",
+      "print",
+      "runtime",
+      "user",
+      "group",
+      "id",
+      "every",
+      "pod",
+      "namespace",
+      "loop"
+    ]
   }
 ]

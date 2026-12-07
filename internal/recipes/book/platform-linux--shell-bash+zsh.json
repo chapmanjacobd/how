@@ -1,0 +1,8 @@
+[
+  {
+    "title": "loginctl",
+    "description": "Print the type of the active TTY session by finding its session ID first",
+    "command": "loginctl show-session $(awk '/tty/ {print $1}' <(loginctl)) -p Type | awk -F= '{print $2}'",
+    "keywords": ["loginctl", "print", "type", "tty", "session", "active", "find", "process-substitution"]
+  }
+]

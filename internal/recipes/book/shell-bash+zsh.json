@@ -344,5 +344,35 @@
       "specific",
       "version"
     ]
+  },
+  {
+    "title": "openssl",
+    "description": "Create an X.509 key with a subject alternative name and an in-memory config",
+    "command": "openssl req -x509 -out {{domain}}.crt -keyout {{domain}}.key -newkey rsa:2048 -nodes -sha256 -subj \"/CN={{domain}}\" -extensions EXT -config <(printf \"[dn]\\nCN={{domain}}\\n[req]\\ndistinguished_name = dn\\n[EXT]\\nsubjectAltName=DNS:{{domain}}\\nkeyUsage=digitalSignature\\nextendedKeyUsage=serverAuth\")",
+    "keywords": [
+      "openssl",
+      "create",
+      "x509",
+      "key",
+      "subject",
+      "alternative",
+      "name",
+      "config",
+      "process-substitution"
+    ]
+  },
+  {
+    "title": "comm",
+    "description": "Show paths cached but unchanged on disk",
+    "command": "comm -23 <(git diff --cached --name-only) <(git diff --name-only)",
+    "keywords": [
+      "show",
+      "paths",
+      "cached",
+      "unchanged",
+      "disk",
+      "process-substitution",
+      "git"
+    ]
   }
 ]

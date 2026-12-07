@@ -82,5 +82,35 @@
     "description": "Paste the clipboard to a file with PowerShell",
     "command": "Get-Clipboard > {{destination}}",
     "keywords": ["paste", "clipboard", "save", "file", "windows", "powershell"]
+  },
+  {
+    "title": "Get-WindowsFeature",
+    "description": "List the Windows features whose names match a substring",
+    "command": "Get-WindowsFeature | Where-Object Name -like '*{{search}}*' | Select-Object Name",
+    "keywords": ["get-windowsfeature", "list", "windows", "features", "names", "match", "substring", "search"]
+  },
+  {
+    "title": "Remove-WindowsFeature",
+    "description": "Remove a Windows feature",
+    "command": "Remove-WindowsFeature {{feature}}",
+    "keywords": ["remove-windowsfeature", "remove", "uninstall", "windows", "feature"]
+  },
+  {
+    "title": "net.webrequest",
+    "description": "Set a PowerShell process proxy that is not configured in Internet Options",
+    "command": "[net.webrequest]::defaultwebproxy = new-object net.webproxy \"http://{{proxy_host}}:{{port}}\"",
+    "keywords": ["net.webrequest", "set", "powershell", "process", "proxy", "not", "internet", "options"]
+  },
+  {
+    "title": "net.webrequest",
+    "description": "Authenticate a PowerShell proxy with the logged-in Windows credentials",
+    "command": "[net.webrequest]::defaultwebproxy.credentials = [net.credentialcache]::defaultcredentials",
+    "keywords": ["net.webrequest", "authenticate", "powershell", "proxy", "logged-in", "windows", "credentials"]
+  },
+  {
+    "title": "net.webrequest",
+    "description": "Authenticate a PowerShell proxy with explicit credentials",
+    "command": "[net.webrequest]::defaultwebproxy.credentials = new-object net.networkcredential '{{username}}', '{{password}}'",
+    "keywords": ["net.webrequest", "authenticate", "powershell", "proxy", "explicit", "credentials", "username", "password"]
   }
 ]

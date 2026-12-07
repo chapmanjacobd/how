@@ -13913,5 +13913,239 @@
       "module",
       "documentation"
     ]
+  },
+  {
+    "title": "lsof",
+    "description": "List the files open on a particular mount point",
+    "command": "lsof +f -- {{mountpoint}}",
+    "keywords": [
+      "lsof",
+      "list",
+      "files",
+      "open",
+      "mount",
+      "point",
+      "mountpoint"
+    ]
+  },
+  {
+    "title": "lsof",
+    "description": "List open files on NFS mounts",
+    "command": "lsof -N",
+    "keywords": [
+      "lsof",
+      "list",
+      "open",
+      "files",
+      "nfs",
+      "mounts",
+      "network"
+    ]
+  },
+  {
+    "title": "lsof",
+    "description": "List open files for every user except the named one",
+    "command": "lsof -u ^{{user}}",
+    "keywords": [
+      "lsof",
+      "list",
+      "open",
+      "files",
+      "every",
+      "user",
+      "except",
+      "exclude"
+    ]
+  },
+  {
+    "title": "lsof",
+    "description": "Show connections to one remote address and port without resolving names",
+    "command": "lsof -n -P -i @{{ip}}:{{port}}",
+    "keywords": [
+      "lsof",
+      "connections",
+      "remote",
+      "address",
+      "port",
+      "ip",
+      "no-resolution",
+      "network"
+    ]
+  },
+  {
+    "title": "lsof",
+    "description": "Sum the block counts of deleted files that are still held open",
+    "command": "lsof -Fn -Fs | grep -B1 -i deleted | grep ^s | cut -c 2- | awk '{s+=$1} END {print s}'",
+    "keywords": [
+      "lsof",
+      "sum",
+      "block",
+      "counts",
+      "deleted",
+      "files",
+      "held",
+      "open",
+      "space"
+    ]
+  },
+  {
+    "title": "nix-env",
+    "description": "Delete every old Nix user-environment generation and garbage-collect the store",
+    "command": "nix-env --delete-generations old && nix-store --gc",
+    "keywords": [
+      "nix-env",
+      "delete",
+      "old",
+      "nix",
+      "generations",
+      "garbage-collect",
+      "store",
+      "gc"
+    ]
+  },
+  {
+    "title": "nix-env",
+    "description": "Delete Nix generations older than a number of days and garbage-collect the store",
+    "command": "nix-env --delete-generations {{days}}d && nix-store --gc",
+    "keywords": [
+      "nix-env",
+      "delete",
+      "generations",
+      "older",
+      "days",
+      "nix",
+      "garbage-collect",
+      "store"
+    ]
+  },
+  {
+    "title": "nix-env",
+    "description": "Roll the current Nix user environment back to its previous generation",
+    "command": "nix-env --rollback",
+    "keywords": [
+      "nix-env",
+      "roll",
+      "nix",
+      "user",
+      "environment",
+      "back",
+      "previous",
+      "generation",
+      "rollback"
+    ]
+  },
+  {
+    "title": "nix",
+    "description": "Copy a flake and all of its inputs into the Nix store",
+    "command": "nix flake archive",
+    "keywords": [
+      "nix",
+      "flake",
+      "copy",
+      "inputs",
+      "store",
+      "archive"
+    ]
+  },
+  {
+    "title": "nix",
+    "description": "Check whether a flake evaluates and run its tests",
+    "command": "nix flake check",
+    "keywords": [
+      "nix",
+      "flake",
+      "check",
+      "evaluates",
+      "run",
+      "tests",
+      "validate"
+    ]
+  },
+  {
+    "title": "nix",
+    "description": "Download the source tree denoted by a flake reference into the Nix store",
+    "command": "nix flake prefetch",
+    "keywords": [
+      "nix",
+      "flake",
+      "download",
+      "source",
+      "tree",
+      "reference",
+      "store",
+      "prefetch"
+    ]
+  },
+  {
+    "title": "fswatch",
+    "description": "List the file-change monitors available on the current platform",
+    "command": "fswatch --list-monitors",
+    "keywords": [
+      "fswatch",
+      "list",
+      "file-change",
+      "monitors",
+      "available",
+      "platform",
+      "watch"
+    ]
+  },
+  {
+    "title": "fswatch",
+    "description": "Watch a file with a custom event latency in seconds",
+    "command": "fswatch -l {{latency}} {{file}}",
+    "keywords": [
+      "fswatch",
+      "watch",
+      "file",
+      "custom",
+      "event",
+      "latency",
+      "seconds",
+      "delay"
+    ]
+  },
+  {
+    "title": "fswatch",
+    "description": "Print a timestamp for every file-change event",
+    "command": "fswatch --timestamp {{file}}",
+    "keywords": [
+      "fswatch",
+      "print",
+      "timestamp",
+      "every",
+      "file-change",
+      "event",
+      "watch"
+    ]
+  },
+  {
+    "title": "fswatch",
+    "description": "Print the event flags next to each changed path",
+    "command": "fswatch --event-flags {{file}}",
+    "keywords": [
+      "fswatch",
+      "print",
+      "event",
+      "flags",
+      "changed",
+      "path",
+      "watch"
+    ]
+  },
+  {
+    "title": "fswatch",
+    "description": "Print the numeric event value instead of a symbolic flag",
+    "command": "fswatch --numeric {{file}}",
+    "keywords": [
+      "fswatch",
+      "print",
+      "numeric",
+      "event",
+      "value",
+      "symbolic",
+      "flag",
+      "watch"
+    ]
   }
 ]

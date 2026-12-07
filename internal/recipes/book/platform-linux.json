@@ -4152,7 +4152,8 @@
       "timestamps",
       "facility",
       "dmesg",
-      "decode"
+      "decode",
+      "names"
     ]
   },
   {
@@ -11097,6 +11098,919 @@
       "session",
       "game",
       "mode"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "List the immediate subdirectories of a path without descending",
+    "command": "find {{path}} -maxdepth 1 -type d",
+    "keywords": [
+      "list",
+      "immediate",
+      "subdirectories",
+      "directories",
+      "maxdepth",
+      "shallow"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "List immediate subdirectories while skipping hidden directories and the starting path",
+    "command": "find {{path}} -maxdepth 1 -type d -not -path '*/.*' -not -path '.'",
+    "keywords": [
+      "list",
+      "immediate",
+      "subdirectories",
+      "hidden",
+      "dotfiles",
+      "skip",
+      "maxdepth"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "List every descendant of a path while skipping hidden files and directories",
+    "command": "find {{path}} -not -path '*/.*' -not -path '.'",
+    "keywords": [
+      "list",
+      "descendants",
+      "recursive",
+      "hidden",
+      "dotfiles",
+      "skip"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Find files modified after a calendar date",
+    "command": "find {{path}} -type f -newermt {{date}}",
+    "keywords": [
+      "find",
+      "files",
+      "modified",
+      "after",
+      "date",
+      "newer",
+      "mtime"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Find files modified inside a date range",
+    "command": "find {{path}} -type f -newermt {{from}} ! -newermt {{to}}",
+    "keywords": [
+      "find",
+      "files",
+      "modified",
+      "between",
+      "range",
+      "dates",
+      "newermt"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Find files accessed inside a date range",
+    "command": "find {{path}} -type f -newerat {{from}} ! -newerat {{to}}",
+    "keywords": [
+      "find",
+      "files",
+      "accessed",
+      "between",
+      "range",
+      "dates",
+      "atime",
+      "newerat"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Find setuid files with the symbolic permission test",
+    "command": "find {{path}} -perm /u=s",
+    "keywords": [
+      "find",
+      "setuid",
+      "suid",
+      "symbolic",
+      "permission",
+      "perm",
+      "files"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Find setgid files with the symbolic permission test",
+    "command": "find {{path}} -perm /g=s",
+    "keywords": [
+      "find",
+      "setgid",
+      "sgid",
+      "symbolic",
+      "permission",
+      "perm",
+      "files"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Find files writable by their owner, group, or others",
+    "command": "find {{path}} -perm /222",
+    "keywords": [
+      "find",
+      "writable",
+      "owner",
+      "group",
+      "others",
+      "permission",
+      "perm"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Find files writable by other users with a numeric permission test",
+    "command": "find {{path}} -perm /002",
+    "keywords": [
+      "find",
+      "writable",
+      "other",
+      "users",
+      "numeric",
+      "permission",
+      "perm"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Find symbolic links whose target is a directory",
+    "command": "find {{path}} -type l -xtype d",
+    "keywords": [
+      "find",
+      "symbolic",
+      "links",
+      "symlinks",
+      "target",
+      "directory",
+      "xtype"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Fix files that still have a specified permission mode",
+    "command": "find {{path}} -type f -perm {{old_permissions}} -print -exec chmod {{new_permissions}} {} \\;",
+    "keywords": [
+      "find",
+      "fix",
+      "files",
+      "old",
+      "permission",
+      "mode",
+      "chmod",
+      "correct"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Fix directories that still have a specified permission mode",
+    "command": "find {{path}} -type d -perm {{old_permissions}} -print -exec chmod {{new_permissions}} {} \\;",
+    "keywords": [
+      "find",
+      "fix",
+      "directories",
+      "old",
+      "permission",
+      "mode",
+      "chmod",
+      "correct"
+    ]
+  },
+  {
+    "title": "du",
+    "description": "Show the largest files and directories under a path without crossing filesystems",
+    "command": "du -ah --one-file-system {{path}} | sort --human-numeric-sort --reverse | head",
+    "keywords": [
+      "du",
+      "largest",
+      "files",
+      "directories",
+      "size",
+      "one-file-system",
+      "sort",
+      "human-readable"
+    ]
+  },
+  {
+    "title": "du",
+    "description": "Show the total size of a directory and its last modification time",
+    "command": "du -sh --time {{path}}",
+    "keywords": [
+      "du",
+      "total",
+      "size",
+      "directory",
+      "modification",
+      "time",
+      "mtime"
+    ]
+  },
+  {
+    "title": "lsblk",
+    "description": "List only block devices with the given major device IDs",
+    "command": "lsblk --nodeps --noheadings --include {{device_ids}} --output NAME",
+    "keywords": [
+      "lsblk",
+      "list",
+      "block",
+      "devices",
+      "major",
+      "device",
+      "ids",
+      "filter",
+      "nodeps",
+      "noheadings"
+    ]
+  },
+  {
+    "title": "tar",
+    "description": "Verify a tar file's contents while listing it",
+    "command": "tar tvfW {{archive}}",
+    "keywords": [
+      "tar",
+      "verify",
+      "check",
+      "compare",
+      "list",
+      "file",
+      "contents",
+      "differences"
+    ]
+  },
+  {
+    "title": "tar",
+    "description": "Delete one member from an uncompressed tar archive in place",
+    "command": "tar --delete -f {{archive}} {{entry}}",
+    "keywords": [
+      "tar",
+      "delete",
+      "remove",
+      "member",
+      "entry",
+      "archive",
+      "in-place"
+    ]
+  },
+  {
+    "title": "dmesg",
+    "description": "Follow new kernel messages with human-readable timestamps",
+    "command": "dmesg -Tw",
+    "keywords": [
+      "dmesg",
+      "follow",
+      "kernel",
+      "messages",
+      "logs",
+      "human",
+      "timestamps",
+      "watch"
+    ]
+  },
+  {
+    "title": "dmesg",
+    "description": "Show only kernel errors and warnings with human-readable timestamps",
+    "command": "dmesg -T -l err,warn",
+    "keywords": [
+      "dmesg",
+      "kernel",
+      "errors",
+      "warnings",
+      "levels",
+      "severity",
+      "timestamps"
+    ]
+  },
+  {
+    "title": "dmesg",
+    "description": "Show only errors from the kernel facility",
+    "command": "sudo dmesg -T -f kern -l err",
+    "keywords": [
+      "dmesg",
+      "errors",
+      "kernel",
+      "facility",
+      "kern",
+      "filter",
+      "sudo"
+    ]
+  },
+  {
+    "title": "dmesg",
+    "description": "Follow the newest kernel lines on systems whose dmesg lacks follow mode",
+    "command": "watch \"dmesg | tail -n {{count}}\"",
+    "keywords": [
+      "dmesg",
+      "follow",
+      "newest",
+      "kernel",
+      "lines",
+      "watch",
+      "tail"
+    ]
+  },
+  {
+    "title": "dmesg",
+    "description": "Show facility and level names in each dmesg line",
+    "command": "dmesg -x",
+    "keywords": [
+      "dmesg",
+      "show",
+      "facility",
+      "level",
+      "names",
+      "readable",
+      "prefixes",
+      "decode"
+    ]
+  },
+  {
+    "title": "dmesg",
+    "description": "Show kernel messages only with userspace messages omitted",
+    "command": "dmesg -k",
+    "keywords": [
+      "dmesg",
+      "kernel",
+      "messages",
+      "only",
+      "exclude",
+      "userspace",
+      "omitted"
+    ]
+  },
+  {
+    "title": "dmesg",
+    "description": "Clear the kernel ring buffer before reproducing an issue",
+    "command": "sudo dmesg -C",
+    "keywords": [
+      "dmesg",
+      "clear",
+      "kernel",
+      "ring",
+      "buffer",
+      "reset",
+      "sudo"
+    ]
+  },
+  {
+    "title": "dmesg",
+    "description": "Print and clear the kernel ring buffer in one step",
+    "command": "sudo dmesg -c",
+    "keywords": [
+      "dmesg",
+      "print",
+      "clear",
+      "kernel",
+      "ring",
+      "buffer",
+      "read"
+    ]
+  },
+  {
+    "title": "dmesg",
+    "description": "Set the kernel ring-buffer size for the current boot",
+    "command": "sudo dmesg -s {{bytes}}",
+    "keywords": [
+      "dmesg",
+      "set",
+      "kernel",
+      "ring",
+      "buffer",
+      "size",
+      "bytes",
+      "boot"
+    ]
+  },
+  {
+    "title": "dmesg",
+    "description": "Save a timestamped snapshot of the kernel log with the hostname and date",
+    "command": "dmesg -T > /tmp/dmesg-$(hostname)-$(date +%F).txt",
+    "keywords": [
+      "dmesg",
+      "save",
+      "snapshot",
+      "kernel",
+      "log",
+      "hostname",
+      "date",
+      "timestamped"
+    ]
+  },
+  {
+    "title": "journalctl",
+    "description": "Show kernel messages from the current boot",
+    "command": "journalctl -k",
+    "keywords": [
+      "journalctl",
+      "show",
+      "kernel",
+      "messages",
+      "current",
+      "boot"
+    ]
+  },
+  {
+    "title": "journalctl",
+    "description": "Show kernel messages from the previous boot",
+    "command": "journalctl -k -b -1",
+    "keywords": [
+      "journalctl",
+      "kernel",
+      "messages",
+      "previous",
+      "boot",
+      "prior"
+    ]
+  },
+  {
+    "title": "journalctl",
+    "description": "Show kernel messages since a given time",
+    "command": "journalctl -k --since \"{{time}}\"",
+    "keywords": [
+      "journalctl",
+      "kernel",
+      "messages",
+      "since",
+      "time",
+      "date"
+    ]
+  },
+  {
+    "title": "journalctl",
+    "description": "Show this boot's journal entries for one executable",
+    "command": "journalctl -b 0 {{path/to/executable}}",
+    "keywords": [
+      "journalctl",
+      "boot",
+      "entries",
+      "executable",
+      "program",
+      "filter"
+    ]
+  },
+  {
+    "title": "systemctl",
+    "description": "Print a service's current memory usage in bytes",
+    "command": "systemctl show --property=MemoryCurrent {{service}} | awk -F= '{print $2}'",
+    "keywords": [
+      "systemctl",
+      "service",
+      "memory",
+      "usage",
+      "bytes",
+      "memorycurrent",
+      "property"
+    ]
+  },
+  {
+    "title": "systemctl",
+    "description": "List running services without the legend at the bottom",
+    "command": "systemctl --type=service --state=running --legend=false",
+    "keywords": [
+      "systemctl",
+      "list",
+      "running",
+      "services",
+      "legend",
+      "state",
+      "table"
+    ]
+  },
+  {
+    "title": "systemctl",
+    "description": "List every masked unit",
+    "command": "systemctl list-unit-files --state=masked",
+    "keywords": [
+      "systemctl",
+      "list",
+      "masked",
+      "units",
+      "disabled",
+      "unit-files"
+    ]
+  },
+  {
+    "title": "lsfd",
+    "description": "Show the open file descriptors for one or more process IDs",
+    "command": "lsfd --pid {{pids}}",
+    "keywords": [
+      "lsfd",
+      "open",
+      "file",
+      "descriptors",
+      "process",
+      "ids",
+      "pids"
+    ]
+  },
+  {
+    "title": "cat",
+    "description": "Show the cgroup membership of a process by name",
+    "command": "cat /proc/$(pidof -s {{process}})/cgroup",
+    "keywords": [
+      "cat",
+      "cgroup",
+      "membership",
+      "process",
+      "pid",
+      "pidof",
+      "proc"
+    ]
+  },
+  {
+    "title": "ps",
+    "description": "Show every process with a wide cgroup column and its command line",
+    "command": "ps -e -o pid,cgroup:64,args",
+    "keywords": [
+      "ps",
+      "processes",
+      "cgroup",
+      "wide",
+      "column",
+      "args",
+      "command",
+      "line"
+    ]
+  },
+  {
+    "title": "chrt",
+    "description": "Run a command under the SCHED_BATCH scheduling policy",
+    "command": "chrt --batch {{priority}} {{command}}",
+    "keywords": [
+      "chrt",
+      "run",
+      "command",
+      "batch",
+      "scheduling",
+      "policy",
+      "priority",
+      "sched-batch"
+    ]
+  },
+  {
+    "title": "lsattr",
+    "description": "Find immutable files under a directory, suppressing unsupported filesystem errors",
+    "command": "lsattr -R {{directory}} 2>/dev/null | grep -- '----i'",
+    "keywords": [
+      "lsattr",
+      "find",
+      "immutable",
+      "files",
+      "directory",
+      "recursive",
+      "errors"
+    ]
+  },
+  {
+    "title": "chattr",
+    "description": "Set the immutable and no-atime-update attributes together",
+    "command": "sudo chattr +iA {{file}}",
+    "keywords": [
+      "chattr",
+      "set",
+      "immutable",
+      "no-atime",
+      "attributes",
+      "file",
+      "sudo"
+    ]
+  },
+  {
+    "title": "chattr",
+    "description": "Clear the immutable and no-atime-update attributes together",
+    "command": "sudo chattr -iA {{file}}",
+    "keywords": [
+      "chattr",
+      "clear",
+      "remove",
+      "immutable",
+      "no-atime",
+      "attributes",
+      "file"
+    ]
+  },
+  {
+    "title": "chattr",
+    "description": "Set exactly the no-atime-update attribute and clear every other attribute",
+    "command": "sudo chattr =A {{file}}",
+    "keywords": [
+      "chattr",
+      "set",
+      "exactly",
+      "no-atime",
+      "attribute",
+      "clear",
+      "others"
+    ]
+  },
+  {
+    "title": "chattr",
+    "description": "Remove the immutable attribute recursively from a directory tree",
+    "command": "sudo chattr -R -i {{directory}}",
+    "keywords": [
+      "chattr",
+      "remove",
+      "immutable",
+      "recursive",
+      "directory",
+      "tree"
+    ]
+  },
+  {
+    "title": "chattr",
+    "description": "Disable atime updates recursively for a cache directory",
+    "command": "sudo chattr -R +A {{directory}}",
+    "keywords": [
+      "chattr",
+      "disable",
+      "atime",
+      "updates",
+      "recursive",
+      "cache",
+      "directory"
+    ]
+  },
+  {
+    "title": "chattr",
+    "description": "Disable copy-on-write on a Btrfs file before it receives data",
+    "command": "sudo chattr +C {{file}}",
+    "keywords": [
+      "chattr",
+      "disable",
+      "copy-on-write",
+      "cow",
+      "btrfs",
+      "file"
+    ]
+  },
+  {
+    "title": "chattr",
+    "description": "Apply an attribute while suppressing unsupported errors and branch on the exit status",
+    "command": "if chattr -f +i {{file}}; then echo \"Immutable attribute applied\"; else echo \"Failed to set immutable attribute\"; fi",
+    "keywords": [
+      "chattr",
+      "apply",
+      "attribute",
+      "immutable",
+      "suppress",
+      "errors",
+      "exit",
+      "status",
+      "conditional"
+    ]
+  },
+  {
+    "title": "chattr",
+    "description": "Set a file's version or generation number",
+    "command": "sudo chattr -v {{version}} {{file}}",
+    "keywords": [
+      "chattr",
+      "set",
+      "file",
+      "version",
+      "generation",
+      "number"
+    ]
+  },
+  {
+    "title": "findmnt",
+    "description": "Show the mount point and mount options for the filesystem that backs a path",
+    "command": "findmnt -o TARGET,OPTIONS {{path}}",
+    "keywords": [
+      "findmnt",
+      "mount",
+      "point",
+      "options",
+      "filesystem",
+      "path",
+      "target"
+    ]
+  },
+  {
+    "title": "ausearch",
+    "description": "Search the Linux audit log for events tagged with a key",
+    "command": "ausearch -k {{key}}",
+    "keywords": [
+      "ausearch",
+      "search",
+      "audit",
+      "log",
+      "events",
+      "key",
+      "tagged"
+    ]
+  },
+  {
+    "title": "shell",
+    "description": "Truncate a file that a process still holds open to release its disk space",
+    "command": "echo > /proc/{{pid}}/fd/{{fd}}",
+    "keywords": [
+      "truncate",
+      "file",
+      "process",
+      "open",
+      "release",
+      "disk",
+      "space",
+      "deleted",
+      "fd"
+    ]
+  },
+  {
+    "title": "ss",
+    "description": "Print socket statistics with event counters",
+    "command": "ss -n --events",
+    "keywords": [
+      "ss",
+      "socket",
+      "statistics",
+      "events",
+      "counters",
+      "network",
+      "churn"
+    ]
+  },
+  {
+    "title": "ss",
+    "description": "Query several local TCP ports in one socket filter",
+    "command": "ss -nt '( sport = :{{port1}} or sport = :{{port2}} )'",
+    "keywords": [
+      "ss",
+      "query",
+      "multiple",
+      "local",
+      "tcp",
+      "ports",
+      "socket",
+      "filter"
+    ]
+  },
+  {
+    "title": "ss",
+    "description": "Print a summary of all sockets together with process names",
+    "command": "ss -plants",
+    "keywords": [
+      "ss",
+      "summary",
+      "sockets",
+      "process",
+      "names",
+      "listening",
+      "all"
+    ]
+  },
+  {
+    "title": "ip",
+    "description": "Show the addresses assigned to one network interface",
+    "command": "ip address dev {{device}}",
+    "keywords": [
+      "ip",
+      "address",
+      "addresses",
+      "network",
+      "interface",
+      "device",
+      "show"
+    ]
+  },
+  {
+    "title": "ip",
+    "description": "Limit the address listing to an interface type such as bridge or vlan",
+    "command": "ip address show type {{type}}",
+    "keywords": [
+      "ip",
+      "address",
+      "listing",
+      "interface",
+      "type",
+      "bridge",
+      "vlan",
+      "filter"
+    ]
+  },
+  {
+    "title": "nix-env",
+    "description": "List the system-profile generations that the NixOS bootloader can select",
+    "command": "nix-env --list-generations --profile /nix/var/nix/profiles/system",
+    "keywords": [
+      "nix-env",
+      "list",
+      "system",
+      "profile",
+      "generations",
+      "nixos",
+      "bootloader",
+      "select"
+    ]
+  },
+  {
+    "title": "nix-env",
+    "description": "Switch the NixOS system profile to a specific generation",
+    "command": "nix-env --profile /nix/var/nix/profiles/system --switch-generation {{generation}}",
+    "keywords": [
+      "nix-env",
+      "switch",
+      "nixos",
+      "system",
+      "profile",
+      "specific",
+      "generation"
+    ]
+  },
+  {
+    "title": "nix-env",
+    "description": "Delete specific system-profile generations from the NixOS system profile",
+    "command": "nix-env --profile /nix/var/nix/profiles/system --delete-generations {{generations}}",
+    "keywords": [
+      "nix-env",
+      "delete",
+      "specific",
+      "system",
+      "profile",
+      "generations",
+      "nixos"
+    ]
+  },
+  {
+    "title": "switch-to-configuration",
+    "description": "Make the currently booted NixOS generation the default boot entry",
+    "command": "/run/current-system/bin/switch-to-configuration boot",
+    "keywords": [
+      "switch-to-configuration",
+      "make",
+      "currently",
+      "booted",
+      "nixos",
+      "generation",
+      "default",
+      "boot",
+      "entry"
+    ]
+  },
+  {
+    "title": "pacman-key",
+    "description": "Refresh the Arch Linux keyring from the configured keyservers",
+    "command": "pacman-key --refresh-keys",
+    "keywords": [
+      "pacman-key",
+      "refresh",
+      "arch",
+      "linux",
+      "keyring",
+      "keyservers",
+      "pacman"
+    ]
+  },
+  {
+    "title": "zypper",
+    "description": "List available security patches, stripping trailing colons and duplicates",
+    "command": "zypper lp | awk '{ if ($7==\"security\") { if ($11==\"update\") { print $13 } else { print $11 } } }' | sed 's/:$//' | grep -v \"^$\" | sort | uniq",
+    "keywords": [
+      "zypper",
+      "list",
+      "security",
+      "patches",
+      "available",
+      "opensuse",
+      "updates"
+    ]
+  },
+  {
+    "title": "lshw",
+    "description": "Show hard-disk specifications and details",
+    "command": "lshw -class disk",
+    "keywords": [
+      "lshw",
+      "show",
+      "hard-disk",
+      "disk",
+      "specifications",
+      "details",
+      "hardware"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Collect current and previous Rancher logs from every Rancher pod into gzipped files",
+    "command": "for pod in $(kubectl get pods -n cattle-system -l app=rancher --no-headers -o custom-columns=':metadata.name'); do kubectl logs -n cattle-system \"$pod\" -c rancher |& gzip > \"$pod.log.gz\"; kubectl logs -n cattle-system \"$pod\" -c rancher --previous |& gzip > \"$pod-previous.log.gz\"; done",
+    "keywords": [
+      "kubectl",
+      "collect",
+      "current",
+      "previous",
+      "rancher",
+      "logs",
+      "pods",
+      "gzipped",
+      "files",
+      "container",
+      "gzip"
     ]
   }
 ]

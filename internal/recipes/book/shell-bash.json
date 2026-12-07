@@ -1268,14 +1268,14 @@
   },
   {
     "title": "sed",
-    "description": "Print lines between two patterns",
+    "description": "Show a range of lines selected by two patterns",
     "command": "sed -n '/{{start}}/,/{{end}}/p' {{path}}",
     "keywords": [
-      "print",
+      "show",
+      "range",
       "lines",
       "between",
       "patterns",
-      "range",
       "sed",
       "bash"
     ]
@@ -1997,17 +1997,17 @@
   },
   {
     "title": "who",
-    "description": "Detect when the current shell was started with su",
+    "description": "Detect whether the shell was started by su",
     "command": "[[ $(who -m | awk '{ print $1 }') == $(whoami) ]] || echo \"You are su-ed to $(whoami)\"",
     "keywords": [
       "detect",
+      "whether",
       "shell",
+      "started",
       "su",
       "who",
       "whoami",
-      "bash",
-      "entered",
-      "through"
+      "bash"
     ]
   },
   {

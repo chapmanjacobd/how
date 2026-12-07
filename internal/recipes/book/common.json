@@ -1417,10 +1417,8 @@
     "description": "Rotate an image 90 degrees clockwise",
     "command": "magick {{path}} -rotate 90 {{destination}}",
     "keywords": [
-      "image",
       "photo",
       "picture",
-      "rotate",
       "right",
       "clockwise",
       "cw",
@@ -1436,10 +1434,8 @@
     "description": "Rotate an image 90 degrees counterclockwise",
     "command": "magick {{path}} -rotate -90 {{destination}}",
     "keywords": [
-      "image",
       "photo",
       "picture",
-      "rotate",
       "left",
       "counterclockwise",
       "ccw",
@@ -29227,6 +29223,2604 @@
       "result",
       "greater",
       "threshold"
+    ]
+  },
+  {
+    "title": "grep",
+    "description": "Print lines that start with a digit",
+    "command": "grep \"^[[:digit:]]\" {{path}}",
+    "keywords": [
+      "grep",
+      "lines",
+      "start",
+      "begin",
+      "digit",
+      "number",
+      "character-class"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Sum three colon-separated fields with awk",
+    "command": "awk -F ':' '{print $1+$2+$3}'",
+    "keywords": [
+      "awk",
+      "sum",
+      "three",
+      "colon",
+      "separated",
+      "fields",
+      "field-separator"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Print a multiplication table by folding input into one record",
+    "command": "seq 9 | sed 'H;g' | awk -v RS='' '{for(i=1;i<=NF;i++)printf(\"%dx%d=%d%s\", i, NR, i*NR, i==NR?\"\\n\":\"\\t\")}'",
+    "keywords": [
+      "awk",
+      "print",
+      "multiplication",
+      "table",
+      "times",
+      "fold",
+      "record",
+      "loop"
+    ]
+  },
+  {
+    "title": "tar",
+    "description": "Measure the size of a tar stream in bytes",
+    "command": "tar -cf - {{path}} | wc -c",
+    "keywords": [
+      "tar",
+      "measure",
+      "size",
+      "stream",
+      "bytes",
+      "wc",
+      "stdout"
+    ]
+  },
+  {
+    "title": "dig",
+    "description": "Resolve every name in a file and print only the short answers",
+    "command": "dig -f {{file}} +short",
+    "keywords": [
+      "dig",
+      "resolve",
+      "names",
+      "file",
+      "batch",
+      "short",
+      "answers",
+      "dns"
+    ]
+  },
+  {
+    "title": "dig",
+    "description": "Show only the query statistics for a DNS query",
+    "command": "dig {{fqdn}} +noall +stats",
+    "keywords": [
+      "dig",
+      "show",
+      "query",
+      "statistics",
+      "stats",
+      "only",
+      "dns"
+    ]
+  },
+  {
+    "title": "dig",
+    "description": "Query a DNS server over IPv6 transport",
+    "command": "dig -6 @{{server}} {{fqdn}} {{record_type}}",
+    "keywords": [
+      "dig",
+      "query",
+      "dns",
+      "server",
+      "ipv6",
+      "transport",
+      "record"
+    ]
+  },
+  {
+    "title": "dig",
+    "description": "Request a full zone transfer from an authoritative server",
+    "command": "dig @{{server}} {{domain}} axfr",
+    "keywords": [
+      "dig",
+      "zone",
+      "transfer",
+      "axfr",
+      "authoritative",
+      "server",
+      "dns"
+    ]
+  },
+  {
+    "title": "dig",
+    "description": "Set the query deadline and the number of UDP attempts",
+    "command": "dig {{fqdn}} +time={{seconds}} +tries={{tries}}",
+    "keywords": [
+      "dig",
+      "set",
+      "query",
+      "deadline",
+      "attempts",
+      "tries",
+      "udp",
+      "retry"
+    ]
+  },
+  {
+    "title": "dig",
+    "description": "Set the EDNS0 maximum UDP packet size",
+    "command": "dig {{fqdn}} +bufsize={{bytes}}",
+    "keywords": [
+      "dig",
+      "set",
+      "edns0",
+      "udp",
+      "packet",
+      "size",
+      "bufsize",
+      "dns"
+    ]
+  },
+  {
+    "title": "dig",
+    "description": "Request DNSSEC records with the query",
+    "command": "dig {{fqdn}} +dnssec",
+    "keywords": [
+      "dig",
+      "request",
+      "dnssec",
+      "records",
+      "query",
+      "signed",
+      "dns"
+    ]
+  },
+  {
+    "title": "scp",
+    "description": "Copy a file over SSH with compression, preserved metadata, and verbose progress",
+    "command": "scp -Cpv {{source}} {{user}}@{{host}}:{{destination}}",
+    "keywords": [
+      "scp",
+      "copy",
+      "ssh",
+      "compression",
+      "preserve",
+      "timestamps",
+      "modes",
+      "verbose",
+      "progress"
+    ]
+  },
+  {
+    "title": "scp",
+    "description": "Copy a file over SSH with a specific encryption cipher",
+    "command": "scp -c {{cipher}} {{source}} {{user}}@{{host}}:{{destination}}",
+    "keywords": [
+      "scp",
+      "copy",
+      "ssh",
+      "cipher",
+      "encryption",
+      "specific",
+      "transfer"
+    ]
+  },
+  {
+    "title": "scp",
+    "description": "Cap the bandwidth used by an scp transfer in kilobits per second",
+    "command": "scp -l {{kbps}} {{source}} {{user}}@{{host}}:{{destination}}",
+    "keywords": [
+      "scp",
+      "cap",
+      "limit",
+      "bandwidth",
+      "kbps",
+      "transfer",
+      "rate"
+    ]
+  },
+  {
+    "title": "scp",
+    "description": "Copy a file over SSH without progress output",
+    "command": "scp -q {{source}} {{user}}@{{host}}:{{destination}}",
+    "keywords": [
+      "scp",
+      "copy",
+      "ssh",
+      "quiet",
+      "without",
+      "progress",
+      "output"
+    ]
+  },
+  {
+    "title": "gpg",
+    "description": "List the user IDs and e-mail addresses in a keyring from the colon format",
+    "command": "gpg --list-keys --with-colons | awk -F: '$1 == \"uid\" {print $8 \"\\t\" $10}'",
+    "keywords": [
+      "gpg",
+      "list",
+      "user",
+      "ids",
+      "email",
+      "addresses",
+      "keyring",
+      "colon",
+      "machine-readable"
+    ]
+  },
+  {
+    "title": "gpg",
+    "description": "Fetch and import a public key automatically from a keyserver by e-mail address",
+    "command": "gpg --auto-key-locate keyserver --locate-keys {{email}}",
+    "keywords": [
+      "gpg",
+      "fetch",
+      "import",
+      "public",
+      "key",
+      "keyserver",
+      "email",
+      "locate"
+    ]
+  },
+  {
+    "title": "gpg",
+    "description": "Refresh every key in the keyring from its configured keyserver",
+    "command": "gpg --refresh-keys",
+    "keywords": [
+      "gpg",
+      "refresh",
+      "keys",
+      "keyring",
+      "keyserver",
+      "subkeys",
+      "revocation"
+    ]
+  },
+  {
+    "title": "gpg",
+    "description": "Upload a public key to keys.openpgp.org over stdin",
+    "command": "gpg --export {{email}} | curl -T - https://keys.openpgp.org",
+    "keywords": [
+      "gpg",
+      "upload",
+      "public",
+      "key",
+      "keys.openpgp.org",
+      "curl",
+      "stdin"
+    ]
+  },
+  {
+    "title": "gpg",
+    "description": "Generate a revocation certificate for a key and save it to a file",
+    "command": "gpg --output revoke.asc --gen-revoke {{key}}",
+    "keywords": [
+      "gpg",
+      "generate",
+      "revocation",
+      "certificate",
+      "revoke",
+      "key",
+      "file"
+    ]
+  },
+  {
+    "title": "gpg",
+    "description": "Import a revocation certificate into the keyring",
+    "command": "gpg --import revoke.asc",
+    "keywords": [
+      "gpg",
+      "import",
+      "revocation",
+      "certificate",
+      "revoke",
+      "keyring"
+    ]
+  },
+  {
+    "title": "gpg",
+    "description": "Generate a random password of the requested length as ASCII armor",
+    "command": "gpg --gen-random --armor 1 {{length}}",
+    "keywords": [
+      "gpg",
+      "generate",
+      "random",
+      "password",
+      "length",
+      "ascii",
+      "armor"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Find the nearest tag that contains a commit, falling back to an abbreviated commit ID",
+    "command": "git describe --always --contains {{commit}}",
+    "keywords": [
+      "git",
+      "find",
+      "nearest",
+      "tag",
+      "contains",
+      "commit",
+      "abbreviated",
+      "describe"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Clear the screen and show a stat plus patch only when the working tree is dirty",
+    "command": "git diff-index --quiet HEAD -- || clear; git --no-pager diff --patch-with-stat",
+    "keywords": [
+      "git",
+      "clear",
+      "screen",
+      "show",
+      "stat",
+      "patch",
+      "working-tree",
+      "dirty",
+      "diff"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "List the entries in an alternate Git configuration file",
+    "command": "git config --file ~/.gitconfig.user -l",
+    "keywords": [
+      "git",
+      "list",
+      "entries",
+      "alternate",
+      "configuration",
+      "config",
+      "file",
+      "gitconfig"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Write a user name to an alternate Git configuration file",
+    "command": "git config --file ~/.gitconfig.user user.name {{name}}",
+    "keywords": [
+      "git",
+      "write",
+      "set",
+      "user",
+      "name",
+      "alternate",
+      "configuration",
+      "config",
+      "gitconfig"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Change the author of the last commit while keeping its message",
+    "command": "git commit --amend --author=\"{{name}} <{{email}}>\"",
+    "keywords": [
+      "git",
+      "change",
+      "author",
+      "last",
+      "commit",
+      "amend",
+      "message",
+      "email"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Re-sign a range of commits with the current GPG key during a rebase",
+    "command": "git rebase {{commit}} --exec 'git commit --amend --no-edit -S'",
+    "keywords": [
+      "git",
+      "re-sign",
+      "sign",
+      "range",
+      "commits",
+      "gpg",
+      "key",
+      "rebase",
+      "exec"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "List modified files by filtering porcelain status codes",
+    "command": "git status --porcelain | awk 'match($1, \"M\"){print $2}'",
+    "keywords": [
+      "git",
+      "list",
+      "modified",
+      "files",
+      "filter",
+      "porcelain",
+      "status",
+      "codes"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "List deleted files by filtering porcelain status codes",
+    "command": "git status --porcelain | awk 'match($1, \"D\"){print $2}'",
+    "keywords": [
+      "git",
+      "list",
+      "deleted",
+      "files",
+      "filter",
+      "porcelain",
+      "status",
+      "codes"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "List staged files that were added or modified, excluding deletions and renames",
+    "command": "git diff --name-only --cached --diff-filter=AM",
+    "keywords": [
+      "git",
+      "list",
+      "staged",
+      "files",
+      "added",
+      "modified",
+      "diff-filter",
+      "excluding",
+      "deletions"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Forget cached HTTPS credentials when using Git's in-memory credential cache",
+    "command": "git credential-cache exit",
+    "keywords": [
+      "git",
+      "forget",
+      "cached",
+      "https",
+      "credentials",
+      "credential-cache",
+      "exit"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Reset the author and committer identity on the last commit to the current identity",
+    "command": "git commit --amend --no-edit --reset-author",
+    "keywords": [
+      "git",
+      "reset",
+      "author",
+      "committer",
+      "identity",
+      "last",
+      "commit",
+      "amend"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Reset the author and committer identity on a range of commits with a rebase that preserves merges",
+    "command": "git rebase -r {{commit}} --exec 'git commit --amend --no-edit --reset-author'",
+    "keywords": [
+      "git",
+      "reset",
+      "author",
+      "committer",
+      "identity",
+      "range",
+      "commits",
+      "rebase",
+      "preserves",
+      "merges"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Resolve the remote default branch name from the remote branch listing",
+    "command": "git branch -r | grep -Po 'HEAD -> \\K.*$' | cut -d'/' -f2",
+    "keywords": [
+      "git",
+      "resolve",
+      "remote",
+      "default",
+      "branch",
+      "name",
+      "listing",
+      "head"
+    ]
+  },
+  {
+    "title": "gh",
+    "description": "List the authenticated user's starred repositories as name and description columns",
+    "command": "gh api -H \"Accept: application/vnd.github+json\" -H \"X-GitHub-Api-Version: 2022-11-28\" '/user/starred?per_page=100' --jq '.[] | [.name, .description] | @tsv'",
+    "keywords": [
+      "gh",
+      "list",
+      "starred",
+      "repositories",
+      "star",
+      "name",
+      "description",
+      "columns",
+      "github"
+    ]
+  },
+  {
+    "title": "gh",
+    "description": "Print only the issue titles from a GitHub API response",
+    "command": "gh api repos/{{owner}}/{{repo}}/issues --jq '.[].title'",
+    "keywords": [
+      "gh",
+      "print",
+      "issue",
+      "titles",
+      "only",
+      "github",
+      "api",
+      "jq"
+    ]
+  },
+  {
+    "title": "gh",
+    "description": "Render GitHub API output with Go templates and a coloured label list",
+    "command": "gh api repos/{{owner}}/{{repo}}/issues --template '{{range .}}{{.title}} ({{.labels | pluck \"name\" | join \", \" | color \"yellow\"}}){{\"\\n\"}}{{end}}'",
+    "keywords": [
+      "gh",
+      "render",
+      "api",
+      "output",
+      "go",
+      "templates",
+      "coloured",
+      "label",
+      "issues"
+    ]
+  },
+  {
+    "title": "gh",
+    "description": "List the three most recent release tags with a GraphQL query",
+    "command": "gh api graphql -F owner={{owner}} -F name={{repo}} -f query='query($name: String!, $owner: String!) { repository(owner: $owner, name: $name) { releases(last: 3) { nodes { tagName } } } }'",
+    "keywords": [
+      "gh",
+      "list",
+      "recent",
+      "release",
+      "tags",
+      "graphql",
+      "query",
+      "github"
+    ]
+  },
+  {
+    "title": "gh",
+    "description": "Page through every repository owned by the authenticated user with a GraphQL cursor",
+    "command": "gh api graphql --paginate -f query='query($endCursor: String) { viewer { repositories(first: 100, after: $endCursor) { nodes { nameWithOwner } pageInfo { hasNextPage endCursor } } } }'",
+    "keywords": [
+      "gh",
+      "page",
+      "repositories",
+      "owned",
+      "authenticated",
+      "user",
+      "graphql",
+      "cursor",
+      "paginate"
+    ]
+  },
+  {
+    "title": "gh",
+    "description": "Read the feeds available to the authenticated GitHub user",
+    "command": "gh api -H \"Accept: application/vnd.github+json\" -H \"X-GitHub-Api-Version: 2022-11-28\" /feeds",
+    "keywords": [
+      "gh",
+      "read",
+      "feeds",
+      "available",
+      "authenticated",
+      "github",
+      "user"
+    ]
+  },
+  {
+    "title": "glab",
+    "description": "Create a GitLab repository under the current account using the directory name",
+    "command": "glab repo create",
+    "keywords": [
+      "glab",
+      "create",
+      "gitlab",
+      "repository",
+      "repo",
+      "current",
+      "directory",
+      "account"
+    ]
+  },
+  {
+    "title": "glab",
+    "description": "Create a GitLab repository in a group using the directory name",
+    "command": "glab repo create --group {{group}}",
+    "keywords": [
+      "glab",
+      "create",
+      "gitlab",
+      "repository",
+      "repo",
+      "group",
+      "directory"
+    ]
+  },
+  {
+    "title": "glab",
+    "description": "Read the total pipeline count from the X-Total response header",
+    "command": "glab api -i \"projects/{{project_slug}}/pipelines?per_page=1\" | grep -i x-total",
+    "keywords": [
+      "glab",
+      "read",
+      "total",
+      "pipeline",
+      "count",
+      "response",
+      "header",
+      "x-total"
+    ]
+  },
+  {
+    "title": "glab",
+    "description": "List pipelines that have not been updated since a cutoff timestamp",
+    "command": "glab api \"projects/{{project_slug}}/pipelines?per_page={{count}}&updated_before={{cutoff}}\"",
+    "keywords": [
+      "glab",
+      "list",
+      "pipelines",
+      "not",
+      "updated",
+      "since",
+      "cutoff",
+      "timestamp",
+      "stale"
+    ]
+  },
+  {
+    "title": "glab",
+    "description": "Print the status, name, and ID of every job in one pipeline",
+    "command": "glab api \"projects/{{project_slug}}/pipelines/{{pipeline_id}}/jobs?per_page=100\" | jq -r '.[] | \"\\(.status)\\t\\(.name)\\t\\(.id)\"'",
+    "keywords": [
+      "glab",
+      "print",
+      "status",
+      "name",
+      "id",
+      "jobs",
+      "pipeline",
+      "columns"
+    ]
+  },
+  {
+    "title": "glab",
+    "description": "Print only the failed jobs of one pipeline",
+    "command": "glab api \"projects/{{project_slug}}/pipelines/{{pipeline_id}}/jobs?per_page=100\" | jq -r '.[] | select(.status==\"failed\") | \"\\(.name) \\(.id)\"'",
+    "keywords": [
+      "glab",
+      "print",
+      "failed",
+      "jobs",
+      "pipeline",
+      "only",
+      "status"
+    ]
+  },
+  {
+    "title": "glab",
+    "description": "Read a job's log with ANSI colour escapes removed",
+    "command": "glab api \"projects/{{project_slug}}/jobs/{{job_id}}/trace\" | sed 's/\\x1b\\[[0-9;]*m//g'",
+    "keywords": [
+      "glab",
+      "read",
+      "job",
+      "log",
+      "trace",
+      "ansi",
+      "colour",
+      "escapes",
+      "removed"
+    ]
+  },
+  {
+    "title": "glab",
+    "description": "Download one artifact file from a job",
+    "command": "glab api \"projects/{{project_slug}}/jobs/{{job_id}}/artifacts/{{artifact_path}}\" -o {{output_file}}",
+    "keywords": [
+      "glab",
+      "download",
+      "artifact",
+      "file",
+      "job",
+      "output"
+    ]
+  },
+  {
+    "title": "glab",
+    "description": "Delete a job's artifacts while leaving the job in place",
+    "command": "glab api -X DELETE \"projects/{{project_slug}}/jobs/{{job_id}}/artifacts\"",
+    "keywords": [
+      "glab",
+      "delete",
+      "job",
+      "artifacts",
+      "remove",
+      "leave"
+    ]
+  },
+  {
+    "title": "glab",
+    "description": "Start a manual GitLab CI job",
+    "command": "glab api -X POST \"projects/{{project_slug}}/jobs/{{job_id}}/play\"",
+    "keywords": [
+      "glab",
+      "start",
+      "play",
+      "manual",
+      "gitlab",
+      "ci",
+      "job"
+    ]
+  },
+  {
+    "title": "glab",
+    "description": "Delete one pipeline together with its jobs, logs, and artifacts",
+    "command": "glab api -X DELETE \"projects/{{project_slug}}/pipelines/{{pipeline_id}}\"",
+    "keywords": [
+      "glab",
+      "delete",
+      "pipeline",
+      "jobs",
+      "logs",
+      "artifacts",
+      "remove"
+    ]
+  },
+  {
+    "title": "glab",
+    "description": "Collect the IDs of pipelines created before a cutoff into a file",
+    "command": "glab api \"projects/{{project_slug}}/pipelines?per_page=100&updated_before={{cutoff}}\" | jq -r --arg c \"{{cutoff}}\" '.[] | select(.created_at < $c) | .id' | sort -u > {{ids_file}}",
+    "keywords": [
+      "glab",
+      "collect",
+      "ids",
+      "pipelines",
+      "created",
+      "before",
+      "cutoff",
+      "file",
+      "bulk"
+    ]
+  },
+  {
+    "title": "xargs",
+    "description": "Delete pipeline IDs in parallel and record the failures",
+    "command": "xargs -P {{width}} -I{} sh -c 'glab api -X DELETE \"projects/{{project_slug}}/pipelines/{}\" >/dev/null 2>&1 || echo {} FAILED' < {{ids_file}} | tee {{failures_file}}",
+    "keywords": [
+      "xargs",
+      "delete",
+      "pipeline",
+      "ids",
+      "parallel",
+      "record",
+      "failures",
+      "glab"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Retry the failed pipeline deletions in smaller parallel batches with pacing",
+    "command": "awk '$2==\"FAILED\" {print $1}' {{failures_file}} | xargs -P {{width}} -I{} sh -c 'glab api -X DELETE \"projects/{{project_slug}}/pipelines/{}\"; sleep 2'",
+    "keywords": [
+      "awk",
+      "retry",
+      "failed",
+      "pipeline",
+      "deletions",
+      "parallel",
+      "batches",
+      "pacing",
+      "glab"
+    ]
+  },
+  {
+    "title": "glab",
+    "description": "Read the serial number from a GitLab-managed Terraform state",
+    "command": "glab api \"projects/{{project_slug}}/terraform/state/{{environment}}\" | jq '.serial'",
+    "keywords": [
+      "glab",
+      "read",
+      "serial",
+      "number",
+      "terraform",
+      "state",
+      "gitlab"
+    ]
+  },
+  {
+    "title": "glab",
+    "description": "Count the resource types in a Terraform state stored by GitLab",
+    "command": "glab api \"projects/{{project_slug}}/terraform/state/{{environment}}\" | jq -r '.resources[].type' | sort | uniq -c",
+    "keywords": [
+      "glab",
+      "count",
+      "resource",
+      "types",
+      "terraform",
+      "state",
+      "gitlab",
+      "uniq"
+    ]
+  },
+  {
+    "title": "glab",
+    "description": "Show a project's storage breakdown in bytes, keeping only non-zero categories",
+    "command": "glab api \"projects/{{project_slug}}?statistics=true\" | jq '.statistics | with_entries(select(.value > 0))'",
+    "keywords": [
+      "glab",
+      "show",
+      "project",
+      "storage",
+      "breakdown",
+      "bytes",
+      "non-zero",
+      "statistics"
+    ]
+  },
+  {
+    "title": "glab",
+    "description": "List GitLab environments and their states",
+    "command": "glab api \"projects/{{project_slug}}/environments\" | jq -r '.[] | \"\\(.name): \\(.state)\"'",
+    "keywords": [
+      "glab",
+      "list",
+      "gitlab",
+      "environments",
+      "states",
+      "deployment"
+    ]
+  },
+  {
+    "title": "glab",
+    "description": "Show the latest deployments of one environment with short commit SHAs",
+    "command": "glab api \"projects/{{project_slug}}/deployments?environment={{environment}}&per_page={{count}}\" | jq -r '.[] | \"\\(.created_at) \\(.status) \\(.ref) \\(.sha[0:8])\"'",
+    "keywords": [
+      "glab",
+      "show",
+      "latest",
+      "deployments",
+      "environment",
+      "short",
+      "commit",
+      "sha"
+    ]
+  },
+  {
+    "title": "glab",
+    "description": "Search a GitLab project's issues from the command line",
+    "command": "glab issue list --search \"{{query}}\"",
+    "keywords": [
+      "glab",
+      "search",
+      "gitlab",
+      "project",
+      "issues",
+      "issue",
+      "query"
+    ]
+  },
+  {
+    "title": "docker",
+    "description": "Render an image's layers as a readable Dockerfile-like history",
+    "command": "docker history --no-trunc {{image}} | tac | tr -s ' ' | cut -d \" \" -f 5- | sed 's,^/bin/sh -c #(nop) ,,g' | sed 's,^/bin/sh -c,RUN,g' | sed 's, && ,\\n  & ,g' | sed 's,\\s*[0-9]*[\\.]*[0-9]*[kMG]*B\\s*$,,g' | head -n -1",
+    "keywords": [
+      "docker",
+      "render",
+      "image",
+      "layers",
+      "readable",
+      "dockerfile",
+      "history",
+      "pipeline"
+    ]
+  },
+  {
+    "title": "docker",
+    "description": "Show the configured user and container name for every running container",
+    "command": "docker inspect $(docker ps -q) --format '{{.Config.User}} {{.Name}}'",
+    "keywords": [
+      "docker",
+      "show",
+      "configured",
+      "user",
+      "container",
+      "name",
+      "running",
+      "inspect"
+    ]
+  },
+  {
+    "title": "helm",
+    "description": "Show the user-supplied values for a Helm release in a specific cluster and namespace",
+    "command": "helm --kube-context {{context}} -n {{namespace}} get values {{release}}",
+    "keywords": [
+      "helm",
+      "show",
+      "user-supplied",
+      "values",
+      "release",
+      "cluster",
+      "context",
+      "namespace"
+    ]
+  },
+  {
+    "title": "helm",
+    "description": "Show every resource and value associated with a Helm release",
+    "command": "helm -n {{namespace}} get all {{release}}",
+    "keywords": [
+      "helm",
+      "show",
+      "every",
+      "resource",
+      "value",
+      "release",
+      "namespace",
+      "all"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Apply a manifest with server-side apply to avoid annotation size limits",
+    "command": "kubectl apply --server-side=true -f {{file}}",
+    "keywords": [
+      "kubectl",
+      "apply",
+      "manifest",
+      "server-side",
+      "annotation",
+      "size",
+      "limits"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Print only object names for a resource type in a specific context",
+    "command": "kubectl get {{object}} --no-headers -o custom-columns=':metadata.name' --context {{context}}",
+    "keywords": [
+      "kubectl",
+      "print",
+      "object",
+      "names",
+      "resource",
+      "type",
+      "context",
+      "custom-columns"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Print each node's name, CPU capacity, and memory capacity as a table",
+    "command": "kubectl get nodes --context {{context}} -o=jsonpath=\"{range .items[*]}{.metadata.name}{'\\t'}{.status.capacity.cpu}{'\\t'}{.status.capacity.memory}{'\\n'}{end}\"",
+    "keywords": [
+      "kubectl",
+      "print",
+      "node",
+      "name",
+      "cpu",
+      "memory",
+      "capacity",
+      "table",
+      "jsonpath"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Force-delete a namespace without waiting for its resources to terminate",
+    "command": "kubectl delete ns {{namespace}} --force --grace-period=0 --wait=false",
+    "keywords": [
+      "kubectl",
+      "force",
+      "delete",
+      "namespace",
+      "without",
+      "waiting",
+      "resources",
+      "terminate",
+      "forcibly",
+      "return",
+      "immediately"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Remove the finalizers that keep a namespace stuck in Terminating",
+    "command": "kubectl get namespaces {{namespace}} -o json | jq '.spec.finalizers=[]' | kubectl apply -f -",
+    "keywords": [
+      "kubectl",
+      "remove",
+      "finalizers",
+      "namespace",
+      "stuck",
+      "terminating",
+      "apply"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Increase the requested storage of an existing persistent volume claim",
+    "command": "kubectl patch -n {{namespace}} pvc/{{pvc}} --patch '{\"spec\": {\"resources\": {\"requests\": {\"storage\": \"{{size}}Gi\"}}}}'",
+    "keywords": [
+      "kubectl",
+      "increase",
+      "requested",
+      "storage",
+      "persistent",
+      "volume",
+      "claim",
+      "pvc",
+      "resize"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Copy one key from a secret in one cluster to a new secret in another",
+    "command": "kubectl --context={{source_context}} -n {{source_namespace}} get secret {{source_secret}} -o json | jq -r '.data.\"truststore.jks\"' | base64 -d > truststore.jks && kubectl --context={{target_context}} -n {{target_namespace}} create secret generic {{target_secret}} --from-file=truststore.jks",
+    "keywords": [
+      "kubectl",
+      "copy",
+      "key",
+      "secret",
+      "cluster",
+      "between",
+      "truststore",
+      "base64"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "List the persistent volume claims in a namespace that use a storage class",
+    "command": "kubectl get pvc -n {{namespace}} -o=jsonpath=\"{range .items[?(@.spec.storageClassName=='{{storage_class}}')]}{.metadata.name}{' '}{end}\"",
+    "keywords": [
+      "kubectl",
+      "list",
+      "persistent",
+      "volume",
+      "claims",
+      "namespace",
+      "storage",
+      "class",
+      "pvc"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Remove a persistent volume's claim reference so it can be rebound",
+    "command": "kubectl patch pv {{pv}} --context {{context}} -p '{\"spec\":{\"claimRef\": null}}'",
+    "keywords": [
+      "kubectl",
+      "remove",
+      "persistent",
+      "volume",
+      "claim",
+      "reference",
+      "rebind",
+      "claimRef"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "List Rancher Fleet bundles in the fleet-default namespace",
+    "command": "kubectl get bundle -n fleet-default --context {{context}}",
+    "keywords": [
+      "kubectl",
+      "list",
+      "rancher",
+      "fleet",
+      "bundles",
+      "fleet-default",
+      "namespace"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "List Rancher-managed clusters",
+    "command": "kubectl get clusters.management.cattle.io",
+    "keywords": [
+      "kubectl",
+      "list",
+      "rancher",
+      "managed",
+      "clusters",
+      "management"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "List Rancher-managed nodes across every namespace",
+    "command": "kubectl get nodes.management.cattle.io -A",
+    "keywords": [
+      "kubectl",
+      "list",
+      "rancher",
+      "managed",
+      "nodes",
+      "every",
+      "namespace",
+      "all"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Remove a Rancher cluster's finalizers and then delete it manually",
+    "command": "kubectl patch clusters.management.cattle.io {{cluster}} -p '{\"metadata\":{\"finalizers\":[]}}' --type=merge && kubectl delete clusters.management.cattle.io {{cluster}}",
+    "keywords": [
+      "kubectl",
+      "remove",
+      "rancher",
+      "cluster",
+      "finalizers",
+      "delete",
+      "manually"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Print the Grafana administrator password from the Rancher monitoring secret",
+    "command": "kubectl get secret --namespace cattle-monitoring-system rancher-monitoring-grafana -o jsonpath=\"{.data.admin-password}\" | base64 --decode; echo",
+    "keywords": [
+      "kubectl",
+      "print",
+      "grafana",
+      "administrator",
+      "password",
+      "rancher",
+      "monitoring",
+      "secret"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Show Rancher user bindings for external identity providers as a table",
+    "command": "kubectl get userattributes.management.cattle.io -o custom-columns='NAME:.metadata.name,GENERATION:.metadata.generation,LASTREFRESH:.LastRefresh,EXTRABYPROVIDER:.ExtraByProvider'",
+    "keywords": [
+      "kubectl",
+      "show",
+      "rancher",
+      "user",
+      "bindings",
+      "external",
+      "identity",
+      "providers",
+      "table"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Create a Rancher API token with no expiration by clearing its TTL and expiry",
+    "command": "kubectl patch tokens {{token}} --type='json' -p='[{\"op\": \"replace\", \"path\": \"/ttl\", \"value\": 0}]' && kubectl patch tokens {{token}} --type='json' -p='[{\"op\": \"remove\", \"path\": \"/expiresAt\"}]'",
+    "keywords": [
+      "kubectl",
+      "create",
+      "rancher",
+      "api",
+      "token",
+      "no",
+      "expiration",
+      "ttl",
+      "expiry"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Show resource requests and limits for every object of a type across all namespaces",
+    "command": "kubectl get {{object}} -o=jsonpath='{range .items[*]}{.metadata.namespace}{\"\\t\"}{.metadata.name}{\"\\t\"}{..resources.requests}{\"\\t\"}{..resources.limits}{\"\\n\"}{end}' -A | awk '{printf \"%-44s\\t%-45s\\t%-40s\\t%s\\n\", $1,$2,$3,$4 }'",
+    "keywords": [
+      "kubectl",
+      "show",
+      "resource",
+      "requests",
+      "limits",
+      "every",
+      "object",
+      "namespaces",
+      "columns"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Show the events attached to one pod",
+    "command": "kubectl get event --field-selector involvedObject.name=\"{{pod}}\" -n {{namespace}}",
+    "keywords": [
+      "kubectl",
+      "show",
+      "events",
+      "attached",
+      "pod",
+      "namespace",
+      "field-selector"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "List object names whose annotations match a JSONPath predicate",
+    "command": "kubectl get {{object}} -o=jsonpath='{.items[?({{annotation}})].metadata.name}'",
+    "keywords": [
+      "kubectl",
+      "list",
+      "object",
+      "names",
+      "annotations",
+      "match",
+      "jsonpath",
+      "predicate"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "List pod CPU usage across all namespaces, highest first",
+    "command": "kubectl top pod --sort-by=cpu -A",
+    "keywords": [
+      "kubectl",
+      "list",
+      "pod",
+      "cpu",
+      "usage",
+      "namespaces",
+      "highest",
+      "top",
+      "sort"
+    ]
+  },
+  {
+    "title": "kubectl",
+    "description": "Map every pod to its service account and namespace",
+    "command": "kubectl get pods --context {{context}} -A -o=jsonpath='{range .items[*]}{\"SA:\"}{.spec.serviceAccount}{\"\\t\"}{\"NS:\"}{.metadata.namespace}{\"\\t\"}{\"Pod:\"}{.metadata.name}{\"\\n\"}{end}'",
+    "keywords": [
+      "kubectl",
+      "map",
+      "every",
+      "pod",
+      "service",
+      "account",
+      "namespace",
+      "jsonpath"
+    ]
+  },
+  {
+    "title": "rancher",
+    "description": "Change the Rancher CLI's active project",
+    "command": "rancher context switch",
+    "keywords": [
+      "rancher",
+      "change",
+      "cli",
+      "active",
+      "project"
+    ]
+  },
+  {
+    "title": "rancher",
+    "description": "List all Rancher projects for the current login",
+    "command": "rancher projects",
+    "keywords": [
+      "rancher",
+      "list",
+      "all",
+      "projects",
+      "current",
+      "login"
+    ]
+  },
+  {
+    "title": "rancher",
+    "description": "Print only the project IDs from the Rancher project table",
+    "command": "rancher projects | awk -v OFS=\" \" 'NR>1 { print $1 }'",
+    "keywords": [
+      "rancher",
+      "print",
+      "project",
+      "ids",
+      "table",
+      "only",
+      "awk"
+    ]
+  },
+  {
+    "title": "rancher",
+    "description": "List all Rancher namespaces as comma-separated columns",
+    "command": "rancher namespaces ls --all-namespaces | sed -r 's/[[:blank:]]{2,}/,/g'",
+    "keywords": [
+      "rancher",
+      "list",
+      "all",
+      "namespaces",
+      "comma-separated",
+      "columns",
+      "sed"
+    ]
+  },
+  {
+    "title": "rclone",
+    "description": "Mount an S3 bucket with a full VFS cache and run rclone in the background",
+    "command": "rclone mount {{remote}}:{{bucket}} {{mountpoint}} --vfs-cache-mode full --vfs-cache-max-age 24h --daemon",
+    "keywords": [
+      "rclone",
+      "mount",
+      "s3",
+      "bucket",
+      "vfs",
+      "cache",
+      "background",
+      "daemon"
+    ]
+  },
+  {
+    "title": "restic",
+    "description": "Restore one host's snapshot into a directory",
+    "command": "restic -r {{repository}} restore {{snapshot}} --target {{directory}} --host {{host}}",
+    "keywords": [
+      "restic",
+      "restore",
+      "host",
+      "snapshot",
+      "directory",
+      "target"
+    ]
+  },
+  {
+    "title": "restic",
+    "description": "Restore only one file or directory from a snapshot",
+    "command": "restic -r {{repository}} restore {{snapshot}} --target {{directory}} --include {{path}}",
+    "keywords": [
+      "restic",
+      "restore",
+      "only",
+      "file",
+      "directory",
+      "snapshot",
+      "include"
+    ]
+  },
+  {
+    "title": "restic",
+    "description": "Restore a snapshot while excluding one file or directory",
+    "command": "restic -r {{repository}} restore {{snapshot}} --target {{directory}} --exclude {{path}}",
+    "keywords": [
+      "restic",
+      "restore",
+      "snapshot",
+      "excluding",
+      "exclude",
+      "file",
+      "directory"
+    ]
+  },
+  {
+    "title": "restic",
+    "description": "Compare two restic snapshots",
+    "command": "restic -r {{repository}} diff {{snapshot1}} {{snapshot2}}",
+    "keywords": [
+      "restic",
+      "compare",
+      "two",
+      "snapshots",
+      "diff",
+      "changes"
+    ]
+  },
+  {
+    "title": "restic",
+    "description": "Back up a directory while excluding every pattern listed in a file",
+    "command": "restic -r {{repository}} --verbose backup {{source}} --exclude-file {{file}}",
+    "keywords": [
+      "restic",
+      "back",
+      "up",
+      "backup",
+      "directory",
+      "excluding",
+      "patterns",
+      "exclude-file"
+    ]
+  },
+  {
+    "title": "velero",
+    "description": "Show a Velero backup schedule as YAML",
+    "command": "velero schedule get {{schedule}} -o yaml",
+    "keywords": [
+      "velero",
+      "show",
+      "backup",
+      "schedule",
+      "yaml",
+      "get"
+    ]
+  },
+  {
+    "title": "velero",
+    "description": "Create a backup that references resource policies stored in a ConfigMap",
+    "command": "velero backup create --resource-policies-configmap {{configmap}}",
+    "keywords": [
+      "velero",
+      "create",
+      "backup",
+      "resource",
+      "policies",
+      "configmap",
+      "references"
+    ]
+  },
+  {
+    "title": "velero",
+    "description": "Describe a backup and show its pod-volume backup objects",
+    "command": "velero backup describe {{backup}} && kubectl -n velero get podvolumebackups -l velero.io/backup-name={{backup}} -o yaml",
+    "keywords": [
+      "velero",
+      "describe",
+      "backup",
+      "pod-volume",
+      "objects",
+      "kubectl",
+      "yaml"
+    ]
+  },
+  {
+    "title": "velero",
+    "description": "Restore from an existing Velero backup",
+    "command": "velero restore create --from-backup {{backup}}",
+    "keywords": [
+      "velero",
+      "restore",
+      "create",
+      "existing",
+      "backup",
+      "from-backup"
+    ]
+  },
+  {
+    "title": "velero",
+    "description": "Describe a restore and show its pod-volume restore objects",
+    "command": "velero restore describe {{restore}} && kubectl -n velero get podvolumerestores -l velero.io/restore-name={{restore}} -o yaml",
+    "keywords": [
+      "velero",
+      "describe",
+      "restore",
+      "pod-volume",
+      "objects",
+      "kubectl",
+      "yaml"
+    ]
+  },
+  {
+    "title": "salt-run",
+    "description": "Refresh the Salt fileserver cache for every configured backend",
+    "command": "salt-run fileserver.update",
+    "keywords": [
+      "salt-run",
+      "refresh",
+      "salt",
+      "fileserver",
+      "cache",
+      "backend",
+      "update"
+    ]
+  },
+  {
+    "title": "salt",
+    "description": "Forcibly clear all caches on every Salt minion",
+    "command": "salt '*' saltutil.clear_cache",
+    "keywords": [
+      "salt",
+      "forcibly",
+      "clear",
+      "caches",
+      "every",
+      "minion",
+      "saltutil"
+    ]
+  },
+  {
+    "title": "salt-run",
+    "description": "List every file on the Salt fileserver",
+    "command": "salt-run fileserver.file_list",
+    "keywords": [
+      "salt-run",
+      "list",
+      "every",
+      "file",
+      "salt",
+      "fileserver",
+      "file_list"
+    ]
+  },
+  {
+    "title": "salt-run",
+    "description": "List the files in one Salt fileserver environment",
+    "command": "salt-run fileserver.file_list saltenv={{environment}}",
+    "keywords": [
+      "salt-run",
+      "list",
+      "files",
+      "salt",
+      "fileserver",
+      "environment",
+      "saltenv"
+    ]
+  },
+  {
+    "title": "salt",
+    "description": "Apply every configured Salt state to every minion",
+    "command": "salt '*' state.apply",
+    "keywords": [
+      "salt",
+      "apply",
+      "every",
+      "configured",
+      "state",
+      "minion",
+      "highstate"
+    ]
+  },
+  {
+    "title": "salt",
+    "description": "Run the Salt highstate in test mode with ad-hoc pillar data",
+    "command": "salt '*' state.apply test pillar='{{pillar_json}}'",
+    "keywords": [
+      "salt",
+      "run",
+      "highstate",
+      "test",
+      "mode",
+      "ad-hoc",
+      "pillar",
+      "data"
+    ]
+  },
+  {
+    "title": "salt",
+    "description": "Apply the highstate while excluding states listed in a JSON array",
+    "command": "salt '*' state.apply exclude=\"{{exclude_json}}\"",
+    "keywords": [
+      "salt",
+      "apply",
+      "highstate",
+      "excluding",
+      "states",
+      "json",
+      "array",
+      "exclude"
+    ]
+  },
+  {
+    "title": "salt",
+    "description": "Refresh pillar data on every Salt minion",
+    "command": "salt '*' saltutil.refresh_pillar",
+    "keywords": [
+      "salt",
+      "refresh",
+      "pillar",
+      "data",
+      "every",
+      "minion",
+      "saltutil"
+    ]
+  },
+  {
+    "title": "salt",
+    "description": "List the names of all Salt grains available on every minion",
+    "command": "salt '*' grains.ls",
+    "keywords": [
+      "salt",
+      "list",
+      "names",
+      "all",
+      "grains",
+      "available",
+      "every",
+      "minion"
+    ]
+  },
+  {
+    "title": "salt",
+    "description": "Print all Salt grain values for every minion",
+    "command": "salt '*' grains.items",
+    "keywords": [
+      "salt",
+      "print",
+      "all",
+      "grain",
+      "values",
+      "every",
+      "minion",
+      "items"
+    ]
+  },
+  {
+    "title": "salt",
+    "description": "Print one Salt grain value for every minion",
+    "command": "salt '*' grains.get {{grain}}",
+    "keywords": [
+      "salt",
+      "print",
+      "one",
+      "grain",
+      "value",
+      "every",
+      "minion",
+      "get"
+    ]
+  },
+  {
+    "title": "atuin",
+    "description": "Interactively review and delete history entries that start with a string",
+    "command": "atuin search --delete {{text}}",
+    "keywords": [
+      "atuin",
+      "review",
+      "delete",
+      "history",
+      "entries",
+      "start",
+      "string",
+      "search"
+    ]
+  },
+  {
+    "title": "atuin",
+    "description": "Delete every history entry whose command failed",
+    "command": "atuin search --exclude-exit=0 \"\" --delete",
+    "keywords": [
+      "atuin",
+      "delete",
+      "every",
+      "history",
+      "entry",
+      "command",
+      "failed",
+      "exit"
+    ]
+  },
+  {
+    "title": "bw",
+    "description": "Create a Bitwarden login item from templates and sync the vault",
+    "command": "bw get template item | jq '.name=\"{{item}}\" | .login=$(bw get template item.login | jq '.username=\"{{username}}\" | .password=\"{{password}}\" | .folderId=\"{{folder}}\"')' | bw encode | bw create item && bw sync",
+    "keywords": [
+      "bw",
+      "create",
+      "bitwarden",
+      "login",
+      "item",
+      "templates",
+      "sync",
+      "vault",
+      "password"
+    ]
+  },
+  {
+    "title": "bw",
+    "description": "Generate a password with lowercase, uppercase, symbols, and numbers",
+    "command": "bw generate -lusn --length {{length}}",
+    "keywords": [
+      "bw",
+      "generate",
+      "password",
+      "lowercase",
+      "uppercase",
+      "symbols",
+      "numbers",
+      "length"
+    ]
+  },
+  {
+    "title": "bw",
+    "description": "Create a Bitwarden secure note from the item template",
+    "command": "bw get template item | jq '.type = 2 | .secureNote.type = 0 | .notes = \"{{contents}}\" | .name = \"{{name}}\"' | bw encode | bw create item",
+    "keywords": [
+      "bw",
+      "create",
+      "bitwarden",
+      "secure",
+      "note",
+      "item",
+      "template",
+      "notes"
+    ]
+  },
+  {
+    "title": "bws",
+    "description": "Read one secret value from the Bitwarden Secrets Manager CLI",
+    "command": "bws secret list | jq '.[] | select(.key == \"{{key}}\") | .value'",
+    "keywords": [
+      "bws",
+      "read",
+      "secret",
+      "value",
+      "bitwarden",
+      "secrets",
+      "manager",
+      "key"
+    ]
+  },
+  {
+    "title": "obs",
+    "description": "Set the default Obsidian vault for the obs CLI by name",
+    "command": "obs set-default \"{{vault}}\"",
+    "keywords": [
+      "obs",
+      "set",
+      "default",
+      "obsidian",
+      "vault",
+      "name"
+    ]
+  },
+  {
+    "title": "obs",
+    "description": "Print the default Obsidian vault and its path",
+    "command": "obs print-default",
+    "keywords": [
+      "obs",
+      "print",
+      "default",
+      "obsidian",
+      "vault",
+      "path"
+    ]
+  },
+  {
+    "title": "obs",
+    "description": "Open a note in Obsidian",
+    "command": "obs open \"{{note}}\"",
+    "keywords": [
+      "obs",
+      "open",
+      "note",
+      "obsidian"
+    ]
+  },
+  {
+    "title": "obs",
+    "description": "Search the default Obsidian vault",
+    "command": "obs search \"{{query}}\"",
+    "keywords": [
+      "obs",
+      "search",
+      "default",
+      "obsidian",
+      "vault",
+      "query"
+    ]
+  },
+  {
+    "title": "obs",
+    "description": "Create an empty note in the default vault and open it",
+    "command": "obs create \"{{note}}\"",
+    "keywords": [
+      "obs",
+      "create",
+      "empty",
+      "note",
+      "default",
+      "vault",
+      "open"
+    ]
+  },
+  {
+    "title": "obs",
+    "description": "Create a note with content, overwriting an existing note",
+    "command": "obs create \"{{note}}\" --content \"{{content}}\" --overwrite",
+    "keywords": [
+      "obs",
+      "create",
+      "note",
+      "content",
+      "overwriting",
+      "existing",
+      "overwrite"
+    ]
+  },
+  {
+    "title": "obs",
+    "description": "Append content to an existing note",
+    "command": "obs create \"{{note}}\" --content \"{{content}}\" --append",
+    "keywords": [
+      "obs",
+      "append",
+      "content",
+      "existing",
+      "note"
+    ]
+  },
+  {
+    "title": "obs",
+    "description": "Rename or move a note inside a vault",
+    "command": "obs move \"{{current_path}}\" \"{{new_path}}\"",
+    "keywords": [
+      "obs",
+      "rename",
+      "move",
+      "note",
+      "vault",
+      "path"
+    ]
+  },
+  {
+    "title": "obs",
+    "description": "Delete a note from the default vault",
+    "command": "obs delete \"{{note}}\"",
+    "keywords": [
+      "obs",
+      "delete",
+      "remove",
+      "note",
+      "default",
+      "vault"
+    ]
+  },
+  {
+    "title": "chezmoi",
+    "description": "Open a merge tool to reconcile a file with chezmoi's computed contents",
+    "command": "chezmoi merge {{file}}",
+    "keywords": [
+      "chezmoi",
+      "open",
+      "merge",
+      "tool",
+      "reconcile",
+      "file",
+      "computed",
+      "contents"
+    ]
+  },
+  {
+    "title": "chezmoi",
+    "description": "Install dotfiles on a new machine by cloning and applying a repository",
+    "command": "chezmoi init --apply https://github.com/{{user}}/{{repo}}.git",
+    "keywords": [
+      "chezmoi",
+      "install",
+      "dotfiles",
+      "new",
+      "machine",
+      "clone",
+      "apply",
+      "repository"
+    ]
+  },
+  {
+    "title": "chezmoi",
+    "description": "Add a file to chezmoi and encrypt it in the source state",
+    "command": "chezmoi add --encrypt {{file}}",
+    "keywords": [
+      "chezmoi",
+      "add",
+      "file",
+      "encrypt",
+      "source",
+      "state",
+      "managed"
+    ]
+  },
+  {
+    "title": "chezmoi",
+    "description": "Re-download chezmoi's external archives before applying changes",
+    "command": "chezmoi --refresh-externals apply",
+    "keywords": [
+      "chezmoi",
+      "download",
+      "refresh",
+      "external",
+      "archives",
+      "apply",
+      "changes"
+    ]
+  },
+  {
+    "title": "chezmoi",
+    "description": "Add an attribute to a chezmoi managed file",
+    "command": "chezmoi chattr +encrypted {{file}}",
+    "keywords": [
+      "chezmoi",
+      "add",
+      "attribute",
+      "managed",
+      "file",
+      "chattr",
+      "encrypted"
+    ]
+  },
+  {
+    "title": "chezmoi",
+    "description": "Remove an attribute from a chezmoi managed file",
+    "command": "chezmoi chattr -- -encrypted {{file}}",
+    "keywords": [
+      "chezmoi",
+      "remove",
+      "attribute",
+      "managed",
+      "file",
+      "chattr",
+      "encrypted"
+    ]
+  },
+  {
+    "title": "sh",
+    "description": "Install chezmoi and apply a user's dotfiles from a fresh machine",
+    "command": "sh -c \"$(curl -fsLS https://chezmoi.io/get)\" -- init --apply {{github_user}}",
+    "keywords": [
+      "sh",
+      "install",
+      "chezmoi",
+      "apply",
+      "user",
+      "dotfiles",
+      "fresh",
+      "machine",
+      "curl"
+    ]
+  },
+  {
+    "title": "sh",
+    "description": "Install chezmoi, apply dotfiles, and remove chezmoi for a disposable environment",
+    "command": "sh -c \"$(curl -fsLS https://chezmoi.io/get)\" -- init --one-shot {{github_user}}",
+    "keywords": [
+      "sh",
+      "install",
+      "chezmoi",
+      "apply",
+      "dotfiles",
+      "remove",
+      "disposable",
+      "environment",
+      "one-shot"
+    ]
+  },
+  {
+    "title": "ggshield",
+    "description": "Scan every file under a path for secrets",
+    "command": "ggshield secret scan path -r {{path}}",
+    "keywords": [
+      "ggshield",
+      "scan",
+      "every",
+      "file",
+      "path",
+      "secrets",
+      "secret"
+    ]
+  },
+  {
+    "title": "ggshield",
+    "description": "Scan a Git repository's history for secrets",
+    "command": "ggshield secret scan repo -r {{path}}",
+    "keywords": [
+      "ggshield",
+      "scan",
+      "git",
+      "repository",
+      "history",
+      "secrets",
+      "repo"
+    ]
+  },
+  {
+    "title": "ggshield",
+    "description": "Scan a Docker image for secrets",
+    "command": "ggshield secret scan docker {{image}}:{{tag}}",
+    "keywords": [
+      "ggshield",
+      "scan",
+      "docker",
+      "image",
+      "secrets",
+      "tag"
+    ]
+  },
+  {
+    "title": "ggshield",
+    "description": "Scan a package published on PyPI for secrets",
+    "command": "ggshield secret scan pypi {{package}}",
+    "keywords": [
+      "ggshield",
+      "scan",
+      "package",
+      "pypi",
+      "secrets",
+      "published"
+    ]
+  },
+  {
+    "title": "ggshield",
+    "description": "Scan infrastructure-as-code files for vulnerabilities",
+    "command": "ggshield iac scan all {{path}}",
+    "keywords": [
+      "ggshield",
+      "scan",
+      "infrastructure-as-code",
+      "iac",
+      "files",
+      "vulnerabilities"
+    ]
+  },
+  {
+    "title": "ggshield",
+    "description": "Scan only the infrastructure-as-code changes introduced by the last commit",
+    "command": "ggshield iac scan diff --ref=HEAD~1 .",
+    "keywords": [
+      "ggshield",
+      "scan",
+      "only",
+      "infrastructure-as-code",
+      "iac",
+      "changes",
+      "last",
+      "commit",
+      "diff"
+    ]
+  },
+  {
+    "title": "nc",
+    "description": "Publish a command's output to termbin and print the resulting URL",
+    "command": "{{command}} | nc termbin.com 9999",
+    "keywords": [
+      "nc",
+      "netcat",
+      "publish",
+      "command",
+      "output",
+      "termbin",
+      "url",
+      "share"
+    ]
+  },
+  {
+    "title": "az",
+    "description": "Print the active Azure subscription ID without JSON punctuation",
+    "command": "az account show --query id --output tsv",
+    "keywords": [
+      "az",
+      "azure",
+      "print",
+      "active",
+      "subscription",
+      "id",
+      "tsv",
+      "account"
+    ]
+  },
+  {
+    "title": "az",
+    "description": "List Azure subscriptions as a two-column table",
+    "command": "az account list --output table --query '[].{Name: name,id: id}'",
+    "keywords": [
+      "az",
+      "azure",
+      "list",
+      "subscriptions",
+      "table",
+      "name",
+      "id",
+      "account"
+    ]
+  },
+  {
+    "title": "az",
+    "description": "Print the ID of a named Azure subscription",
+    "command": "az account show -n {{subscription}} --query id --output tsv",
+    "keywords": [
+      "az",
+      "azure",
+      "print",
+      "id",
+      "named",
+      "subscription",
+      "account"
+    ]
+  },
+  {
+    "title": "az",
+    "description": "Resolve an Azure subscription ID from its display name with a JMESPath filter",
+    "command": "az account subscription list --query \"[? displayName=='{{subscription}}'].subscriptionId | [0]\"",
+    "keywords": [
+      "az",
+      "azure",
+      "resolve",
+      "subscription",
+      "id",
+      "display",
+      "name",
+      "jmespath",
+      "filter"
+    ]
+  },
+  {
+    "title": "az",
+    "description": "Print the tenant ID for an Azure subscription",
+    "command": "az account show -s {{subscription}} --query tenantId -o tsv",
+    "keywords": [
+      "az",
+      "azure",
+      "print",
+      "tenant",
+      "id",
+      "subscription",
+      "account"
+    ]
+  },
+  {
+    "title": "az",
+    "description": "List the names of all Azure API Management services",
+    "command": "az apim list | jq -r '.[].name'",
+    "keywords": [
+      "az",
+      "azure",
+      "list",
+      "names",
+      "api",
+      "management",
+      "apim",
+      "services"
+    ]
+  },
+  {
+    "title": "az",
+    "description": "List the APIs in one Azure API Management service",
+    "command": "az apim api list -g {{resource_group}} -n {{service}} | jq -r '.[].name'",
+    "keywords": [
+      "az",
+      "azure",
+      "list",
+      "apis",
+      "api",
+      "management",
+      "apim",
+      "service",
+      "resource-group"
+    ]
+  },
+  {
+    "title": "az",
+    "description": "List the private DNS zones in an Azure resource group",
+    "command": "az network private-dns zone list -g {{resource_group}}",
+    "keywords": [
+      "az",
+      "azure",
+      "list",
+      "private",
+      "dns",
+      "zones",
+      "resource",
+      "group",
+      "network"
+    ]
+  },
+  {
+    "title": "az",
+    "description": "List Azure service principals with their display names and IDs",
+    "command": "az ad sp list --query '[].{Name: displayName,id: id}' --output table",
+    "keywords": [
+      "az",
+      "azure",
+      "list",
+      "service",
+      "principals",
+      "display",
+      "names",
+      "ids",
+      "table"
+    ]
+  },
+  {
+    "title": "az",
+    "description": "Create a service principal without assigning a role",
+    "command": "az ad sp create-for-rbac",
+    "keywords": [
+      "az",
+      "azure",
+      "create",
+      "service",
+      "principal",
+      "without",
+      "assigning",
+      "role"
+    ]
+  },
+  {
+    "title": "az",
+    "description": "Create a named service principal with the Contributor role on scopes",
+    "command": "az ad sp create-for-rbac -n {{name}} --role Contributor --scopes {{scopes}}",
+    "keywords": [
+      "az",
+      "azure",
+      "create",
+      "named",
+      "service",
+      "principal",
+      "contributor",
+      "role",
+      "scopes"
+    ]
+  },
+  {
+    "title": "az",
+    "description": "Create an Azure service principal with a self-signed certificate credential",
+    "command": "az ad sp create-for-rbac --create-cert",
+    "keywords": [
+      "az",
+      "azure",
+      "create",
+      "service",
+      "principal",
+      "self-signed",
+      "certificate",
+      "credential"
+    ]
+  },
+  {
+    "title": "az",
+    "description": "Create a service principal with a self-signed certificate stored in Key Vault",
+    "command": "az ad sp create-for-rbac --keyvault {{vault}} --cert {{cert}} --create-cert",
+    "keywords": [
+      "az",
+      "azure",
+      "create",
+      "service",
+      "principal",
+      "certificate",
+      "key",
+      "vault",
+      "keyvault"
+    ]
+  },
+  {
+    "title": "az",
+    "description": "Delete an Azure service principal and its role assignments",
+    "command": "az ad sp delete --id {{sp_id}}",
+    "keywords": [
+      "az",
+      "azure",
+      "delete",
+      "remove",
+      "service",
+      "principal",
+      "role",
+      "assignments"
+    ]
+  },
+  {
+    "title": "az",
+    "description": "Show the details of a service principal by object ID or identifier URI",
+    "command": "az ad sp show --id {{sp_id}}",
+    "keywords": [
+      "az",
+      "azure",
+      "show",
+      "details",
+      "service",
+      "principal",
+      "object",
+      "id",
+      "identifier"
+    ]
+  },
+  {
+    "title": "az",
+    "description": "Delete a service principal's password credential",
+    "command": "az ad sp credential delete --id {{sp_id}} --key-id {{key_id}}",
+    "keywords": [
+      "az",
+      "azure",
+      "delete",
+      "service",
+      "principal",
+      "password",
+      "credential",
+      "key"
+    ]
+  },
+  {
+    "title": "az",
+    "description": "Delete a service principal's certificate credential",
+    "command": "az ad sp credential delete --id {{sp_id}} --key-id {{key_id}} --cert",
+    "keywords": [
+      "az",
+      "azure",
+      "delete",
+      "service",
+      "principal",
+      "certificate",
+      "credential",
+      "key"
+    ]
+  },
+  {
+    "title": "az",
+    "description": "List a service principal's password credentials",
+    "command": "az ad sp credential list --id {{sp_id}}",
+    "keywords": [
+      "az",
+      "azure",
+      "list",
+      "service",
+      "principal",
+      "password",
+      "credentials"
+    ]
+  },
+  {
+    "title": "az",
+    "description": "List a service principal's certificate credentials",
+    "command": "az ad sp credential list --id {{sp_id}} --cert",
+    "keywords": [
+      "az",
+      "azure",
+      "list",
+      "service",
+      "principal",
+      "certificate",
+      "credentials"
+    ]
+  },
+  {
+    "title": "az",
+    "description": "Reset a service principal's password credential",
+    "command": "az ad sp credential reset --id {{sp_id}}",
+    "keywords": [
+      "az",
+      "azure",
+      "reset",
+      "service",
+      "principal",
+      "password",
+      "credential"
+    ]
+  },
+  {
+    "title": "az",
+    "description": "Reset a service principal's credential with a new self-signed certificate",
+    "command": "az ad sp credential reset --id {{sp_id}} --create-cert",
+    "keywords": [
+      "az",
+      "azure",
+      "reset",
+      "service",
+      "principal",
+      "credential",
+      "self-signed",
+      "certificate"
+    ]
+  },
+  {
+    "title": "az",
+    "description": "Append a certificate to a service principal's credentials",
+    "command": "az ad sp credential reset --id {{sp_id}} --cert {{certificate}} --append",
+    "keywords": [
+      "az",
+      "azure",
+      "append",
+      "certificate",
+      "service",
+      "principal",
+      "credentials",
+      "reset"
+    ]
+  },
+  {
+    "title": "az",
+    "description": "List the owners of an Azure service principal",
+    "command": "az ad sp owner list --id {{sp_id}}",
+    "keywords": [
+      "az",
+      "azure",
+      "list",
+      "owners",
+      "service",
+      "principal",
+      "owner"
+    ]
+  },
+  {
+    "title": "gcloud",
+    "description": "Create a Google Secret Manager secret",
+    "command": "gcloud secrets create {{secret}}",
+    "keywords": [
+      "gcloud",
+      "create",
+      "google",
+      "secret",
+      "manager",
+      "secrets"
+    ]
+  },
+  {
+    "title": "gcloud",
+    "description": "Delete a Google Secret Manager secret",
+    "command": "gcloud secrets delete {{secret}}",
+    "keywords": [
+      "gcloud",
+      "delete",
+      "remove",
+      "google",
+      "secret",
+      "manager",
+      "secrets"
+    ]
+  },
+  {
+    "title": "gcloud",
+    "description": "Add a new Google Secret Manager version from a file",
+    "command": "gcloud secrets versions add {{secret}} --data-file=\"{{file}}\"",
+    "keywords": [
+      "gcloud",
+      "add",
+      "new",
+      "google",
+      "secret",
+      "manager",
+      "version",
+      "file",
+      "specified",
+      "read"
+    ]
+  },
+  {
+    "title": "gcloud",
+    "description": "Add a new Google Secret Manager version from standard input",
+    "command": "printf '%s' \"{{value}}\" | gcloud secrets versions add {{secret}} --data-file=-",
+    "keywords": [
+      "gcloud",
+      "add",
+      "new",
+      "google",
+      "secret",
+      "manager",
+      "version",
+      "standard",
+      "input",
+      "stdin"
+    ]
+  },
+  {
+    "title": "gcloud",
+    "description": "Grant a principal access to a Google Secret Manager secret",
+    "command": "gcloud secrets add-iam-policy-binding {{secret}} --member=\"{{member}}\" --role=\"roles/secretmanager.secretAccessor\"",
+    "keywords": [
+      "gcloud",
+      "grant",
+      "principal",
+      "access",
+      "google",
+      "secret",
+      "manager",
+      "iam",
+      "member",
+      "role"
+    ]
+  },
+  {
+    "title": "gcloud",
+    "description": "Add or update a label on a Google Secret Manager secret",
+    "command": "gcloud secrets update {{secret}} --update-labels={{key}}={{value}}",
+    "keywords": [
+      "gcloud",
+      "add",
+      "update",
+      "label",
+      "google",
+      "secret",
+      "manager",
+      "labels"
+    ]
+  },
+  {
+    "title": "gcloud",
+    "description": "List Google Cloud IAM roles with their names and descriptions",
+    "command": "gcloud iam roles list --format json | jq '.[] | (.name + \"\\t\" + .description)'",
+    "keywords": [
+      "gcloud",
+      "list",
+      "google",
+      "cloud",
+      "iam",
+      "roles",
+      "names",
+      "descriptions"
+    ]
+  },
+  {
+    "title": "ffmpeg",
+    "description": "Print a media file's stream information without the build noise",
+    "command": "ffmpeg -i {{video}} -hide_banner",
+    "keywords": [
+      "ffmpeg",
+      "print",
+      "media",
+      "file",
+      "stream",
+      "information",
+      "without",
+      "build",
+      "noise",
+      "probe"
+    ]
+  },
+  {
+    "title": "ffmpeg",
+    "description": "Extract every video frame into a numbered JPEG sequence",
+    "command": "ffmpeg -i {{video}} {{video}}_%d.jpg",
+    "keywords": [
+      "ffmpeg",
+      "extract",
+      "video",
+      "frame",
+      "numbered",
+      "jpeg",
+      "sequence",
+      "images"
+    ]
+  },
+  {
+    "title": "ffmpeg",
+    "description": "Convert an AVI file to MPEG suitable for PAL DVD players",
+    "command": "ffmpeg -i {{video}}.avi -target pal-dvd -ps 2000000000 -aspect 16:9 {{video}}.mpeg",
+    "keywords": [
+      "ffmpeg",
+      "convert",
+      "avi",
+      "mpeg",
+      "pal",
+      "dvd",
+      "aspect",
+      "bitrate",
+      "video"
+    ]
+  },
+  {
+    "title": "ffmpeg",
+    "description": "Add a subtitle stream to a video while re-encoding the video at CRF 23",
+    "command": "ffmpeg -i {{video}} -i {{subtitles}} -map 0 -map 1 -c copy -c:v libx264 -crf 23 -preset veryfast out_{{video}}",
+    "keywords": [
+      "ffmpeg",
+      "add",
+      "subtitle",
+      "stream",
+      "video",
+      "re-encode",
+      "crf",
+      "preset",
+      "map"
+    ]
+  },
+  {
+    "title": "ffmpeg",
+    "description": "Attach a still cover image to an audio file",
+    "command": "ffmpeg -loop 1 -i {{image}} -i {{audio}} -c:v libx264 -c:a aac -shortest {{output}}",
+    "keywords": [
+      "ffmpeg",
+      "attach",
+      "still",
+      "cover",
+      "image",
+      "audio",
+      "shortest",
+      "album"
     ]
   }
 ]
