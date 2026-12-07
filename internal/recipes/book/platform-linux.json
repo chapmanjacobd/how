@@ -7428,5 +7428,342 @@
       "linux",
       "application"
     ]
+  },
+  {
+    "title": "ip",
+    "description": "Delete every routing policy rule.",
+    "command": "ip rule flush",
+    "keywords": [
+      "ip",
+      "rule",
+      "flush",
+      "delete",
+      "routing",
+      "policy",
+      "rules"
+    ]
+  },
+  {
+    "title": "btrfs",
+    "description": "Print the version of btrfs-progs that is installed.",
+    "command": "btrfs version",
+    "keywords": [
+      "btrfs",
+      "version",
+      "print",
+      "installed",
+      "btrfs-progs"
+    ]
+  },
+  {
+    "title": "pacman",
+    "description": "Upgrade the system while holding back one package.",
+    "command": "pacman --sync --refresh --sysupgrade --ignore {{package}}",
+    "keywords": [
+      "pacman",
+      "--sync",
+      "--refresh",
+      "--sysupgrade",
+      "--ignore",
+      "upgrade",
+      "system",
+      "hold",
+      "package"
+    ]
+  },
+  {
+    "title": "pacman",
+    "description": "List the installed packages that no repository contains.",
+    "command": "pacman --query --foreign",
+    "keywords": [
+      "pacman",
+      "--query",
+      "--foreign",
+      "list",
+      "installed",
+      "packages",
+      "repository",
+      "foreign"
+    ]
+  },
+  {
+    "title": "pacman",
+    "description": "List installed packages that have newer versions available.",
+    "command": "pacman --query --upgrades",
+    "keywords": [
+      "pacman",
+      "--query",
+      "--upgrades",
+      "list",
+      "installed",
+      "packages",
+      "newer",
+      "versions",
+      "updates"
+    ]
+  },
+  {
+    "title": "pacman",
+    "description": "Show what removing a package would affect, without removing anything.",
+    "command": "pacman --remove --print {{package}}",
+    "keywords": [
+      "pacman",
+      "--remove",
+      "--print",
+      "show",
+      "package",
+      "removal",
+      "dry-run"
+    ]
+  },
+  {
+    "title": "pacman",
+    "description": "Find the package owning a file that matches a regular expression.",
+    "command": "pacman --files --regex '{{pattern}}'",
+    "keywords": [
+      "pacman",
+      "--files",
+      "--regex",
+      "find",
+      "package",
+      "owns",
+      "file",
+      "regular",
+      "expression"
+    ]
+  },
+  {
+    "title": "pacman",
+    "description": "List a package's files as absolute paths.",
+    "command": "pacman --query --list --quiet {{package}}",
+    "keywords": [
+      "pacman",
+      "--query",
+      "--list",
+      "--quiet",
+      "list",
+      "files",
+      "owned",
+      "package",
+      "absolute",
+      "paths"
+    ]
+  },
+  {
+    "title": "pacman",
+    "description": "Check the consistency of local dependencies and print only errors.",
+    "command": "pacman --database --check --quiet",
+    "keywords": [
+      "pacman",
+      "--database",
+      "--check",
+      "--quiet",
+      "check",
+      "local",
+      "dependency",
+      "consistency",
+      "errors"
+    ]
+  },
+  {
+    "title": "nala",
+    "description": "Remove .deb files that were partially downloaded and can no longer be fetched.",
+    "command": "nala autoclean",
+    "keywords": [
+      "nala",
+      "autoclean",
+      "remove",
+      "partially",
+      "downloaded",
+      "deb",
+      "files",
+      "cache"
+    ]
+  },
+  {
+    "title": "aura",
+    "description": "Downgrade an Arch package with the local package cache.",
+    "command": "aura --downgrade {{package}}",
+    "keywords": [
+      "aura",
+      "--downgrade",
+      "downgrade",
+      "arch",
+      "package",
+      "local",
+      "cache"
+    ]
+  },
+  {
+    "title": "virsh",
+    "description": "Delete a virtual machine that is running, along with its definition.",
+    "command": "virsh destroy {{guest}} && virsh undefine {{guest}}",
+    "keywords": [
+      "virsh",
+      "destroy",
+      "undefine",
+      "delete",
+      "running",
+      "virtual",
+      "machine",
+      "definition",
+      "libvirt"
+    ]
+  },
+  {
+    "title": "pihole",
+    "description": "Show the detailed system status of Pi-hole.",
+    "command": "pihole chronometer",
+    "keywords": [
+      "pihole",
+      "chronometer",
+      "show",
+      "detailed",
+      "system",
+      "status"
+    ]
+  },
+  {
+    "title": "pihole",
+    "description": "Without restarting the server itself, restart the Pi-hole DNS daemon.",
+    "command": "pihole restartdns",
+    "keywords": [
+      "pihole",
+      "restartdns",
+      "restart",
+      "dns",
+      "daemon",
+      "server"
+    ]
+  },
+  {
+    "title": "semanage",
+    "description": "Enable or disable dontaudit rules in a policy store for SELinux.",
+    "command": "semanage dontaudit -S {{store}} {{on|off}}",
+    "keywords": [
+      "semanage",
+      "dontaudit",
+      "-S",
+      "enable",
+      "disable",
+      "selinux",
+      "policy",
+      "store"
+    ]
+  },
+  {
+    "title": "pw-cat",
+    "description": "List the PipeWire playback targets that are available.",
+    "command": "pw-cat --playback --list-targets",
+    "keywords": [
+      "pw-cat",
+      "--playback",
+      "--list-targets",
+      "list",
+      "available",
+      "pipewire",
+      "playback",
+      "targets"
+    ]
+  },
+  {
+    "title": "pw-cat",
+    "description": "List the PipeWire recording targets that are available.",
+    "command": "pw-cat --record --list-targets",
+    "keywords": [
+      "pw-cat",
+      "--record",
+      "--list-targets",
+      "list",
+      "available",
+      "pipewire",
+      "recording",
+      "targets"
+    ]
+  },
+  {
+    "title": "apx",
+    "description": "Initialize a container with apx.",
+    "command": "apx init",
+    "keywords": [
+      "apx",
+      "init",
+      "initialize",
+      "container",
+      "vanilla",
+      "os"
+    ]
+  },
+  {
+    "title": "apx",
+    "description": "Install packages inside a container with apx.",
+    "command": "apx install {{packages}}",
+    "keywords": [
+      "apx",
+      "install",
+      "packages",
+      "container",
+      "vanilla",
+      "os",
+      "inside"
+    ]
+  },
+  {
+    "title": "apx",
+    "description": "Refresh the package list in a container with apx.",
+    "command": "apx update",
+    "keywords": [
+      "apx",
+      "update",
+      "refresh",
+      "package",
+      "list",
+      "container",
+      "vanilla",
+      "os"
+    ]
+  },
+  {
+    "title": "apx",
+    "description": "Open a shell in a container with apx.",
+    "command": "apx enter",
+    "keywords": [
+      "apx",
+      "enter",
+      "open",
+      "shell",
+      "container",
+      "vanilla",
+      "os"
+    ]
+  },
+  {
+    "title": "abroot",
+    "description": "In the future root partition, enter a transactional shell.",
+    "command": "abroot shell",
+    "keywords": [
+      "abroot",
+      "shell",
+      "enter",
+      "transactional",
+      "future",
+      "root",
+      "partition"
+    ]
+  },
+  {
+    "title": "abroot",
+    "description": "Run one command in the future root partition, then switch to it on the next boot.",
+    "command": "abroot exec '{{command}}'",
+    "keywords": [
+      "abroot",
+      "exec",
+      "run",
+      "command",
+      "future",
+      "root",
+      "partition",
+      "boot"
+    ]
   }
 ]

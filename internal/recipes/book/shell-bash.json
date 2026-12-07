@@ -2188,5 +2188,46 @@
       "-r",
       "-p"
     ]
+  },
+  {
+    "title": "rbash",
+    "description": "Run a command within a restricted Bash shell.",
+    "command": "rbash -c '{{command}}'",
+    "keywords": [
+      "rbash",
+      "-c",
+      "run",
+      "command",
+      "restricted",
+      "bash",
+      "shell"
+    ]
+  },
+  {
+    "title": "rbash",
+    "description": "Trace a Bash script that runs in restricted mode.",
+    "command": "rbash -x {{script}}",
+    "keywords": [
+      "rbash",
+      "-x",
+      "trace",
+      "restricted",
+      "bash",
+      "script"
+    ]
+  },
+  {
+    "title": "rbash",
+    "description": "Stop a restricted Bash script at its first error.",
+    "command": "rbash -e {{script}}",
+    "keywords": [
+      "rbash",
+      "-e",
+      "stop",
+      "restricted",
+      "bash",
+      "script",
+      "error"
+    ]
   }
 ]

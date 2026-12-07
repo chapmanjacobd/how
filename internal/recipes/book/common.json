@@ -23661,5 +23661,735 @@
       "pipeline",
       "ci"
     ]
+  },
+  {
+    "title": "curl",
+    "description": "Resume a download and follow redirects while failing on HTTP errors.",
+    "command": "curl --fail --remote-name --location --continue-at - {{url}}",
+    "keywords": [
+      "curl",
+      "--fail",
+      "--remote-name",
+      "--location",
+      "--continue-at",
+      "resume",
+      "download",
+      "redirect",
+      "http"
+    ]
+  },
+  {
+    "title": "basenc",
+    "description": "Encode a file using URL-safe Base64.",
+    "command": "basenc --base64url {{path}}",
+    "keywords": [
+      "basenc",
+      "--base64url",
+      "encode",
+      "file",
+      "url-safe",
+      "base64",
+      "base64url"
+    ]
+  },
+  {
+    "title": "tput",
+    "description": "Ring the bell of the terminal.",
+    "command": "tput bel",
+    "keywords": [
+      "tput",
+      "bel",
+      "ring",
+      "terminal",
+      "bell",
+      "alert",
+      "beep"
+    ]
+  },
+  {
+    "title": "7z",
+    "description": "List the archive formats that 7-Zip supports.",
+    "command": "7z i",
+    "keywords": [
+      "7z",
+      "list",
+      "archive",
+      "formats",
+      "supported",
+      "7-zip",
+      "info"
+    ]
+  },
+  {
+    "title": "rmlint",
+    "description": "Find duplicate files sharing the same extension.",
+    "command": "rmlint --match-extension {{path}}",
+    "keywords": [
+      "rmlint",
+      "--match-extension",
+      "find",
+      "duplicate",
+      "files",
+      "extension",
+      "duplicates"
+    ]
+  },
+  {
+    "title": "cargo",
+    "description": "Using a specific number of threads, build a Rust project.",
+    "command": "cargo build --jobs {{threads}}",
+    "keywords": [
+      "cargo",
+      "--jobs",
+      "build",
+      "rust",
+      "project",
+      "threads",
+      "parallel"
+    ]
+  },
+  {
+    "title": "cargo",
+    "description": "Build Rust documentation without any access to the network.",
+    "command": "cargo doc --offline",
+    "keywords": [
+      "cargo",
+      "--offline",
+      "doc",
+      "build",
+      "rust",
+      "documentation",
+      "network"
+    ]
+  },
+  {
+    "title": "poetry",
+    "description": "Add a dev dependency together with its subdependencies.",
+    "command": "poetry add --group dev {{dependency}}",
+    "keywords": [
+      "poetry",
+      "--group",
+      "dev",
+      "add",
+      "development",
+      "dependency",
+      "subdependencies"
+    ]
+  },
+  {
+    "title": "bats",
+    "description": "Run only those Bats tests that carry the given tags.",
+    "command": "bats --filter-tags {{tags}} {{tests}}",
+    "keywords": [
+      "bats",
+      "--filter-tags",
+      "run",
+      "tests",
+      "tags",
+      "filter",
+      "shell"
+    ]
+  },
+  {
+    "title": "bats",
+    "description": "Run Bats tests and print output for the cases that failed.",
+    "command": "bats --print-output-on-failure {{tests}}",
+    "keywords": [
+      "bats",
+      "--print-output-on-failure",
+      "run",
+      "tests",
+      "print",
+      "output",
+      "failed"
+    ]
+  },
+  {
+    "title": "checkmake",
+    "description": "Check common problems across one or more makefiles.",
+    "command": "checkmake {{makefiles}}",
+    "keywords": [
+      "checkmake",
+      "check",
+      "makefiles",
+      "problems",
+      "lint",
+      "make"
+    ]
+  },
+  {
+    "title": "checkmake",
+    "description": "List the rules checkmake is able to run.",
+    "command": "checkmake --list-rules",
+    "keywords": [
+      "checkmake",
+      "--list-rules",
+      "list",
+      "rules",
+      "lint"
+    ]
+  },
+  {
+    "title": "commitlint",
+    "description": "Lint the message of the last commit.",
+    "command": "commitlint --edit",
+    "keywords": [
+      "commitlint",
+      "--edit",
+      "lint",
+      "last",
+      "commit",
+      "message"
+    ]
+  },
+  {
+    "title": "commitlint",
+    "description": "Lint a commit message handed in on stdin.",
+    "command": "echo '{{message}}' | commitlint",
+    "keywords": [
+      "commitlint",
+      "echo",
+      "lint",
+      "commit",
+      "message",
+      "stdin",
+      "pipe"
+    ]
+  },
+  {
+    "title": "exercism",
+    "description": "Print the path of the Exercism solution workspace.",
+    "command": "exercism workspace",
+    "keywords": [
+      "exercism",
+      "workspace",
+      "print",
+      "path",
+      "solutions"
+    ]
+  },
+  {
+    "title": "adb",
+    "description": "Dump every Android system property from a device or an emulator.",
+    "command": "adb shell getprop",
+    "keywords": [
+      "adb",
+      "shell",
+      "getprop",
+      "dump",
+      "android",
+      "system",
+      "properties"
+    ]
+  },
+  {
+    "title": "adb",
+    "description": "Reset every runtime permission on an Android device.",
+    "command": "adb shell pm reset-permissions",
+    "keywords": [
+      "adb",
+      "shell",
+      "pm",
+      "reset-permissions",
+      "reset",
+      "runtime",
+      "permissions",
+      "android"
+    ]
+  },
+  {
+    "title": "adb",
+    "description": "Send an event for a key to an Android device.",
+    "command": "adb shell input keyevent {{keycode}}",
+    "keywords": [
+      "adb",
+      "shell",
+      "input",
+      "keyevent",
+      "send",
+      "key",
+      "event",
+      "android"
+    ]
+  },
+  {
+    "title": "scrcpy",
+    "description": "Mirror an Android device using fullscreen mode.",
+    "command": "scrcpy --fullscreen",
+    "keywords": [
+      "scrcpy",
+      "--fullscreen",
+      "mirror",
+      "android",
+      "device",
+      "fullscreen",
+      "screen"
+    ]
+  },
+  {
+    "title": "cloudflared",
+    "description": "Expose a service running locally through a Cloudflare tunnel.",
+    "command": "cloudflared tunnel --hostname {{hostname}} localhost:{{port}}",
+    "keywords": [
+      "cloudflared",
+      "tunnel",
+      "--hostname",
+      "expose",
+      "local",
+      "service",
+      "cloudflare",
+      "localhost"
+    ]
+  },
+  {
+    "title": "syncthing",
+    "description": "Print the device ID for Syncthing.",
+    "command": "syncthing -device-id",
+    "keywords": [
+      "syncthing",
+      "-device-id",
+      "print",
+      "device",
+      "id"
+    ]
+  },
+  {
+    "title": "syncthing",
+    "description": "Force Syncthing to make a full index exchange.",
+    "command": "syncthing -reset-deltas",
+    "keywords": [
+      "syncthing",
+      "-reset-deltas",
+      "force",
+      "full",
+      "index",
+      "exchange",
+      "reset",
+      "deltas"
+    ]
+  },
+  {
+    "title": "syncthing",
+    "description": "Show the configuration and database paths that Syncthing uses.",
+    "command": "syncthing -paths",
+    "keywords": [
+      "syncthing",
+      "-paths",
+      "show",
+      "configuration",
+      "database",
+      "paths"
+    ]
+  },
+  {
+    "title": "syncthing",
+    "description": "Disable the monitor process of Syncthing.",
+    "command": "syncthing -no-restart",
+    "keywords": [
+      "syncthing",
+      "-no-restart",
+      "disable",
+      "monitor",
+      "process",
+      "restart"
+    ]
+  },
+  {
+    "title": "ffuf",
+    "description": "Discover directories recursively, with a time limit for each job.",
+    "command": "ffuf -w {{wordlist}} -u {{url}}/FUZZ -maxtime-job 60 -recursion -recursion-depth 2",
+    "keywords": [
+      "ffuf",
+      "-w",
+      "-u",
+      "-maxtime-job",
+      "-recursion",
+      "-recursion-depth",
+      "discover",
+      "directories",
+      "recursive",
+      "fuzz"
+    ]
+  },
+  {
+    "title": "amass",
+    "description": "List the enumerations that an Amass database stores.",
+    "command": "amass db -dir {{database}} -list",
+    "keywords": [
+      "amass",
+      "db",
+      "-dir",
+      "-list",
+      "list",
+      "enumerations",
+      "database"
+    ]
+  },
+  {
+    "title": "amass",
+    "description": "Generate from Amass data a graph in D3.js.",
+    "command": "amass viz -d3 -dir {{database}}",
+    "keywords": [
+      "amass",
+      "viz",
+      "-d3",
+      "-dir",
+      "generate",
+      "d3",
+      "graph",
+      "data"
+    ]
+  },
+  {
+    "title": "amass",
+    "description": "Generate a DOT file for Graphviz from Amass data.",
+    "command": "amass viz -dot -dir {{database}}",
+    "keywords": [
+      "amass",
+      "viz",
+      "-dot",
+      "-dir",
+      "generate",
+      "graphviz",
+      "dot",
+      "file",
+      "data"
+    ]
+  },
+  {
+    "title": "amass",
+    "description": "Generate a GEXF graph using Amass data.",
+    "command": "amass viz -gexf -dir {{database}}",
+    "keywords": [
+      "amass",
+      "viz",
+      "-gexf",
+      "-dir",
+      "generate",
+      "gexf",
+      "graph",
+      "data"
+    ]
+  },
+  {
+    "title": "asciinema",
+    "description": "Record a terminal session, then prompt to upload it or save it.",
+    "command": "asciinema rec",
+    "keywords": [
+      "asciinema",
+      "rec",
+      "record",
+      "terminal",
+      "session",
+      "upload",
+      "save"
+    ]
+  },
+  {
+    "title": "musescore",
+    "description": "Start MuseScore using a specific audio driver.",
+    "command": "musescore --audio-driver {{driver}}",
+    "keywords": [
+      "musescore",
+      "--audio-driver",
+      "start",
+      "audio",
+      "driver",
+      "music"
+    ]
+  },
+  {
+    "title": "timew",
+    "description": "Show the stopwatches that Timewarrior is running.",
+    "command": "timew",
+    "keywords": [
+      "timew",
+      "show",
+      "running",
+      "stopwatches",
+      "timewarrior",
+      "track",
+      "time"
+    ]
+  },
+  {
+    "title": "timew",
+    "description": "Stop the stopwatch that carries a given tag.",
+    "command": "timew stop {{tag}}",
+    "keywords": [
+      "timew",
+      "stop",
+      "stopwatch",
+      "tag",
+      "timewarrior",
+      "track",
+      "time"
+    ]
+  },
+  {
+    "title": "hledger",
+    "description": "From a journal pipeline, compute the cash that was spent on food.",
+    "command": "hledger print assets:cash | hledger -f- -I balance expenses:food --depth 2",
+    "keywords": [
+      "hledger",
+      "print",
+      "-f-",
+      "-I",
+      "balance",
+      "--depth",
+      "compute",
+      "cash",
+      "spent",
+      "food",
+      "journal",
+      "pipeline"
+    ]
+  },
+  {
+    "title": "genid",
+    "description": "Generate a UUID of version 4.",
+    "command": "genid uuid",
+    "keywords": [
+      "genid",
+      "uuid",
+      "generate",
+      "uuidv4"
+    ]
+  },
+  {
+    "title": "genid",
+    "description": "Generate a UUIDv5 using a namespace and a name.",
+    "command": "genid uuidv5 {{namespace}} {{name}}",
+    "keywords": [
+      "genid",
+      "uuidv5",
+      "generate",
+      "namespace",
+      "name",
+      "uuid"
+    ]
+  },
+  {
+    "title": "genid",
+    "description": "Generate a Discord snowflake with no trailing newline.",
+    "command": "genid --script snowflake",
+    "keywords": [
+      "genid",
+      "--script",
+      "snowflake",
+      "generate",
+      "discord",
+      "newline"
+    ]
+  },
+  {
+    "title": "genid",
+    "description": "Generate a Generic Anonymous ID out of a real ID.",
+    "command": "genid gaid {{real_id}}",
+    "keywords": [
+      "genid",
+      "gaid",
+      "generate",
+      "generic",
+      "anonymous",
+      "id",
+      "real"
+    ]
+  },
+  {
+    "title": "rc",
+    "description": "Listen on a port using TCP.",
+    "command": "rc -lp {{port}}",
+    "keywords": [
+      "rc",
+      "-lp",
+      "listen",
+      "tcp",
+      "port",
+      "server"
+    ]
+  },
+  {
+    "title": "rc",
+    "description": "Against a host, start a reverse shell.",
+    "command": "rc {{host}} {{port}} -r {{shell}}",
+    "keywords": [
+      "rc",
+      "-r",
+      "start",
+      "reverse",
+      "shell",
+      "host",
+      "port"
+    ]
+  },
+  {
+    "title": "protonvpn-cli",
+    "description": "Connect to the fastest server that ProtonVPN offers.",
+    "command": "protonvpn-cli connect --fastest",
+    "keywords": [
+      "protonvpn-cli",
+      "connect",
+      "--fastest",
+      "fastest",
+      "vpn",
+      "server"
+    ]
+  },
+  {
+    "title": "protonvpn-cli",
+    "description": "Over a chosen protocol, connect to a random ProtonVPN server.",
+    "command": "protonvpn-cli connect --random --protocol {{udp|tcp}}",
+    "keywords": [
+      "protonvpn-cli",
+      "connect",
+      "--random",
+      "--protocol",
+      "random",
+      "vpn",
+      "protocol",
+      "udp",
+      "tcp",
+      "over"
+    ]
+  },
+  {
+    "title": "protonvpn-cli",
+    "description": "Block malware by way of ProtonVPN NetShield.",
+    "command": "protonvpn-cli netshield --malware",
+    "keywords": [
+      "protonvpn-cli",
+      "netshield",
+      "--malware",
+      "block",
+      "malware",
+      "vpn"
+    ]
+  },
+  {
+    "title": "protonvpn-cli",
+    "description": "Enable the kill switch of ProtonVPN.",
+    "command": "protonvpn-cli killswitch --on",
+    "keywords": [
+      "protonvpn-cli",
+      "killswitch",
+      "--on",
+      "enable",
+      "kill",
+      "switch",
+      "vpn"
+    ]
+  },
+  {
+    "title": "spatial",
+    "description": "Build workers for a SpatialOS project.",
+    "command": "spatial worker build",
+    "keywords": [
+      "spatial",
+      "worker",
+      "build",
+      "spatialos",
+      "project"
+    ]
+  },
+  {
+    "title": "spatial",
+    "description": "Start a SpatialOS deployment locally, from a launch configuration.",
+    "command": "spatial local launch {{config}} --snapshot={{snapshot}}",
+    "keywords": [
+      "spatial",
+      "local",
+      "launch",
+      "--snapshot",
+      "start",
+      "spatialos",
+      "deployment",
+      "config"
+    ]
+  },
+  {
+    "title": "spatial",
+    "description": "Upload a SpatialOS assembly so it can be deployed to the cloud.",
+    "command": "spatial cloud upload {{assembly}}",
+    "keywords": [
+      "spatial",
+      "cloud",
+      "upload",
+      "spatialos",
+      "assembly",
+      "deployment"
+    ]
+  },
+  {
+    "title": "ohdear-cli",
+    "description": "Add one site to Oh Dear.",
+    "command": "ohdear-cli sites:add {{url}}",
+    "keywords": [
+      "ohdear-cli",
+      "sites:add",
+      "add",
+      "site",
+      "oh",
+      "dear",
+      "url"
+    ]
+  },
+  {
+    "title": "ohdear-cli",
+    "description": "List the sites in Oh Dear and their current status.",
+    "command": "ohdear-cli sites:list",
+    "keywords": [
+      "ohdear-cli",
+      "sites:list",
+      "list",
+      "sites",
+      "status",
+      "oh",
+      "dear"
+    ]
+  },
+  {
+    "title": "ohdear-cli",
+    "description": "Show the details for a single Oh Dear site.",
+    "command": "ohdear-cli sites:show {{id}}",
+    "keywords": [
+      "ohdear-cli",
+      "sites:show",
+      "show",
+      "details",
+      "site",
+      "oh",
+      "dear"
+    ]
+  },
+  {
+    "title": "forkrun",
+    "description": "Run a command in parallel for every line that arrives on stdin.",
+    "command": "forkrun {{command}}",
+    "keywords": [
+      "forkrun",
+      "run",
+      "command",
+      "parallel",
+      "line",
+      "stdin"
+    ]
+  },
+  {
+    "title": "forkrun",
+    "description": "Run a command in parallel for all NULL-separated stdin records.",
+    "command": "forkrun -z {{command}}",
+    "keywords": [
+      "forkrun",
+      "-z",
+      "run",
+      "command",
+      "parallel",
+      "null",
+      "separated",
+      "stdin",
+      "record",
+      "each"
+    ]
   }
 ]

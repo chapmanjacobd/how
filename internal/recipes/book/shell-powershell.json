@@ -3,1344 +3,2975 @@
     "title": "Get-ChildItem",
     "description": "List files in a directory with PowerShell",
     "command": "Get-ChildItem {{path}}",
-    "keywords": ["list", "files", "directory", "folder", "contents", "powershell"]
+    "keywords": [
+      "list",
+      "files",
+      "directory",
+      "folder",
+      "contents",
+      "powershell"
+    ]
   },
   {
     "title": "Get-ChildItem",
     "description": "List files recursively with PowerShell",
     "command": "Get-ChildItem {{path}} -Recurse",
-    "keywords": ["list", "files", "recursive", "directory", "folder", "powershell"]
+    "keywords": [
+      "list",
+      "files",
+      "recursive",
+      "directory",
+      "folder",
+      "powershell"
+    ]
   },
   {
     "title": "Get-ChildItem",
     "description": "Find files by name with PowerShell",
     "command": "Get-ChildItem {{path}} -Recurse -Filter '{{pattern}}'",
-    "keywords": ["find", "search", "files", "name", "glob", "filter", "powershell"]
+    "keywords": [
+      "find",
+      "search",
+      "files",
+      "name",
+      "glob",
+      "filter",
+      "powershell"
+    ]
   },
   {
     "title": "Get-ChildItem",
     "description": "Find files larger than a size with PowerShell",
     "command": "Get-ChildItem {{path}} -Recurse -File | Where-Object { $_.Length -gt {{bytes}} }",
-    "keywords": ["find", "large", "bigger", "files", "size", "bytes", "powershell"]
+    "keywords": [
+      "find",
+      "large",
+      "bigger",
+      "files",
+      "size",
+      "bytes",
+      "powershell"
+    ]
   },
   {
     "title": "Get-ChildItem",
     "description": "Find files modified in the last N days with PowerShell",
     "command": "Get-ChildItem {{path}} -Recurse -File | Where-Object { $_.LastWriteTime -gt (Get-Date).AddDays(-{{days}}) }",
-    "keywords": ["find", "modified", "changed", "recent", "files", "days", "powershell"]
+    "keywords": [
+      "find",
+      "modified",
+      "changed",
+      "recent",
+      "files",
+      "days",
+      "powershell"
+    ]
   },
   {
     "title": "Get-ChildItem",
     "description": "List the largest files in a directory with PowerShell",
     "command": "Get-ChildItem {{path}} -Recurse -File | Sort-Object Length -Descending | Select-Object -First 20 FullName, Length",
-    "keywords": ["largest", "biggest", "files", "size", "directory", "powershell"]
+    "keywords": [
+      "largest",
+      "biggest",
+      "files",
+      "size",
+      "directory",
+      "powershell"
+    ]
   },
   {
     "title": "Remove-Item",
     "description": "Delete a file with PowerShell",
     "command": "Remove-Item {{path}}",
-    "keywords": ["remove", "delete", "file", "powershell"]
+    "keywords": [
+      "remove",
+      "delete",
+      "file",
+      "powershell"
+    ]
   },
   {
     "title": "Remove-Item",
     "description": "Delete a directory and its contents with PowerShell",
     "command": "Remove-Item -Recurse -Force {{path}}",
-    "keywords": ["remove", "delete", "directory", "folder", "recursive", "contents", "powershell"]
+    "keywords": [
+      "remove",
+      "delete",
+      "directory",
+      "folder",
+      "recursive",
+      "contents",
+      "powershell"
+    ]
   },
   {
     "title": "Copy-Item",
     "description": "Copy a file or directory recursively with PowerShell",
     "command": "Copy-Item -Recurse {{path}} {{destination}}",
-    "keywords": ["copy", "duplicate", "recursive", "folder", "powershell"]
+    "keywords": [
+      "copy",
+      "duplicate",
+      "recursive",
+      "folder",
+      "powershell"
+    ]
   },
   {
     "title": "Move-Item",
     "description": "Move or rename a file or directory with PowerShell",
     "command": "Move-Item {{path}} {{destination}}",
-    "keywords": ["move", "rename", "file", "folder", "powershell"]
+    "keywords": [
+      "move",
+      "rename",
+      "file",
+      "folder",
+      "powershell"
+    ]
   },
   {
     "title": "New-Item",
     "description": "Create a directory and its parents with PowerShell",
     "command": "New-Item -ItemType Directory -Force {{path}}",
-    "keywords": ["create", "make", "folder", "directory", "powershell"]
+    "keywords": [
+      "create",
+      "make",
+      "folder",
+      "directory",
+      "powershell"
+    ]
   },
   {
     "title": "Invoke-WebRequest",
     "description": "Download a file with PowerShell",
     "command": "Invoke-WebRequest -Uri {{url}} -OutFile {{destination}}",
-    "keywords": ["download", "fetch", "save", "file", "url", "http", "powershell"]
+    "keywords": [
+      "download",
+      "fetch",
+      "save",
+      "file",
+      "url",
+      "http",
+      "powershell"
+    ]
   },
   {
     "title": "Get-ChildItem",
     "description": "Show an environment variable with PowerShell",
     "command": "Get-ChildItem Env:{{name}}",
-    "keywords": ["show", "environment", "variable", "env", "value", "powershell"]
+    "keywords": [
+      "show",
+      "environment",
+      "variable",
+      "env",
+      "value",
+      "powershell"
+    ]
   },
   {
     "title": "Set-Item",
     "description": "Set an environment variable for this session with PowerShell",
     "command": "$env:{{name}} = '{{pattern}}'",
-    "keywords": ["set", "environment", "variable", "export", "session", "powershell"]
+    "keywords": [
+      "set",
+      "environment",
+      "variable",
+      "export",
+      "session",
+      "powershell"
+    ]
   },
   {
     "title": "Set-Item",
     "description": "Add a directory to the PATH for this session with PowerShell",
     "command": "$env:Path = \"{{path}};$env:Path\"",
-    "keywords": ["add", "path", "directory", "environment", "session", "powershell"]
+    "keywords": [
+      "add",
+      "path",
+      "directory",
+      "environment",
+      "session",
+      "powershell"
+    ]
   },
   {
     "title": "Get-Process",
     "description": "List running processes sorted by CPU usage with PowerShell",
     "command": "Get-Process | Sort-Object CPU -Descending | Select-Object -First 20",
-    "keywords": ["list", "show", "processes", "running", "cpu", "usage", "top", "powershell"]
+    "keywords": [
+      "list",
+      "show",
+      "processes",
+      "running",
+      "cpu",
+      "usage",
+      "top",
+      "powershell"
+    ]
   },
   {
     "title": "Get-Process",
     "description": "Find a process by name with PowerShell",
     "command": "Get-Process -Name {{pattern}}",
-    "keywords": ["find", "process", "pid", "name", "running", "powershell"]
+    "keywords": [
+      "find",
+      "process",
+      "pid",
+      "name",
+      "running",
+      "powershell"
+    ]
   },
   {
     "title": "Stop-Process",
     "description": "Kill a process by name with PowerShell",
     "command": "Stop-Process -Name {{pattern}}",
-    "keywords": ["kill", "stop", "process", "name", "powershell"]
+    "keywords": [
+      "kill",
+      "stop",
+      "process",
+      "name",
+      "powershell"
+    ]
   },
   {
     "title": "Get-NetTCPConnection",
     "description": "List open ports and listening sockets with PowerShell",
     "command": "Get-NetTCPConnection -State Listen | Sort-Object LocalPort",
-    "keywords": ["list", "open", "ports", "listening", "sockets", "network", "powershell"]
+    "keywords": [
+      "list",
+      "open",
+      "ports",
+      "listening",
+      "sockets",
+      "network",
+      "powershell"
+    ]
   },
   {
     "title": "Get-NetTCPConnection",
     "description": "Find which process is listening on a port with PowerShell",
     "command": "Get-NetTCPConnection -LocalPort {{port}} -State Listen | Select-Object -ExpandProperty OwningProcess | ForEach-Object { Get-Process -Id $_ }",
-    "keywords": ["find", "which", "process", "listening", "open", "port", "powershell"]
+    "keywords": [
+      "find",
+      "which",
+      "process",
+      "listening",
+      "open",
+      "port",
+      "powershell"
+    ]
   },
   {
     "title": "Get-NetIPAddress",
     "description": "Show IP addresses with PowerShell",
     "command": "Get-NetIPAddress -AddressFamily IPv4 | Select-Object IPAddress, InterfaceAlias",
-    "keywords": ["show", "ip", "addresses", "network", "interface", "powershell"]
+    "keywords": [
+      "show",
+      "ip",
+      "addresses",
+      "network",
+      "interface",
+      "powershell"
+    ]
   },
   {
     "title": "Test-NetConnection",
     "description": "Test a TCP connection to a host and port with PowerShell",
     "command": "Test-NetConnection {{host}} -Port {{port}}",
-    "keywords": ["test", "check", "connection", "host", "port", "network", "powershell"]
+    "keywords": [
+      "test",
+      "check",
+      "connection",
+      "host",
+      "port",
+      "network",
+      "powershell"
+    ]
   },
   {
     "title": "Resolve-DnsName",
     "description": "Resolve a hostname with PowerShell",
     "command": "Resolve-DnsName {{host}}",
-    "keywords": ["resolve", "lookup", "dns", "hostname", "host", "powershell"]
+    "keywords": [
+      "resolve",
+      "lookup",
+      "dns",
+      "hostname",
+      "host",
+      "powershell"
+    ]
   },
   {
     "title": "Get-Service",
     "description": "Show the status of a service with PowerShell",
     "command": "Get-Service {{name}}",
-    "keywords": ["status", "service", "running", "windows", "powershell"]
+    "keywords": [
+      "status",
+      "service",
+      "running",
+      "windows",
+      "powershell"
+    ]
   },
   {
     "title": "Get-Service",
     "description": "List running services with PowerShell",
     "command": "Get-Service | Where-Object Status -eq Running",
-    "keywords": ["list", "running", "services", "windows", "powershell"]
+    "keywords": [
+      "list",
+      "running",
+      "services",
+      "windows",
+      "powershell"
+    ]
   },
   {
     "title": "Restart-Service",
     "description": "Restart a service with PowerShell",
     "command": "Restart-Service {{name}}",
-    "keywords": ["restart", "service", "windows", "powershell"]
+    "keywords": [
+      "restart",
+      "service",
+      "windows",
+      "powershell"
+    ]
   },
   {
     "title": "Select-String",
     "description": "Search files for a pattern with PowerShell",
     "command": "Get-ChildItem {{path}} -Recurse -File | Select-String -Pattern '{{pattern}}'",
-    "keywords": ["search", "grep", "find", "text", "pattern", "files", "powershell"]
+    "keywords": [
+      "search",
+      "grep",
+      "find",
+      "text",
+      "pattern",
+      "files",
+      "powershell"
+    ]
   },
   {
     "title": "Get-FileHash",
     "description": "Calculate a file SHA-256 checksum with PowerShell",
     "command": "Get-FileHash {{path}} -Algorithm SHA256",
-    "keywords": ["sha256", "checksum", "hash", "file", "verify", "powershell"]
+    "keywords": [
+      "sha256",
+      "checksum",
+      "hash",
+      "file",
+      "verify",
+      "powershell"
+    ]
   },
   {
     "title": "Expand-Archive",
     "description": "Extract a zip archive with PowerShell",
     "command": "Expand-Archive -Path {{path}} -DestinationPath {{destination}}",
-    "keywords": ["extract", "unzip", "archive", "zip", "powershell"]
+    "keywords": [
+      "extract",
+      "unzip",
+      "archive",
+      "zip",
+      "powershell"
+    ]
   },
   {
     "title": "Compress-Archive",
     "description": "Create a zip archive with PowerShell",
     "command": "Compress-Archive -Path {{path}} -DestinationPath {{destination}}",
-    "keywords": ["compress", "archive", "zip", "create", "powershell"]
+    "keywords": [
+      "compress",
+      "archive",
+      "zip",
+      "create",
+      "powershell"
+    ]
   },
   {
     "title": "Get-Content",
     "description": "Show the first lines of a file with PowerShell",
     "command": "Get-Content {{path}} -TotalCount 20",
-    "keywords": ["show", "first", "lines", "head", "file", "powershell"]
+    "keywords": [
+      "show",
+      "first",
+      "lines",
+      "head",
+      "file",
+      "powershell"
+    ]
   },
   {
     "title": "Get-Content",
     "description": "Show the last lines of a file with PowerShell",
     "command": "Get-Content {{path}} -Tail 20",
-    "keywords": ["show", "last", "lines", "tail", "file", "powershell"]
+    "keywords": [
+      "show",
+      "last",
+      "lines",
+      "tail",
+      "file",
+      "powershell"
+    ]
   },
   {
     "title": "Get-Item",
     "description": "Show file size and modification time with PowerShell",
     "command": "Get-Item {{path}} | Select-Object FullName, Length, LastWriteTime",
-    "keywords": ["show", "file", "size", "modified", "timestamp", "powershell"]
+    "keywords": [
+      "show",
+      "file",
+      "size",
+      "modified",
+      "timestamp",
+      "powershell"
+    ]
   },
   {
     "title": "Get-Volume",
     "description": "Show free disk space with PowerShell",
     "command": "Get-Volume | Where-Object DriveLetter | Select-Object DriveLetter, FileSystemLabel, SizeRemaining, Size",
-    "keywords": ["disk", "free", "space", "volume", "usage", "powershell"]
+    "keywords": [
+      "disk",
+      "free",
+      "space",
+      "volume",
+      "usage",
+      "powershell"
+    ]
   },
   {
     "title": "Get-CimInstance",
     "description": "Show system information with PowerShell",
     "command": "Get-CimInstance Win32_OperatingSystem | Select-Object Caption, Version, LastBootUpTime",
-    "keywords": ["show", "system", "kernel", "version", "info", "windows", "powershell"]
+    "keywords": [
+      "show",
+      "system",
+      "kernel",
+      "version",
+      "info",
+      "windows",
+      "powershell"
+    ]
   },
   {
     "title": "Get-Command",
     "description": "Show where a command is located with PowerShell",
     "command": "Get-Command {{name}}",
-    "keywords": ["show", "where", "command", "location", "path", "powershell"]
+    "keywords": [
+      "show",
+      "where",
+      "command",
+      "location",
+      "path",
+      "powershell"
+    ]
   },
   {
     "title": "Get-History",
     "description": "Show PowerShell command history",
     "command": "Get-History",
-    "keywords": ["show", "search", "history", "commands", "powershell"]
+    "keywords": [
+      "show",
+      "search",
+      "history",
+      "commands",
+      "powershell"
+    ]
   },
   {
     "title": "Get-ScheduledTask",
     "description": "List scheduled tasks with PowerShell",
     "command": "Get-ScheduledTask",
-    "keywords": ["list", "scheduled", "tasks", "cron", "jobs", "windows", "powershell"]
+    "keywords": [
+      "list",
+      "scheduled",
+      "tasks",
+      "cron",
+      "jobs",
+      "windows",
+      "powershell"
+    ]
   },
   {
     "title": "Clear-Host",
     "description": "Clear the PowerShell screen",
     "command": "Clear-Host",
-    "keywords": ["clear", "screen", "terminal", "console", "powershell"]
+    "keywords": [
+      "clear",
+      "screen",
+      "terminal",
+      "console",
+      "powershell"
+    ]
   },
   {
     "title": "Get-Content",
     "description": "Read a file as a single string with PowerShell",
     "command": "Get-Content {{path}} -Raw",
-    "keywords": ["read", "file", "single", "string", "raw", "powershell"]
+    "keywords": [
+      "read",
+      "file",
+      "single",
+      "string",
+      "raw",
+      "powershell"
+    ]
   },
   {
     "title": "Get-Content",
     "description": "Replace text in a file with PowerShell",
     "command": "(Get-Content {{path}} -Raw) -replace '{{old}}', '{{new}}' | Set-Content {{path}}",
-    "keywords": ["replace", "text", "file", "string", "substitute", "powershell"]
+    "keywords": [
+      "replace",
+      "text",
+      "file",
+      "string",
+      "substitute",
+      "powershell"
+    ]
   },
   {
     "title": "Get-ChildItem",
     "description": "Replace text in all files recursively with PowerShell",
     "command": "Get-ChildItem {{path}} -Recurse -File | ForEach-Object { (Get-Content $_.FullName -Raw) -replace '{{old}}', '{{new}}' | Set-Content $_.FullName }",
-    "keywords": ["replace", "text", "all", "files", "recursive", "string", "powershell"]
+    "keywords": [
+      "replace",
+      "text",
+      "all",
+      "files",
+      "recursive",
+      "string",
+      "powershell"
+    ]
   },
   {
     "title": "Get-Content",
     "description": "Remove blank lines from a file with PowerShell",
     "command": "(Get-Content {{path}}) | Where-Object { $_.Trim() } | Set-Content {{path}}",
-    "keywords": ["remove", "blank", "empty", "lines", "file", "powershell"]
+    "keywords": [
+      "remove",
+      "blank",
+      "empty",
+      "lines",
+      "file",
+      "powershell"
+    ]
   },
   {
     "title": "Get-Content",
     "description": "Remove duplicate lines from a file with PowerShell",
     "command": "(Get-Content {{path}}) | Sort-Object -Unique | Set-Content {{path}}",
-    "keywords": ["remove", "duplicate", "lines", "unique", "file", "powershell"]
+    "keywords": [
+      "remove",
+      "duplicate",
+      "lines",
+      "unique",
+      "file",
+      "powershell"
+    ]
   },
   {
     "title": "Get-Content",
     "description": "Sort the lines of a file with PowerShell",
     "command": "(Get-Content {{path}}) | Sort-Object | Set-Content {{path}}",
-    "keywords": ["sort", "lines", "file", "alphabetical", "powershell"]
+    "keywords": [
+      "sort",
+      "lines",
+      "file",
+      "alphabetical",
+      "powershell"
+    ]
   },
   {
     "title": "Get-Content",
     "description": "Shuffle the lines of a file with PowerShell",
     "command": "(Get-Content {{path}}) | Sort-Object { Get-Random } | Set-Content {{path}}",
-    "keywords": ["shuffle", "randomize", "lines", "file", "powershell"]
+    "keywords": [
+      "shuffle",
+      "randomize",
+      "lines",
+      "file",
+      "powershell"
+    ]
   },
   {
     "title": "Get-Content",
     "description": "Remove trailing whitespace from a file with PowerShell",
     "command": "(Get-Content {{path}}) -replace '\\s+$', '' | Set-Content {{path}}",
-    "keywords": ["remove", "trailing", "whitespace", "spaces", "file", "powershell"]
+    "keywords": [
+      "remove",
+      "trailing",
+      "whitespace",
+      "spaces",
+      "file",
+      "powershell"
+    ]
   },
   {
     "title": "Get-Content",
     "description": "Follow a log file with PowerShell",
     "command": "Get-Content {{path}} -Tail 20 -Wait",
-    "keywords": ["follow", "tail", "log", "file", "watch", "live", "powershell"]
+    "keywords": [
+      "follow",
+      "tail",
+      "log",
+      "file",
+      "watch",
+      "live",
+      "powershell"
+    ]
   },
   {
     "title": "Get-Content",
     "description": "Watch a log file for a pattern with PowerShell",
     "command": "Get-Content {{path}} -Tail 0 -Wait | Select-String '{{pattern}}'",
-    "keywords": ["watch", "follow", "log", "file", "filter", "pattern", "live", "powershell"]
+    "keywords": [
+      "watch",
+      "follow",
+      "log",
+      "file",
+      "filter",
+      "pattern",
+      "live",
+      "powershell"
+    ]
   },
   {
     "title": "Set-Content",
     "description": "Write text to a file without a trailing newline with PowerShell",
     "command": "Set-Content {{path}} -Value '{{pattern}}' -NoNewline",
-    "keywords": ["write", "save", "text", "file", "newline", "powershell"]
+    "keywords": [
+      "write",
+      "save",
+      "text",
+      "file",
+      "newline",
+      "powershell"
+    ]
   },
   {
     "title": "Add-Content",
     "description": "Append text to a file with PowerShell",
     "command": "Add-Content {{path}} '{{pattern}}'",
-    "keywords": ["append", "add", "text", "file", "write", "powershell"]
+    "keywords": [
+      "append",
+      "add",
+      "text",
+      "file",
+      "write",
+      "powershell"
+    ]
   },
   {
     "title": "Select-String",
     "description": "Find files that contain a pattern with PowerShell",
     "command": "Get-ChildItem {{path}} -Recurse -File | Select-String -Pattern '{{pattern}}' -List",
-    "keywords": ["find", "files", "contain", "match", "text", "pattern", "powershell"]
+    "keywords": [
+      "find",
+      "files",
+      "contain",
+      "match",
+      "text",
+      "pattern",
+      "powershell"
+    ]
   },
   {
     "title": "Select-String",
     "description": "Count matches for a pattern in a file with PowerShell",
     "command": "(Select-String -Path {{path}} -Pattern '{{pattern}}' -AllMatches).Matches.Count",
-    "keywords": ["count", "matches", "pattern", "text", "file", "powershell"]
+    "keywords": [
+      "count",
+      "matches",
+      "pattern",
+      "text",
+      "file",
+      "powershell"
+    ]
   },
   {
     "title": "Get-ChildItem",
     "description": "Find files by extension with PowerShell",
     "command": "Get-ChildItem {{path}} -Recurse -File -Filter '*.{{ext}}'",
-    "keywords": ["find", "files", "extension", "type", "glob", "powershell"]
+    "keywords": [
+      "find",
+      "files",
+      "extension",
+      "type",
+      "glob",
+      "powershell"
+    ]
   },
   {
     "title": "Get-ChildItem",
     "description": "Search files up to a depth with PowerShell",
     "command": "Get-ChildItem {{path}} -Recurse -Depth {{count}} -File",
-    "keywords": ["search", "find", "files", "depth", "levels", "recursive", "powershell"]
+    "keywords": [
+      "search",
+      "find",
+      "files",
+      "depth",
+      "levels",
+      "recursive",
+      "powershell"
+    ]
   },
   {
     "title": "Get-ChildItem",
     "description": "Find empty files with PowerShell",
     "command": "Get-ChildItem {{path}} -Recurse -File | Where-Object Length -eq 0",
-    "keywords": ["find", "empty", "zero", "files", "size", "powershell"]
+    "keywords": [
+      "find",
+      "empty",
+      "zero",
+      "files",
+      "size",
+      "powershell"
+    ]
   },
   {
     "title": "Get-ChildItem",
     "description": "Find empty directories with PowerShell",
     "command": "Get-ChildItem {{path}} -Recurse -Directory | Where-Object { -not (Get-ChildItem $_.FullName -Force) }",
-    "keywords": ["find", "empty", "directories", "folders", "powershell"]
+    "keywords": [
+      "find",
+      "empty",
+      "directories",
+      "folders",
+      "powershell"
+    ]
   },
   {
     "title": "Get-ChildItem",
     "description": "Delete files older than N days with PowerShell",
     "command": "Get-ChildItem {{path}} -Recurse -File | Where-Object { $_.LastWriteTime -lt (Get-Date).AddDays(-{{days}}) } | Remove-Item",
-    "keywords": ["delete", "remove", "old", "files", "days", "cleanup", "powershell"]
+    "keywords": [
+      "delete",
+      "remove",
+      "old",
+      "files",
+      "days",
+      "cleanup",
+      "powershell"
+    ]
   },
   {
     "title": "Get-ChildItem",
     "description": "Find files modified today with PowerShell",
     "command": "Get-ChildItem {{path}} -Recurse -File | Where-Object { $_.LastWriteTime -ge (Get-Date).Date }",
-    "keywords": ["find", "modified", "changed", "today", "recent", "files", "powershell"]
+    "keywords": [
+      "find",
+      "modified",
+      "changed",
+      "today",
+      "recent",
+      "files",
+      "powershell"
+    ]
   },
   {
     "title": "Get-ChildItem",
     "description": "Show the most recently modified files with PowerShell",
     "command": "Get-ChildItem {{path}} -Recurse -File | Sort-Object LastWriteTime -Descending | Select-Object -First 20 FullName, LastWriteTime",
-    "keywords": ["recent", "latest", "modified", "files", "newest", "powershell"]
+    "keywords": [
+      "recent",
+      "latest",
+      "modified",
+      "files",
+      "newest",
+      "powershell"
+    ]
   },
   {
     "title": "Measure-Object",
     "description": "Count files recursively with PowerShell",
     "command": "(Get-ChildItem {{path}} -Recurse -File | Measure-Object).Count",
-    "keywords": ["count", "files", "recursive", "directory", "number", "powershell"]
+    "keywords": [
+      "count",
+      "files",
+      "recursive",
+      "directory",
+      "number",
+      "powershell"
+    ]
   },
   {
     "title": "Measure-Object",
     "description": "Show the total size of a directory with PowerShell",
     "command": "(Get-ChildItem {{path}} -Recurse -File | Measure-Object Length -Sum).Sum",
-    "keywords": ["total", "size", "directory", "folder", "bytes", "usage", "powershell"]
+    "keywords": [
+      "total",
+      "size",
+      "directory",
+      "folder",
+      "bytes",
+      "usage",
+      "powershell"
+    ]
   },
   {
     "title": "Get-ChildItem",
     "description": "Show disk usage by subdirectory with PowerShell",
     "command": "Get-ChildItem {{path}} -Directory | ForEach-Object { [PSCustomObject]@{ Name = $_.Name; Size = (Get-ChildItem $_.FullName -Recurse -File | Measure-Object Length -Sum).Sum } } | Sort-Object Size -Descending",
-    "keywords": ["disk", "usage", "size", "subdirectory", "folder", "largest", "powershell"]
+    "keywords": [
+      "disk",
+      "usage",
+      "size",
+      "subdirectory",
+      "folder",
+      "largest",
+      "powershell"
+    ]
   },
   {
     "title": "Group-Object",
     "description": "Count files by extension with PowerShell",
     "command": "Get-ChildItem {{path}} -Recurse -File | Group-Object Extension | Sort-Object Count -Descending",
-    "keywords": ["count", "files", "extension", "group", "type", "powershell"]
+    "keywords": [
+      "count",
+      "files",
+      "extension",
+      "group",
+      "type",
+      "powershell"
+    ]
   },
   {
     "title": "Get-FileHash",
     "description": "Find duplicate files with PowerShell",
     "command": "Get-ChildItem {{path}} -Recurse -File | Get-FileHash | Group-Object Hash | Where-Object Count -gt 1",
-    "keywords": ["find", "duplicate", "files", "hash", "same", "powershell"]
+    "keywords": [
+      "find",
+      "duplicate",
+      "files",
+      "hash",
+      "same",
+      "powershell"
+    ]
   },
   {
     "title": "Get-FileHash",
     "description": "Create a SHA-256 checksum manifest with PowerShell",
     "command": "Get-ChildItem {{path}} -Recurse -File | Get-FileHash -Algorithm SHA256 | Export-Csv {{destination}} -NoTypeInformation",
-    "keywords": ["sha256", "checksum", "hash", "manifest", "files", "csv", "powershell"]
+    "keywords": [
+      "sha256",
+      "checksum",
+      "hash",
+      "manifest",
+      "files",
+      "csv",
+      "powershell"
+    ]
   },
   {
     "title": "Compare-Object",
     "description": "Compare two text files with PowerShell",
     "command": "Compare-Object (Get-Content {{path}}) (Get-Content {{path2}})",
-    "keywords": ["compare", "diff", "two", "text", "files", "powershell"]
+    "keywords": [
+      "compare",
+      "diff",
+      "two",
+      "text",
+      "files",
+      "powershell"
+    ]
   },
   {
     "title": "Test-Path",
     "description": "Check if a file or directory exists with PowerShell",
     "command": "Test-Path {{path}}",
-    "keywords": ["check", "test", "exists", "file", "directory", "path", "powershell"]
+    "keywords": [
+      "check",
+      "test",
+      "exists",
+      "file",
+      "directory",
+      "path",
+      "powershell"
+    ]
   },
   {
     "title": "Split-Path",
     "description": "Show the file name from a path with PowerShell",
     "command": "Split-Path {{path}} -Leaf",
-    "keywords": ["show", "file", "name", "basename", "path", "powershell"]
+    "keywords": [
+      "show",
+      "file",
+      "name",
+      "basename",
+      "path",
+      "powershell"
+    ]
   },
   {
     "title": "Split-Path",
     "description": "Show the parent directory of a path with PowerShell",
     "command": "Split-Path {{path}} -Parent",
-    "keywords": ["show", "parent", "directory", "dirname", "path", "powershell"]
+    "keywords": [
+      "show",
+      "parent",
+      "directory",
+      "dirname",
+      "path",
+      "powershell"
+    ]
   },
   {
     "title": "New-TemporaryFile",
     "description": "Create a temporary file with PowerShell",
     "command": "New-TemporaryFile",
-    "keywords": ["create", "make", "temporary", "temp", "file", "powershell"]
+    "keywords": [
+      "create",
+      "make",
+      "temporary",
+      "temp",
+      "file",
+      "powershell"
+    ]
   },
   {
     "title": "Get-Item",
     "description": "Show a symbolic link target with PowerShell",
     "command": "Get-Item {{path}} | Select-Object LinkType, Target",
-    "keywords": ["show", "symbolic", "link", "symlink", "target", "junction", "powershell"]
+    "keywords": [
+      "show",
+      "symbolic",
+      "link",
+      "symlink",
+      "target",
+      "junction",
+      "powershell"
+    ]
   },
   {
     "title": "Get-ChildItem",
     "description": "Find broken symbolic links with PowerShell",
     "command": "Get-ChildItem {{path}} -Recurse | Where-Object { ($_.LinkType -in 'SymbolicLink', 'Junction') -and -not (Test-Path $_.Target) }",
-    "keywords": ["find", "broken", "symbolic", "links", "symlinks", "powershell"]
+    "keywords": [
+      "find",
+      "broken",
+      "symbolic",
+      "links",
+      "symlinks",
+      "powershell"
+    ]
   },
   {
     "title": "Unblock-File",
     "description": "Unblock a downloaded file with PowerShell",
     "command": "Unblock-File {{path}}",
-    "keywords": ["unblock", "downloaded", "file", "zone", "security", "powershell"]
+    "keywords": [
+      "unblock",
+      "downloaded",
+      "file",
+      "zone",
+      "security",
+      "powershell"
+    ]
   },
   {
     "title": "Get-AuthenticodeSignature",
     "description": "Check a file's digital signature with PowerShell",
     "command": "Get-AuthenticodeSignature {{path}}",
-    "keywords": ["check", "verify", "digital", "signature", "file", "authenticode", "powershell"]
+    "keywords": [
+      "check",
+      "verify",
+      "digital",
+      "signature",
+      "file",
+      "authenticode",
+      "powershell"
+    ]
   },
   {
     "title": "Get-Item",
     "description": "Show a file's product version with PowerShell",
     "command": "(Get-Item {{path}}).VersionInfo | Format-List",
-    "keywords": ["show", "file", "product", "information", "metadata", "powershell"]
+    "keywords": [
+      "show",
+      "file",
+      "product",
+      "information",
+      "metadata",
+      "powershell"
+    ]
   },
   {
     "title": "Get-Item",
     "description": "Show a file's alternate data streams with PowerShell",
     "command": "Get-Item {{path}} -Stream *",
-    "keywords": ["show", "alternate", "data", "streams", "ads", "file", "powershell"]
+    "keywords": [
+      "show",
+      "alternate",
+      "data",
+      "streams",
+      "ads",
+      "file",
+      "powershell"
+    ]
   },
   {
     "title": "Get-ItemProperty",
     "description": "Read a registry value with PowerShell",
     "command": "Get-ItemProperty -Path '{{path}}' -Name '{{name}}'",
-    "keywords": ["read", "show", "registry", "value", "key", "powershell"]
+    "keywords": [
+      "read",
+      "show",
+      "registry",
+      "value",
+      "key",
+      "powershell"
+    ]
   },
   {
     "title": "Set-ItemProperty",
     "description": "Set a registry value with PowerShell",
     "command": "Set-ItemProperty -Path '{{path}}' -Name '{{name}}' -Value '{{pattern}}'",
-    "keywords": ["set", "write", "registry", "value", "key", "powershell"]
+    "keywords": [
+      "set",
+      "write",
+      "registry",
+      "value",
+      "key",
+      "powershell"
+    ]
   },
   {
     "title": "Get-ItemProperty",
     "description": "List installed programs with PowerShell",
     "command": "Get-ItemProperty 'HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*', 'HKLM:\\Software\\Wow6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*' | Select-Object DisplayName, DisplayVersion",
-    "keywords": ["list", "installed", "programs", "software", "apps", "powershell"]
+    "keywords": [
+      "list",
+      "installed",
+      "programs",
+      "software",
+      "apps",
+      "powershell"
+    ]
   },
   {
     "title": "Get-AppxPackage",
     "description": "List installed Store apps with PowerShell",
     "command": "Get-AppxPackage | Select-Object Name, Version",
-    "keywords": ["list", "installed", "store", "apps", "packages", "windows", "powershell"]
+    "keywords": [
+      "list",
+      "installed",
+      "store",
+      "apps",
+      "packages",
+      "windows",
+      "powershell"
+    ]
   },
   {
     "title": "Get-WindowsOptionalFeature",
     "description": "List enabled Windows features with PowerShell",
     "command": "Get-WindowsOptionalFeature -Online | Where-Object State -eq Enabled",
-    "keywords": ["list", "enabled", "windows", "features", "optional", "powershell"]
+    "keywords": [
+      "list",
+      "enabled",
+      "windows",
+      "features",
+      "optional",
+      "powershell"
+    ]
   },
   {
     "title": "Rename-Item",
     "description": "Rename files by replacing text with PowerShell",
     "command": "Get-ChildItem {{path}} -File | Rename-Item -NewName { $_.Name -replace '{{old}}', '{{new}}' }",
-    "keywords": ["rename", "files", "replace", "text", "names", "bulk", "powershell"]
+    "keywords": [
+      "rename",
+      "files",
+      "replace",
+      "text",
+      "names",
+      "bulk",
+      "powershell"
+    ]
   },
   {
     "title": "Rename-Item",
     "description": "Add a prefix to filenames with PowerShell",
     "command": "Get-ChildItem {{path}} -File | Rename-Item -NewName { '{{pattern}}' + $_.Name }",
-    "keywords": ["add", "prefix", "filenames", "files", "rename", "bulk", "powershell"]
+    "keywords": [
+      "add",
+      "prefix",
+      "filenames",
+      "files",
+      "rename",
+      "bulk",
+      "powershell"
+    ]
   },
   {
     "title": "Rename-Item",
     "description": "Convert filenames to lowercase with PowerShell",
     "command": "Get-ChildItem {{path}} -File | Rename-Item -NewName { $_.Name.ToLower() }",
-    "keywords": ["convert", "filenames", "lowercase", "rename", "files", "bulk", "powershell"]
+    "keywords": [
+      "convert",
+      "filenames",
+      "lowercase",
+      "rename",
+      "files",
+      "bulk",
+      "powershell"
+    ]
   },
   {
     "title": "Rename-Item",
     "description": "Change the extension of files with PowerShell",
     "command": "Get-ChildItem {{path}} -File -Filter '*.{{ext}}' | Rename-Item -NewName { [IO.Path]::ChangeExtension($_.Name, '{{new_ext}}') }",
-    "keywords": ["change", "extension", "files", "rename", "bulk", "powershell"]
+    "keywords": [
+      "change",
+      "extension",
+      "files",
+      "rename",
+      "bulk",
+      "powershell"
+    ]
   },
   {
     "title": "Export-Csv",
     "description": "Export command output to CSV with PowerShell",
     "command": "Get-Process | Export-Csv {{path}} -NoTypeInformation",
-    "keywords": ["export", "save", "csv", "processes", "output", "powershell"]
+    "keywords": [
+      "export",
+      "save",
+      "csv",
+      "processes",
+      "output",
+      "powershell"
+    ]
   },
   {
     "title": "Import-Csv",
     "description": "Convert CSV to JSON with PowerShell",
     "command": "Import-Csv {{path}} | ConvertTo-Json",
-    "keywords": ["convert", "csv", "json", "powershell"]
+    "keywords": [
+      "convert",
+      "csv",
+      "json",
+      "powershell"
+    ]
   },
   {
     "title": "ConvertTo-Json",
     "description": "Pretty-print a JSON file with PowerShell",
     "command": "Get-Content {{path}} -Raw | ConvertFrom-Json | ConvertTo-Json -Depth 100",
-    "keywords": ["pretty", "print", "format", "json", "file", "powershell"]
+    "keywords": [
+      "pretty",
+      "print",
+      "format",
+      "json",
+      "file",
+      "powershell"
+    ]
   },
   {
     "title": "ConvertTo-Json",
     "description": "Minify a JSON file with PowerShell",
     "command": "Get-Content {{path}} -Raw | ConvertFrom-Json | ConvertTo-Json -Compress -Depth 100",
-    "keywords": ["minify", "compress", "json", "file", "powershell"]
+    "keywords": [
+      "minify",
+      "compress",
+      "json",
+      "file",
+      "powershell"
+    ]
   },
   {
     "title": "ConvertFrom-Json",
     "description": "Read a property from a JSON file with PowerShell",
     "command": "(Get-Content {{path}} -Raw | ConvertFrom-Json).{{name}}",
-    "keywords": ["read", "get", "property", "value", "json", "file", "powershell"]
+    "keywords": [
+      "read",
+      "get",
+      "property",
+      "value",
+      "json",
+      "file",
+      "powershell"
+    ]
   },
   {
     "title": "ConvertFrom-Json",
     "description": "Query a JSON array with PowerShell",
     "command": "(Get-Content {{path}} -Raw | ConvertFrom-Json) | Where-Object { $_.{{name}} -eq '{{pattern}}' }",
-    "keywords": ["query", "filter", "json", "array", "property", "powershell"]
+    "keywords": [
+      "query",
+      "filter",
+      "json",
+      "array",
+      "property",
+      "powershell"
+    ]
   },
   {
     "title": "ConvertTo-Csv",
     "description": "Convert JSON to CSV with PowerShell",
     "command": "(Get-Content {{path}} -Raw | ConvertFrom-Json) | ConvertTo-Csv -NoTypeInformation",
-    "keywords": ["convert", "json", "csv", "file", "powershell"]
+    "keywords": [
+      "convert",
+      "json",
+      "csv",
+      "file",
+      "powershell"
+    ]
   },
   {
     "title": "ConvertTo-Html",
     "description": "Convert CSV to HTML with PowerShell",
     "command": "Import-Csv {{path}} | ConvertTo-Html | Out-File {{destination}}",
-    "keywords": ["convert", "csv", "html", "file", "table", "powershell"]
+    "keywords": [
+      "convert",
+      "csv",
+      "html",
+      "file",
+      "table",
+      "powershell"
+    ]
   },
   {
     "title": "Invoke-RestMethod",
     "description": "Query a JSON API with PowerShell",
     "command": "Invoke-RestMethod -Uri {{url}}",
-    "keywords": ["query", "call", "api", "rest", "json", "http", "url", "powershell"]
+    "keywords": [
+      "query",
+      "call",
+      "api",
+      "rest",
+      "json",
+      "http",
+      "url",
+      "powershell"
+    ]
   },
   {
     "title": "Invoke-RestMethod",
     "description": "Send a JSON POST request with PowerShell",
     "command": "Invoke-RestMethod -Method Post -Uri {{url}} -ContentType 'application/json' -Body (@{ '{{name}}' = '{{pattern}}' } | ConvertTo-Json)",
-    "keywords": ["send", "post", "json", "api", "rest", "http", "url", "powershell"]
+    "keywords": [
+      "send",
+      "post",
+      "json",
+      "api",
+      "rest",
+      "http",
+      "url",
+      "powershell"
+    ]
   },
   {
     "title": "Invoke-WebRequest",
     "description": "Show an HTTP status code with PowerShell",
     "command": "(Invoke-WebRequest -Uri {{url}} -Method Head).StatusCode",
-    "keywords": ["show", "http", "status", "code", "url", "check", "powershell"]
+    "keywords": [
+      "show",
+      "http",
+      "status",
+      "code",
+      "url",
+      "check",
+      "powershell"
+    ]
   },
   {
     "title": "Invoke-WebRequest",
     "description": "Extract links from a webpage with PowerShell",
     "command": "(Invoke-WebRequest -Uri {{url}}).Links.Href",
-    "keywords": ["extract", "links", "webpage", "url", "html", "powershell"]
+    "keywords": [
+      "extract",
+      "links",
+      "webpage",
+      "url",
+      "html",
+      "powershell"
+    ]
   },
   {
     "title": "Invoke-RestMethod",
     "description": "Show your public IP address with PowerShell",
     "command": "(Invoke-RestMethod -Uri 'https://api.ipify.org?format=json').ip",
-    "keywords": ["show", "public", "ip", "address", "external", "network", "powershell"]
+    "keywords": [
+      "show",
+      "public",
+      "ip",
+      "address",
+      "external",
+      "network",
+      "powershell"
+    ]
   },
   {
     "title": "Start-BitsTransfer",
     "description": "Download a file with BITS with PowerShell",
     "command": "Start-BitsTransfer -Source {{url}} -Destination {{destination}}",
-    "keywords": ["download", "fetch", "bits", "file", "url", "resume", "powershell"]
+    "keywords": [
+      "download",
+      "fetch",
+      "bits",
+      "file",
+      "url",
+      "resume",
+      "powershell"
+    ]
   },
   {
     "title": "Test-Connection",
     "description": "Ping a host with PowerShell",
     "command": "Test-Connection {{host}} -Count 4",
-    "keywords": ["ping", "test", "connectivity", "host", "network", "powershell"]
+    "keywords": [
+      "ping",
+      "test",
+      "connectivity",
+      "host",
+      "network",
+      "powershell"
+    ]
   },
   {
     "title": "Get-NetIPConfiguration",
     "description": "Show network configuration with PowerShell",
     "command": "Get-NetIPConfiguration",
-    "keywords": ["show", "network", "configuration", "ip", "dns", "gateway", "powershell"]
+    "keywords": [
+      "show",
+      "network",
+      "configuration",
+      "ip",
+      "dns",
+      "gateway",
+      "powershell"
+    ]
   },
   {
     "title": "Get-NetAdapter",
     "description": "List network adapters with PowerShell",
     "command": "Get-NetAdapter | Select-Object Name, Status, LinkSpeed",
-    "keywords": ["list", "network", "adapters", "interfaces", "status", "speed", "powershell"]
+    "keywords": [
+      "list",
+      "network",
+      "adapters",
+      "interfaces",
+      "status",
+      "speed",
+      "powershell"
+    ]
   },
   {
     "title": "Get-DnsClientCache",
     "description": "Show the DNS cache with PowerShell",
     "command": "Get-DnsClientCache",
-    "keywords": ["show", "dns", "cache", "lookup", "network", "powershell"]
+    "keywords": [
+      "show",
+      "dns",
+      "cache",
+      "lookup",
+      "network",
+      "powershell"
+    ]
   },
   {
     "title": "Clear-DnsClientCache",
     "description": "Flush the DNS cache with PowerShell",
     "command": "Clear-DnsClientCache",
-    "keywords": ["flush", "clear", "dns", "cache", "network", "powershell"]
+    "keywords": [
+      "flush",
+      "clear",
+      "dns",
+      "cache",
+      "network",
+      "powershell"
+    ]
   },
   {
     "title": "Get-NetRoute",
     "description": "Show the routing table with PowerShell",
     "command": "Get-NetRoute",
-    "keywords": ["show", "routing", "route", "table", "network", "powershell"]
+    "keywords": [
+      "show",
+      "routing",
+      "route",
+      "table",
+      "network",
+      "powershell"
+    ]
   },
   {
     "title": "Get-NetNeighbor",
     "description": "Show the ARP table with PowerShell",
     "command": "Get-NetNeighbor",
-    "keywords": ["show", "arp", "neighbor", "table", "mac", "network", "powershell"]
+    "keywords": [
+      "show",
+      "arp",
+      "neighbor",
+      "table",
+      "mac",
+      "network",
+      "powershell"
+    ]
   },
   {
     "title": "Get-NetUDPEndpoint",
     "description": "List open UDP ports with PowerShell",
     "command": "Get-NetUDPEndpoint | Sort-Object LocalPort",
-    "keywords": ["list", "open", "udp", "ports", "listening", "network", "powershell"]
+    "keywords": [
+      "list",
+      "open",
+      "udp",
+      "ports",
+      "listening",
+      "network",
+      "powershell"
+    ]
   },
   {
     "title": "Get-NetTCPConnection",
     "description": "Show established TCP connections with PowerShell",
     "command": "Get-NetTCPConnection -State Established | Sort-Object RemoteAddress",
-    "keywords": ["show", "established", "tcp", "connections", "network", "powershell"]
+    "keywords": [
+      "show",
+      "established",
+      "tcp",
+      "connections",
+      "network",
+      "powershell"
+    ]
   },
   {
     "title": "Get-NetTCPConnection",
     "description": "Kill the process listening on a port with PowerShell",
     "command": "Get-NetTCPConnection -LocalPort {{port}} -State Listen | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }",
-    "keywords": ["kill", "stop", "process", "listening", "port", "network", "powershell"]
+    "keywords": [
+      "kill",
+      "stop",
+      "process",
+      "listening",
+      "port",
+      "network",
+      "powershell"
+    ]
   },
   {
     "title": "Get-NetFirewallProfile",
     "description": "Show firewall status with PowerShell",
     "command": "Get-NetFirewallProfile | Select-Object Name, Enabled",
-    "keywords": ["show", "firewall", "status", "profiles", "enabled", "windows", "powershell"]
+    "keywords": [
+      "show",
+      "firewall",
+      "status",
+      "profiles",
+      "enabled",
+      "windows",
+      "powershell"
+    ]
   },
   {
     "title": "Get-NetFirewallRule",
     "description": "List enabled firewall rules with PowerShell",
     "command": "Get-NetFirewallRule -Enabled True | Select-Object DisplayName, Direction, Action",
-    "keywords": ["list", "enabled", "firewall", "rules", "windows", "powershell"]
+    "keywords": [
+      "list",
+      "enabled",
+      "firewall",
+      "rules",
+      "windows",
+      "powershell"
+    ]
   },
   {
     "title": "New-NetFirewallRule",
     "description": "Open a firewall port with PowerShell",
     "command": "New-NetFirewallRule -DisplayName '{{name}}' -Direction Inbound -Protocol TCP -LocalPort {{port}} -Action Allow",
-    "keywords": ["open", "allow", "firewall", "port", "tcp", "windows", "powershell"]
+    "keywords": [
+      "open",
+      "allow",
+      "firewall",
+      "port",
+      "tcp",
+      "windows",
+      "powershell"
+    ]
   },
   {
     "title": "Remove-NetFirewallRule",
     "description": "Delete a firewall rule with PowerShell",
     "command": "Remove-NetFirewallRule -DisplayName '{{name}}'",
-    "keywords": ["delete", "remove", "firewall", "rule", "windows", "powershell"]
+    "keywords": [
+      "delete",
+      "remove",
+      "firewall",
+      "rule",
+      "windows",
+      "powershell"
+    ]
   },
   {
     "title": "Get-NetConnectionProfile",
     "description": "Show the network connection profile with PowerShell",
     "command": "Get-NetConnectionProfile",
-    "keywords": ["show", "network", "connection", "profile", "type", "powershell"]
+    "keywords": [
+      "show",
+      "network",
+      "connection",
+      "profile",
+      "type",
+      "powershell"
+    ]
   },
   {
     "title": "Get-DnsClientServerAddress",
     "description": "Show configured DNS servers with PowerShell",
     "command": "Get-DnsClientServerAddress -AddressFamily IPv4",
-    "keywords": ["show", "dns", "servers", "addresses", "network", "powershell"]
+    "keywords": [
+      "show",
+      "dns",
+      "servers",
+      "addresses",
+      "network",
+      "powershell"
+    ]
   },
   {
     "title": "Set-DnsClientServerAddress",
     "description": "Set DNS servers with PowerShell",
     "command": "Set-DnsClientServerAddress -InterfaceAlias '{{name}}' -ServerAddresses {{host}}",
-    "keywords": ["set", "dns", "servers", "addresses", "network", "powershell"]
+    "keywords": [
+      "set",
+      "dns",
+      "servers",
+      "addresses",
+      "network",
+      "powershell"
+    ]
   },
   {
     "title": "Get-SmbShare",
     "description": "List SMB shares with PowerShell",
     "command": "Get-SmbShare",
-    "keywords": ["list", "smb", "shares", "network", "windows", "powershell"]
+    "keywords": [
+      "list",
+      "smb",
+      "shares",
+      "network",
+      "windows",
+      "powershell"
+    ]
   },
   {
     "title": "New-SmbShare",
     "description": "Share a folder over SMB with PowerShell",
     "command": "New-SmbShare -Name '{{name}}' -Path {{path}}",
-    "keywords": ["share", "folder", "smb", "network", "windows", "powershell"]
+    "keywords": [
+      "share",
+      "folder",
+      "smb",
+      "network",
+      "windows",
+      "powershell"
+    ]
   },
   {
     "title": "Get-SmbMapping",
     "description": "List mapped network drives with PowerShell",
     "command": "Get-SmbMapping",
-    "keywords": ["list", "mapped", "network", "drives", "smb", "powershell"]
+    "keywords": [
+      "list",
+      "mapped",
+      "network",
+      "drives",
+      "smb",
+      "powershell"
+    ]
   },
   {
     "title": "New-PSDrive",
     "description": "Map a network drive with PowerShell",
     "command": "New-PSDrive -Name {{name}} -PSProvider FileSystem -Root '\\\\{{host}}\\{{path}}' -Persist",
-    "keywords": ["map", "network", "drive", "mount", "smb", "powershell"]
+    "keywords": [
+      "map",
+      "network",
+      "drive",
+      "mount",
+      "smb",
+      "powershell"
+    ]
   },
   {
     "title": "Remove-PSDrive",
     "description": "Unmap a network drive with PowerShell",
     "command": "Remove-PSDrive -Name {{name}}",
-    "keywords": ["unmap", "remove", "network", "drive", "disconnect", "powershell"]
+    "keywords": [
+      "unmap",
+      "remove",
+      "network",
+      "drive",
+      "disconnect",
+      "powershell"
+    ]
   },
   {
     "title": "Get-PSDrive",
     "description": "List drives and free space with PowerShell",
     "command": "Get-PSDrive -PSProvider FileSystem | Select-Object Name, Used, Free",
-    "keywords": ["list", "drives", "free", "space", "disk", "usage", "powershell"]
+    "keywords": [
+      "list",
+      "drives",
+      "free",
+      "space",
+      "disk",
+      "usage",
+      "powershell"
+    ]
   },
   {
     "title": "Get-Disk",
     "description": "List physical disks with PowerShell",
     "command": "Get-Disk | Select-Object Number, FriendlyName, Size, PartitionStyle",
-    "keywords": ["list", "physical", "disks", "drives", "storage", "powershell"]
+    "keywords": [
+      "list",
+      "physical",
+      "disks",
+      "drives",
+      "storage",
+      "powershell"
+    ]
   },
   {
     "title": "Get-Partition",
     "description": "List disk partitions with PowerShell",
     "command": "Get-Partition",
-    "keywords": ["list", "disk", "partitions", "storage", "powershell"]
+    "keywords": [
+      "list",
+      "disk",
+      "partitions",
+      "storage",
+      "powershell"
+    ]
   },
   {
     "title": "Get-PhysicalDisk",
     "description": "Show disk health with PowerShell",
     "command": "Get-PhysicalDisk | Select-Object FriendlyName, MediaType, HealthStatus",
-    "keywords": ["show", "disk", "health", "status", "ssd", "hdd", "powershell"]
+    "keywords": [
+      "show",
+      "disk",
+      "health",
+      "status",
+      "ssd",
+      "hdd",
+      "powershell"
+    ]
   },
   {
     "title": "Get-BitLockerVolume",
     "description": "Show BitLocker status with PowerShell",
     "command": "Get-BitLockerVolume",
-    "keywords": ["show", "bitlocker", "encryption", "status", "volume", "powershell"]
+    "keywords": [
+      "show",
+      "bitlocker",
+      "encryption",
+      "status",
+      "volume",
+      "powershell"
+    ]
   },
   {
     "title": "Mount-DiskImage",
     "description": "Attach an ISO file with PowerShell",
     "command": "Mount-DiskImage -ImagePath {{path}}",
-    "keywords": ["mount", "iso", "image", "disk", "virtual", "powershell"]
+    "keywords": [
+      "mount",
+      "iso",
+      "image",
+      "disk",
+      "virtual",
+      "powershell"
+    ]
   },
   {
     "title": "Dismount-DiskImage",
     "description": "Unmount an ISO file with PowerShell",
     "command": "Dismount-DiskImage -ImagePath {{path}}",
-    "keywords": ["unmount", "dismount", "iso", "image", "disk", "virtual", "powershell"]
+    "keywords": [
+      "unmount",
+      "dismount",
+      "iso",
+      "image",
+      "disk",
+      "virtual",
+      "powershell"
+    ]
   },
   {
     "title": "Get-DiskImage",
     "description": "Show the drive letter for a mounted ISO with PowerShell",
     "command": "Get-DiskImage -ImagePath {{path}} | Get-Volume",
-    "keywords": ["show", "drive", "letter", "mounted", "iso", "image", "volume", "powershell"]
+    "keywords": [
+      "show",
+      "drive",
+      "letter",
+      "mounted",
+      "iso",
+      "image",
+      "volume",
+      "powershell"
+    ]
   },
   {
     "title": "Optimize-Volume",
     "description": "Trim an SSD with PowerShell",
     "command": "Optimize-Volume -DriveLetter {{name}} -ReTrim",
-    "keywords": ["trim", "optimize", "ssd", "drive", "volume", "powershell"]
+    "keywords": [
+      "trim",
+      "optimize",
+      "ssd",
+      "drive",
+      "volume",
+      "powershell"
+    ]
   },
   {
     "title": "Repair-Volume",
     "description": "Check a drive for errors with PowerShell",
     "command": "Repair-Volume -DriveLetter {{name}} -Scan",
-    "keywords": ["check", "scan", "repair", "drive", "errors", "volume", "powershell"]
+    "keywords": [
+      "check",
+      "scan",
+      "repair",
+      "drive",
+      "errors",
+      "volume",
+      "powershell"
+    ]
   },
   {
     "title": "powercfg",
     "description": "Generate a battery report",
     "command": "powercfg /batteryreport /output {{destination}}",
-    "keywords": ["generate", "battery", "report", "power", "laptop", "powershell"]
+    "keywords": [
+      "generate",
+      "battery",
+      "report",
+      "power",
+      "laptop",
+      "powershell"
+    ]
   },
   {
     "title": "Get-CimInstance",
     "description": "Show CPU information with PowerShell",
     "command": "Get-CimInstance Win32_Processor | Select-Object Name, NumberOfCores, NumberOfLogicalProcessors",
-    "keywords": ["show", "cpu", "processor", "cores", "hardware", "powershell"]
+    "keywords": [
+      "show",
+      "cpu",
+      "processor",
+      "cores",
+      "hardware",
+      "powershell"
+    ]
   },
   {
     "title": "Get-CimInstance",
     "description": "Show installed RAM with PowerShell",
     "command": "(Get-CimInstance Win32_PhysicalMemory | Measure-Object Capacity -Sum).Sum / 1GB",
-    "keywords": ["show", "ram", "memory", "installed", "size", "gb", "hardware", "powershell"]
+    "keywords": [
+      "show",
+      "ram",
+      "memory",
+      "installed",
+      "size",
+      "gb",
+      "hardware",
+      "powershell"
+    ]
   },
   {
     "title": "Get-CimInstance",
     "description": "Show GPU information with PowerShell",
     "command": "Get-CimInstance Win32_VideoController | Select-Object Name, DriverVersion, VideoProcessor",
-    "keywords": ["show", "gpu", "graphics", "video", "card", "driver", "hardware", "powershell"]
+    "keywords": [
+      "show",
+      "gpu",
+      "graphics",
+      "video",
+      "card",
+      "driver",
+      "hardware",
+      "powershell"
+    ]
   },
   {
     "title": "Get-CimInstance",
     "description": "Show BIOS information with PowerShell",
     "command": "Get-CimInstance Win32_BIOS | Select-Object Manufacturer, SMBIOSBIOSVersion, ReleaseDate",
-    "keywords": ["show", "bios", "version", "manufacturer", "hardware", "powershell"]
+    "keywords": [
+      "show",
+      "bios",
+      "version",
+      "manufacturer",
+      "hardware",
+      "powershell"
+    ]
   },
   {
     "title": "Get-CimInstance",
     "description": "Show motherboard information with PowerShell",
     "command": "Get-CimInstance Win32_BaseBoard | Select-Object Manufacturer, Product, SerialNumber",
-    "keywords": ["show", "motherboard", "mainboard", "serial", "hardware", "powershell"]
+    "keywords": [
+      "show",
+      "motherboard",
+      "mainboard",
+      "serial",
+      "hardware",
+      "powershell"
+    ]
   },
   {
     "title": "Get-CimInstance",
     "description": "Show the computer model with PowerShell",
     "command": "Get-CimInstance Win32_ComputerSystem | Select-Object Manufacturer, Model",
-    "keywords": ["show", "computer", "model", "manufacturer", "hardware", "powershell"]
+    "keywords": [
+      "show",
+      "computer",
+      "model",
+      "manufacturer",
+      "hardware",
+      "powershell"
+    ]
   },
   {
     "title": "Get-CimInstance",
     "description": "Show system uptime with PowerShell",
     "command": "(Get-Date) - (Get-CimInstance Win32_OperatingSystem).LastBootUpTime",
-    "keywords": ["show", "system", "uptime", "boot", "time", "powered", "powershell"]
+    "keywords": [
+      "show",
+      "system",
+      "uptime",
+      "boot",
+      "time",
+      "powered",
+      "powershell"
+    ]
   },
   {
     "title": "Get-CimInstance",
     "description": "List startup programs with PowerShell",
     "command": "Get-CimInstance Win32_StartupCommand | Select-Object Name, Command, Location, User",
-    "keywords": ["list", "startup", "programs", "autostart", "boot", "windows", "powershell"]
+    "keywords": [
+      "list",
+      "startup",
+      "programs",
+      "autostart",
+      "boot",
+      "windows",
+      "powershell"
+    ]
   },
   {
     "title": "Get-CimInstance",
     "description": "Show battery status with PowerShell",
     "command": "Get-CimInstance Win32_Battery | Select-Object BatteryStatus, EstimatedChargeRemaining",
-    "keywords": ["show", "battery", "status", "charge", "laptop", "power", "powershell"]
+    "keywords": [
+      "show",
+      "battery",
+      "status",
+      "charge",
+      "laptop",
+      "power",
+      "powershell"
+    ]
   },
   {
     "title": "Get-CimInstance",
     "description": "Check Windows activation with PowerShell",
     "command": "Get-CimInstance SoftwareLicensingProduct -Filter \"PartialProductKey IS NOT NULL\" | Select-Object Name, LicenseStatus",
-    "keywords": ["check", "windows", "activation", "license", "status", "powershell"]
+    "keywords": [
+      "check",
+      "windows",
+      "activation",
+      "license",
+      "status",
+      "powershell"
+    ]
   },
   {
     "title": "Get-HotFix",
     "description": "List installed updates with PowerShell",
     "command": "Get-HotFix | Sort-Object InstalledOn -Descending",
-    "keywords": ["list", "installed", "updates", "hotfix", "patches", "windows", "powershell"]
+    "keywords": [
+      "list",
+      "installed",
+      "updates",
+      "hotfix",
+      "patches",
+      "windows",
+      "powershell"
+    ]
   },
   {
     "title": "Get-ComputerInfo",
     "description": "Show a Windows version summary with PowerShell",
     "command": "Get-ComputerInfo | Select-Object WindowsProductName, WindowsVersion, OsBuildNumber, CsSystemType",
-    "keywords": ["show", "windows", "version", "build", "system", "info", "powershell"]
+    "keywords": [
+      "show",
+      "windows",
+      "version",
+      "build",
+      "system",
+      "info",
+      "powershell"
+    ]
   },
   {
     "title": "Get-CimInstance",
     "description": "List audio devices with PowerShell",
     "command": "Get-CimInstance Win32_SoundDevice | Select-Object Name, Manufacturer, Status",
-    "keywords": ["list", "audio", "sound", "devices", "hardware", "powershell"]
+    "keywords": [
+      "list",
+      "audio",
+      "sound",
+      "devices",
+      "hardware",
+      "powershell"
+    ]
   },
   {
     "title": "Get-PnpDevice",
     "description": "List USB devices with PowerShell",
     "command": "Get-PnpDevice -Class USB | Select-Object FriendlyName, Status",
-    "keywords": ["list", "usb", "devices", "hardware", "powershell"]
+    "keywords": [
+      "list",
+      "usb",
+      "devices",
+      "hardware",
+      "powershell"
+    ]
   },
   {
     "title": "Get-PnpDevice",
     "description": "Show devices with errors with PowerShell",
     "command": "Get-PnpDevice -Status Error | Select-Object Class, FriendlyName, Status",
-    "keywords": ["show", "devices", "errors", "problem", "hardware", "powershell"]
+    "keywords": [
+      "show",
+      "devices",
+      "errors",
+      "problem",
+      "hardware",
+      "powershell"
+    ]
   },
   {
     "title": "Get-WindowsDriver",
     "description": "List installed drivers with PowerShell",
     "command": "Get-WindowsDriver -Online | Select-Object Driver, ProviderName, Date, Version",
-    "keywords": ["list", "installed", "drivers", "windows", "hardware", "powershell"]
+    "keywords": [
+      "list",
+      "installed",
+      "drivers",
+      "windows",
+      "hardware",
+      "powershell"
+    ]
   },
   {
     "title": "Get-WinEvent",
     "description": "Show recent system errors with PowerShell",
     "command": "Get-WinEvent -FilterHashtable @{LogName='System'; Level=1,2} -MaxEvents 50",
-    "keywords": ["show", "recent", "system", "errors", "event", "log", "windows", "powershell"]
+    "keywords": [
+      "show",
+      "recent",
+      "system",
+      "errors",
+      "event",
+      "log",
+      "windows",
+      "powershell"
+    ]
   },
   {
     "title": "Get-WinEvent",
     "description": "Show failed logon attempts with PowerShell",
     "command": "Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4625} -MaxEvents 20",
-    "keywords": ["show", "failed", "logon", "login", "attempts", "security", "event", "log", "powershell"]
+    "keywords": [
+      "show",
+      "failed",
+      "logon",
+      "login",
+      "attempts",
+      "security",
+      "event",
+      "log",
+      "powershell"
+    ]
   },
   {
     "title": "Get-WinEvent",
     "description": "Show events from a provider with PowerShell",
     "command": "Get-WinEvent -LogName Application -MaxEvents 100 | Where-Object ProviderName -eq '{{name}}'",
-    "keywords": ["show", "events", "provider", "application", "log", "windows", "powershell"]
+    "keywords": [
+      "show",
+      "events",
+      "provider",
+      "application",
+      "log",
+      "windows",
+      "powershell"
+    ]
   },
   {
     "title": "Get-MpComputerStatus",
     "description": "Show Windows Defender status with PowerShell",
     "command": "Get-MpComputerStatus | Select-Object AntivirusEnabled, RealTimeProtectionEnabled, AntivirusSignatureLastUpdated",
-    "keywords": ["show", "windows", "defender", "antivirus", "status", "protection", "powershell"]
+    "keywords": [
+      "show",
+      "windows",
+      "defender",
+      "antivirus",
+      "status",
+      "protection",
+      "powershell"
+    ]
   },
   {
     "title": "Start-MpScan",
     "description": "Run a quick antivirus scan with PowerShell",
     "command": "Start-MpScan -ScanType QuickScan",
-    "keywords": ["run", "quick", "antivirus", "scan", "defender", "windows", "powershell"]
+    "keywords": [
+      "run",
+      "quick",
+      "antivirus",
+      "scan",
+      "defender",
+      "windows",
+      "powershell"
+    ]
   },
   {
     "title": "Update-MpSignature",
     "description": "Update Windows Defender definitions with PowerShell",
     "command": "Update-MpSignature",
-    "keywords": ["update", "antivirus", "definitions", "signatures", "defender", "windows", "powershell"]
+    "keywords": [
+      "update",
+      "antivirus",
+      "definitions",
+      "signatures",
+      "defender",
+      "windows",
+      "powershell"
+    ]
   },
   {
     "title": "Get-MpThreatDetection",
     "description": "Show detected threats with PowerShell",
     "command": "Get-MpThreatDetection | Select-Object ThreatName, InitialDetectionTime",
-    "keywords": ["show", "detected", "threats", "malware", "defender", "windows", "powershell"]
+    "keywords": [
+      "show",
+      "detected",
+      "threats",
+      "malware",
+      "defender",
+      "windows",
+      "powershell"
+    ]
   },
   {
     "title": "Get-LocalUser",
     "description": "List local user accounts with PowerShell",
     "command": "Get-LocalUser",
-    "keywords": ["list", "local", "user", "accounts", "windows", "powershell"]
+    "keywords": [
+      "list",
+      "local",
+      "user",
+      "accounts",
+      "windows",
+      "powershell"
+    ]
   },
   {
     "title": "New-LocalUser",
     "description": "Create a local user account with PowerShell",
     "command": "New-LocalUser -Name '{{name}}' -Password (Read-Host -AsSecureString)",
-    "keywords": ["create", "local", "user", "account", "password", "windows", "powershell"]
+    "keywords": [
+      "create",
+      "local",
+      "user",
+      "account",
+      "password",
+      "windows",
+      "powershell"
+    ]
   },
   {
     "title": "Add-LocalGroupMember",
     "description": "Add a user to a local group with PowerShell",
     "command": "Add-LocalGroupMember -Group '{{name}}' -Member '{{user}}'",
-    "keywords": ["add", "user", "local", "group", "member", "windows", "powershell"]
+    "keywords": [
+      "add",
+      "user",
+      "local",
+      "group",
+      "member",
+      "windows",
+      "powershell"
+    ]
   },
   {
     "title": "Get-LocalGroup",
     "description": "List local groups with PowerShell",
     "command": "Get-LocalGroup",
-    "keywords": ["list", "local", "groups", "windows", "powershell"]
+    "keywords": [
+      "list",
+      "local",
+      "groups",
+      "windows",
+      "powershell"
+    ]
   },
   {
     "title": "Get-LocalGroupMember",
     "description": "List members of a local group with PowerShell",
     "command": "Get-LocalGroupMember -Group '{{name}}'",
-    "keywords": ["list", "members", "local", "group", "users", "windows", "powershell"]
+    "keywords": [
+      "list",
+      "members",
+      "local",
+      "group",
+      "users",
+      "windows",
+      "powershell"
+    ]
   },
   {
     "title": "Disable-LocalUser",
     "description": "Disable a local user account with PowerShell",
     "command": "Disable-LocalUser -Name '{{name}}'",
-    "keywords": ["disable", "local", "user", "account", "windows", "powershell"]
+    "keywords": [
+      "disable",
+      "local",
+      "user",
+      "account",
+      "windows",
+      "powershell"
+    ]
   },
   {
     "title": "New-SelfSignedCertificate",
     "description": "Create a self-signed certificate with PowerShell",
     "command": "New-SelfSignedCertificate -DnsName '{{host}}' -CertStoreLocation Cert:\\CurrentUser\\My",
-    "keywords": ["create", "self-signed", "certificate", "tls", "ssl", "development", "powershell"]
+    "keywords": [
+      "create",
+      "self-signed",
+      "certificate",
+      "tls",
+      "ssl",
+      "development",
+      "powershell"
+    ]
   },
   {
     "title": "Get-ChildItem",
     "description": "List personal certificates with PowerShell",
     "command": "Get-ChildItem Cert:\\CurrentUser\\My | Select-Object Subject, NotAfter",
-    "keywords": ["list", "personal", "certificates", "cert", "expiry", "powershell"]
+    "keywords": [
+      "list",
+      "personal",
+      "certificates",
+      "cert",
+      "expiry",
+      "powershell"
+    ]
   },
   {
     "title": "Get-Printer",
     "description": "List printers with PowerShell",
     "command": "Get-Printer | Select-Object Name, DriverName, PortName",
-    "keywords": ["list", "printers", "windows", "print", "powershell"]
+    "keywords": [
+      "list",
+      "printers",
+      "windows",
+      "print",
+      "powershell"
+    ]
   },
   {
     "title": "Get-PrintJob",
     "description": "Show the print queue with PowerShell",
     "command": "Get-PrintJob -PrinterName '{{name}}'",
-    "keywords": ["show", "print", "queue", "jobs", "printer", "windows", "powershell"]
+    "keywords": [
+      "show",
+      "print",
+      "queue",
+      "jobs",
+      "printer",
+      "windows",
+      "powershell"
+    ]
   },
   {
     "title": "Get-PrintJob",
     "description": "Cancel all print jobs with PowerShell",
     "command": "Get-PrintJob -PrinterName '{{name}}' | Remove-PrintJob",
-    "keywords": ["cancel", "remove", "all", "print", "jobs", "printer", "windows", "powershell"]
+    "keywords": [
+      "cancel",
+      "remove",
+      "all",
+      "print",
+      "jobs",
+      "printer",
+      "windows",
+      "powershell"
+    ]
   },
   {
     "title": "Restart-Service",
     "description": "Restart the print spooler with PowerShell",
     "command": "Restart-Service Spooler",
-    "keywords": ["restart", "print", "spooler", "service", "printer", "windows", "powershell"]
+    "keywords": [
+      "restart",
+      "print",
+      "spooler",
+      "service",
+      "printer",
+      "windows",
+      "powershell"
+    ]
   },
   {
     "title": "Get-Process",
     "description": "Show process paths with PowerShell",
     "command": "Get-Process | Select-Object Id, ProcessName, Path",
-    "keywords": ["show", "process", "paths", "executable", "running", "powershell"]
+    "keywords": [
+      "show",
+      "process",
+      "paths",
+      "executable",
+      "running",
+      "powershell"
+    ]
   },
   {
     "title": "Stop-Process",
     "description": "Kill a process by ID with PowerShell",
     "command": "Stop-Process -Id {{number}}",
-    "keywords": ["kill", "stop", "process", "id", "pid", "powershell"]
+    "keywords": [
+      "kill",
+      "stop",
+      "process",
+      "id",
+      "pid",
+      "powershell"
+    ]
   },
   {
     "title": "Start-Process",
     "description": "Run a program as administrator with PowerShell",
     "command": "Start-Process {{name}} -Verb RunAs",
-    "keywords": ["run", "start", "program", "administrator", "admin", "elevate", "powershell"]
+    "keywords": [
+      "run",
+      "start",
+      "program",
+      "administrator",
+      "admin",
+      "elevate",
+      "powershell"
+    ]
   },
   {
     "title": "Get-CimInstance",
     "description": "Show process command lines with PowerShell",
     "command": "Get-CimInstance Win32_Process | Select-Object ProcessId, Name, CommandLine",
-    "keywords": ["show", "process", "command", "line", "arguments", "running", "powershell"]
+    "keywords": [
+      "show",
+      "process",
+      "command",
+      "line",
+      "arguments",
+      "running",
+      "powershell"
+    ]
   },
   {
     "title": "Get-Job",
     "description": "List background jobs with PowerShell",
     "command": "Get-Job",
-    "keywords": ["list", "background", "jobs", "powershell"]
+    "keywords": [
+      "list",
+      "background",
+      "jobs",
+      "powershell"
+    ]
   },
   {
     "title": "Start-Job",
     "description": "Run a command in the background with PowerShell",
     "command": "Start-Job -ScriptBlock { {{command}} }",
-    "keywords": ["run", "start", "command", "background", "job", "async", "powershell"]
+    "keywords": [
+      "run",
+      "start",
+      "command",
+      "background",
+      "job",
+      "async",
+      "powershell"
+    ]
   },
   {
     "title": "Receive-Job",
     "description": "Get output from a background job with PowerShell",
     "command": "Receive-Job -Id {{number}}",
-    "keywords": ["get", "show", "output", "background", "job", "powershell"]
+    "keywords": [
+      "get",
+      "show",
+      "output",
+      "background",
+      "job",
+      "powershell"
+    ]
   },
   {
     "title": "Stop-Job",
     "description": "Stop a background job with PowerShell",
     "command": "Stop-Job -Id {{number}}",
-    "keywords": ["stop", "background", "job", "powershell"]
+    "keywords": [
+      "stop",
+      "background",
+      "job",
+      "powershell"
+    ]
   },
   {
     "title": "Remove-Job",
     "description": "Delete a background job with PowerShell",
     "command": "Remove-Job -Id {{number}}",
-    "keywords": ["delete", "remove", "background", "job", "powershell"]
+    "keywords": [
+      "delete",
+      "remove",
+      "background",
+      "job",
+      "powershell"
+    ]
   },
   {
     "title": "Wait-Job",
     "description": "Wait for background jobs to finish with PowerShell",
     "command": "Wait-Job",
-    "keywords": ["wait", "background", "jobs", "finish", "powershell"]
+    "keywords": [
+      "wait",
+      "background",
+      "jobs",
+      "finish",
+      "powershell"
+    ]
   },
   {
     "title": "ForEach-Object",
     "description": "Run commands in parallel with PowerShell 7",
     "command": "1..{{count}} | ForEach-Object -Parallel { {{command}} } -ThrottleLimit {{count}}",
-    "keywords": ["run", "commands", "parallel", "foreach", "throttle", "powershell", "pwsh"]
+    "keywords": [
+      "run",
+      "commands",
+      "parallel",
+      "foreach",
+      "throttle",
+      "powershell",
+      "pwsh"
+    ]
   },
   {
     "title": "Invoke-Command",
     "description": "Run a command on a remote computer with PowerShell",
     "command": "Invoke-Command -ComputerName {{host}} -ScriptBlock { {{command}} }",
-    "keywords": ["run", "remote", "computer", "host", "command", "powershell"]
+    "keywords": [
+      "run",
+      "remote",
+      "computer",
+      "host",
+      "command",
+      "powershell"
+    ]
   },
   {
     "title": "Enter-PSSession",
     "description": "Start an interactive remote session with PowerShell",
     "command": "Enter-PSSession -ComputerName {{host}}",
-    "keywords": ["start", "interactive", "remote", "session", "host", "powershell"]
+    "keywords": [
+      "start",
+      "interactive",
+      "remote",
+      "session",
+      "host",
+      "powershell"
+    ]
   },
   {
     "title": "New-PSSession",
     "description": "Create a remote PowerShell session with PowerShell",
     "command": "New-PSSession -ComputerName {{host}}",
-    "keywords": ["create", "remote", "session", "host", "powershell"]
+    "keywords": [
+      "create",
+      "remote",
+      "session",
+      "host",
+      "powershell"
+    ]
   },
   {
     "title": "Get-Command",
     "description": "Find commands by verb with PowerShell",
     "command": "Get-Command -Verb Get",
-    "keywords": ["find", "commands", "verb", "powershell"]
+    "keywords": [
+      "find",
+      "commands",
+      "verb",
+      "powershell"
+    ]
   },
   {
     "title": "Get-Command",
     "description": "Find commands by noun with PowerShell",
     "command": "Get-Command -Noun Item",
-    "keywords": ["find", "commands", "noun", "powershell"]
+    "keywords": [
+      "find",
+      "commands",
+      "noun",
+      "powershell"
+    ]
   },
   {
     "title": "Get-Command",
     "description": "Show the syntax of a command with PowerShell",
     "command": "Get-Command {{name}} -Syntax",
-    "keywords": ["show", "syntax", "command", "help", "usage", "powershell"]
+    "keywords": [
+      "show",
+      "syntax",
+      "command",
+      "help",
+      "usage",
+      "powershell"
+    ]
   },
   {
     "title": "Get-Command",
     "description": "Find commands with a parameter with PowerShell",
     "command": "Get-Command -ParameterName {{name}}",
-    "keywords": ["find", "commands", "parameter", "powershell"]
+    "keywords": [
+      "find",
+      "commands",
+      "parameter",
+      "powershell"
+    ]
   },
   {
     "title": "Get-Member",
     "description": "Show an object's properties and methods with PowerShell",
     "command": "Get-Process | Get-Member",
-    "keywords": ["show", "object", "properties", "methods", "members", "types", "powershell"]
+    "keywords": [
+      "show",
+      "object",
+      "properties",
+      "methods",
+      "members",
+      "types",
+      "powershell"
+    ]
   },
   {
     "title": "Format-Table",
     "description": "Auto-size table columns with PowerShell",
     "command": "Get-Process | Format-Table -AutoSize",
-    "keywords": ["auto-size", "table", "columns", "format", "output", "powershell"]
+    "keywords": [
+      "auto-size",
+      "table",
+      "columns",
+      "format",
+      "output",
+      "powershell"
+    ]
   },
   {
     "title": "Format-List",
     "description": "Show all properties of an object with PowerShell",
     "command": "Get-Item {{path}} | Format-List *",
-    "keywords": ["show", "all", "properties", "object", "format", "list", "powershell"]
+    "keywords": [
+      "show",
+      "all",
+      "properties",
+      "object",
+      "format",
+      "list",
+      "powershell"
+    ]
   },
   {
     "title": "Select-Object",
     "description": "List distinct file extensions with PowerShell",
     "command": "Get-ChildItem {{path}} -Recurse -File | Select-Object -ExpandProperty Extension | Sort-Object -Unique",
-    "keywords": ["list", "distinct", "unique", "file", "extensions", "powershell"]
+    "keywords": [
+      "list",
+      "distinct",
+      "unique",
+      "file",
+      "extensions",
+      "powershell"
+    ]
   },
   {
     "title": "Group-Object",
     "description": "Count the most common lines in a file with PowerShell",
     "command": "Get-Content {{path}} | Group-Object | Sort-Object Count -Descending",
-    "keywords": ["count", "common", "repeated", "lines", "file", "group", "powershell"]
+    "keywords": [
+      "count",
+      "common",
+      "repeated",
+      "lines",
+      "file",
+      "group",
+      "powershell"
+    ]
   },
   {
     "title": "Get-Random",
     "description": "Generate a random password with PowerShell",
     "command": "-join ((48..57) + (65..90) + (97..122) | Get-Random -Count 20 | ForEach-Object { [char]$_ })",
-    "keywords": ["generate", "random", "password", "secure", "characters", "powershell"]
+    "keywords": [
+      "generate",
+      "random",
+      "password",
+      "secure",
+      "characters",
+      "powershell"
+    ]
   },
   {
     "title": "Get-Random",
     "description": "Generate a random number with PowerShell",
     "command": "Get-Random -Minimum 1 -Maximum 100",
-    "keywords": ["generate", "random", "number", "powershell"]
+    "keywords": [
+      "generate",
+      "random",
+      "number",
+      "powershell"
+    ]
   },
   {
     "title": "New-Guid",
     "description": "Generate a GUID with PowerShell",
     "command": "New-Guid",
-    "keywords": ["generate", "guid", "uuid", "unique", "identifier", "powershell"]
+    "keywords": [
+      "generate",
+      "guid",
+      "uuid",
+      "unique",
+      "identifier",
+      "powershell"
+    ]
   },
   {
     "title": "Get-Credential",
     "description": "Prompt for credentials with PowerShell",
     "command": "Get-Credential",
-    "keywords": ["prompt", "credentials", "username", "password", "login", "powershell"]
+    "keywords": [
+      "prompt",
+      "credentials",
+      "username",
+      "password",
+      "login",
+      "powershell"
+    ]
   },
   {
     "title": "Read-Host",
     "description": "Read a password without showing it with PowerShell",
     "command": "Read-Host -AsSecureString",
-    "keywords": ["read", "password", "secure", "hidden", "prompt", "powershell"]
+    "keywords": [
+      "read",
+      "password",
+      "secure",
+      "hidden",
+      "prompt",
+      "powershell"
+    ]
   },
   {
     "title": "ConvertFrom-SecureString",
     "description": "Store a password securely in a file with PowerShell",
     "command": "Read-Host -AsSecureString | ConvertFrom-SecureString | Set-Content {{path}}",
-    "keywords": ["store", "save", "encrypted", "password", "secure", "file", "powershell"]
+    "keywords": [
+      "store",
+      "save",
+      "encrypted",
+      "password",
+      "secure",
+      "file",
+      "powershell"
+    ]
   },
   {
     "title": "ConvertTo-SecureString",
     "description": "Read an encrypted password from a file with PowerShell",
     "command": "Get-Content {{path}} | ConvertTo-SecureString",
-    "keywords": ["read", "load", "encrypted", "password", "secure", "file", "powershell"]
+    "keywords": [
+      "read",
+      "load",
+      "encrypted",
+      "password",
+      "secure",
+      "file",
+      "powershell"
+    ]
   },
   {
     "title": "Export-Clixml",
     "description": "Save an object to an XML file with PowerShell",
     "command": "Get-Process | Export-Clixml {{path}}",
-    "keywords": ["save", "export", "object", "xml", "file", "powershell"]
+    "keywords": [
+      "save",
+      "export",
+      "object",
+      "xml",
+      "file",
+      "powershell"
+    ]
   },
   {
     "title": "Import-Clixml",
     "description": "Load an object from an XML file with PowerShell",
     "command": "Import-Clixml {{path}}",
-    "keywords": ["load", "import", "object", "xml", "file", "powershell"]
+    "keywords": [
+      "load",
+      "import",
+      "object",
+      "xml",
+      "file",
+      "powershell"
+    ]
   },
   {
     "title": "Set-ExecutionPolicy",
     "description": "Allow local scripts to run with PowerShell",
     "command": "Set-ExecutionPolicy RemoteSigned -Scope CurrentUser",
-    "keywords": ["allow", "enable", "local", "scripts", "execution", "policy", "powershell"]
+    "keywords": [
+      "allow",
+      "enable",
+      "local",
+      "scripts",
+      "execution",
+      "policy",
+      "powershell"
+    ]
   },
   {
     "title": "Get-ExecutionPolicy",
     "description": "Show the execution policy with PowerShell",
     "command": "Get-ExecutionPolicy -List",
-    "keywords": ["show", "execution", "policy", "scripts", "powershell"]
+    "keywords": [
+      "show",
+      "execution",
+      "policy",
+      "scripts",
+      "powershell"
+    ]
   },
   {
     "title": "New-Item",
     "description": "Create the PowerShell profile with PowerShell",
     "command": "New-Item -ItemType Directory -Force (Split-Path $PROFILE) | Out-Null; New-Item -ItemType File -Force $PROFILE",
-    "keywords": ["create", "make", "profile", "startup", "powershell"]
+    "keywords": [
+      "create",
+      "make",
+      "profile",
+      "startup",
+      "powershell"
+    ]
   },
   {
     "title": "Get-Module",
     "description": "List installed PowerShell modules with PowerShell",
     "command": "Get-Module -ListAvailable",
-    "keywords": ["list", "installed", "modules", "powershell"]
+    "keywords": [
+      "list",
+      "installed",
+      "modules",
+      "powershell"
+    ]
   },
   {
     "title": "Find-Module",
     "description": "Search the PowerShell Gallery with PowerShell",
     "command": "Find-Module {{pattern}}",
-    "keywords": ["search", "find", "module", "gallery", "powershell"]
+    "keywords": [
+      "search",
+      "find",
+      "module",
+      "gallery",
+      "powershell"
+    ]
   },
   {
     "title": "Start-Transcript",
     "description": "Record a PowerShell session to a file with PowerShell",
     "command": "Start-Transcript -Path {{path}}",
-    "keywords": ["record", "log", "session", "transcript", "file", "powershell"]
+    "keywords": [
+      "record",
+      "log",
+      "session",
+      "transcript",
+      "file",
+      "powershell"
+    ]
   },
   {
     "title": "Stop-Transcript",
     "description": "Stop recording a PowerShell session with PowerShell",
     "command": "Stop-Transcript",
-    "keywords": ["stop", "record", "session", "transcript", "powershell"]
+    "keywords": [
+      "stop",
+      "record",
+      "session",
+      "transcript",
+      "powershell"
+    ]
   },
   {
     "title": "Invoke-History",
     "description": "Rerun a command from history with PowerShell",
     "command": "Invoke-History -Id {{number}}",
-    "keywords": ["rerun", "repeat", "command", "history", "powershell"]
+    "keywords": [
+      "rerun",
+      "repeat",
+      "command",
+      "history",
+      "powershell"
+    ]
   },
   {
     "title": "Get-ChildItem",
     "description": "List all environment variables with PowerShell",
     "command": "Get-ChildItem Env: | Sort-Object Name",
-    "keywords": ["list", "all", "environment", "variables", "env", "powershell"]
+    "keywords": [
+      "list",
+      "all",
+      "environment",
+      "variables",
+      "env",
+      "powershell"
+    ]
   },
   {
     "title": "SetEnvironmentVariable",
     "description": "Set a persistent environment variable with PowerShell",
     "command": "[Environment]::SetEnvironmentVariable('{{name}}', '{{pattern}}', 'User')",
-    "keywords": ["set", "persistent", "environment", "variable", "user", "powershell"]
+    "keywords": [
+      "set",
+      "persistent",
+      "environment",
+      "variable",
+      "user",
+      "powershell"
+    ]
   },
   {
     "title": "$env:Path",
     "description": "Reload the PATH environment variable with PowerShell",
     "command": "$env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User')",
-    "keywords": ["reload", "refresh", "path", "environment", "variable", "powershell"]
+    "keywords": [
+      "reload",
+      "refresh",
+      "path",
+      "environment",
+      "variable",
+      "powershell"
+    ]
   },
   {
     "title": "$PSVersionTable",
     "description": "Show the PowerShell version",
     "command": "$PSVersionTable.PSVersion",
-    "keywords": ["show", "running", "powershell", "version", "powershell-version", "psversiontable", "pwsh"]
+    "keywords": [
+      "show",
+      "running",
+      "powershell",
+      "version",
+      "powershell-version",
+      "psversiontable",
+      "pwsh"
+    ]
   },
   {
     "title": "Start-ScheduledTask",
     "description": "Run a scheduled task with PowerShell",
     "command": "Start-ScheduledTask -TaskName '{{name}}'",
-    "keywords": ["run", "start", "scheduled", "task", "windows", "powershell"]
+    "keywords": [
+      "run",
+      "start",
+      "scheduled",
+      "task",
+      "windows",
+      "powershell"
+    ]
   },
   {
     "title": "Get-ScheduledTaskInfo",
     "description": "Show scheduled task details with PowerShell",
     "command": "Get-ScheduledTask -TaskName '{{name}}' | Get-ScheduledTaskInfo",
-    "keywords": ["show", "scheduled", "task", "details", "status", "windows", "powershell"]
+    "keywords": [
+      "show",
+      "scheduled",
+      "task",
+      "details",
+      "status",
+      "windows",
+      "powershell"
+    ]
   },
   {
     "title": "Disable-ScheduledTask",
     "description": "Disable a scheduled task with PowerShell",
     "command": "Disable-ScheduledTask -TaskName '{{name}}'",
-    "keywords": ["disable", "scheduled", "task", "windows", "powershell"]
+    "keywords": [
+      "disable",
+      "scheduled",
+      "task",
+      "windows",
+      "powershell"
+    ]
   },
   {
     "title": "Base64",
     "description": "Base64 encode a string with PowerShell",
     "command": "[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes('{{pattern}}'))",
-    "keywords": ["base64", "encode", "string", "text", "powershell"]
+    "keywords": [
+      "base64",
+      "encode",
+      "string",
+      "text",
+      "powershell"
+    ]
   },
   {
     "title": "Base64",
     "description": "Base64 decode a string with PowerShell",
     "command": "[Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('{{pattern}}'))",
-    "keywords": ["base64", "decode", "string", "text", "powershell"]
+    "keywords": [
+      "base64",
+      "decode",
+      "string",
+      "text",
+      "powershell"
+    ]
   },
   {
     "title": "URL",
     "description": "URL encode a string with PowerShell",
     "command": "[uri]::EscapeDataString('{{pattern}}')",
-    "keywords": ["url", "encode", "escape", "string", "text", "powershell"]
+    "keywords": [
+      "url",
+      "encode",
+      "escape",
+      "string",
+      "text",
+      "powershell"
+    ]
   },
   {
     "title": "URL",
     "description": "URL decode a string with PowerShell",
     "command": "[uri]::UnescapeDataString('{{pattern}}')",
-    "keywords": ["url", "decode", "unescape", "string", "text", "powershell"]
+    "keywords": [
+      "url",
+      "decode",
+      "unescape",
+      "string",
+      "text",
+      "powershell"
+    ]
   },
   {
     "title": "HTML",
     "description": "HTML encode a string with PowerShell",
     "command": "[Net.WebUtility]::HtmlEncode('{{pattern}}')",
-    "keywords": ["html", "encode", "escape", "string", "text", "powershell"]
+    "keywords": [
+      "html",
+      "encode",
+      "escape",
+      "string",
+      "text",
+      "powershell"
+    ]
   },
   {
     "title": "HTML",
     "description": "HTML decode a string with PowerShell",
     "command": "[Net.WebUtility]::HtmlDecode('{{pattern}}')",
-    "keywords": ["html", "decode", "unescape", "string", "text", "powershell"]
+    "keywords": [
+      "html",
+      "decode",
+      "unescape",
+      "string",
+      "text",
+      "powershell"
+    ]
   },
   {
     "title": "how",
     "description": "Install the how shell widget in PowerShell",
     "command": "how init powershell | Out-String | Invoke-Expression",
-    "keywords": ["install", "how", "shell", "widget", "hook", "integration", "init", "powershell", "ctrl-g"]
+    "keywords": [
+      "install",
+      "how",
+      "shell",
+      "widget",
+      "hook",
+      "integration",
+      "init",
+      "powershell",
+      "ctrl-g"
+    ]
   },
   {
     "title": "how",
     "description": "Install the how shell widget with fzf picking in PowerShell",
     "command": "how init powershell --pick | Out-String | Invoke-Expression",
-    "keywords": ["install", "how", "shell", "widget", "hook", "integration", "init", "pick", "fzf", "powershell", "ctrl-g"]
+    "keywords": [
+      "install",
+      "how",
+      "shell",
+      "widget",
+      "hook",
+      "integration",
+      "init",
+      "pick",
+      "fzf",
+      "powershell",
+      "ctrl-g"
+    ]
   },
   {
     "title": "how",
     "description": "Install how completions in PowerShell",
     "command": "how completions powershell | Out-String | Invoke-Expression",
-    "keywords": ["install", "how", "completions", "completion", "powershell"]
+    "keywords": [
+      "install",
+      "how",
+      "completions",
+      "completion",
+      "powershell"
+    ]
+  },
+  {
+    "title": "pwsh",
+    "description": "Set the execution policy for the current PowerShell session.",
+    "command": "pwsh -ExecutionPolicy {{policy}}",
+    "keywords": [
+      "pwsh",
+      "-ExecutionPolicy",
+      "set",
+      "powershell",
+      "execution",
+      "policy",
+      "session"
+    ]
   }
 ]

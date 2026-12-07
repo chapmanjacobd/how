@@ -1,0 +1,15 @@
+[
+  {
+    "title": "pm",
+    "description": "Print an Android package's APK path.",
+    "command": "pm path {{package}}",
+    "keywords": [
+      "pm",
+      "path",
+      "print",
+      "apk",
+      "android",
+      "package"
+    ]
+  }
+]

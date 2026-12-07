@@ -4407,5 +4407,19 @@
       "formula",
       "macos"
     ]
+  },
+  {
+    "title": "swift",
+    "description": "Generate an Xcode project from a Swift package.",
+    "command": "swift package generate-xcodeproj",
+    "keywords": [
+      "swift",
+      "package",
+      "generate-xcodeproj",
+      "generate",
+      "xcode",
+      "project",
+      "macos"
+    ]
   }
 ]

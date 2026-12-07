@@ -10434,5 +10434,90 @@
       "uniq",
       "head"
     ]
+  },
+  {
+    "title": "nix",
+    "description": "Upgrade the installation of Nix to the latest stable release.",
+    "command": "nix upgrade-nix",
+    "keywords": [
+      "nix",
+      "upgrade-nix",
+      "upgrade",
+      "installation",
+      "latest",
+      "stable",
+      "release"
+    ]
+  },
+  {
+    "title": "batch",
+    "description": "Queue a script to run when the system load permits.",
+    "command": "batch -f {{script}}",
+    "keywords": [
+      "batch",
+      "-f",
+      "queue",
+      "script",
+      "run",
+      "system",
+      "load",
+      "permit"
+    ]
+  },
+  {
+    "title": "lrzuntar",
+    "description": "Extract a .tar.lrz archive in the current directory.",
+    "command": "lrzuntar {{archive}}",
+    "keywords": [
+      "lrzuntar",
+      "extract",
+      "tar",
+      "lrz",
+      "archive",
+      "current",
+      "directory"
+    ]
+  },
+  {
+    "title": "lrzuntar",
+    "description": "Extract a .tar.lrz archive using a specific number of processor threads.",
+    "command": "lrzuntar -p {{threads}} {{archive}}",
+    "keywords": [
+      "lrzuntar",
+      "-p",
+      "extract",
+      "tar",
+      "lrz",
+      "archive",
+      "processor",
+      "threads"
+    ]
+  },
+  {
+    "title": "lrunzip",
+    "description": "Decompress lrzip files in place without renaming them.",
+    "command": "lrunzip {{archive}}",
+    "keywords": [
+      "lrunzip",
+      "decompress",
+      "lrzip",
+      "file",
+      "archive",
+      "without"
+    ]
+  },
+  {
+    "title": "lrunzip",
+    "description": "Decompress an lrzip archive to a chosen name or path.",
+    "command": "lrunzip -o {{output}} {{archive}}",
+    "keywords": [
+      "lrunzip",
+      "-o",
+      "decompress",
+      "lrzip",
+      "file",
+      "output",
+      "path"
+    ]
   }
 ]

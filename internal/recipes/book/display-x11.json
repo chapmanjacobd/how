@@ -3,114 +3,315 @@
     "title": "ffmpeg",
     "description": "Record the screen to a video file",
     "command": "ffmpeg -f x11grab -i :0.0 -c:v libx264 -preset ultrafast {{destination}}",
-    "keywords": ["record", "screen", "desktop", "video", "capture", "screencast", "x11", "xorg"]
+    "keywords": [
+      "record",
+      "screen",
+      "desktop",
+      "video",
+      "capture",
+      "screencast",
+      "x11",
+      "xorg"
+    ]
   },
   {
     "title": "import",
     "description": "Take a screenshot",
     "command": "import -window root {{destination}}",
-    "keywords": ["screenshot", "take", "screen", "capture", "image", "x11", "xorg"]
+    "keywords": [
+      "screenshot",
+      "take",
+      "screen",
+      "capture",
+      "image",
+      "x11",
+      "xorg"
+    ]
   },
   {
     "title": "xrandr",
     "description": "Show screen resolutions and outputs",
     "command": "xrandr",
-    "keywords": ["screen", "resolution", "monitor", "display", "outputs", "x11", "xorg"]
+    "keywords": [
+      "screen",
+      "resolution",
+      "monitor",
+      "display",
+      "outputs",
+      "x11",
+      "xorg"
+    ]
   },
   {
     "title": "xclip",
     "description": "Copy a file's contents to the clipboard",
     "command": "xclip -selection clipboard < {{path}}",
-    "keywords": ["copy", "clipboard", "file", "contents", "x11", "xorg"]
+    "keywords": [
+      "copy",
+      "clipboard",
+      "file",
+      "contents",
+      "x11",
+      "xorg"
+    ]
   },
   {
     "title": "xclip",
     "description": "Paste the clipboard to a file",
     "command": "xclip -selection clipboard -o > {{destination}}",
-    "keywords": ["paste", "clipboard", "save", "file", "x11", "xorg"]
+    "keywords": [
+      "paste",
+      "clipboard",
+      "save",
+      "file",
+      "x11",
+      "xorg"
+    ]
   },
   {
     "title": "xrandr",
     "description": "Set the X11 DPI. Change the reported screen density for all outputs",
     "command": "xrandr --dpi 120",
-    "keywords": ["xrandr", "set", "x11", "dpi", "change", "reported", "screen", "density", "all", "outputs"]
+    "keywords": [
+      "xrandr",
+      "set",
+      "x11",
+      "dpi",
+      "change",
+      "reported",
+      "screen",
+      "density",
+      "all",
+      "outputs"
+    ]
   },
   {
     "title": "xinput",
     "description": "Enable two-finger scrolling on a device. Turn on the libinput scroll method for a pointer",
     "command": "xinput --set-prop {{device}} 'libinput Scroll Method Enabled' 0 0 1",
-    "keywords": ["xinput", "enable", "two-finger", "scrolling", "device", "turn", "libinput", "scroll", "method", "pointer", "enabled"]
+    "keywords": [
+      "xinput",
+      "enable",
+      "two-finger",
+      "scrolling",
+      "device",
+      "turn",
+      "libinput",
+      "scroll",
+      "method",
+      "pointer",
+      "enabled"
+    ]
   },
   {
     "title": "wmctrl",
     "description": "List windows with geometry. Show window IDs, desktops, positions, sizes, and titles",
     "command": "wmctrl -G -l",
-    "keywords": ["wmctrl", "list", "windows", "geometry", "show", "window", "ids", "desktops", "positions", "sizes", "titles"]
+    "keywords": [
+      "wmctrl",
+      "list",
+      "windows",
+      "geometry",
+      "show",
+      "window",
+      "ids",
+      "desktops",
+      "positions",
+      "sizes",
+      "titles"
+    ]
   },
   {
     "title": "setxkbmap",
     "description": "Set a keyboard layout for one device. Apply an XKB layout to a specific input device",
     "command": "setxkbmap -device {{device}} -layout {{layout}}",
-    "keywords": ["setxkbmap", "set", "keyboard", "layout", "one", "device", "apply", "xkb", "specific", "input"]
+    "keywords": [
+      "setxkbmap",
+      "set",
+      "keyboard",
+      "layout",
+      "one",
+      "device",
+      "apply",
+      "xkb",
+      "specific",
+      "input"
+    ]
   },
   {
     "title": "xclip",
     "description": "Copy a file to the X11 clipboard with a MIME type. Set clipboard data of a specific type",
     "command": "xclip -selection clipboard -t {{mime}} < {{path}}",
-    "keywords": ["xclip", "copy", "file", "x11", "clipboard", "mime", "type", "set", "data", "specific"]
+    "keywords": [
+      "xclip",
+      "copy",
+      "file",
+      "x11",
+      "clipboard",
+      "mime",
+      "type",
+      "set",
+      "data",
+      "specific"
+    ]
   },
   {
     "title": "wmctrl",
     "description": "Close a window by title. Ask the window manager to close a matching window",
     "command": "wmctrl -c '{{title}}'",
-    "keywords": ["wmctrl", "close", "window", "title", "ask", "manager", "matching"]
+    "keywords": [
+      "wmctrl",
+      "close",
+      "window",
+      "title",
+      "ask",
+      "manager",
+      "matching"
+    ]
   },
   {
     "title": "wmctrl",
     "description": "Toggle maximize for a window. Maximize or restore a window by ID",
     "command": "wmctrl -i -r {{window}} -b toggle,maximized_horz,maximized_vert",
-    "keywords": ["wmctrl", "toggle", "maximize", "window", "restore", "id"]
+    "keywords": [
+      "wmctrl",
+      "toggle",
+      "maximize",
+      "window",
+      "restore",
+      "id"
+    ]
   },
   {
     "title": "xclip",
     "description": "Save an image from the X11 clipboard. Write clipboard image data to a PNG file",
     "command": "xclip -selection clipboard -target image/png -out > {{path}}",
-    "keywords": ["xclip", "save", "image", "x11", "clipboard", "write", "data", "png", "file"]
+    "keywords": [
+      "xclip",
+      "save",
+      "image",
+      "x11",
+      "clipboard",
+      "write",
+      "data",
+      "png",
+      "file"
+    ]
   },
   {
     "title": "xinput",
     "description": "Swap the middle and right mouse buttons. Remap a pointer's button numbers",
     "command": "xinput --set-button-map {{device}} 1 8 3 4 5 6 7 2 9",
-    "keywords": ["xinput", "swap", "middle", "right", "mouse", "buttons", "remap", "pointer", "button", "numbers"]
+    "keywords": [
+      "xinput",
+      "swap",
+      "middle",
+      "right",
+      "mouse",
+      "buttons",
+      "remap",
+      "pointer",
+      "button",
+      "numbers"
+    ]
   },
   {
     "title": "xinput",
     "description": "Reset a pointer's coordinate transform. Restore the identity matrix after rotation or calibration",
     "command": "xinput set-prop {{device}} 'Coordinate Transformation Matrix' 1 0 0 0 1 0 0 0 1",
-    "keywords": ["xinput", "reset", "pointer", "coordinate", "transform", "restore", "identity", "matrix", "after", "rotation", "calibration", "set-prop", "transformation"]
+    "keywords": [
+      "xinput",
+      "reset",
+      "pointer",
+      "coordinate",
+      "transform",
+      "restore",
+      "identity",
+      "matrix",
+      "after",
+      "rotation",
+      "calibration",
+      "set-prop",
+      "transformation"
+    ]
   },
   {
     "title": "xmodmap",
     "description": "Disable the Caps Lock modifier. Remove the Lock modifier from the Caps Lock key",
     "command": "xmodmap -e 'clear Lock'",
-    "keywords": ["xmodmap", "disable", "caps", "lock", "modifier", "remove", "key", "clear"]
+    "keywords": [
+      "xmodmap",
+      "disable",
+      "caps",
+      "lock",
+      "modifier",
+      "remove",
+      "key",
+      "clear"
+    ]
   },
   {
     "title": "xsel",
     "description": "Copy a file to the X11 clipboard. Read stdin into the clipboard selection",
     "command": "xsel --clipboard --input < {{path}}",
-    "keywords": ["xsel", "copy", "file", "x11", "clipboard", "read", "stdin", "selection"]
+    "keywords": [
+      "xsel",
+      "copy",
+      "file",
+      "x11",
+      "clipboard",
+      "read",
+      "stdin",
+      "selection"
+    ]
   },
   {
     "title": "xsel",
     "description": "Print the X11 clipboard. Write clipboard contents to stdout",
     "command": "xsel --clipboard --output",
-    "keywords": ["xsel", "print", "x11", "clipboard", "write", "contents", "stdout"]
+    "keywords": [
+      "xsel",
+      "print",
+      "x11",
+      "clipboard",
+      "write",
+      "contents",
+      "stdout"
+    ]
   },
   {
     "title": "xcalib",
     "description": "Apply a warm screen tint with xcalib. Reduce blue light through per-channel gamma ramps on X11",
     "command": "xcalib -red 1 1 99 -green 1 1 95 -blue 1 1 90 -contrast 99 -alter",
-    "keywords": ["xcalib", "apply", "warm", "screen", "tint", "reduce", "blue", "light", "through", "per-channel", "gamma", "ramps", "x11"]
+    "keywords": [
+      "xcalib",
+      "apply",
+      "warm",
+      "screen",
+      "tint",
+      "reduce",
+      "blue",
+      "light",
+      "through",
+      "per-channel",
+      "gamma",
+      "ramps",
+      "x11"
+    ]
+  },
+  {
+    "title": "feh",
+    "description": "Show an image slideshow one time, then exit.",
+    "command": "feh --cycle-once {{images}}",
+    "keywords": [
+      "feh",
+      "--cycle-once",
+      "show",
+      "image",
+      "slideshow",
+      "once",
+      "exit",
+      "x11"
+    ]
   }
 ]
