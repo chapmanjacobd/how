@@ -13709,5 +13709,130 @@
       "pkg",
       "freebsd"
     ]
+  },
+  {
+    "title": "rsync",
+    "description": "Download every file matching a remote glob, with progress and partial files.",
+    "command": "rsync -avzPs '{{user}}@{{host}}:{{path}}/*' {{destination}}",
+    "keywords": [
+      "download",
+      "remote",
+      "glob",
+      "wildcard",
+      "rsync",
+      "progress",
+      "partial",
+      "protect-args",
+      "fetch",
+      "copy",
+      "files",
+      "ssh"
+    ]
+  },
+  {
+    "title": "rsync",
+    "description": "Download a remote glob over a non-standard SSH port, using a specific key.",
+    "command": "rsync -e 'ssh -p {{port}} -i {{key}}' -avzPs '{{user}}@{{host}}:{{path}}/*' {{destination}}",
+    "keywords": [
+      "download",
+      "remote",
+      "glob",
+      "wildcard",
+      "rsync",
+      "ssh",
+      "port",
+      "identity",
+      "key",
+      "private",
+      "progress",
+      "partial",
+      "non-standard"
+    ]
+  },
+  {
+    "title": "ssh",
+    "description": "List candidate identity files in ~/.ssh, skipping known_hosts and config.",
+    "command": "ls ~/.ssh | grep -v known_hosts | grep -v config",
+    "keywords": [
+      "list",
+      "identity",
+      "key",
+      "files",
+      "ssh",
+      "directory",
+      "known_hosts",
+      "config",
+      "skip",
+      "candidates"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Print the hostname column of /etc/hosts, skipping blank lines and comments.",
+    "command": "awk '!/^#/ && NF {print $2}' /etc/hosts",
+    "keywords": [
+      "hostname",
+      "hostnames",
+      "hosts",
+      "etc",
+      "print",
+      "column",
+      "awk",
+      "server",
+      "skip",
+      "comments",
+      "blank",
+      "lines"
+    ]
+  },
+  {
+    "title": "ls",
+    "description": "List the .nix files in the current directory, hidden ones included.",
+    "command": "ls -a | grep '\\.nix$'",
+    "keywords": [
+      "list",
+      "nix",
+      "files",
+      "current",
+      "directory",
+      "hidden",
+      "dotfiles",
+      "expression",
+      "including"
+    ]
+  },
+  {
+    "title": "nix-shell",
+    "description": "Start a Nix shell from a local expression, with no binary substitutes.",
+    "command": "nix-shell {{nixfile}} --option substitute false",
+    "keywords": [
+      "nix-shell",
+      "nix",
+      "shell",
+      "local",
+      "expression",
+      "file",
+      "offline",
+      "substitute",
+      "build",
+      "dependencies",
+      "environment"
+    ]
+  },
+  {
+    "title": "nix-build",
+    "description": "Build the package a local .nix file describes, using callPackage.",
+    "command": "nix-build -E 'with import <nixpkgs> {} ; callPackage ./{{nixfile}} {}'",
+    "keywords": [
+      "nix-build",
+      "nix",
+      "build",
+      "package",
+      "local",
+      "file",
+      "callpackage",
+      "expression",
+      "default.nix"
+    ]
   }
 ]
