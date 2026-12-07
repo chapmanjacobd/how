@@ -1054,5 +1054,11 @@
     "description": "Install how completions in fish",
     "command": "how completions fish | source",
     "keywords": ["install", "how", "completions", "completion", "fish"]
+  },
+  {
+    "title": "atuin",
+    "description": "Enable atuin in fish but keep the up arrow",
+    "command": "atuin init fish --disable-up-arrow | source",
+    "keywords": ["enable", "atuin", "fish", "keep", "disable", "up", "arrow", "init"]
   }
 ]

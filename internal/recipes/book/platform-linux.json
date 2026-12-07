@@ -1270,5 +1270,29 @@
     "description": "Show system hardware information from the BIOS",
     "command": "sudo dmidecode -t system",
     "keywords": ["show", "system", "hardware", "bios", "dmidecode"]
+  },
+  {
+    "title": "column",
+    "description": "Format a colon-separated file as a table",
+    "command": "column -t -s ':' -N {{columns}} -H {{hidden}} {{path}}",
+    "keywords": ["format", "colon", "separated", "file", "table", "columns", "column"]
+  },
+  {
+    "title": "column",
+    "description": "Format /etc/passwd as a table",
+    "command": "column -t -s ':' -N USER,PW,UID,GID,GECOS,HOME,SHELL -H PW,GECOS /etc/passwd",
+    "keywords": ["format", "etc", "passwd", "users", "table", "columns", "column"]
+  },
+  {
+    "title": "column",
+    "description": "Output a colon-separated file as JSON",
+    "command": "column -J -s ':' -N {{columns}} -H {{hidden}} {{path}}",
+    "keywords": ["output", "colon", "separated", "file", "json", "columns", "column"]
+  },
+  {
+    "title": "column",
+    "description": "Output /etc/passwd as JSON",
+    "command": "column -J -s ':' -N USER,PW,UID,GID,GECOS,HOME,SHELL -H PW,GECOS /etc/passwd",
+    "keywords": ["output", "etc", "passwd", "users", "json", "columns", "column"]
   }
 ]

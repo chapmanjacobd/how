@@ -8153,5 +8153,431 @@
       "fzf",
       "how"
     ]
+  },
+  {
+    "title": "atuin",
+    "description": "Show which atuin configuration files are in use",
+    "command": "atuin info",
+    "keywords": [
+      "show",
+      "atuin",
+      "config",
+      "configuration",
+      "paths",
+      "files",
+      "info"
+    ]
+  },
+  {
+    "title": "atuin",
+    "description": "Open the atuin search UI filtered to a term",
+    "command": "atuin search -i {{pattern}}",
+    "keywords": [
+      "open",
+      "atuin",
+      "search",
+      "interactive",
+      "filter",
+      "history"
+    ]
+  },
+  {
+    "title": "atuin",
+    "description": "Search atuin for commands that succeeded after a time",
+    "command": "atuin search --exit 0 --after '{{date}}' {{command}}",
+    "keywords": [
+      "search",
+      "atuin",
+      "successful",
+      "succeeded",
+      "exit",
+      "status",
+      "after",
+      "time",
+      "history"
+    ]
+  },
+  {
+    "title": "atuin",
+    "description": "Show your most frequent commands with atuin stats",
+    "command": "atuin stats week --filter-mode session",
+    "keywords": [
+      "show",
+      "atuin",
+      "stats",
+      "statistics",
+      "most",
+      "frequent",
+      "commands",
+      "week",
+      "filter"
+    ]
+  },
+  {
+    "title": "atuin",
+    "description": "Preview atuin history deduplication",
+    "command": "atuin history dedup --dry-run --before '{{date}}' --dupkeep 1",
+    "keywords": [
+      "preview",
+      "atuin",
+      "history",
+      "dedup",
+      "deduplicate",
+      "dry",
+      "run",
+      "before"
+    ]
+  },
+  {
+    "title": "atuin",
+    "description": "Deduplicate atuin history before a date",
+    "command": "atuin history dedup --before '{{date}}' --dupkeep 1",
+    "keywords": [
+      "deduplicate",
+      "atuin",
+      "history",
+      "dedup",
+      "before",
+      "date",
+      "duplicates"
+    ]
+  },
+  {
+    "title": "atuin",
+    "description": "Enable atuin command output capture",
+    "command": "atuin config enable output-capture",
+    "keywords": [
+      "enable",
+      "atuin",
+      "output",
+      "capture",
+      "config",
+      "history"
+    ]
+  },
+  {
+    "title": "atuin",
+    "description": "Search the output of past commands with atuin",
+    "command": "atuin output search '{{pattern}}'",
+    "keywords": [
+      "search",
+      "atuin",
+      "output",
+      "past",
+      "commands",
+      "history"
+    ]
+  },
+  {
+    "title": "atuin",
+    "description": "Create an atuin script from the last commands",
+    "command": "atuin scripts new '{{name}}' --last {{count}} --tags '{{tag}}' --description '{{description}}'",
+    "keywords": [
+      "create",
+      "atuin",
+      "script",
+      "scripts",
+      "new",
+      "recent",
+      "commands",
+      "tags"
+    ]
+  },
+  {
+    "title": "atuin",
+    "description": "List saved atuin scripts",
+    "command": "atuin scripts list",
+    "keywords": [
+      "list",
+      "atuin",
+      "scripts",
+      "saved"
+    ]
+  },
+  {
+    "title": "atuin",
+    "description": "Run a saved atuin script",
+    "command": "atuin scripts run '{{name}}'",
+    "keywords": [
+      "run",
+      "atuin",
+      "script",
+      "scripts",
+      "saved"
+    ]
+  },
+  {
+    "title": "atuin",
+    "description": "Record commands run by Claude Code in atuin",
+    "command": "atuin hook install claude-code",
+    "keywords": [
+      "record",
+      "capture",
+      "atuin",
+      "ai",
+      "agent",
+      "claude",
+      "code",
+      "hook"
+    ]
+  },
+  {
+    "title": "atuin",
+    "description": "Let an AI agent search atuin history",
+    "command": "atuin mcp install claude-code",
+    "keywords": [
+      "let",
+      "ai",
+      "agent",
+      "search",
+      "atuin",
+      "history",
+      "mcp",
+      "claude",
+      "code"
+    ]
+  },
+  {
+    "title": "atuin",
+    "description": "Show atuin sync status for each host",
+    "command": "atuin store status",
+    "keywords": [
+      "show",
+      "atuin",
+      "sync",
+      "status",
+      "host",
+      "hosts",
+      "store"
+    ]
+  },
+  {
+    "title": "just",
+    "description": "Run a recipe with just",
+    "command": "just {{recipe}}",
+    "keywords": [
+      "run",
+      "just",
+      "recipe",
+      "task",
+      "command"
+    ]
+  },
+  {
+    "title": "just",
+    "description": "List the recipes in a justfile",
+    "command": "just --list",
+    "keywords": [
+      "list",
+      "just",
+      "recipes",
+      "justfile",
+      "tasks"
+    ]
+  },
+  {
+    "title": "just",
+    "description": "Pick a just recipe interactively with fzf",
+    "command": "just --choose",
+    "keywords": [
+      "pick",
+      "choose",
+      "just",
+      "recipe",
+      "interactive",
+      "fzf"
+    ]
+  },
+  {
+    "title": "just",
+    "description": "Check justfile formatting",
+    "command": "just --fmt --check",
+    "keywords": [
+      "check",
+      "just",
+      "justfile",
+      "format",
+      "formatting",
+      "fmt",
+      "ci"
+    ]
+  },
+  {
+    "title": "just",
+    "description": "Format a justfile",
+    "command": "just --fmt",
+    "keywords": [
+      "format",
+      "just",
+      "justfile",
+      "fmt"
+    ]
+  },
+  {
+    "title": "just",
+    "description": "Show the arguments a just recipe takes",
+    "command": "just --usage {{recipe}}",
+    "keywords": [
+      "show",
+      "just",
+      "recipe",
+      "arguments",
+      "usage",
+      "parameters"
+    ]
+  },
+  {
+    "title": "just",
+    "description": "List just recipe groups",
+    "command": "just --groups",
+    "keywords": [
+      "list",
+      "just",
+      "recipe",
+      "groups",
+      "categories"
+    ]
+  },
+  {
+    "title": "just",
+    "description": "List the recipes in a just group",
+    "command": "just --list --group {{group}}",
+    "keywords": [
+      "list",
+      "just",
+      "recipes",
+      "group",
+      "justfile"
+    ]
+  },
+  {
+    "title": "just",
+    "description": "Run a recipe from the global justfile",
+    "command": "just --global-justfile {{recipe}}",
+    "keywords": [
+      "run",
+      "just",
+      "recipe",
+      "global",
+      "justfile",
+      "home"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Stage only part of a file",
+    "command": "git add -p {{path}}",
+    "keywords": [
+      "stage",
+      "partial",
+      "part",
+      "file",
+      "interactive",
+      "patch",
+      "git",
+      "add"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Edit the commit message in your editor before committing",
+    "command": "git commit -e -m '{{pattern}}'",
+    "keywords": [
+      "edit",
+      "commit",
+      "message",
+      "editor",
+      "before",
+      "git"
+    ]
+  },
+  {
+    "title": "gh",
+    "description": "Render a Markdown file as GitHub Flavored Markdown",
+    "command": "gh api markdown -F mode=gfm -F text=@{{path}} -F context={{owner}}/{{repo}}",
+    "keywords": [
+      "render",
+      "markdown",
+      "github",
+      "flavored",
+      "gfm",
+      "gh",
+      "api"
+    ]
+  },
+  {
+    "title": "gh",
+    "description": "Enable automatic branch deletion after merge on GitHub",
+    "command": "gh api repos/{{owner}}/{{repo}} --method PATCH --field delete_branch_on_merge=true",
+    "keywords": [
+      "enable",
+      "automatic",
+      "branch",
+      "deletion",
+      "delete",
+      "merge",
+      "github",
+      "repo",
+      "gh"
+    ]
+  },
+  {
+    "title": "gh",
+    "description": "Enable automatic branch deletion for all GitHub repositories",
+    "command": "gh repo list --no-archived --source --limit 100 --json name --jq '.[] | .name' | xargs -I{} gh api 'repos/{{owner}}/{}' --silent --method PATCH --field delete_branch_on_merge=true",
+    "keywords": [
+      "enable",
+      "automatic",
+      "branch",
+      "deletion",
+      "delete",
+      "merge",
+      "all",
+      "github",
+      "repositories",
+      "gh"
+    ]
+  },
+  {
+    "title": "gh",
+    "description": "Add a server SSH key to GitHub",
+    "command": "ssh {{user}}@{{host}} 'cat ~/.ssh/id_ed25519.pub' | gh ssh-key add --title '{{name}}'",
+    "keywords": [
+      "add",
+      "server",
+      "ssh",
+      "key",
+      "github",
+      "gh",
+      "remote"
+    ]
+  },
+  {
+    "title": "pip",
+    "description": "Require a virtual environment for pip installs",
+    "command": "pip config set global.require-virtualenv True",
+    "keywords": [
+      "require",
+      "virtual",
+      "environment",
+      "virtualenv",
+      "pip",
+      "config"
+    ]
+  },
+  {
+    "title": "uv",
+    "description": "Create a uv virtual environment with pip",
+    "command": "uv venv --seed {{path}}",
+    "keywords": [
+      "create",
+      "python",
+      "virtual",
+      "environment",
+      "venv",
+      "pip",
+      "seed",
+      "uv"
+    ]
   }
 ]
