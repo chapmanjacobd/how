@@ -897,5 +897,128 @@
       "key",
       "identity"
     ]
+  },
+  {
+    "title": "shell",
+    "description": "Only when it was nonzero, print the previous exit status.",
+    "command": "RETVAL=$?; [ \"$RETVAL\" -ne 0 ] && echo \"$RETVAL\"",
+    "keywords": [
+      "exit",
+      "status",
+      "retval",
+      "nonzero",
+      "previous",
+      "was",
+      "echo",
+      "when"
+    ]
+  },
+  {
+    "title": "echo",
+    "description": "Write a message to standard error rather than standard output.",
+    "command": "echo \"$@\" 1>&2",
+    "keywords": [
+      "stderr",
+      "standard error",
+      "message",
+      "write",
+      "standard",
+      "error",
+      "instead",
+      "output",
+      "echo"
+    ]
+  },
+  {
+    "title": "shift",
+    "description": "Discard the options getopts parsed before reading positional arguments.",
+    "command": "shift $((OPTIND-1))",
+    "keywords": [
+      "getopts",
+      "options",
+      "positional",
+      "arguments",
+      "discard",
+      "parsed",
+      "before",
+      "reading",
+      "shift",
+      "optind-1"
+    ]
+  },
+  {
+    "title": "fre",
+    "description": "Record the current directory in fre's frequency database.",
+    "command": "fre --add \"$PWD\"",
+    "keywords": [
+      "record",
+      "current",
+      "directory",
+      "frequency",
+      "fre",
+      "database"
+    ]
+  },
+  {
+    "title": "eval",
+    "description": "Load the fields of the rustc target triple into the shell you are currently using.",
+    "command": "eval \"$(rustc --print cfg | grep target)\"",
+    "keywords": [
+      "rustc",
+      "target",
+      "triple",
+      "environment",
+      "variables",
+      "load",
+      "fields",
+      "current",
+      "shell",
+      "eval",
+      "grep"
+    ]
+  },
+  {
+    "title": "rbenv",
+    "description": "Initialize rbenv in the current shell and skip rewriting the shims.",
+    "command": "eval \"$(command rbenv init - --no-rehash)\"",
+    "keywords": [
+      "init",
+      "shims",
+      "ruby",
+      "no-rehash",
+      "initialize",
+      "rbenv",
+      "rewriting",
+      "eval",
+      "command"
+    ]
+  },
+  {
+    "title": "direnv",
+    "description": "Install the direnv hook so it applies to the current shell.",
+    "command": "eval \"$(direnv hook $SHELL)\"",
+    "keywords": [
+      "hook",
+      "current",
+      "shell",
+      "environment",
+      "install",
+      "direnv",
+      "eval"
+    ]
+  },
+  {
+    "title": "cd",
+    "description": "Enter a directory only when its path exists.",
+    "command": "[ -d \"{{path}}\" ] && cd \"{{path}}\" || echo \"{{path}} doesn't exist\"",
+    "keywords": [
+      "directory",
+      "path",
+      "exists",
+      "enter",
+      "change",
+      "conditional",
+      "cd"
+    ]
   }
 ]

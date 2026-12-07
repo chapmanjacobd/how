@@ -24391,5 +24391,1187 @@
       "record",
       "each"
     ]
+  },
+  {
+    "title": "git",
+    "description": "Print the branch upstream of the current branch.",
+    "command": "git rev-parse --abbrev-ref --symbolic-full-name '@{u}'",
+    "keywords": [
+      "upstream",
+      "branch",
+      "current",
+      "symbolic",
+      "rev-parse",
+      "abbrev-ref",
+      "symbolic-full-name"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Check if the current directory sits inside a Git work tree.",
+    "command": "git rev-parse --is-inside-work-tree",
+    "keywords": [
+      "inside",
+      "work tree",
+      "repository",
+      "check",
+      "current",
+      "directory",
+      "git",
+      "work",
+      "tree",
+      "rev-parse",
+      "is-inside-work-tree"
+    ]
+  },
+  {
+    "title": "fzf",
+    "description": "Pick, for a query, the best non-interactive fzf match.",
+    "command": "fzf --filter=\"{{query}}\" | head -n1",
+    "keywords": [
+      "filter",
+      "query",
+      "non-interactive",
+      "best",
+      "match",
+      "pick",
+      "fzf",
+      "head"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Print the Git tag that is most recent in commit order.",
+    "command": "git describe --tags $(git rev-list --tags --max-count=1)",
+    "keywords": [
+      "recent",
+      "tag",
+      "commit",
+      "describe",
+      "git",
+      "order",
+      "tags",
+      "rev-list",
+      "max-count"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Delete the local branches already merged into HEAD.",
+    "command": "git branch --no-color --merged | grep -vE \"^(\\*|\\s*(master|develop|dev)\\s*$)\" | xargs -n 1 git branch -d",
+    "keywords": [
+      "merged",
+      "local",
+      "branches",
+      "cleanup",
+      "have",
+      "already",
+      "head",
+      "branch",
+      "no-color",
+      "grep",
+      "master",
+      "develop",
+      "xargs"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Show the Git configuration as an aligned, sorted table.",
+    "command": "git config --list | sed 's/=/|/' | sort -u | column -s'|' -t",
+    "keywords": [
+      "config",
+      "sorted",
+      "aligned",
+      "table",
+      "git",
+      "configuration",
+      "sort",
+      "column"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "List the tracked files that are modified but not staged for commit.",
+    "command": "git ls-files -m",
+    "keywords": [
+      "modified",
+      "tracked",
+      "files",
+      "staged",
+      "commit",
+      "ls-files"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Configure Git to rebase local commits on pull instead of creating merge commits.",
+    "command": "git config --global pull.rebase true",
+    "keywords": [
+      "pull",
+      "rebase",
+      "merge",
+      "commits",
+      "config",
+      "linearize",
+      "pulling",
+      "merge commits",
+      "global",
+      "pull.rebase",
+      "true",
+      "instead"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "During an interactive rebase, automatically squash fixup and squash commits.",
+    "command": "git config --global rebase.autosquash true",
+    "keywords": [
+      "rebase",
+      "autosquash",
+      "fixup",
+      "squash",
+      "config",
+      "automatically",
+      "commits",
+      "during",
+      "interactive",
+      "global",
+      "rebase.autosquash",
+      "true"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Delete remote-tracking branches that the remote no longer has.",
+    "command": "git config --global fetch.prune true",
+    "keywords": [
+      "fetch",
+      "prune",
+      "remote-tracking",
+      "branches",
+      "config",
+      "longer",
+      "exist",
+      "remote",
+      "global",
+      "fetch.prune",
+      "true"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Push the current branch to a remote branch of the same name.",
+    "command": "git config --global push.default current",
+    "keywords": [
+      "push",
+      "default",
+      "current",
+      "branch",
+      "config",
+      "remote",
+      "name",
+      "global",
+      "push.default"
+    ]
+  },
+  {
+    "title": "fre",
+    "description": "Show paths in order of fre visit frequency.",
+    "command": "fre --sorted",
+    "keywords": [
+      "paths",
+      "visit",
+      "frequency",
+      "sorted",
+      "ordered",
+      "fre"
+    ]
+  },
+  {
+    "title": "jq",
+    "description": "Page through JSON that is colorized and pretty-printed.",
+    "command": "jq -C . {{file}} | less -R",
+    "keywords": [
+      "colorized",
+      "pretty",
+      "json",
+      "less",
+      "page",
+      "through",
+      "pretty-printed",
+      "file"
+    ]
+  },
+  {
+    "title": "gron",
+    "description": "Flatten JSON into variable assignments that are greppable.",
+    "command": "gron -c {{file}}",
+    "keywords": [
+      "flatten",
+      "json",
+      "greppable",
+      "assignments",
+      "variable",
+      "gron",
+      "file"
+    ]
+  },
+  {
+    "title": "docker",
+    "description": "Disable autostart for every Docker container.",
+    "command": "docker update --restart=no $(docker ps -a -q)",
+    "keywords": [
+      "autostart",
+      "restart",
+      "container",
+      "disable",
+      "docker",
+      "update"
+    ]
+  },
+  {
+    "title": "bazel",
+    "description": "Run a single test target in Bazel.",
+    "command": "bazel test {{target}}",
+    "keywords": [
+      "test",
+      "target",
+      "build",
+      "bazel"
+    ]
+  },
+  {
+    "title": "shellcheck",
+    "description": "Apply the fixes from shellcheck as a Git patch.",
+    "command": "shellcheck -x -f diff {{file}} | git apply",
+    "keywords": [
+      "fixes",
+      "patch",
+      "git apply",
+      "diff",
+      "lint",
+      "apply",
+      "shellcheck",
+      "git",
+      "file"
+    ]
+  },
+  {
+    "title": "shfmt",
+    "description": "Format a shell script in place, using three-space indentation.",
+    "command": "shfmt -w -i 3 -ci -bn {{file}}",
+    "keywords": [
+      "format",
+      "shell",
+      "script",
+      "indent",
+      "in place",
+      "place",
+      "three-space",
+      "indentation",
+      "shfmt",
+      "file"
+    ]
+  },
+  {
+    "title": "7z",
+    "description": "Extract an archive in 7z format that is protected by a password.",
+    "command": "7z x {{archive}} -p{{password}}",
+    "keywords": [
+      "extract",
+      "password",
+      "protected",
+      "archive",
+      "password-protected"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Open the commit editor with the full diff displayed beneath the message.",
+    "command": "git commit -v",
+    "keywords": [
+      "commit",
+      "editor",
+      "diff",
+      "verbose",
+      "open",
+      "full",
+      "shown",
+      "below",
+      "message"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Show Git stashes in a table with aligned columns.",
+    "command": "git stash list --color=always | sed 's/:/|/' | column -s'|' -t",
+    "keywords": [
+      "stash",
+      "table",
+      "aligned",
+      "columns",
+      "git",
+      "stashes",
+      "color",
+      "always",
+      "column"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Show the commit log in one-line form as a table.",
+    "command": "git log --pretty=oneline --abbrev-commit --color=always | sed 's/ /|/' | column -s'|' -t",
+    "keywords": [
+      "log",
+      "one-line",
+      "table",
+      "abbrev",
+      "columns",
+      "commit",
+      "pretty",
+      "oneline",
+      "abbrev-commit",
+      "color",
+      "always",
+      "column"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "List Git tags together with a colored label.",
+    "command": "git tag | awk '{print \"\\x1b[31;1mtag\\x1b[m\\t\" $1}'",
+    "keywords": [
+      "tag",
+      "colored",
+      "label",
+      "git",
+      "tags",
+      "1mtag"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "List branches, including remotes, ordered by commit date.",
+    "command": "git branch --all --sort=committerdate | grep -v HEAD | sed \"s/.* //\" | sed \"s#remotes/[^/]*/##\"",
+    "keywords": [
+      "branches",
+      "commit date",
+      "remotes",
+      "sorted",
+      "ordered",
+      "commit",
+      "date",
+      "including",
+      "branch",
+      "sort",
+      "committerdate",
+      "grep",
+      "head",
+      "s#remotes"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "List the added, copied, or modified files that are staged for commit.",
+    "command": "git diff-index --name-only --diff-filter=ACM --cached HEAD",
+    "keywords": [
+      "staged",
+      "added",
+      "copied",
+      "modified",
+      "files",
+      "commit",
+      "diff-index",
+      "name-only",
+      "diff-filter",
+      "cached",
+      "head"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Show a compact commit graph in color with relative dates.",
+    "command": "git log --graph --color=always --format='%C(auto)%h%d %s %C(black)%C(bold)%cr'",
+    "keywords": [
+      "graph",
+      "compact",
+      "relative",
+      "dates",
+      "log",
+      "colored",
+      "commit",
+      "color",
+      "always",
+      "format",
+      "auto",
+      "black",
+      "bold"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Tell Git to ignore local changes made to a tracked file.",
+    "command": "git update-index --assume-unchanged {{file}}",
+    "keywords": [
+      "ignore",
+      "local",
+      "changes",
+      "assume-unchanged",
+      "tracked",
+      "tell",
+      "git",
+      "file",
+      "update-index"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Automatically stash local changes before a rebase.",
+    "command": "git config --global rebase.autoStash true",
+    "keywords": [
+      "stash",
+      "rebase",
+      "autostash",
+      "local",
+      "changes",
+      "automatically",
+      "before",
+      "rebasing",
+      "config",
+      "global",
+      "rebase.autostash",
+      "true"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Use one global file to hold the ignore patterns.",
+    "command": "git config --global core.excludesfile ~/.gitignore",
+    "keywords": [
+      "global",
+      "ignore",
+      "patterns",
+      "excludesfile",
+      "file",
+      "config",
+      "core.excludesfile",
+      "gitignore"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Expand a short remote prefix into SSH URLs for GitHub.",
+    "command": "git config --global url.\"git@github.com:\".insteadOf \"g:\"",
+    "keywords": [
+      "insteadof",
+      "remote",
+      "github",
+      "ssh",
+      "short",
+      "expand",
+      "prefix",
+      "urls",
+      "config",
+      "global",
+      "url",
+      "github.com"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "By default, set new branches to rebase against their upstream.",
+    "command": "git config --global branch.autosetuprebase always",
+    "keywords": [
+      "branch",
+      "autosetuprebase",
+      "upstream",
+      "rebase",
+      "default",
+      "new",
+      "branches",
+      "against",
+      "their",
+      "config",
+      "global",
+      "branch.autosetuprebase",
+      "always"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Load a second Git configuration file to hold machine-local settings.",
+    "command": "git config --global include.path ~/.gitconfig.local",
+    "keywords": [
+      "include",
+      "local",
+      "machine",
+      "config",
+      "second",
+      "load",
+      "git",
+      "configuration",
+      "file",
+      "machine-local",
+      "settings",
+      "global",
+      "include.path",
+      "gitconfig.local"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Set Git's credential helper to the manager-core backend.",
+    "command": "git config --global credential.helper manager-core",
+    "keywords": [
+      "credential",
+      "manager",
+      "https",
+      "git",
+      "config",
+      "global",
+      "credential.helper",
+      "manager-core"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "On commit, convert CRLF to LF while leaving working-tree files alone.",
+    "command": "git config --global core.autocrlf input",
+    "keywords": [
+      "autocrlf",
+      "crlf",
+      "lf",
+      "line endings",
+      "commit",
+      "convert",
+      "leaving",
+      "working-tree",
+      "files",
+      "alone",
+      "config",
+      "global",
+      "core.autocrlf",
+      "input"
+    ]
+  },
+  {
+    "title": "jq",
+    "description": "List every path found in a JSON document.",
+    "command": "jq '[path(..)|map(if type==\"number\" then \"[]\" else tostring end)|join(\".\")|split(\".[]\")|join(\"[]\")]|unique|map(\".\"+.)|.[]' -r",
+    "keywords": [
+      "paths",
+      "json",
+      "document",
+      "path",
+      "type",
+      "number",
+      "else",
+      "tostring",
+      "join",
+      "split",
+      "unique"
+    ]
+  },
+  {
+    "title": "jq",
+    "description": "List the names and download URLs of release assets as records.",
+    "command": "jq '.assets | map(.name + \";\" + .browser_download_url) | .[]' -r",
+    "keywords": [
+      "release",
+      "assets",
+      "names",
+      "download",
+      "urls",
+      "asset",
+      "records",
+      "name",
+      "browser_download_url"
+    ]
+  },
+  {
+    "title": "jq",
+    "description": "Print the ID of the first item whose boolean field is true.",
+    "command": "jq '[.items[] | select(.available==true)][0].id'",
+    "keywords": [
+      "first",
+      "id",
+      "boolean",
+      "true",
+      "field",
+      "whose",
+      "items",
+      "select",
+      "available"
+    ]
+  },
+  {
+    "title": "curl",
+    "description": "List the download URLs found in the latest GitHub release.",
+    "command": "curl https://api.github.com/repos/{{owner}}/{{repo}}/releases/latest | jq -r '.assets[].browser_download_url'",
+    "keywords": [
+      "github",
+      "release",
+      "download",
+      "urls",
+      "assets",
+      "latest",
+      "curl",
+      "https",
+      "api.github.com",
+      "repos",
+      "owner",
+      "repo",
+      "releases",
+      "browser_download_url"
+    ]
+  },
+  {
+    "title": "bazel",
+    "description": "Print the directory that Bazel uses as its output base.",
+    "command": "bazel info | grep output_base | awk '{print $NF}'",
+    "keywords": [
+      "output_base",
+      "directory",
+      "info",
+      "base",
+      "bazel",
+      "output",
+      "grep"
+    ]
+  },
+  {
+    "title": "beautysh",
+    "description": "With beautysh, format a shell script while preserving parameter-only lines.",
+    "command": "beautysh -i 3 -s paronly {{file}}",
+    "keywords": [
+      "format",
+      "shell",
+      "script",
+      "parameter",
+      "indent",
+      "beautysh",
+      "preserving",
+      "parameter-only",
+      "lines",
+      "paronly",
+      "file"
+    ]
+  },
+  {
+    "title": "js-beautify",
+    "description": "In place, reformat a JavaScript file.",
+    "command": "js-beautify {{file}}",
+    "keywords": [
+      "reformat",
+      "javascript",
+      "file",
+      "beautify",
+      "place",
+      "js-beautify"
+    ]
+  },
+  {
+    "title": "nvim",
+    "description": "Use headless Neovim to reindent a file.",
+    "command": "nvim --headless --noplugin -n -u NONE -c ':normal gg=G' +wq {{file}}",
+    "keywords": [
+      "reindent",
+      "headless",
+      "file",
+      "neovim",
+      "normal",
+      "nvim",
+      "noplugin",
+      "none"
+    ]
+  },
+  {
+    "title": "upx",
+    "description": "With maximum UPX settings, compress an executable.",
+    "command": "upx --best --lzma {{binary}}",
+    "keywords": [
+      "compress",
+      "executable",
+      "binary",
+      "maximum",
+      "upx",
+      "settings",
+      "best",
+      "lzma"
+    ]
+  },
+  {
+    "title": "cross",
+    "description": "For another target, cross-compile a Rust project.",
+    "command": "cross build --release --target {{target}}",
+    "keywords": [
+      "cross-compile",
+      "rust",
+      "target",
+      "release",
+      "project",
+      "another",
+      "cross",
+      "build"
+    ]
+  },
+  {
+    "title": "cargo",
+    "description": "Install a crate from the nightly toolchain with default features disabled.",
+    "command": "cargo +nightly install --no-default-features {{crate}}",
+    "keywords": [
+      "install",
+      "crate",
+      "nightly",
+      "no-default-features",
+      "toolchain",
+      "default",
+      "features",
+      "cargo"
+    ]
+  },
+  {
+    "title": "rustup",
+    "description": "Install the LLVM tools that belong to the nightly Rust toolchain.",
+    "command": "rustup component add llvm-tools-preview --toolchain nightly",
+    "keywords": [
+      "llvm",
+      "tools",
+      "nightly",
+      "component",
+      "install",
+      "rust",
+      "toolchain",
+      "rustup",
+      "llvm-tools-preview"
+    ]
+  },
+  {
+    "title": "svgexport",
+    "description": "Rasterize an SVG to 1.5 times its native size.",
+    "command": "svgexport {{input.svg}} {{output.png}} 1.5x",
+    "keywords": [
+      "rasterize",
+      "svg",
+      "png",
+      "scale",
+      "1.5",
+      "times",
+      "native",
+      "size",
+      "svgexport",
+      "input.svg",
+      "output.png",
+      "1.5x"
+    ]
+  },
+  {
+    "title": "luarocks",
+    "description": "Install a rock for Lua.",
+    "command": "luarocks install {{rock}}",
+    "keywords": [
+      "install",
+      "lua",
+      "rock",
+      "package",
+      "luarocks"
+    ]
+  },
+  {
+    "title": "cqlsh",
+    "description": "Use cqlsh to connect to a Cassandra database.",
+    "command": "cqlsh {{host}} {{port}}",
+    "keywords": [
+      "connect",
+      "cassandra",
+      "database",
+      "host",
+      "port",
+      "cqlsh"
+    ]
+  },
+  {
+    "title": "pipx",
+    "description": "Add the programs installed by pipx to the shell path.",
+    "command": "python3 -m pipx ensurepath",
+    "keywords": [
+      "ensurepath",
+      "path",
+      "programs",
+      "python",
+      "pipx-installed",
+      "shell",
+      "python3",
+      "pipx"
+    ]
+  },
+  {
+    "title": "arc",
+    "description": "Create a Phabricator diff while skipping the unit and lint checks.",
+    "command": "arc diff --create --nounit --nolint --excuse=ci",
+    "keywords": [
+      "phabricator",
+      "diff",
+      "skip",
+      "lint",
+      "skipping",
+      "unit",
+      "checks",
+      "nounit",
+      "nolint",
+      "excuse"
+    ]
+  },
+  {
+    "title": "wol",
+    "description": "Wake a machine via a specific host and WoL port.",
+    "command": "wol {{mac}} --host {{ip}} --port {{port}}",
+    "keywords": [
+      "wake",
+      "machine",
+      "mac",
+      "host",
+      "port",
+      "wake-on-lan",
+      "through",
+      "specific",
+      "wol"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Create a commit signed with GPG and a message.",
+    "command": "git commit -S -m \"{{message}}\"",
+    "keywords": [
+      "commit",
+      "signed",
+      "gpg",
+      "message",
+      "gpg-signed"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Create a Git tag that is signed and carries an annotation.",
+    "command": "git tag -s {{tag}} -m \"{{message}}\"",
+    "keywords": [
+      "tag",
+      "signed",
+      "annotation",
+      "message",
+      "git"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Show a commit and verify the GPG signature on it.",
+    "command": "git show --pretty=short --show-signature {{commit}}",
+    "keywords": [
+      "commit",
+      "signature",
+      "verify",
+      "gpg",
+      "pretty",
+      "short",
+      "show-signature"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "List the files that one commit changed.",
+    "command": "git diff-tree --no-commit-id --name-only -r {{commit}}",
+    "keywords": [
+      "diff-tree",
+      "commit",
+      "files",
+      "changed",
+      "no-commit-id",
+      "name-only"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "List tracked files whose local changes are marked as assume-unchanged.",
+    "command": "git ls-files -v | grep '^[[:lower:]]'",
+    "keywords": [
+      "assume-unchanged",
+      "tracked",
+      "files",
+      "lowercase",
+      "whose",
+      "local",
+      "changes",
+      "marked",
+      "ls-files",
+      "grep",
+      "lower"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Push every tag and every branch to origin.",
+    "command": "git push origin --all && git push origin --tags",
+    "keywords": [
+      "push",
+      "branches",
+      "tags",
+      "origin",
+      "branch",
+      "tag",
+      "every"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Blame a file, ignoring whitespace changes and showing the blank boundary commit.",
+    "command": "git blame -b -w {{file}}",
+    "keywords": [
+      "blame",
+      "whitespace",
+      "ignore",
+      "boundary",
+      "file",
+      "ignoring",
+      "changes",
+      "showing",
+      "blank",
+      "commit"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Print the object ID for the empty tree in Git.",
+    "command": "git hash-object -t tree /dev/null",
+    "keywords": [
+      "empty",
+      "tree",
+      "object",
+      "id",
+      "hash-object",
+      "git",
+      "null"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Check if the latest commit message marks work in progress.",
+    "command": "git log -n 1 | grep -q -- '--wip--'",
+    "keywords": [
+      "wip",
+      "work in progress",
+      "latest",
+      "commit",
+      "check",
+      "message",
+      "marks",
+      "work",
+      "progress",
+      "grep",
+      "wip--"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "For each configured remote URL, print the part after the first colon.",
+    "command": "git remote -v | cut -d':' -f 2",
+    "keywords": [
+      "remote",
+      "url",
+      "colon",
+      "part",
+      "configured",
+      "after",
+      "first"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Sort Git tags by version instead of lexicographically.",
+    "command": "git tag | sort -V",
+    "keywords": [
+      "tags",
+      "sort",
+      "version",
+      "semantic",
+      "git",
+      "rather",
+      "lexicographically"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Stop ignoring local changes made to a tracked file.",
+    "command": "git update-index --no-assume-unchanged {{file}}",
+    "keywords": [
+      "assume-unchanged",
+      "stop",
+      "ignore",
+      "local",
+      "changes",
+      "ignoring",
+      "tracked",
+      "file",
+      "update-index",
+      "no-assume-unchanged"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "In Git, treat file names as case-sensitive.",
+    "command": "git config --global core.ignorecase false",
+    "keywords": [
+      "ignorecase",
+      "case-sensitive",
+      "filenames",
+      "config",
+      "treat",
+      "file",
+      "names",
+      "git",
+      "global",
+      "core.ignorecase",
+      "false"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Reject any patch that introduces whitespace errors.",
+    "command": "git config --global apply.whitespace error",
+    "keywords": [
+      "apply",
+      "whitespace",
+      "error",
+      "patch",
+      "reject",
+      "patches",
+      "introduce",
+      "errors",
+      "config",
+      "global",
+      "apply.whitespace"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "For git grep, use Perl-compatible regular expressions.",
+    "command": "git config --global grep.patterntype perl",
+    "keywords": [
+      "grep",
+      "patterntype",
+      "perl",
+      "regex",
+      "config",
+      "perl-compatible",
+      "regular",
+      "expressions",
+      "git",
+      "global",
+      "grep.patterntype"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "When writing to a terminal, show Git output in columns.",
+    "command": "git config --global column.ui auto",
+    "keywords": [
+      "column",
+      "ui",
+      "terminal",
+      "columns",
+      "config",
+      "git",
+      "output",
+      "writing",
+      "global",
+      "column.ui",
+      "auto"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Enable untracked-file caching in Git so status checks run faster.",
+    "command": "git config --global core.untrackedCache true",
+    "keywords": [
+      "untracked",
+      "cache",
+      "status",
+      "faster",
+      "config",
+      "enable",
+      "git",
+      "untracked-file",
+      "caching",
+      "checks",
+      "global",
+      "core.untrackedcache",
+      "true"
+    ]
+  },
+  {
+    "title": "bazel",
+    "description": "Group Bazel targets by package, collapsing the per-target suffixes.",
+    "command": "bazel query //... | sed -E 's/:[^:]*$/:\\*/' | sort -u",
+    "keywords": [
+      "targets",
+      "package",
+      "query",
+      "collapse",
+      "suffix",
+      "group",
+      "bazel",
+      "per-target",
+      "suffixes",
+      "sort"
+    ]
+  },
+  {
+    "title": "rustc",
+    "description": "Print the target configuration that Rust was compiled for.",
+    "command": "rustc --print cfg | grep target",
+    "keywords": [
+      "target",
+      "configuration",
+      "cfg",
+      "rust",
+      "was",
+      "compiled",
+      "rustc",
+      "grep"
+    ]
+  },
+  {
+    "title": "navi",
+    "description": "Extract the last command from the buffer of a navi widget.",
+    "command": "navi fn widget::last_command",
+    "keywords": [
+      "widget",
+      "last",
+      "command",
+      "buffer",
+      "extract",
+      "navi",
+      "last_command"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Drop the latest commit if its message marks work in progress.",
+    "command": "git log -n 1 | grep -q -- '--wip--' && git reset HEAD~1",
+    "keywords": [
+      "wip",
+      "work in progress",
+      "drop",
+      "reset",
+      "latest",
+      "commit",
+      "message",
+      "marks",
+      "work",
+      "progress",
+      "grep",
+      "wip--",
+      "head"
+    ]
   }
 ]

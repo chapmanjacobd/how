@@ -10519,5 +10519,732 @@
       "output",
       "path"
     ]
+  },
+  {
+    "title": "lsof",
+    "description": "Check whether a TCP port for IPv4 is listening.",
+    "command": "lsof -n -i4TCP:{{port}} | grep LISTEN",
+    "keywords": [
+      "listening",
+      "port",
+      "ipv4",
+      "tcp",
+      "lsof"
+    ]
+  },
+  {
+    "title": "xargs",
+    "description": "Run a command on each input item across eight parallel jobs.",
+    "command": "xargs -I% -P8 {{command}} %",
+    "keywords": [
+      "parallel",
+      "jobs",
+      "item",
+      "command",
+      "input",
+      "eight",
+      "xargs"
+    ]
+  },
+  {
+    "title": "xargs",
+    "description": "Run a command one item at a time on null-delimited input.",
+    "command": "xargs -0 -I% {{command}} %",
+    "keywords": [
+      "null",
+      "delimited",
+      "item",
+      "command",
+      "null-delimited",
+      "input",
+      "time",
+      "xargs"
+    ]
+  },
+  {
+    "title": "xargs",
+    "description": "Safely pass newline-separated paths to a command that accepts null-delimited input.",
+    "command": "tr '\\n' '\\0' | xargs -0 {{command}}",
+    "keywords": [
+      "null",
+      "paths",
+      "newline",
+      "safe",
+      "pass",
+      "newline-separated",
+      "safely",
+      "command",
+      "accepts",
+      "null-delimited",
+      "input",
+      "xargs"
+    ]
+  },
+  {
+    "title": "xargs",
+    "description": "Turn the list of paths into a unique set of parent directories.",
+    "command": "xargs -n1 dirname | sort -u",
+    "keywords": [
+      "parent",
+      "directories",
+      "unique",
+      "dirname",
+      "turn",
+      "paths",
+      "xargs",
+      "sort"
+    ]
+  },
+  {
+    "title": "ps",
+    "description": "List running processes sorted by memory use, with aligned columns.",
+    "command": "ps -o pid,%cpu,%mem,ni,cmd ax | sort -b -k3 -r | awk '{print $1, $2, $3, $4, $5}' | column -t",
+    "keywords": [
+      "processes",
+      "memory",
+      "sorted",
+      "columns",
+      "aligned",
+      "running",
+      "sort",
+      "column"
+    ]
+  },
+  {
+    "title": "grep",
+    "description": "Print the body of an INI section, without the header.",
+    "command": "grep -A999 \"\\[{{section}}\\].*\" | sed '/^ *$/q' | tail -n +2",
+    "keywords": [
+      "ini",
+      "section",
+      "body",
+      "header",
+      "grep",
+      "a999",
+      "tail"
+    ]
+  },
+  {
+    "title": "sed",
+    "description": "Print only the nth line of the stream.",
+    "command": "sed \"${n}q;d\"",
+    "keywords": [
+      "nth",
+      "line",
+      "stream"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Print each input line's length.",
+    "command": "awk '{print length}'",
+    "keywords": [
+      "length",
+      "line",
+      "characters",
+      "input"
+    ]
+  },
+  {
+    "title": "date",
+    "description": "Print a compact month-day timestamp for use in commit and changelog messages.",
+    "command": "date +'%b-%d %Hh%M'",
+    "keywords": [
+      "timestamp",
+      "commit",
+      "changelog",
+      "month",
+      "day",
+      "compact",
+      "month-day",
+      "messages",
+      "date"
+    ]
+  },
+  {
+    "title": "column",
+    "description": "Turn a delimited list into an aligned table with an unused pipe as separator.",
+    "command": "sed 's/{{separator}}/|/' | column -s'|' -t",
+    "keywords": [
+      "delimited",
+      "table",
+      "aligned",
+      "separator",
+      "turn",
+      "unused",
+      "pipe",
+      "column"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Encrypt standard input using AES-256, then base64-encode the result.",
+    "command": "openssl enc -aes256 -a -k {{password}}",
+    "keywords": [
+      "encrypt",
+      "aes256",
+      "base64",
+      "stdin",
+      "password",
+      "standard",
+      "input",
+      "aes-256",
+      "base64-encode",
+      "result",
+      "openssl"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Decrypt AES-256 input that is base64-encoded, using a password.",
+    "command": "openssl enc -aes256 -a -d -k {{password}}",
+    "keywords": [
+      "decrypt",
+      "aes256",
+      "base64",
+      "password",
+      "aes-256",
+      "input",
+      "openssl"
+    ]
+  },
+  {
+    "title": "wget",
+    "description": "Download a tar.xz archive, then extract it in a single pipeline.",
+    "command": "wget -qO- {{url}} | tar -xJf -",
+    "keywords": [
+      "download",
+      "extract",
+      "tar",
+      "xz",
+      "pipeline",
+      "tar.xz",
+      "archive",
+      "wget"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "With its full path prefix, print each file in a directory.",
+    "command": "find {{path}} -maxdepth 1 -type f -print0 | xargs -0 -I% echo {{path}}/%",
+    "keywords": [
+      "files",
+      "full path",
+      "prefix",
+      "file",
+      "directory",
+      "full",
+      "path",
+      "find",
+      "maxdepth",
+      "type",
+      "print0",
+      "xargs",
+      "echo",
+      "each"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "List directories down two levels, leaving off the dot-slash prefix.",
+    "command": "find . -maxdepth 2 -type d | cut -c 3-",
+    "keywords": [
+      "directories",
+      "two levels",
+      "levels",
+      "dot-slash",
+      "prefix",
+      "find",
+      "maxdepth",
+      "type"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "List Git repository roots found below the current directory.",
+    "command": "find . -maxdepth 3 -not -path \"./{{exclude}}/*\" -type d -name .git -prune | cut -c 3- | sed 's|/.git$||'",
+    "keywords": [
+      "git",
+      "repository",
+      "roots",
+      "below",
+      "current",
+      "directory",
+      "find",
+      "maxdepth",
+      "path",
+      "exclude",
+      "type",
+      "name",
+      "prune"
+    ]
+  },
+  {
+    "title": "grep",
+    "description": "Print the final space-separated word of each line.",
+    "command": "grep -oE '[^ ]+$'",
+    "keywords": [
+      "last",
+      "word",
+      "line",
+      "space",
+      "space-separated",
+      "grep"
+    ]
+  },
+  {
+    "title": "tr",
+    "description": "Remove every newline from a stream.",
+    "command": "tr -d '\\n'",
+    "keywords": [
+      "newlines",
+      "stream"
+    ]
+  },
+  {
+    "title": "printf",
+    "description": "Print a run of one character out to a fixed width.",
+    "command": "printf \"%${n}s\" '' | tr ' ' '{{char}}'",
+    "keywords": [
+      "character",
+      "fixed",
+      "width",
+      "repeat",
+      "printf",
+      "char"
+    ]
+  },
+  {
+    "title": "sed",
+    "description": "Convert key: value lines into members of a JSON object, dropping the trailing comma.",
+    "command": "sed -E 's/^([^:]+): (.*)/\"\\1\":\"\\2\",/' | sed '$s/,$//'",
+    "keywords": [
+      "json",
+      "object",
+      "members",
+      "key",
+      "value",
+      "convert",
+      "lines",
+      "drop",
+      "trailing",
+      "comma"
+    ]
+  },
+  {
+    "title": "sed",
+    "description": "Replace newlines with the two literal characters backslash and n.",
+    "command": "sed ':a;N;$!ba;s/\\n/\\\\n/g'",
+    "keywords": [
+      "newlines",
+      "literal",
+      "backslash",
+      "escape",
+      "replace",
+      "two",
+      "characters",
+      "backslash-n"
+    ]
+  },
+  {
+    "title": "printf",
+    "description": "Print a value after a left-aligned label.",
+    "command": "printf '%-25s%s\\n' \"{{label}}\" \"{{value}}\"",
+    "keywords": [
+      "label",
+      "value",
+      "left-aligned",
+      "followed",
+      "printf"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Encrypt stdin with an AES key derived from a password, deterministically.",
+    "command": "openssl enc -aes-256-cbc -md sha512 -base64 -nosalt -pass pass:{{password}}",
+    "keywords": [
+      "encrypt",
+      "deterministic",
+      "aes",
+      "password",
+      "stdin",
+      "deterministically",
+      "password-derived",
+      "key",
+      "openssl",
+      "aes-256-cbc",
+      "sha512",
+      "base64",
+      "nosalt",
+      "pass"
+    ]
+  },
+  {
+    "title": "printf",
+    "description": "Convert values for red, green, and blue into a hexadecimal color.",
+    "command": "printf '#%02X%02X%02X\\n' {{r}} {{g}} {{b}}",
+    "keywords": [
+      "rgb",
+      "hex",
+      "color",
+      "convert",
+      "red",
+      "green",
+      "blue",
+      "values",
+      "hexadecimal",
+      "printf"
+    ]
+  },
+  {
+    "title": "bc",
+    "description": "With bc, convert a hexadecimal number to decimal.",
+    "command": "echo \"ibase=16; {{hex}}\" | bc",
+    "keywords": [
+      "hex",
+      "decimal",
+      "convert",
+      "number",
+      "hexadecimal",
+      "bc",
+      "echo",
+      "ibase"
+    ]
+  },
+  {
+    "title": "printf",
+    "description": "Print text using a 24-bit truecolor foreground color.",
+    "command": "printf '\\033[38;2;%s;%s;%sm%s\\033[0m' {{r}} {{g}} {{b}} {{text}}",
+    "keywords": [
+      "truecolor",
+      "foreground",
+      "ansi",
+      "terminal",
+      "text",
+      "24-bit",
+      "printf"
+    ]
+  },
+  {
+    "title": "tput",
+    "description": "Enter the alternate screen, then hide the cursor.",
+    "command": "tput smcup; tput civis",
+    "keywords": [
+      "alternate",
+      "screen",
+      "hide",
+      "cursor",
+      "enter",
+      "tput",
+      "smcup",
+      "civis"
+    ]
+  },
+  {
+    "title": "tput",
+    "description": "Leave the alternate screen, restoring the cursor.",
+    "command": "tput rmcup; tput cnorm",
+    "keywords": [
+      "alternate",
+      "screen",
+      "restore",
+      "cursor",
+      "leave",
+      "tput",
+      "rmcup",
+      "cnorm"
+    ]
+  },
+  {
+    "title": "stty",
+    "description": "While reading sensitive input, disable echo on the terminal.",
+    "command": "stty -echo",
+    "keywords": [
+      "echo",
+      "disable",
+      "terminal",
+      "sensitive",
+      "input",
+      "reading",
+      "stty"
+    ]
+  },
+  {
+    "title": "printf",
+    "description": "Return to the current line's start and erase that line.",
+    "command": "printf '%b' '\\r\\033[2K'",
+    "keywords": [
+      "erase",
+      "line",
+      "carriage",
+      "return",
+      "start",
+      "current",
+      "printf"
+    ]
+  },
+  {
+    "title": "basename",
+    "description": "Print the current login shell's name.",
+    "command": "echo \"$SHELL\" | xargs basename",
+    "keywords": [
+      "shell",
+      "login",
+      "name",
+      "current",
+      "echo",
+      "xargs",
+      "basename"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Print the first regular file found below the physical current directory.",
+    "command": "find \"$(pwd -P)\" -type f | head -n1",
+    "keywords": [
+      "first",
+      "regular",
+      "file",
+      "physical",
+      "directory",
+      "below",
+      "current",
+      "find",
+      "type",
+      "head"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Remove nested empty directories, retrying rmdir from the bottom up.",
+    "command": "for _ in $(seq 0 5); do find {{path}} -type d -exec rmdir {} + 2>/dev/null; done",
+    "keywords": [
+      "nested",
+      "empty",
+      "directories",
+      "rmdir",
+      "retrying",
+      "bottom",
+      "up",
+      "find",
+      "path",
+      "type",
+      "exec",
+      "null",
+      "done"
+    ]
+  },
+  {
+    "title": "printf",
+    "description": "Print a horizontal rule of a chosen width.",
+    "command": "printf '%*s\\n' {{width}} '' | tr ' ' '{{char}}'",
+    "keywords": [
+      "horizontal",
+      "rule",
+      "width",
+      "character",
+      "draw",
+      "printf",
+      "char"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Print the final line of the final non-empty paragraph.",
+    "command": "awk '(!NF) { exit } { print $0 }' | tail -n1",
+    "keywords": [
+      "last",
+      "line",
+      "non-empty",
+      "paragraph",
+      "exit",
+      "tail"
+    ]
+  },
+  {
+    "title": "grep",
+    "description": "Extract the help block of ##? doc-comments from a shell script.",
+    "command": "grep \"^##?\" \"$0\" | cut -c 5-",
+    "keywords": [
+      "doc-comment",
+      "help",
+      "block",
+      "script",
+      "extract",
+      "shell",
+      "grep"
+    ]
+  },
+  {
+    "title": "mkdir",
+    "description": "Without leaving a file behind, test whether a directory is writable.",
+    "command": "mkdir -p \"{{path}}/useless\" && rm -r \"{{path}}/useless\"",
+    "keywords": [
+      "writable",
+      "test",
+      "directory",
+      "temporary",
+      "leaving",
+      "file",
+      "behind",
+      "mkdir",
+      "path",
+      "useless"
+    ]
+  },
+  {
+    "title": "tee",
+    "description": "Copy stdin to standard error, still passing it through.",
+    "command": "tee /dev/stderr",
+    "keywords": [
+      "stderr",
+      "standard error",
+      "copy",
+      "passthrough",
+      "tee"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Print the index of the last occurrence of a character on each line.",
+    "command": "awk 'BEGIN{FS=\"\"}{ for(i=1;i<=NF;i++){ if($i==\"{{char}}\"){ p=i } }}END{ print p }'",
+    "keywords": [
+      "last",
+      "occurrence",
+      "character",
+      "index",
+      "line",
+      "begin",
+      "char",
+      "each"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Extract the list of dependencies from a help block in a script.",
+    "command": "awk '/Depends on/,/^$/' | tail -n +2 | xargs",
+    "keywords": [
+      "dependency",
+      "help",
+      "block",
+      "extract",
+      "script",
+      "depends",
+      "tail",
+      "xargs"
+    ]
+  },
+  {
+    "title": "fzf-tmux",
+    "description": "Open an fzf picker with a header in a tmux popup.",
+    "command": "fzf-tmux --height {{height}} --cycle --inline-info --header \"{{prompt}}\" --reverse",
+    "keywords": [
+      "popup",
+      "tmux",
+      "picker",
+      "header",
+      "reverse",
+      "open",
+      "fzf",
+      "fzf-tmux",
+      "height",
+      "cycle",
+      "inline-info",
+      "prompt"
+    ]
+  },
+  {
+    "title": "nmap",
+    "description": "Scan for open ports, service versions, and the remote operating system.",
+    "command": "sudo nmap -sS -sV -O {{target}}",
+    "keywords": [
+      "scan",
+      "ports",
+      "service",
+      "version",
+      "operating system",
+      "open",
+      "versions",
+      "remote",
+      "operating",
+      "system",
+      "sudo",
+      "nmap",
+      "target"
+    ]
+  },
+  {
+    "title": "kitty",
+    "description": "Focus the kitty window matching a given ID.",
+    "command": "kitty @ focus-window --match id:{{window_id}}",
+    "keywords": [
+      "focus",
+      "window",
+      "id",
+      "terminal",
+      "kitty",
+      "focus-window",
+      "match",
+      "window_id"
+    ]
+  },
+  {
+    "title": "cpulimit",
+    "description": "Limit the CPU use of a process along with its children.",
+    "command": "cpulimit --include-children --limit {{percent}} --pid {{pid}}",
+    "keywords": [
+      "limit",
+      "cpu",
+      "process",
+      "children",
+      "cpulimit",
+      "include-children",
+      "percent"
+    ]
+  },
+  {
+    "title": "kitty",
+    "description": "Apply a color theme across every kitty window.",
+    "command": "kitty @ set-colors -a -c {{theme_file}}",
+    "keywords": [
+      "theme",
+      "colors",
+      "window",
+      "apply",
+      "color",
+      "kitty",
+      "set-colors",
+      "theme_file"
+    ]
+  },
+  {
+    "title": "kitty",
+    "description": "Show a diff of two files side by side inside kitty.",
+    "command": "kitty +kitten diff {{file1}} {{file2}}",
+    "keywords": [
+      "diff",
+      "side-by-side",
+      "files",
+      "kitten",
+      "inside",
+      "kitty",
+      "file1",
+      "file2"
+    ]
+  },
+  {
+    "title": "hyperfine",
+    "description": "Benchmark interactive zsh startup, using a single warmup run.",
+    "command": "hyperfine '/usr/bin/time /bin/zsh -i -c exit' --warmup 1",
+    "keywords": [
+      "benchmark",
+      "zsh",
+      "startup",
+      "warmup",
+      "interactive",
+      "hyperfine",
+      "time",
+      "exit"
+    ]
   }
 ]

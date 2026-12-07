@@ -252,5 +252,22 @@
       "copy",
       "signed"
     ]
+  },
+  {
+    "title": "mktemp",
+    "description": "Create a temporary file, then remove it when the shell exits or is interrupted.",
+    "command": "tmp=$(mktemp); trap 'rm -f \"$tmp\"' EXIT INT TERM",
+    "keywords": [
+      "temporary",
+      "cleanup",
+      "trap",
+      "exit",
+      "file",
+      "shell",
+      "exits",
+      "interrupted",
+      "mktemp",
+      "term"
+    ]
   }
 ]

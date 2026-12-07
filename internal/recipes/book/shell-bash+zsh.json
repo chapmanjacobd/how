@@ -3,78 +3,265 @@
     "title": "comm",
     "description": "Show lines only in the first file",
     "command": "comm -23 <(sort {{path}}) <(sort {{destination}})",
-    "keywords": ["lines", "only", "first", "file", "difference", "compare"]
+    "keywords": [
+      "lines",
+      "only",
+      "first",
+      "file",
+      "difference",
+      "compare"
+    ]
   },
   {
     "title": "comm",
     "description": "Show lines common to both files",
     "command": "comm -12 <(sort {{path}}) <(sort {{destination}})",
-    "keywords": ["lines", "common", "both", "files", "intersection", "compare"]
+    "keywords": [
+      "lines",
+      "common",
+      "both",
+      "files",
+      "intersection",
+      "compare"
+    ]
   },
   {
     "title": "shell",
     "description": "Replace spaces with underscores in filenames",
     "command": "for f in *; do mv -- \"$f\" \"${f// /_}\"; done",
-    "keywords": ["rename", "replace", "spaces", "underscores", "filenames", "batch"]
+    "keywords": [
+      "rename",
+      "replace",
+      "spaces",
+      "underscores",
+      "filenames",
+      "batch"
+    ]
   },
   {
     "title": "tr",
     "description": "Print each PATH entry on its own line",
     "command": "tr ':' '\\n' <<< \"$PATH\"",
-    "keywords": ["path", "entries", "list", "environment"]
+    "keywords": [
+      "path",
+      "entries",
+      "list",
+      "environment"
+    ]
   },
   {
     "title": "alias",
     "description": "Create a command alias",
     "command": "alias {{name}}='{{command}}'",
-    "keywords": ["create", "alias", "shortcut", "command"]
+    "keywords": [
+      "create",
+      "alias",
+      "shortcut",
+      "command"
+    ]
   },
   {
     "title": "history",
     "description": "Rerun the previous command",
     "command": "!!",
-    "keywords": ["rerun", "repeat", "previous", "last", "command", "history", "bang"]
+    "keywords": [
+      "rerun",
+      "repeat",
+      "previous",
+      "last",
+      "command",
+      "history",
+      "bang"
+    ]
   },
   {
     "title": "history",
     "description": "Rerun a command by history number",
     "command": "!{{count}}",
-    "keywords": ["rerun", "repeat", "command", "history", "number", "bang"]
+    "keywords": [
+      "rerun",
+      "repeat",
+      "command",
+      "history",
+      "number",
+      "bang"
+    ]
   },
   {
     "title": "history",
     "description": "Rerun the last command that starts with a prefix",
     "command": "!{{pattern}}",
-    "keywords": ["rerun", "repeat", "last", "command", "starts", "started", "prefix", "history", "bang", "git"]
+    "keywords": [
+      "rerun",
+      "repeat",
+      "last",
+      "command",
+      "starts",
+      "started",
+      "prefix",
+      "history",
+      "bang",
+      "git"
+    ]
   },
   {
     "title": "disown",
     "description": "Close the shell but leave background jobs running",
     "command": "disown -a && exit",
-    "keywords": ["close", "shell", "background", "jobs", "disown", "exit"]
+    "keywords": [
+      "close",
+      "shell",
+      "background",
+      "jobs",
+      "disown",
+      "exit"
+    ]
   },
   {
     "title": "textimg",
     "description": "Render ANSI-colored text directly to a PNG.",
     "command": "textimg $'\\x1b[31mRED\\x1b[0m' -o {{destination}}",
-    "keywords": ["textimg", "-o", "render", "ansi-colored", "text", "directly", "png", "output", "format", "follows"]
+    "keywords": [
+      "textimg",
+      "-o",
+      "render",
+      "ansi-colored",
+      "text",
+      "directly",
+      "png",
+      "output",
+      "format",
+      "follows"
+    ]
   },
   {
     "title": "deepl",
     "description": "Translate a literal string with an explicit source and target language.",
     "command": "deepl -F {{source_lang}} -T {{target_lang}} -s <<< '{{text}}'",
-    "keywords": ["deepl", "deepl-cli", "-F", "-T", "-s", "translate", "literal", "string", "explicit", "source"]
+    "keywords": [
+      "deepl",
+      "deepl-cli",
+      "-F",
+      "-T",
+      "-s",
+      "translate",
+      "literal",
+      "string",
+      "explicit",
+      "source"
+    ]
   },
   {
     "title": "deepl",
     "description": "Translate a literal string and let DeepL detect the source language.",
     "command": "deepl -T {{target_lang}} -s <<< '{{text}}'",
-    "keywords": ["deepl", "deepl-cli", "-T", "-s", "translate", "literal", "string", "let", "detect", "source"]
+    "keywords": [
+      "deepl",
+      "deepl-cli",
+      "-T",
+      "-s",
+      "translate",
+      "literal",
+      "string",
+      "let",
+      "detect",
+      "source"
+    ]
   },
   {
     "title": "column",
     "description": "Pad TSV fields into aligned columns",
     "command": "column -t -s $'\\t'",
-    "keywords": ["align", "columns", "tsv", "padded", "fields", "column"]
+    "keywords": [
+      "align",
+      "columns",
+      "tsv",
+      "padded",
+      "fields",
+      "column"
+    ]
+  },
+  {
+    "title": "mkdir",
+    "description": "Create a directory, then enter it while following symlinks when changing directory.",
+    "command": "mkdir -p -- {{path}} && cd -P -- {{path}}",
+    "keywords": [
+      "enter",
+      "follow",
+      "symlinks",
+      "directory",
+      "mkdir",
+      "path"
+    ]
+  },
+  {
+    "title": "type",
+    "description": "Probe quietly for an available program.",
+    "command": "type {{command}} &>/dev/null",
+    "keywords": [
+      "available",
+      "quiet",
+      "lookup",
+      "program",
+      "type",
+      "null"
+    ]
+  },
+  {
+    "title": "source",
+    "description": "Reload the startup file of the shell that is currently running.",
+    "command": "source \"${HOME}/.$(basename \"$SHELL\")rc\"",
+    "keywords": [
+      "reload",
+      "startup",
+      "rc",
+      "current",
+      "file",
+      "shell",
+      "running",
+      "source",
+      "home",
+      "basename"
+    ]
+  },
+  {
+    "title": "printf",
+    "description": "Quote arguments with shell escaping so they can be reused.",
+    "command": "printf '%q ' \"$@\"",
+    "keywords": [
+      "quote",
+      "arguments",
+      "shell",
+      "escape",
+      "printf"
+    ]
+  },
+  {
+    "title": "printf",
+    "description": "Convert a hex color to its red, green, and blue values.",
+    "command": "hex=\"{{hex}}\"; printf '%d %d %d\\n' 0x${hex:0:2} 0x${hex:2:2} 0x${hex:4:2}",
+    "keywords": [
+      "hex",
+      "rgb",
+      "color",
+      "substring",
+      "red",
+      "green",
+      "blue",
+      "values",
+      "printf"
+    ]
+  },
+  {
+    "title": "trap",
+    "description": "Recalculate the terminal dimensions when SIGWINCH fires.",
+    "command": "trap resize SIGWINCH",
+    "keywords": [
+      "resize",
+      "sigwinch",
+      "terminal",
+      "dimensions",
+      "trap"
+    ]
   }
 ]

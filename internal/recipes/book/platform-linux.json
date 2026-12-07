@@ -7765,5 +7765,80 @@
       "partition",
       "boot"
     ]
+  },
+  {
+    "title": "script",
+    "description": "On Linux, run a command under a pseudo-terminal so it keeps colors and progress output.",
+    "command": "script -qfc \"/bin/sh -c {{command}}\" /dev/null",
+    "keywords": [
+      "pseudo-terminal",
+      "pty",
+      "colors",
+      "progress",
+      "faketty",
+      "command",
+      "linux",
+      "keeps",
+      "output",
+      "script",
+      "null"
+    ]
+  },
+  {
+    "title": "md5sum",
+    "description": "Print only a file's MD5 digest.",
+    "command": "md5sum {{path}} | awk '{print $1}'",
+    "keywords": [
+      "digest",
+      "hash",
+      "checksum",
+      "md5",
+      "file",
+      "md5sum",
+      "path"
+    ]
+  },
+  {
+    "title": "wslpath",
+    "description": "Convert a path from WSL to a Windows path.",
+    "command": "wslpath -w {{path}}",
+    "keywords": [
+      "wsl",
+      "windows",
+      "path",
+      "convert",
+      "wslpath"
+    ]
+  },
+  {
+    "title": "powershell.exe",
+    "description": "Read the Windows clipboard from WSL, stripping carriage returns.",
+    "command": "powershell.exe Get-Clipboard | sed 's/\\r$//'",
+    "keywords": [
+      "wsl",
+      "windows",
+      "clipboard",
+      "read",
+      "carriage",
+      "strip",
+      "returns",
+      "powershell.exe",
+      "get-clipboard"
+    ]
+  },
+  {
+    "title": "clip.exe",
+    "description": "Send standard input from WSL to the Windows clipboard.",
+    "command": "clip.exe",
+    "keywords": [
+      "wsl",
+      "windows",
+      "clipboard",
+      "stdin",
+      "send",
+      "standard",
+      "input",
+      "clip.exe"
+    ]
   }
 ]

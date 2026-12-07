@@ -4421,5 +4421,217 @@
       "project",
       "macos"
     ]
+  },
+  {
+    "title": "osascript",
+    "description": "Bring an application on macOS to the front.",
+    "command": "osascript -e 'tell application \"{{app}}\" to activate'",
+    "keywords": [
+      "activate",
+      "front",
+      "application",
+      "app",
+      "bring",
+      "macos",
+      "osascript",
+      "tell"
+    ]
+  },
+  {
+    "title": "script",
+    "description": "Run a command under a pseudo-terminal on macOS so it keeps its interactive output.",
+    "command": "script -Fq /dev/null /bin/sh -c {{command}}",
+    "keywords": [
+      "pseudo-terminal",
+      "pty",
+      "interactive",
+      "macos",
+      "faketty",
+      "command",
+      "keeps",
+      "output",
+      "script",
+      "null"
+    ]
+  },
+  {
+    "title": "osascript",
+    "description": "Switch macOS into dark mode.",
+    "command": "osascript -e 'tell app \"System Events\" to tell appearance preferences to set dark mode to true'",
+    "keywords": [
+      "dark",
+      "mode",
+      "appearance",
+      "macos",
+      "switch",
+      "osascript",
+      "tell",
+      "system",
+      "events",
+      "preferences",
+      "true"
+    ]
+  },
+  {
+    "title": "caffeinate",
+    "description": "Prevent macOS from sleeping for a given number of minutes.",
+    "command": "caffeinate -t $((60*{{minutes}}))",
+    "keywords": [
+      "prevent",
+      "sleep",
+      "minutes",
+      "macos",
+      "sleeping",
+      "number",
+      "caffeinate"
+    ]
+  },
+  {
+    "title": "pbpaste",
+    "description": "Lowercase the contents of the macOS clipboard, in place.",
+    "command": "pbpaste | tr '[:upper:]' '[:lower:]' | pbcopy",
+    "keywords": [
+      "clipboard",
+      "lowercase",
+      "pbcopy",
+      "macos",
+      "contents",
+      "place",
+      "pbpaste",
+      "upper",
+      "lower"
+    ]
+  },
+  {
+    "title": "pbpaste",
+    "description": "Uppercase the contents of the macOS clipboard, in place.",
+    "command": "pbpaste | tr '[:lower:]' '[:upper:]' | pbcopy",
+    "keywords": [
+      "clipboard",
+      "uppercase",
+      "pbcopy",
+      "macos",
+      "contents",
+      "place",
+      "pbpaste",
+      "lower",
+      "upper",
+      "capitalize"
+    ]
+  },
+  {
+    "title": "osascript",
+    "description": "Set the same wallpaper on every desktop in macOS.",
+    "command": "osascript -e 'tell application \"System Events\" to tell every desktop to set picture to \"{{wallpaper}}\"'",
+    "keywords": [
+      "wallpaper",
+      "desktop",
+      "macos",
+      "osascript",
+      "tell",
+      "application",
+      "system",
+      "events",
+      "picture"
+    ]
+  },
+  {
+    "title": "killall",
+    "description": "Force-quit a macOS application using three fallbacks.",
+    "command": "killall -KILL {{app}}; osascript -e \"quit app \\\"{{app}}\\\"\"; pkill -9 {{app}}",
+    "keywords": [
+      "force",
+      "quit",
+      "application",
+      "fallback",
+      "pkill",
+      "force-quit",
+      "macos",
+      "through",
+      "three",
+      "fallbacks",
+      "killall",
+      "kill",
+      "osascript"
+    ]
+  },
+  {
+    "title": "ioreg",
+    "description": "Print the hardware UUID on macOS.",
+    "command": "ioreg -d2 -c IOPlatformExpertDevice | awk -F\\\" '/IOPlatformUUID/{print $(NF-1)}'",
+    "keywords": [
+      "hardware",
+      "uuid",
+      "macos",
+      "platform",
+      "ioreg",
+      "ioplatformexpertdevice",
+      "ioplatformuuid",
+      "nf-1"
+    ]
+  },
+  {
+    "title": "blueutil",
+    "description": "Turn on Bluetooth.",
+    "command": "blueutil -p on",
+    "keywords": [
+      "bluetooth",
+      "enable",
+      "macos",
+      "turn",
+      "blueutil"
+    ]
+  },
+  {
+    "title": "blueutil",
+    "description": "Turn off Bluetooth.",
+    "command": "blueutil -p off",
+    "keywords": [
+      "bluetooth",
+      "off",
+      "disable",
+      "macos",
+      "turn",
+      "blueutil"
+    ]
+  },
+  {
+    "title": "skhd",
+    "description": "Send skhd a keybinding.",
+    "command": "skhd -k \"ctrl + cmd - q\"",
+    "keywords": [
+      "keybinding",
+      "send",
+      "hotkey",
+      "macos",
+      "skhd",
+      "ctrl"
+    ]
+  },
+  {
+    "title": "ddcctl",
+    "description": "Set the brightness of an external display over DDC.",
+    "command": "ddcctl -d {{display}} -b {{brightness}}",
+    "keywords": [
+      "display",
+      "brightness",
+      "external",
+      "ddc",
+      "ddcctl"
+    ]
+  },
+  {
+    "title": "blueutil",
+    "description": "Scan for Bluetooth devices during a one-second interval.",
+    "command": "blueutil --inquiry 1",
+    "keywords": [
+      "scan",
+      "bluetooth",
+      "devices",
+      "inquiry",
+      "macos",
+      "second",
+      "blueutil"
+    ]
   }
 ]

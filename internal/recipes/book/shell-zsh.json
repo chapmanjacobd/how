@@ -1582,5 +1582,18 @@
       "zsh",
       "whence"
     ]
+  },
+  {
+    "title": "zimfw",
+    "description": "Install the zsh modules that .zimrc lists.",
+    "command": "zimfw install",
+    "keywords": [
+      "install",
+      "zsh",
+      "modules",
+      "zimrc",
+      "listed",
+      "zimfw"
+    ]
   }
 ]

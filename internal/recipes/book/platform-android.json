@@ -11,5 +11,76 @@
       "android",
       "package"
     ]
+  },
+  {
+    "title": "termux-setup-storage",
+    "description": "Grant Termux access to the shared storage on Android.",
+    "command": "termux-setup-storage",
+    "keywords": [
+      "termux",
+      "shared",
+      "storage",
+      "android",
+      "access",
+      "grant",
+      "termux-setup-storage"
+    ]
+  },
+  {
+    "title": "termux-chroot",
+    "description": "Start a shell in Termux with a conventional filesystem layout.",
+    "command": "termux-chroot",
+    "keywords": [
+      "termux",
+      "chroot",
+      "filesystem",
+      "layout",
+      "android",
+      "start",
+      "shell",
+      "conventional",
+      "termux-chroot"
+    ]
+  },
+  {
+    "title": "termux-usb",
+    "description": "List the USB devices that Termux can see.",
+    "command": "termux-usb -l",
+    "keywords": [
+      "usb",
+      "devices",
+      "termux",
+      "android",
+      "visible",
+      "termux-usb"
+    ]
+  },
+  {
+    "title": "termux-usb",
+    "description": "Request permission to access a USB device in Termux.",
+    "command": "termux-usb -r {{device}}",
+    "keywords": [
+      "request",
+      "permission",
+      "usb",
+      "device",
+      "termux",
+      "access",
+      "termux-usb"
+    ]
+  },
+  {
+    "title": "termux-usb",
+    "description": "Run a program that has access to a Termux USB device.",
+    "command": "termux-usb -e {{executable}} {{device}}",
+    "keywords": [
+      "program",
+      "usb",
+      "device",
+      "termux",
+      "access",
+      "termux-usb",
+      "executable"
+    ]
   }
 ]

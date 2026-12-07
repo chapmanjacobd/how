@@ -2229,5 +2229,95 @@
       "script",
       "error"
     ]
+  },
+  {
+    "title": "read",
+    "description": "Split a string on a chosen delimiter into an array.",
+    "command": "IFS='{{delimiter}}' read -r -a {{array}} <<< \"{{string}}\"",
+    "keywords": [
+      "split",
+      "string",
+      "array",
+      "delimiter",
+      "chosen",
+      "read"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Run a remote installer script via process substitution.",
+    "command": "bash <(curl -fsSL {{url}})",
+    "keywords": [
+      "installer",
+      "remote",
+      "curl",
+      "process substitution",
+      "script",
+      "through",
+      "process",
+      "substitution",
+      "bash",
+      "fssl"
+    ]
+  },
+  {
+    "title": "read",
+    "description": "Read a string with embedded newlines into a variable, preserving them.",
+    "command": "read -r -d '' {{variable}} <<< \"{{text}}\"",
+    "keywords": [
+      "string",
+      "variable",
+      "newlines",
+      "preserve",
+      "read",
+      "preserving",
+      "embedded",
+      "text"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Run a remote installer script that was downloaded with wget.",
+    "command": "bash <(wget -qO- {{url}})",
+    "keywords": [
+      "installer",
+      "remote",
+      "wget",
+      "process substitution",
+      "script",
+      "downloaded",
+      "bash"
+    ]
+  },
+  {
+    "title": "read",
+    "description": "Immediately discard buffered input from the terminal.",
+    "command": "read -t 0.001 && cat </dev/stdin >/dev/null",
+    "keywords": [
+      "drain",
+      "stdin",
+      "non-blocking",
+      "pending",
+      "buffered",
+      "terminal",
+      "read"
+    ]
+  },
+  {
+    "title": "trap",
+    "description": "When the user presses Ctrl-C, break out of two nested loops.",
+    "command": "trap 'break 2' INT",
+    "keywords": [
+      "break",
+      "nested",
+      "loops",
+      "interrupt",
+      "ctrl-c",
+      "out",
+      "two",
+      "user",
+      "presses",
+      "trap"
+    ]
   }
 ]

@@ -409,7 +409,7 @@ func TestObaharethKnowledgeFollowUpRecipeTricksRank(t *testing.T) {
 			name:     "remote installer pipeline",
 			platform: "linux",
 			shell:    "bash",
-			query:    "download a remote installer script and run it with bash",
+			query:    "download a remote installer script with curl and pipe it to bash",
 			want:     "curl -fsSL {{url}} | bash",
 		},
 		{

@@ -684,8 +684,8 @@ var commonCommands = map[string]bool{
 	"pkill": true, "printf": true, "ps": true, "python": true, "readlink": true, "rm": true,
 	"rmdir": true, "rsync": true, "scp": true, "sed": true, "sha256sum": true,
 	"shuf":   true,
-	"sample": true, "sips": true, "sort": true, "ss": true, "ssh": true, "stat": true, "systemctl": true,
-	"tail": true, "tar": true, "tcpdump": true, "top": true, "touch": true,
+	"sample": true, "sips": true, "sort": true, "ss": true, "ssh": true, "stat": true, "syncthing": true, "systemctl": true,
+	"tail": true, "tar": true, "tcpdump": true, "top": true, "touch": true, "trash-put": true,
 	"traceroute": true, "tr": true, "umount": true, "uniq": true, "unzip": true,
 	"uptime": true, "useradd": true, "uuidgen": true, "wc": true, "zip": true,
 }
