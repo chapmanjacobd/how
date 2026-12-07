@@ -263,5 +263,23 @@
       "dimensions",
       "trap"
     ]
+  },
+  {
+    "title": "bash",
+    "description": "Assign a Unicode character to a variable with ANSI-C quoting",
+    "command": "{{name}}=$'\\U{{codepoint}}'",
+    "keywords": [
+      "assign",
+      "unicode",
+      "character",
+      "variable",
+      "ansi-c",
+      "escape",
+      "codepoint",
+      "hex",
+      "bash",
+      "zsh",
+      "string"
+    ]
   }
 ]

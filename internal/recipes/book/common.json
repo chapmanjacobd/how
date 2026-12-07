@@ -28167,5 +28167,62 @@
     "description": "Turn a numbered image sequence into a GIF at a fixed frame rate.",
     "command": "ffmpeg -framerate 25 -i img%02d.png {{output}}.gif",
     "keywords": []
+  },
+  {
+    "title": "vim",
+    "description": "Open each named file in its own Vim tab",
+    "command": "vim -p {{file1}} {{file2}}",
+    "keywords": [
+      "open",
+      "tabs",
+      "vim",
+      "tab",
+      "multiple",
+      "editor"
+    ]
+  },
+  {
+    "title": "cargo",
+    "description": "Update every installed Cargo package",
+    "command": "cargo install-update --all",
+    "keywords": [
+      "update",
+      "upgrade",
+      "installed",
+      "cargo",
+      "package",
+      "binary",
+      "rust",
+      "cargo-update"
+    ]
+  },
+  {
+    "title": "vim",
+    "description": "Set the current Vim window height",
+    "command": "vim -c 'resize {{height}}'",
+    "keywords": [
+      "set",
+      "resize",
+      "vim",
+      "window",
+      "height",
+      "split",
+      "editor"
+    ]
+  },
+  {
+    "title": "vim",
+    "description": "Set the current vertical Vim split width",
+    "command": "vim -c 'vertical resize {{width}}'",
+    "keywords": [
+      "set",
+      "resize",
+      "vim",
+      "vertical",
+      "split",
+      "width",
+      "window",
+      "editor"
+    ]
   }
 ]

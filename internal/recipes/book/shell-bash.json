@@ -2631,5 +2631,23 @@
     "description": "Keep variable assignments after a brace group without forking.",
     "command": "{ v=foo; echo $v; } ; echo $v",
     "keywords": []
+  },
+  {
+    "title": "readline",
+    "description": "Make Bash readline use vi editing mode in new shells",
+    "command": "echo 'set editing-mode vi' >> ~/.inputrc",
+    "keywords": [
+      "enable",
+      "make",
+      "vi",
+      "editing",
+      "mode",
+      "readline",
+      "inputrc",
+      "bash",
+      "shell",
+      "startup",
+      "configuration"
+    ]
   }
 ]
