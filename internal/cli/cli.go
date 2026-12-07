@@ -593,6 +593,11 @@ func (c *CLI) docsProgress(w io.Writer) app.DocsProgress {
 	last := -1
 	shown := false
 	return app.DocsProgress{
+		Begin: func(firstRun bool) {
+			if firstRun {
+				c.print(w, "how: first run: reading local man pages and completions (only done once)\n")
+			}
+		},
 		Update: func(done, total int) {
 			if total <= 0 {
 				return
@@ -609,7 +614,7 @@ func (c *CLI) docsProgress(w io.Writer) app.DocsProgress {
 			}
 			bar := strings.Repeat("=", filled)
 			if filled < docsProgressWidth {
-				bar += ">" + strings.Repeat(" ", docsProgressWidth-filled-1)
+				bar += ">" + strings.Repeat("-", docsProgressWidth-filled-1)
 			}
 			c.print(w, "\rhow: reading local docs [%s] %d%%", bar, pct)
 		},

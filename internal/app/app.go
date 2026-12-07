@@ -41,9 +41,12 @@ type App struct {
 	DocsProgress DocsProgress
 }
 
-// DocsProgress reports index-time documentation capture. Update runs as each
-// command is processed; Finish runs once with the number of commands captured.
+// DocsProgress reports index-time documentation capture. Begin runs before
+// capture starts and reports whether no cached index existed, so the CLI can
+// explain the one-time work. Update runs as each command is processed; Finish
+// runs once with the number of commands captured.
 type DocsProgress struct {
+	Begin  func(firstRun bool)
 	Update func(done, total int)
 	Finish func(captured int)
 }
@@ -174,6 +177,9 @@ func (a *App) EnsureIndex(ctx context.Context, m *model.Model, force bool, tldrD
 		return nil, errors.New("no reference entries found")
 	}
 
+	if a.DocsProgress.Begin != nil {
+		a.DocsProgress.Begin(!fileExists(path))
+	}
 	catalogCtx, cancelCatalog := context.WithTimeout(ctx, catalogBuildBudget)
 	catalog := compose.BuildCatalog(catalogCtx, a.Paths, entryCommandsByPriority(entries), a.DocsProgress.Update, a.DocsProgress.Finish)
 	cancelCatalog()

@@ -452,14 +452,70 @@ func TestDocsProgressReportsBarAndSummary(t *testing.T) {
 	c := &CLI{}
 	var out bytes.Buffer
 	progress := c.docsProgress(&out)
+	progress.Begin(true)
 	progress.Update(1, 2)
 	progress.Finish(2)
 	got := out.String()
+	if !strings.Contains(got, "first run") || !strings.Contains(got, "only done once") {
+		t.Errorf("docsProgress output = %q, want a one-time first-run explanation", got)
+	}
 	if !strings.Contains(got, "reading local docs") {
 		t.Errorf("docsProgress output = %q, want a progress line", got)
 	}
 	if !strings.Contains(got, "captured options for 2 commands") {
 		t.Errorf("docsProgress output = %q, want a summary", got)
+	}
+}
+
+func TestDocsProgressAnnouncesOnlyFirstRun(t *testing.T) {
+	tests := []struct {
+		name     string
+		firstRun bool
+		want     string
+	}{
+		{"first run", true, "first run"},
+		{"rebuild", false, ""},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			c := &CLI{}
+			var out bytes.Buffer
+			progress := c.docsProgress(&out)
+			progress.Begin(tt.firstRun)
+			got := out.String()
+			if tt.want == "" {
+				if got != "" {
+					t.Errorf("docsProgress Begin(false) = %q, want no output", got)
+				}
+				return
+			}
+			if !strings.Contains(got, tt.want) {
+				t.Errorf("docsProgress Begin(true) = %q, want the first-run explanation", got)
+			}
+		})
+	}
+}
+
+func TestDocsProgressRendersVisibleTrack(t *testing.T) {
+	tests := []struct {
+		name  string
+		done  int
+		total int
+		want  string
+	}{
+		{"quarter", 1, 4, "[======>-----------------] 25%"},
+		{"complete", 4, 4, "[========================] 100%"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			c := &CLI{}
+			var out bytes.Buffer
+			progress := c.docsProgress(&out)
+			progress.Update(tt.done, tt.total)
+			if got := out.String(); !strings.Contains(got, tt.want) {
+				t.Errorf("docsProgress Update(%d, %d) = %q, want %q", tt.done, tt.total, got, tt.want)
+			}
+		})
 	}
 }
 
