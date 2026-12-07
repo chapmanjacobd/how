@@ -496,7 +496,6 @@
     "description": "Search for text in files recursively",
     "command": "grep -rn -- {{pattern}} {{path}}",
     "keywords": [
-      "search",
       "find",
       "text",
       "string",
@@ -5303,11 +5302,9 @@
     "description": "Search for multiple patterns",
     "command": "grep -e '{{pattern}}' -e '{{pattern2}}' {{path}}",
     "keywords": [
-      "grep",
       "search",
       "multiple",
-      "patterns",
-      "match"
+      "patterns"
     ]
   },
   {
@@ -9774,6 +9771,205 @@
       "jq",
       "sed",
       "aws"
+    ]
+  },
+  {
+    "title": "trash-put",
+    "description": "Move files to the trash instead of deleting them. Send one or more paths to the freedesktop trash so they can be restored",
+    "command": "trash-put {{path}}",
+    "keywords": [
+      "trash-put",
+      "move",
+      "files",
+      "trash",
+      "instead",
+      "deleting",
+      "them",
+      "send",
+      "one",
+      "more",
+      "paths",
+      "freedesktop",
+      "so",
+      "they",
+      "restored"
+    ]
+  },
+  {
+    "title": "exiftool",
+    "description": "Show every metadata field in a file. Group fields and include unknown and duplicate tags",
+    "command": "exiftool -g -a -u {{path}}",
+    "keywords": [
+      "exiftool",
+      "show",
+      "every",
+      "metadata",
+      "field",
+      "file",
+      "group",
+      "fields",
+      "include",
+      "unknown",
+      "duplicate",
+      "tags"
+    ]
+  },
+  {
+    "title": "pv",
+    "description": "Watch a process's file descriptor throughput. Show the transfer rate of an already-running process",
+    "command": "pv -d {{pid}}",
+    "keywords": [
+      "pv",
+      "watch",
+      "process",
+      "file",
+      "descriptor",
+      "throughput",
+      "show",
+      "transfer",
+      "rate",
+      "already-running"
+    ]
+  },
+  {
+    "title": "docker",
+    "description": "Remove all exited Docker containers. Delete every container in the exited state",
+    "command": "docker rm $(docker ps -a -q -f status=exited)",
+    "keywords": [
+      "docker",
+      "remove",
+      "all",
+      "exited",
+      "containers",
+      "delete",
+      "every",
+      "container",
+      "state",
+      "rm",
+      "ps"
+    ]
+  },
+  {
+    "title": "docker",
+    "description": "Remove dangling Docker images. Delete untagged image layers left by rebuilds",
+    "command": "docker rmi $(docker images -q -f dangling=true)",
+    "keywords": [
+      "docker",
+      "remove",
+      "dangling",
+      "images",
+      "delete",
+      "untagged",
+      "image",
+      "layers",
+      "left",
+      "rebuilds",
+      "rmi"
+    ]
+  },
+  {
+    "title": "podman",
+    "description": "Remove a Compose project's images. Delete all images referenced by the current compose file",
+    "command": "podman rmi $(podman compose images -q)",
+    "keywords": [
+      "podman",
+      "remove",
+      "compose",
+      "project",
+      "images",
+      "delete",
+      "all",
+      "referenced",
+      "current",
+      "file",
+      "rmi"
+    ]
+  },
+  {
+    "title": "sshfs",
+    "description": "Mount a remote directory over SSH. Use reconnect and keepalive options for an unreliable link",
+    "command": "sshfs -o follow_symlinks,reconnect,no_readahead,noatime,_netdev,ConnectTimeout=10,ServerAliveInterval=8 {{host}}: {{mountpoint}}",
+    "keywords": [
+      "sshfs",
+      "mount",
+      "remote",
+      "directory",
+      "over",
+      "ssh",
+      "use",
+      "reconnect",
+      "keepalive",
+      "options",
+      "unreliable",
+      "link"
+    ]
+  },
+  {
+    "title": "socat",
+    "description": "Connect to an IPv6 TCP service. Relay stdin and stdout to a remote socket",
+    "command": "socat - TCP6-CONNECT:[{{address}}]:{{port}}",
+    "keywords": [
+      "socat",
+      "connect",
+      "ipv6",
+      "tcp",
+      "service",
+      "relay",
+      "stdin",
+      "stdout",
+      "remote",
+      "socket"
+    ]
+  },
+  {
+    "title": "socat",
+    "description": "Listen on an IPv6 TCP port. Relay the socket to stdin and stdout",
+    "command": "socat - TCP6-LISTEN:{{port}}",
+    "keywords": [
+      "socat",
+      "listen",
+      "ipv6",
+      "tcp",
+      "port",
+      "relay",
+      "socket",
+      "stdin",
+      "stdout"
+    ]
+  },
+  {
+    "title": "sshuttle",
+    "description": "Tunnel all IPv4 traffic over SSH and resolve DNS remotely",
+    "command": "sshuttle --dns -r {{host}} -x {{exclude}} 0/0 --disable-ipv6",
+    "keywords": [
+      "sshuttle",
+      "tunnel",
+      "traffic",
+      "ipv4",
+      "ssh",
+      "dns",
+      "resolve",
+      "remote",
+      "forward",
+      "--dns",
+      "-r",
+      "-x"
+    ]
+  },
+  {
+    "title": "dfu-programmer",
+    "description": "Flash firmware over USB DFU. Write a firmware image to a microcontroller",
+    "command": "dfu-programmer {{mcu}} flash {{firmware}}",
+    "keywords": [
+      "dfu-programmer",
+      "flash",
+      "firmware",
+      "over",
+      "usb",
+      "dfu",
+      "write",
+      "image",
+      "microcontroller"
     ]
   }
 ]

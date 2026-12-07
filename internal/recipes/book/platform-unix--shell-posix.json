@@ -22,5 +22,47 @@
     "description": "Use minikube's Docker daemon",
     "command": "eval $(minikube docker-env)",
     "keywords": ["use", "minikube", "docker", "daemon", "environment", "eval", "shell"]
+  },
+  {
+    "title": "git",
+    "description": "Diff against the commit before a date. Compare the worktree with a historical commit",
+    "command": "git diff --no-textconv \"$(git rev-list -n 1 --before='{{date}}' HEAD)\"",
+    "keywords": ["git", "diff", "against", "commit", "before", "date", "compare", "worktree", "historical", "rev-list"]
+  },
+  {
+    "title": "git",
+    "description": "List files with only added lines. Keep files whose diff has additions and no deletions",
+    "command": "git diff --numstat HEAD | awk '$1 != 0 && $2 == 0 {print $3}'",
+    "keywords": ["git", "list", "files", "only", "added", "lines", "keep", "whose", "diff", "has", "additions", "no", "deletions", "head", "awk"]
+  },
+  {
+    "title": "git",
+    "description": "List files with only deleted lines. Keep files whose diff has deletions and no additions",
+    "command": "git diff --numstat HEAD | awk '$1 == 0 && $2 != 0 {print $3}'",
+    "keywords": ["git", "list", "files", "only", "deleted", "lines", "keep", "whose", "diff", "has", "deletions", "no", "additions", "head", "awk"]
+  },
+  {
+    "title": "git",
+    "description": "Write a patch series to one file. Include full blob indexes and send the whole series to stdout",
+    "command": "git format-patch --full-index --stdout {{range}} > {{patch}}",
+    "keywords": ["git", "write", "patch", "series", "one", "file", "include", "full", "blob", "indexes", "send", "whole", "stdout", "format-patch"]
+  },
+  {
+    "title": "git",
+    "description": "List every path ever deleted in the repository. Collect deleted paths across all branches",
+    "command": "git log --all --pretty=format: --name-only --diff-filter=D | sort -u",
+    "keywords": ["git", "list", "every", "path", "ever", "deleted", "repository", "collect", "paths", "across", "all", "branches", "log", "sort"]
+  },
+  {
+    "title": "git",
+    "description": "List skip-worktree files. Show paths marked with the skip-worktree bit",
+    "command": "git ls-files -v | grep '^S'",
+    "keywords": ["git", "list", "skip-worktree", "files", "show", "paths", "marked", "bit", "ls-files", "grep"]
+  },
+  {
+    "title": "docker",
+    "description": "Run a throwaway shell in a container with the current directory attached at /wd",
+    "command": "docker run --rm -it -v $(pwd):/wd {{image}} /bin/bash",
+    "keywords": ["docker", "run", "throwaway", "shell", "container", "current", "directory", "attach", "remove", "exit", "bash", "--rm", "-it", "-v"]
   }
 ]

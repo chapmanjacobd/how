@@ -5571,5 +5571,548 @@
       "option",
       "value"
     ]
+  },
+  {
+    "title": "strace",
+    "description": "Attach strace to a matching process. Trace system calls of the first process whose command line matches",
+    "command": "strace -p $(pgrep -fn {{pattern}})",
+    "keywords": [
+      "strace",
+      "attach",
+      "matching",
+      "process",
+      "trace",
+      "system",
+      "calls",
+      "first",
+      "whose",
+      "command",
+      "line",
+      "matches"
+    ]
+  },
+  {
+    "title": "pstree",
+    "description": "Show the process tree with arguments and PIDs. Print a compact tree of processes, their arguments, and thread names",
+    "command": "pstree -alpTs",
+    "keywords": [
+      "pstree",
+      "show",
+      "process",
+      "tree",
+      "arguments",
+      "pids",
+      "print",
+      "compact",
+      "processes",
+      "their",
+      "thread",
+      "names"
+    ]
+  },
+  {
+    "title": "inotifywait",
+    "description": "Watch a directory for changes. Print file events recursively until interrupted",
+    "command": "inotifywait -e modify,create,delete,moved_to,moved_from -r {{path}}",
+    "keywords": [
+      "inotifywait",
+      "watch",
+      "directory",
+      "changes",
+      "print",
+      "file",
+      "events",
+      "recursively",
+      "until",
+      "interrupted"
+    ]
+  },
+  {
+    "title": "ltrace",
+    "description": "Trace library calls of a process. Follow children and count library calls",
+    "command": "ltrace -fcp {{pid}}",
+    "keywords": [
+      "ltrace",
+      "trace",
+      "library",
+      "calls",
+      "process",
+      "follow",
+      "children",
+      "count"
+    ]
+  },
+  {
+    "title": "progress",
+    "description": "Show progress for a running coreutils command. Attach progress reporting to cp, mv, dd, or tar by PID",
+    "command": "progress -p {{pid}}",
+    "keywords": [
+      "progress",
+      "show",
+      "running",
+      "coreutils",
+      "command",
+      "attach",
+      "reporting",
+      "cp",
+      "mv",
+      "dd",
+      "tar",
+      "pid"
+    ]
+  },
+  {
+    "title": "qemu-nbd",
+    "description": "Expose a disk image as a block device. Attach an image over NBD; detach with qemu-nbd -d /dev/nbd0",
+    "command": "qemu-nbd -c /dev/nbd0 -- {{image}}",
+    "keywords": [
+      "qemu-nbd",
+      "expose",
+      "disk",
+      "image",
+      "block",
+      "device",
+      "attach",
+      "over",
+      "nbd",
+      "detach",
+      "dev",
+      "nbd0"
+    ]
+  },
+  {
+    "title": "iftop",
+    "description": "Show bandwidth by connection. Print numeric hosts, bar graphs, ports, and a 40-second sort window",
+    "command": "iftop -n -b -P -t -o 40s -L 4",
+    "keywords": [
+      "iftop",
+      "show",
+      "bandwidth",
+      "connection",
+      "print",
+      "numeric",
+      "hosts",
+      "bar",
+      "graphs",
+      "ports",
+      "second",
+      "sort",
+      "window"
+    ]
+  },
+  {
+    "title": "qdbus",
+    "description": "Reload KWin configuration. Ask the window manager to reread its settings",
+    "command": "qdbus org.kde.KWin /KWin reconfigure",
+    "keywords": [
+      "qdbus",
+      "reload",
+      "kwin",
+      "configuration",
+      "ask",
+      "window",
+      "manager",
+      "reread",
+      "its",
+      "settings",
+      "org.kde.kwin",
+      "reconfigure"
+    ]
+  },
+  {
+    "title": "pactl",
+    "description": "Change the default audio output. Switch PulseAudio or PipeWire to a named sink",
+    "command": "pactl set-default-sink {{sink}}",
+    "keywords": [
+      "pactl",
+      "change",
+      "default",
+      "audio",
+      "output",
+      "switch",
+      "pulseaudio",
+      "pipewire",
+      "named",
+      "sink",
+      "set-default-sink"
+    ]
+  },
+  {
+    "title": "kquitapp6",
+    "description": "Quit the Plasma shell. Stop plasmashell; restart it with systemd-run or kstart",
+    "command": "kquitapp6 plasmashell",
+    "keywords": [
+      "kquitapp6",
+      "quit",
+      "plasma",
+      "shell",
+      "stop",
+      "plasmashell",
+      "restart",
+      "systemd-run",
+      "kstart"
+    ]
+  },
+  {
+    "title": "kscreenctl",
+    "description": "Set a display's brightness. Change the backlight for one output",
+    "command": "kscreenctl {{output}} set-brightness '{{percent}}%'",
+    "keywords": [
+      "kscreenctl",
+      "set",
+      "display",
+      "brightness",
+      "change",
+      "backlight",
+      "one",
+      "output",
+      "set-brightness"
+    ]
+  },
+  {
+    "title": "kscreenctl",
+    "description": "Make a display the primary output. Move the primary desktop to the named connector",
+    "command": "kscreenctl {{output}} set-primary",
+    "keywords": [
+      "kscreenctl",
+      "make",
+      "display",
+      "primary",
+      "output",
+      "move",
+      "desktop",
+      "named",
+      "connector",
+      "set-primary"
+    ]
+  },
+  {
+    "title": "kscreenctl",
+    "description": "Mirror one display onto another. Make an output replicate another; use none to stop mirroring",
+    "command": "kscreenctl {{output}} set-replica-of {{other}}",
+    "keywords": [
+      "kscreenctl",
+      "mirror",
+      "one",
+      "display",
+      "onto",
+      "another",
+      "make",
+      "output",
+      "replicate",
+      "use",
+      "none",
+      "stop",
+      "mirroring",
+      "set-replica-of"
+    ]
+  },
+  {
+    "title": "kscreenctl",
+    "description": "Rotate a display output. Set the output rotation to normal, left, right, or inverted",
+    "command": "kscreenctl {{output}} set-rotation {{rotation}}",
+    "keywords": [
+      "kscreenctl",
+      "rotate",
+      "display",
+      "output",
+      "set",
+      "rotation",
+      "normal",
+      "left",
+      "right",
+      "inverted",
+      "set-rotation"
+    ]
+  },
+  {
+    "title": "kscreenctl",
+    "description": "Set a display's scale factor. Scale the output without changing its mode",
+    "command": "kscreenctl {{output}} set-scale {{scale}}",
+    "keywords": [
+      "kscreenctl",
+      "set",
+      "display",
+      "scale",
+      "factor",
+      "output",
+      "without",
+      "changing",
+      "its",
+      "mode",
+      "set-scale"
+    ]
+  },
+  {
+    "title": "pactl",
+    "description": "Set the default sink volume. Change volume as a percentage of the maximum",
+    "command": "pactl set-sink-volume @DEFAULT_SINK@ '{{percent}}%'",
+    "keywords": [
+      "pactl",
+      "set",
+      "default",
+      "sink",
+      "volume",
+      "change",
+      "percentage",
+      "maximum",
+      "set-sink-volume"
+    ]
+  },
+  {
+    "title": "pactl",
+    "description": "Unload a PulseAudio module. Remove a dynamically loaded module by index",
+    "command": "pactl unload-module {{module}}",
+    "keywords": [
+      "pactl",
+      "unload",
+      "pulseaudio",
+      "module",
+      "remove",
+      "dynamically",
+      "loaded",
+      "index",
+      "unload-module"
+    ]
+  },
+  {
+    "title": "qdbus",
+    "description": "Unload a KWin script. Stop and remove a scripting plugin from the running session",
+    "command": "qdbus org.kde.KWin /Scripting org.kde.kwin.Scripting.unloadScript '{{plugin}}'",
+    "keywords": [
+      "qdbus",
+      "unload",
+      "kwin",
+      "script",
+      "stop",
+      "remove",
+      "scripting",
+      "plugin",
+      "running",
+      "session",
+      "org.kde.kwin",
+      "org.kde.kwin.scripting.unloadscript"
+    ]
+  },
+  {
+    "title": "qdbus",
+    "description": "Set screen brightness through KDE. Change the brightness without showing an OSD",
+    "command": "qdbus org.kde.Solid.PowerManagement /org/kde/Solid/PowerManagement/Actions/BrightnessControl setBrightnessSilent {{value}}",
+    "keywords": [
+      "qdbus",
+      "set",
+      "screen",
+      "brightness",
+      "through",
+      "kde",
+      "change",
+      "without",
+      "showing",
+      "osd",
+      "org.kde.solid.powermanagement",
+      "setbrightnesssilent"
+    ]
+  },
+  {
+    "title": "kde-inhibit",
+    "description": "Inhibit color correction temporarily. Keep KDE's color profile from changing during a sensitive capture",
+    "command": "kde-inhibit --colorCorrect sleep 0.1",
+    "keywords": [
+      "kde-inhibit",
+      "inhibit",
+      "color",
+      "correction",
+      "temporarily",
+      "keep",
+      "kde",
+      "profile",
+      "changing",
+      "during",
+      "sensitive",
+      "capture",
+      "sleep"
+    ]
+  },
+  {
+    "title": "kscreenctl",
+    "description": "List display outputs as JSON. Show connectors, modes, and enabled state in a machine-readable form",
+    "command": "kscreenctl list-outputs --json",
+    "keywords": [
+      "kscreenctl",
+      "list",
+      "display",
+      "outputs",
+      "json",
+      "show",
+      "connectors",
+      "modes",
+      "enabled",
+      "state",
+      "machine-readable",
+      "form",
+      "list-outputs"
+    ]
+  },
+  {
+    "title": "kwriteconfig6",
+    "description": "Make KWin focus follow the mouse. Update kwinrc and reconfigure KWin to apply it",
+    "command": "kwriteconfig6 --file kwinrc --group Windows --key FocusPolicy FocusFollowsMouse",
+    "keywords": [
+      "kwriteconfig6",
+      "make",
+      "kwin",
+      "focus",
+      "follow",
+      "mouse",
+      "update",
+      "kwinrc",
+      "reconfigure",
+      "apply",
+      "windows",
+      "focuspolicy",
+      "focusfollowsmouse"
+    ]
+  },
+  {
+    "title": "kscreenctl",
+    "description": "Turn all displays on. Enable connected outputs; use off to disable them",
+    "command": "kscreenctl on",
+    "keywords": [
+      "kscreenctl",
+      "turn",
+      "all",
+      "displays",
+      "enable",
+      "connected",
+      "outputs",
+      "use",
+      "off",
+      "disable",
+      "them"
+    ]
+  },
+  {
+    "title": "kscreenctl",
+    "description": "Enable one display output. Activate a named connector",
+    "command": "kscreenctl {{output}} set-enabled true",
+    "keywords": [
+      "kscreenctl",
+      "enable",
+      "one",
+      "display",
+      "output",
+      "activate",
+      "named",
+      "connector",
+      "set-enabled",
+      "true"
+    ]
+  },
+  {
+    "title": "kscreenctl",
+    "description": "Set a display's resolution and refresh rate. Apply a mode ID from kscreenctl list-outputs",
+    "command": "kscreenctl {{output}} set-mode {{mode}}",
+    "keywords": [
+      "kscreenctl",
+      "set",
+      "display",
+      "resolution",
+      "refresh",
+      "rate",
+      "apply",
+      "mode",
+      "id",
+      "list-outputs",
+      "set-mode"
+    ]
+  },
+  {
+    "title": "ryzenadj",
+    "description": "Set Ryzen power limits. Adjust sustained and boost power limits in milliwatts",
+    "command": "ryzenadj --stapm-limit={{milliwatts}} --fast-limit={{milliwatts}} --slow-limit={{milliwatts}}",
+    "keywords": [
+      "ryzenadj",
+      "set",
+      "ryzen",
+      "power",
+      "limits",
+      "adjust",
+      "sustained",
+      "boost",
+      "milliwatts"
+    ]
+  },
+  {
+    "title": "fatrace",
+    "description": "Trace file access events. Print create, modify, and delete events with the responsible process",
+    "command": "fatrace -f C {{mountpoint}}",
+    "keywords": [
+      "fatrace",
+      "trace",
+      "file",
+      "access",
+      "events",
+      "print",
+      "create",
+      "modify",
+      "delete",
+      "responsible",
+      "process"
+    ]
+  },
+  {
+    "title": "bpftrace",
+    "description": "Show bytes written by process. Aggregate write return values and print totals every five seconds",
+    "command": "bpftrace -e 'tracepoint:syscalls:sys_exit_write /args.ret/ { @writes_sum[comm] = sum(args.ret); } interval:s:5 { print(@writes_sum); }'",
+    "keywords": [
+      "bpftrace",
+      "show",
+      "bytes",
+      "written",
+      "process",
+      "aggregate",
+      "write",
+      "return",
+      "values",
+      "print",
+      "totals",
+      "every",
+      "five",
+      "seconds"
+    ]
+  },
+  {
+    "title": "hdparm",
+    "description": "Show drive identification and capabilities. Print model, firmware, and supported ATA features",
+    "command": "hdparm -I {{device}}",
+    "keywords": [
+      "hdparm",
+      "show",
+      "drive",
+      "identification",
+      "capabilities",
+      "print",
+      "model",
+      "firmware",
+      "supported",
+      "ata",
+      "features"
+    ]
+  },
+  {
+    "title": "sg_format",
+    "description": "Low-level format a SCSI device. Reformat a disk with 512-byte sectors",
+    "command": "sg_format --format --size=512 {{device}}",
+    "keywords": [
+      "sg_format",
+      "low-level",
+      "format",
+      "scsi",
+      "device",
+      "reformat",
+      "disk",
+      "byte",
+      "sectors"
+    ]
   }
 ]

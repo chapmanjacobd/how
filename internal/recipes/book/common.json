@@ -8221,10 +8221,7 @@
       "atuin",
       "history",
       "dedup",
-      "deduplicate",
-      "dry",
-      "run",
-      "before"
+      "deduplication"
     ]
   },
   {
@@ -17987,6 +17984,2282 @@
       "node_modules",
       "dependencies",
       "ctags"
+    ]
+  },
+  {
+    "title": "rg",
+    "description": "Search text case-insensitively with ripgrep. Search hidden files while skipping .git, with compact output",
+    "command": "rg -i --no-heading --no-line-number --hidden --glob '!.git' {{pattern}}",
+    "keywords": [
+      "rg",
+      "search",
+      "text",
+      "case-insensitively",
+      "ripgrep",
+      "hidden",
+      "files",
+      "while",
+      "skipping",
+      "git",
+      "compact",
+      "output"
+    ]
+  },
+  {
+    "title": "bat",
+    "description": "Show a file with ANSI-colored syntax highlighting. Use a theme that matches the terminal palette",
+    "command": "bat --theme ansi {{path}}",
+    "keywords": [
+      "bat",
+      "show",
+      "file",
+      "ansi-colored",
+      "syntax",
+      "highlighting",
+      "use",
+      "theme",
+      "matches",
+      "terminal",
+      "palette",
+      "ansi"
+    ]
+  },
+  {
+    "title": "fd",
+    "description": "List files recursively. Use fd's default ignore rules and print regular files only",
+    "command": "fd -tf",
+    "keywords": [
+      "fd",
+      "list",
+      "files",
+      "recursively",
+      "use",
+      "default",
+      "ignore",
+      "rules",
+      "print",
+      "regular",
+      "only"
+    ]
+  },
+  {
+    "title": "fd",
+    "description": "Run a command on files with one extension using fd",
+    "command": "fd -e {{ext}} -x {{command}}",
+    "keywords": [
+      "fd",
+      "multiple",
+      "extension",
+      "files",
+      "-e",
+      "-x"
+    ]
+  },
+  {
+    "title": "fd",
+    "description": "List directories recursively. Print directories only",
+    "command": "fd -td",
+    "keywords": [
+      "fd",
+      "list",
+      "directories",
+      "recursively",
+      "print",
+      "only"
+    ]
+  },
+  {
+    "title": "pdm",
+    "description": "Install a Python project into its own virtualenv. Let pdm create and manage .venv for the project",
+    "command": "pdm install --venv",
+    "keywords": [
+      "pdm",
+      "install",
+      "python",
+      "project",
+      "its",
+      "own",
+      "virtualenv",
+      "let",
+      "create",
+      "manage",
+      "venv"
+    ]
+  },
+  {
+    "title": "black",
+    "description": "Format Python without rewriting quotes. Use the default line length and leave string quotes alone",
+    "command": "black --line-length=88 --skip-string-normalization {{path}}",
+    "keywords": [
+      "black",
+      "format",
+      "python",
+      "without",
+      "rewriting",
+      "quotes",
+      "use",
+      "default",
+      "line",
+      "length",
+      "leave",
+      "string",
+      "alone"
+    ]
+  },
+  {
+    "title": "cargo",
+    "description": "Apply clippy fixes to a dirty worktree. Let clippy rewrite code without requiring a clean tree",
+    "command": "cargo clippy --fix --allow-dirty",
+    "keywords": [
+      "cargo",
+      "apply",
+      "clippy",
+      "fixes",
+      "dirty",
+      "worktree",
+      "let",
+      "rewrite",
+      "code",
+      "without",
+      "requiring",
+      "clean",
+      "tree"
+    ]
+  },
+  {
+    "title": "cargo",
+    "description": "Repair Rust code that no longer compiles. Apply compiler suggestions even when the code is currently broken",
+    "command": "cargo fix --broken-code --allow-dirty",
+    "keywords": [
+      "cargo",
+      "repair",
+      "rust",
+      "code",
+      "no",
+      "longer",
+      "compiles",
+      "apply",
+      "compiler",
+      "suggestions",
+      "even",
+      "when",
+      "currently",
+      "broken",
+      "fix"
+    ]
+  },
+  {
+    "title": "go",
+    "description": "Run Go tests with a coverage profile. Write coverage data that go tool cover can display",
+    "command": "go test -coverprofile=coverage.out",
+    "keywords": [
+      "go",
+      "run",
+      "tests",
+      "coverage",
+      "profile",
+      "write",
+      "data",
+      "tool",
+      "cover",
+      "display",
+      "test"
+    ]
+  },
+  {
+    "title": "go",
+    "description": "Open a Go coverage report. Render the coverage profile as an HTML page",
+    "command": "go tool cover -html=coverage.out",
+    "keywords": [
+      "go",
+      "open",
+      "coverage",
+      "report",
+      "render",
+      "profile",
+      "html",
+      "page",
+      "tool",
+      "cover"
+    ]
+  },
+  {
+    "title": "gofmt",
+    "description": "Format every Go file in a tree. Simplify code, report all errors, and write changes in place",
+    "command": "gofmt -s -w -e .",
+    "keywords": [
+      "gofmt",
+      "format",
+      "every",
+      "go",
+      "file",
+      "tree",
+      "simplify",
+      "code",
+      "report",
+      "all",
+      "errors",
+      "write",
+      "changes",
+      "place"
+    ]
+  },
+  {
+    "title": "isort",
+    "description": "Sort Python imports. Reorder and group imports in one file or tree",
+    "command": "isort {{path}}",
+    "keywords": [
+      "isort",
+      "sort",
+      "python",
+      "imports",
+      "reorder",
+      "group",
+      "one",
+      "file",
+      "tree"
+    ]
+  },
+  {
+    "title": "pycln",
+    "description": "Remove unused Python imports. Delete import statements that nothing references",
+    "command": "pycln {{path}}",
+    "keywords": [
+      "pycln",
+      "remove",
+      "unused",
+      "python",
+      "imports",
+      "delete",
+      "import",
+      "statements",
+      "nothing",
+      "references"
+    ]
+  },
+  {
+    "title": "ssort",
+    "description": "Sort Python statements. Reorder top-level definitions into dependency order",
+    "command": "ssort {{path}}",
+    "keywords": [
+      "ssort",
+      "sort",
+      "python",
+      "statements",
+      "reorder",
+      "top-level",
+      "definitions",
+      "dependency",
+      "order"
+    ]
+  },
+  {
+    "title": "uv",
+    "description": "Build Python distributions without source overrides. Clear the build directory and build from the locked sources",
+    "command": "uv build --no-sources --clear",
+    "keywords": [
+      "uv",
+      "build",
+      "python",
+      "distributions",
+      "without",
+      "source",
+      "overrides",
+      "clear",
+      "directory",
+      "locked",
+      "sources"
+    ]
+  },
+  {
+    "title": "uv",
+    "description": "Upgrade a lockfile with a release cooldown. Ignore package releases younger than sixty hours",
+    "command": "uv lock --upgrade --exclude-newer '60 hours'",
+    "keywords": [
+      "uv",
+      "upgrade",
+      "lockfile",
+      "release",
+      "cooldown",
+      "ignore",
+      "package",
+      "releases",
+      "younger",
+      "than",
+      "sixty",
+      "hours",
+      "lock"
+    ]
+  },
+  {
+    "title": "delta",
+    "description": "Page diffs with delta. Use a light syntax theme and do not wrap long lines",
+    "command": "delta --syntax-theme GitHub --max-line-length 1024",
+    "keywords": [
+      "delta",
+      "page",
+      "diffs",
+      "use",
+      "light",
+      "syntax",
+      "theme",
+      "not",
+      "wrap",
+      "long",
+      "lines",
+      "github"
+    ]
+  },
+  {
+    "title": "eza",
+    "description": "List files with git status and type grouping. Show a detailed listing that highlights repositories and directories first",
+    "command": "eza --git --long --header --classify --sort=type --group-directories-first {{path}}",
+    "keywords": [
+      "eza",
+      "list",
+      "files",
+      "git",
+      "status",
+      "type",
+      "grouping",
+      "show",
+      "detailed",
+      "listing",
+      "highlights",
+      "repositories",
+      "directories",
+      "first"
+    ]
+  },
+  {
+    "title": "mogrify",
+    "description": "Strip, resize, and crop images in place. Convert images to JPEG at 2048x1080 with the helper flags used in the home repo",
+    "command": "mogrify -strip -interlace Plane -sampling-factor 4:2:0 -quality 85% -colorspace RGB -format jpg -resize '2048x1080^' -gravity center -crop 2048x1080+0+0 +repage {{paths}}",
+    "keywords": [
+      "mogrify",
+      "strip",
+      "resize",
+      "crop",
+      "images",
+      "place",
+      "convert",
+      "jpeg",
+      "x1080",
+      "helper",
+      "flags",
+      "used",
+      "home",
+      "repo",
+      "plane",
+      "rgb",
+      "jpg",
+      "center"
+    ]
+  },
+  {
+    "title": "pyupgrade",
+    "description": "Upgrade Python syntax to 3.8+. Rewrite old idioms for Python 3.8 and newer",
+    "command": "pyupgrade --py38-plus {{path}}",
+    "keywords": [
+      "pyupgrade",
+      "upgrade",
+      "python",
+      "syntax",
+      "rewrite",
+      "old",
+      "idioms",
+      "newer"
+    ]
+  },
+  {
+    "title": "catt",
+    "description": "Cast a media file to a Chromecast. Send local media to the default cast device",
+    "command": "catt cast {{path}}",
+    "keywords": [
+      "catt",
+      "cast",
+      "media",
+      "file",
+      "chromecast",
+      "send",
+      "local",
+      "default",
+      "device"
+    ]
+  },
+  {
+    "title": "catt",
+    "description": "Raise a Chromecast's volume. Increase the volume of a named cast device by two steps",
+    "command": "catt -d {{device}} volume up 2",
+    "keywords": [
+      "catt",
+      "raise",
+      "chromecast",
+      "volume",
+      "increase",
+      "named",
+      "cast",
+      "device",
+      "two",
+      "steps",
+      "up"
+    ]
+  },
+  {
+    "title": "convert",
+    "description": "Preview stdin as a 16-color sixel image. Write a terminal image without saving a file",
+    "command": "convert - -colors 16 sixel:-",
+    "keywords": [
+      "convert",
+      "preview",
+      "stdin",
+      "color",
+      "sixel",
+      "image",
+      "write",
+      "terminal",
+      "without",
+      "saving",
+      "file"
+    ]
+  },
+  {
+    "title": "convert",
+    "description": "Resize an image to fit a square and orient it. Fit the image inside the given dimensions and apply EXIF orientation",
+    "command": "convert {{image}} -resize '{{size}}x{{size}}>' -auto-orient {{destination}}",
+    "keywords": [
+      "convert",
+      "resize",
+      "image",
+      "fit",
+      "square",
+      "orient",
+      "inside",
+      "given",
+      "dimensions",
+      "apply",
+      "exif",
+      "orientation"
+    ]
+  },
+  {
+    "title": "ffmpeg",
+    "description": "Make a black video for an audio file. Create a lossless black frame video matching the audio length",
+    "command": "ffmpeg -f lavfi -i color=c=black:s=1280x720:r=5 -i {{audio}} -crf 0 -shortest {{destination}}",
+    "keywords": [
+      "ffmpeg",
+      "make",
+      "black",
+      "video",
+      "audio",
+      "file",
+      "create",
+      "lossless",
+      "frame",
+      "matching",
+      "length",
+      "lavfi"
+    ]
+  },
+  {
+    "title": "ffmpeg",
+    "description": "Compare two videos with PSNR. Print peak signal-to-noise ratio between a source and an encode",
+    "command": "ffmpeg -i {{input}} -i {{output}} -filter_complex psnr -f null /dev/null",
+    "keywords": [
+      "ffmpeg",
+      "compare",
+      "two",
+      "videos",
+      "psnr",
+      "print",
+      "peak",
+      "signal-to-noise",
+      "ratio",
+      "between",
+      "source",
+      "encode",
+      "null"
+    ]
+  },
+  {
+    "title": "ffmpeg",
+    "description": "Compare two videos with SSIM. Print structural similarity between a source and an encode",
+    "command": "ffmpeg -i {{input}} -i {{output}} -filter_complex ssim -f null /dev/null",
+    "keywords": [
+      "ffmpeg",
+      "compare",
+      "two",
+      "videos",
+      "ssim",
+      "print",
+      "structural",
+      "similarity",
+      "between",
+      "source",
+      "encode",
+      "null"
+    ]
+  },
+  {
+    "title": "ffmpeg",
+    "description": "Keep only video keyframes. Drop non-key frames without re-encoding",
+    "command": "ffmpeg -i {{path}} -c copy -bsf:v 'noise=drop=not(key)' {{destination}}",
+    "keywords": [
+      "ffmpeg",
+      "keep",
+      "only",
+      "video",
+      "keyframes",
+      "drop",
+      "non-key",
+      "frames",
+      "without",
+      "re-encoding",
+      "copy"
+    ]
+  },
+  {
+    "title": "ffmpeg",
+    "description": "Split a media file at exact times. Cut at comma-separated timestamps and copy all streams",
+    "command": "ffmpeg -i {{path}} -c copy -map 0 -f segment -segment_times {{times}} {{destination}}",
+    "keywords": [
+      "ffmpeg",
+      "split",
+      "media",
+      "file",
+      "exact",
+      "times",
+      "cut",
+      "comma-separated",
+      "timestamps",
+      "copy",
+      "all",
+      "streams",
+      "segment"
+    ]
+  },
+  {
+    "title": "ffmpeg",
+    "description": "Shrink audio to a mono Opus file. Downmix to mono and lower the sample rate for speech",
+    "command": "ffmpeg -i {{path}} -c:a libopus -b:a 32k -ar 22050 -ac 1 {{destination}}",
+    "keywords": [
+      "ffmpeg",
+      "shrink",
+      "audio",
+      "mono",
+      "opus",
+      "file",
+      "downmix",
+      "lower",
+      "sample",
+      "rate",
+      "speech",
+      "libopus"
+    ]
+  },
+  {
+    "title": "ffmpeg",
+    "description": "Transcode video to HEVC. Use H.265 at CRF 25 and copy the audio stream",
+    "command": "ffmpeg -i {{path}} -c:v libx265 -c:a copy -x265-params crf=25 {{destination}}",
+    "keywords": [
+      "ffmpeg",
+      "transcode",
+      "video",
+      "hevc",
+      "use",
+      "h.265",
+      "crf",
+      "copy",
+      "audio",
+      "stream",
+      "libx265"
+    ]
+  },
+  {
+    "title": "ffmpeg",
+    "description": "Change a video's rotation metadata. Rotate playback without re-encoding pixels",
+    "command": "ffmpeg -i {{path}} -metadata:s:v rotate={{degrees}} -codec copy {{destination}}",
+    "keywords": [
+      "ffmpeg",
+      "change",
+      "video",
+      "rotation",
+      "metadata",
+      "rotate",
+      "playback",
+      "without",
+      "re-encoding",
+      "pixels",
+      "copy"
+    ]
+  },
+  {
+    "title": "ffmpeg",
+    "description": "Export one image per keyframe. Write I-frames as a numbered image sequence",
+    "command": "ffmpeg -i {{path}} -vf \"select='eq(pict_type,PICT_TYPE_I)'\" -vsync vfr {{destination}}",
+    "keywords": [
+      "ffmpeg",
+      "export",
+      "one",
+      "image",
+      "per",
+      "keyframe",
+      "write",
+      "i-frames",
+      "numbered",
+      "sequence",
+      "vfr"
+    ]
+  },
+  {
+    "title": "ffmpeg",
+    "description": "Cut a video at scene changes. Select frames where the scene score exceeds 0.3",
+    "command": "ffmpeg -i {{path}} -vf \"select='gt(scene,0.3)',setpts=N/FRAME_RATE/TB\" {{destination}}",
+    "keywords": [
+      "ffmpeg",
+      "cut",
+      "video",
+      "scene",
+      "changes",
+      "select",
+      "frames",
+      "score",
+      "exceeds"
+    ]
+  },
+  {
+    "title": "ffmpeg",
+    "description": "Build a contact sheet from scene changes. Scale scene frames and tile them into contact sheets",
+    "command": "ffmpeg -i {{path}} -vf \"select='gt(scene,0.4)',scale=1920:1080,tile\" -vsync vfr {{destination}}",
+    "keywords": [
+      "ffmpeg",
+      "build",
+      "contact",
+      "sheet",
+      "scene",
+      "changes",
+      "scale",
+      "frames",
+      "tile",
+      "them",
+      "sheets",
+      "vfr"
+    ]
+  },
+  {
+    "title": "ffmpeg",
+    "description": "Transcode a video to 720p H.264. Scale to a 720-pixel height and encode with broadly compatible settings",
+    "command": "ffmpeg -i {{path}} -vf scale=-2:720 -c:v libx264 -preset slow -crf 23 -c:a aac {{destination}}",
+    "keywords": [
+      "ffmpeg",
+      "transcode",
+      "video",
+      "h.264",
+      "scale",
+      "pixel",
+      "height",
+      "encode",
+      "broadly",
+      "compatible",
+      "settings",
+      "libx264",
+      "slow",
+      "aac"
+    ]
+  },
+  {
+    "title": "ffmpeg",
+    "description": "Extract a subtitle stream to SRT. Select one subtitle stream and write a sidecar SRT file",
+    "command": "ffmpeg -nostdin -i {{input}} -map 0:s:{{stream}} -c:s srt -y {{destination}}",
+    "keywords": [
+      "ffmpeg",
+      "extract",
+      "subtitle",
+      "stream",
+      "srt",
+      "select",
+      "one",
+      "write",
+      "sidecar",
+      "file"
+    ]
+  },
+  {
+    "title": "ffmpeg",
+    "description": "Write a detailed decode report. Save ffmpeg's diagnostic log for a file that fails to play",
+    "command": "ffmpeg -nostdin -nostats -report -i {{path}} -f null /dev/null",
+    "keywords": [
+      "ffmpeg",
+      "write",
+      "detailed",
+      "decode",
+      "report",
+      "save",
+      "diagnostic",
+      "log",
+      "file",
+      "fails",
+      "play",
+      "null"
+    ]
+  },
+  {
+    "title": "ffplay",
+    "description": "Play audio from stdin. Decode a pipe without opening a window",
+    "command": "ffplay -nodisp -autoexit -i -",
+    "keywords": [
+      "ffplay",
+      "play",
+      "audio",
+      "stdin",
+      "decode",
+      "pipe",
+      "without",
+      "opening",
+      "window"
+    ]
+  },
+  {
+    "title": "ffprobe",
+    "description": "Check whether a file has audio. Print audio stream data; empty output means no audio",
+    "command": "ffprobe -show_streams -select_streams a -loglevel error -i {{path}}",
+    "keywords": [
+      "ffprobe",
+      "check",
+      "whether",
+      "file",
+      "has",
+      "audio",
+      "print",
+      "stream",
+      "data",
+      "empty",
+      "output",
+      "means",
+      "no",
+      "error"
+    ]
+  },
+  {
+    "title": "ffprobe",
+    "description": "List video keyframe timestamps. Print the presentation time of every keyframe",
+    "command": "ffprobe -v error -of default=noprint_wrappers=1:nokey=1 -select_streams v -skip_frame nokey -show_frames -show_entries frame=pkt_dts_time {{path}}",
+    "keywords": [
+      "ffprobe",
+      "list",
+      "video",
+      "keyframe",
+      "timestamps",
+      "print",
+      "presentation",
+      "time",
+      "every",
+      "error",
+      "nokey"
+    ]
+  },
+  {
+    "title": "ffprobe",
+    "description": "Count the frames in a video. Decode the video stream and print its frame count",
+    "command": "ffprobe -v fatal -select_streams v:0 -count_frames -show_entries stream=nb_read_frames -of default=noprint_wrappers=1:nokey=1 {{path}}",
+    "keywords": [
+      "ffprobe",
+      "count",
+      "frames",
+      "video",
+      "decode",
+      "stream",
+      "print",
+      "its",
+      "frame",
+      "fatal"
+    ]
+  },
+  {
+    "title": "sox",
+    "description": "Render a spectrogram image from audio. Read audio from stdin and write a spectrogram PNG",
+    "command": "sox -V -t sox - -n spectrogram -x 1820 -y 1025",
+    "keywords": [
+      "sox",
+      "render",
+      "spectrogram",
+      "image",
+      "audio",
+      "read",
+      "stdin",
+      "write",
+      "png"
+    ]
+  },
+  {
+    "title": "trans",
+    "description": "Translate text between languages. Translate from English to the given language without extras",
+    "command": "trans -no-bidi -show-languages no -show-alternatives no en:{{language}}",
+    "keywords": [
+      "trans",
+      "translate",
+      "text",
+      "between",
+      "languages",
+      "english",
+      "given",
+      "language",
+      "without",
+      "extras",
+      "no"
+    ]
+  },
+  {
+    "title": "ffmpeg",
+    "description": "Check a media file for decode errors. Decode every frame without writing output and print only errors",
+    "command": "ffmpeg -v error -i {{path}} -f null -",
+    "keywords": [
+      "ffmpeg",
+      "check",
+      "media",
+      "file",
+      "decode",
+      "errors",
+      "every",
+      "frame",
+      "without",
+      "writing",
+      "output",
+      "print",
+      "only",
+      "error",
+      "null"
+    ]
+  },
+  {
+    "title": "ffprobe",
+    "description": "Show media metadata as JSON. Print container and stream information in a machine-readable form",
+    "command": "ffprobe -show_format -show_streams -of json {{path}}",
+    "keywords": [
+      "ffprobe",
+      "show",
+      "media",
+      "metadata",
+      "json",
+      "print",
+      "container",
+      "stream",
+      "information",
+      "machine-readable",
+      "form"
+    ]
+  },
+  {
+    "title": "sqlite3",
+    "description": "Quickly check a SQLite database. Run a faster integrity check that skips some index verification",
+    "command": "sqlite3 {{path}} 'PRAGMA quick_check'",
+    "keywords": [
+      "sqlite3",
+      "quickly",
+      "check",
+      "sqlite",
+      "database",
+      "run",
+      "faster",
+      "integrity",
+      "skips",
+      "some",
+      "index",
+      "verification",
+      "pragma",
+      "quick_check"
+    ]
+  },
+  {
+    "title": "duckdb",
+    "description": "Run SQL against a DuckDB database. Execute a query and print the result",
+    "command": "duckdb {{path}} -c '{{sql}}'",
+    "keywords": [
+      "duckdb",
+      "run",
+      "sql",
+      "against",
+      "database",
+      "execute",
+      "query",
+      "print",
+      "result"
+    ]
+  },
+  {
+    "title": "octosql",
+    "description": "Query CSV, JSON, or Parquet with SQL. Use octosql's file-backed tables without importing them",
+    "command": "octosql 'SELECT * FROM {{path}}'",
+    "keywords": [
+      "octosql",
+      "query",
+      "csv",
+      "json",
+      "parquet",
+      "sql",
+      "use",
+      "file-backed",
+      "tables",
+      "without",
+      "importing",
+      "them",
+      "select"
+    ]
+  },
+  {
+    "title": "duckdb",
+    "description": "Export a DuckDB database to Parquet. Write every table as zstd-compressed Parquet",
+    "command": "duckdb {{path}} -c \"EXPORT DATABASE '{{destination}}' (FORMAT parquet, COMPRESSION zstd)\"",
+    "keywords": [
+      "duckdb",
+      "export",
+      "database",
+      "parquet",
+      "write",
+      "every",
+      "table",
+      "zstd-compressed",
+      "compression"
+    ]
+  },
+  {
+    "title": "jq",
+    "description": "Remove null values from JSON recursively. Delete every null object value and array element",
+    "command": "jq 'del(..|nulls)'",
+    "keywords": [
+      "jq",
+      "remove",
+      "null",
+      "values",
+      "json",
+      "recursively",
+      "delete",
+      "every",
+      "object",
+      "value",
+      "array",
+      "element"
+    ]
+  },
+  {
+    "title": "jq",
+    "description": "Count the top-level keys in JSON. Print a compact count of object keys",
+    "command": "jq -c 'keys | length'",
+    "keywords": [
+      "jq",
+      "count",
+      "top-level",
+      "keys",
+      "json",
+      "print",
+      "compact",
+      "object",
+      "length"
+    ]
+  },
+  {
+    "title": "parq",
+    "description": "Inspect a Parquet file. Print the schema and row group information",
+    "command": "parq {{path}}",
+    "keywords": [
+      "parq",
+      "inspect",
+      "parquet",
+      "file",
+      "print",
+      "schema",
+      "row",
+      "group",
+      "information"
+    ]
+  },
+  {
+    "title": "python",
+    "description": "Join a Python list into a shell command. Quote each argument for safe shell use",
+    "command": "python -c \"from shlex import join; from ast import literal_eval; import sys; print(join(literal_eval(sys.stdin.read())))\"",
+    "keywords": [
+      "python",
+      "join",
+      "list",
+      "shell",
+      "command",
+      "quote",
+      "each",
+      "argument",
+      "safe",
+      "use",
+      "shlex",
+      "import",
+      "ast"
+    ]
+  },
+  {
+    "title": "python",
+    "description": "Split a shell string into arguments. Use Python's shell lexer to quote and split a command line",
+    "command": "python -c \"from shlex import split; import sys; print(split(sys.stdin.read()))\"",
+    "keywords": [
+      "python",
+      "split",
+      "shell",
+      "string",
+      "arguments",
+      "use",
+      "lexer",
+      "quote",
+      "command",
+      "line",
+      "shlex",
+      "import"
+    ]
+  },
+  {
+    "title": "python",
+    "description": "Convert byte counts to values such as 1.5 GiB with humanize",
+    "command": "python -c \"import sys; from humanize import naturalsize; [print(naturalsize(float(l), binary=True)) for l in sys.stdin]\"",
+    "keywords": [
+      "python",
+      "humanize",
+      "naturalsize",
+      "convert",
+      "byte",
+      "counts",
+      "values",
+      "gib",
+      "stdin"
+    ]
+  },
+  {
+    "title": "python",
+    "description": "Convert YAML on stdin to JSON. Parse YAML and print compact JSON",
+    "command": "python -c 'import sys, yaml, json; print(json.dumps(yaml.safe_load(sys.stdin.read())))'",
+    "keywords": [
+      "python",
+      "convert",
+      "yaml",
+      "stdin",
+      "json",
+      "parse",
+      "print",
+      "compact",
+      "import"
+    ]
+  },
+  {
+    "title": "python",
+    "description": "Convert JSON on stdin to YAML. Parse JSON and print YAML",
+    "command": "python -c 'import sys, yaml, json; print(yaml.dump(json.loads(sys.stdin.read())))'",
+    "keywords": [
+      "python",
+      "convert",
+      "serialize",
+      "json",
+      "stdin",
+      "yaml",
+      "parse",
+      "print",
+      "dump",
+      "loads"
+    ]
+  },
+  {
+    "title": "python",
+    "description": "Count the UTF-8 bytes on stdin. Print the encoded byte length rather than the character count",
+    "command": "python -c 'import sys; print(len(sys.stdin.read().encode(\"utf-8\")))'",
+    "keywords": [
+      "python",
+      "count",
+      "utf-8",
+      "bytes",
+      "stdin",
+      "print",
+      "encoded",
+      "byte",
+      "length",
+      "rather",
+      "than",
+      "character",
+      "import"
+    ]
+  },
+  {
+    "title": "sqlite3",
+    "description": "Recover data from a damaged SQLite database. Skip the user rc file and dump recoverable rows",
+    "command": "sqlite3 -init /dev/null {{path}} '.recover'",
+    "keywords": [
+      "sqlite3",
+      "recover",
+      "data",
+      "damaged",
+      "sqlite",
+      "database",
+      "skip",
+      "user",
+      "rc",
+      "file",
+      "dump",
+      "recoverable",
+      "rows"
+    ]
+  },
+  {
+    "title": "sqlite3",
+    "description": "Count rows by column value. Group a table by one column and sort the largest groups first",
+    "command": "sqlite3 {{path}} \"SELECT {{column}}, count(*) FROM {{table}} GROUP BY 1 ORDER BY 2 DESC\"",
+    "keywords": [
+      "sqlite3",
+      "count",
+      "rows",
+      "column",
+      "value",
+      "group",
+      "table",
+      "one",
+      "sort",
+      "largest",
+      "groups",
+      "first",
+      "select",
+      "order",
+      "desc"
+    ]
+  },
+  {
+    "title": "sqlite3",
+    "description": "Checkpoint and truncate a SQLite WAL. Fold the write-ahead log back into the database and empty it",
+    "command": "sqlite3 {{path}} 'PRAGMA wal_checkpoint(TRUNCATE);'",
+    "keywords": [
+      "sqlite3",
+      "checkpoint",
+      "truncate",
+      "sqlite",
+      "wal",
+      "fold",
+      "write-ahead",
+      "log",
+      "back",
+      "database",
+      "empty",
+      "pragma"
+    ]
+  },
+  {
+    "title": "jq",
+    "description": "Read the first device from JSON. Print a value when it exists and nothing when it does not",
+    "command": "jq -r '.[0].dev // empty'",
+    "keywords": [
+      "jq",
+      "read",
+      "first",
+      "device",
+      "json",
+      "print",
+      "value",
+      "when",
+      "exists",
+      "nothing",
+      "does",
+      "not",
+      "empty"
+    ]
+  },
+  {
+    "title": "jq",
+    "description": "Flatten JSON objects into key-value lines. Print non-null entries one per line",
+    "command": "jq -r '.[] | to_entries[] | select(.value != null) | \"\\(.key) \\(.value)\"'",
+    "keywords": [
+      "jq",
+      "flatten",
+      "json",
+      "objects",
+      "key-value",
+      "lines",
+      "print",
+      "non-null",
+      "entries",
+      "one",
+      "per",
+      "line"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Show added and deleted line counts. Print per-file line deltas against HEAD",
+    "command": "git --no-pager diff --numstat HEAD",
+    "keywords": [
+      "git",
+      "show",
+      "added",
+      "deleted",
+      "line",
+      "counts",
+      "print",
+      "per-file",
+      "deltas",
+      "against",
+      "head",
+      "diff"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Apply a patch in reverse. Undo a patch in the working tree",
+    "command": "git apply --reverse {{patch}}",
+    "keywords": [
+      "git",
+      "apply",
+      "patch",
+      "reverse",
+      "undo",
+      "working",
+      "tree"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Clone commits and trees only with a sparse checkout, then materialize selected paths",
+    "command": "git clone --filter=blob:none --sparse {{url}} {{path}}",
+    "keywords": [
+      "git",
+      "clone",
+      "sparse",
+      "checkout",
+      "blobs",
+      "commits",
+      "trees",
+      "partial",
+      "filter",
+      "materialize",
+      "paths",
+      "blob:none",
+      "--sparse"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Create a commit object from a tree. Build a commit without touching the index or working tree",
+    "command": "git commit-tree {{tree}} -p {{parent}} -m '{{message}}'",
+    "keywords": [
+      "git",
+      "create",
+      "commit",
+      "object",
+      "tree",
+      "build",
+      "without",
+      "touching",
+      "index",
+      "working",
+      "commit-tree"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Require an explicit push refspec. Prevent accidental pushes of the current branch",
+    "command": "git config --local push.default nothing",
+    "keywords": [
+      "git",
+      "require",
+      "explicit",
+      "push",
+      "refspec",
+      "prevent",
+      "accidental",
+      "pushes",
+      "current",
+      "branch",
+      "config",
+      "push.default",
+      "nothing"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Stop git fetch from updating all remotes. Limit a fetch to the selected remote",
+    "command": "git config --local remote.origin.skipFetchAll true",
+    "keywords": [
+      "git",
+      "stop",
+      "fetch",
+      "updating",
+      "all",
+      "remotes",
+      "limit",
+      "selected",
+      "remote",
+      "config",
+      "remote.origin.skipfetchall",
+      "true"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Allow pushes to a checked-out repository. Update the working tree when someone pushes to a non-bare repository",
+    "command": "git config receive.denyCurrentBranch updateInstead",
+    "keywords": [
+      "git",
+      "allow",
+      "pushes",
+      "checked-out",
+      "repository",
+      "update",
+      "working",
+      "tree",
+      "when",
+      "someone",
+      "non-bare",
+      "config",
+      "receive.denycurrentbranch",
+      "updateinstead"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Show Git object storage usage. Print the number and size of loose objects and packs",
+    "command": "git count-objects -H",
+    "keywords": [
+      "git",
+      "show",
+      "object",
+      "storage",
+      "usage",
+      "print",
+      "number",
+      "size",
+      "loose",
+      "objects",
+      "packs",
+      "count-objects"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Serve repositories over the Git protocol. Expose every repository under a base path and allow pushes",
+    "command": "git daemon --reuseaddr --verbose --base-path={{path}} --export-all --enable=receive-pack",
+    "keywords": [
+      "git",
+      "serve",
+      "repositories",
+      "over",
+      "protocol",
+      "expose",
+      "every",
+      "repository",
+      "under",
+      "base",
+      "path",
+      "allow",
+      "pushes",
+      "daemon"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Summarize today's git diff as a one-line shortstat since midnight",
+    "command": "git diff --shortstat '@{0 day ago}'",
+    "keywords": [
+      "git",
+      "diff",
+      "shortstat",
+      "summarize",
+      "today",
+      "since",
+      "midnight",
+      "one-line"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Copy a repository through fast-import. Rewrite history by exporting every ref and importing it elsewhere",
+    "command": "git fast-export --signed-tags=strip --all | git fast-import",
+    "keywords": [
+      "git",
+      "copy",
+      "repository",
+      "through",
+      "fast-import",
+      "rewrite",
+      "history",
+      "exporting",
+      "every",
+      "ref",
+      "importing",
+      "elsewhere",
+      "fast-export"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "List branches by commit date. Show each branch with its relative date and author",
+    "command": "git for-each-ref --sort=committerdate refs/heads/ --format='[%(authordate:relative)] %(authorname) %(refname:short)'",
+    "keywords": [
+      "git",
+      "list",
+      "branches",
+      "commit",
+      "date",
+      "show",
+      "each",
+      "branch",
+      "its",
+      "relative",
+      "author",
+      "for-each-ref"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Hash stdin as a Git blob. Print the object ID that Git would use for the input",
+    "command": "git hash-object --stdin",
+    "keywords": [
+      "git",
+      "hash",
+      "stdin",
+      "blob",
+      "print",
+      "object",
+      "id",
+      "would",
+      "use",
+      "input",
+      "hash-object"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Show line statistics across all branches. Print per-file additions and deletions for every commit",
+    "command": "git log --all --numstat",
+    "keywords": [
+      "git",
+      "show",
+      "line",
+      "statistics",
+      "across",
+      "all",
+      "branches",
+      "print",
+      "per-file",
+      "additions",
+      "deletions",
+      "every",
+      "commit",
+      "log"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Show local branches with unpushed commits. Find branches that are not reachable from any remote",
+    "command": "git log --branches --not --remotes --simplify-by-decoration --decorate --oneline",
+    "keywords": [
+      "git",
+      "show",
+      "local",
+      "branches",
+      "unpushed",
+      "commits",
+      "find",
+      "not",
+      "reachable",
+      "any",
+      "remote",
+      "log"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Hide fixup and squash commits in a log. Filter out autosquash helper subjects",
+    "command": "git log --oneline --decorate --color=always --invert-grep --grep='^fixup! ' --grep='^squash! ' --grep='^amend! '",
+    "keywords": [
+      "git",
+      "hide",
+      "fixup",
+      "squash",
+      "commits",
+      "log",
+      "filter",
+      "out",
+      "autosquash",
+      "helper",
+      "subjects"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "List ignored files. Show files matched by .gitignore rather than untracked files",
+    "command": "git ls-files --others --ignored --exclude-standard",
+    "keywords": [
+      "git",
+      "list",
+      "ignored",
+      "files",
+      "show",
+      "matched",
+      "gitignore",
+      "rather",
+      "than",
+      "untracked",
+      "ls-files"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "List sparse-checkout paths with NUL separators. Include sparse directory entries and make paths safe to parse",
+    "command": "git ls-files --sparse --full-name -z",
+    "keywords": [
+      "git",
+      "list",
+      "sparse-checkout",
+      "paths",
+      "nul",
+      "separators",
+      "include",
+      "sparse",
+      "directory",
+      "entries",
+      "make",
+      "safe",
+      "parse",
+      "ls-files"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Run selected Git maintenance tasks. Repack objects and refresh the commit graph without a full gc",
+    "command": "git maintenance run --task=gc --task=commit-graph --task=incremental-repack",
+    "keywords": [
+      "git",
+      "run",
+      "selected",
+      "maintenance",
+      "tasks",
+      "repack",
+      "objects",
+      "refresh",
+      "commit",
+      "graph",
+      "without",
+      "full",
+      "gc"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Pack objects to stdout. Create a pack stream for transport or inspection",
+    "command": "git pack-objects --stdout -q",
+    "keywords": [
+      "git",
+      "pack",
+      "objects",
+      "stdout",
+      "create",
+      "stream",
+      "transport",
+      "inspection",
+      "pack-objects"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Reset the index from HEAD without touching the worktree. Discard staged changes by reloading the tree into the index",
+    "command": "git read-tree HEAD",
+    "keywords": [
+      "git",
+      "reset",
+      "index",
+      "head",
+      "without",
+      "touching",
+      "worktree",
+      "discard",
+      "staged",
+      "changes",
+      "reloading",
+      "tree",
+      "read-tree"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Disable pushes to origin. Leave fetches working while blocking accidental pushes",
+    "command": "git remote set-url --push origin DISABLED",
+    "keywords": [
+      "git",
+      "disable",
+      "pushes",
+      "origin",
+      "leave",
+      "fetches",
+      "working",
+      "while",
+      "blocking",
+      "accidental",
+      "remote",
+      "set-url",
+      "disabled"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Restore paths from HEAD in index and worktree. Discard both staged and unstaged changes for selected paths",
+    "command": "git restore --source=HEAD --staged --worktree -- {{paths}}",
+    "keywords": [
+      "git",
+      "restore",
+      "paths",
+      "head",
+      "index",
+      "worktree",
+      "discard",
+      "both",
+      "staged",
+      "unstaged",
+      "changes",
+      "selected"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Show a commit's committer date in strict ISO format. Print the committer timestamp for scripting",
+    "command": "git show -s --format=%cI {{commit}}",
+    "keywords": [
+      "git",
+      "show",
+      "commit",
+      "committer",
+      "date",
+      "strict",
+      "iso",
+      "format",
+      "print",
+      "timestamp",
+      "scripting"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Show status while excluding one path. Use a literal pathspec exclusion to omit a file or directory",
+    "command": "git status --porcelain --untracked-files=normal -- . ':(exclude,literal){{path}}'",
+    "keywords": [
+      "git",
+      "show",
+      "status",
+      "while",
+      "excluding",
+      "one",
+      "path",
+      "use",
+      "literal",
+      "pathspec",
+      "exclusion",
+      "omit",
+      "file",
+      "directory"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Read Git status with NUL separators. Make status output safe for paths with spaces and newlines",
+    "command": "git status -z",
+    "keywords": [
+      "git",
+      "read",
+      "status",
+      "nul",
+      "separators",
+      "make",
+      "output",
+      "safe",
+      "paths",
+      "spaces",
+      "newlines"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Stop tracking changes to files locally. Keep files in the repository but ignore local edits",
+    "command": "git update-index --skip-worktree -- {{paths}}",
+    "keywords": [
+      "git",
+      "stop",
+      "tracking",
+      "changes",
+      "files",
+      "locally",
+      "keep",
+      "repository",
+      "but",
+      "ignore",
+      "local",
+      "edits",
+      "update-index"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Move HEAD atomically to a commit. Advance the branch only if it still points at the expected old commit",
+    "command": "git update-ref HEAD {{commit}} {{old_commit}}",
+    "keywords": [
+      "git",
+      "move",
+      "head",
+      "atomically",
+      "commit",
+      "advance",
+      "branch",
+      "only",
+      "if",
+      "still",
+      "points",
+      "expected",
+      "old",
+      "update-ref"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Delete a linked worktree and its checkout even with local changes.",
+    "command": "git worktree remove --force {{path}}",
+    "keywords": [
+      "git",
+      "remove",
+      "worktree",
+      "even",
+      "local",
+      "changes",
+      "delete",
+      "linked",
+      "its",
+      "checkout"
+    ]
+  },
+  {
+    "title": "podman",
+    "description": "Stop a Podman Compose project. Stop and remove the project's containers and networks",
+    "command": "podman compose down",
+    "keywords": [
+      "podman",
+      "stop",
+      "compose",
+      "project",
+      "remove",
+      "containers",
+      "networks",
+      "down"
+    ]
+  },
+  {
+    "title": "gh",
+    "description": "Watch pull request checks. Poll every thirty seconds until all checks finish",
+    "command": "gh pr checks --interval 30 --watch {{id}}",
+    "keywords": [
+      "gh",
+      "watch",
+      "pull",
+      "request",
+      "checks",
+      "poll",
+      "every",
+      "thirty",
+      "seconds",
+      "until",
+      "all",
+      "finish",
+      "pr"
+    ]
+  },
+  {
+    "title": "gh",
+    "description": "Ask GitHub Copilot for a shell command. Use the Copilot CLI extension to suggest a command",
+    "command": "gh copilot suggest -t shell {{request}}",
+    "keywords": [
+      "gh",
+      "ask",
+      "github",
+      "copilot",
+      "shell",
+      "command",
+      "use",
+      "cli",
+      "extension",
+      "suggest"
+    ]
+  },
+  {
+    "title": "gh",
+    "description": "Squash-merge a pull request. Merge with a custom squash commit subject and body",
+    "command": "gh pr merge {{id}} --squash --subject '{{title}}' --body '{{body}}'",
+    "keywords": [
+      "gh",
+      "squash-merge",
+      "pull",
+      "request",
+      "merge",
+      "custom",
+      "squash",
+      "commit",
+      "subject",
+      "body",
+      "pr"
+    ]
+  },
+  {
+    "title": "gh",
+    "description": "Read a pull request's title and body. Fetch only the fields needed for a commit message",
+    "command": "gh pr view {{id}} --json title,body",
+    "keywords": [
+      "gh",
+      "read",
+      "pull",
+      "request",
+      "title",
+      "body",
+      "fetch",
+      "only",
+      "fields",
+      "needed",
+      "commit",
+      "message",
+      "pr",
+      "view"
+    ]
+  },
+  {
+    "title": "rclone",
+    "description": "Copy with many rclone workers. Raise concurrency, show progress, and skip files already present",
+    "command": "rclone --transfers 12 --multi-thread-streams 4 --progress --checkers 18 --ignore-existing {{source}} {{destination}}",
+    "keywords": [
+      "rclone",
+      "copy",
+      "many",
+      "workers",
+      "raise",
+      "concurrency",
+      "show",
+      "progress",
+      "skip",
+      "files",
+      "already",
+      "present"
+    ]
+  },
+  {
+    "title": "nmap",
+    "description": "Scan a host without pinging it. Treat the host as online and scan its ports",
+    "command": "nmap -Pn {{host}}",
+    "keywords": [
+      "nmap",
+      "scan",
+      "host",
+      "without",
+      "pinging",
+      "treat",
+      "online",
+      "its",
+      "ports"
+    ]
+  },
+  {
+    "title": "syncthing",
+    "description": "Stop Syncthing through its CLI. Ask the running Syncthing instance to shut down",
+    "command": "syncthing cli operations shutdown",
+    "keywords": [
+      "syncthing",
+      "stop",
+      "through",
+      "its",
+      "cli",
+      "ask",
+      "running",
+      "instance",
+      "shut",
+      "down",
+      "operations",
+      "shutdown"
+    ]
+  },
+  {
+    "title": "aria2c",
+    "description": "Download a file with parallel connections. Resume partial downloads and split the transfer four ways",
+    "command": "aria2c --continue --max-connection-per-server=4 --split=4 {{url}}",
+    "keywords": [
+      "aria2c",
+      "download",
+      "file",
+      "parallel",
+      "connections",
+      "resume",
+      "partial",
+      "downloads",
+      "split",
+      "transfer",
+      "four",
+      "ways"
+    ]
+  },
+  {
+    "title": "iperf3",
+    "description": "Measure network throughput. Run parallel streams for a fixed time against an iperf3 server",
+    "command": "iperf3 -c {{host}} -t {{duration}} -P {{streams}}",
+    "keywords": [
+      "iperf3",
+      "measure",
+      "network",
+      "throughput",
+      "run",
+      "parallel",
+      "streams",
+      "fixed",
+      "time",
+      "against",
+      "server"
+    ]
+  },
+  {
+    "title": "tailscale",
+    "description": "Show Tailscale status as JSON. Print peer, relay, and online state for scripting",
+    "command": "tailscale status --json",
+    "keywords": [
+      "tailscale",
+      "show",
+      "status",
+      "json",
+      "print",
+      "peer",
+      "relay",
+      "online",
+      "state",
+      "scripting"
+    ]
+  },
+  {
+    "title": "tailscale",
+    "description": "Print the Tailscale IPv4 address. Show this node's address on the tailnet",
+    "command": "tailscale ip -4",
+    "keywords": [
+      "tailscale",
+      "print",
+      "ipv4",
+      "address",
+      "show",
+      "node",
+      "tailnet",
+      "ip"
+    ]
+  },
+  {
+    "title": "tailscale",
+    "description": "Route traffic through a Tailscale exit node. Use a peer as the default route; pass an empty value to stop",
+    "command": "tailscale set --exit-node={{node}}",
+    "keywords": [
+      "tailscale",
+      "route",
+      "traffic",
+      "through",
+      "exit",
+      "node",
+      "use",
+      "peer",
+      "default",
+      "pass",
+      "empty",
+      "value",
+      "stop",
+      "set"
+    ]
+  },
+  {
+    "title": "ogr2ogr",
+    "description": "Convert a geospatial dataset. Use GDAL to rewrite a vector dataset in another format",
+    "command": "ogr2ogr -f {{format}} {{destination}} {{source}}",
+    "keywords": [
+      "ogr2ogr",
+      "convert",
+      "geospatial",
+      "dataset",
+      "use",
+      "gdal",
+      "rewrite",
+      "vector",
+      "another",
+      "format"
+    ]
+  },
+  {
+    "title": "ogrinfo",
+    "description": "Show all layers and features in a dataset. Print schema, extent, and every feature",
+    "command": "ogrinfo -al {{source}}",
+    "keywords": [
+      "ogrinfo",
+      "show",
+      "all",
+      "layers",
+      "features",
+      "dataset",
+      "print",
+      "schema",
+      "extent",
+      "every",
+      "feature"
+    ]
+  },
+  {
+    "title": "osmium",
+    "description": "Convert or filter OpenStreetMap data. Read an OSM file and write it in another format",
+    "command": "osmium cat {{source}} -o {{destination}}",
+    "keywords": [
+      "osmium",
+      "convert",
+      "filter",
+      "openstreetmap",
+      "data",
+      "read",
+      "osm",
+      "file",
+      "write",
+      "another",
+      "format",
+      "cat"
+    ]
+  },
+  {
+    "title": "exactextract",
+    "description": "Compute zonal statistics for polygons. Extract the majority raster value inside each polygon",
+    "command": "exactextract -r {{raster}} -p {{polygons}} -f {{id}} -s 'majority({{band}})' -o {{csv}}",
+    "keywords": [
+      "exactextract",
+      "compute",
+      "zonal",
+      "statistics",
+      "polygons",
+      "extract",
+      "majority",
+      "raster",
+      "value",
+      "inside",
+      "each",
+      "polygon"
+    ]
+  },
+  {
+    "title": "gdal_rasterize",
+    "description": "Burn vector attributes into a raster. Rasterize a layer at a given resolution with a nodata value",
+    "command": "gdal_rasterize -l {{layer}} -a {{attribute}} -tr {{xres}} {{yres}} -a_nodata {{value}} {{source}} {{destination}}",
+    "keywords": [
+      "gdal_rasterize",
+      "burn",
+      "vector",
+      "attributes",
+      "raster",
+      "rasterize",
+      "layer",
+      "given",
+      "resolution",
+      "nodata",
+      "value"
+    ]
+  },
+  {
+    "title": "gdal_edit.py",
+    "description": "Compute and store raster statistics. Calculate min, max, mean, and standard deviation in the GeoTIFF metadata",
+    "command": "gdal_edit.py -stats {{path}}",
+    "keywords": [
+      "gdal_edit.py",
+      "compute",
+      "store",
+      "raster",
+      "statistics",
+      "calculate",
+      "min",
+      "max",
+      "mean",
+      "standard",
+      "deviation",
+      "geotiff",
+      "metadata"
+    ]
+  },
+  {
+    "title": "gdal_calc.py",
+    "description": "Rewrite a raster with a compression profile. Use gdal_calc as a no-op calculator to apply LZW compression",
+    "command": "gdal_calc.py -A {{source}} --outfile={{destination}} --calc='A*1' --NoDataValue=0 --co=compress=lzw",
+    "keywords": [
+      "gdal_calc.py",
+      "rewrite",
+      "raster",
+      "compression",
+      "profile",
+      "use",
+      "gdal_calc",
+      "no-op",
+      "calculator",
+      "apply",
+      "lzw"
+    ]
+  },
+  {
+    "title": "tippecanoe",
+    "description": "Build vector tiles from GeoJSON. Create a Mapbox vector tile set",
+    "command": "tippecanoe -o {{destination}} {{source}}",
+    "keywords": [
+      "tippecanoe",
+      "build",
+      "vector",
+      "tiles",
+      "geojson",
+      "create",
+      "mapbox",
+      "tile",
+      "set"
+    ]
+  },
+  {
+    "title": "ogr2ogr",
+    "description": "Transform a dataset with SQL. Run a SQL query and write the result to a new dataset",
+    "command": "ogr2ogr -sql '{{sql}}' {{destination}} {{source}}",
+    "keywords": [
+      "ogr2ogr",
+      "transform",
+      "dataset",
+      "sql",
+      "run",
+      "query",
+      "write",
+      "result",
+      "new"
+    ]
+  },
+  {
+    "title": "qmk",
+    "description": "Flash a QMK keyboard. Build and flash a firmware keymap",
+    "command": "qmk flash -kb {{keyboard}} -km {{keymap}}",
+    "keywords": [
+      "qmk",
+      "flash",
+      "keyboard",
+      "build",
+      "firmware",
+      "keymap"
+    ]
+  },
+  {
+    "title": "pmtiles",
+    "description": "Convert a tile archive to PMTiles. Pack MBTiles or a directory of tiles into a single PMTiles file",
+    "command": "pmtiles convert {{source}} {{destination}}",
+    "keywords": [
+      "pmtiles",
+      "convert",
+      "tile",
+      "archive",
+      "pack",
+      "mbtiles",
+      "directory",
+      "tiles",
+      "single",
+      "file"
+    ]
+  },
+  {
+    "title": "gdal_polygonize.py",
+    "description": "Polygonize a raster. Convert connected raster values into vector polygons",
+    "command": "gdal_polygonize.py {{source}} -f GeoJSON {{destination}}",
+    "keywords": [
+      "gdal_polygonize.py",
+      "polygonize",
+      "raster",
+      "convert",
+      "connected",
+      "values",
+      "vector",
+      "polygons",
+      "geojson"
+    ]
+  },
+  {
+    "title": "mapshaper",
+    "description": "Simplify or convert geometry. Edit vector data and write a smaller output file",
+    "command": "mapshaper {{source}} -o {{destination}}",
+    "keywords": [
+      "mapshaper",
+      "simplify",
+      "convert",
+      "geometry",
+      "edit",
+      "vector",
+      "data",
+      "write",
+      "smaller",
+      "output",
+      "file"
+    ]
+  },
+  {
+    "title": "osmconvert",
+    "description": "Convert an OSM file. Change format or apply bounding-box and tag filters",
+    "command": "osmconvert {{source}} -o={{destination}}",
+    "keywords": [
+      "osmconvert",
+      "convert",
+      "osm",
+      "file",
+      "change",
+      "format",
+      "apply",
+      "bounding-box",
+      "tag",
+      "filters"
+    ]
+  },
+  {
+    "title": "gdalsrsinfo",
+    "description": "Show a dataset's coordinate reference system. Print the CRS as WKT, PROJ, or EPSG",
+    "command": "gdalsrsinfo {{path}}",
+    "keywords": [
+      "gdalsrsinfo",
+      "show",
+      "dataset",
+      "coordinate",
+      "reference",
+      "system",
+      "print",
+      "crs",
+      "wkt",
+      "proj",
+      "epsg"
+    ]
+  },
+  {
+    "title": "ogrinfo",
+    "description": "Summarize a dataset as JSON. Open read-only and print layer metadata as JSON",
+    "command": "ogrinfo -ro -json {{source}}",
+    "keywords": [
+      "ogrinfo",
+      "summarize",
+      "dataset",
+      "json",
+      "open",
+      "read-only",
+      "print",
+      "layer",
+      "metadata"
+    ]
+  },
+  {
+    "title": "bpftrace",
+    "description": "Trace every process exec with arguments. Print PID, command name, and argv for new processes",
+    "command": "bpftrace -e 'tracepoint:syscalls:sys_enter_exec* { printf(\"%d %s \", pid, comm); join(args->argv); }'",
+    "keywords": [
+      "bpftrace",
+      "trace",
+      "every",
+      "process",
+      "exec",
+      "arguments",
+      "print",
+      "pid",
+      "command",
+      "name",
+      "argv",
+      "new",
+      "processes"
     ]
   }
 ]

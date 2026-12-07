@@ -28,5 +28,17 @@
     "description": "Paste the clipboard to a file on Wayland",
     "command": "wl-paste > {{destination}}",
     "keywords": ["paste", "clipboard", "save", "file", "wayland"]
+  },
+  {
+    "title": "wl-copy",
+    "description": "Copy a file to the Wayland clipboard with a MIME type. Put text or image data on the clipboard",
+    "command": "wl-copy --type {{mime}} < {{path}}",
+    "keywords": ["wl-copy", "copy", "file", "wayland", "clipboard", "mime", "type", "put", "text", "image", "data"]
+  },
+  {
+    "title": "wl-paste",
+    "description": "Read the Wayland clipboard without a trailing newline. Print clipboard data of a specific type",
+    "command": "wl-paste --no-newline --type {{mime}}",
+    "keywords": ["wl-paste", "read", "wayland", "clipboard", "without", "trailing", "newline", "print", "data", "specific", "type"]
   }
 ]
