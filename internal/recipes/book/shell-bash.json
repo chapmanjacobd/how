@@ -2048,5 +2048,145 @@
       "mailpath",
       "bash"
     ]
+  },
+  {
+    "title": "sh",
+    "description": "Assign a literal value to a shell variable, then print it.",
+    "command": "name=\"John\"; echo \"$name\"",
+    "keywords": [
+      "namejohn",
+      "assign",
+      "literal",
+      "shell",
+      "variable"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Expand a brace list into exactly two words.",
+    "command": "echo {A,B}.js",
+    "keywords": [
+      "echo",
+      "expand",
+      "brace",
+      "two",
+      "words"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Expand, as numbers, a numeric brace range.",
+    "command": "echo {1..5}",
+    "keywords": [
+      "echo",
+      "expand",
+      "numeric",
+      "brace",
+      "range"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "With zero-padded values, expand every numeric brace range.",
+    "command": "echo {01..10}",
+    "keywords": [
+      "echo",
+      "expand",
+      "zero",
+      "padded",
+      "numeric",
+      "brace",
+      "range"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Read a file into a string without using a subshell.",
+    "command": "echo \"$(<file.txt)\"",
+    "keywords": [
+      "echo",
+      "file",
+      "subshell"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Read a single element from a bash array.",
+    "command": "echo \"${arr[0]}\"",
+    "keywords": [
+      "echo",
+      "one",
+      "element",
+      "bash",
+      "array"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Declare a bash associative array using a map literal.",
+    "command": "declare -A map=([host]=localhost [port]=8080)",
+    "keywords": [
+      "declare",
+      "bash",
+      "associative",
+      "array",
+      "map",
+      "literal",
+      "-a"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Use a C-style loop to count from zero to four.",
+    "command": "for ((i=0; i<5; i++)); do echo \"$i\"; done",
+    "keywords": [
+      "style",
+      "counting",
+      "loop",
+      "zero",
+      "four"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Loop over filenames safely, including names with spaces.",
+    "command": "find . -name '*.txt' -print0 | while IFS= read -r -d '' f; do echo \"$f\"; done",
+    "keywords": [
+      "find",
+      "loop",
+      "over",
+      "filenames",
+      "safely",
+      "including",
+      "spaces",
+      "-name",
+      "-print0",
+      "-r",
+      "-d"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Read every line of a file into an array.",
+    "command": "mapfile -t lines <file",
+    "keywords": [
+      "mapfile",
+      "all",
+      "file",
+      "array",
+      "-t"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Prompt for a line with backslash processing disabled.",
+    "command": "read -r -p \"Name: \" name",
+    "keywords": [
+      "prompt",
+      "backslash",
+      "processing",
+      "-r",
+      "-p"
+    ]
   }
 ]

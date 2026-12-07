@@ -4885,5 +4885,647 @@
       "options",
       "exportfs"
     ]
+  },
+  {
+    "title": "grep",
+    "description": "Show the APT sources that are configured.",
+    "command": "grep -rhE '^deb(-src)? |^URIs:' /etc/apt/sources.list /etc/apt/sources.list.d/",
+    "keywords": [
+      "grep",
+      "configured",
+      "apt",
+      "sources",
+      "-rhe",
+      "-src"
+    ]
+  },
+  {
+    "title": "mount",
+    "description": "Mount a device as read-only.",
+    "command": "mount -o ro /dev/sdb1 /mnt",
+    "keywords": [
+      "mount",
+      "device",
+      "only",
+      "-o"
+    ]
+  },
+  {
+    "title": "rename",
+    "description": "Rename files using a Perl substitution.",
+    "command": "rename 's/old/new/' *.txt",
+    "keywords": [
+      "rename",
+      "files",
+      "perl",
+      "substitution"
+    ]
+  },
+  {
+    "title": "rename",
+    "description": "Replace a file's extension using rename.",
+    "command": "rename -s {{old_ext}} {{new_ext}} {{files}}",
+    "keywords": [
+      "replace",
+      "file",
+      "extension",
+      "rename",
+      "-s"
+    ]
+  },
+  {
+    "title": "rename",
+    "description": "Rename files through a regex substitution.",
+    "command": "rename 's/hello/world/' *.txt",
+    "keywords": [
+      "rename",
+      "files",
+      "regex",
+      "substitution"
+    ]
+  },
+  {
+    "title": "ps",
+    "description": "Show a custom process table that includes parent PIDs.",
+    "command": "ps -eo pid,ppid,cmd",
+    "keywords": [
+      "ps",
+      "custom",
+      "process",
+      "table",
+      "parent",
+      "pids",
+      "-eo"
+    ]
+  },
+  {
+    "title": "systemctl",
+    "description": "Restart a unit in systemd.",
+    "command": "systemctl restart unit",
+    "keywords": [
+      "systemctl",
+      "restart",
+      "systemd",
+      "unit"
+    ]
+  },
+  {
+    "title": "systemctl",
+    "description": "With systemctl --now, enable a unit at boot.",
+    "command": "systemctl enable --now unit",
+    "keywords": [
+      "enable",
+      "unit",
+      "boot",
+      "systemctl",
+      "now",
+      "-now"
+    ]
+  },
+  {
+    "title": "systemctl",
+    "description": "Check the state of a user systemd service without a pager.",
+    "command": "systemctl --user status hello.service --no-pager",
+    "keywords": [
+      "systemctl",
+      "check",
+      "state",
+      "systemd",
+      "user",
+      "service",
+      "pager",
+      "-user",
+      "-no-pager"
+    ]
+  },
+  {
+    "title": "systemctl",
+    "description": "Using --now, enable a systemd user service immediately.",
+    "command": "systemctl --user enable --now hello.service",
+    "keywords": [
+      "systemctl",
+      "enable",
+      "systemd",
+      "user",
+      "service",
+      "immediately",
+      "now",
+      "-user",
+      "-now"
+    ]
+  },
+  {
+    "title": "systemctl",
+    "description": "List the user services with systemctl.",
+    "command": "systemctl --user list-units --type=service",
+    "keywords": [
+      "user",
+      "services",
+      "systemctl",
+      "-user",
+      "-type"
+    ]
+  },
+  {
+    "title": "journalctl",
+    "description": "Show a systemd unit's recent journalctl logs without a pager.",
+    "command": "journalctl -u hello.service -n 20 --no-pager",
+    "keywords": [
+      "recent",
+      "journalctl",
+      "logs",
+      "systemd",
+      "unit",
+      "pager",
+      "-u",
+      "-n",
+      "-no-pager"
+    ]
+  },
+  {
+    "title": "journalctl",
+    "description": "Read the recent logs of a systemd user unit.",
+    "command": "journalctl --user -u hello.service -n 20",
+    "keywords": [
+      "journalctl",
+      "recent",
+      "logs",
+      "systemd",
+      "user",
+      "unit",
+      "-user",
+      "-u",
+      "-n"
+    ]
+  },
+  {
+    "title": "systemd-analyze",
+    "description": "Verify a calendar schedule for systemd.",
+    "command": "systemd-analyze calendar 'Mon..Fri 09:00:00'",
+    "keywords": [
+      "systemd-analyze",
+      "verify",
+      "systemd",
+      "calendar",
+      "schedule"
+    ]
+  },
+  {
+    "title": "dnf",
+    "description": "Undo a package transaction in dnf.",
+    "command": "sudo dnf history undo id",
+    "keywords": [
+      "sudo",
+      "undo",
+      "dnf",
+      "package",
+      "transaction"
+    ]
+  },
+  {
+    "title": "dnf",
+    "description": "List the dnf repositories that are enabled.",
+    "command": "dnf repolist",
+    "keywords": [
+      "enabled",
+      "dnf",
+      "repositories"
+    ]
+  },
+  {
+    "title": "dnf",
+    "description": "Disable a repository in dnf.",
+    "command": "dnf config-manager --set-disabled crb",
+    "keywords": [
+      "disable",
+      "dnf",
+      "repository",
+      "-set-disabled"
+    ]
+  },
+  {
+    "title": "dnf",
+    "description": "Show a dnf package's dependencies.",
+    "command": "sudo dnf repoquery --requires vim-enhanced",
+    "keywords": [
+      "sudo",
+      "dependencies",
+      "dnf",
+      "package",
+      "-requires"
+    ]
+  },
+  {
+    "title": "dnf",
+    "description": "Enable a repository in dnf.",
+    "command": "dnf config-manager --set-enabled crb",
+    "keywords": [
+      "enable",
+      "dnf",
+      "repository",
+      "-set-enabled"
+    ]
+  },
+  {
+    "title": "yum",
+    "description": "On older RHEL systems, install a package.",
+    "command": "yum install package",
+    "keywords": [
+      "yum",
+      "install",
+      "package",
+      "older",
+      "rhel",
+      "systems"
+    ]
+  },
+  {
+    "title": "yum",
+    "description": "On older RHEL systems, remove a package.",
+    "command": "yum remove package",
+    "keywords": [
+      "yum",
+      "package",
+      "older",
+      "rhel",
+      "systems"
+    ]
+  },
+  {
+    "title": "yum",
+    "description": "On older RHEL systems, update packages.",
+    "command": "yum update",
+    "keywords": [
+      "yum",
+      "update",
+      "packages",
+      "older",
+      "rhel",
+      "systems"
+    ]
+  },
+  {
+    "title": "yum",
+    "description": "Download a yum package but do not install it.",
+    "command": "yum install --downloadonly --downloaddir=/tmp vsftpd",
+    "keywords": [
+      "download",
+      "yum",
+      "package",
+      "installing",
+      "-downloadonly",
+      "-downloaddir"
+    ]
+  },
+  {
+    "title": "yum",
+    "description": "With yum, apply only critical security updates.",
+    "command": "yum update --security --sec-severity=Critical",
+    "keywords": [
+      "apply",
+      "only",
+      "critical",
+      "security",
+      "updates",
+      "yum",
+      "-security",
+      "-sec-severity"
+    ]
+  },
+  {
+    "title": "yum",
+    "description": "Install all security updates through yum.",
+    "command": "yum update --security",
+    "keywords": [
+      "install",
+      "all",
+      "yum",
+      "security",
+      "updates",
+      "-security"
+    ]
+  },
+  {
+    "title": "apt",
+    "description": "Remove an APT package while keeping its configuration.",
+    "command": "apt remove package",
+    "keywords": [
+      "apt",
+      "package",
+      "but",
+      "keep",
+      "configuration"
+    ]
+  },
+  {
+    "title": "apt",
+    "description": "Show the metadata of an APT package.",
+    "command": "apt show package",
+    "keywords": [
+      "apt",
+      "package",
+      "metadata"
+    ]
+  },
+  {
+    "title": "apt",
+    "description": "Upgrade APT packages while allowing dependency removals.",
+    "command": "apt full-upgrade",
+    "keywords": [
+      "upgrade",
+      "apt",
+      "packages",
+      "allow",
+      "dependency",
+      "removals"
+    ]
+  },
+  {
+    "title": "apt",
+    "description": "Install a package from a preferred release in APT.",
+    "command": "sudo apt -t trixie install htop",
+    "keywords": [
+      "sudo",
+      "install",
+      "package",
+      "preferred",
+      "apt",
+      "release",
+      "-t"
+    ]
+  },
+  {
+    "title": "apt",
+    "description": "List the APT packages that are upgradeable.",
+    "command": "apt list --upgradeable",
+    "keywords": [
+      "upgradeable",
+      "apt",
+      "packages",
+      "-upgradeable"
+    ]
+  },
+  {
+    "title": "apt",
+    "description": "Clean out old APT package files.",
+    "command": "sudo apt autoclean",
+    "keywords": [
+      "sudo",
+      "clean",
+      "old",
+      "apt",
+      "package",
+      "files"
+    ]
+  },
+  {
+    "title": "apt-cache",
+    "description": "Show the reverse dependencies of an APT package.",
+    "command": "apt-cache rdepends htop",
+    "keywords": [
+      "apt-cache",
+      "reverse",
+      "dependencies",
+      "apt",
+      "package"
+    ]
+  },
+  {
+    "title": "apt-cache",
+    "description": "List the versions of an APT package that are available.",
+    "command": "apt-cache madison htop",
+    "keywords": [
+      "apt-cache",
+      "available",
+      "versions",
+      "apt",
+      "package"
+    ]
+  },
+  {
+    "title": "apt-cache",
+    "description": "With apt-cache, show what an APT package depends on.",
+    "command": "apt-cache depends htop",
+    "keywords": [
+      "apt-cache",
+      "what",
+      "apt",
+      "package",
+      "depends",
+      "cache"
+    ]
+  },
+  {
+    "title": "apt-mark",
+    "description": "Mark an APT package as installed manually.",
+    "command": "sudo apt-mark manual htop",
+    "keywords": [
+      "sudo",
+      "mark",
+      "apt",
+      "package",
+      "manually",
+      "installed"
+    ]
+  },
+  {
+    "title": "dpkg",
+    "description": "With dpkg, install a local .deb file.",
+    "command": "dpkg -i package.deb",
+    "keywords": [
+      "install",
+      "local",
+      "deb",
+      "file",
+      "dpkg",
+      "-i"
+    ]
+  },
+  {
+    "title": "dpkg",
+    "description": "List the files that a Debian package installed.",
+    "command": "dpkg -L package",
+    "keywords": [
+      "dpkg",
+      "files",
+      "installed",
+      "debian",
+      "package",
+      "-l"
+    ]
+  },
+  {
+    "title": "dpkg",
+    "description": "Find the Debian package owning a file.",
+    "command": "dpkg -S path",
+    "keywords": [
+      "dpkg",
+      "find",
+      "debian",
+      "package",
+      "owns",
+      "file",
+      "-s"
+    ]
+  },
+  {
+    "title": "dpkg",
+    "description": "Finish a dpkg configuration that was interrupted.",
+    "command": "sudo dpkg --configure -a",
+    "keywords": [
+      "sudo",
+      "finish",
+      "interrupted",
+      "dpkg",
+      "configuration",
+      "-configure",
+      "-a"
+    ]
+  },
+  {
+    "title": "dpkg-query",
+    "description": "With dpkg-query, show the version of a package that is installed.",
+    "command": "dpkg-query -W package",
+    "keywords": [
+      "dpkg-query",
+      "installed",
+      "version",
+      "package",
+      "dpkg",
+      "query",
+      "-w"
+    ]
+  },
+  {
+    "title": "dpkg-query",
+    "description": "Print only the version field for a package that is installed.",
+    "command": "dpkg-query --showformat='${Version}\\n' --show htop",
+    "keywords": [
+      "dpkg-query",
+      "only",
+      "version",
+      "field",
+      "installed",
+      "package",
+      "-showformat",
+      "-show"
+    ]
+  },
+  {
+    "title": "pacman",
+    "description": "Install a package on Arch.",
+    "command": "pacman -S package",
+    "keywords": [
+      "pacman",
+      "install",
+      "arch",
+      "package",
+      "-s"
+    ]
+  },
+  {
+    "title": "pacman",
+    "description": "Remove an Arch package along with its unneeded dependencies.",
+    "command": "pacman -Rns package",
+    "keywords": [
+      "pacman",
+      "arch",
+      "package",
+      "unneeded",
+      "dependencies",
+      "-rns"
+    ]
+  },
+  {
+    "title": "pacman",
+    "description": "Search the installed packages on Arch.",
+    "command": "pacman -Qs pattern",
+    "keywords": [
+      "pacman",
+      "search",
+      "installed",
+      "arch",
+      "packages",
+      "-qs"
+    ]
+  },
+  {
+    "title": "pacman",
+    "description": "List the files that an Arch package owns.",
+    "command": "pacman -Ql package",
+    "keywords": [
+      "pacman",
+      "files",
+      "owned",
+      "arch",
+      "package",
+      "-ql"
+    ]
+  },
+  {
+    "title": "dnf5",
+    "description": "Install a package with dnf5 while a repository is disabled.",
+    "command": "dnf5 --disable-repo=updates install vim-enhanced",
+    "keywords": [
+      "install",
+      "dnf5",
+      "package",
+      "repository",
+      "disabled",
+      "-disable-repo"
+    ]
+  },
+  {
+    "title": "dnf5",
+    "description": "Using dnf5, download a package without installing it.",
+    "command": "dnf5 install --downloadonly vim-enhanced",
+    "keywords": [
+      "download",
+      "dnf5",
+      "package",
+      "installing",
+      "-downloadonly"
+    ]
+  },
+  {
+    "title": "apt-get",
+    "description": "With -y, install an APT package non-interactively.",
+    "command": "sudo apt-get install -y htop",
+    "keywords": [
+      "sudo",
+      "install",
+      "apt",
+      "package",
+      "non",
+      "interactively",
+      "-y"
+    ]
+  },
+  {
+    "title": "apt-get",
+    "description": "Simulate apt-get autoremove so you can preview removals.",
+    "command": "apt-get -s autoremove",
+    "keywords": [
+      "apt-get",
+      "simulate",
+      "apt",
+      "get",
+      "autoremove",
+      "preview",
+      "removals",
+      "-s"
+    ]
+  },
+  {
+    "title": "apt-get",
+    "description": "Check for problems in APT dependencies.",
+    "command": "sudo apt-get check",
+    "keywords": [
+      "sudo",
+      "check",
+      "apt",
+      "dependencies",
+      "problems"
+    ]
   }
 ]

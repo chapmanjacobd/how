@@ -12592,5 +12592,250 @@
       "insecure",
       "curl"
     ]
+  },
+  {
+    "title": "curl",
+    "description": "Download a URL quietly, saving it to a file, and fail on HTTP errors.",
+    "command": "curl -fsSL url -o file",
+    "keywords": [
+      "curl",
+      "download",
+      "url",
+      "quietly",
+      "fail",
+      "http",
+      "errors",
+      "-fssl",
+      "-o"
+    ]
+  },
+  {
+    "title": "curl",
+    "description": "Send HTTP basic authentication using a username and password.",
+    "command": "curl -u user:pass url",
+    "keywords": [
+      "curl",
+      "send",
+      "http",
+      "basic",
+      "authentication",
+      "username",
+      "password",
+      "-u"
+    ]
+  },
+  {
+    "title": "curl",
+    "description": "Send an HTTP request through a proxy.",
+    "command": "curl -x proxy url",
+    "keywords": [
+      "curl",
+      "send",
+      "request",
+      "through",
+      "http",
+      "proxy",
+      "-x"
+    ]
+  },
+  {
+    "title": "curl",
+    "description": "Download a file, retrying if the request fails.",
+    "command": "curl -fL --retry 3 -O https://example.com/file.tar.gz",
+    "keywords": [
+      "curl",
+      "download",
+      "file",
+      "retries",
+      "-fl",
+      "-retry",
+      "-o"
+    ]
+  },
+  {
+    "title": "curl",
+    "description": "Upload a file as a form field with curl.",
+    "command": "curl -F name=Ada -F avatar=@photo.jpg https://example.com/upload",
+    "keywords": [
+      "upload",
+      "file",
+      "curl",
+      "form",
+      "fields",
+      "-f"
+    ]
+  },
+  {
+    "title": "curl",
+    "description": "Follow redirects, saving the response body to a file.",
+    "command": "curl -fL -o page.html https://example.com",
+    "keywords": [
+      "curl",
+      "follow",
+      "redirects",
+      "save",
+      "response",
+      "body",
+      "-fl",
+      "-o"
+    ]
+  },
+  {
+    "title": "wget",
+    "description": "Mirror a site, preserving permissions, converting links, and keeping pages within the host.",
+    "command": "wget -m -k -p -np https://example.com/",
+    "keywords": [
+      "wget",
+      "mirror",
+      "site",
+      "permissions",
+      "links",
+      "converted",
+      "pages",
+      "-m",
+      "-k",
+      "-p",
+      "-np"
+    ]
+  },
+  {
+    "title": "wget",
+    "description": "Send a POST request using wget, with the header and data set.",
+    "command": "wget --header='Content-Type: application/json' --post-data='{\"name\":\"Ada\"}' https://api.example.com/users",
+    "keywords": [
+      "send",
+      "post",
+      "request",
+      "wget",
+      "-header",
+      "-post-data"
+    ]
+  },
+  {
+    "title": "ssh",
+    "description": "Jump through a bastion host using SSH.",
+    "command": "ssh -J bastion internal",
+    "keywords": [
+      "jump",
+      "through",
+      "bastion",
+      "host",
+      "ssh",
+      "-j"
+    ]
+  },
+  {
+    "title": "ssh",
+    "description": "Check whether the SSH client supports ML-DSA keys.",
+    "command": "ssh -Q key | grep -i mldsa",
+    "keywords": [
+      "check",
+      "whether",
+      "ssh",
+      "supports",
+      "ml",
+      "dsa",
+      "keys",
+      "-q",
+      "-i"
+    ]
+  },
+  {
+    "title": "scp",
+    "description": "Copy a file to a remote path through an SSH jump host.",
+    "command": "scp -J jump.example.com file.txt user@host:/path",
+    "keywords": [
+      "scp",
+      "copy",
+      "file",
+      "through",
+      "ssh",
+      "jump",
+      "host",
+      "-j"
+    ]
+  },
+  {
+    "title": "scp",
+    "description": "Copy a file to a host over a non-default SSH port.",
+    "command": "scp -P 2222 file.txt user@host:/path",
+    "keywords": [
+      "scp",
+      "copy",
+      "file",
+      "over",
+      "non",
+      "default",
+      "ssh",
+      "port",
+      "-p"
+    ]
+  },
+  {
+    "title": "ssh-keygen",
+    "description": "Create an ECDSA p384 SSH key with ssh-keygen, adding a comment.",
+    "command": "ssh-keygen -t ecdsa -b 384 -C 'me@laptop'",
+    "keywords": [
+      "ssh-keygen",
+      "create",
+      "ecdsa",
+      "384",
+      "ssh",
+      "key",
+      "keygen",
+      "-t",
+      "-b",
+      "-c",
+      "p384"
+    ]
+  },
+  {
+    "title": "ssh-keygen",
+    "description": "With ssh-keygen, generate a hybrid ML-DSA SSH key plus a comment.",
+    "command": "ssh-keygen -t mldsa44-ed25519 -C 'me@laptop'",
+    "keywords": [
+      "ssh-keygen",
+      "generate",
+      "hybrid",
+      "ml",
+      "dsa",
+      "ssh",
+      "key",
+      "keygen",
+      "-t",
+      "-c"
+    ]
+  },
+  {
+    "title": "ssh-add",
+    "description": "Add a private key file to the SSH agent.",
+    "command": "ssh-add key",
+    "keywords": [
+      "ssh-add",
+      "add",
+      "private",
+      "key",
+      "ssh",
+      "agent"
+    ]
+  },
+  {
+    "title": "ssh-add",
+    "description": "Find the SSH agent keys that need post-quantum replacement.",
+    "command": "ssh-add -L | grep -E '^[^ ]*(nistp256|25519)' | grep -vE '^[^ ]*ml-?dsa'",
+    "keywords": [
+      "ssh-add",
+      "find",
+      "ssh",
+      "agent",
+      "keys",
+      "need",
+      "post",
+      "quantum",
+      "replacement",
+      "-l",
+      "-e",
+      "-ve"
+    ]
   }
 ]

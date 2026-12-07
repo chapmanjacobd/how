@@ -8745,5 +8745,448 @@
       "counters",
       "smartctl"
     ]
+  },
+  {
+    "title": "git",
+    "description": "Chain git commit and git push so push runs only after the commit succeeds.",
+    "command": "git commit && git push",
+    "keywords": [
+      "chain",
+      "git",
+      "commit",
+      "push",
+      "so",
+      "runs",
+      "only",
+      "after",
+      "successful"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Print an error message whenever git commit exits non-zero.",
+    "command": "git commit || echo \"failed\"",
+    "keywords": [
+      "error",
+      "message",
+      "git",
+      "commit",
+      "exits",
+      "non",
+      "zero"
+    ]
+  },
+  {
+    "title": "xargs",
+    "description": "Run the command once for each item that is NUL-separated.",
+    "command": "find . -print0 | xargs -0 -n1 cmd",
+    "keywords": [
+      "find",
+      "run",
+      "once",
+      "per",
+      "nul",
+      "separated",
+      "item",
+      "-print0",
+      "-0",
+      "-n1"
+    ]
+  },
+  {
+    "title": "xargs",
+    "description": "Substitute every input item into the command.",
+    "command": "find . -print0 | xargs -0 -I{} echo {}",
+    "keywords": [
+      "find",
+      "substitute",
+      "input",
+      "item",
+      "-print0",
+      "-0",
+      "-i"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Print the first field of each colon-separated line.",
+    "command": "awk -F: '{print $1}' /etc/passwd",
+    "keywords": [
+      "awk",
+      "first",
+      "colon",
+      "separated",
+      "field",
+      "-f"
+    ]
+  },
+  {
+    "title": "sed",
+    "description": "Edit files in place, applying an extended regular expression.",
+    "command": "sed -E 's/(foo|bar)/baz/g' file.txt",
+    "keywords": [
+      "sed",
+      "edit",
+      "files",
+      "place",
+      "extended",
+      "regular",
+      "expression",
+      "-e"
+    ]
+  },
+  {
+    "title": "sed",
+    "description": "Edit the files in place while keeping a backup.",
+    "command": "sed -i.bak 's/foo/bar/g' file.txt",
+    "keywords": [
+      "sed",
+      "edit",
+      "files",
+      "place",
+      "keep",
+      "backup",
+      "-i"
+    ]
+  },
+  {
+    "title": "grep",
+    "description": "Search a tree with line numbers, ignoring binary matches.",
+    "command": "grep -RIn --exclude-dir=.git 'pattern' .",
+    "keywords": [
+      "grep",
+      "search",
+      "tree",
+      "numbers",
+      "no",
+      "binary",
+      "-rin",
+      "-exclude-dir"
+    ]
+  },
+  {
+    "title": "grep",
+    "description": "Match either of the two alternatives using extended grep.",
+    "command": "grep -E \"foo|oof\" bar.txt",
+    "keywords": [
+      "either",
+      "two",
+      "alternatives",
+      "extended",
+      "grep",
+      "-e",
+      "regex",
+      "regexp"
+    ]
+  },
+  {
+    "title": "sort",
+    "description": "Sort a CSV numerically by its second field.",
+    "command": "sort -t, -k2 -n file.csv",
+    "keywords": [
+      "sort",
+      "csv",
+      "second",
+      "field",
+      "numerically",
+      "-t",
+      "-k2",
+      "-n"
+    ]
+  },
+  {
+    "title": "cut",
+    "description": "Print the second field of each comma-separated line.",
+    "command": "cut -d, -f2 file.csv",
+    "keywords": [
+      "cut",
+      "second",
+      "comma",
+      "separated",
+      "field",
+      "-d",
+      "-f2"
+    ]
+  },
+  {
+    "title": "tr",
+    "description": "Split repeated spaces so there is one word per line.",
+    "command": "tr -s ' ' '\\n'",
+    "keywords": [
+      "tr",
+      "split",
+      "repeated",
+      "spaces",
+      "one",
+      "word",
+      "per",
+      "-s"
+    ]
+  },
+  {
+    "title": "tail",
+    "description": "Follow the log file through bat.",
+    "command": "tail -f app.log | bat --paging=never -l log",
+    "keywords": [
+      "tail",
+      "follow",
+      "log",
+      "file",
+      "through",
+      "bat",
+      "-f",
+      "-paging",
+      "-l"
+    ]
+  },
+  {
+    "title": "tail",
+    "description": "Follow a log file while showing context around the matches.",
+    "command": "tail -f server.log | grep -iC 5 error",
+    "keywords": [
+      "tail",
+      "follow",
+      "log",
+      "file",
+      "context",
+      "around",
+      "-f",
+      "-ic"
+    ]
+  },
+  {
+    "title": "xargs",
+    "description": "Substitute each input line into the command with xargs.",
+    "command": "xargs -I{} echo {}",
+    "keywords": [
+      "substitute",
+      "input",
+      "xargs",
+      "-i"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Find TODO comments in Rust source using ripgrep and xargs.",
+    "command": "find src tests -name '*.rs' -print0 | xargs -0 rg -H -n TODO",
+    "keywords": [
+      "find",
+      "todo",
+      "comments",
+      "rust",
+      "source",
+      "ripgrep",
+      "xargs",
+      "-name",
+      "-print0",
+      "-0",
+      "-h",
+      "-n"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Find TODO comments in Rust source using ripgrep and find -exec.",
+    "command": "find src tests -name '*.rs' -exec rg -H -n TODO {} +",
+    "keywords": [
+      "find",
+      "todo",
+      "comments",
+      "rust",
+      "source",
+      "ripgrep",
+      "exec",
+      "-name",
+      "-exec",
+      "-h",
+      "-n"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Find TypeScript files while excluding anything in node_modules.",
+    "command": "find . -name '*.ts' -not -path '*/node_modules/*'",
+    "keywords": [
+      "find",
+      "typescript",
+      "files",
+      "while",
+      "excluding",
+      "node",
+      "modules",
+      "-name",
+      "-not",
+      "-path"
+    ]
+  },
+  {
+    "title": "less",
+    "description": "Open a file in less without wrapping the long lines.",
+    "command": "less -S file",
+    "keywords": [
+      "open",
+      "file",
+      "less",
+      "wrapping",
+      "long",
+      "-s"
+    ]
+  },
+  {
+    "title": "mv",
+    "description": "Move a file, prompting before overwriting it.",
+    "command": "mv -i old new",
+    "keywords": [
+      "mv",
+      "move",
+      "file",
+      "prompt",
+      "overwriting",
+      "-i"
+    ]
+  },
+  {
+    "title": "rm",
+    "description": "Force remove a directory along with all its contents.",
+    "command": "rm -rf dir",
+    "keywords": [
+      "rm",
+      "force",
+      "directory",
+      "contents",
+      "-rf"
+    ]
+  },
+  {
+    "title": "tar",
+    "description": "Extract the files matching a pattern from the tar archive.",
+    "command": "tar -xf {{archive}} --wildcards '{{pattern}}'",
+    "keywords": [
+      "extract",
+      "files",
+      "matching",
+      "pattern",
+      "tar",
+      "archive",
+      "-xf",
+      "-wildcards"
+    ]
+  },
+  {
+    "title": "tar",
+    "description": "Add a file from another directory to an existing tar archive with tar -r.",
+    "command": "tar -rf archive.tar -C /target file.txt",
+    "keywords": [
+      "add",
+      "file",
+      "existing",
+      "tar",
+      "archive",
+      "another",
+      "directory",
+      "-rf",
+      "-c"
+    ]
+  },
+  {
+    "title": "chmod",
+    "description": "Set write for the owner, and read and execute for everyone.",
+    "command": "chmod 755 file",
+    "keywords": [
+      "chmod",
+      "execute",
+      "everyone",
+      "write",
+      "owner"
+    ]
+  },
+  {
+    "title": "kill",
+    "description": "Ask the process to terminate cleanly.",
+    "command": "kill -TERM pid",
+    "keywords": [
+      "kill",
+      "ask",
+      "process",
+      "terminate",
+      "cleanly",
+      "-term"
+    ]
+  },
+  {
+    "title": "timeout",
+    "description": "Wait with a timeout for an Android device.",
+    "command": "timeout 30 adb wait-for-device",
+    "keywords": [
+      "wait",
+      "android",
+      "device",
+      "timeout"
+    ]
+  },
+  {
+    "title": "rsync",
+    "description": "Mirror a directory to a remote host, deleting extraneous files.",
+    "command": "rsync -avz --delete src/ host:/dest/",
+    "keywords": [
+      "rsync",
+      "mirror",
+      "directory",
+      "remote",
+      "host",
+      "delete",
+      "extraneous",
+      "files",
+      "-avz",
+      "-delete"
+    ]
+  },
+  {
+    "title": "rsync",
+    "description": "Preview the rsync deletion using a dry run.",
+    "command": "rsync -avn --delete src/ dest/",
+    "keywords": [
+      "preview",
+      "rsync",
+      "deletion",
+      "dry",
+      "run",
+      "-avn",
+      "-delete"
+    ]
+  },
+  {
+    "title": "rsync",
+    "description": "Prune extraneous files if the rsync source ends with a slash.",
+    "command": "rsync -a --delete src/ dest/",
+    "keywords": [
+      "prune",
+      "extraneous",
+      "files",
+      "rsync",
+      "source",
+      "ends",
+      "slash",
+      "-a",
+      "-delete"
+    ]
+  },
+  {
+    "title": "rsync",
+    "description": "Prune extraneous files when an rsync source has no trailing slash.",
+    "command": "rsync -a --delete src dest/",
+    "keywords": [
+      "prune",
+      "extraneous",
+      "files",
+      "rsync",
+      "source",
+      "has",
+      "no",
+      "trailing",
+      "slash",
+      "-a",
+      "-delete"
+    ]
   }
 ]

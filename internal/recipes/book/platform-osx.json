@@ -3,1512 +3,3802 @@
     "title": "sips",
     "description": "Convert a WebP image to PNG on macOS",
     "command": "sips -s format png {{path}} --out {{destination}}",
-    "keywords": ["convert", "webp", "png", "image", "macos", "sips", "mac"]
+    "keywords": [
+      "convert",
+      "webp",
+      "png",
+      "image",
+      "macos",
+      "sips",
+      "mac"
+    ]
   },
   {
     "title": "sips",
     "description": "Convert an image to JPEG on macOS",
     "command": "sips -s format jpeg {{path}} --out {{destination}}",
-    "keywords": ["convert", "jpeg", "jpg", "image", "macos", "sips", "mac"]
+    "keywords": [
+      "convert",
+      "jpeg",
+      "jpg",
+      "image",
+      "macos",
+      "sips",
+      "mac"
+    ]
   },
   {
     "title": "sips",
     "description": "Resize an image on macOS",
     "command": "sips --resampleWidth 1920 {{path}} --out {{destination}}",
-    "keywords": ["resize", "image", "width", "macos", "sips", "mac"]
+    "keywords": [
+      "resize",
+      "image",
+      "width",
+      "macos",
+      "sips",
+      "mac"
+    ]
   },
   {
     "title": "sips",
     "description": "Show the dimensions of an image on macOS",
     "command": "sips -g pixelWidth -g pixelHeight {{path}}",
-    "keywords": ["show", "dimensions", "image", "size", "macos", "sips", "mac"]
+    "keywords": [
+      "show",
+      "dimensions",
+      "image",
+      "size",
+      "macos",
+      "sips",
+      "mac"
+    ]
   },
   {
     "title": "mdfind",
     "description": "Find files by name with Spotlight",
     "command": "mdfind 'kMDItemDisplayName == \"{{pattern}}\"'",
-    "keywords": ["find", "search", "files", "name", "spotlight", "macos", "mac"]
+    "keywords": [
+      "find",
+      "search",
+      "files",
+      "name",
+      "spotlight",
+      "macos",
+      "mac"
+    ]
   },
   {
     "title": "mdfind",
     "description": "Find the largest SQLite files on macOS",
     "command": "mdfind 'kMDItemDisplayName == *.sqlite' -0 | xargs -0 stat -f '%z %N' | sort -nr | head -n 20",
-    "keywords": ["find", "largest", "sqlite", "files", "spotlight", "macos", "mac"]
+    "keywords": [
+      "find",
+      "largest",
+      "sqlite",
+      "files",
+      "spotlight",
+      "macos",
+      "mac"
+    ]
   },
   {
     "title": "fs_usage",
     "description": "Trace filesystem calls made by a process on macOS",
     "command": "sudo fs_usage -f pathname {{pid}}",
-    "keywords": ["trace", "filesystem", "process", "open", "macos", "fs_usage"]
+    "keywords": [
+      "trace",
+      "filesystem",
+      "process",
+      "open",
+      "macos",
+      "fs_usage"
+    ]
   },
   {
     "title": "safaridriver",
     "description": "Enable Safari WebDriver support",
     "command": "safaridriver --enable",
-    "keywords": ["safari", "webdriver", "selenium", "browser", "automation", "macos"]
+    "keywords": [
+      "safari",
+      "webdriver",
+      "selenium",
+      "browser",
+      "automation",
+      "macos"
+    ]
   },
   {
     "title": "ioreg",
     "description": "Show battery cycle count and capacity on a laptop",
     "command": "ioreg -rn AppleSmartBattery | grep -E '\"(CycleCount|DesignCapacity|MaxCapacity)\"'",
-    "keywords": ["show", "battery", "health", "cycle", "count", "capacity", "laptop", "macos", "ioreg", "mac"]
+    "keywords": [
+      "show",
+      "battery",
+      "health",
+      "cycle",
+      "count",
+      "capacity",
+      "laptop",
+      "macos",
+      "ioreg",
+      "mac"
+    ]
   },
   {
     "title": "sysctl",
     "description": "Show the number of CPU cores",
     "command": "sysctl -n hw.ncpu",
-    "keywords": ["show", "cpu", "cores", "count", "processors", "macos", "sysctl", "mac"]
+    "keywords": [
+      "show",
+      "cpu",
+      "cores",
+      "count",
+      "processors",
+      "macos",
+      "sysctl",
+      "mac"
+    ]
   },
   {
     "title": "sysctl",
     "description": "Show the amount of physical memory in bytes",
     "command": "sysctl -n hw.memsize",
-    "keywords": ["show", "memory", "ram", "size", "bytes", "macos", "sysctl", "mac"]
+    "keywords": [
+      "show",
+      "memory",
+      "ram",
+      "size",
+      "bytes",
+      "macos",
+      "sysctl",
+      "mac"
+    ]
   },
   {
     "title": "sysctl",
     "description": "Show the last boot time",
     "command": "sysctl -n kern.boottime",
-    "keywords": ["show", "boot", "time", "uptime", "started", "macos", "sysctl", "mac"]
+    "keywords": [
+      "show",
+      "boot",
+      "time",
+      "uptime",
+      "started",
+      "macos",
+      "sysctl",
+      "mac"
+    ]
   },
   {
     "title": "pmset",
     "description": "Show what is preventing the Mac from sleeping",
     "command": "pmset -g assertions",
-    "keywords": ["show", "sleep", "prevent", "assertions", "power", "macos", "pmset", "mac"]
+    "keywords": [
+      "show",
+      "sleep",
+      "prevent",
+      "assertions",
+      "power",
+      "macos",
+      "pmset",
+      "mac"
+    ]
   },
   {
     "title": "pmset",
     "description": "Show the CPU thermal pressure",
     "command": "pmset -g therm",
-    "keywords": ["show", "thermal", "pressure", "temperature", "throttling", "macos", "pmset", "mac"]
+    "keywords": [
+      "show",
+      "thermal",
+      "pressure",
+      "temperature",
+      "throttling",
+      "macos",
+      "pmset",
+      "mac"
+    ]
   },
   {
     "title": "pmset",
     "description": "Schedule a one-time sleep",
     "command": "sudo pmset schedule sleep \"{{MM/dd/yy HH:mm:ss}}\"",
-    "keywords": ["schedule", "sleep", "power", "one-time", "macos", "pmset", "mac"]
+    "keywords": [
+      "schedule",
+      "sleep",
+      "power",
+      "one-time",
+      "macos",
+      "pmset",
+      "mac"
+    ]
   },
   {
     "title": "pmset",
     "description": "Cancel all scheduled sleep and wake events",
     "command": "sudo pmset schedule cancelall",
-    "keywords": ["cancel", "schedule", "sleep", "wake", "power", "macos", "pmset", "mac"]
+    "keywords": [
+      "cancel",
+      "schedule",
+      "sleep",
+      "wake",
+      "power",
+      "macos",
+      "pmset",
+      "mac"
+    ]
   },
   {
     "title": "pmset",
     "description": "Enable Low Power Mode on battery power",
     "command": "sudo pmset -b lowpowermode 1",
-    "keywords": ["enable", "low", "power", "mode", "battery", "macos", "pmset", "mac"]
+    "keywords": [
+      "enable",
+      "low",
+      "power",
+      "mode",
+      "battery",
+      "macos",
+      "pmset",
+      "mac"
+    ]
   },
   {
     "title": "periodic",
     "description": "Run the daily, weekly, and monthly maintenance scripts",
     "command": "sudo periodic daily weekly monthly",
-    "keywords": ["run", "maintenance", "scripts", "daily", "weekly", "monthly", "macos", "periodic", "mac"]
+    "keywords": [
+      "run",
+      "maintenance",
+      "scripts",
+      "daily",
+      "weekly",
+      "monthly",
+      "macos",
+      "periodic",
+      "mac"
+    ]
   },
   {
     "title": "purge",
     "description": "Free inactive memory",
     "command": "sudo purge",
-    "keywords": ["free", "inactive", "memory", "ram", "cache", "macos", "purge", "mac"]
+    "keywords": [
+      "free",
+      "inactive",
+      "memory",
+      "ram",
+      "cache",
+      "macos",
+      "purge",
+      "mac"
+    ]
   },
   {
     "title": "sysdiagnose",
     "description": "Collect a system diagnostics bundle",
     "command": "sudo sysdiagnose -f {{destination}}",
-    "keywords": ["collect", "system", "diagnostics", "logs", "support", "macos", "sysdiagnose", "mac"]
+    "keywords": [
+      "collect",
+      "system",
+      "diagnostics",
+      "logs",
+      "support",
+      "macos",
+      "sysdiagnose",
+      "mac"
+    ]
   },
   {
     "title": "sample",
     "description": "Profile a process for a set duration with sample",
     "command": "sudo sample {{pid}} {{seconds}} -file {{destination}}",
-    "keywords": ["sample", "process", "profile", "performance", "diagnostics", "seconds", "duration", "macos", "mac"]
+    "keywords": [
+      "sample",
+      "process",
+      "profile",
+      "performance",
+      "diagnostics",
+      "seconds",
+      "duration",
+      "macos",
+      "mac"
+    ]
   },
   {
     "title": "vmmap",
     "description": "Show a process's virtual memory map with vmmap",
     "command": "vmmap -summary {{pid}}",
-    "keywords": ["show", "process", "memory", "map", "virtual", "summary", "macos", "vmmap", "mac"]
+    "keywords": [
+      "show",
+      "process",
+      "memory",
+      "map",
+      "virtual",
+      "summary",
+      "macos",
+      "vmmap",
+      "mac"
+    ]
   },
   {
     "title": "heap",
     "description": "List heap allocations for a process",
     "command": "heap {{pid}}",
-    "keywords": ["list", "process", "heap", "allocations", "memory", "macos", "mac"]
+    "keywords": [
+      "list",
+      "process",
+      "heap",
+      "allocations",
+      "memory",
+      "macos",
+      "mac"
+    ]
   },
   {
     "title": "execsnoop",
     "description": "Trace short-lived process launches",
     "command": "sudo execsnoop",
-    "keywords": ["trace", "process", "launches", "exec", "diagnostics", "macos", "execsnoop", "mac"]
+    "keywords": [
+      "trace",
+      "process",
+      "launches",
+      "exec",
+      "diagnostics",
+      "macos",
+      "execsnoop",
+      "mac"
+    ]
   },
   {
     "title": "iosnoop",
     "description": "Trace disk I/O requests",
     "command": "sudo iosnoop",
-    "keywords": ["trace", "disk", "io", "requests", "storage", "macos", "iosnoop", "mac"]
+    "keywords": [
+      "trace",
+      "disk",
+      "io",
+      "requests",
+      "storage",
+      "macos",
+      "iosnoop",
+      "mac"
+    ]
   },
   {
     "title": "system_profiler",
     "description": "List connected USB devices",
     "command": "system_profiler SPUSBDataType",
-    "keywords": ["list", "usb", "devices", "hardware", "macos", "system_profiler", "mac"]
+    "keywords": [
+      "list",
+      "usb",
+      "devices",
+      "hardware",
+      "macos",
+      "system_profiler",
+      "mac"
+    ]
   },
   {
     "title": "system_profiler",
     "description": "List displays and graphics cards",
     "command": "system_profiler SPDisplaysDataType",
-    "keywords": ["list", "displays", "graphics", "gpu", "hardware", "macos", "system_profiler", "mac"]
+    "keywords": [
+      "list",
+      "displays",
+      "graphics",
+      "gpu",
+      "hardware",
+      "macos",
+      "system_profiler",
+      "mac"
+    ]
   },
   {
     "title": "system_profiler",
     "description": "Show Wi-Fi hardware and network details",
     "command": "system_profiler SPAirPortDataType",
-    "keywords": ["show", "wifi", "hardware", "network", "details", "macos", "system_profiler", "mac"]
+    "keywords": [
+      "show",
+      "wifi",
+      "hardware",
+      "network",
+      "details",
+      "macos",
+      "system_profiler",
+      "mac"
+    ]
   },
   {
     "title": "system_profiler",
     "description": "List installed applications",
     "command": "system_profiler SPApplicationsDataType",
-    "keywords": ["list", "installed", "applications", "apps", "software", "macos", "system_profiler", "mac"]
+    "keywords": [
+      "list",
+      "installed",
+      "applications",
+      "apps",
+      "software",
+      "macos",
+      "system_profiler",
+      "mac"
+    ]
   },
   {
     "title": "system_profiler",
     "description": "List audio devices",
     "command": "system_profiler SPAudioDataType",
-    "keywords": ["list", "audio", "devices", "sound", "hardware", "macos", "system_profiler", "mac"]
+    "keywords": [
+      "list",
+      "audio",
+      "devices",
+      "sound",
+      "hardware",
+      "macos",
+      "system_profiler",
+      "mac"
+    ]
   },
   {
     "title": "system_profiler",
     "description": "List Bluetooth devices on macOS",
     "command": "system_profiler SPBluetoothDataType",
-    "keywords": ["list", "bluetooth", "devices", "hardware", "macos", "system_profiler", "mac"]
+    "keywords": [
+      "list",
+      "bluetooth",
+      "devices",
+      "hardware",
+      "macos",
+      "system_profiler",
+      "mac"
+    ]
   },
   {
     "title": "system_profiler",
     "description": "Show power and battery details",
     "command": "system_profiler SPPowerDataType",
-    "keywords": ["show", "power", "battery", "details", "hardware", "macos", "system_profiler", "mac"]
+    "keywords": [
+      "show",
+      "power",
+      "battery",
+      "details",
+      "hardware",
+      "macos",
+      "system_profiler",
+      "mac"
+    ]
   },
   {
     "title": "diskutil",
     "description": "List APFS containers and volumes",
     "command": "diskutil apfs list",
-    "keywords": ["list", "apfs", "containers", "volumes", "disks", "macos", "diskutil", "mac"]
+    "keywords": [
+      "list",
+      "apfs",
+      "containers",
+      "volumes",
+      "disks",
+      "macos",
+      "diskutil",
+      "mac"
+    ]
   },
   {
     "title": "diskutil",
     "description": "Show detailed information about a disk volume with diskutil",
     "command": "diskutil info {{volume}}",
-    "keywords": ["show", "information", "volume", "disk", "details", "diskutil", "macos", "mac"]
+    "keywords": [
+      "show",
+      "information",
+      "volume",
+      "disk",
+      "details",
+      "diskutil",
+      "macos",
+      "mac"
+    ]
   },
   {
     "title": "diskutil",
     "description": "Verify a volume",
     "command": "diskutil verifyVolume {{volume}}",
-    "keywords": ["verify", "check", "volume", "filesystem", "disk", "macos", "diskutil", "mac"]
+    "keywords": [
+      "verify",
+      "check",
+      "volume",
+      "filesystem",
+      "disk",
+      "macos",
+      "diskutil",
+      "mac"
+    ]
   },
   {
     "title": "diskutil",
     "description": "List APFS snapshots for a volume",
     "command": "diskutil apfs listSnapshots {{volume}}",
-    "keywords": ["list", "apfs", "snapshots", "volume", "backup", "macos", "diskutil", "mac"]
+    "keywords": [
+      "list",
+      "apfs",
+      "snapshots",
+      "volume",
+      "backup",
+      "macos",
+      "diskutil",
+      "mac"
+    ]
   },
   {
     "title": "tmutil",
     "description": "List local Time Machine snapshots",
     "command": "tmutil listlocalsnapshots /",
-    "keywords": ["list", "local", "time", "machine", "snapshots", "backup", "macos", "tmutil", "mac"]
+    "keywords": [
+      "list",
+      "local",
+      "time",
+      "machine",
+      "snapshots",
+      "backup",
+      "macos",
+      "tmutil",
+      "mac"
+    ]
   },
   {
     "title": "tmutil",
     "description": "Show configured Time Machine destinations",
     "command": "tmutil destinationinfo",
-    "keywords": ["show", "time", "machine", "destinations", "backup", "macos", "tmutil", "mac"]
+    "keywords": [
+      "show",
+      "time",
+      "machine",
+      "destinations",
+      "backup",
+      "macos",
+      "tmutil",
+      "mac"
+    ]
   },
   {
     "title": "tmutil",
     "description": "Exclude a path from Time Machine backups",
     "command": "sudo tmutil addexclusion {{path}}",
-    "keywords": ["exclude", "path", "time", "machine", "backup", "macos", "tmutil", "mac"]
+    "keywords": [
+      "exclude",
+      "path",
+      "time",
+      "machine",
+      "backup",
+      "macos",
+      "tmutil",
+      "mac"
+    ]
   },
   {
     "title": "tmutil",
     "description": "Check whether a path is excluded from Time Machine",
     "command": "tmutil isexcluded {{path}}",
-    "keywords": ["check", "excluded", "path", "time", "machine", "backup", "macos", "tmutil", "mac"]
+    "keywords": [
+      "check",
+      "excluded",
+      "path",
+      "time",
+      "machine",
+      "backup",
+      "macos",
+      "tmutil",
+      "mac"
+    ]
   },
   {
     "title": "tmutil",
     "description": "Show the latest Time Machine backup",
     "command": "tmutil latestbackup",
-    "keywords": ["show", "latest", "time", "machine", "backup", "macos", "tmutil", "mac"]
+    "keywords": [
+      "show",
+      "latest",
+      "time",
+      "machine",
+      "backup",
+      "macos",
+      "tmutil",
+      "mac"
+    ]
   },
   {
     "title": "tmutil",
     "description": "List Time Machine backups",
     "command": "tmutil listbackups",
-    "keywords": ["list", "time", "machine", "backups", "dates", "macos", "tmutil", "mac"]
+    "keywords": [
+      "list",
+      "time",
+      "machine",
+      "backups",
+      "dates",
+      "macos",
+      "tmutil",
+      "mac"
+    ]
   },
   {
     "title": "hdiutil",
     "description": "Create a blank macOS disk image with hdiutil",
     "command": "hdiutil create -size {{size}} -fs APFS -volname {{name}} {{destination}}",
-    "keywords": ["create", "blank", "disk", "image", "dmg", "apfs", "macos", "hdiutil", "mac"]
+    "keywords": [
+      "create",
+      "blank",
+      "disk",
+      "image",
+      "dmg",
+      "apfs",
+      "macos",
+      "hdiutil",
+      "mac"
+    ]
   },
   {
     "title": "hdiutil",
     "description": "Convert a disk image to compressed read-only format",
     "command": "hdiutil convert {{path}} -format UDZO -o {{destination}}",
-    "keywords": ["convert", "disk", "image", "dmg", "compress", "read-only", "macos", "hdiutil", "mac"]
+    "keywords": [
+      "convert",
+      "disk",
+      "image",
+      "dmg",
+      "compress",
+      "read-only",
+      "macos",
+      "hdiutil",
+      "mac"
+    ]
   },
   {
     "title": "hdiutil",
     "description": "Resize a disk image",
     "command": "hdiutil resize -size {{size}} {{path}}",
-    "keywords": ["resize", "disk", "image", "dmg", "size", "macos", "hdiutil", "mac"]
+    "keywords": [
+      "resize",
+      "disk",
+      "image",
+      "dmg",
+      "size",
+      "macos",
+      "hdiutil",
+      "mac"
+    ]
   },
   {
     "title": "hdiutil",
     "description": "Mount a disk image without opening Finder",
     "command": "hdiutil attach -nobrowse -readonly {{path}}",
-    "keywords": ["mount", "disk", "image", "dmg", "read-only", "nobrowse", "macos", "hdiutil", "mac"]
+    "keywords": [
+      "mount",
+      "disk",
+      "image",
+      "dmg",
+      "read-only",
+      "nobrowse",
+      "macos",
+      "hdiutil",
+      "mac"
+    ]
   },
   {
     "title": "mdimport",
     "description": "Add a folder to the Spotlight index",
     "command": "mdimport {{path}}",
-    "keywords": ["add", "folder", "spotlight", "index", "metadata", "macos", "mdimport", "mac"]
+    "keywords": [
+      "add",
+      "folder",
+      "spotlight",
+      "index",
+      "metadata",
+      "macos",
+      "mdimport",
+      "mac"
+    ]
   },
   {
     "title": "ditto",
     "description": "Create a macOS zip archive that preserves resource forks with ditto",
     "command": "ditto -c -k --sequesterRsrc --keepParent {{path}} {{destination}}",
-    "keywords": ["create", "zip", "archive", "resource", "forks", "macos", "ditto", "mac"]
+    "keywords": [
+      "create",
+      "zip",
+      "archive",
+      "resource",
+      "forks",
+      "macos",
+      "ditto",
+      "mac"
+    ]
   },
   {
     "title": "defaults",
     "description": "Stop macOS from writing .DS_Store files on network volumes",
     "command": "defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true",
-    "keywords": ["stop", "ds_store", "network", "volumes", "finder", "macos", "defaults", "mac"]
+    "keywords": [
+      "stop",
+      "ds_store",
+      "network",
+      "volumes",
+      "finder",
+      "macos",
+      "defaults",
+      "mac"
+    ]
   },
   {
     "title": "defaults",
     "description": "Stop macOS from writing .DS_Store files on USB volumes",
     "command": "defaults write com.apple.desktopservices DSDontWriteUSBStores -bool true",
-    "keywords": ["stop", "ds_store", "usb", "volumes", "finder", "macos", "defaults", "mac"]
+    "keywords": [
+      "stop",
+      "ds_store",
+      "usb",
+      "volumes",
+      "finder",
+      "macos",
+      "defaults",
+      "mac"
+    ]
   },
   {
     "title": "dscacheutil",
     "description": "Flush the DNS cache",
     "command": "sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder",
-    "keywords": ["flush", "dns", "cache", "resolve", "network", "macos", "dscacheutil", "mac"]
+    "keywords": [
+      "flush",
+      "dns",
+      "cache",
+      "resolve",
+      "network",
+      "macos",
+      "dscacheutil",
+      "mac"
+    ]
   },
   {
     "title": "networksetup",
     "description": "Show the DNS servers for a network service",
     "command": "networksetup -getdnsservers \"{{Wi-Fi}}\"",
-    "keywords": ["show", "dns", "servers", "network", "service", "macos", "networksetup", "mac"]
+    "keywords": [
+      "show",
+      "dns",
+      "servers",
+      "network",
+      "service",
+      "macos",
+      "networksetup",
+      "mac"
+    ]
   },
   {
     "title": "networksetup",
     "description": "Set DNS servers for a network service",
     "command": "sudo networksetup -setdnsservers \"{{Wi-Fi}}\" {{1.1.1.1}} {{8.8.8.8}}",
-    "keywords": ["set", "dns", "servers", "network", "service", "macos", "networksetup", "mac"]
+    "keywords": [
+      "set",
+      "dns",
+      "servers",
+      "network",
+      "service",
+      "macos",
+      "networksetup",
+      "mac"
+    ]
   },
   {
     "title": "networksetup",
     "description": "Reset DNS servers for a network service to DHCP",
     "command": "sudo networksetup -setdnsservers \"{{Wi-Fi}}\" Empty",
-    "keywords": ["reset", "dns", "servers", "dhcp", "network", "macos", "networksetup", "mac"]
+    "keywords": [
+      "reset",
+      "dns",
+      "servers",
+      "dhcp",
+      "network",
+      "macos",
+      "networksetup",
+      "mac"
+    ]
   },
   {
     "title": "networksetup",
     "description": "List hardware network ports",
     "command": "networksetup -listallhardwareports",
-    "keywords": ["list", "hardware", "network", "ports", "interfaces", "macos", "networksetup", "mac"]
+    "keywords": [
+      "list",
+      "hardware",
+      "network",
+      "ports",
+      "interfaces",
+      "macos",
+      "networksetup",
+      "mac"
+    ]
   },
   {
     "title": "networksetup",
     "description": "Turn Wi-Fi off",
     "command": "networksetup -setairportpower {{en0}} off",
-    "keywords": ["turn", "wifi", "off", "disable", "airport", "macos", "networksetup", "mac"]
+    "keywords": [
+      "turn",
+      "wifi",
+      "off",
+      "disable",
+      "airport",
+      "macos",
+      "networksetup",
+      "mac"
+    ]
   },
   {
     "title": "networksetup",
     "description": "Turn Wi-Fi on",
     "command": "networksetup -setairportpower {{en0}} on",
-    "keywords": ["turn", "wifi", "on", "enable", "airport", "macos", "networksetup", "mac"]
+    "keywords": [
+      "turn",
+      "wifi",
+      "on",
+      "enable",
+      "airport",
+      "macos",
+      "networksetup",
+      "mac"
+    ]
   },
   {
     "title": "networksetup",
     "description": "List saved Wi-Fi networks",
     "command": "networksetup -listpreferredwirelessnetworks {{en0}}",
-    "keywords": ["list", "saved", "wifi", "networks", "preferred", "macos", "networksetup", "mac"]
+    "keywords": [
+      "list",
+      "saved",
+      "wifi",
+      "networks",
+      "preferred",
+      "macos",
+      "networksetup",
+      "mac"
+    ]
   },
   {
     "title": "networksetup",
     "description": "Forget a saved Wi-Fi network",
     "command": "sudo networksetup -removepreferredwirelessnetwork {{en0}} \"{{ssid}}\"",
-    "keywords": ["forget", "remove", "saved", "wifi", "network", "macos", "networksetup", "mac"]
+    "keywords": [
+      "forget",
+      "remove",
+      "saved",
+      "wifi",
+      "network",
+      "macos",
+      "networksetup",
+      "mac"
+    ]
   },
   {
     "title": "networksetup",
     "description": "List network locations",
     "command": "networksetup -listlocations",
-    "keywords": ["list", "network", "locations", "profiles", "macos", "networksetup", "mac"]
+    "keywords": [
+      "list",
+      "network",
+      "locations",
+      "profiles",
+      "macos",
+      "networksetup",
+      "mac"
+    ]
   },
   {
     "title": "networksetup",
     "description": "Switch to a network location",
     "command": "networksetup -switchtolocation \"{{Home}}\"",
-    "keywords": ["switch", "network", "location", "profile", "macos", "networksetup", "mac"]
+    "keywords": [
+      "switch",
+      "network",
+      "location",
+      "profile",
+      "macos",
+      "networksetup",
+      "mac"
+    ]
   },
   {
     "title": "ipconfig",
     "description": "Show full DHCP information for an interface",
     "command": "ipconfig getsummary {{en0}}",
-    "keywords": ["show", "dhcp", "information", "interface", "network", "macos", "ipconfig", "mac"]
+    "keywords": [
+      "show",
+      "dhcp",
+      "information",
+      "interface",
+      "network",
+      "macos",
+      "ipconfig",
+      "mac"
+    ]
   },
   {
     "title": "ipconfig",
     "description": "Renew the DHCP lease for an interface",
     "command": "sudo ipconfig set {{en0}} DHCP",
-    "keywords": ["renew", "dhcp", "lease", "interface", "network", "macos", "ipconfig", "mac"]
+    "keywords": [
+      "renew",
+      "dhcp",
+      "lease",
+      "interface",
+      "network",
+      "macos",
+      "ipconfig",
+      "mac"
+    ]
   },
   {
     "title": "wdutil",
     "description": "Show Wi-Fi signal and connection diagnostics",
     "command": "sudo wdutil info",
-    "keywords": ["show", "wifi", "signal", "connection", "diagnostics", "macos", "wdutil", "mac"]
+    "keywords": [
+      "show",
+      "wifi",
+      "signal",
+      "connection",
+      "diagnostics",
+      "macos",
+      "wdutil",
+      "mac"
+    ]
   },
   {
     "title": "route",
     "description": "Show the default gateway",
     "command": "route -n get default",
-    "keywords": ["show", "default", "gateway", "route", "network", "macos", "mac"]
+    "keywords": [
+      "show",
+      "default",
+      "gateway",
+      "route",
+      "network",
+      "macos",
+      "mac"
+    ]
   },
   {
     "title": "scutil",
     "description": "List VPN connections",
     "command": "scutil --nc list",
-    "keywords": ["list", "vpn", "connections", "network", "macos", "scutil", "mac"]
+    "keywords": [
+      "list",
+      "vpn",
+      "connections",
+      "network",
+      "macos",
+      "scutil",
+      "mac"
+    ]
   },
   {
     "title": "scutil",
     "description": "Start a VPN connection",
     "command": "scutil --nc start \"{{VPN}}\"",
-    "keywords": ["start", "connect", "vpn", "connection", "network", "macos", "scutil", "mac"]
+    "keywords": [
+      "start",
+      "connect",
+      "vpn",
+      "connection",
+      "network",
+      "macos",
+      "scutil",
+      "mac"
+    ]
   },
   {
     "title": "scutil",
     "description": "Stop a VPN connection",
     "command": "scutil --nc stop \"{{VPN}}\"",
-    "keywords": ["stop", "disconnect", "vpn", "connection", "network", "macos", "scutil", "mac"]
+    "keywords": [
+      "stop",
+      "disconnect",
+      "vpn",
+      "connection",
+      "network",
+      "macos",
+      "scutil",
+      "mac"
+    ]
   },
   {
     "title": "scutil",
     "description": "Show the local hostname",
     "command": "scutil --get LocalHostName",
-    "keywords": ["show", "local", "hostname", "bonjour", "network", "macos", "scutil", "mac"]
+    "keywords": [
+      "show",
+      "local",
+      "hostname",
+      "bonjour",
+      "network",
+      "macos",
+      "scutil",
+      "mac"
+    ]
   },
   {
     "title": "scutil",
     "description": "Set the local hostname",
     "command": "sudo scutil --set LocalHostName {{name}}",
-    "keywords": ["set", "local", "hostname", "bonjour", "network", "macos", "scutil", "mac"]
+    "keywords": [
+      "set",
+      "local",
+      "hostname",
+      "bonjour",
+      "network",
+      "macos",
+      "scutil",
+      "mac"
+    ]
   },
   {
     "title": "dns-sd",
     "description": "Discover AirPlay devices with Bonjour on the local network",
     "command": "dns-sd -B _airplay._tcp local",
-    "keywords": ["discover", "browse", "airplay", "devices", "bonjour", "network", "macos", "dns-sd", "mac"]
+    "keywords": [
+      "discover",
+      "browse",
+      "airplay",
+      "devices",
+      "bonjour",
+      "network",
+      "macos",
+      "dns-sd",
+      "mac"
+    ]
   },
   {
     "title": "dns-sd",
     "description": "Browse for IPP printers on the local network",
     "command": "dns-sd -B _ipp._tcp local",
-    "keywords": ["browse", "ipp", "printers", "bonjour", "network", "macos", "dns-sd", "mac"]
+    "keywords": [
+      "browse",
+      "ipp",
+      "printers",
+      "bonjour",
+      "network",
+      "macos",
+      "dns-sd",
+      "mac"
+    ]
   },
   {
     "title": "socketfilterfw",
     "description": "Show the application firewall state",
     "command": "sudo /usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate",
-    "keywords": ["show", "application", "firewall", "state", "security", "macos", "mac"]
+    "keywords": [
+      "show",
+      "application",
+      "firewall",
+      "state",
+      "security",
+      "macos",
+      "mac"
+    ]
   },
   {
     "title": "pfctl",
     "description": "List the packet filter firewall rules",
     "command": "sudo pfctl -sr",
-    "keywords": ["list", "packet", "filter", "firewall", "rules", "macos", "pfctl", "mac"]
+    "keywords": [
+      "list",
+      "packet",
+      "filter",
+      "firewall",
+      "rules",
+      "macos",
+      "pfctl",
+      "mac"
+    ]
   },
   {
     "title": "pfctl",
     "description": "Show the packet filter state table",
     "command": "sudo pfctl -ss",
-    "keywords": ["show", "packet", "filter", "state", "table", "macos", "pfctl", "mac"]
+    "keywords": [
+      "show",
+      "packet",
+      "filter",
+      "state",
+      "table",
+      "macos",
+      "pfctl",
+      "mac"
+    ]
   },
   {
     "title": "pfctl",
     "description": "Show packet filter statistics",
     "command": "sudo pfctl -s info",
-    "keywords": ["show", "packet", "filter", "statistics", "status", "macos", "pfctl", "mac"]
+    "keywords": [
+      "show",
+      "packet",
+      "filter",
+      "statistics",
+      "status",
+      "macos",
+      "pfctl",
+      "mac"
+    ]
   },
   {
     "title": "systemsetup",
     "description": "Check whether remote login is enabled",
     "command": "sudo systemsetup -getremotelogin",
-    "keywords": ["check", "remote", "login", "ssh", "security", "macos", "systemsetup", "mac"]
+    "keywords": [
+      "check",
+      "remote",
+      "login",
+      "ssh",
+      "security",
+      "macos",
+      "systemsetup",
+      "mac"
+    ]
   },
   {
     "title": "systemsetup",
     "description": "Disable remote login",
     "command": "sudo systemsetup -setremotelogin off",
-    "keywords": ["disable", "remote", "login", "ssh", "security", "macos", "systemsetup", "mac"]
+    "keywords": [
+      "disable",
+      "remote",
+      "login",
+      "ssh",
+      "security",
+      "macos",
+      "systemsetup",
+      "mac"
+    ]
   },
   {
     "title": "systemsetup",
     "description": "Show the current time zone",
     "command": "sudo systemsetup -gettimezone",
-    "keywords": ["show", "current", "time", "zone", "clock", "macos", "systemsetup", "mac"]
+    "keywords": [
+      "show",
+      "current",
+      "time",
+      "zone",
+      "clock",
+      "macos",
+      "systemsetup",
+      "mac"
+    ]
   },
   {
     "title": "osascript",
     "description": "Empty the Trash",
     "command": "osascript -e 'tell application \"Finder\" to empty trash'",
-    "keywords": ["empty", "trash", "delete", "files", "finder", "macos", "osascript", "mac"]
+    "keywords": [
+      "empty",
+      "trash",
+      "delete",
+      "files",
+      "finder",
+      "macos",
+      "osascript",
+      "mac"
+    ]
   },
   {
     "title": "osascript",
     "description": "Set the desktop wallpaper",
     "command": "osascript -e 'tell application \"Finder\" to set desktop picture to POSIX file \"{{path}}\"'",
-    "keywords": ["set", "desktop", "wallpaper", "picture", "background", "macos", "osascript", "mac"]
+    "keywords": [
+      "set",
+      "desktop",
+      "wallpaper",
+      "picture",
+      "background",
+      "macos",
+      "osascript",
+      "mac"
+    ]
   },
   {
     "title": "osascript",
     "description": "Set the output volume",
     "command": "osascript -e 'set volume output volume {{volume}}'",
-    "keywords": ["set", "output", "volume", "sound", "audio", "macos", "osascript", "mac"]
+    "keywords": [
+      "set",
+      "output",
+      "volume",
+      "sound",
+      "audio",
+      "macos",
+      "osascript",
+      "mac"
+    ]
   },
   {
     "title": "osascript",
     "description": "Mute the audio output",
     "command": "osascript -e 'set volume output muted true'",
-    "keywords": ["mute", "audio", "output", "sound", "volume", "macos", "osascript", "mac"]
+    "keywords": [
+      "mute",
+      "audio",
+      "output",
+      "sound",
+      "volume",
+      "macos",
+      "osascript",
+      "mac"
+    ]
   },
   {
     "title": "osascript",
     "description": "Show a desktop notification",
     "command": "osascript -e 'display notification \"{{message}}\" with title \"{{title}}\"'",
-    "keywords": ["show", "desktop", "notification", "alert", "message", "macos", "osascript", "mac"]
+    "keywords": [
+      "show",
+      "desktop",
+      "notification",
+      "alert",
+      "message",
+      "macos",
+      "osascript",
+      "mac"
+    ]
   },
   {
     "title": "osascript",
     "description": "List running graphical applications",
     "command": "osascript -e 'tell application \"System Events\" to get name of every process whose background only is false'",
-    "keywords": ["list", "running", "graphical", "applications", "apps", "macos", "osascript", "mac"]
+    "keywords": [
+      "list",
+      "running",
+      "graphical",
+      "applications",
+      "apps",
+      "macos",
+      "osascript",
+      "mac"
+    ]
   },
   {
     "title": "osascript",
     "description": "Show the current Finder folder",
     "command": "osascript -e 'tell application \"Finder\" to get POSIX path of (target of front window as alias)'",
-    "keywords": ["show", "current", "finder", "folder", "directory", "macos", "osascript", "mac"]
+    "keywords": [
+      "show",
+      "current",
+      "finder",
+      "folder",
+      "directory",
+      "macos",
+      "osascript",
+      "mac"
+    ]
   },
   {
     "title": "osascript",
     "description": "Eject all ejectable disks",
     "command": "osascript -e 'tell application \"Finder\" to eject (every disk whose ejectable is true)'",
-    "keywords": ["eject", "all", "ejectable", "disks", "volumes", "macos", "osascript", "mac"]
+    "keywords": [
+      "eject",
+      "all",
+      "ejectable",
+      "disks",
+      "volumes",
+      "macos",
+      "osascript",
+      "mac"
+    ]
   },
   {
     "title": "osascript",
     "description": "List login items",
     "command": "osascript -e 'tell application \"System Events\" to get the name of every login item'",
-    "keywords": ["list", "login", "items", "startup", "autostart", "macos", "osascript", "mac"]
+    "keywords": [
+      "list",
+      "login",
+      "items",
+      "startup",
+      "autostart",
+      "macos",
+      "osascript",
+      "mac"
+    ]
   },
   {
     "title": "open",
     "description": "Open a URL in the default browser",
     "command": "open \"{{url}}\"",
-    "keywords": ["open", "url", "browser", "website", "link", "macos", "mac"]
+    "keywords": [
+      "open",
+      "url",
+      "browser",
+      "website",
+      "link",
+      "macos",
+      "mac"
+    ]
   },
   {
     "title": "open",
     "description": "Open a file with a specific application",
     "command": "open -a \"{{Application}}\" {{path}}",
-    "keywords": ["open", "file", "specific", "application", "app", "macos", "mac"]
+    "keywords": [
+      "open",
+      "file",
+      "specific",
+      "application",
+      "app",
+      "macos",
+      "mac"
+    ]
   },
   {
     "title": "open",
     "description": "Open an application and wait for it to exit",
     "command": "open -W -a \"{{Application}}\"",
-    "keywords": ["open", "application", "wait", "exit", "block", "macos", "mac"]
+    "keywords": [
+      "open",
+      "application",
+      "wait",
+      "exit",
+      "block",
+      "macos",
+      "mac"
+    ]
   },
   {
     "title": "open",
     "description": "Launch an application with arguments",
     "command": "open -a \"{{Application}}\" --args {{arguments}}",
-    "keywords": ["launch", "application", "app", "arguments", "flags", "macos", "mac"]
+    "keywords": [
+      "launch",
+      "application",
+      "app",
+      "arguments",
+      "flags",
+      "macos",
+      "mac"
+    ]
   },
   {
     "title": "open",
     "description": "Open a file in the default text editor",
     "command": "open -t {{path}}",
-    "keywords": ["open", "file", "default", "text", "editor", "macos", "mac"]
+    "keywords": [
+      "open",
+      "file",
+      "default",
+      "text",
+      "editor",
+      "macos",
+      "mac"
+    ]
   },
   {
     "title": "sips",
     "description": "Resize an image on macOS to fit within a maximum dimension",
     "command": "sips -Z {{1920}} {{path}} --out {{destination}}",
-    "keywords": ["resize", "image", "fit", "maximum", "dimension", "macos", "sips", "mac"]
+    "keywords": [
+      "resize",
+      "image",
+      "fit",
+      "maximum",
+      "dimension",
+      "macos",
+      "sips",
+      "mac"
+    ]
   },
   {
     "title": "sips",
     "description": "Rotate an image",
     "command": "sips -r {{90}} {{path}} --out {{destination}}",
-    "keywords": ["rotate", "image", "angle", "degrees", "macos", "sips", "mac"]
+    "keywords": [
+      "rotate",
+      "image",
+      "angle",
+      "degrees",
+      "macos",
+      "sips",
+      "mac"
+    ]
   },
   {
     "title": "sips",
     "description": "Set the JPEG quality of an image",
     "command": "sips -s format jpeg -s formatOptions {{80}} {{path}} --out {{destination}}",
-    "keywords": ["set", "jpeg", "quality", "image", "compress", "macos", "sips", "mac"]
+    "keywords": [
+      "set",
+      "jpeg",
+      "quality",
+      "image",
+      "compress",
+      "macos",
+      "sips",
+      "mac"
+    ]
   },
   {
     "title": "sips",
     "description": "Set the DPI of an image",
     "command": "sips -s dpiWidth {{300}} -s dpiHeight {{300}} {{path}} --out {{destination}}",
-    "keywords": ["set", "dpi", "image", "resolution", "print", "macos", "sips", "mac"]
+    "keywords": [
+      "set",
+      "dpi",
+      "image",
+      "resolution",
+      "print",
+      "macos",
+      "sips",
+      "mac"
+    ]
   },
   {
     "title": "sips",
     "description": "Flip an image horizontally on macOS",
     "command": "sips -f horizontal {{path}} --out {{destination}}",
-    "keywords": ["flip", "image", "horizontal", "mirror", "macos", "sips", "mac"]
+    "keywords": [
+      "flip",
+      "image",
+      "horizontal",
+      "mirror",
+      "macos",
+      "sips",
+      "mac"
+    ]
   },
   {
     "title": "sips",
     "description": "Crop an image to a specific size",
     "command": "sips --cropToHeightWidth {{height}} {{width}} {{path}} --out {{destination}}",
-    "keywords": ["crop", "image", "size", "height", "width", "macos", "sips", "mac"]
+    "keywords": [
+      "crop",
+      "image",
+      "size",
+      "height",
+      "width",
+      "macos",
+      "sips",
+      "mac"
+    ]
   },
   {
     "title": "iconutil",
     "description": "Convert an iconset folder to an icns file",
     "command": "iconutil -c icns {{icon.iconset}}",
-    "keywords": ["convert", "iconset", "folder", "icns", "icon", "macos", "iconutil", "mac"]
+    "keywords": [
+      "convert",
+      "iconset",
+      "folder",
+      "icns",
+      "icon",
+      "macos",
+      "iconutil",
+      "mac"
+    ]
   },
   {
     "title": "iconutil",
     "description": "Extract icons from an icns file",
     "command": "iconutil -c iconset {{icon.icns}}",
-    "keywords": ["extract", "icons", "icns", "iconset", "icon", "macos", "iconutil", "mac"]
+    "keywords": [
+      "extract",
+      "icons",
+      "icns",
+      "iconset",
+      "icon",
+      "macos",
+      "iconutil",
+      "mac"
+    ]
   },
   {
     "title": "screencapture",
     "description": "Take a screenshot to the clipboard",
     "command": "screencapture -c",
-    "keywords": ["take", "screenshot", "clipboard", "screen", "capture", "macos", "screencapture", "mac"]
+    "keywords": [
+      "take",
+      "screenshot",
+      "clipboard",
+      "screen",
+      "capture",
+      "macos",
+      "screencapture",
+      "mac"
+    ]
   },
   {
     "title": "screencapture",
     "description": "Take a screenshot of a specific window",
     "command": "screencapture -l {{window_id}} {{path}}",
-    "keywords": ["take", "screenshot", "specific", "window", "capture", "macos", "screencapture", "mac"]
+    "keywords": [
+      "take",
+      "screenshot",
+      "specific",
+      "window",
+      "capture",
+      "macos",
+      "screencapture",
+      "mac"
+    ]
   },
   {
     "title": "screencapture",
     "description": "Take a silent screenshot of a screen region",
     "command": "screencapture -x -R {{x}},{{y}},{{width}},{{height}} {{path}}",
-    "keywords": ["take", "silent", "screenshot", "region", "rectangle", "macos", "screencapture", "mac"]
+    "keywords": [
+      "take",
+      "silent",
+      "screenshot",
+      "region",
+      "rectangle",
+      "macos",
+      "screencapture",
+      "mac"
+    ]
   },
   {
     "title": "screencapture",
     "description": "Take a screenshot in JPEG format",
     "command": "screencapture -t jpg {{path}}",
-    "keywords": ["take", "screenshot", "jpeg", "jpg", "format", "macos", "screencapture", "mac"]
+    "keywords": [
+      "take",
+      "screenshot",
+      "jpeg",
+      "jpg",
+      "format",
+      "macos",
+      "screencapture",
+      "mac"
+    ]
   },
   {
     "title": "afconvert",
     "description": "Convert audio to AAC in an M4A container",
     "command": "afconvert -f m4af -d aac {{path}} {{destination}}",
-    "keywords": ["convert", "audio", "aac", "m4a", "compress", "macos", "afconvert", "mac"]
+    "keywords": [
+      "convert",
+      "audio",
+      "aac",
+      "m4a",
+      "compress",
+      "macos",
+      "afconvert",
+      "mac"
+    ]
   },
   {
     "title": "afconvert",
     "description": "Convert audio to 16-bit WAV",
     "command": "afconvert -f WAVE -d LEI16 {{path}} {{destination}}",
-    "keywords": ["convert", "audio", "wav", "16-bit", "pcm", "macos", "afconvert", "mac"]
+    "keywords": [
+      "convert",
+      "audio",
+      "wav",
+      "16-bit",
+      "pcm",
+      "macos",
+      "afconvert",
+      "mac"
+    ]
   },
   {
     "title": "afplay",
     "description": "Play an audio file at half volume on macOS",
     "command": "afplay -v {{0.5}} {{path}}",
-    "keywords": ["play", "audio", "file", "volume", "sound", "macos", "afplay", "mac"]
+    "keywords": [
+      "play",
+      "audio",
+      "file",
+      "volume",
+      "sound",
+      "macos",
+      "afplay",
+      "mac"
+    ]
   },
   {
     "title": "textutil",
     "description": "Convert a document to DOCX",
     "command": "textutil -convert docx {{path}}",
-    "keywords": ["convert", "document", "docx", "word", "text", "macos", "textutil", "mac"]
+    "keywords": [
+      "convert",
+      "document",
+      "docx",
+      "word",
+      "text",
+      "macos",
+      "textutil",
+      "mac"
+    ]
   },
   {
     "title": "security",
     "description": "Read a password from the keychain",
     "command": "security find-generic-password -a {{account}} -s {{service}} -w",
-    "keywords": ["read", "get", "password", "keychain", "credentials", "macos", "security", "mac"]
+    "keywords": [
+      "read",
+      "get",
+      "password",
+      "keychain",
+      "credentials",
+      "macos",
+      "security",
+      "mac"
+    ]
   },
   {
     "title": "security",
     "description": "Store a password in the keychain",
     "command": "security add-generic-password -a {{account}} -s {{service}} -w {{password}}",
-    "keywords": ["store", "add", "password", "keychain", "credentials", "macos", "security", "mac"]
+    "keywords": [
+      "store",
+      "add",
+      "password",
+      "keychain",
+      "credentials",
+      "macos",
+      "security",
+      "mac"
+    ]
   },
   {
     "title": "security",
     "description": "Read an internet password from the keychain",
     "command": "security find-internet-password -s {{host}} -w",
-    "keywords": ["read", "get", "internet", "password", "keychain", "credentials", "macos", "security", "mac"]
+    "keywords": [
+      "read",
+      "get",
+      "internet",
+      "password",
+      "keychain",
+      "credentials",
+      "macos",
+      "security",
+      "mac"
+    ]
   },
   {
     "title": "security",
     "description": "List code signing identities",
     "command": "security find-identity -v -p codesigning",
-    "keywords": ["list", "code", "signing", "identities", "certificates", "macos", "security", "mac"]
+    "keywords": [
+      "list",
+      "code",
+      "signing",
+      "identities",
+      "certificates",
+      "macos",
+      "security",
+      "mac"
+    ]
   },
   {
     "title": "security",
     "description": "Show the default keychain",
     "command": "security default-keychain",
-    "keywords": ["show", "default", "keychain", "security", "macos", "mac"]
+    "keywords": [
+      "show",
+      "default",
+      "keychain",
+      "security",
+      "macos",
+      "mac"
+    ]
   },
   {
     "title": "security",
     "description": "Lock the default keychain",
     "command": "security lock-keychain",
-    "keywords": ["lock", "default", "keychain", "security", "macos", "mac"]
+    "keywords": [
+      "lock",
+      "default",
+      "keychain",
+      "security",
+      "macos",
+      "mac"
+    ]
   },
   {
     "title": "security",
     "description": "Unlock the default keychain",
     "command": "security unlock-keychain",
-    "keywords": ["unlock", "default", "keychain", "security", "macos", "mac"]
+    "keywords": [
+      "unlock",
+      "default",
+      "keychain",
+      "security",
+      "macos",
+      "mac"
+    ]
   },
   {
     "title": "security",
     "description": "Make a keychain lock after 15 minutes",
     "command": "security set-keychain-settings -lut {{900}}",
-    "keywords": ["make", "keychain", "lock", "timeout", "security", "macos", "mac"]
+    "keywords": [
+      "make",
+      "keychain",
+      "lock",
+      "timeout",
+      "security",
+      "macos",
+      "mac"
+    ]
   },
   {
     "title": "codesign",
     "description": "Show the signature details of an application",
     "command": "codesign -dvvv {{app}}",
-    "keywords": ["show", "signature", "details", "application", "codesign", "macos", "mac"]
+    "keywords": [
+      "show",
+      "signature",
+      "details",
+      "application",
+      "codesign",
+      "macos",
+      "mac"
+    ]
   },
   {
     "title": "codesign",
     "description": "Show the entitlements of an application",
     "command": "codesign -d --entitlements :- {{app}}",
-    "keywords": ["show", "entitlements", "application", "codesign", "macos", "mac"]
+    "keywords": [
+      "show",
+      "entitlements",
+      "application",
+      "codesign",
+      "macos",
+      "mac"
+    ]
   },
   {
     "title": "codesign",
     "description": "Ad-hoc sign an application",
     "command": "codesign --force --deep --sign - {{app}}",
-    "keywords": ["ad-hoc", "sign", "application", "codesign", "macos", "mac"]
+    "keywords": [
+      "ad-hoc",
+      "sign",
+      "application",
+      "codesign",
+      "macos",
+      "mac"
+    ]
   },
   {
     "title": "codesign",
     "description": "Verify an application signature strictly",
     "command": "codesign --verify --deep --strict {{app}}",
-    "keywords": ["verify", "application", "signature", "strict", "codesign", "macos", "mac"]
+    "keywords": [
+      "verify",
+      "application",
+      "signature",
+      "strict",
+      "codesign",
+      "macos",
+      "mac"
+    ]
   },
   {
     "title": "spctl",
     "description": "Show the Gatekeeper status",
     "command": "spctl --status",
-    "keywords": ["show", "gatekeeper", "status", "security", "macos", "spctl", "mac"]
+    "keywords": [
+      "show",
+      "gatekeeper",
+      "status",
+      "security",
+      "macos",
+      "spctl",
+      "mac"
+    ]
   },
   {
     "title": "spctl",
     "description": "Check whether an application is allowed by Gatekeeper",
     "command": "spctl --assess --verbose {{app}}",
-    "keywords": ["check", "application", "allowed", "gatekeeper", "security", "macos", "spctl", "mac"]
+    "keywords": [
+      "check",
+      "application",
+      "allowed",
+      "gatekeeper",
+      "security",
+      "macos",
+      "spctl",
+      "mac"
+    ]
   },
   {
     "title": "xattr",
     "description": "Show the quarantine attribute of a file",
     "command": "xattr -p com.apple.quarantine {{path}}",
-    "keywords": ["show", "quarantine", "attribute", "file", "security", "macos", "xattr", "mac"]
+    "keywords": [
+      "show",
+      "quarantine",
+      "attribute",
+      "file",
+      "security",
+      "macos",
+      "xattr",
+      "mac"
+    ]
   },
   {
     "title": "dscl",
     "description": "List local user accounts",
     "command": "dscl . -list /Users",
-    "keywords": ["list", "local", "user", "accounts", "users", "macos", "dscl", "mac"]
+    "keywords": [
+      "list",
+      "local",
+      "user",
+      "accounts",
+      "users",
+      "macos",
+      "dscl",
+      "mac"
+    ]
   },
   {
     "title": "dscl",
     "description": "Show the details of a user account",
     "command": "dscl . -read /Users/{{user}}",
-    "keywords": ["show", "details", "user", "account", "macos", "dscl", "mac"]
+    "keywords": [
+      "show",
+      "details",
+      "user",
+      "account",
+      "macos",
+      "dscl",
+      "mac"
+    ]
   },
   {
     "title": "dscl",
     "description": "List local groups",
     "command": "dscl . -list /Groups",
-    "keywords": ["list", "local", "groups", "macos", "dscl", "mac"]
+    "keywords": [
+      "list",
+      "local",
+      "groups",
+      "macos",
+      "dscl",
+      "mac"
+    ]
   },
   {
     "title": "dseditgroup",
     "description": "Add a user to a group",
     "command": "sudo dseditgroup -o edit -a {{user}} -t user {{group}}",
-    "keywords": ["add", "user", "group", "membership", "macos", "dseditgroup", "mac"]
+    "keywords": [
+      "add",
+      "user",
+      "group",
+      "membership",
+      "macos",
+      "dseditgroup",
+      "mac"
+    ]
   },
   {
     "title": "dseditgroup",
     "description": "Remove a user from a group",
     "command": "sudo dseditgroup -o edit -d {{user}} -t user {{group}}",
-    "keywords": ["remove", "user", "group", "membership", "macos", "dseditgroup", "mac"]
+    "keywords": [
+      "remove",
+      "user",
+      "group",
+      "membership",
+      "macos",
+      "dseditgroup",
+      "mac"
+    ]
   },
   {
     "title": "sysadminctl",
     "description": "Check a macOS user's secure token status with sysadminctl",
     "command": "sysadminctl -secureTokenStatus {{user}}",
-    "keywords": ["check", "user", "secure", "token", "status", "filevault", "macos", "sysadminctl", "mac"]
+    "keywords": [
+      "check",
+      "user",
+      "secure",
+      "token",
+      "status",
+      "filevault",
+      "macos",
+      "sysadminctl",
+      "mac"
+    ]
   },
   {
     "title": "launchctl",
     "description": "Show the system launchd domain",
     "command": "sudo launchctl print system",
-    "keywords": ["show", "system", "launchd", "domain", "services", "macos", "launchctl", "mac"]
+    "keywords": [
+      "show",
+      "system",
+      "launchd",
+      "domain",
+      "services",
+      "macos",
+      "launchctl",
+      "mac"
+    ]
   },
   {
     "title": "launchctl",
     "description": "Show disabled system services",
     "command": "sudo launchctl print-disabled system",
-    "keywords": ["show", "disabled", "system", "services", "launchd", "macos", "launchctl", "mac"]
+    "keywords": [
+      "show",
+      "disabled",
+      "system",
+      "services",
+      "launchd",
+      "macos",
+      "launchctl",
+      "mac"
+    ]
   },
   {
     "title": "launchctl",
     "description": "List running launchd services",
     "command": "launchctl list | awk '$1 != \"-\"'",
-    "keywords": ["list", "running", "launchd", "services", "agents", "macos", "launchctl", "mac"]
+    "keywords": [
+      "list",
+      "running",
+      "launchd",
+      "services",
+      "agents",
+      "macos",
+      "launchctl",
+      "mac"
+    ]
   },
   {
     "title": "launchctl",
     "description": "Load a system-wide launch daemon with launchctl bootstrap",
     "command": "sudo launchctl bootstrap system {{path}}",
-    "keywords": ["load", "system", "system-wide", "daemon", "bootstrap", "service", "macos", "launchctl", "mac"]
+    "keywords": [
+      "load",
+      "system",
+      "system-wide",
+      "daemon",
+      "bootstrap",
+      "service",
+      "macos",
+      "launchctl",
+      "mac"
+    ]
   },
   {
     "title": "launchctl",
     "description": "Unload a system-wide launch daemon with launchctl bootout",
     "command": "sudo launchctl bootout system {{path}}",
-    "keywords": ["unload", "system", "system-wide", "daemon", "bootout", "service", "macos", "launchctl", "mac"]
+    "keywords": [
+      "unload",
+      "system",
+      "system-wide",
+      "daemon",
+      "bootout",
+      "service",
+      "macos",
+      "launchctl",
+      "mac"
+    ]
   },
   {
     "title": "launchctl",
     "description": "Restart a system daemon",
     "command": "sudo launchctl kickstart -k system/{{label}}",
-    "keywords": ["restart", "system", "daemon", "kickstart", "service", "macos", "launchctl", "mac"]
+    "keywords": [
+      "restart",
+      "system",
+      "daemon",
+      "kickstart",
+      "service",
+      "macos",
+      "launchctl",
+      "mac"
+    ]
   },
   {
     "title": "xcrun",
     "description": "List available iOS simulators",
     "command": "xcrun simctl list devices",
-    "keywords": ["list", "available", "ios", "simulators", "devices", "macos", "xcrun", "simctl", "mac"]
+    "keywords": [
+      "list",
+      "available",
+      "ios",
+      "simulators",
+      "devices",
+      "macos",
+      "xcrun",
+      "simctl",
+      "mac"
+    ]
   },
   {
     "title": "xcrun",
     "description": "Boot an iOS simulator",
     "command": "xcrun simctl boot \"{{device}}\"",
-    "keywords": ["boot", "start", "ios", "simulator", "device", "macos", "xcrun", "simctl", "mac"]
+    "keywords": [
+      "boot",
+      "start",
+      "ios",
+      "simulator",
+      "device",
+      "macos",
+      "xcrun",
+      "simctl",
+      "mac"
+    ]
   },
   {
     "title": "xcrun",
     "description": "Shut down all iOS simulators",
     "command": "xcrun simctl shutdown all",
-    "keywords": ["shut", "down", "stop", "all", "ios", "simulators", "macos", "xcrun", "simctl", "mac"]
+    "keywords": [
+      "shut",
+      "down",
+      "stop",
+      "all",
+      "ios",
+      "simulators",
+      "macos",
+      "xcrun",
+      "simctl",
+      "mac"
+    ]
   },
   {
     "title": "xcrun",
     "description": "Erase all iOS simulators",
     "command": "xcrun simctl erase all",
-    "keywords": ["erase", "reset", "all", "ios", "simulators", "macos", "xcrun", "simctl", "mac"]
+    "keywords": [
+      "erase",
+      "reset",
+      "all",
+      "ios",
+      "simulators",
+      "macos",
+      "xcrun",
+      "simctl",
+      "mac"
+    ]
   },
   {
     "title": "xcrun",
     "description": "Take a screenshot of a booted simulator",
     "command": "xcrun simctl io booted screenshot {{destination}}",
-    "keywords": ["take", "screenshot", "booted", "simulator", "ios", "macos", "xcrun", "simctl", "mac"]
+    "keywords": [
+      "take",
+      "screenshot",
+      "booted",
+      "simulator",
+      "ios",
+      "macos",
+      "xcrun",
+      "simctl",
+      "mac"
+    ]
   },
   {
     "title": "xcrun",
     "description": "Open a URL in a booted simulator",
     "command": "xcrun simctl openurl booted \"{{url}}\"",
-    "keywords": ["open", "url", "booted", "simulator", "ios", "macos", "xcrun", "simctl", "mac"]
+    "keywords": [
+      "open",
+      "url",
+      "booted",
+      "simulator",
+      "ios",
+      "macos",
+      "xcrun",
+      "simctl",
+      "mac"
+    ]
   },
   {
     "title": "xcrun",
     "description": "Install an application in a booted simulator",
     "command": "xcrun simctl install booted {{app}}",
-    "keywords": ["install", "application", "booted", "simulator", "ios", "macos", "xcrun", "simctl", "mac"]
+    "keywords": [
+      "install",
+      "application",
+      "booted",
+      "simulator",
+      "ios",
+      "macos",
+      "xcrun",
+      "simctl",
+      "mac"
+    ]
   },
   {
     "title": "xcrun",
     "description": "Launch an application in a booted simulator",
     "command": "xcrun simctl launch booted {{bundle_id}}",
-    "keywords": ["launch", "start", "application", "booted", "simulator", "macos", "xcrun", "simctl", "mac"]
+    "keywords": [
+      "launch",
+      "start",
+      "application",
+      "booted",
+      "simulator",
+      "macos",
+      "xcrun",
+      "simctl",
+      "mac"
+    ]
   },
   {
     "title": "xcrun",
     "description": "Show the data container of a simulator application",
     "command": "xcrun simctl get_app_container booted {{bundle_id}} data",
-    "keywords": ["show", "data", "container", "simulator", "application", "macos", "xcrun", "simctl", "mac"]
+    "keywords": [
+      "show",
+      "data",
+      "container",
+      "simulator",
+      "application",
+      "macos",
+      "xcrun",
+      "simctl",
+      "mac"
+    ]
   },
   {
     "title": "xcrun",
     "description": "Send a push notification to a simulator application",
     "command": "xcrun simctl push booted {{bundle_id}} {{payload}}",
-    "keywords": ["send", "push", "notification", "simulator", "application", "macos", "xcrun", "simctl", "mac"]
+    "keywords": [
+      "send",
+      "push",
+      "notification",
+      "simulator",
+      "application",
+      "macos",
+      "xcrun",
+      "simctl",
+      "mac"
+    ]
   },
   {
     "title": "xcrun",
     "description": "Grant a privacy permission to a simulator application",
     "command": "xcrun simctl privacy booted grant {{service}} {{bundle_id}}",
-    "keywords": ["grant", "privacy", "permission", "simulator", "application", "macos", "xcrun", "simctl", "mac"]
+    "keywords": [
+      "grant",
+      "privacy",
+      "permission",
+      "simulator",
+      "application",
+      "macos",
+      "xcrun",
+      "simctl",
+      "mac"
+    ]
   },
   {
     "title": "xcodebuild",
     "description": "List the schemes and targets of an Xcode project",
     "command": "xcodebuild -list",
-    "keywords": ["list", "schemes", "targets", "xcode", "project", "macos", "xcodebuild", "mac"]
+    "keywords": [
+      "list",
+      "schemes",
+      "targets",
+      "xcode",
+      "project",
+      "macos",
+      "xcodebuild",
+      "mac"
+    ]
   },
   {
     "title": "xcodebuild",
     "description": "Show the build settings of an Xcode project with xcodebuild",
     "command": "xcodebuild -showBuildSettings",
-    "keywords": ["show", "build", "settings", "xcode", "project", "xcodebuild", "macos", "mac"]
+    "keywords": [
+      "show",
+      "build",
+      "settings",
+      "xcode",
+      "project",
+      "xcodebuild",
+      "macos",
+      "mac"
+    ]
   },
   {
     "title": "xcodebuild",
     "description": "Resolve Swift package dependencies",
     "command": "xcodebuild -resolvePackageDependencies",
-    "keywords": ["resolve", "swift", "package", "dependencies", "xcode", "macos", "xcodebuild", "mac"]
+    "keywords": [
+      "resolve",
+      "swift",
+      "package",
+      "dependencies",
+      "xcode",
+      "macos",
+      "xcodebuild",
+      "mac"
+    ]
   },
   {
     "title": "xcodebuild",
     "description": "Show the available destinations for a scheme",
     "command": "xcodebuild -showdestinations -scheme {{scheme}}",
-    "keywords": ["show", "available", "destinations", "scheme", "xcode", "macos", "xcodebuild", "mac"]
+    "keywords": [
+      "show",
+      "available",
+      "destinations",
+      "scheme",
+      "xcode",
+      "macos",
+      "xcodebuild",
+      "mac"
+    ]
   },
   {
     "title": "xcodebuild",
     "description": "Run tests for a scheme on a simulator",
     "command": "xcodebuild test -scheme {{scheme}} -destination 'platform=iOS Simulator,name={{device}}'",
-    "keywords": ["run", "tests", "scheme", "simulator", "xcode", "macos", "xcodebuild", "mac"]
+    "keywords": [
+      "run",
+      "tests",
+      "scheme",
+      "simulator",
+      "xcode",
+      "macos",
+      "xcodebuild",
+      "mac"
+    ]
   },
   {
     "title": "xcrun",
     "description": "Submit an archive for notarization",
     "command": "xcrun notarytool submit {{path}} --keychain-profile {{profile}} --wait",
-    "keywords": ["submit", "archive", "notarization", "apple", "macos", "xcrun", "notarytool", "mac"]
+    "keywords": [
+      "submit",
+      "archive",
+      "notarization",
+      "apple",
+      "macos",
+      "xcrun",
+      "notarytool",
+      "mac"
+    ]
   },
   {
     "title": "xcrun",
     "description": "Staple a notarization ticket to an application",
     "command": "xcrun stapler staple {{app}}",
-    "keywords": ["staple", "notarization", "ticket", "application", "macos", "xcrun", "stapler", "mac"]
+    "keywords": [
+      "staple",
+      "notarization",
+      "ticket",
+      "application",
+      "macos",
+      "xcrun",
+      "stapler",
+      "mac"
+    ]
   },
   {
     "title": "xcrun",
     "description": "Validate a stapled notarization ticket",
     "command": "xcrun stapler validate {{app}}",
-    "keywords": ["validate", "stapled", "notarization", "ticket", "application", "macos", "xcrun", "stapler", "mac"]
+    "keywords": [
+      "validate",
+      "stapled",
+      "notarization",
+      "ticket",
+      "application",
+      "macos",
+      "xcrun",
+      "stapler",
+      "mac"
+    ]
   },
   {
     "title": "otool",
     "description": "Show the libraries linked by a binary",
     "command": "otool -L {{binary}}",
-    "keywords": ["show", "libraries", "linked", "binary", "dependencies", "macos", "otool", "mac"]
+    "keywords": [
+      "show",
+      "libraries",
+      "linked",
+      "binary",
+      "dependencies",
+      "macos",
+      "otool",
+      "mac"
+    ]
   },
   {
     "title": "nm",
     "description": "Show the exported symbols of a binary",
     "command": "nm -gU {{binary}}",
-    "keywords": ["show", "exported", "symbols", "binary", "macos", "nm", "mac"]
+    "keywords": [
+      "show",
+      "exported",
+      "symbols",
+      "binary",
+      "macos",
+      "nm",
+      "mac"
+    ]
   },
   {
     "title": "xcrun",
     "description": "List connected Apple devices",
     "command": "xcrun devicectl list devices",
-    "keywords": ["list", "connected", "apple", "devices", "iphone", "ipad", "macos", "xcrun", "devicectl", "mac"]
+    "keywords": [
+      "list",
+      "connected",
+      "apple",
+      "devices",
+      "iphone",
+      "ipad",
+      "macos",
+      "xcrun",
+      "devicectl",
+      "mac"
+    ]
   },
   {
     "title": "defaults",
     "description": "Show hidden files in Finder",
     "command": "defaults write com.apple.finder AppleShowAllFiles -bool true; killall Finder",
-    "keywords": ["show", "hidden", "files", "finder", "macos", "defaults", "mac"]
+    "keywords": [
+      "show",
+      "hidden",
+      "files",
+      "finder",
+      "macos",
+      "defaults",
+      "mac"
+    ]
   },
   {
     "title": "defaults",
     "description": "Hide hidden files in Finder",
     "command": "defaults write com.apple.finder AppleShowAllFiles -bool false; killall Finder",
-    "keywords": ["hide", "hidden", "files", "finder", "macos", "defaults", "mac"]
+    "keywords": [
+      "hide",
+      "hidden",
+      "files",
+      "finder",
+      "macos",
+      "defaults",
+      "mac"
+    ]
   },
   {
     "title": "defaults",
     "description": "Show all filename extensions in Finder on macOS",
     "command": "defaults write NSGlobalDomain AppleShowAllExtensions -bool true; killall Finder",
-    "keywords": ["show", "all", "filename", "extensions", "finder", "macos", "defaults", "mac"]
+    "keywords": [
+      "show",
+      "all",
+      "filename",
+      "extensions",
+      "finder",
+      "macos",
+      "defaults",
+      "mac"
+    ]
   },
   {
     "title": "defaults",
     "description": "Show the Finder path bar",
     "command": "defaults write com.apple.finder ShowPathbar -bool true; killall Finder",
-    "keywords": ["show", "finder", "path", "bar", "macos", "defaults", "mac"]
+    "keywords": [
+      "show",
+      "finder",
+      "path",
+      "bar",
+      "macos",
+      "defaults",
+      "mac"
+    ]
   },
   {
     "title": "defaults",
     "description": "Show the Finder status bar",
     "command": "defaults write com.apple.finder ShowStatusBar -bool true; killall Finder",
-    "keywords": ["show", "finder", "status", "bar", "macos", "defaults", "mac"]
+    "keywords": [
+      "show",
+      "finder",
+      "status",
+      "bar",
+      "macos",
+      "defaults",
+      "mac"
+    ]
   },
   {
     "title": "defaults",
     "description": "Search the current folder by default in macOS Finder",
     "command": "defaults write com.apple.finder FXDefaultSearchScope -string SCcf; killall Finder",
-    "keywords": ["search", "current", "folder", "default", "finder", "macos", "defaults", "mac"]
+    "keywords": [
+      "search",
+      "current",
+      "folder",
+      "default",
+      "finder",
+      "macos",
+      "defaults",
+      "mac"
+    ]
   },
   {
     "title": "defaults",
     "description": "Sort folders before files in macOS Finder",
     "command": "defaults write com.apple.finder _FXSortFoldersFirst -bool true; killall Finder",
-    "keywords": ["sort", "folders", "before", "files", "finder", "macos", "defaults", "mac"]
+    "keywords": [
+      "sort",
+      "folders",
+      "before",
+      "files",
+      "finder",
+      "macos",
+      "defaults",
+      "mac"
+    ]
   },
   {
     "title": "defaults",
     "description": "Open new Finder windows in column view",
     "command": "defaults write com.apple.finder FXPreferredViewStyle -string clmv; killall Finder",
-    "keywords": ["open", "new", "finder", "windows", "column", "view", "macos", "defaults", "mac"]
+    "keywords": [
+      "open",
+      "new",
+      "finder",
+      "windows",
+      "column",
+      "view",
+      "macos",
+      "defaults",
+      "mac"
+    ]
   },
   {
     "title": "defaults",
     "description": "Stop Finder from warning when changing a file extension",
     "command": "defaults write com.apple.finder FXEnableExtensionChangeWarning -bool false; killall Finder",
-    "keywords": ["stop", "finder", "warning", "changing", "file", "extension", "macos", "defaults", "mac"]
+    "keywords": [
+      "stop",
+      "finder",
+      "warning",
+      "changing",
+      "file",
+      "extension",
+      "macos",
+      "defaults",
+      "mac"
+    ]
   },
   {
     "title": "defaults",
     "description": "Stop Finder from warning when emptying the Trash",
     "command": "defaults write com.apple.finder WarnOnEmptyTrash -bool false; killall Finder",
-    "keywords": ["stop", "finder", "warning", "emptying", "trash", "macos", "defaults", "mac"]
+    "keywords": [
+      "stop",
+      "finder",
+      "warning",
+      "emptying",
+      "trash",
+      "macos",
+      "defaults",
+      "mac"
+    ]
   },
   {
     "title": "defaults",
     "description": "Enable Dock autohide",
     "command": "defaults write com.apple.dock autohide -bool true; killall Dock",
-    "keywords": ["enable", "dock", "autohide", "hide", "macos", "defaults", "mac"]
+    "keywords": [
+      "enable",
+      "dock",
+      "autohide",
+      "hide",
+      "macos",
+      "defaults",
+      "mac"
+    ]
   },
   {
     "title": "defaults",
     "description": "Set the Dock icon size",
     "command": "defaults write com.apple.dock tilesize -int {{36}}; killall Dock",
-    "keywords": ["set", "dock", "icon", "size", "tilesize", "macos", "defaults", "mac"]
+    "keywords": [
+      "set",
+      "dock",
+      "icon",
+      "size",
+      "tilesize",
+      "macos",
+      "defaults",
+      "mac"
+    ]
   },
   {
     "title": "defaults",
     "description": "Remove the Dock autohide animation",
     "command": "defaults write com.apple.dock autohide-time-modifier -float 0; killall Dock",
-    "keywords": ["remove", "dock", "autohide", "animation", "speed", "macos", "defaults", "mac"]
+    "keywords": [
+      "remove",
+      "dock",
+      "autohide",
+      "animation",
+      "speed",
+      "macos",
+      "defaults",
+      "mac"
+    ]
   },
   {
     "title": "defaults",
     "description": "Use the scale effect when minimizing windows",
     "command": "defaults write com.apple.dock mineffect -string scale; killall Dock",
-    "keywords": ["use", "scale", "effect", "minimizing", "windows", "dock", "macos", "defaults", "mac"]
+    "keywords": [
+      "use",
+      "scale",
+      "effect",
+      "minimizing",
+      "windows",
+      "dock",
+      "macos",
+      "defaults",
+      "mac"
+    ]
   },
   {
     "title": "defaults",
     "description": "Minimize windows into their application icons",
     "command": "defaults write com.apple.dock minimize-to-application -bool true; killall Dock",
-    "keywords": ["minimize", "windows", "application", "icons", "dock", "macos", "defaults", "mac"]
+    "keywords": [
+      "minimize",
+      "windows",
+      "application",
+      "icons",
+      "dock",
+      "macos",
+      "defaults",
+      "mac"
+    ]
   },
   {
     "title": "defaults",
     "description": "Show only running applications in the Dock",
     "command": "defaults write com.apple.dock static-only -bool true; killall Dock",
-    "keywords": ["show", "only", "running", "applications", "dock", "macos", "defaults", "mac"]
+    "keywords": [
+      "show",
+      "only",
+      "running",
+      "applications",
+      "dock",
+      "macos",
+      "defaults",
+      "mac"
+    ]
   },
   {
     "title": "defaults",
     "description": "Hide recent applications in the Dock",
     "command": "defaults write com.apple.dock show-recents -bool false; killall Dock",
-    "keywords": ["hide", "recent", "applications", "dock", "macos", "defaults", "mac"]
+    "keywords": [
+      "hide",
+      "recent",
+      "applications",
+      "dock",
+      "macos",
+      "defaults",
+      "mac"
+    ]
   },
   {
     "title": "defaults",
     "description": "Move the Dock to the left side of the screen",
     "command": "defaults write com.apple.dock orientation -string left; killall Dock",
-    "keywords": ["move", "dock", "left", "side", "screen", "orientation", "macos", "defaults", "mac"]
+    "keywords": [
+      "move",
+      "dock",
+      "left",
+      "side",
+      "screen",
+      "orientation",
+      "macos",
+      "defaults",
+      "mac"
+    ]
   },
   {
     "title": "defaults",
     "description": "Set the screenshot save location",
     "command": "defaults write com.apple.screencapture location {{path}}; killall SystemUIServer",
-    "keywords": ["set", "screenshot", "save", "location", "folder", "macos", "defaults", "mac"]
+    "keywords": [
+      "set",
+      "screenshot",
+      "save",
+      "location",
+      "folder",
+      "macos",
+      "defaults",
+      "mac"
+    ]
   },
   {
     "title": "defaults",
     "description": "Save screenshots as JPEG",
     "command": "defaults write com.apple.screencapture type jpg; killall SystemUIServer",
-    "keywords": ["save", "screenshots", "jpeg", "jpg", "format", "macos", "defaults", "mac"]
+    "keywords": [
+      "save",
+      "screenshots",
+      "jpeg",
+      "jpg",
+      "format",
+      "macos",
+      "defaults",
+      "mac"
+    ]
   },
   {
     "title": "defaults",
     "description": "Remove shadows from window screenshots",
     "command": "defaults write com.apple.screencapture disable-shadow -bool true; killall SystemUIServer",
-    "keywords": ["remove", "shadows", "window", "screenshots", "macos", "defaults", "mac"]
+    "keywords": [
+      "remove",
+      "shadows",
+      "window",
+      "screenshots",
+      "macos",
+      "defaults",
+      "mac"
+    ]
   },
   {
     "title": "defaults",
     "description": "Hide the screenshot thumbnail preview",
     "command": "defaults write com.apple.screencapture show-thumbnail -bool false; killall SystemUIServer",
-    "keywords": ["hide", "screenshot", "thumbnail", "preview", "macos", "defaults", "mac"]
+    "keywords": [
+      "hide",
+      "screenshot",
+      "thumbnail",
+      "preview",
+      "macos",
+      "defaults",
+      "mac"
+    ]
   },
   {
     "title": "defaults",
     "description": "Make key repeat faster",
     "command": "defaults write NSGlobalDomain KeyRepeat -int 2; defaults write NSGlobalDomain InitialKeyRepeat -int 15",
-    "keywords": ["make", "key", "repeat", "faster", "keyboard", "macos", "defaults", "mac"]
+    "keywords": [
+      "make",
+      "key",
+      "repeat",
+      "faster",
+      "keyboard",
+      "macos",
+      "defaults",
+      "mac"
+    ]
   },
   {
     "title": "defaults",
     "description": "Disable the accent menu when holding a key",
     "command": "defaults write NSGlobalDomain ApplePressAndHoldEnabled -bool false",
-    "keywords": ["disable", "accent", "menu", "holding", "key", "keyboard", "macos", "defaults", "mac"]
+    "keywords": [
+      "disable",
+      "accent",
+      "menu",
+      "holding",
+      "key",
+      "keyboard",
+      "macos",
+      "defaults",
+      "mac"
+    ]
   },
   {
     "title": "defaults",
     "description": "Disable automatic capitalization",
     "command": "defaults write NSGlobalDomain NSAutomaticCapitalizationEnabled -bool false",
-    "keywords": ["disable", "automatic", "capitalization", "typing", "keyboard", "macos", "defaults", "mac"]
+    "keywords": [
+      "disable",
+      "automatic",
+      "capitalization",
+      "typing",
+      "keyboard",
+      "macos",
+      "defaults",
+      "mac"
+    ]
   },
   {
     "title": "defaults",
     "description": "Disable automatic quote substitution",
     "command": "defaults write NSGlobalDomain NSAutomaticQuoteSubstitutionEnabled -bool false",
-    "keywords": ["disable", "automatic", "quote", "substitution", "smart", "quotes", "macos", "defaults", "mac"]
+    "keywords": [
+      "disable",
+      "automatic",
+      "quote",
+      "substitution",
+      "smart",
+      "quotes",
+      "macos",
+      "defaults",
+      "mac"
+    ]
   },
   {
     "title": "defaults",
     "description": "Disable automatic dash substitution",
     "command": "defaults write NSGlobalDomain NSAutomaticDashSubstitutionEnabled -bool false",
-    "keywords": ["disable", "automatic", "dash", "substitution", "smart", "dashes", "macos", "defaults", "mac"]
+    "keywords": [
+      "disable",
+      "automatic",
+      "dash",
+      "substitution",
+      "smart",
+      "dashes",
+      "macos",
+      "defaults",
+      "mac"
+    ]
   },
   {
     "title": "defaults",
     "description": "Expand save panels by default",
     "command": "defaults write NSGlobalDomain NSNavPanelExpandedStateForSaveMode -bool true",
-    "keywords": ["expand", "save", "panels", "default", "dialogs", "macos", "defaults", "mac"]
+    "keywords": [
+      "expand",
+      "save",
+      "panels",
+      "default",
+      "dialogs",
+      "macos",
+      "defaults",
+      "mac"
+    ]
   },
   {
     "title": "defaults",
     "description": "Stop new documents from saving to iCloud by default",
     "command": "defaults write NSGlobalDomain NSDocumentSaveNewDocumentsToCloud -bool false",
-    "keywords": ["stop", "new", "documents", "saving", "icloud", "default", "macos", "defaults", "mac"]
+    "keywords": [
+      "stop",
+      "new",
+      "documents",
+      "saving",
+      "icloud",
+      "default",
+      "macos",
+      "defaults",
+      "mac"
+    ]
   },
   {
     "title": "sysctl",
     "description": "Show the number of physical CPU cores",
     "command": "sysctl -n hw.physicalcpu",
-    "keywords": ["show", "physical", "cpu", "cores", "count", "processors", "macos", "sysctl", "mac"]
+    "keywords": [
+      "show",
+      "physical",
+      "cpu",
+      "cores",
+      "count",
+      "processors",
+      "macos",
+      "sysctl",
+      "mac"
+    ]
   },
   {
     "title": "sysctl",
     "description": "Show the current swap usage",
     "command": "sysctl -n vm.swapusage",
-    "keywords": ["show", "current", "swap", "usage", "memory", "macos", "sysctl", "mac"]
+    "keywords": [
+      "show",
+      "current",
+      "swap",
+      "usage",
+      "memory",
+      "macos",
+      "sysctl",
+      "mac"
+    ]
   },
   {
     "title": "memory_pressure",
     "description": "Show the current memory pressure",
     "command": "memory_pressure",
-    "keywords": ["show", "current", "memory", "pressure", "ram", "macos", "memory_pressure", "mac"]
+    "keywords": [
+      "show",
+      "current",
+      "memory",
+      "pressure",
+      "ram",
+      "macos",
+      "memory_pressure",
+      "mac"
+    ]
   },
   {
     "title": "jot",
     "description": "Generate a random number on macOS",
     "command": "jot -r 1 1 100",
-    "keywords": ["generate", "random", "number", "dice", "macos", "jot", "mac"]
+    "keywords": [
+      "generate",
+      "random",
+      "number",
+      "dice",
+      "macos",
+      "jot",
+      "mac"
+    ]
   },
   {
     "title": "mkfile",
     "description": "Create a large empty file on macOS",
     "command": "mkfile {{size}} {{path}}",
-    "keywords": ["create", "large", "empty", "file", "sparse", "macos", "mkfile", "mac"]
+    "keywords": [
+      "create",
+      "large",
+      "empty",
+      "file",
+      "sparse",
+      "macos",
+      "mkfile",
+      "mac"
+    ]
   },
   {
     "title": "pmset",
     "description": "Prevent the computer from sleeping",
     "command": "sudo pmset -a sleep 0",
-    "keywords": ["prevent", "computer", "sleeping", "never", "power", "macos", "pmset", "mac"]
+    "keywords": [
+      "prevent",
+      "computer",
+      "sleeping",
+      "never",
+      "power",
+      "macos",
+      "pmset",
+      "mac"
+    ]
   },
   {
     "title": "pmset",
     "description": "Disable wake on network access",
     "command": "sudo pmset -a womp 0",
-    "keywords": ["disable", "wake", "network", "access", "womp", "power", "macos", "pmset", "mac"]
+    "keywords": [
+      "disable",
+      "wake",
+      "network",
+      "access",
+      "womp",
+      "power",
+      "macos",
+      "pmset",
+      "mac"
+    ]
   },
   {
     "title": "pmset",
     "description": "Disable Power Nap",
     "command": "sudo pmset -a powernap 0",
-    "keywords": ["disable", "power", "nap", "sleep", "battery", "macos", "pmset", "mac"]
+    "keywords": [
+      "disable",
+      "power",
+      "nap",
+      "sleep",
+      "battery",
+      "macos",
+      "pmset",
+      "mac"
+    ]
   },
   {
     "title": "defaults",
     "description": "Export an application's preferences to a file",
     "command": "defaults export {{domain}} {{path}}",
-    "keywords": ["export", "application", "preferences", "settings", "backup", "macos", "defaults", "mac"]
+    "keywords": [
+      "export",
+      "application",
+      "preferences",
+      "settings",
+      "backup",
+      "macos",
+      "defaults",
+      "mac"
+    ]
   },
   {
     "title": "defaults",
     "description": "Import an application's preferences from a file",
     "command": "defaults import {{domain}} {{path}}",
-    "keywords": ["import", "application", "preferences", "settings", "restore", "macos", "defaults", "mac"]
+    "keywords": [
+      "import",
+      "application",
+      "preferences",
+      "settings",
+      "restore",
+      "macos",
+      "defaults",
+      "mac"
+    ]
   },
   {
     "title": "PlistBuddy",
     "description": "Read a value from a plist file",
     "command": "/usr/libexec/PlistBuddy -c 'Print :{{key}}' {{path}}",
-    "keywords": ["read", "value", "plist", "property", "list", "macos", "plistbuddy", "mac"]
+    "keywords": [
+      "read",
+      "value",
+      "plist",
+      "property",
+      "list",
+      "macos",
+      "plistbuddy",
+      "mac"
+    ]
   },
   {
     "title": "PlistBuddy",
     "description": "Set a value in a plist file",
     "command": "/usr/libexec/PlistBuddy -c 'Set :{{key}} {{value}}' {{path}}",
-    "keywords": ["set", "value", "plist", "property", "list", "macos", "plistbuddy", "mac"]
+    "keywords": [
+      "set",
+      "value",
+      "plist",
+      "property",
+      "list",
+      "macos",
+      "plistbuddy",
+      "mac"
+    ]
   },
   {
     "title": "lsregister",
     "description": "Rebuild the Launch Services database",
     "command": "/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -kill -r -domain local -domain system -domain user",
-    "keywords": ["rebuild", "launch", "services", "database", "applications", "macos", "lsregister", "mac"]
+    "keywords": [
+      "rebuild",
+      "launch",
+      "services",
+      "database",
+      "applications",
+      "macos",
+      "lsregister",
+      "mac"
+    ]
   },
   {
     "title": "softwareupdate",
     "description": "Show the update history",
     "command": "softwareupdate --history",
-    "keywords": ["show", "update", "history", "installed", "macos", "softwareupdate", "mac"]
+    "keywords": [
+      "show",
+      "update",
+      "history",
+      "installed",
+      "macos",
+      "softwareupdate",
+      "mac"
+    ]
   },
   {
     "title": "softwareupdate",
     "description": "Download a full macOS installer",
     "command": "softwareupdate --fetch-full-installer --full-installer-version {{version}}",
-    "keywords": ["download", "full", "macos", "installer", "upgrade", "softwareupdate", "mac"]
+    "keywords": [
+      "download",
+      "full",
+      "macos",
+      "installer",
+      "upgrade",
+      "softwareupdate",
+      "mac"
+    ]
   },
   {
     "title": "pkgutil",
     "description": "Show information about an installed macOS package with pkgutil",
     "command": "pkgutil --pkg-info {{package_id}}",
-    "keywords": ["show", "information", "installed", "package", "receipt", "macos", "pkgutil", "mac"]
+    "keywords": [
+      "show",
+      "information",
+      "installed",
+      "package",
+      "receipt",
+      "macos",
+      "pkgutil",
+      "mac"
+    ]
   },
   {
     "title": "pkgutil",
     "description": "Forget an installed package receipt",
     "command": "sudo pkgutil --forget {{package_id}}",
-    "keywords": ["forget", "remove", "installed", "package", "receipt", "macos", "pkgutil", "mac"]
+    "keywords": [
+      "forget",
+      "remove",
+      "installed",
+      "package",
+      "receipt",
+      "macos",
+      "pkgutil",
+      "mac"
+    ]
   },
   {
     "title": "shortcuts",
     "description": "Run a shortcut with an input file",
     "command": "shortcuts run \"{{name}}\" -i {{path}}",
-    "keywords": ["run", "shortcut", "input", "file", "automation", "macos", "shortcuts", "mac"]
+    "keywords": [
+      "run",
+      "shortcut",
+      "input",
+      "file",
+      "automation",
+      "macos",
+      "shortcuts",
+      "mac"
+    ]
   },
   {
     "title": "shortcuts",
     "description": "Run a shortcut and save its output",
     "command": "shortcuts run \"{{name}}\" -o {{destination}}",
-    "keywords": ["run", "shortcut", "save", "output", "automation", "macos", "shortcuts", "mac"]
+    "keywords": [
+      "run",
+      "shortcut",
+      "save",
+      "output",
+      "automation",
+      "macos",
+      "shortcuts",
+      "mac"
+    ]
   },
   {
     "title": "mdls",
     "description": "Show the download source of a file",
     "command": "mdls -name kMDItemWhereFroms {{path}}",
-    "keywords": ["show", "download", "source", "url", "file", "metadata", "macos", "mdls", "mac"]
+    "keywords": [
+      "show",
+      "download",
+      "source",
+      "url",
+      "file",
+      "metadata",
+      "macos",
+      "mdls",
+      "mac"
+    ]
   },
   {
     "title": "mdimport",
     "description": "List installed Spotlight importers",
     "command": "mdimport -L",
-    "keywords": ["list", "installed", "spotlight", "importers", "metadata", "macos", "mdimport", "mac"]
+    "keywords": [
+      "list",
+      "installed",
+      "spotlight",
+      "importers",
+      "metadata",
+      "macos",
+      "mdimport",
+      "mac"
+    ]
   },
   {
     "title": "diskutil",
     "description": "Create a new APFS volume",
     "command": "diskutil apfs addVolume {{container}} APFS {{name}}",
-    "keywords": ["create", "new", "apfs", "volume", "disk", "macos", "diskutil", "mac"]
+    "keywords": [
+      "create",
+      "new",
+      "apfs",
+      "volume",
+      "disk",
+      "macos",
+      "diskutil",
+      "mac"
+    ]
   },
   {
     "title": "tmutil",
     "description": "Restore a file from a Time Machine backup",
     "command": "sudo tmutil restore {{path}} {{destination}}",
-    "keywords": ["restore", "file", "time", "machine", "backup", "macos", "tmutil", "mac"]
+    "keywords": [
+      "restore",
+      "file",
+      "time",
+      "machine",
+      "backup",
+      "macos",
+      "tmutil",
+      "mac"
+    ]
   },
   {
     "title": "hdiutil",
     "description": "Create a disk image from a folder",
     "command": "hdiutil create -srcfolder {{path}} {{destination}}",
-    "keywords": ["create", "disk", "image", "folder", "dmg", "macos", "hdiutil", "mac"]
+    "keywords": [
+      "create",
+      "disk",
+      "image",
+      "folder",
+      "dmg",
+      "macos",
+      "hdiutil",
+      "mac"
+    ]
   },
   {
     "title": "hdiutil",
     "description": "Verify a disk image",
     "command": "hdiutil verify {{path}}",
-    "keywords": ["verify", "check", "disk", "image", "dmg", "macos", "hdiutil", "mac"]
+    "keywords": [
+      "verify",
+      "check",
+      "disk",
+      "image",
+      "dmg",
+      "macos",
+      "hdiutil",
+      "mac"
+    ]
   },
   {
     "title": "networksetup",
     "description": "Show the MAC address of an interface",
     "command": "networksetup -getmacaddress {{en0}}",
-    "keywords": ["show", "mac", "address", "interface", "network", "macos", "networksetup"]
+    "keywords": [
+      "show",
+      "mac",
+      "address",
+      "interface",
+      "network",
+      "macos",
+      "networksetup"
+    ]
   },
   {
     "title": "networksetup",
     "description": "Configure an interface to use DHCP",
     "command": "sudo networksetup -setdhcp \"{{Wi-Fi}}\"",
-    "keywords": ["configure", "interface", "dhcp", "automatic", "network", "macos", "networksetup", "mac"]
+    "keywords": [
+      "configure",
+      "interface",
+      "dhcp",
+      "automatic",
+      "network",
+      "macos",
+      "networksetup",
+      "mac"
+    ]
   },
   {
     "title": "networksetup",
     "description": "Configure an interface with a static IP address",
     "command": "sudo networksetup -setmanual \"{{Wi-Fi}}\" {{ip_address}} {{subnet_mask}} {{router}}",
-    "keywords": ["configure", "interface", "static", "ip", "address", "network", "macos", "networksetup", "mac"]
+    "keywords": [
+      "configure",
+      "interface",
+      "static",
+      "ip",
+      "address",
+      "network",
+      "macos",
+      "networksetup",
+      "mac"
+    ]
   },
   {
     "title": "networksetup",
     "description": "Check whether Wi-Fi is on",
     "command": "networksetup -getairportpower {{en0}}",
-    "keywords": ["check", "wifi", "power", "on", "off", "airport", "macos", "networksetup", "mac"]
+    "keywords": [
+      "check",
+      "wifi",
+      "power",
+      "on",
+      "off",
+      "airport",
+      "macos",
+      "networksetup",
+      "mac"
+    ]
   },
   {
     "title": "log",
     "description": "Erase the unified system log",
     "command": "sudo log erase --all",
-    "keywords": ["erase", "clear", "unified", "system", "log", "macos", "mac"]
+    "keywords": [
+      "erase",
+      "clear",
+      "unified",
+      "system",
+      "log",
+      "macos",
+      "mac"
+    ]
   },
   {
     "title": "osascript",
     "description": "Add an application to the login items",
     "command": "osascript -e 'tell application \"System Events\" to make login item at end with properties {path:\"{{path}}\", hidden:false}'",
-    "keywords": ["add", "application", "login", "items", "startup", "autostart", "macos", "osascript", "mac"]
+    "keywords": [
+      "add",
+      "application",
+      "login",
+      "items",
+      "startup",
+      "autostart",
+      "macos",
+      "osascript",
+      "mac"
+    ]
   },
   {
     "title": "osascript",
     "description": "Remove an application from the login items",
     "command": "osascript -e 'tell application \"System Events\" to delete login item \"{{name}}\"'",
-    "keywords": ["remove", "application", "login", "items", "startup", "autostart", "macos", "osascript", "mac"]
+    "keywords": [
+      "remove",
+      "application",
+      "login",
+      "items",
+      "startup",
+      "autostart",
+      "macos",
+      "osascript",
+      "mac"
+    ]
   },
   {
     "title": "osascript",
     "description": "Toggle dark mode",
     "command": "osascript -e 'tell application \"System Events\" to tell appearance preferences to set dark mode to not dark mode'",
-    "keywords": ["toggle", "dark", "mode", "appearance", "theme", "macos", "osascript", "mac"]
+    "keywords": [
+      "toggle",
+      "dark",
+      "mode",
+      "appearance",
+      "theme",
+      "macos",
+      "osascript",
+      "mac"
+    ]
   },
   {
     "title": "defaults",
     "description": "Show the full path in Finder window titles",
     "command": "defaults write com.apple.finder _FXShowPosixPathInTitle -bool true; killall Finder",
-    "keywords": ["show", "full", "path", "finder", "window", "titles", "macos", "defaults", "mac"]
+    "keywords": [
+      "show",
+      "full",
+      "path",
+      "finder",
+      "window",
+      "titles",
+      "macos",
+      "defaults",
+      "mac"
+    ]
   },
   {
     "title": "defaults",
     "description": "Show hard drives on the desktop",
     "command": "defaults write com.apple.finder ShowHardDrivesOnDesktop -bool true; killall Finder",
-    "keywords": ["show", "hard", "drives", "desktop", "finder", "macos", "defaults", "mac"]
+    "keywords": [
+      "show",
+      "hard",
+      "drives",
+      "desktop",
+      "finder",
+      "macos",
+      "defaults",
+      "mac"
+    ]
   },
   {
     "title": "defaults",
     "description": "Show external disks on the desktop",
     "command": "defaults write com.apple.finder ShowExternalHardDrivesOnDesktop -bool true; killall Finder",
-    "keywords": ["show", "external", "disks", "desktop", "finder", "macos", "defaults", "mac"]
+    "keywords": [
+      "show",
+      "external",
+      "disks",
+      "desktop",
+      "finder",
+      "macos",
+      "defaults",
+      "mac"
+    ]
   },
   {
     "title": "security",
     "description": "Decode a provisioning profile",
     "command": "security cms -D -i {{path}}",
-    "keywords": ["decode", "inspect", "provisioning", "profile", "mobileprovision", "macos", "security", "mac"]
+    "keywords": [
+      "decode",
+      "inspect",
+      "provisioning",
+      "profile",
+      "mobileprovision",
+      "macos",
+      "security",
+      "mac"
+    ]
   },
   {
     "title": "security",
     "description": "Verify a certificate file",
     "command": "security verify-cert -c {{path}}",
-    "keywords": ["verify", "certificate", "file", "tls", "security", "macos", "mac"]
+    "keywords": [
+      "verify",
+      "certificate",
+      "file",
+      "tls",
+      "security",
+      "macos",
+      "mac"
+    ]
   },
   {
     "title": "xcrun",
     "description": "List installed simulator runtimes",
     "command": "xcrun simctl list runtimes",
-    "keywords": ["list", "installed", "simulator", "runtimes", "ios", "macos", "xcrun", "simctl", "mac"]
+    "keywords": [
+      "list",
+      "installed",
+      "simulator",
+      "runtimes",
+      "ios",
+      "macos",
+      "xcrun",
+      "simctl",
+      "mac"
+    ]
   },
   {
     "title": "xcrun",
     "description": "Terminate an application in a booted simulator",
     "command": "xcrun simctl terminate booted {{bundle_id}}",
-    "keywords": ["terminate", "stop", "application", "booted", "simulator", "macos", "xcrun", "simctl", "mac"]
+    "keywords": [
+      "terminate",
+      "stop",
+      "application",
+      "booted",
+      "simulator",
+      "macos",
+      "xcrun",
+      "simctl",
+      "mac"
+    ]
   },
   {
     "title": "xcrun",
     "description": "Uninstall an application from a booted simulator",
     "command": "xcrun simctl uninstall booted {{bundle_id}}",
-    "keywords": ["uninstall", "remove", "application", "booted", "simulator", "macos", "xcrun", "simctl", "mac"]
+    "keywords": [
+      "uninstall",
+      "remove",
+      "application",
+      "booted",
+      "simulator",
+      "macos",
+      "xcrun",
+      "simctl",
+      "mac"
+    ]
   },
   {
     "title": "screencapture",
     "description": "Record the screen to a video file on macOS",
     "command": "screencapture -v {{destination}}",
-    "keywords": ["record", "screen", "desktop", "video", "capture", "screencast", "macos", "mac"]
+    "keywords": [
+      "record",
+      "screen",
+      "desktop",
+      "video",
+      "capture",
+      "screencast",
+      "macos",
+      "mac"
+    ]
   },
   {
     "title": "screencapture",
     "description": "Take a screenshot on macOS",
     "command": "screencapture {{destination}}",
-    "keywords": ["screenshot", "take", "screen", "capture", "image", "macos", "mac"]
+    "keywords": [
+      "screenshot",
+      "take",
+      "screen",
+      "capture",
+      "image",
+      "macos",
+      "mac"
+    ]
   },
   {
     "title": "pbcopy",
     "description": "Copy a file's contents to the clipboard on macOS",
     "command": "pbcopy < {{path}}",
-    "keywords": ["copy", "clipboard", "file", "contents", "macos", "mac"]
+    "keywords": [
+      "copy",
+      "clipboard",
+      "file",
+      "contents",
+      "macos",
+      "mac"
+    ]
   },
   {
     "title": "pbpaste",
     "description": "Paste the clipboard to a file on macOS",
     "command": "pbpaste > {{destination}}",
-    "keywords": ["paste", "clipboard", "save", "file", "macos", "mac"]
+    "keywords": [
+      "paste",
+      "clipboard",
+      "save",
+      "file",
+      "macos",
+      "mac"
+    ]
   },
   {
     "title": "md5",
     "description": "Calculate the MD5 checksum of a file on macOS",
     "command": "md5 {{path}}",
-    "keywords": ["md5", "checksum", "hash", "signature", "file", "macos", "mac"]
+    "keywords": [
+      "md5",
+      "checksum",
+      "hash",
+      "signature",
+      "file",
+      "macos",
+      "mac"
+    ]
   },
   {
     "title": "pbcopy",
     "description": "Copy command output to the clipboard on macOS",
     "command": "{{command}} | pbcopy",
-    "keywords": ["copy", "command", "output", "clipboard", "stdout", "macos", "mac"]
+    "keywords": [
+      "copy",
+      "command",
+      "output",
+      "clipboard",
+      "stdout",
+      "macos",
+      "mac"
+    ]
   },
   {
     "title": "postgres",
     "description": "Start Postgres.app from the command line on macOS",
     "command": "/Applications/Postgres.app/Contents/MacOS/Postgres",
-    "keywords": ["start", "postgres", "app", "command", "line", "server", "database", "macos", "mac"]
+    "keywords": [
+      "start",
+      "postgres",
+      "app",
+      "command",
+      "line",
+      "server",
+      "database",
+      "macos",
+      "mac"
+    ]
   },
   {
     "title": "git",
     "description": "Cache GitHub HTTPS credentials with the macOS keychain",
     "command": "git config --global credential.helper osxkeychain",
-    "keywords": ["cache", "github", "https", "credentials", "password", "username", "keychain", "osxkeychain", "macos", "git"]
+    "keywords": [
+      "cache",
+      "github",
+      "https",
+      "credentials",
+      "password",
+      "username",
+      "keychain",
+      "osxkeychain",
+      "macos",
+      "git"
+    ]
   },
   {
     "title": "brew",
     "description": "Show installed versions of a Homebrew formula",
     "command": "brew info {{formula}}",
-    "keywords": ["show", "installed", "versions", "homebrew", "formula", "brew", "package"]
+    "keywords": [
+      "show",
+      "installed",
+      "versions",
+      "homebrew",
+      "formula",
+      "brew",
+      "package"
+    ]
   },
   {
     "title": "screencapture",
     "description": "Take an interactive screenshot and save it to the Desktop with a timestamp",
     "command": "screencapture -ixoa -t jpg \"$HOME/Desktop/$(date +%Y-%m-%d_%H-%M-%S).jpg\"",
-    "keywords": ["take", "interactive", "screenshot", "save", "desktop", "timestamp", "date", "macos", "screencapture", "mac"]
+    "keywords": [
+      "take",
+      "interactive",
+      "screenshot",
+      "save",
+      "desktop",
+      "timestamp",
+      "date",
+      "macos",
+      "screencapture",
+      "mac"
+    ]
   },
   {
     "title": "ipconfig",
     "description": "Copy the local IP address of the Wi-Fi interface to the clipboard",
     "command": "ipconfig getifaddr en0 | pbcopy",
-    "keywords": ["copy", "local", "ip", "address", "wifi", "interface", "clipboard", "macos", "ipconfig", "mac"]
+    "keywords": [
+      "copy",
+      "local",
+      "ip",
+      "address",
+      "wifi",
+      "interface",
+      "clipboard",
+      "macos",
+      "ipconfig",
+      "mac"
+    ]
   },
   {
     "title": "defaults",
     "description": "Show the macOS version",
     "command": "defaults read loginwindow SystemVersionStampAsString",
-    "keywords": ["show", "macos", "version", "system", "release", "defaults", "mac"]
+    "keywords": [
+      "show",
+      "macos",
+      "version",
+      "system",
+      "release",
+      "defaults",
+      "mac"
+    ]
   },
   {
     "title": "defaults",
     "description": "Reset Launchpad to its default layout",
     "command": "defaults write com.apple.dock ResetLaunchPad -bool true; killall Dock",
-    "keywords": ["reset", "launchpad", "default", "layout", "dock", "macos", "defaults", "mac"]
+    "keywords": [
+      "reset",
+      "launchpad",
+      "default",
+      "layout",
+      "dock",
+      "macos",
+      "defaults",
+      "mac"
+    ]
   },
   {
     "title": "osascript",
     "description": "List the URLs of all open Safari tabs",
     "command": "osascript -e 'tell application \"Safari\" to get URL of tabs of windows'",
-    "keywords": ["list", "urls", "open", "safari", "tabs", "windows", "macos", "osascript", "mac"]
+    "keywords": [
+      "list",
+      "urls",
+      "open",
+      "safari",
+      "tabs",
+      "windows",
+      "macos",
+      "osascript",
+      "mac"
+    ]
   },
   {
     "title": "osascript",
     "description": "Show the source of the current Safari page",
     "command": "osascript -e 'tell application \"Safari\" to get source of front document'",
-    "keywords": ["show", "source", "html", "current", "safari", "page", "document", "macos", "osascript", "mac"]
+    "keywords": [
+      "show",
+      "source",
+      "html",
+      "current",
+      "safari",
+      "page",
+      "document",
+      "macos",
+      "osascript",
+      "mac"
+    ]
   },
   {
     "title": "osascript",
     "description": "Type text into the frontmost application",
     "command": "osascript -e 'tell application \"System Events\" to keystroke \"{{text}}\"'",
-    "keywords": ["type", "text", "frontmost", "application", "keyboard", "keystroke", "macos", "osascript", "mac"]
+    "keywords": [
+      "type",
+      "text",
+      "frontmost",
+      "application",
+      "keyboard",
+      "keystroke",
+      "macos",
+      "osascript",
+      "mac"
+    ]
   },
   {
     "title": "osascript",
     "description": "Press Return in the frontmost application",
     "command": "osascript -e 'tell application \"System Events\" to key code 36'",
-    "keywords": ["press", "return", "enter", "key", "frontmost", "application", "keyboard", "macos", "osascript", "mac"]
+    "keywords": [
+      "press",
+      "return",
+      "enter",
+      "key",
+      "frontmost",
+      "application",
+      "keyboard",
+      "macos",
+      "osascript",
+      "mac"
+    ]
   },
   {
     "title": "osascript",
     "description": "Select all text in the frontmost application",
     "command": "osascript -e 'tell application \"System Events\" to keystroke \"a\" using command down'",
-    "keywords": ["select", "all", "text", "command", "a", "frontmost", "application", "keyboard", "macos", "osascript", "mac"]
+    "keywords": [
+      "select",
+      "all",
+      "text",
+      "command",
+      "a",
+      "frontmost",
+      "application",
+      "keyboard",
+      "macos",
+      "osascript",
+      "mac"
+    ]
   },
   {
     "title": "osascript",
     "description": "Run a shell command with administrator privileges",
     "command": "osascript -e 'do shell script \"{{command}}\" with administrator privileges'",
-    "keywords": ["run", "shell", "command", "administrator", "privileges", "root", "sudo", "macos", "osascript", "mac"]
+    "keywords": [
+      "run",
+      "shell",
+      "command",
+      "administrator",
+      "privileges",
+      "root",
+      "sudo",
+      "macos",
+      "osascript",
+      "mac"
+    ]
   },
   {
     "title": "osascript",
     "description": "Show the filesystem path of a macOS application bundle",
     "command": "osascript -e 'POSIX path of (path to application \"{{app}}\")'",
-    "keywords": ["show", "path", "application", "bundle", "app path", "bundle path", "application location", "where installed", "macos", "osascript", "mac"]
+    "keywords": [
+      "show",
+      "path",
+      "application",
+      "bundle",
+      "app path",
+      "bundle path",
+      "application location",
+      "where installed",
+      "macos",
+      "osascript",
+      "mac"
+    ]
   },
   {
     "title": "osascript",
     "description": "Open Alfred with a search query",
     "command": "osascript -e 'tell application \"Alfred 4\" to search \"{{query}}\"'",
-    "keywords": ["open", "search", "query", "alfred", "launcher", "macos", "osascript", "mac"]
+    "keywords": [
+      "open",
+      "search",
+      "query",
+      "alfred",
+      "launcher",
+      "macos",
+      "osascript",
+      "mac"
+    ]
   },
   {
     "title": "osascript",
     "description": "Get the URL of the active Google Chrome tab",
     "command": "osascript -l JavaScript -e 'Application(\"Google Chrome\").windows[0].activeTab.url()'",
-    "keywords": ["get", "url", "active", "google chrome", "chrome", "tab", "macos", "osascript", "jxa", "mac"]
+    "keywords": [
+      "get",
+      "url",
+      "active",
+      "google chrome",
+      "chrome",
+      "tab",
+      "macos",
+      "osascript",
+      "jxa",
+      "mac"
+    ]
   },
   {
     "title": "osascript",
     "description": "Run JavaScript in the active Google Chrome tab",
     "command": "osascript -l JavaScript -e 'Application(\"Google Chrome\").windows[0].activeTab.execute({javascript: \"{{javascript}}\"})'",
-    "keywords": ["run", "javascript", "active", "google chrome", "chrome", "tab", "execute", "macos", "osascript", "jxa", "mac"]
+    "keywords": [
+      "run",
+      "javascript",
+      "active",
+      "google chrome",
+      "chrome",
+      "tab",
+      "execute",
+      "macos",
+      "osascript",
+      "jxa",
+      "mac"
+    ]
   },
   {
     "title": "osascript",
     "description": "Minimize all Safari windows except the frontmost one",
     "command": "osascript -l JavaScript -e 'safari=Application(\"Safari\");for(i=1;i<safari.windows.length;i++){safari.windows[i].miniaturized=true}'",
-    "keywords": ["minimize", "all", "safari", "windows", "except", "frontmost", "macos", "osascript", "jxa", "mac"]
+    "keywords": [
+      "minimize",
+      "all",
+      "safari",
+      "windows",
+      "except",
+      "frontmost",
+      "macos",
+      "osascript",
+      "jxa",
+      "mac"
+    ]
+  },
+  {
+    "title": "sed",
+    "description": "Edit files in place using the macOS and BSD sed syntax.",
+    "command": "sed -i '' 's/foo/bar/g' file.txt",
+    "keywords": [
+      "edit",
+      "files",
+      "place",
+      "macos",
+      "bsd",
+      "sed",
+      "syntax",
+      "-i"
+    ]
   }
 ]
