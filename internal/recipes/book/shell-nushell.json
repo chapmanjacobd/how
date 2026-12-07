@@ -733,7 +733,7 @@
   },
   {
     "title": "path parse",
-    "description": "Group files by extension in nushell",
+    "description": "Group files by their path extension",
     "command": "ls | get name | path parse | group-by extension --to-table",
     "keywords": ["group", "files", "extension", "type", "count"]
   },

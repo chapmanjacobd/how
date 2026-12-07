@@ -1522,5 +1522,409 @@
       "read",
       "write"
     ]
+  },
+  {
+    "title": "TMOUT",
+    "description": "Log out an interactive bash shell after 10 seconds of inactivity",
+    "command": "TMOUT=10",
+    "keywords": [
+      "logout",
+      "inactivity",
+      "timeout",
+      "idle",
+      "shell",
+      "bash",
+      "tmout",
+      "session"
+    ]
+  },
+  {
+    "title": "read",
+    "description": "Wait for a single keypress without echoing it or requiring Enter",
+    "command": "read -rsp $'Press any key to continue...\\n' -n1 key",
+    "keywords": [
+      "wait",
+      "keypress",
+      "single",
+      "key",
+      "prompt",
+      "silent",
+      "read",
+      "pause",
+      "no-echo"
+    ]
+  },
+  {
+    "title": "history",
+    "description": "Reread the bash history file after editing it",
+    "command": "history -r",
+    "keywords": [
+      "reread",
+      "reload",
+      "history",
+      "file",
+      "edited",
+      "bash"
+    ]
+  },
+  {
+    "title": "shell",
+    "description": "Truncate a file to zero length, creating it if needed",
+    "command": "> {{path}}",
+    "keywords": [
+      "truncate",
+      "empty",
+      "clear",
+      "file",
+      "zero",
+      "length",
+      "create",
+      "redirect"
+    ]
+  },
+  {
+    "title": "complete",
+    "description": "Register a fixed list of words for tab completion of a command",
+    "command": "complete -W \"{{word1 word2 ...}}\" {{command}}",
+    "keywords": [
+      "register",
+      "completion",
+      "tab",
+      "words",
+      "list",
+      "complete",
+      "command",
+      "bash"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Extract the first character of a variable using only parameter expansion",
+    "command": "echo ${var%%\"${var#?}\"}",
+    "keywords": [
+      "extract",
+      "first",
+      "character",
+      "variable",
+      "parameter",
+      "expansion",
+      "bash"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Remove a leading zero from each element of an array or positional parameter list",
+    "command": "echo ${var[@]#0}",
+    "keywords": [
+      "remove",
+      "leading",
+      "zero",
+      "array",
+      "element",
+      "positional",
+      "parameter",
+      "bash"
+    ]
+  },
+  {
+    "title": "grep",
+    "description": "Turn a space-separated list of words into a basic-regex alternation for grep",
+    "command": "grep \"${patterns// /\\\\|}\" {{path}}",
+    "keywords": [
+      "space",
+      "separated",
+      "list",
+      "words",
+      "alternation",
+      "pattern",
+      "regex",
+      "grep",
+      "bash"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Read a file into a variable without starting an external command",
+    "command": "foo=$(<{{path}})",
+    "keywords": [
+      "read",
+      "file",
+      "variable",
+      "command",
+      "substitution",
+      "redirect",
+      "bash"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Increment a numeric variable in place",
+    "command": "((var++))",
+    "keywords": [
+      "increment",
+      "numeric",
+      "variable",
+      "arithmetic",
+      "counter",
+      "bash"
+    ]
+  },
+  {
+    "title": "printf",
+    "description": "Repeat a line of text five times with printf and brace expansion",
+    "command": "printf '{{text}}\\n%.0s' {1..5}",
+    "keywords": [
+      "repeat",
+      "line",
+      "text",
+      "printf",
+      "brace",
+      "expansion",
+      "five",
+      "times"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Generate the Cartesian product of two brace expansions",
+    "command": "echo {1,2}{1,2}",
+    "keywords": [
+      "cartesian",
+      "product",
+      "brace",
+      "expansion",
+      "combinations",
+      "pairs",
+      "bash"
+    ]
+  },
+  {
+    "title": "grep",
+    "description": "Match a literal tab with ANSI-C quoting",
+    "command": "grep $'\\t' {{path}}",
+    "keywords": [
+      "match",
+      "literal",
+      "tab",
+      "ansi-c",
+      "quoting",
+      "grep"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Use an arithmetic expression as an if condition",
+    "command": "if (( x >= 5 )); then {{command}}; fi",
+    "keywords": [
+      "arithmetic",
+      "expression",
+      "condition",
+      "if",
+      "numeric",
+      "comparison",
+      "bash"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Compare a numeric string with [[ and -gt",
+    "command": "if [[ $age -gt 21 ]]; then {{command}}; fi",
+    "keywords": [
+      "compare",
+      "numeric",
+      "string",
+      "greater",
+      "than",
+      "condition",
+      "bash",
+      "double-bracket"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Create one directory for every line in a file",
+    "command": "for dir in $(<{{path}}); do mkdir -p \"$dir\"; done",
+    "keywords": [
+      "create",
+      "one",
+      "directory",
+      "every",
+      "line",
+      "file",
+      "loop",
+      "mkdir",
+      "bash"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Print a file line by line and pause for a key between lines",
+    "command": "for line in $(cat {{path}}); do echo \"$line\"; read -n1; done",
+    "keywords": [
+      "print",
+      "file",
+      "line",
+      "by",
+      "pause",
+      "key",
+      "between",
+      "loop",
+      "bash"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Read three columns from process substitution and subtract two of them",
+    "command": "while read a b c; do echo $(($c-$b)); done < <({{command}})",
+    "keywords": [
+      "read",
+      "three",
+      "columns",
+      "process",
+      "substitution",
+      "subtract",
+      "arithmetic",
+      "loop",
+      "bash"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Wait for a program to exit, then run another command",
+    "command": "while [[ $(pidof {{program}}) ]]; do sleep 10; done && {{command}}",
+    "keywords": [
+      "wait",
+      "program",
+      "exit",
+      "then",
+      "run",
+      "another",
+      "command",
+      "loop",
+      "pidof",
+      "bash"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Sleep for a random duration between one and five seconds",
+    "command": "sleep $[ ( $RANDOM % 5 ) + 1 ]",
+    "keywords": [
+      "sleep",
+      "random",
+      "duration",
+      "between",
+      "one",
+      "five",
+      "seconds",
+      "bash"
+    ]
+  },
+  {
+    "title": "shell",
+    "description": "Exit unless the script is running as root",
+    "command": "if [ \"$EUID\" -ne 0 ]; then echo \"Please run this as root\"; exit 1; fi",
+    "keywords": [
+      "exit",
+      "unless",
+      "script",
+      "running",
+      "root",
+      "euid",
+      "privilege",
+      "check"
+    ]
+  },
+  {
+    "title": "compgen",
+    "description": "Show every group name known to the shell",
+    "command": "compgen -g",
+    "keywords": [
+      "show",
+      "every",
+      "group",
+      "names",
+      "known",
+      "shell",
+      "compgen",
+      "groups"
+    ]
+  },
+  {
+    "title": "echo",
+    "description": "Print text without a trailing newline",
+    "command": "echo -e '{{text}}\\c'",
+    "keywords": [
+      "print",
+      "text",
+      "without",
+      "trailing",
+      "newline",
+      "echo",
+      "no-newline"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Convert a decimal number to eight-bit binary with a brace-expansion lookup table",
+    "command": "D2B=({0..1}{0..1}{0..1}{0..1}{0..1}{0..1}{0..1}{0..1}); echo ${D2B[{{number}}]}",
+    "keywords": [
+      "convert",
+      "decimal",
+      "number",
+      "eight-bit",
+      "binary",
+      "brace",
+      "expansion",
+      "lookup",
+      "table",
+      "bash"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Start a command in the background with stdout and stderr in one file",
+    "command": "{{command}} &> {{log}} &",
+    "keywords": [
+      "start",
+      "command",
+      "background",
+      "stdout",
+      "stderr",
+      "one",
+      "file",
+      "redirect",
+      "bash"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Use Bash's shorthand for piping stdout and stderr to tee",
+    "command": "{{command}} |& tee {{log}}",
+    "keywords": [
+      "pipe",
+      "stdout",
+      "stderr",
+      "shorthand",
+      "tee",
+      "log",
+      "redirect",
+      "bash"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Start two commands sequentially in a background subshell",
+    "command": "(sleep 2; sleep 3) &",
+    "keywords": [
+      "start",
+      "two",
+      "commands",
+      "sequentially",
+      "background",
+      "subshell",
+      "group",
+      "bash"
+    ]
   }
 ]

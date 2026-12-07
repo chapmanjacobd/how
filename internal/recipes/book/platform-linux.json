@@ -2953,5 +2953,655 @@
       "days",
       "gnu"
     ]
+  },
+  {
+    "title": "grep",
+    "description": "Extract text between two markers with PCRE lookbehind and lookahead",
+    "command": "grep -oP '(?<={{start}}).*(?={{end}})' {{path}}",
+    "keywords": [
+      "extract",
+      "between",
+      "markers",
+      "pcre",
+      "lookbehind",
+      "lookahead",
+      "grep"
+    ]
+  },
+  {
+    "title": "grep",
+    "description": "Extract the contents of parentheses with the PCRE reset operator",
+    "command": "grep -oP '\\(\\K[^)]+' {{path}}",
+    "keywords": [
+      "extract",
+      "contents",
+      "parentheses",
+      "pcre",
+      "reset",
+      "operator",
+      "grep",
+      "match"
+    ]
+  },
+  {
+    "title": "grep",
+    "description": "Skip devices while searching a directory",
+    "command": "grep -d skip {{pattern}} {{path}}",
+    "keywords": [
+      "skip",
+      "devices",
+      "directory",
+      "search",
+      "grep",
+      "device"
+    ]
+  },
+  {
+    "title": "sed",
+    "description": "Delete matching lines case-insensitively in place",
+    "command": "sed -i '/{{pattern}}/Id' {{path}}",
+    "keywords": [
+      "delete",
+      "matching",
+      "lines",
+      "case-insensitive",
+      "in-place",
+      "sed",
+      "ignore-case"
+    ]
+  },
+  {
+    "title": "sed",
+    "description": "Insert text before specific line numbers",
+    "command": "sed -e '1i{{text}}' -e '3i{{text}}' {{path}}",
+    "keywords": [
+      "insert",
+      "text",
+      "before",
+      "specific",
+      "line",
+      "numbers",
+      "sed"
+    ]
+  },
+  {
+    "title": "sed",
+    "description": "Insert a newline every four characters",
+    "command": "sed 's/.\\{4\\}/&\\n/g' {{path}}",
+    "keywords": [
+      "insert",
+      "newline",
+      "every",
+      "four",
+      "characters",
+      "sed",
+      "wrap"
+    ]
+  },
+  {
+    "title": "sed",
+    "description": "Append a comma to the last line of each file while concatenating them",
+    "command": "sed -s '$a,' {{path}}/*.json > {{destination}}",
+    "keywords": [
+      "append",
+      "comma",
+      "last",
+      "line",
+      "each",
+      "file",
+      "concatenate",
+      "sed"
+    ]
+  },
+  {
+    "title": "sed",
+    "description": "Print every third line, beginning with line 3",
+    "command": "sed -n '0~3p' {{path}}",
+    "keywords": [
+      "print",
+      "every",
+      "third",
+      "line",
+      "beginning",
+      "step",
+      "sed"
+    ]
+  },
+  {
+    "title": "sed",
+    "description": "Insert a character after the third character of each line",
+    "command": "sed -r -e 's/^.{3}/&#/' {{path}}",
+    "keywords": [
+      "insert",
+      "hash",
+      "character",
+      "after",
+      "third",
+      "each",
+      "line",
+      "sed",
+      "extended-regex"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Sort the fields within each line using gawk's asort",
+    "command": "awk '{split($0,a,\"\\t\"); asort(a); for (i=1;i<=length(a);i++) printf \"%s\\t\", a[i]; print \"\"}' {{path}}",
+    "keywords": [
+      "sort",
+      "fields",
+      "within",
+      "line",
+      "gawk",
+      "asort",
+      "awk",
+      "tab"
+    ]
+  },
+  {
+    "title": "xargs",
+    "description": "Split input on tabs instead of whitespace",
+    "command": "xargs -d '\\t' {{command}}",
+    "keywords": [
+      "split",
+      "input",
+      "tabs",
+      "instead",
+      "whitespace",
+      "delimiter",
+      "xargs"
+    ]
+  },
+  {
+    "title": "xargs",
+    "description": "Show the command-line length limits that apply to xargs",
+    "command": "xargs --show-limits",
+    "keywords": [
+      "show",
+      "command-line",
+      "length",
+      "limits",
+      "apply",
+      "xargs"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Print only the base names of matching files",
+    "command": "find {{path}} -name '{{pattern}}' -printf '%f\\n'",
+    "keywords": [
+      "print",
+      "only",
+      "base",
+      "names",
+      "matching",
+      "files",
+      "find",
+      "basename"
+    ]
+  },
+  {
+    "title": "date",
+    "description": "Print the time with nanosecond precision",
+    "command": "date +\"%T.%N\"",
+    "keywords": [
+      "print",
+      "time",
+      "nanosecond",
+      "precision",
+      "clock",
+      "date"
+    ]
+  },
+  {
+    "title": "shell",
+    "description": "Download a file only when it is missing or empty",
+    "command": "if [ ! -s {{path}} ]; then wget {{url}}; fi",
+    "keywords": [
+      "download",
+      "file",
+      "only",
+      "missing",
+      "empty",
+      "wget",
+      "condition"
+    ]
+  },
+  {
+    "title": "ifconfig",
+    "description": "Set the maximum transmission unit on an interface",
+    "command": "ifconfig {{interface}} mtu 9000",
+    "keywords": [
+      "set",
+      "maximum",
+      "transmission",
+      "unit",
+      "interface",
+      "mtu",
+      "ifconfig",
+      "network"
+    ]
+  },
+  {
+    "title": "nmcli",
+    "description": "Reload NetworkManager connection profiles from disk",
+    "command": "nmcli connection reload",
+    "keywords": [
+      "reload",
+      "networkmanager",
+      "connection",
+      "profiles",
+      "disk",
+      "nmcli",
+      "network"
+    ]
+  },
+  {
+    "title": "free",
+    "description": "Print ten memory snapshots at one-second intervals",
+    "command": "free -c 10 -mhs 1",
+    "keywords": [
+      "print",
+      "ten",
+      "memory",
+      "snapshots",
+      "one-second",
+      "intervals",
+      "free",
+      "ram"
+    ]
+  },
+  {
+    "title": "ps",
+    "description": "Show the processes using the most memory with custom columns",
+    "command": "ps -eo pid,ppid,cmd,%mem,%cpu --sort=-%mem | head",
+    "keywords": [
+      "show",
+      "processes",
+      "most",
+      "memory",
+      "custom",
+      "columns",
+      "ps",
+      "sort"
+    ]
+  },
+  {
+    "title": "ps",
+    "description": "Display the process list as a tree",
+    "command": "ps aux --forest",
+    "keywords": [
+      "display",
+      "process",
+      "list",
+      "tree",
+      "forest",
+      "ps",
+      "hierarchy"
+    ]
+  },
+  {
+    "title": "du",
+    "description": "Show the ten largest items under a directory in kilobytes",
+    "command": "du -sk /var/log/* | sort -rn | head -10",
+    "keywords": [
+      "show",
+      "ten",
+      "largest",
+      "items",
+      "directory",
+      "kilobytes",
+      "du",
+      "sort"
+    ]
+  },
+  {
+    "title": "pgrep",
+    "description": "Test whether a process is running without printing its PID",
+    "command": "pgrep -q {{process}} && echo 1 || echo 0",
+    "keywords": [
+      "test",
+      "process",
+      "running",
+      "without",
+      "printing",
+      "pid",
+      "pgrep",
+      "quiet"
+    ]
+  },
+  {
+    "title": "setquota",
+    "description": "Set a user's soft and hard block quotas on a filesystem",
+    "command": "setquota {{user}} {{soft}} {{hard}} 0 0 {{mount}}",
+    "keywords": [
+      "set",
+      "user",
+      "soft",
+      "hard",
+      "block",
+      "quotas",
+      "filesystem",
+      "setquota"
+    ]
+  },
+  {
+    "title": "wall",
+    "description": "Broadcast a message without the banner header",
+    "command": "wall -n \"{{message}}\"",
+    "keywords": [
+      "broadcast",
+      "message",
+      "without",
+      "banner",
+      "header",
+      "wall",
+      "users"
+    ]
+  },
+  {
+    "title": "pkill",
+    "description": "Kill all processes belonging to a user by real UID",
+    "command": "pkill -U {{user}}",
+    "keywords": [
+      "kill",
+      "all",
+      "processes",
+      "belonging",
+      "user",
+      "real",
+      "uid",
+      "pkill"
+    ]
+  },
+  {
+    "title": "uname",
+    "description": "Print the hardware platform name",
+    "command": "uname -i",
+    "keywords": [
+      "print",
+      "hardware",
+      "platform",
+      "name",
+      "uname",
+      "architecture"
+    ]
+  },
+  {
+    "title": "who",
+    "description": "Print the current SysV runlevel",
+    "command": "who -r",
+    "keywords": [
+      "print",
+      "current",
+      "sysv",
+      "runlevel",
+      "who",
+      "boot"
+    ]
+  },
+  {
+    "title": "journalctl",
+    "description": "Read a saved journal file from a specific date onward",
+    "command": "journalctl --file {{path}} --since \"{{date}}\"",
+    "keywords": [
+      "read",
+      "saved",
+      "journal",
+      "file",
+      "specific",
+      "date",
+      "onward",
+      "journalctl"
+    ]
+  },
+  {
+    "title": "systemctl",
+    "description": "List the systemd unit files that are enabled",
+    "command": "systemctl list-unit-files | grep enabled",
+    "keywords": [
+      "list",
+      "systemd",
+      "unit",
+      "files",
+      "enabled",
+      "systemctl",
+      "services"
+    ]
+  },
+  {
+    "title": "lsblk",
+    "description": "List disks with kernel name, model, vendor, size, and rotational flag",
+    "command": "lsblk -io KNAME,TYPE,MODEL,VENDOR,SIZE,ROTA",
+    "keywords": [
+      "list",
+      "disks",
+      "kernel",
+      "name",
+      "model",
+      "vendor",
+      "size",
+      "rotational",
+      "flag",
+      "lsblk"
+    ]
+  },
+  {
+    "title": "lspci",
+    "description": "List PCI network controllers with colored matches",
+    "command": "lspci | grep -Ei --color 'network|ethernet'",
+    "keywords": [
+      "list",
+      "pci",
+      "network",
+      "controllers",
+      "colored",
+      "matches",
+      "lspci",
+      "ethernet"
+    ]
+  },
+  {
+    "title": "diff",
+    "description": "Compare files while ignoring carriage returns at line ends",
+    "command": "diff {{file1}} {{file2}} --strip-trailing-cr",
+    "keywords": [
+      "compare",
+      "files",
+      "ignoring",
+      "carriage",
+      "returns",
+      "line",
+      "ends",
+      "diff",
+      "crlf"
+    ]
+  },
+  {
+    "title": "split",
+    "description": "Split a file into 1000-line chunks with numeric suffixes",
+    "command": "split -d -l 1000 {{path}}",
+    "keywords": [
+      "split",
+      "file",
+      "1000-line",
+      "chunks",
+      "numeric",
+      "suffixes"
+    ]
+  },
+  {
+    "title": "split",
+    "description": "Split a file into 10-byte chunks with ten-character suffixes",
+    "command": "split -b 10 -a 10 {{path}}",
+    "keywords": [
+      "split",
+      "file",
+      "10-byte",
+      "chunks",
+      "ten-character",
+      "suffixes",
+      "bytes"
+    ]
+  },
+  {
+    "title": "ipmitool",
+    "description": "Query the power state of a server over IPMI",
+    "command": "ipmitool -U {{user}} -P {{password}} -I lanplus -H {{host}} power status",
+    "keywords": [
+      "query",
+      "power",
+      "state",
+      "server",
+      "over",
+      "ipmi",
+      "ipmitool",
+      "status"
+    ]
+  },
+  {
+    "title": "ipmitool",
+    "description": "Power on a server over IPMI",
+    "command": "ipmitool -U {{user}} -P {{password}} -I lanplus -H {{host}} power on",
+    "keywords": [
+      "power",
+      "on",
+      "server",
+      "over",
+      "ipmi",
+      "ipmitool",
+      "boot"
+    ]
+  },
+  {
+    "title": "ipmitool",
+    "description": "Turn on the chassis identify light for 255 seconds",
+    "command": "ipmitool chassis identify 255",
+    "keywords": [
+      "turn",
+      "on",
+      "chassis",
+      "identify",
+      "light",
+      "255",
+      "seconds",
+      "ipmitool"
+    ]
+  },
+  {
+    "title": "ipmitool",
+    "description": "List temperature sensors from an IPMI device",
+    "command": "ipmitool sensors | grep -i Temp",
+    "keywords": [
+      "list",
+      "temperature",
+      "sensors",
+      "ipmi",
+      "device",
+      "ipmitool"
+    ]
+  },
+  {
+    "title": "ipmitool",
+    "description": "Perform a cold reset of the baseboard management controller",
+    "command": "ipmitool bmc reset cold",
+    "keywords": [
+      "perform",
+      "cold",
+      "reset",
+      "baseboard",
+      "management",
+      "controller",
+      "bmc",
+      "ipmitool"
+    ]
+  },
+  {
+    "title": "ipmitool",
+    "description": "Print the BMC LAN configuration for channel 1",
+    "command": "ipmitool lan print 1",
+    "keywords": [
+      "print",
+      "bmc",
+      "lan",
+      "configuration",
+      "channel",
+      "1",
+      "ipmitool",
+      "network"
+    ]
+  },
+  {
+    "title": "ipmitool",
+    "description": "Set the BMC LAN IP address on channel 1 over the LAN interface",
+    "command": "ipmitool -I lanplus -H {{host}} -U {{user}} -P {{password}} lan set 1 ipaddr {{ip}}",
+    "keywords": [
+      "set",
+      "bmc",
+      "lan",
+      "ip",
+      "address",
+      "channel",
+      "1",
+      "interface",
+      "ipmitool"
+    ]
+  },
+  {
+    "title": "lsscsi",
+    "description": "Count Seagate SCSI or SATA disks",
+    "command": "lsscsi | grep SEAGATE | wc -l",
+    "keywords": [
+      "count",
+      "seagate",
+      "scsi",
+      "sata",
+      "disks",
+      "lsscsi",
+      "drives"
+    ]
+  },
+  {
+    "title": "sar",
+    "description": "Read the latest entries from a saved sar data file",
+    "command": "sar -f {{path}} | tail",
+    "keywords": [
+      "read",
+      "latest",
+      "entries",
+      "saved",
+      "sar",
+      "data",
+      "file",
+      "sysstat"
+    ]
+  },
+  {
+    "title": "mail",
+    "description": "Send mail with an attachment and subject",
+    "command": "mail -a {{attachment}} -s \"{{subject}}\" {{address}}",
+    "keywords": [
+      "send",
+      "mail",
+      "attachment",
+      "subject",
+      "address",
+      "s-nail",
+      "email"
+    ]
+  },
+  {
+    "title": "xls2csv",
+    "description": "Convert an Excel workbook to CSV text",
+    "command": "xls2csv {{path}}",
+    "keywords": [
+      "convert",
+      "excel",
+      "workbook",
+      "csv",
+      "text",
+      "xls2csv",
+      "spreadsheet"
+    ]
   }
 ]

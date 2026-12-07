@@ -274,5 +274,41 @@
     "description": "Show shell history without line numbers",
     "command": "fc -l -n 1",
     "keywords": ["history", "show", "without", "line", "numbers", "fc"]
+  },
+  {
+    "title": "shell",
+    "description": "Run a command only if changing into a directory succeeds",
+    "command": "if cd {{dir}}; then {{command}}; fi",
+    "keywords": ["run", "command", "only", "changing", "into", "directory", "succeeds", "condition"]
+  },
+  {
+    "title": "test",
+    "description": "Test whether a variable is empty",
+    "command": "[ -z \"$var\" ] && echo \"{{empty message}}\"",
+    "keywords": ["test", "variable", "empty", "zero-length", "condition", "shell"]
+  },
+  {
+    "title": "test",
+    "description": "Test whether a variable is non-empty and echo a fallback",
+    "command": "test -n \"$var\" && echo \"$var\" || echo \"{{unset message}}\"",
+    "keywords": ["test", "variable", "non-empty", "fallback", "unset", "condition", "shell"]
+  },
+  {
+    "title": "test",
+    "description": "Test whether a path exists, including a broken symlink",
+    "command": "[ -e {{path}} ] || [ -L {{path}} ]",
+    "keywords": ["test", "path", "exists", "broken", "symlink", "link", "condition"]
+  },
+  {
+    "title": "shell",
+    "description": "Expand uniq -c counts back into repeated lines",
+    "command": "while read a b; do yes \"$b\" | head -n \"$a\"; done < {{path}}",
+    "keywords": ["expand", "uniq", "counts", "back", "repeated", "lines", "yes", "loop"]
+  },
+  {
+    "title": "cd",
+    "description": "Create a directory only when changing into it fails",
+    "command": "cd {{dir}} || mkdir -p {{dir}}",
+    "keywords": ["create", "directory", "only", "when", "changing", "into", "fails", "cd", "mkdir", "missing"]
   }
 ]

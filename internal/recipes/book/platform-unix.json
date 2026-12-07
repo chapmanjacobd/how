@@ -6296,5 +6296,820 @@
       "sequences",
       "intact"
     ]
+  },
+  {
+    "title": "seq",
+    "description": "Sum the numbers from 1 to 10 with paste and bc",
+    "command": "seq 10 | paste -sd+ | bc",
+    "keywords": [
+      "sum",
+      "numbers",
+      "seq",
+      "paste",
+      "bc",
+      "arithmetic",
+      "total",
+      "add"
+    ]
+  },
+  {
+    "title": "bc",
+    "description": "Raise a number to a power with bc",
+    "command": "echo \"{{base}}^{{exponent}}\" | bc",
+    "keywords": [
+      "raise",
+      "number",
+      "power",
+      "exponent",
+      "bc",
+      "arithmetic",
+      "math"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Sum the difference between two tab-separated columns",
+    "command": "awk -F '\\t' 'BEGIN {SUM=0}{SUM+=$3-$2}END{print SUM}' {{path}}",
+    "keywords": [
+      "sum",
+      "difference",
+      "tab",
+      "separated",
+      "columns",
+      "awk",
+      "arithmetic"
+    ]
+  },
+  {
+    "title": "grep",
+    "description": "Count empty lines in a file",
+    "command": "grep -c '^$' {{path}}",
+    "keywords": [
+      "count",
+      "empty",
+      "blank",
+      "lines",
+      "grep"
+    ]
+  },
+  {
+    "title": "grep",
+    "description": "Count the lines that match a pattern",
+    "command": "grep -c {{pattern}} {{path}}",
+    "keywords": [
+      "count",
+      "matching",
+      "lines",
+      "pattern",
+      "grep",
+      "matches"
+    ]
+  },
+  {
+    "title": "grep",
+    "description": "Stop after the first matching line",
+    "command": "grep -m 1 {{pattern}} {{path}}",
+    "keywords": [
+      "stop",
+      "first",
+      "matching",
+      "line",
+      "max-count",
+      "grep"
+    ]
+  },
+  {
+    "title": "grep",
+    "description": "Search recursively and omit the filename prefixes",
+    "command": "grep -rh {{pattern}} {{path}}",
+    "keywords": [
+      "search",
+      "recursive",
+      "omit",
+      "filename",
+      "prefix",
+      "no-filename",
+      "grep"
+    ]
+  },
+  {
+    "title": "grep",
+    "description": "Extract IPv4 addresses with an extended regular expression",
+    "command": "grep -Eo '([0-9]{1,3}\\.){3}[0-9]{1,3}' {{path}}",
+    "keywords": [
+      "extract",
+      "ipv4",
+      "addresses",
+      "extended",
+      "regular",
+      "expression",
+      "grep"
+    ]
+  },
+  {
+    "title": "grep",
+    "description": "Match either of two strings with basic-regex alternation",
+    "command": "grep '{{a}}\\|{{b}}' {{path}}",
+    "keywords": [
+      "match",
+      "either",
+      "two",
+      "strings",
+      "basic",
+      "regex",
+      "alternation",
+      "vertical-bar",
+      "grep"
+    ]
+  },
+  {
+    "title": "sed",
+    "description": "Delete a numeric line range",
+    "command": "sed '{{start}},{{end}}d' {{path}}",
+    "keywords": [
+      "delete",
+      "numeric",
+      "line",
+      "range",
+      "lines",
+      "sed"
+    ]
+  },
+  {
+    "title": "sed",
+    "description": "Delete the last line of a file",
+    "command": "sed '$d' {{path}}",
+    "keywords": [
+      "delete",
+      "last",
+      "line",
+      "file",
+      "sed"
+    ]
+  },
+  {
+    "title": "sed",
+    "description": "Remove the last character of the last line",
+    "command": "sed -i '$ s/.$//' {{path}}",
+    "keywords": [
+      "remove",
+      "last",
+      "character",
+      "line",
+      "in-place",
+      "sed"
+    ]
+  },
+  {
+    "title": "sed",
+    "description": "Add a prefix only to the first line",
+    "command": "sed -i '1s/^/{{prefix}}/' {{path}}",
+    "keywords": [
+      "add",
+      "prefix",
+      "first",
+      "line",
+      "in-place",
+      "sed"
+    ]
+  },
+  {
+    "title": "sed",
+    "description": "Append a suffix only to the last line",
+    "command": "sed '$s/$/{{suffix}}/' {{path}}",
+    "keywords": [
+      "append",
+      "suffix",
+      "last",
+      "line",
+      "sed"
+    ]
+  },
+  {
+    "title": "sed",
+    "description": "Remove trailing commas from each line",
+    "command": "sed 's/,$//' {{path}}",
+    "keywords": [
+      "remove",
+      "trailing",
+      "commas",
+      "each",
+      "line",
+      "sed"
+    ]
+  },
+  {
+    "title": "sed",
+    "description": "Use a different delimiter to replace slashes in paths",
+    "command": "sed 's=/=\\\\/=g' {{path}}",
+    "keywords": [
+      "different",
+      "delimiter",
+      "replace",
+      "slashes",
+      "paths",
+      "sed",
+      "substitute"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Pass shell variables into awk with -v",
+    "command": "awk -v a=\"$a\" -v b=\"$b\" '$1==a && $10==b' {{path}}",
+    "keywords": [
+      "pass",
+      "shell",
+      "variables",
+      "awk",
+      "arguments",
+      "fields",
+      "match"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Print each line number and its character count",
+    "command": "awk '{print NR, length($0)}' {{path}}",
+    "keywords": [
+      "print",
+      "line",
+      "number",
+      "character",
+      "count",
+      "length",
+      "awk"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Print the number of fields on each line",
+    "command": "awk '{print NF}' {{path}}",
+    "keywords": [
+      "print",
+      "number",
+      "fields",
+      "each",
+      "line",
+      "awk",
+      "field-count"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Reverse the first two columns",
+    "command": "awk '{print $2, $1}' {{path}}",
+    "keywords": [
+      "reverse",
+      "first",
+      "two",
+      "columns",
+      "swap",
+      "fields",
+      "awk"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Print lines whose first field contains a comma",
+    "command": "awk '$1 ~ /,/' {{path}}",
+    "keywords": [
+      "print",
+      "lines",
+      "first",
+      "field",
+      "contains",
+      "comma",
+      "awk",
+      "match"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Expand a comma-separated column into one row per value",
+    "command": "awk '{split($2, a, \",\"); for (i in a) print $1 \"\\t\" a[i]}' {{path}}",
+    "keywords": [
+      "expand",
+      "comma-separated",
+      "column",
+      "one",
+      "row",
+      "per",
+      "value",
+      "awk",
+      "split"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Stop printing after the seventh occurrence of a pattern",
+    "command": "awk -v N=7 '{print} /{{pattern}}/ && --N <= 0 {exit}' {{path}}",
+    "keywords": [
+      "stop",
+      "printing",
+      "after",
+      "seventh",
+      "occurrence",
+      "pattern",
+      "awk",
+      "exit"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Remove the last column from every line",
+    "command": "awk 'NF{NF-=1};1' {{path}}",
+    "keywords": [
+      "remove",
+      "last",
+      "column",
+      "every",
+      "line",
+      "awk",
+      "field"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Join two files on the first column with an AND-style lookup",
+    "command": "awk 'NR==FNR{a[$1]=$2; next} NF{print $1, ((a[$1]=$2)? $2:\"0\")}' {{file1}} {{file2}}",
+    "keywords": [
+      "join",
+      "two",
+      "files",
+      "first",
+      "column",
+      "lookup",
+      "awk",
+      "merge"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Subtract the previous row's value from the current row",
+    "command": "awk '{$6 = $4 - prev5; prev5 = $5; print}' {{path}}",
+    "keywords": [
+      "subtract",
+      "previous",
+      "row",
+      "value",
+      "current",
+      "awk",
+      "difference"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Prefix one column while keeping tab-separated output",
+    "command": "awk 'BEGIN{OFS=\"\\t\"} $3=\"{{prefix}}\"$3' {{path}}",
+    "keywords": [
+      "prefix",
+      "one",
+      "column",
+      "keep",
+      "tab-separated",
+      "output",
+      "awk",
+      "ofs"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Show the file name, global record number, and per-file record number",
+    "command": "awk '{print FILENAME, NR, FNR, $0}' {{file1}} {{file2}}",
+    "keywords": [
+      "file",
+      "name",
+      "global",
+      "record",
+      "number",
+      "per-file",
+      "awk",
+      "filename"
+    ]
+  },
+  {
+    "title": "xargs",
+    "description": "Pass three arguments per command invocation",
+    "command": "xargs -n 3 {{command}}",
+    "keywords": [
+      "pass",
+      "three",
+      "arguments",
+      "per",
+      "command",
+      "invocation",
+      "xargs",
+      "max-args"
+    ]
+  },
+  {
+    "title": "xargs",
+    "description": "Print each command before running it",
+    "command": "xargs -t {{command}}",
+    "keywords": [
+      "print",
+      "command",
+      "before",
+      "running",
+      "verbose",
+      "trace",
+      "xargs"
+    ]
+  },
+  {
+    "title": "xargs",
+    "description": "Prompt before running head once per input line",
+    "command": "xargs -L 1 -p head",
+    "keywords": [
+      "prompt",
+      "before",
+      "running",
+      "head",
+      "once",
+      "per",
+      "input",
+      "line",
+      "xargs"
+    ]
+  },
+  {
+    "title": "xargs",
+    "description": "Move the first 100 files into a directory",
+    "command": "ls | head -100 | xargs -I {} mv {} {{destination}}",
+    "keywords": [
+      "move",
+      "first",
+      "100",
+      "files",
+      "directory",
+      "xargs",
+      "batch"
+    ]
+  },
+  {
+    "title": "xargs",
+    "description": "Count the lines in every file in the current directory",
+    "command": "ls | xargs -n1 wc -l",
+    "keywords": [
+      "count",
+      "lines",
+      "every",
+      "file",
+      "current",
+      "directory",
+      "xargs",
+      "wc"
+    ]
+  },
+  {
+    "title": "xargs",
+    "description": "Collapse a multi-line listing onto one line",
+    "command": "ls -l | xargs",
+    "keywords": [
+      "collapse",
+      "multi-line",
+      "listing",
+      "one",
+      "line",
+      "xargs",
+      "join"
+    ]
+  },
+  {
+    "title": "xargs",
+    "description": "Use every line of a file as a separate grep pattern",
+    "command": "cat {{list}} | xargs -I {} grep {} {{path}}",
+    "keywords": [
+      "every",
+      "line",
+      "file",
+      "separate",
+      "grep",
+      "pattern",
+      "xargs"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Replace text in every matching file under a tree",
+    "command": "find {{path}} -name '*.php' -exec sed -i 's/{{old}}/{{new}}/g' {} \\;",
+    "keywords": [
+      "replace",
+      "text",
+      "every",
+      "matching",
+      "file",
+      "tree",
+      "find",
+      "sed",
+      "php"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Copy files with spaces in their names while preserving metadata",
+    "command": "find {{path}} -type f -print0 | xargs -0 -r -I file cp -v -p file --target-directory={{destination}}",
+    "keywords": [
+      "copy",
+      "files",
+      "spaces",
+      "names",
+      "preserving",
+      "metadata",
+      "find",
+      "xargs",
+      "null"
+    ]
+  },
+  {
+    "title": "wget",
+    "description": "Download one level of a page and keep only one file type",
+    "command": "wget -r -l1 -H -t1 -nd -N -np -A {{ext}} -e robots=off {{url}}",
+    "keywords": [
+      "download",
+      "one",
+      "level",
+      "page",
+      "keep",
+      "only",
+      "file",
+      "type",
+      "wget",
+      "mirror"
+    ]
+  },
+  {
+    "title": "curl",
+    "description": "Upload a file with an HTTP PUT request",
+    "command": "curl --upload-file {{path}} {{url}}",
+    "keywords": [
+      "upload",
+      "file",
+      "http",
+      "put",
+      "request",
+      "curl"
+    ]
+  },
+  {
+    "title": "ssh-copy-id",
+    "description": "Install a public key using a specific private-key identity",
+    "command": "ssh-copy-id -i {{key}}.pub -o \"IdentityFile {{key}}\" {{user}}@{{host}}",
+    "keywords": [
+      "install",
+      "public",
+      "key",
+      "specific",
+      "private-key",
+      "identity",
+      "ssh-copy-id",
+      "remote"
+    ]
+  },
+  {
+    "title": "tee",
+    "description": "Copy one file to several destinations in a single pass",
+    "command": "tee <{{source}} {{file1}} {{file2}} >/dev/null",
+    "keywords": [
+      "copy",
+      "one",
+      "file",
+      "several",
+      "destinations",
+      "single",
+      "pass",
+      "tee"
+    ]
+  },
+  {
+    "title": "paste",
+    "description": "Combine pairs of lines into single tab-separated rows",
+    "command": "cat {{path}} | paste - -",
+    "keywords": [
+      "combine",
+      "pairs",
+      "lines",
+      "single",
+      "tab-separated",
+      "rows",
+      "paste"
+    ]
+  },
+  {
+    "title": "paste",
+    "description": "Combine groups of four lines into single rows",
+    "command": "cat {{path}} | paste - - - -",
+    "keywords": [
+      "combine",
+      "groups",
+      "four",
+      "lines",
+      "single",
+      "rows",
+      "paste"
+    ]
+  },
+  {
+    "title": "paste",
+    "description": "Convert FASTQ records to FASTA in one pipeline",
+    "command": "cat {{path}}.fastq | paste - - - - | sed 's/^@/>/g' | cut -f1-2 | tr '\\t' '\\n' > {{destination}}.fa",
+    "keywords": [
+      "convert",
+      "fastq",
+      "records",
+      "fasta",
+      "pipeline",
+      "bioinformatics",
+      "sequences"
+    ]
+  },
+  {
+    "title": "zcat",
+    "description": "Decompress a gzip file into a sibling file without the suffix",
+    "command": "zcat {{path}}.gz > $(basename {{path}}.gz .gz).unpacked",
+    "keywords": [
+      "decompress",
+      "gzip",
+      "file",
+      "sibling",
+      "without",
+      "suffix",
+      "zcat",
+      "basename"
+    ]
+  },
+  {
+    "title": "rev",
+    "description": "Extract the final path component from each line",
+    "command": "cat {{path}} | rev | cut -d/ -f1 | rev",
+    "keywords": [
+      "extract",
+      "final",
+      "path",
+      "component",
+      "each",
+      "line",
+      "basename",
+      "rev"
+    ]
+  },
+  {
+    "title": "sort",
+    "description": "Sort by the third field while keeping equal keys stable",
+    "command": "sort -k3,3 -s {{path}}",
+    "keywords": [
+      "sort",
+      "third",
+      "field",
+      "keep",
+      "equal",
+      "keys",
+      "stable"
+    ]
+  },
+  {
+    "title": "column",
+    "description": "Right-align a column by reversing, formatting, and reversing again",
+    "command": "cat {{path}} | rev | column -t | rev",
+    "keywords": [
+      "right-align",
+      "column",
+      "reversing",
+      "formatting",
+      "alignment",
+      "rev"
+    ]
+  },
+  {
+    "title": "rsync",
+    "description": "Copy only files that do not exist at the destination",
+    "command": "rsync -av --ignore-existing {{source}}/ {{destination}}/",
+    "keywords": [
+      "copy",
+      "only",
+      "files",
+      "do",
+      "not",
+      "exist",
+      "destination",
+      "rsync",
+      "ignore-existing"
+    ]
+  },
+  {
+    "title": "cd",
+    "description": "Create a temporary directory and change into it",
+    "command": "cd $(mktemp -d)",
+    "keywords": [
+      "create",
+      "temporary",
+      "directory",
+      "change",
+      "into",
+      "cd",
+      "mktemp"
+    ]
+  },
+  {
+    "title": "zip",
+    "description": "Zip a directory's contents without storing directory entries",
+    "command": "zip -r -D {{archive}}.zip .",
+    "keywords": [
+      "zip",
+      "directory",
+      "contents",
+      "without",
+      "storing",
+      "entries",
+      "archive"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Base64-encode a file's binary MD5 digest",
+    "command": "openssl md5 -binary {{path}} | base64",
+    "keywords": [
+      "base64",
+      "encode",
+      "file",
+      "binary",
+      "md5",
+      "digest",
+      "openssl"
+    ]
+  },
+  {
+    "title": "tmux",
+    "description": "Create a detached named tmux session",
+    "command": "tmux new -s {{name}} -d",
+    "keywords": [
+      "create",
+      "detached",
+      "named",
+      "tmux",
+      "session",
+      "terminal",
+      "multiplexer"
+    ]
+  },
+  {
+    "title": "tmux",
+    "description": "Send keystrokes to every pane in the current tmux window",
+    "command": "tmux setw synchronize-panes",
+    "keywords": [
+      "send",
+      "keystrokes",
+      "every",
+      "pane",
+      "current",
+      "tmux",
+      "window",
+      "synchronize"
+    ]
+  },
+  {
+    "title": "tmux",
+    "description": "Distribute tmux panes into evenly sized rows",
+    "command": "tmux select-layout even-vertical",
+    "keywords": [
+      "distribute",
+      "tmux",
+      "panes",
+      "evenly",
+      "sized",
+      "rows",
+      "layout",
+      "vertical"
+    ]
+  },
+  {
+    "title": "tmux",
+    "description": "Distribute tmux panes into evenly sized columns",
+    "command": "tmux select-layout even-horizontal",
+    "keywords": [
+      "distribute",
+      "tmux",
+      "panes",
+      "evenly",
+      "sized",
+      "columns",
+      "layout",
+      "horizontal"
+    ]
+  },
+  {
+    "title": "pandoc",
+    "description": "Render a remote Markdown document as a man page",
+    "command": "curl {{url}} | pandoc -f markdown -t man | man -l -",
+    "keywords": [
+      "render",
+      "remote",
+      "markdown",
+      "document",
+      "man",
+      "page",
+      "pandoc",
+      "curl"
+    ]
   }
 ]
