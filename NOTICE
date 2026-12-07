@@ -214,6 +214,19 @@ m42martin/navi-cheats navi cheat sheet collection.
     Licensed under the Apache License 2.0.
     https://www.apache.org/licenses/LICENSE-2.0
 
+papanito/cheats
+===============
+
+Some recipes are adapted from the dmesg, filesystem-attribute, file
+descriptor, socket, DNS, Git, GitHub, GitLab, container, orchestration, Nix,
+backup, secret, history, dotfile, cloud, media, and Windows command examples in
+the papanito/cheats navi cheat sheet collection.
+
+    https://github.com/papanito/cheats
+    Copyright (c) papanito
+    Released under the Creative Commons CC0 1.0 Universal License.
+    https://creativecommons.org/publicdomain/zero/1.0/
+
 johannst/notes
 ==============
 
