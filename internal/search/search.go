@@ -197,20 +197,29 @@ func newEntryViews(entries []index.Entry) []entryView {
 }
 
 // commandWords returns the lowercased first word and the two-word command
-// prefix without allocating a slice for every reference entry.
+// prefix without allocating a slice for every reference entry. A leading
+// uppercase environment assignment with a simple value, such as
+// GIT_LFS_SKIP_SMUDGE=1, is skipped so the program that runs remains the
+// command's first word.
 func commandWords(command string) (first, prefix string) {
 	i := 0
-	for i < len(command) && (command[i] == ' ' || command[i] == '\t') {
-		i++
+	for {
+		for i < len(command) && (command[i] == ' ' || command[i] == '\t') {
+			i++
+		}
+		start := i
+		for i < len(command) && command[i] != ' ' && command[i] != '\t' {
+			i++
+		}
+		if start == i {
+			return "", ""
+		}
+		if isEnvAssignment(command[start:i]) {
+			continue
+		}
+		first = strings.ToLower(command[start:i])
+		break
 	}
-	start := i
-	for i < len(command) && command[i] != ' ' && command[i] != '\t' {
-		i++
-	}
-	if start == i {
-		return "", ""
-	}
-	first = strings.ToLower(command[start:i])
 	for i < len(command) && (command[i] == ' ' || command[i] == '\t') {
 		i++
 	}
@@ -222,6 +231,35 @@ func commandWords(command string) (first, prefix string) {
 		prefix = first + " " + strings.ToLower(command[secondStart:i])
 	}
 	return first, prefix
+}
+
+// isEnvAssignment reports whether word is an uppercase NAME=value token with
+// an unquoted alphanumeric value that sets an environment variable before a
+// command. Quoted, interpolated, and placeholder values are left alone because
+// they may contain a shell statement rather than a single command.
+func isEnvAssignment(word string) bool {
+	name, value, ok := strings.Cut(word, "=")
+	if !ok || name == "" || value == "" {
+		return false
+	}
+	for i := 0; i < len(name); i++ {
+		c := name[i]
+		if c == '_' || c >= 'A' && c <= 'Z' {
+			continue
+		}
+		if i > 0 && c >= '0' && c <= '9' {
+			continue
+		}
+		return false
+	}
+	for i := 0; i < len(value); i++ {
+		c := value[i]
+		if c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' {
+			continue
+		}
+		return false
+	}
+	return true
 }
 
 // Search returns up to limit commands, best first.

@@ -1,7 +1,7 @@
 [
   {
     "title": "git",
-    "description": "Clone a repository without downloading Git LFS files",
+    "description": "Clone a repo without downloading Git LFS files",
     "command": "GIT_LFS_SKIP_SMUDGE=1 git clone {{url}}",
     "keywords": [
       "clone",
