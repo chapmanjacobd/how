@@ -100,6 +100,29 @@ func actionAffinity(action string, view *entryView) float64 {
 	return 0
 }
 
+// leadingAction returns the action family of the first action word in an
+// entry's description, or an empty string when the description opens without
+// one.
+func leadingAction(view *entryView) string {
+	return leadingActionText(view.description)
+}
+
+// leadingActionText returns the action family of the first action word in
+// text. A request that opens with a concrete action should not hand its
+// explicit tool boost to a recipe that opens by inspecting, such as a package
+// count.
+func leadingActionText(text string) string {
+	for _, word := range wordList(text) {
+		if family := actionWordFamily[word]; family != "" {
+			return family
+		}
+		if family := actionWordFamily[stem(word)]; family != "" {
+			return family
+		}
+	}
+	return ""
+}
+
 // queryNamesCommand reports whether the query explicitly selects a tool, as in
 // "extract an archive with cpio". A bare word such as "split" or "ip" is often
 // part of the request rather than a tool choice, so only connector phrases

@@ -258,6 +258,7 @@ func (s *Searcher) Search(query string, limit int) []Result {
 	modifiers := modifierWords(query)
 	convertSource, convertTarget, hasConversion := conversionPair(queryLower)
 	action := queryAction(queryLower)
+	queryLeading := leadingActionText(queryLower)
 	wantsAll := queryWantsAll(queryLower)
 	asksForMessage := queryAsksForMessage(queryWords)
 	wantsDirectoryRemoval := queryRemovesDirectory(queryLower)
@@ -438,9 +439,12 @@ func (s *Searcher) Search(query string, limit int) []Result {
 			// words. Prefer the entry whose description names the direction.
 			score += 0.20
 		}
-		if queryNamesCommand(queryLower, view.firstCommandWord) {
+		if queryNamesCommand(queryLower, view.firstCommandWord) &&
+			!(queryLeading != "" && queryLeading != "inspect" && leadingAction(view) == "inspect") {
 			// "extract an archive with cpio" should use cpio even when a more
-			// common tool shares the same action words.
+			// common tool shares the same action words. A request that opens
+			// with a concrete action such as "install ... with dnf" must not
+			// give that boost to an inspection recipe such as a package count.
 			score += 0.30
 		}
 		if wantsAll && operatesOnAll(view, entry.Command) {
