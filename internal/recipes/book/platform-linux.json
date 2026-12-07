@@ -8366,5 +8366,926 @@
       "spanning-tree",
       "details"
     ]
+  },
+  {
+    "title": "watch",
+    "description": "Repeat w every second and watch who logs in and what they run.",
+    "command": "watch -n 1 w",
+    "keywords": [
+      "watch",
+      "login",
+      "users",
+      "sessions",
+      "repeat",
+      "interval",
+      "who"
+    ]
+  },
+  {
+    "title": "date",
+    "description": "Print the calendar date that is a number of days before now.",
+    "command": "date --date='now-{{count}}days'",
+    "keywords": [
+      "date",
+      "relative",
+      "days",
+      "ago",
+      "before",
+      "now",
+      "calculate",
+      "subtract"
+    ]
+  },
+  {
+    "title": "date",
+    "description": "Print the date in the ISO YYYY-MM-DD form.",
+    "command": "date +%F",
+    "keywords": [
+      "date",
+      "iso",
+      "format",
+      "year",
+      "month",
+      "day",
+      "yyyy-mm-dd"
+    ]
+  },
+  {
+    "title": "date",
+    "description": "Print the date as a compact YYYYMMDD string for use in filenames.",
+    "command": "date +%Y%m%d",
+    "keywords": [
+      "date",
+      "compact",
+      "format",
+      "filename",
+      "stamp",
+      "yyyymmdd"
+    ]
+  },
+  {
+    "title": "grep",
+    "description": "Match whole port numbers in the /etc/services file.",
+    "command": "grep -wE \"{{port1}}|{{port2}}\" /etc/services",
+    "keywords": [
+      "grep",
+      "services",
+      "port",
+      "whole",
+      "word",
+      "extended",
+      "regex",
+      "protocol"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Find files that have any of the execute bits set.",
+    "command": "find {{path}} -executable",
+    "keywords": [
+      "find",
+      "executable",
+      "execute",
+      "permission",
+      "bit",
+      "files"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Find files that both group and other users can write.",
+    "command": "find {{path}} -perm -022",
+    "keywords": [
+      "find",
+      "permission",
+      "writable",
+      "group",
+      "other",
+      "all",
+      "mode",
+      "022"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Find files with the exact 777 permission mode.",
+    "command": "find {{path}} -perm 777",
+    "keywords": [
+      "find",
+      "permission",
+      "exact",
+      "mode",
+      "777",
+      "world-writable",
+      "files"
+    ]
+  },
+  {
+    "title": "chmod",
+    "description": "Print the paths that chmod changes and suppress unchanged files.",
+    "command": "chmod -c {{mode}} {{path}}",
+    "keywords": [
+      "chmod",
+      "change",
+      "changed",
+      "report",
+      "verbose",
+      "suppress",
+      "unchanged"
+    ]
+  },
+  {
+    "title": "chgrp",
+    "description": "Print the paths that chgrp changes while suppressing unchanged files.",
+    "command": "chgrp -c {{group}} {{path}}",
+    "keywords": [
+      "chgrp",
+      "change",
+      "changed",
+      "report",
+      "verbose",
+      "suppress",
+      "unchanged"
+    ]
+  },
+  {
+    "title": "chown",
+    "description": "Print the paths that chown changes while suppressing unchanged files.",
+    "command": "chown -c {{owner}} {{path}}",
+    "keywords": [
+      "chown",
+      "change",
+      "changed",
+      "report",
+      "verbose",
+      "suppress",
+      "unchanged"
+    ]
+  },
+  {
+    "title": "ps",
+    "description": "Show the SELinux security context for every process.",
+    "command": "ps axZ",
+    "keywords": [
+      "ps",
+      "selinux",
+      "security",
+      "context",
+      "label",
+      "processes",
+      "z"
+    ]
+  },
+  {
+    "title": "ps",
+    "description": "Show every process in the full format, with an ASCII process tree.",
+    "command": "ps -ef --forest",
+    "keywords": [
+      "ps",
+      "processes",
+      "forest",
+      "tree",
+      "ascii",
+      "hierarchy",
+      "full"
+    ]
+  },
+  {
+    "title": "pgrep",
+    "description": "With pgrep, show a process's arguments and command line.",
+    "command": "pgrep -a {{name}}",
+    "keywords": [
+      "pgrep",
+      "process",
+      "command",
+      "line",
+      "arguments",
+      "args",
+      "match",
+      "pattern"
+    ]
+  },
+  {
+    "title": "fuser",
+    "description": "Kill every process using a mounted directory.",
+    "command": "fuser -km {{path}}",
+    "keywords": [
+      "fuser",
+      "kill",
+      "process",
+      "mount",
+      "directory",
+      "busy",
+      "filesystem"
+    ]
+  },
+  {
+    "title": "tr",
+    "description": "Print the exact command line a process was started with.",
+    "command": "tr '\\0' ' ' < /proc/{{pid}}/cmdline",
+    "keywords": [
+      "tr",
+      "cmdline",
+      "process",
+      "command",
+      "line",
+      "nul",
+      "arguments",
+      "proc"
+    ]
+  },
+  {
+    "title": "last",
+    "description": "Show the users logged in at a particular time.",
+    "command": "last -p {{time}}",
+    "keywords": [
+      "last",
+      "login",
+      "users",
+      "present",
+      "time",
+      "wtmp",
+      "history"
+    ]
+  },
+  {
+    "title": "last",
+    "description": "Show the past logins up to a particular time.",
+    "command": "last -u {{time}}",
+    "keywords": [
+      "last",
+      "login",
+      "until",
+      "time",
+      "wtmp",
+      "history",
+      "past"
+    ]
+  },
+  {
+    "title": "last",
+    "description": "In the login history, resolve host names instead of showing addresses.",
+    "command": "last -d",
+    "keywords": [
+      "last",
+      "login",
+      "hostname",
+      "dns",
+      "resolve",
+      "address",
+      "history",
+      "instead",
+      "showing"
+    ]
+  },
+  {
+    "title": "last",
+    "description": "Count a user's past logins with last, skipping summary lines.",
+    "command": "last {{user}} | grep -c {{user}}",
+    "keywords": [
+      "last",
+      "count",
+      "login",
+      "user",
+      "grep",
+      "history",
+      "times"
+    ]
+  },
+  {
+    "title": "passwd",
+    "description": "So it must be changed at the next login, expire a user's password immediately.",
+    "command": "passwd -e {{user}}",
+    "keywords": [
+      "passwd",
+      "expire",
+      "password",
+      "user",
+      "force",
+      "change",
+      "login"
+    ]
+  },
+  {
+    "title": "passwd",
+    "description": "Show the password status for every account.",
+    "command": "passwd -Sa",
+    "keywords": [
+      "passwd",
+      "status",
+      "password",
+      "accounts",
+      "users",
+      "shadow",
+      "all"
+    ]
+  },
+  {
+    "title": "usermod",
+    "description": "Disable an account by setting the expiration date to the day after the epoch.",
+    "command": "usermod --expiredate 1 {{user}}",
+    "keywords": [
+      "usermod",
+      "expire",
+      "disable",
+      "account",
+      "user",
+      "expiredate",
+      "lock"
+    ]
+  },
+  {
+    "title": "passwd",
+    "description": "Disable an account automatically once its password has been expired for a number of days.",
+    "command": "passwd -i {{days}} {{user}}",
+    "keywords": [
+      "passwd",
+      "inactive",
+      "days",
+      "disable",
+      "account",
+      "expire",
+      "password"
+    ]
+  },
+  {
+    "title": "pwconv",
+    "description": "Move the password hashes out of the world-readable passwd file and into the shadow file.",
+    "command": "pwconv",
+    "keywords": [
+      "pwconv",
+      "shadow",
+      "password",
+      "hash",
+      "passwd",
+      "convert",
+      "secure"
+    ]
+  },
+  {
+    "title": "cat",
+    "description": "Read keystrokes from another user's pseudo-terminal, when you have permission.",
+    "command": "cat /dev/pts/{{n}}",
+    "keywords": [
+      "cat",
+      "keystrokes",
+      "terminal",
+      "pts",
+      "tty",
+      "spy",
+      "read"
+    ]
+  },
+  {
+    "title": "sysctl",
+    "description": "Reload every sysctl configuration file under /etc/sysctl.d plus the main configuration file.",
+    "command": "sysctl --system",
+    "keywords": [
+      "sysctl",
+      "reload",
+      "system",
+      "configuration",
+      "kernel",
+      "settings",
+      "apply"
+    ]
+  },
+  {
+    "title": "free",
+    "description": "Show memory statistics alongside a total row.",
+    "command": "free -t",
+    "keywords": [
+      "free",
+      "memory",
+      "total",
+      "row",
+      "ram",
+      "statistics"
+    ]
+  },
+  {
+    "title": "vmstat",
+    "description": "In mebibytes instead of kilobytes, report virtual-memory statistics.",
+    "command": "vmstat -S M",
+    "keywords": [
+      "vmstat",
+      "memory",
+      "statistics",
+      "mebibytes",
+      "units",
+      "mb",
+      "virtual",
+      "instead",
+      "kilobytes"
+    ]
+  },
+  {
+    "title": "resolvectl",
+    "description": "Show per-server DNS resolver state, including which of the servers are current.",
+    "command": "resolvectl show-server-state",
+    "keywords": [
+      "resolvectl",
+      "dns",
+      "resolver",
+      "server",
+      "state",
+      "current",
+      "systemd"
+    ]
+  },
+  {
+    "title": "resolvectl",
+    "description": "Stream the resolver's local queries and responses as they occur.",
+    "command": "resolvectl monitor",
+    "keywords": [
+      "resolvectl",
+      "dns",
+      "resolver",
+      "monitor",
+      "queries",
+      "responses",
+      "stream"
+    ]
+  },
+  {
+    "title": "tune2fs",
+    "description": "Print the ext2, ext3 or ext4 superblock, with its configurable parameters.",
+    "command": "tune2fs -l {{device}}",
+    "keywords": [
+      "tune2fs",
+      "ext4",
+      "superblock",
+      "filesystem",
+      "parameters",
+      "list",
+      "device"
+    ]
+  },
+  {
+    "title": "blockdev",
+    "description": "Ask the kernel to re-read a partition table after it has been rewritten.",
+    "command": "blockdev --rereadpt {{device}}",
+    "keywords": [
+      "blockdev",
+      "partition",
+      "table",
+      "reread",
+      "kernel",
+      "device",
+      "refresh"
+    ]
+  },
+  {
+    "title": "shred",
+    "description": "Overwrite a device with random data and then zero it to hide the shredding.",
+    "command": "shred -vz {{device}}",
+    "keywords": [
+      "shred",
+      "device",
+      "overwrite",
+      "random",
+      "zero",
+      "erase",
+      "wipe",
+      "secure"
+    ]
+  },
+  {
+    "title": "ss",
+    "description": "Find the sockets ssh holds, including established SSH connections.",
+    "command": "ss -a | grep -i ssh",
+    "keywords": [
+      "ss",
+      "sockets",
+      "ssh",
+      "connections",
+      "established",
+      "grep",
+      "network",
+      "held"
+    ]
+  },
+  {
+    "title": "ip",
+    "description": "Stream netlink events as the network configuration changes.",
+    "command": "ip monitor",
+    "keywords": [
+      "ip",
+      "monitor",
+      "netlink",
+      "events",
+      "network",
+      "configuration",
+      "watch",
+      "stream"
+    ]
+  },
+  {
+    "title": "ufw",
+    "description": "Without disabling the firewall itself, reload the firewall rules.",
+    "command": "ufw reload",
+    "keywords": [
+      "ufw",
+      "firewall",
+      "reload",
+      "rules",
+      "apply",
+      "without",
+      "disable"
+    ]
+  },
+  {
+    "title": "ufw",
+    "description": "Reset the firewall to its default state, then disable it.",
+    "command": "ufw reset",
+    "keywords": [
+      "ufw",
+      "firewall",
+      "reset",
+      "default",
+      "disable",
+      "clear",
+      "rules"
+    ]
+  },
+  {
+    "title": "ufw",
+    "description": "Deny all traffic coming from one source address.",
+    "command": "ufw deny from {{ip}}",
+    "keywords": [
+      "ufw",
+      "firewall",
+      "deny",
+      "block",
+      "source",
+      "address",
+      "ip",
+      "incoming"
+    ]
+  },
+  {
+    "title": "ssh",
+    "description": "Connect through a reverse SSH tunnel and forward a remote port without a shell.",
+    "command": "ssh -NR {{port}}:{{host}}:{{host_port}} {{remote}}",
+    "keywords": [
+      "ssh",
+      "tunnel",
+      "reverse",
+      "remote",
+      "forward",
+      "port",
+      "no",
+      "shell",
+      "bind"
+    ]
+  },
+  {
+    "title": "ssh",
+    "description": "Connect through a dynamic SOCKS proxy on a remote host, without a shell.",
+    "command": "ssh -ND {{port}} {{remote}}",
+    "keywords": [
+      "ssh",
+      "dynamic",
+      "socks",
+      "proxy",
+      "tunnel",
+      "remote",
+      "port",
+      "no",
+      "shell"
+    ]
+  },
+  {
+    "title": "ssh",
+    "description": "On the remote side, connect through a dynamic reverse SOCKS proxy.",
+    "command": "ssh -NR {{port}} {{remote}}",
+    "keywords": [
+      "ssh",
+      "reverse",
+      "dynamic",
+      "socks",
+      "proxy",
+      "remote",
+      "port",
+      "proxychains"
+    ]
+  },
+  {
+    "title": "xxd",
+    "description": "Dump a file as bits rather than hexadecimal bytes.",
+    "command": "xxd -b {{file}}",
+    "keywords": [
+      "xxd",
+      "bits",
+      "binary",
+      "dump",
+      "hex",
+      "file",
+      "view"
+    ]
+  },
+  {
+    "title": "xxd",
+    "description": "Turn an edited hexadecimal dump back into binary.",
+    "command": "xxd -r {{file}}",
+    "keywords": [
+      "xxd",
+      "reverse",
+      "hex",
+      "dump",
+      "binary",
+      "convert",
+      "restore"
+    ]
+  },
+  {
+    "title": "ltrace",
+    "description": "Attach to a running process to show the library calls it makes.",
+    "command": "ltrace -p {{pid}}",
+    "keywords": [
+      "ltrace",
+      "attach",
+      "process",
+      "library",
+      "calls",
+      "trace",
+      "dynamic",
+      "debug"
+    ]
+  },
+  {
+    "title": "objdump",
+    "description": "List a binary's shared-library dependencies without running ldd on the untrusted executable.",
+    "command": "objdump -p {{binary}} | grep NEEDED",
+    "keywords": [
+      "objdump",
+      "shared",
+      "library",
+      "dependencies",
+      "needed",
+      "ldd",
+      "untrusted",
+      "binary"
+    ]
+  },
+  {
+    "title": "readelf",
+    "description": "Dump the symbol table, with the C++ names demangled.",
+    "command": "readelf -s -C {{binary}}",
+    "keywords": [
+      "readelf",
+      "symbol",
+      "table",
+      "demangle",
+      "c++",
+      "names",
+      "elf",
+      "binary"
+    ]
+  },
+  {
+    "title": "readelf",
+    "description": "Show the version sections in an ELF binary.",
+    "command": "readelf -V {{binary}}",
+    "keywords": [
+      "readelf",
+      "elf",
+      "version",
+      "sections",
+      "symbols",
+      "binary",
+      "dynamic"
+    ]
+  },
+  {
+    "title": "readelf",
+    "description": "Show the ELF information specific to the architecture.",
+    "command": "readelf -A {{binary}}",
+    "keywords": [
+      "readelf",
+      "architecture",
+      "specific",
+      "elf",
+      "information",
+      "attributes",
+      "binary"
+    ]
+  },
+  {
+    "title": "objdump",
+    "description": "Show the debugging information contained in an object file.",
+    "command": "objdump -g {{binary}}",
+    "keywords": [
+      "objdump",
+      "debugging",
+      "information",
+      "object",
+      "file",
+      "dwarf",
+      "binary"
+    ]
+  },
+  {
+    "title": "objdump",
+    "description": "Show the section headers together with their sizes.",
+    "command": "objdump -h {{binary}}",
+    "keywords": [
+      "objdump",
+      "section",
+      "headers",
+      "sizes",
+      "object",
+      "file",
+      "binary"
+    ]
+  },
+  {
+    "title": "objdump",
+    "description": "Show the object-file headers, including the dynamic dependencies.",
+    "command": "objdump -p {{binary}}",
+    "keywords": [
+      "objdump",
+      "object",
+      "headers",
+      "dynamic",
+      "dependencies",
+      "private",
+      "binary"
+    ]
+  },
+  {
+    "title": "objdump",
+    "description": "Print the full hexadecimal contents of a single named section.",
+    "command": "objdump -s -j .text {{binary}}",
+    "keywords": [
+      "objdump",
+      "hexadecimal",
+      "contents",
+      "section",
+      "text",
+      "dump",
+      "binary"
+    ]
+  },
+  {
+    "title": "objdump",
+    "description": "Print a binary section after decoding it.",
+    "command": "objdump -s -Z -j .text {{binary}}",
+    "keywords": [
+      "objdump",
+      "compressed",
+      "section",
+      "decompress",
+      "text",
+      "dump",
+      "binary",
+      "decoding"
+    ]
+  },
+  {
+    "title": "objdump",
+    "description": "Disassemble only the instructions within an address range.",
+    "command": "objdump --start-address=0x{{start}} --stop-address=0x{{stop}} -d {{binary}}",
+    "keywords": [
+      "objdump",
+      "disassemble",
+      "address",
+      "range",
+      "start",
+      "stop",
+      "binary",
+      "instructions"
+    ]
+  },
+  {
+    "title": "watch",
+    "description": "Repeat the ARP cache listing as fast as possible, without DNS lookups.",
+    "command": "watch -n 0 arp -n",
+    "keywords": [
+      "watch",
+      "arp",
+      "cache",
+      "repeat",
+      "fast",
+      "no",
+      "dns",
+      "neighbors"
+    ]
+  },
+  {
+    "title": "netstat",
+    "description": "Show the TCP and UDP sockets, listening ports and owning process.",
+    "command": "netstat -tupa",
+    "keywords": [
+      "netstat",
+      "tcp",
+      "udp",
+      "sockets",
+      "listening",
+      "ports",
+      "process",
+      "program"
+    ]
+  },
+  {
+    "title": "netstat",
+    "description": "Find the sockets, programs and users associated with SSH.",
+    "command": "netstat -pa | grep -i ssh",
+    "keywords": [
+      "netstat",
+      "ssh",
+      "sockets",
+      "programs",
+      "users",
+      "grep",
+      "connections"
+    ]
+  },
+  {
+    "title": "netstat",
+    "description": "Show the statistics for each interface.",
+    "command": "netstat -i",
+    "keywords": [
+      "netstat",
+      "interface",
+      "statistics",
+      "network",
+      "packets",
+      "errors",
+      "counters"
+    ]
+  },
+  {
+    "title": "ifconfig",
+    "description": "Show a short summary of every interface, down ones included, with extra error detail.",
+    "command": "ifconfig -v -a -s",
+    "keywords": [
+      "ifconfig",
+      "summary",
+      "every",
+      "interface",
+      "down",
+      "error",
+      "statistics",
+      "verbose"
+    ]
+  },
+  {
+    "title": "route",
+    "description": "Show the routing table in the netstat format.",
+    "command": "route -e",
+    "keywords": [
+      "route",
+      "routing",
+      "table",
+      "netstat",
+      "format",
+      "gateway",
+      "kernel"
+    ]
+  },
+  {
+    "title": "iptables",
+    "description": "List the rules held in the NAT table.",
+    "command": "iptables -t nat -L",
+    "keywords": [
+      "iptables",
+      "nat",
+      "table",
+      "list",
+      "rules",
+      "firewall",
+      "translate"
+    ]
+  },
+  {
+    "title": "iptables",
+    "description": "Delete the first rule in the NAT table's POSTROUTING chain.",
+    "command": "iptables -t nat -D POSTROUTING 1",
+    "keywords": [
+      "iptables",
+      "nat",
+      "delete",
+      "rule",
+      "postrouting",
+      "chain",
+      "first",
+      "firewall"
+    ]
+  },
+  {
+    "title": "hdparm",
+    "description": "Start a hardware secure erase on a SATA device, using an empty password.",
+    "command": "hdparm --security-enhanced-erase NULL {{device}}",
+    "keywords": [
+      "hdparm",
+      "hardware",
+      "secure",
+      "erase",
+      "sata",
+      "device",
+      "password",
+      "wipe"
+    ]
   }
 ]

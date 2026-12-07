@@ -26828,5 +26828,458 @@
       "theme",
       "cache"
     ]
+  },
+  {
+    "title": "docker",
+    "description": "For the last built image, show base-image upgrade and remediation advice.",
+    "command": "docker scout recommendations",
+    "keywords": [
+      "docker",
+      "scout",
+      "recommendations",
+      "base",
+      "image",
+      "upgrade",
+      "security",
+      "remediation"
+    ]
+  },
+  {
+    "title": "docker",
+    "description": "Show the Scout recommendations for one specific tagged image.",
+    "command": "docker scout recommendations --tag {{image}}",
+    "keywords": [
+      "docker",
+      "scout",
+      "recommendations",
+      "tag",
+      "image",
+      "specific",
+      "security",
+      "upgrade"
+    ]
+  },
+  {
+    "title": "docker",
+    "description": "Prune the layers stored in Docker's build cache.",
+    "command": "docker builder prune -a",
+    "keywords": [
+      "docker",
+      "builder",
+      "prune",
+      "cache",
+      "layers"
+    ]
+  },
+  {
+    "title": "docker",
+    "description": "Export the filesystem of the current Dockerfile to a directory rather than creating an image.",
+    "command": "docker image build . -o {{directory}}",
+    "keywords": [
+      "docker",
+      "image",
+      "export",
+      "filesystem",
+      "directory",
+      "output",
+      "without",
+      "dockerfile"
+    ]
+  },
+  {
+    "title": "docker",
+    "description": "Start a stable-named detached container that restarts after a crash or reboot.",
+    "command": "docker run --restart=always -dit --name {{name}} {{image}}",
+    "keywords": [
+      "docker",
+      "run",
+      "restart",
+      "always",
+      "detached",
+      "detach",
+      "name",
+      "container",
+      "reboot"
+    ]
+  },
+  {
+    "title": "docker",
+    "description": "Start a named, detached container on a user-defined network and run sh in it.",
+    "command": "docker run -dit --name {{name}} --network {{network}} {{image}} sh",
+    "keywords": [
+      "docker",
+      "run",
+      "detached",
+      "name",
+      "network",
+      "user-defined",
+      "container",
+      "sh"
+    ]
+  },
+  {
+    "title": "docker",
+    "description": "With docker exec and apt, install a package in a running container.",
+    "command": "docker exec -it {{container}} sh -c \"apt update && apt install -y {{package}}\"",
+    "keywords": [
+      "docker",
+      "exec",
+      "install",
+      "package",
+      "container",
+      "debian",
+      "ubuntu",
+      "apt",
+      "shell"
+    ]
+  },
+  {
+    "title": "docker",
+    "description": "Attach the terminal to the standard input, output, and error streams of a running container.",
+    "command": "docker attach {{container}}",
+    "keywords": [
+      "docker",
+      "attach",
+      "container",
+      "terminal",
+      "streams",
+      "stdin",
+      "stdout",
+      "stderr"
+    ]
+  },
+  {
+    "title": "docker",
+    "description": "Grant a single Linux capability to a container.",
+    "command": "docker run --cap-add {{capability}} {{image}}",
+    "keywords": [
+      "docker",
+      "run",
+      "capability",
+      "cap-add",
+      "linux",
+      "grant",
+      "container",
+      "privilege"
+    ]
+  },
+  {
+    "title": "docker",
+    "description": "Expose a single host device inside a container.",
+    "command": "docker run --device {{device}} {{image}}",
+    "keywords": [
+      "docker",
+      "run",
+      "device",
+      "host",
+      "expose",
+      "container",
+      "hardware",
+      "pass"
+    ]
+  },
+  {
+    "title": "docker",
+    "description": "Run the Cowrie SSH and Telnet honeypot, publishing its listener port.",
+    "command": "docker run -p {{port}}:2222 cowrie:latest",
+    "keywords": [
+      "docker",
+      "run",
+      "cowrie",
+      "honeypot",
+      "ssh",
+      "telnet",
+      "port",
+      "publish",
+      "security"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "List the commits where a path was added.",
+    "command": "git log --diff-filter=A -- {{path}}",
+    "keywords": [
+      "git",
+      "log",
+      "commits",
+      "path",
+      "added",
+      "diff-filter",
+      "history",
+      "created"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Preview a text replacement across repository history without rewriting it.",
+    "command": "git filter-repo --dry-run --replace-text {{file}}",
+    "keywords": [
+      "git",
+      "filter-repo",
+      "dry-run",
+      "replace",
+      "text",
+      "preview",
+      "history",
+      "rewrite"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Clone a local repository as a mirror without hardlinking objects, so the copy is safe to rewrite.",
+    "command": "git clone --mirror --no-local {{path}} {{destination}}",
+    "keywords": [
+      "git",
+      "clone",
+      "mirror",
+      "no-local",
+      "local",
+      "hardlink",
+      "safe",
+      "rewrite",
+      "copy"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "After a history rewrite, overwrite every branch on the remote.",
+    "command": "git push --force --all",
+    "keywords": [
+      "git",
+      "push",
+      "force",
+      "all",
+      "branches",
+      "overwrite",
+      "remote",
+      "rewrite"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "After a history rewrite, overwrite every tag on the remote.",
+    "command": "git push --force --tags",
+    "keywords": [
+      "git",
+      "push",
+      "force",
+      "tags",
+      "overwrite",
+      "remote",
+      "rewrite",
+      "release"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Expire all reflog entries older than a chosen time so the objects become unreachable.",
+    "command": "git reflog expire --expire={{time}} --all",
+    "keywords": [
+      "git",
+      "reflog",
+      "expire",
+      "time",
+      "all",
+      "unreachable",
+      "objects",
+      "history"
+    ]
+  },
+  {
+    "title": "diff",
+    "description": "Before pushing, preview the difference between the original and the rewritten fast-export streams.",
+    "command": "diff --color .git/filter-repo/fast-export.original .git/filter-repo/fast-export.filtered",
+    "keywords": [
+      "diff",
+      "color",
+      "filter-repo",
+      "fast-export",
+      "original",
+      "filtered",
+      "preview",
+      "rewrite"
+    ]
+  },
+  {
+    "title": "nmap",
+    "description": "Skip host discovery, scan every TCP port, and turn on version, script, OS, and trace detection.",
+    "command": "nmap -Pn -p- -A {{host}}",
+    "keywords": [
+      "nmap",
+      "scan",
+      "every",
+      "tcp",
+      "port",
+      "skip",
+      "discovery",
+      "aggressive",
+      "version",
+      "os"
+    ]
+  },
+  {
+    "title": "nmap",
+    "description": "Run an idle zombie scan through a host that has an idle IP stack.",
+    "command": "nmap -Pn -sI {{zombie}} {{host}}",
+    "keywords": [
+      "nmap",
+      "idle",
+      "zombie",
+      "scan",
+      "through",
+      "host",
+      "proxy",
+      "spoof"
+    ]
+  },
+  {
+    "title": "nmap",
+    "description": "Print each packet that Nmap sends and receives.",
+    "command": "nmap --packet-trace {{host}}",
+    "keywords": [
+      "nmap",
+      "packet",
+      "trace",
+      "print",
+      "every",
+      "sends",
+      "receives",
+      "debug"
+    ]
+  },
+  {
+    "title": "bettercap",
+    "description": "On a named interface instead of the default gateway, start an interactive Bettercap session.",
+    "command": "bettercap -iface {{interface}}",
+    "keywords": [
+      "bettercap",
+      "interactive",
+      "interface",
+      "named",
+      "network",
+      "session",
+      "iface",
+      "instead"
+    ]
+  },
+  {
+    "title": "bettercap",
+    "description": "Load a Bettercap caplet, then override its ARP target from the command line.",
+    "command": "bettercap -caplet {{caplet}} -eval \"set arp.spoof.targets {{ip}}\"",
+    "keywords": [
+      "bettercap",
+      "caplet",
+      "load",
+      "override",
+      "arp",
+      "target",
+      "command",
+      "spoof"
+    ]
+  },
+  {
+    "title": "python3",
+    "description": "In a one-shot shell command, summarize every packet in a capture file with Scapy.",
+    "command": "python3 -c 'from scapy.all import sniff; sniff(offline=\"{{path}}\", prn=lambda p: p.summary())'",
+    "keywords": [
+      "python3",
+      "scapy",
+      "summarize",
+      "packet",
+      "capture",
+      "pcap",
+      "one-shot",
+      "sniff"
+    ]
+  },
+  {
+    "title": "glow",
+    "description": "Render Markdown in the pager without wrapping the long lines.",
+    "command": "glow -p -w 0 {{file}}",
+    "keywords": [
+      "glow",
+      "markdown",
+      "pager",
+      "without",
+      "wrapping",
+      "long",
+      "lines",
+      "render"
+    ]
+  },
+  {
+    "title": "boxes",
+    "description": "List the box designs available for boxes to draw.",
+    "command": "boxes -l",
+    "keywords": [
+      "boxes",
+      "list",
+      "designs",
+      "draw",
+      "box",
+      "ascii",
+      "art",
+      "available"
+    ]
+  },
+  {
+    "title": "boxes",
+    "description": "Draw a box around text, then render the result as large ASCII letters.",
+    "command": "echo {{text}} | boxes | figlet",
+    "keywords": [
+      "boxes",
+      "figlet",
+      "draw",
+      "box",
+      "text",
+      "large",
+      "ascii",
+      "letters",
+      "pipeline"
+    ]
+  },
+  {
+    "title": "boxes",
+    "description": "Draw a box spanning the current terminal width.",
+    "command": "echo {{text}} | boxes -d bear -s $COLUMNS",
+    "keywords": [
+      "boxes",
+      "draw",
+      "box",
+      "terminal",
+      "width",
+      "columns",
+      "bear",
+      "full"
+    ]
+  },
+  {
+    "title": "boxes",
+    "description": "For a design with fixed border overhead, adjust the box width.",
+    "command": "echo {{text}} | boxes -d spring -s $((COLUMNS-9))",
+    "keywords": [
+      "boxes",
+      "adjust",
+      "width",
+      "design",
+      "border",
+      "overhead",
+      "spring",
+      "columns"
+    ]
+  },
+  {
+    "title": "nyancat",
+    "description": "Run the animated Nyan Cat inside the terminal.",
+    "command": "nyancat",
+    "keywords": [
+      "nyancat",
+      "animated",
+      "terminal",
+      "ascii",
+      "art",
+      "cat",
+      "animation"
+    ]
   }
 ]

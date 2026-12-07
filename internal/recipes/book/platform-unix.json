@@ -12701,5 +12701,251 @@
       "path",
       "components"
     ]
+  },
+  {
+    "title": "man",
+    "description": "Display every matching intro man page, not just the first.",
+    "command": "man -a intro",
+    "keywords": [
+      "man",
+      "manual",
+      "intro",
+      "all",
+      "pages",
+      "display",
+      "every"
+    ]
+  },
+  {
+    "title": "ln",
+    "description": "Create a symbolic link verbosely, prompting before replacing an existing link.",
+    "command": "ln -svi {{target}} {{link}}",
+    "keywords": [
+      "ln",
+      "symbolic",
+      "link",
+      "verbose",
+      "interactive",
+      "prompt",
+      "replace"
+    ]
+  },
+  {
+    "title": "mount",
+    "description": "Mount every filesystem that fstab lists.",
+    "command": "mount -a",
+    "keywords": [
+      "mount",
+      "fstab",
+      "filesystems",
+      "all",
+      "boot",
+      "attach"
+    ]
+  },
+  {
+    "title": "vim",
+    "description": "Write a buffer that was opened without sudo, piping it to sudo tee.",
+    "command": ":w !sudo tee % > /dev/null",
+    "keywords": [
+      "vim",
+      "write",
+      "save",
+      "readonly",
+      "sudo",
+      "tee",
+      "buffer",
+      "permission"
+    ]
+  },
+  {
+    "title": "gdb",
+    "description": "Load a core dump in batch mode and print a backtrace, with no interactive session.",
+    "command": "gdb -q -batch -ex 'bt' {{program}} {{core}}",
+    "keywords": [
+      "gdb",
+      "core",
+      "dump",
+      "batch",
+      "backtrace",
+      "bt",
+      "crash",
+      "debug"
+    ]
+  },
+  {
+    "title": "gdb",
+    "description": "In batch mode, disassemble a single symbol.",
+    "command": "gdb -q -batch -ex 'disas {{symbol}}' {{program}}",
+    "keywords": [
+      "gdb",
+      "disassemble",
+      "symbol",
+      "batch",
+      "disas",
+      "program",
+      "debug",
+      "assembly"
+    ]
+  },
+  {
+    "title": "tcpdump",
+    "description": "Disable promiscuous mode, capturing only traffic to or from the local host.",
+    "command": "tcpdump -p",
+    "keywords": [
+      "tcpdump",
+      "promiscuous",
+      "disable",
+      "local",
+      "host",
+      "capture",
+      "traffic",
+      "no-promisc"
+    ]
+  },
+  {
+    "title": "tcpdump",
+    "description": "Stop the capture after a fixed number of packets.",
+    "command": "tcpdump -c {{count}}",
+    "keywords": [
+      "tcpdump",
+      "stop",
+      "capture",
+      "fixed",
+      "number",
+      "packets",
+      "count",
+      "limit"
+    ]
+  },
+  {
+    "title": "tcpdump",
+    "description": "Capture traffic that does not involve a single host.",
+    "command": "tcpdump not host {{host}}",
+    "keywords": [
+      "tcpdump",
+      "host",
+      "traffic",
+      "capture",
+      "filter",
+      "not"
+    ]
+  },
+  {
+    "title": "tshark",
+    "description": "Print matching traffic as a full hex dump.",
+    "command": "tshark --hexdump all host {{host}} and port {{port}}",
+    "keywords": [
+      "tshark",
+      "hexdump",
+      "full",
+      "hex",
+      "dump",
+      "host",
+      "port",
+      "traffic",
+      "capture"
+    ]
+  },
+  {
+    "title": "dhcpcd",
+    "description": "Renew the DHCP lease currently held.",
+    "command": "dhcpcd --renew",
+    "keywords": [
+      "dhcpcd",
+      "dhcp",
+      "renew",
+      "lease",
+      "address",
+      "network",
+      "refresh"
+    ]
+  },
+  {
+    "title": "ettercap",
+    "description": "Start an ARP spoofing session in text mode with the DNS spoof plugin.",
+    "command": "ettercap -T -M arp:local -P dns_spoof {{targets}}",
+    "keywords": [
+      "ettercap",
+      "text",
+      "arp",
+      "spoof",
+      "dns",
+      "plugin",
+      "mitm",
+      "targets"
+    ]
+  },
+  {
+    "title": "proxychains",
+    "description": "Tunnel an Nmap scan through the proxies listed in the proxychains configuration.",
+    "command": "proxychains nmap -vv {{subnet}}",
+    "keywords": [
+      "proxychains",
+      "tunnel",
+      "nmap",
+      "scan",
+      "proxies",
+      "configuration",
+      "subnet"
+    ]
+  },
+  {
+    "title": "nc",
+    "description": "Listen in verbose mode on a TCP port.",
+    "command": "nc -vlp {{port}}",
+    "keywords": [
+      "nc",
+      "netcat",
+      "listen",
+      "verbose",
+      "tcp",
+      "port",
+      "server"
+    ]
+  },
+  {
+    "title": "nc",
+    "description": "Send a file, closing the connection on EOF.",
+    "command": "nc -N {{host}} {{port}} < {{file}}",
+    "keywords": [
+      "nc",
+      "netcat",
+      "send",
+      "file",
+      "close",
+      "eof",
+      "connection",
+      "tcp"
+    ]
+  },
+  {
+    "title": "nc",
+    "description": "Serve a file's last line to the next client that connects.",
+    "command": "nc -l -p {{port}} < <(tail -n 1 {{file}})",
+    "keywords": [
+      "nc",
+      "netcat",
+      "serve",
+      "last",
+      "line",
+      "file",
+      "client",
+      "listen"
+    ]
+  },
+  {
+    "title": "busybox",
+    "description": "Install a symlink for every BusyBox applet in a directory.",
+    "command": "busybox --install -s {{directory}}",
+    "keywords": [
+      "busybox",
+      "install",
+      "applet",
+      "symlink",
+      "directory",
+      "all",
+      "utilities"
+    ]
   }
 ]

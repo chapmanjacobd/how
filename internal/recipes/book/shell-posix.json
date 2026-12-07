@@ -1084,5 +1084,122 @@
       "virtual",
       "environment"
     ]
+  },
+  {
+    "title": "set",
+    "description": "Turn on noclobber so redirection cannot overwrite a regular file that already exists.",
+    "command": "set -C",
+    "keywords": [
+      "noclobber",
+      "overwrite",
+      "redirection",
+      "existing",
+      "file",
+      "protect",
+      "shell",
+      "option"
+    ]
+  },
+  {
+    "title": "\\ls",
+    "description": "Bypass a shell alias so the real command runs.",
+    "command": "\\ls",
+    "keywords": [
+      "bypass",
+      "alias",
+      "real",
+      "command",
+      "backslash",
+      "escape",
+      "shell"
+    ]
+  },
+  {
+    "title": "is_int",
+    "description": "Test if a value is an integer by having printf parse it.",
+    "command": "is_int() { printf %d \"$1\" >/dev/null 2>&1; }",
+    "keywords": [
+      "integer",
+      "test",
+      "validate",
+      "number",
+      "printf",
+      "function",
+      "numeric"
+    ]
+  },
+  {
+    "title": "read",
+    "description": "Parse a file of key=value pairs without sourcing it.",
+    "command": "while IFS=\"=\" read -r key val; do printf '%s: %s\\n' \"$key\" \"$val\"; done < {{file}}",
+    "keywords": [
+      "parse",
+      "key",
+      "value",
+      "file",
+      "without",
+      "sourcing",
+      "read",
+      "properties"
+    ]
+  },
+  {
+    "title": "eval",
+    "description": "Create, in POSIX shell, a variable whose name is built from another variable.",
+    "command": "eval \"{{prefix}}_$var=value\"",
+    "keywords": [
+      "create",
+      "variable",
+      "dynamic",
+      "name",
+      "prefix",
+      "eval",
+      "posix",
+      "indirect"
+    ]
+  },
+  {
+    "title": "read",
+    "description": "Read a file line by line and still process a final line with no trailing newline.",
+    "command": "while IFS= read -r line || [ -n \"$line\" ]; do printf '%s\\n' \"$line\"; done < {{file}}",
+    "keywords": [
+      "read",
+      "file",
+      "line",
+      "final",
+      "without",
+      "trailing",
+      "newline",
+      "last",
+      "posix"
+    ]
+  },
+  {
+    "title": "editor",
+    "description": "Open a file in the user's editor, with a fallback for when EDITOR is unset.",
+    "command": "\"${EDITOR:-vi}\" {{file}}",
+    "keywords": [
+      "editor",
+      "open",
+      "file",
+      "fallback",
+      "default",
+      "environment",
+      "variable",
+      "vi"
+    ]
+  },
+  {
+    "title": "printf",
+    "description": "Show the option flags that are active in the shell.",
+    "command": "printf '%s\\n' \"$-\"",
+    "keywords": [
+      "shell",
+      "option",
+      "flags",
+      "state",
+      "settings",
+      "active"
+    ]
   }
 ]

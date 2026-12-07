@@ -2319,5 +2319,271 @@
       "presses",
       "trap"
     ]
+  },
+  {
+    "title": "bash",
+    "description": "Source the result of process substitution in the current shell.",
+    "command": ". <({{command}})",
+    "keywords": [
+      "source",
+      "dot",
+      "process",
+      "substitution",
+      "current",
+      "shell",
+      "evaluate"
+    ]
+  },
+  {
+    "title": "trim_string",
+    "description": "Trim leading and trailing whitespace using parameter expansion only.",
+    "command": "trim_string() { local s=${1#\"${1%%[![:space:]]*}\"}; printf '%s\\n' \"${s%\"${s##*[![:space:]]}\"}\"; }",
+    "keywords": [
+      "trim",
+      "whitespace",
+      "string",
+      "parameter",
+      "expansion",
+      "function",
+      "without",
+      "sed"
+    ]
+  },
+  {
+    "title": "trim_all",
+    "description": "Collapse runs of whitespace without enabling glob expansion.",
+    "command": "trim_all() { set -f; set -- $1; printf '%s\\n' \"$*\"; set +f; }",
+    "keywords": [
+      "trim",
+      "collapse",
+      "whitespace",
+      "words",
+      "glob",
+      "function",
+      "without"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Swap every character's case in a Bash variable.",
+    "command": "printf '%s\\n' \"${var~~}\"",
+    "keywords": [
+      "swap",
+      "case",
+      "toggle",
+      "invert",
+      "uppercase",
+      "lowercase",
+      "variable",
+      "bash"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Remove both single and double quotes from a string using parameter expansion.",
+    "command": "printf '%s\\n' \"${var//[\\\"\\']/}\"",
+    "keywords": [
+      "remove",
+      "strip",
+      "quotes",
+      "single",
+      "double",
+      "string",
+      "parameter",
+      "expansion"
+    ]
+  },
+  {
+    "title": "reverse_array",
+    "description": "Print array elements from last to first, without tac.",
+    "command": "reverse_array() { local i; for ((i=$#-1; i>=0; i--)); do printf '%s\\n' \"${@:i+1:1}\"; done; }",
+    "keywords": [
+      "array",
+      "last",
+      "first",
+      "tac",
+      "function",
+      "backwards",
+      "without"
+    ]
+  },
+  {
+    "title": "remove_array_dups",
+    "description": "Remove duplicate elements from an array using an associative array.",
+    "command": "remove_array_dups() { declare -A seen; for i in \"$@\"; do [[ $i ]] && seen[\"${i:- }\"]=1; done; printf '%s\\n' \"${!seen[@]}\"; }",
+    "keywords": [
+      "remove",
+      "duplicate",
+      "array",
+      "elements",
+      "associative",
+      "dedupe",
+      "unique",
+      "function"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Choose one random element from an array.",
+    "command": "printf '%s\\n' \"${arr[RANDOM % ${#arr[@]}]}\"",
+    "keywords": [
+      "random",
+      "element",
+      "array",
+      "choose",
+      "pick",
+      "select",
+      "bash"
+    ]
+  },
+  {
+    "title": "for",
+    "description": "Loop over numbers in a fixed brace range.",
+    "command": "for i in {0..100}; do printf '%s\\n' \"$i\"; done",
+    "keywords": [
+      "loop",
+      "brace",
+      "range",
+      "fixed",
+      "numbers",
+      "iterate",
+      "for"
+    ]
+  },
+  {
+    "title": "read",
+    "description": "Assign the contents of a file to a variable, without cat or a subshell.",
+    "command": "file_data=\"$(<{{file}})\"",
+    "keywords": [
+      "assign",
+      "file",
+      "contents",
+      "variable",
+      "without",
+      "cat",
+      "subshell",
+      "data"
+    ]
+  },
+  {
+    "title": "compgen",
+    "description": "Count the files matching a glob without expanding it into the argument list.",
+    "command": "compgen -G \"{{glob}}\" | wc -l",
+    "keywords": [
+      "count",
+      "files",
+      "glob",
+      "compgen",
+      "without",
+      "expansion",
+      "match",
+      "wc"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Expand a variable whose name comes from another variable, without eval.",
+    "command": "printf '%s\\n' \"${!ref}\"",
+    "keywords": [
+      "indirect",
+      "variable",
+      "reference",
+      "indirection",
+      "name",
+      "without",
+      "eval",
+      "bash"
+    ]
+  },
+  {
+    "title": "echo",
+    "description": "Generate a brace-expansion range that uses an increment.",
+    "command": "echo {1..10..2}",
+    "keywords": [
+      "brace",
+      "expansion",
+      "range",
+      "increment",
+      "step",
+      "sequence",
+      "numbers"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Use the arithmetic ternary operator when setting a variable.",
+    "command": "((var = var2 > var ? var2 : var))",
+    "keywords": [
+      "arithmetic",
+      "ternary",
+      "conditional",
+      "operator",
+      "variable",
+      "maximum",
+      "set"
+    ]
+  },
+  {
+    "title": "read",
+    "description": "Read from a process-substitution pipe with a timeout to sleep without an external sleep command.",
+    "command": "read -rt {{seconds}} <> <(:) || :",
+    "keywords": [
+      "sleep",
+      "without",
+      "external",
+      "read",
+      "timeout",
+      "process",
+      "substitution",
+      "delay",
+      "pipe",
+      "process substitution",
+      "external sleep",
+      "sleep command"
+    ]
+  },
+  {
+    "title": "exec",
+    "description": "Open a reusable file descriptor for sub-second sleeps using read -t.",
+    "command": "exec {fd}<> <(:)",
+    "keywords": [
+      "exec",
+      "file",
+      "descriptor",
+      "reusable",
+      "subsecond",
+      "sleep",
+      "read",
+      "timeout"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Strip the declare -f prefix from every element of a function-listing array.",
+    "command": "for func in \"${funcs[@]//declare -f }\"; do printf '%s\\n' \"$func\"; done",
+    "keywords": [
+      "strip",
+      "declare",
+      "prefix",
+      "function",
+      "listing",
+      "array",
+      "names",
+      "bash"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Build an underline matching the length of a heading.",
+    "command": "printf '%s\\n' \"${head//?/-}\"",
+    "keywords": [
+      "underline",
+      "heading",
+      "length",
+      "separator",
+      "rule",
+      "dashes",
+      "bash"
+    ]
   }
 ]
