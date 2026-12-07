@@ -46,5 +46,11 @@
     "description": "Rerun the last command that starts with a prefix",
     "command": "!{{pattern}}",
     "keywords": ["rerun", "repeat", "last", "command", "starts", "started", "prefix", "history", "bang", "git"]
+  },
+  {
+    "title": "disown",
+    "description": "Close the shell but leave background jobs running",
+    "command": "disown -a && exit",
+    "keywords": ["close", "shell", "background", "jobs", "disown", "exit"]
   }
 ]

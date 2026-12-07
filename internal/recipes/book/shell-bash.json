@@ -1482,5 +1482,45 @@
       "aliases",
       "bash"
     ]
+  },
+  {
+    "title": "history",
+    "description": "Count command frequency in Bash history",
+    "command": "history | awk '{CMD[$2]++;count++;}END { for (a in CMD)print CMD[a] \" \" CMD[a]/count*100 \"% \" a;}' | grep -v \"./\" | column -c3 -s \" \" -t | sort -nr | nl | head -n 20",
+    "keywords": [
+      "bash",
+      "history",
+      "count",
+      "frequency",
+      "command"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Test whether a remote TCP port is open with /dev/tcp",
+    "command": "timeout 1 bash -c '</dev/tcp/{{host}}/{{port}}' >/dev/null 2>&1; echo $?",
+    "keywords": [
+      "test",
+      "remote",
+      "tcp",
+      "port",
+      "open",
+      "dev/tcp",
+      "bash"
+    ]
+  },
+  {
+    "title": "bash",
+    "description": "Open a TCP socket in Bash",
+    "command": "exec 5<>/dev/tcp/{{host}}/{{port}}; cat <&5 & cat >&5; exec 5>&-",
+    "keywords": [
+      "open",
+      "tcp",
+      "socket",
+      "bash",
+      "dev/tcp",
+      "read",
+      "write"
+    ]
   }
 ]

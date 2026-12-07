@@ -4496,5 +4496,881 @@
       "repository",
       "du"
     ]
+  },
+  {
+    "title": "lsof",
+    "description": "Show processes with open internet connections",
+    "command": "lsof -P -i -n",
+    "keywords": [
+      "lsof",
+      "network",
+      "connections",
+      "process",
+      "internet",
+      "ports"
+    ]
+  },
+  {
+    "title": "lsof",
+    "description": "List every listening TCP and UDP port with its process",
+    "command": "lsof -Pan -i tcp -i udp",
+    "keywords": [
+      "lsof",
+      "listening",
+      "tcp",
+      "udp",
+      "port",
+      "process"
+    ]
+  },
+  {
+    "title": "lsof",
+    "description": "Show the working directory of a process",
+    "command": "lsof -p {{pid}} | grep cwd",
+    "keywords": [
+      "lsof",
+      "process",
+      "working",
+      "directory",
+      "cwd"
+    ]
+  },
+  {
+    "title": "lsof",
+    "description": "Show the largest open files under a path",
+    "command": "lsof {{path}} | awk '{ if($7 > 1048576) print $7/1048576 \"MB\" \" \" $9 \" \" $1 }' | sort -n -u | tail | column -t",
+    "keywords": [
+      "lsof",
+      "largest",
+      "open",
+      "files",
+      "size",
+      "process"
+    ]
+  },
+  {
+    "title": "fuser",
+    "description": "Show which processes use a file or directory",
+    "command": "fuser -v {{path}}",
+    "keywords": [
+      "fuser",
+      "process",
+      "file",
+      "directory",
+      "users",
+      "open"
+    ]
+  },
+  {
+    "title": "fuser",
+    "description": "Show the process listening on a UDP port",
+    "command": "fuser -v {{port}}/udp",
+    "keywords": [
+      "fuser",
+      "process",
+      "listening",
+      "udp",
+      "port"
+    ]
+  },
+  {
+    "title": "ps",
+    "description": "Show a scrollable process tree with full details",
+    "command": "ps awwfux | less -S",
+    "keywords": [
+      "ps",
+      "process",
+      "tree",
+      "details",
+      "scroll"
+    ]
+  },
+  {
+    "title": "diff",
+    "description": "Compare the file trees of two directories",
+    "command": "diff <(cd {{path}} && find | sort) <(cd {{destination}} && find | sort)",
+    "keywords": [
+      "diff",
+      "compare",
+      "directory",
+      "trees",
+      "files",
+      "structure"
+    ]
+  },
+  {
+    "title": "diff",
+    "description": "Compare the output of two commands",
+    "command": "diff <({{command1}}) <({{command2}})",
+    "keywords": [
+      "diff",
+      "compare",
+      "output",
+      "commands"
+    ]
+  },
+  {
+    "title": "vimdiff",
+    "description": "Compare two JSON files side by side",
+    "command": "vimdiff <(jq -S . {{path}}) <(jq -S . {{destination}})",
+    "keywords": [
+      "vimdiff",
+      "compare",
+      "json",
+      "files",
+      "diff",
+      "vim"
+    ]
+  },
+  {
+    "title": "tail",
+    "description": "Show the top IP addresses in an access log",
+    "command": "tail -n 10000 {{path}} | awk '{print $1}' | sort | uniq -c | sort -n | tail",
+    "keywords": [
+      "tail",
+      "access",
+      "log",
+      "top",
+      "ip",
+      "addresses",
+      "apache",
+      "nginx"
+    ]
+  },
+  {
+    "title": "tail",
+    "description": "Show only server errors from a live web log",
+    "command": "tail -n 100 -f {{path}} | grep 'HTTP/[1-2].[0-1]\" [5]'",
+    "keywords": [
+      "tail",
+      "web",
+      "log",
+      "server",
+      "errors",
+      "5xx",
+      "follow"
+    ]
+  },
+  {
+    "title": "who",
+    "description": "Show the system boot time from the who login records",
+    "command": "who -b",
+    "keywords": [
+      "who",
+      "boot",
+      "time",
+      "login",
+      "records",
+      "uptime"
+    ]
+  },
+  {
+    "title": "last",
+    "description": "Show the most recent reboots",
+    "command": "last -x reboot | head -n 5",
+    "keywords": [
+      "last",
+      "reboot",
+      "history",
+      "recent",
+      "boot"
+    ]
+  },
+  {
+    "title": "screen",
+    "description": "Start a detached screen session",
+    "command": "screen -d -m {{command}}",
+    "keywords": [
+      "screen",
+      "detached",
+      "session",
+      "start",
+      "background"
+    ]
+  },
+  {
+    "title": "screen",
+    "description": "Attach to a detached screen session",
+    "command": "screen -r -d {{pid}}",
+    "keywords": [
+      "screen",
+      "attach",
+      "detached",
+      "session",
+      "resume"
+    ]
+  },
+  {
+    "title": "du",
+    "description": "Show the twenty biggest directories with human-readable sizes",
+    "command": "du {{path}} | sort -r -n | awk '{split(\"K M G\",v); s=1; while($1>1024){$1/=1024; s++} print int($1)\" \"v[s]\"\\t\"$2}' | head -n 20",
+    "keywords": [
+      "du",
+      "directories",
+      "biggest",
+      "size",
+      "disk",
+      "usage"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Test a TLS connection and print the certificate chain",
+    "command": "echo | openssl s_client -connect {{host}}:{{port}} -showcerts",
+    "keywords": [
+      "openssl",
+      "tls",
+      "connection",
+      "certificate",
+      "chain",
+      "test"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Test a TLS connection with SNI and certificate status",
+    "command": "echo | openssl s_client -showcerts -servername {{host}} -connect {{host}}:{{port}}",
+    "keywords": [
+      "openssl",
+      "tls",
+      "sni",
+      "certificate",
+      "status",
+      "test"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Test a TLS connection with a specific protocol version",
+    "command": "openssl s_client -tls1_2 -connect {{host}}:{{port}}",
+    "keywords": [
+      "openssl",
+      "tls",
+      "protocol",
+      "version",
+      "tls1_2",
+      "test"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Generate an RSA private key",
+    "command": "openssl genrsa -out {{destination}} 4096",
+    "keywords": [
+      "openssl",
+      "generate",
+      "rsa",
+      "private",
+      "key",
+      "4096"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Generate a self-signed certificate",
+    "command": "openssl req -x509 -newkey rsa:4096 -nodes -keyout {{key}} -out {{cert}} -days 365 -subj '/CN={{host}}'",
+    "keywords": [
+      "openssl",
+      "generate",
+      "self-signed",
+      "certificate",
+      "rsa",
+      "x509"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Generate a certificate signing request",
+    "command": "openssl req -new -key {{key}} -out {{csr}}",
+    "keywords": [
+      "openssl",
+      "generate",
+      "certificate",
+      "signing",
+      "request",
+      "csr"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Extract certificates from a PKCS#12 file",
+    "command": "openssl pkcs12 -in {{path}} -nodes -out {{destination}}",
+    "keywords": [
+      "openssl",
+      "extract",
+      "certificates",
+      "pkcs12",
+      "pfx",
+      "pem"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Show the contents of a certificate",
+    "command": "openssl x509 -noout -text -in {{path}}",
+    "keywords": [
+      "openssl",
+      "show",
+      "certificate",
+      "contents",
+      "x509",
+      "inspect"
+    ]
+  },
+  {
+    "title": "openssl",
+    "description": "Check whether a private key and certificate match",
+    "command": "(openssl rsa -noout -modulus -in {{key}} | openssl md5; openssl x509 -noout -modulus -in {{cert}} | openssl md5) | uniq",
+    "keywords": [
+      "openssl",
+      "check",
+      "private",
+      "key",
+      "certificate",
+      "match",
+      "modulus"
+    ]
+  },
+  {
+    "title": "tcpdump",
+    "description": "Capture traffic for a host and port",
+    "command": "tcpdump -ne -i {{interface}} -Q in host {{host}} and port {{port}}",
+    "keywords": [
+      "tcpdump",
+      "capture",
+      "traffic",
+      "host",
+      "port",
+      "interface"
+    ]
+  },
+  {
+    "title": "tcpdump",
+    "description": "Capture packets to a pcap file",
+    "command": "tcpdump -ne -i {{interface}} -Q in host {{host}} and port {{port}} -c {{count}} -w {{destination}}",
+    "keywords": [
+      "tcpdump",
+      "capture",
+      "packets",
+      "pcap",
+      "file",
+      "write"
+    ]
+  },
+  {
+    "title": "tcpdump",
+    "description": "Show HTTP payload as ASCII",
+    "command": "tcpdump -i {{interface}} -A -s0 port {{port}}",
+    "keywords": [
+      "tcpdump",
+      "http",
+      "payload",
+      "ascii",
+      "port",
+      "capture"
+    ]
+  },
+  {
+    "title": "tcpdump",
+    "description": "Extract HTTP User-Agent headers from traffic",
+    "command": "tcpdump -ei {{interface}} -nn -A -s1500 -l | grep 'User-Agent:'",
+    "keywords": [
+      "tcpdump",
+      "http",
+      "user-agent",
+      "headers",
+      "traffic",
+      "extract"
+    ]
+  },
+  {
+    "title": "tcpdump",
+    "description": "Rotate capture files hourly",
+    "command": "tcpdump -ei {{interface}} -w {{destination}}-%H.pcap -G 3600 -C 200",
+    "keywords": [
+      "tcpdump",
+      "rotate",
+      "capture",
+      "files",
+      "hourly",
+      "pcap"
+    ]
+  },
+  {
+    "title": "ngrep",
+    "description": "Search packet payloads for a string",
+    "command": "ngrep -d {{interface}} '{{pattern}}'",
+    "keywords": [
+      "ngrep",
+      "search",
+      "packet",
+      "payload",
+      "string",
+      "network"
+    ]
+  },
+  {
+    "title": "hping3",
+    "description": "Send a TCP SYN to a port",
+    "command": "hping3 -V -c 1 -S -p {{port}} {{host}}",
+    "keywords": [
+      "hping3",
+      "tcp",
+      "syn",
+      "port",
+      "probe",
+      "packet"
+    ]
+  },
+  {
+    "title": "hping3",
+    "description": "Send an ICMP echo request",
+    "command": "hping3 -V -c 1 -1 -C 8 {{host}}",
+    "keywords": [
+      "hping3",
+      "icmp",
+      "echo",
+      "ping",
+      "request"
+    ]
+  },
+  {
+    "title": "nc",
+    "description": "Send a directory over TCP with tar",
+    "command": "tar czf - {{path}} | nc {{host}} {{port}}",
+    "keywords": [
+      "nc",
+      "netcat",
+      "send",
+      "directory",
+      "tar",
+      "tcp",
+      "transfer"
+    ]
+  },
+  {
+    "title": "nc",
+    "description": "Receive a directory over TCP with tar",
+    "command": "nc -l {{port}} | tar xzf -",
+    "keywords": [
+      "nc",
+      "netcat",
+      "receive",
+      "directory",
+      "tar",
+      "tcp",
+      "transfer"
+    ]
+  },
+  {
+    "title": "gnutls-cli",
+    "description": "Test a TLS connection with SNI",
+    "command": "gnutls-cli -p {{port}} {{host}}",
+    "keywords": [
+      "gnutls-cli",
+      "tls",
+      "sni",
+      "test",
+      "connection",
+      "certificate"
+    ]
+  },
+  {
+    "title": "gnutls-cli",
+    "description": "Test a TLS connection without SNI using gnutls",
+    "command": "gnutls-cli --disable-sni -p {{port}} {{host}}",
+    "keywords": [
+      "gnutls-cli",
+      "tls",
+      "sni",
+      "disable",
+      "test",
+      "connection"
+    ]
+  },
+  {
+    "title": "socat",
+    "description": "Test a remote TCP port",
+    "command": "socat - TCP4:{{host}}:{{port}}",
+    "keywords": [
+      "socat",
+      "test",
+      "remote",
+      "tcp",
+      "port",
+      "connection"
+    ]
+  },
+  {
+    "title": "socat",
+    "description": "Forward TCP traffic to a Unix socket",
+    "command": "socat TCP-LISTEN:{{port}},bind=127.0.0.1,reuseaddr,fork,su=nobody UNIX-CLIENT:{{path}}",
+    "keywords": [
+      "socat",
+      "forward",
+      "tcp",
+      "unix",
+      "socket",
+      "proxy"
+    ]
+  },
+  {
+    "title": "netstat",
+    "description": "Show the number of connections per remote host",
+    "command": "netstat -an | awk '/ESTABLISHED/ { split($5,ip,\":\"); if (ip[1] !~ /^$/) print ip[1] }' | sort | uniq -c | sort -nr",
+    "keywords": [
+      "netstat",
+      "connections",
+      "remote",
+      "host",
+      "count",
+      "established"
+    ]
+  },
+  {
+    "title": "rsync",
+    "description": "Sync remote data as root using sudo",
+    "command": "rsync -avz --rsync-path='sudo rsync' {{path}}/ {{user}}@{{host}}:{{destination}}/",
+    "keywords": [
+      "rsync",
+      "sync",
+      "remote",
+      "root",
+      "sudo",
+      "upload"
+    ]
+  },
+  {
+    "title": "rsync",
+    "description": "Preview rsync changes without copying files",
+    "command": "rsync -avn --progress {{path}}/ {{destination}}/",
+    "keywords": [
+      "rsync",
+      "preview",
+      "dry-run",
+      "changes",
+      "without",
+      "copy"
+    ]
+  },
+  {
+    "title": "rsync",
+    "description": "Exclude a pattern while syncing",
+    "command": "rsync -av --exclude '{{pattern}}' {{path}}/ {{destination}}/",
+    "keywords": [
+      "rsync",
+      "exclude",
+      "pattern",
+      "sync",
+      "copy"
+    ]
+  },
+  {
+    "title": "host",
+    "description": "Resolve a domain with an external DNS server",
+    "command": "host {{host}} 1.1.1.1",
+    "keywords": [
+      "host",
+      "resolve",
+      "domain",
+      "dns",
+      "external",
+      "server"
+    ]
+  },
+  {
+    "title": "host",
+    "description": "Show the SOA record for a domain",
+    "command": "host -t SOA {{host}}",
+    "keywords": [
+      "host",
+      "soa",
+      "record",
+      "domain",
+      "dns",
+      "authority"
+    ]
+  },
+  {
+    "title": "dig",
+    "description": "Show only the answer section",
+    "command": "dig +noall +answer {{host}}",
+    "keywords": [
+      "dig",
+      "answer",
+      "section",
+      "dns",
+      "query"
+    ]
+  },
+  {
+    "title": "dig",
+    "description": "Trace DNS resolution from the root",
+    "command": "dig +trace {{host}}",
+    "keywords": [
+      "dig",
+      "trace",
+      "dns",
+      "resolution",
+      "root",
+      "query"
+    ]
+  },
+  {
+    "title": "dig",
+    "description": "Query a specific DNS server",
+    "command": "dig @1.1.1.1 {{host}}",
+    "keywords": [
+      "dig",
+      "query",
+      "specific",
+      "dns",
+      "server",
+      "cloudflare"
+    ]
+  },
+  {
+    "title": "certbot",
+    "description": "Generate a certificate with a 4096-bit key",
+    "command": "certbot certonly --standalone --rsa-key-size 4096 -d {{host}}",
+    "keywords": [
+      "certbot",
+      "certificate",
+      "generate",
+      "4096",
+      "rsa",
+      "letsencrypt"
+    ]
+  },
+  {
+    "title": "certbot",
+    "description": "Renew all certificates as a dry run",
+    "command": "certbot renew --dry-run",
+    "keywords": [
+      "certbot",
+      "renew",
+      "certificates",
+      "dry-run",
+      "letsencrypt"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Print lines matching a pattern",
+    "command": "awk '/{{pattern}}/' {{path}}",
+    "keywords": [
+      "awk",
+      "print",
+      "lines",
+      "matching",
+      "pattern",
+      "filter"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Print lines not matching a pattern",
+    "command": "awk '!/{{pattern}}/' {{path}}",
+    "keywords": [
+      "awk",
+      "print",
+      "lines",
+      "not",
+      "matching",
+      "pattern",
+      "filter"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Print matching lines with line numbers",
+    "command": "awk '/{{pattern}}/ {print NR \": \" $0}' {{path}}",
+    "keywords": [
+      "awk",
+      "print",
+      "matching",
+      "lines",
+      "line",
+      "numbers"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Print the last column of a file",
+    "command": "awk '{print $NF}' {{path}}",
+    "keywords": [
+      "awk",
+      "print",
+      "last",
+      "column",
+      "field",
+      "file"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Print lines longer than 80 characters",
+    "command": "awk 'length > 80' {{path}}",
+    "keywords": [
+      "awk",
+      "print",
+      "lines",
+      "longer",
+      "80",
+      "characters"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Print lines shorter than 80 characters",
+    "command": "awk 'length < 80' {{path}}",
+    "keywords": [
+      "awk",
+      "print",
+      "lines",
+      "shorter",
+      "80",
+      "characters"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Double-space a file",
+    "command": "awk '{print; print \"\"}' {{path}}",
+    "keywords": [
+      "awk",
+      "double",
+      "space",
+      "lines",
+      "blank",
+      "file"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Print the line after each match",
+    "command": "awk '/{{pattern}}/ {print; getline; print}' {{path}}",
+    "keywords": [
+      "awk",
+      "print",
+      "line",
+      "after",
+      "match",
+      "context"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Delete leading whitespace",
+    "command": "awk '{sub(/^[ \\t]+/, \"\")}1' {{path}}",
+    "keywords": [
+      "awk",
+      "delete",
+      "leading",
+      "whitespace",
+      "indent",
+      "trim"
+    ]
+  },
+  {
+    "title": "sed",
+    "description": "Delete a matching line and the next N lines",
+    "command": "sed '/{{pattern}}/,+{{count}}d' {{path}}",
+    "keywords": [
+      "sed",
+      "delete",
+      "matching",
+      "line",
+      "next",
+      "lines"
+    ]
+  },
+  {
+    "title": "sed",
+    "description": "Delete lines between two patterns",
+    "command": "sed '/{{start}}/,/{{end}}/d' {{path}}",
+    "keywords": [
+      "sed",
+      "delete",
+      "lines",
+      "between",
+      "patterns",
+      "range"
+    ]
+  },
+  {
+    "title": "grep",
+    "description": "Search for multiple patterns",
+    "command": "grep -e '{{pattern}}' -e '{{pattern2}}' {{path}}",
+    "keywords": [
+      "grep",
+      "search",
+      "multiple",
+      "patterns",
+      "match"
+    ]
+  },
+  {
+    "title": "grep",
+    "description": "Exclude multiple patterns",
+    "command": "grep -v -e '{{pattern}}' -e '{{pattern2}}' {{path}}",
+    "keywords": [
+      "grep",
+      "exclude",
+      "multiple",
+      "patterns",
+      "invert"
+    ]
+  },
+  {
+    "title": "grep",
+    "description": "Print only the matching part of each line",
+    "command": "grep -o '{{pattern}}' {{path}}",
+    "keywords": [
+      "grep",
+      "print",
+      "only",
+      "matching",
+      "part",
+      "output"
+    ]
+  },
+  {
+    "title": "chmod",
+    "description": "Remove executable permissions from files in the current directory",
+    "command": "chmod -R -x+X *",
+    "keywords": [
+      "chmod",
+      "remove",
+      "executable",
+      "permissions",
+      "files",
+      "directory"
+    ]
+  },
+  {
+    "title": "tr",
+    "description": "Remove non-printable characters",
+    "command": "tr -cd '[:print:]\\n' < {{path}}",
+    "keywords": [
+      "tr",
+      "remove",
+      "non-printable",
+      "characters",
+      "filter",
+      "text"
+    ]
+  },
+  {
+    "title": "reset",
+    "description": "Reset a garbled terminal",
+    "command": "reset",
+    "keywords": [
+      "reset",
+      "terminal",
+      "garbled",
+      "stty",
+      "fix"
+    ]
   }
 ]

@@ -268,5 +268,11 @@
     "description": "Prompt for input without bash-specific read options",
     "command": "printf '{{prompt}} '; read -r {{var}}",
     "keywords": ["prompt", "input", "read", "portable", "posix"]
+  },
+  {
+    "title": "fc",
+    "description": "Show shell history without line numbers",
+    "command": "fc -l -n 1",
+    "keywords": ["history", "show", "without", "line", "numbers", "fc"]
   }
 ]

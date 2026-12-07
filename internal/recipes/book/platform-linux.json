@@ -1294,5 +1294,107 @@
     "description": "Output /etc/passwd as JSON",
     "command": "column -J -s ':' -N USER,PW,UID,GID,GECOS,HOME,SHELL -H PW,GECOS /etc/passwd",
     "keywords": ["output", "etc", "passwd", "users", "json", "columns", "column"]
+  },
+  {
+    "title": "strace",
+    "description": "Trace a process and its child processes",
+    "command": "strace -f -p {{pid}}",
+    "keywords": ["strace", "trace", "process", "children", "syscalls"]
+  },
+  {
+    "title": "strace",
+    "description": "Trace a command for 30 seconds",
+    "command": "timeout 30 strace {{command}}",
+    "keywords": ["strace", "trace", "command", "timeout", "30", "seconds"]
+  },
+  {
+    "title": "strace",
+    "description": "Trace network system calls with timings",
+    "command": "strace -f -e trace=network -T -s 10000 {{command}}",
+    "keywords": ["strace", "network", "system", "calls", "timings", "syscalls"]
+  },
+  {
+    "title": "script",
+    "description": "Record a terminal session with timing",
+    "command": "script --timing={{destination}} {{path}}",
+    "keywords": ["script", "record", "terminal", "session", "timing", "typescript"]
+  },
+  {
+    "title": "scriptreplay",
+    "description": "Replay a recorded terminal session",
+    "command": "scriptreplay --timing={{destination}} {{path}}",
+    "keywords": ["scriptreplay", "replay", "terminal", "session", "timing", "record"]
+  },
+  {
+    "title": "dd",
+    "description": "Report progress of a running dd",
+    "command": "watch --interval 5 killall -USR1 dd",
+    "keywords": ["dd", "progress", "running", "status", "watch", "signal"]
+  },
+  {
+    "title": "readlink",
+    "description": "Show the working directory of a process",
+    "command": "readlink -f /proc/{{pid}}/cwd",
+    "keywords": ["readlink", "process", "working", "directory", "cwd", "proc"]
+  },
+  {
+    "title": "readlink",
+    "description": "Show the executable path of a process",
+    "command": "readlink -f /proc/{{pid}}/exe",
+    "keywords": ["readlink", "process", "executable", "path", "exe", "proc"]
+  },
+  {
+    "title": "mount",
+    "description": "Remount a filesystem as read-write",
+    "command": "sudo mount -o remount,rw {{destination}}",
+    "keywords": ["mount", "remount", "filesystem", "read-write", "rw"]
+  },
+  {
+    "title": "ps",
+    "description": "Show all processes matching a command name",
+    "command": "ps -lfC {{name}}",
+    "keywords": ["ps", "process", "match", "command", "name"]
+  },
+  {
+    "title": "top",
+    "description": "Monitor only processes matching a name",
+    "command": "top -p $(pgrep -d , {{pattern}})",
+    "keywords": ["top", "monitor", "process", "name", "cpu"]
+  },
+  {
+    "title": "vmstat",
+    "description": "Show system utilization with timestamps",
+    "command": "vmstat 2 20 -t -w",
+    "keywords": ["vmstat", "system", "utilization", "timestamp", "memory", "cpu"]
+  },
+  {
+    "title": "vmstat",
+    "description": "Show a summary of disk operations",
+    "command": "vmstat -D",
+    "keywords": ["vmstat", "disk", "operations", "summary", "io"]
+  },
+  {
+    "title": "iostat",
+    "description": "Show only disk utilization",
+    "command": "iostat 2 10 -t -m -d",
+    "keywords": ["iostat", "disk", "utilization", "statistics", "io"]
+  },
+  {
+    "title": "cpulimit",
+    "description": "Limit a process to 50 percent CPU",
+    "command": "cpulimit -p {{pid}} -l 50",
+    "keywords": ["cpulimit", "limit", "cpu", "process", "usage"]
+  },
+  {
+    "title": "pwdx",
+    "description": "Show the working directory of a process",
+    "command": "pwdx {{pid}}",
+    "keywords": ["pwdx", "process", "working", "directory", "cwd"]
+  },
+  {
+    "title": "taskset",
+    "description": "Run a command on one CPU core",
+    "command": "taskset -c 0 {{command}}",
+    "keywords": ["taskset", "cpu", "affinity", "core", "command"]
   }
 ]

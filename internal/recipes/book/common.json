@@ -9199,5 +9199,268 @@
       "dns",
       "aws"
     ]
+  },
+  {
+    "title": "gpg",
+    "description": "Export a public key in ASCII armor",
+    "command": "gpg --export --armor '{{user}}' > {{destination}}",
+    "keywords": [
+      "gpg",
+      "export",
+      "public",
+      "key",
+      "ascii",
+      "armor"
+    ]
+  },
+  {
+    "title": "gpg",
+    "description": "Encrypt a file for a recipient",
+    "command": "gpg -e -r '{{user}}' {{path}}",
+    "keywords": [
+      "gpg",
+      "encrypt",
+      "file",
+      "recipient",
+      "public",
+      "key"
+    ]
+  },
+  {
+    "title": "gpg",
+    "description": "Search a keyserver for a public key",
+    "command": "gpg --keyserver hkp://keyserver.ubuntu.com --search-keys '{{user}}'",
+    "keywords": [
+      "gpg",
+      "search",
+      "keyserver",
+      "public",
+      "key",
+      "recipient"
+    ]
+  },
+  {
+    "title": "http",
+    "description": "Show request and response headers with HTTPie",
+    "command": "http -p Hh {{url}}",
+    "keywords": [
+      "http",
+      "httpie",
+      "request",
+      "response",
+      "headers",
+      "show"
+    ]
+  },
+  {
+    "title": "http",
+    "description": "Follow redirects and skip TLS verification with HTTPie",
+    "command": "http -p Hh {{url}} --follow --verify no",
+    "keywords": [
+      "http",
+      "httpie",
+      "follow",
+      "redirects",
+      "skip",
+      "tls",
+      "verify"
+    ]
+  },
+  {
+    "title": "ssh",
+    "description": "Compare a remote file with a local file",
+    "command": "ssh {{user}}@{{host}} cat {{path}} | diff {{destination}} -",
+    "keywords": [
+      "ssh",
+      "compare",
+      "remote",
+      "file",
+      "local",
+      "diff"
+    ]
+  },
+  {
+    "title": "ssh",
+    "description": "Connect to a host through a jump host",
+    "command": "ssh -t {{host}} ssh {{destination}}",
+    "keywords": [
+      "ssh",
+      "jump",
+      "host",
+      "proxy",
+      "connect",
+      "remote"
+    ]
+  },
+  {
+    "title": "ssh",
+    "description": "Run a command on a remote host over SSH",
+    "command": "ssh {{user}}@{{host}} '{{command}}'",
+    "keywords": [
+      "ssh",
+      "run",
+      "command",
+      "remote",
+      "host",
+      "execute"
+    ]
+  },
+  {
+    "title": "ssh-keygen",
+    "description": "Extract the public key from a private key file",
+    "command": "ssh-keygen -y -f {{path}}",
+    "keywords": [
+      "ssh-keygen",
+      "public",
+      "key",
+      "private",
+      "derive",
+      "extract"
+    ]
+  },
+  {
+    "title": "ssh-keygen",
+    "description": "List the fingerprints in a known_hosts file",
+    "command": "ssh-keygen -l -f {{path}}",
+    "keywords": [
+      "ssh-keygen",
+      "list",
+      "fingerprints",
+      "known_hosts",
+      "ssh"
+    ]
+  },
+  {
+    "title": "ssh",
+    "description": "Authenticate with a specific private key",
+    "command": "ssh -o PreferredAuthentications=publickey -i {{path}} {{user}}@{{host}}",
+    "keywords": [
+      "ssh",
+      "authenticate",
+      "publickey",
+      "private",
+      "key",
+      "login"
+    ]
+  },
+  {
+    "title": "python",
+    "description": "Start a static web server with SSL",
+    "command": "python -c \"import http.server,ssl; server=http.server.HTTPServer(('0.0.0.0',{{port}}),http.server.SimpleHTTPRequestHandler); context=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER); context.load_cert_chain('{{cert}}','{{key}}'); server.socket=context.wrap_socket(server.socket,server_side=True); server.serve_forever()\"",
+    "keywords": [
+      "python",
+      "static",
+      "web",
+      "server",
+      "ssl",
+      "https"
+    ]
+  },
+  {
+    "title": "perl",
+    "description": "Search and replace in place",
+    "command": "perl -pi -e 's/{{old}}/{{new}}/g' {{path}}",
+    "keywords": [
+      "perl",
+      "search",
+      "replace",
+      "in-place",
+      "substitute",
+      "file"
+    ]
+  },
+  {
+    "title": "perl",
+    "description": "Search and replace in place with a backup",
+    "command": "perl -pi.bak -e 's/{{old}}/{{new}}/g' {{path}}",
+    "keywords": [
+      "perl",
+      "search",
+      "replace",
+      "in-place",
+      "backup",
+      "file"
+    ]
+  },
+  {
+    "title": "perl",
+    "description": "Print lines 10 through 20",
+    "command": "perl -ne 'print if 10..20' {{path}}",
+    "keywords": [
+      "perl",
+      "print",
+      "lines",
+      "range",
+      "10",
+      "20"
+    ]
+  },
+  {
+    "title": "perl",
+    "description": "Delete the first 10 lines in place with a backup",
+    "command": "perl -ni.bak -e 'print unless 1..10' {{path}}",
+    "keywords": [
+      "perl",
+      "delete",
+      "first",
+      "lines",
+      "in-place",
+      "backup"
+    ]
+  },
+  {
+    "title": "perl",
+    "description": "Keep only lines between two patterns in place with a backup",
+    "command": "perl -ni.bak -e 'print if /{{start}}/ .. /{{end}}/' {{path}}",
+    "keywords": [
+      "perl",
+      "keep",
+      "lines",
+      "between",
+      "patterns",
+      "in-place",
+      "backup"
+    ]
+  },
+  {
+    "title": "perl",
+    "description": "Reduce multiple blank lines to one",
+    "command": "perl -0pe 's/\\n{3,}/\\n\\n/g' {{path}}",
+    "keywords": [
+      "perl",
+      "reduce",
+      "multiple",
+      "blank",
+      "lines",
+      "squeeze"
+    ]
+  },
+  {
+    "title": "nmap",
+    "description": "Scan all TCP ports with service detection",
+    "command": "nmap -p 1-65535 -sV -sS -T4 {{host}}",
+    "keywords": [
+      "nmap",
+      "scan",
+      "all",
+      "tcp",
+      "ports",
+      "service",
+      "version",
+      "detection"
+    ]
+  },
+  {
+    "title": "curl",
+    "description": "Resolve a domain with dns.google",
+    "command": "curl -s 'https://dns.google/resolve?name={{host}}&type=A' | jq -r '.Answer[0].data'",
+    "keywords": [
+      "curl",
+      "resolve",
+      "domain",
+      "dns",
+      "dns.google",
+      "jq"
+    ]
   }
 ]
