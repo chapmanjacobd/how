@@ -31637,6 +31637,357 @@
     ]
   },
   {
+    "title": "az",
+    "description": "On a terminal that cannot open a browser, authenticate to the Azure CLI with a device code.",
+    "command": "az login --use-device-code",
+    "keywords": [
+      "az",
+      "azure",
+      "login",
+      "authenticate",
+      "device",
+      "code",
+      "browser",
+      "terminal"
+    ]
+  },
+  {
+    "title": "az",
+    "description": "List the resource groups in the current Azure subscription.",
+    "command": "az group list",
+    "keywords": [
+      "az",
+      "azure",
+      "list",
+      "resource",
+      "groups",
+      "active",
+      "subscription",
+      "group",
+      "current"
+    ]
+  },
+  {
+    "title": "az",
+    "description": "Show every property of a single Azure virtual machine.",
+    "command": "az vm show -g {{resource_group}} -n {{vm_name}}",
+    "keywords": [
+      "az",
+      "azure",
+      "show",
+      "properties",
+      "virtual",
+      "machine",
+      "vm",
+      "details"
+    ]
+  },
+  {
+    "title": "az",
+    "description": "Show the runtime state and instance metadata of an Azure virtual machine in a table.",
+    "command": "az vm get-instance-view -g {{resource_group}} -n {{vm_name}} --output table",
+    "keywords": [
+      "az",
+      "azure",
+      "show",
+      "runtime",
+      "state",
+      "instance",
+      "metadata",
+      "virtual",
+      "machine",
+      "table"
+    ]
+  },
+  {
+    "title": "az",
+    "description": "Print just the size name of an Azure virtual machine.",
+    "command": "az vm show -g {{resource_group}} -n {{vm_name}} --query '[hardwareProfile.vmSize]' -o tsv",
+    "keywords": [
+      "az",
+      "azure",
+      "print",
+      "size",
+      "virtual",
+      "machine",
+      "vm",
+      "hardware",
+      "profile",
+      "tsv"
+    ]
+  },
+  {
+    "title": "az",
+    "description": "Print the public IP addresses of an Azure virtual machine without JSON punctuation.",
+    "command": "az vm show -d -g {{resource_group}} -n {{vm_name}} --query 'publicIps' -o tsv",
+    "keywords": [
+      "az",
+      "azure",
+      "print",
+      "public",
+      "ip",
+      "addresses",
+      "virtual",
+      "machine",
+      "vm",
+      "tsv"
+    ]
+  },
+  {
+    "title": "az",
+    "description": "List, as tab-separated values, the virtual machine sizes available in an Azure region.",
+    "command": "az vm list-sizes -l {{location}} -o tsv",
+    "keywords": [
+      "az",
+      "azure",
+      "list",
+      "virtual",
+      "machine",
+      "sizes",
+      "region",
+      "location",
+      "tsv",
+      "catalog"
+    ]
+  },
+  {
+    "title": "az",
+    "description": "Create an Azure virtual machine using an existing SSH public key.",
+    "command": "az vm create -g {{resource_group}} -n {{vm_name}} --image {{image}} --ssh-key-values {{path/to/key.pub}} --admin-username {{admin_user}} -l {{location}} --size {{vm_size}}",
+    "keywords": [
+      "az",
+      "azure",
+      "create",
+      "virtual",
+      "machine",
+      "vm",
+      "ssh",
+      "public",
+      "key",
+      "admin",
+      "username",
+      "location",
+      "size",
+      "image"
+    ]
+  },
+  {
+    "title": "az",
+    "description": "Create an Azure virtual machine in an availability set and NIC with cloud-init data, returning before provisioning finishes.",
+    "command": "az vm create -g {{resource_group}} -n {{vm_name}} --availability-set {{availability_set}} --nics {{nic}} --image {{image}} --admin-username {{admin_user}} --generate-ssh-keys --custom-data {{path/to/cloud-init.yml}} --no-wait",
+    "keywords": [
+      "az",
+      "azure",
+      "create",
+      "virtual",
+      "machine",
+      "vm",
+      "availability",
+      "set",
+      "nic",
+      "image",
+      "admin",
+      "username",
+      "generate",
+      "ssh",
+      "keys",
+      "cloud-init",
+      "custom-data",
+      "no-wait"
+    ]
+  },
+  {
+    "title": "az",
+    "description": "Create a new data disk of the requested size and attach it to an Azure virtual machine.",
+    "command": "az vm disk attach -g {{resource_group}} --vm-name {{vm_name}} --disk {{disk_name}} --size-gb {{size_gb}} --new",
+    "keywords": [
+      "az",
+      "azure",
+      "create",
+      "attach",
+      "new",
+      "data",
+      "disk",
+      "size",
+      "virtual",
+      "machine",
+      "vm"
+    ]
+  },
+  {
+    "title": "az",
+    "description": "Create an Azure availability set to group virtual machines across fault and update domains.",
+    "command": "az vm availability-set create -g {{resource_group}} -n {{availability_set}}",
+    "keywords": [
+      "az",
+      "azure",
+      "create",
+      "availability",
+      "set",
+      "group",
+      "virtual",
+      "machines",
+      "fault",
+      "update",
+      "domains"
+    ]
+  },
+  {
+    "title": "az",
+    "description": "Create a public IP address for use by an Azure virtual machine or load balancer.",
+    "command": "az network public-ip create -g {{resource_group}} -n {{public_ip}}",
+    "keywords": [
+      "az",
+      "azure",
+      "create",
+      "public",
+      "ip",
+      "address",
+      "virtual",
+      "machine",
+      "load",
+      "balancer"
+    ]
+  },
+  {
+    "title": "az",
+    "description": "Print the address that is assigned to an Azure public IP.",
+    "command": "az network public-ip show -g {{resource_group}} -n {{public_ip}} --query '[ipAddress]' -o tsv",
+    "keywords": [
+      "az",
+      "azure",
+      "print",
+      "address",
+      "assigned",
+      "public",
+      "ip",
+      "show",
+      "tsv"
+    ]
+  },
+  {
+    "title": "az",
+    "description": "Before adding rules, create an empty Azure network security group.",
+    "command": "az network nsg create -g {{resource_group}} -n {{nsg}}",
+    "keywords": [
+      "az",
+      "azure",
+      "create",
+      "empty",
+      "network",
+      "security",
+      "group",
+      "nsg",
+      "without",
+      "rules"
+    ]
+  },
+  {
+    "title": "az",
+    "description": "Add an inbound network security group rule in Azure with a destination port range, protocol, and priority.",
+    "command": "az network nsg rule create -g {{resource_group}} --nsg-name {{nsg}} -n {{rule}} --priority {{priority}} --protocol {{protocol}} --destination-port-range {{port}}",
+    "keywords": [
+      "az",
+      "azure",
+      "add",
+      "inbound",
+      "network",
+      "security",
+      "group",
+      "nsg",
+      "rule",
+      "priority",
+      "protocol",
+      "destination",
+      "port",
+      "range"
+    ]
+  },
+  {
+    "title": "az",
+    "description": "Create an Azure network interface in a virtual network subnet, then attach it to a security group and a load balancer backend pool.",
+    "command": "az network nic create -g {{resource_group}} --name {{nic}} --vnet-name {{vnet}} --subnet {{subnet}} --network-security-group {{nsg}} --lb-name {{lb}} --lb-address-pools {{backend_pool}}",
+    "keywords": [
+      "az",
+      "azure",
+      "create",
+      "network",
+      "interface",
+      "nic",
+      "virtual",
+      "vnet",
+      "subnet",
+      "security",
+      "group",
+      "load",
+      "balancer",
+      "backend",
+      "pool"
+    ]
+  },
+  {
+    "title": "az",
+    "description": "Create an Azure load balancer that has a backend pool, public IP, and frontend IP configuration.",
+    "command": "az network lb create -g {{resource_group}} -n {{lb}} --frontend-ip-name {{frontend_ip}} --backend-pool-name {{backend_pool}} --public-ip-address {{public_ip}}",
+    "keywords": [
+      "az",
+      "azure",
+      "create",
+      "load",
+      "balancer",
+      "frontend",
+      "ip",
+      "configuration",
+      "backend",
+      "pool",
+      "public"
+    ]
+  },
+  {
+    "title": "az",
+    "description": "Add a health probe to an Azure load balancer so it checks backend instances.",
+    "command": "az network lb probe create -g {{resource_group}} --lb-name {{lb}} -n {{probe}} --protocol {{protocol}} --port {{port}}",
+    "keywords": [
+      "az",
+      "azure",
+      "add",
+      "load",
+      "balancer",
+      "health",
+      "probe",
+      "checks",
+      "backend",
+      "instances",
+      "protocol",
+      "port"
+    ]
+  },
+  {
+    "title": "az",
+    "description": "Add an Azure load balancing rule that links a backend pool to a frontend IP and port through a health probe.",
+    "command": "az network lb rule create -g {{resource_group}} --lb-name {{lb}} -n {{rule}} --protocol {{protocol}} --frontend-port {{frontend_port}} --backend-port {{backend_port}} --frontend-ip-name {{frontend_ip}} --backend-pool-name {{backend_pool}} --probe-name {{probe}}",
+    "keywords": [
+      "az",
+      "azure",
+      "add",
+      "load",
+      "balancing",
+      "rule",
+      "frontend",
+      "ip",
+      "port",
+      "backend",
+      "pool",
+      "health",
+      "probe",
+      "connects",
+      "through",
+      "frontend ip",
+      "backend pool",
+      "health probe"
+    ]
+  },
+  {
     "title": "gcloud",
     "description": "Create a Google Secret Manager secret",
     "command": "gcloud secrets create {{secret}}",
