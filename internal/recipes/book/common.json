@@ -21349,5 +21349,86 @@
       "ccusage",
       "npx"
     ]
+  },
+  {
+    "title": "git",
+    "description": "Force-push a rewritten branch to its remote",
+    "command": "git push -f origin {{branch}}",
+    "keywords": [
+      "force",
+      "push",
+      "rewritten",
+      "branch",
+      "remote",
+      "overwrite",
+      "history",
+      "git"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "List commits on the current branch that are not on a remote branch",
+    "command": "git log origin/{{branch}}..",
+    "keywords": [
+      "list",
+      "commits",
+      "current",
+      "branch",
+      "remote",
+      "unpushed",
+      "ahead",
+      "not",
+      "pushed",
+      "origin",
+      "git"
+    ]
+  },
+  {
+    "title": "vim",
+    "description": "Open every file with an extension as a Vim buffer",
+    "command": "vim *.{{ext}}",
+    "keywords": [
+      "open",
+      "every",
+      "file",
+      "extension",
+      "matching",
+      "files",
+      "buffers",
+      "glob",
+      "vim"
+    ]
+  },
+  {
+    "title": "thin",
+    "description": "Start a Rails application with the Thin web server",
+    "command": "thin start",
+    "keywords": [
+      "start",
+      "rails",
+      "application",
+      "app",
+      "thin",
+      "web",
+      "server",
+      "webrick",
+      "ruby"
+    ]
+  },
+  {
+    "title": "boot2docker",
+    "description": "Print the IP address of the boot2docker VM",
+    "command": "boot2docker ip",
+    "keywords": [
+      "print",
+      "show",
+      "ip",
+      "address",
+      "boot2docker",
+      "virtual",
+      "machine",
+      "docker",
+      "legacy"
+    ]
   }
 ]

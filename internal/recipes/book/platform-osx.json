@@ -4159,5 +4159,21 @@
       "dependencies",
       "macos"
     ]
+  },
+  {
+    "title": "brew",
+    "description": "Switch to an already installed Homebrew formula version",
+    "command": "brew switch {{formula}} {{version}}",
+    "keywords": [
+      "switch",
+      "activate",
+      "select",
+      "installed",
+      "version",
+      "homebrew",
+      "formula",
+      "brew",
+      "legacy"
+    ]
   }
 ]

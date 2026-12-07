@@ -108,6 +108,48 @@ func TestThoughtbotTILRecipeTricksRank(t *testing.T) {
 			query:    "run a command in an interactive bash shell",
 			want:     "bash -ic '{{command}}'",
 		},
+		{
+			name:     "git force push rewritten branch",
+			platform: "linux",
+			shell:    "bash",
+			query:    "force push a rewritten branch to its remote",
+			want:     "git push -f origin {{branch}}",
+		},
+		{
+			name:     "git commits not on remote branch",
+			platform: "linux",
+			shell:    "bash",
+			query:    "list commits on the current branch that are not on the remote",
+			want:     "git log origin/{{branch}}..",
+		},
+		{
+			name:     "vim open matching files as buffers",
+			platform: "linux",
+			shell:    "bash",
+			query:    "open every file with an extension as a vim buffer",
+			want:     "vim *.{{ext}}",
+		},
+		{
+			name:     "brew switch formula version",
+			platform: "osx",
+			shell:    "bash",
+			query:    "switch to an installed homebrew formula version",
+			want:     "brew switch {{formula}} {{version}}",
+		},
+		{
+			name:     "thin start rails app",
+			platform: "linux",
+			shell:    "bash",
+			query:    "start a rails application with thin instead of webrick",
+			want:     "thin start",
+		},
+		{
+			name:     "boot2docker vm ip",
+			platform: "linux",
+			shell:    "bash",
+			query:    "print the ip address of the boot2docker vm",
+			want:     "boot2docker ip",
+		},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
