@@ -2230,5 +2230,20 @@
       "expression",
       "-r"
     ]
+  },
+  {
+    "title": "printf",
+    "description": "Print the atuin host UUID next to the machine hostname",
+    "command": "printf '%s %s\\n' (cat ~/.local/share/atuin/host_id) (hostname -s)",
+    "keywords": [
+      "print",
+      "atuin",
+      "host",
+      "uuid",
+      "machine",
+      "hostname",
+      "map",
+      "fish"
+    ]
   }
 ]

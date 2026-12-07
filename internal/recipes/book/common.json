@@ -21103,5 +21103,251 @@
       "kubeconfig",
       "deprecated"
     ]
+  },
+  {
+    "title": "echo",
+    "description": "Set a step output for a later GitHub Actions step",
+    "command": "echo '{{name}}={{value}}' >> \"$GITHUB_OUTPUT\"",
+    "keywords": [
+      "set",
+      "step",
+      "output",
+      "github",
+      "actions",
+      "workflow",
+      "ci",
+      "echo",
+      "github_output"
+    ]
+  },
+  {
+    "title": "mkdir",
+    "description": "Create a titled Markdown note in a topic directory",
+    "command": "mkdir -p {{dir}} && echo '# {{title}}' > \"{{dir}}/$(echo '{{title}}' | sed 's/ /-/g').md\"",
+    "keywords": [
+      "create",
+      "title",
+      "markdown",
+      "note",
+      "directory",
+      "slug",
+      "filename",
+      "hyphen",
+      "mkdir"
+    ]
+  },
+  {
+    "title": "manage.py",
+    "description": "Apply every pending Django database migration",
+    "command": "python manage.py migrate",
+    "keywords": [
+      "apply",
+      "pending",
+      "django",
+      "database",
+      "migration",
+      "migrate",
+      "manage.py",
+      "manage.py migrate"
+    ]
+  },
+  {
+    "title": "manage.py",
+    "description": "List the migrations for one Django app and mark which are applied",
+    "command": "python manage.py showmigrations {{app}}",
+    "keywords": [
+      "list",
+      "show",
+      "django",
+      "app",
+      "migration",
+      "migrations",
+      "applied",
+      "showmigrations",
+      "manage.py"
+    ]
+  },
+  {
+    "title": "manage.py",
+    "description": "Print the SQL a named Django migration will run",
+    "command": "python manage.py sqlmigrate {{app}} {{migration}}",
+    "keywords": [
+      "print",
+      "show",
+      "sql",
+      "named",
+      "django",
+      "migration",
+      "sqlmigrate",
+      "manage.py"
+    ]
+  },
+  {
+    "title": "manage.py",
+    "description": "Print the SQL that reverses a named Django migration",
+    "command": "python manage.py sqlmigrate {{app}} {{migration}} --backwards",
+    "keywords": [
+      "print",
+      "show",
+      "sql",
+      "reverses",
+      "undo",
+      "backwards",
+      "django",
+      "migration",
+      "sqlmigrate",
+      "manage.py"
+    ]
+  },
+  {
+    "title": "manage.py",
+    "description": "Record one Django migration as applied without running its SQL",
+    "command": "python manage.py migrate --fake {{app}} {{migration}}",
+    "keywords": [
+      "record",
+      "mark",
+      "django",
+      "migration",
+      "applied",
+      "fake",
+      "without",
+      "running",
+      "sql",
+      "manage.py",
+      "manage.py migrate"
+    ]
+  },
+  {
+    "title": "manage.py",
+    "description": "Unapply every migration for one Django app",
+    "command": "python manage.py migrate {{app}} zero",
+    "keywords": [
+      "unapply",
+      "reverse",
+      "every",
+      "django",
+      "app",
+      "migration",
+      "zero",
+      "manage.py",
+      "manage.py migrate"
+    ]
+  },
+  {
+    "title": "uv",
+    "description": "Run a remote Python script from a URL with its inline dependencies",
+    "command": "uv run {{url}}",
+    "keywords": [
+      "run",
+      "remote",
+      "python",
+      "script",
+      "url",
+      "inline",
+      "dependencies",
+      "uv"
+    ]
+  },
+  {
+    "title": "gh",
+    "description": "Enable automatic branch deletion for repositories updated in a chosen year",
+    "command": "gh repo list --no-archived --source --limit 100 --json name,updatedAt --jq '.[] | select(.updatedAt|test(\"^{{year}}.\")) | .name' | xargs -I{} gh api 'repos/{{owner}}/{}' --silent --method PATCH --field delete_branch_on_merge=true",
+    "keywords": [
+      "enable",
+      "automatic",
+      "branch",
+      "deletion",
+      "delete",
+      "merge",
+      "github",
+      "repositories",
+      "updated",
+      "year",
+      "gh"
+    ]
+  },
+  {
+    "title": "gh",
+    "description": "Install a GitHub CLI extension at a pinned release or commit",
+    "command": "gh extension install {{owner}}/{{repo}} --pin {{version}}",
+    "keywords": [
+      "install",
+      "github",
+      "cli",
+      "extension",
+      "pinned",
+      "release",
+      "commit",
+      "tag",
+      "pin",
+      "gh"
+    ]
+  },
+  {
+    "title": "atuin",
+    "description": "Summarize atuin command usage for a natural-language period",
+    "command": "atuin stats {{period}}",
+    "keywords": [
+      "summarize",
+      "atuin",
+      "stats",
+      "statistics",
+      "command",
+      "usage",
+      "natural",
+      "language",
+      "period",
+      "date"
+    ]
+  },
+  {
+    "title": "datasette",
+    "description": "Render one page from a local Datasette database to stdout",
+    "command": "datasette {{database}} --get {{path}}",
+    "keywords": [
+      "render",
+      "page",
+      "local",
+      "datasette",
+      "database",
+      "stdout",
+      "html",
+      "get"
+    ]
+  },
+  {
+    "title": "puppeteer",
+    "description": "Screenshot an HTML file or URL at a fixed viewport",
+    "command": "puppeteer screenshot {{path}} --viewport {{width}}x{{height}} --full-page=false > {{destination}}",
+    "keywords": [
+      "screenshot",
+      "html",
+      "file",
+      "url",
+      "fixed",
+      "viewport",
+      "width",
+      "height",
+      "image",
+      "png",
+      "puppeteer"
+    ]
+  },
+  {
+    "title": "npx",
+    "description": "Show Claude Code token usage for a period with a per-model breakdown",
+    "command": "npx ccusage@latest {{period}} --breakdown",
+    "keywords": [
+      "show",
+      "claude",
+      "code",
+      "token",
+      "usage",
+      "period",
+      "model",
+      "breakdown",
+      "ccusage",
+      "npx"
+    ]
   }
 ]
