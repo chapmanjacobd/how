@@ -4447,5 +4447,20 @@
       "autojump",
       "jo"
     ]
+  },
+  {
+    "title": "tidy",
+    "description": "Check HTML files for errors with tidy",
+    "command": "find {{path}} -name '*.html' -print -exec tidy -qe {} \\;",
+    "keywords": [
+      "check",
+      "html",
+      "files",
+      "errors",
+      "lint",
+      "validate",
+      "tidy",
+      "find"
+    ]
   }
 ]

@@ -8861,5 +8861,121 @@
       "yaml",
       "local"
     ]
+  },
+  {
+    "title": "git",
+    "description": "Use a file from another branch",
+    "command": "git checkout {{branch}} -- {{path}}",
+    "keywords": [
+      "use",
+      "file",
+      "another",
+      "branch",
+      "checkout",
+      "restore",
+      "copy",
+      "git"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Squash all commits from a branch into staged changes",
+    "command": "git merge --squash {{branch}}",
+    "keywords": [
+      "squash",
+      "commits",
+      "branch",
+      "merge",
+      "staged",
+      "git"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Rewrite commits before a branch point with an interactive rebase",
+    "command": "git rebase -i {{base}}",
+    "keywords": [
+      "rewrite",
+      "commits",
+      "interactive",
+      "rebase",
+      "history",
+      "edit",
+      "split",
+      "branch",
+      "git"
+    ]
+  },
+  {
+    "title": "docker compose",
+    "description": "Run a one-off command in a new container",
+    "command": "docker compose run --rm {{service}} {{command}}",
+    "keywords": [
+      "run",
+      "one-off",
+      "command",
+      "new",
+      "container",
+      "compose",
+      "docker",
+      "fig"
+    ]
+  },
+  {
+    "title": "rails",
+    "description": "Make the Rails server listen on all network interfaces",
+    "command": "rails server --binding 0.0.0.0 --port {{port}}",
+    "keywords": [
+      "rails",
+      "server",
+      "listen",
+      "all",
+      "interfaces",
+      "binding",
+      "docker",
+      "development"
+    ]
+  },
+  {
+    "title": "vim",
+    "description": "Compare two files side by side in Vim",
+    "command": "vimdiff {{path}} {{destination}}",
+    "keywords": [
+      "compare",
+      "diff",
+      "two",
+      "files",
+      "side",
+      "vimdiff",
+      "vim"
+    ]
+  },
+  {
+    "title": "vim",
+    "description": "Profile Vim startup while opening a file",
+    "command": "vim -c 'profile start vim.log' -c 'profile func *' -c 'e {{path}}' -c 'q'",
+    "keywords": [
+      "profile",
+      "startup",
+      "slow",
+      "vim",
+      "log",
+      "functions",
+      "performance"
+    ]
+  },
+  {
+    "title": "vim",
+    "description": "Search and replace across multiple files in Vim",
+    "command": "vim -c 'bufdo %s/{{pattern}}/{{replacement}}/ge | update' -c 'qa!' *.{{ext}}",
+    "keywords": [
+      "search",
+      "replace",
+      "multiple",
+      "files",
+      "buffers",
+      "bufdo",
+      "vim"
+    ]
   }
 ]

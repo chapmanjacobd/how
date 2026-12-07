@@ -1408,5 +1408,17 @@
     "description": "Start Postgres.app from the command line on macOS",
     "command": "/Applications/Postgres.app/Contents/MacOS/Postgres",
     "keywords": ["start", "postgres", "app", "command", "line", "server", "database", "macos", "mac"]
+  },
+  {
+    "title": "git",
+    "description": "Cache GitHub HTTPS credentials with the macOS keychain",
+    "command": "git config --global credential.helper osxkeychain",
+    "keywords": ["cache", "github", "https", "credentials", "password", "username", "keychain", "osxkeychain", "macos", "git"]
+  },
+  {
+    "title": "brew",
+    "description": "Show installed versions of a Homebrew formula",
+    "command": "brew info {{formula}}",
+    "keywords": ["show", "installed", "versions", "homebrew", "formula", "brew", "package"]
   }
 ]

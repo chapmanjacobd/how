@@ -1468,5 +1468,19 @@
       "completion",
       "bash"
     ]
+  },
+  {
+    "title": "bash",
+    "description": "Run a command in an interactive bash shell",
+    "command": "bash -ic '{{command}}'",
+    "keywords": [
+      "run",
+      "command",
+      "interactive",
+      "shell",
+      "bashrc",
+      "aliases",
+      "bash"
+    ]
   }
 ]
