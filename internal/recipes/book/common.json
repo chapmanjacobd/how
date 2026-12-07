@@ -25573,5 +25573,1260 @@
       "wip--",
       "head"
     ]
+  },
+  {
+    "title": "cd",
+    "description": "Switch to the previous working directory.",
+    "command": "cd -",
+    "keywords": [
+      "cd",
+      "switch",
+      "previous",
+      "working",
+      "directory"
+    ]
+  },
+  {
+    "title": "od",
+    "description": "Dump named characters with decimal offsets.",
+    "command": "od -a -Ad {{path}}",
+    "keywords": [
+      "od",
+      "ad",
+      "path",
+      "dump",
+      "named",
+      "characters",
+      "decimal",
+      "offsets"
+    ]
+  },
+  {
+    "title": "od",
+    "description": "Dump 32-bit integers in decimal.",
+    "command": "od -i {{path}}",
+    "keywords": [
+      "od",
+      "path",
+      "dump",
+      "32-bit",
+      "integers",
+      "decimal",
+      "signed"
+    ]
+  },
+  {
+    "title": "od",
+    "description": "Dump named characters without offset addresses.",
+    "command": "od -An -a {{path}}",
+    "keywords": [
+      "od",
+      "path",
+      "dump",
+      "named",
+      "characters",
+      "without",
+      "offset",
+      "addresses"
+    ]
+  },
+  {
+    "title": "od",
+    "description": "Dump bytes in hexadecimal.",
+    "command": "od -t x1 {{path}}",
+    "keywords": [
+      "od",
+      "x1",
+      "path",
+      "dump",
+      "bytes",
+      "hexadecimal"
+    ]
+  },
+  {
+    "title": "od",
+    "description": "Skip to a byte offset and dump a limited length.",
+    "command": "od -j {{offset}} -N {{count}} {{path}}",
+    "keywords": [
+      "od",
+      "offset",
+      "count",
+      "path",
+      "skip",
+      "byte",
+      "dump",
+      "limited",
+      "length"
+    ]
+  },
+  {
+    "title": "nice",
+    "description": "Raise a command's priority; requires privilege.",
+    "command": "nice -n -15 {{command}}",
+    "keywords": [
+      "nice",
+      "15",
+      "command",
+      "raise",
+      "priority",
+      "requires",
+      "privilege"
+    ]
+  },
+  {
+    "title": "curl",
+    "description": "Send a JSON PUT request.",
+    "command": "curl -X PUT -H 'Content-Type: application/json' -d '{{json}}' {{url}}",
+    "keywords": [
+      "curl",
+      "put",
+      "content-type",
+      "application",
+      "json",
+      "url",
+      "send",
+      "request"
+    ]
+  },
+  {
+    "title": "curl",
+    "description": "POST a file as the raw request body.",
+    "command": "curl -X POST --data-binary @{{path}} {{url}}",
+    "keywords": [
+      "curl",
+      "post",
+      "data-binary",
+      "path",
+      "url",
+      "file",
+      "raw",
+      "request",
+      "body"
+    ]
+  },
+  {
+    "title": "curl",
+    "description": "Send a cookie and show the request details.",
+    "command": "curl -v --cookie '{{cookie}}' {{url}}",
+    "keywords": [
+      "curl",
+      "cookie",
+      "url",
+      "send",
+      "show",
+      "request",
+      "details"
+    ]
+  },
+  {
+    "title": "curl",
+    "description": "Fetch brace-expanded hostnames.",
+    "command": "curl 'http://{www,admin}.example.com'",
+    "keywords": [
+      "curl",
+      "www",
+      "admin",
+      "fetch",
+      "brace-expanded",
+      "hostnames"
+    ]
+  },
+  {
+    "title": "curl",
+    "description": "Fetch a numeric URL range.",
+    "command": "curl 'http://www.example.com/[1:4].txt'",
+    "keywords": [
+      "curl",
+      "www.example.com",
+      "txt",
+      "fetch",
+      "numeric",
+      "url",
+      "range"
+    ]
+  },
+  {
+    "title": "curl",
+    "description": "Fetch an alphabetic URL range with a step.",
+    "command": "curl 'http://www.example.com?letter=[a-z:2]'",
+    "keywords": [
+      "curl",
+      "www.example.com",
+      "letter",
+      "a-z",
+      "fetch",
+      "alphabetic",
+      "url",
+      "range",
+      "step"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "List remote-tracking branches.",
+    "command": "git branch -r",
+    "keywords": [
+      "git",
+      "branch",
+      "list",
+      "remote-tracking",
+      "branches"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Create a local branch that tracks a remote branch.",
+    "command": "git checkout -b {{branch}} origin/{{branch}}",
+    "keywords": [
+      "git",
+      "checkout",
+      "branch",
+      "origin",
+      "create",
+      "local",
+      "tracks",
+      "remote"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Push a local branch to a differently named remote branch.",
+    "command": "git push origin {{local}}:{{remote}}",
+    "keywords": [
+      "git",
+      "push",
+      "origin",
+      "local",
+      "remote",
+      "branch",
+      "differently",
+      "named"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Show a file as it existed at a commit.",
+    "command": "git show {{commit}}:{{path}}",
+    "keywords": [
+      "git",
+      "show",
+      "commit",
+      "path",
+      "file",
+      "existed"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Push every local branch.",
+    "command": "git push --all origin",
+    "keywords": [
+      "git",
+      "push",
+      "all",
+      "origin",
+      "local",
+      "branch"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Reapply the latest stash without dropping it.",
+    "command": "git stash apply",
+    "keywords": [
+      "git",
+      "stash",
+      "apply",
+      "reapply",
+      "latest",
+      "without",
+      "dropping"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Apply a specific stash entry.",
+    "command": "git stash apply stash@{1}",
+    "keywords": [
+      "git",
+      "stash",
+      "apply",
+      "specific",
+      "entry"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Drop a specific stash entry.",
+    "command": "git stash drop stash@{2}",
+    "keywords": [
+      "git",
+      "stash",
+      "drop",
+      "specific",
+      "entry"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Add a submodule at a path.",
+    "command": "git submodule add {{url}} {{path}}",
+    "keywords": [
+      "git",
+      "submodule",
+      "add",
+      "url",
+      "path"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Create an annotated tag on a specific commit.",
+    "command": "git tag -a {{name}} {{commit}}",
+    "keywords": [
+      "git",
+      "tag",
+      "name",
+      "commit",
+      "create",
+      "annotated",
+      "specific"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Find the last commit that touched a file.",
+    "command": "git rev-list -n 1 HEAD -- {{path}}",
+    "keywords": [
+      "git",
+      "rev-list",
+      "head",
+      "path",
+      "find",
+      "last",
+      "commit",
+      "touched",
+      "file"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Discard all working tree changes.",
+    "command": "git reset --hard HEAD",
+    "keywords": [
+      "git",
+      "reset",
+      "hard",
+      "head",
+      "discard",
+      "all",
+      "working",
+      "tree",
+      "changes"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "List only global configuration.",
+    "command": "git config --list --global",
+    "keywords": [
+      "git",
+      "config",
+      "list",
+      "global",
+      "only",
+      "configuration"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Read the configured user name.",
+    "command": "git config --global user.name",
+    "keywords": [
+      "git",
+      "config",
+      "global",
+      "user.name",
+      "read",
+      "configured",
+      "user",
+      "name"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Compare one file across two commits.",
+    "command": "git diff {{commit1}}:{{path}} {{commit2}}:{{path}}",
+    "keywords": [
+      "git",
+      "diff",
+      "commit1",
+      "path",
+      "commit2",
+      "compare",
+      "one",
+      "file",
+      "across",
+      "two",
+      "commits"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Squash the last commits into one.",
+    "command": "git reset --soft HEAD~{{count}} && git commit -m '{{message}}'",
+    "keywords": [
+      "git",
+      "reset",
+      "soft",
+      "head",
+      "count",
+      "commit",
+      "message",
+      "squash",
+      "last",
+      "commits",
+      "one"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Rename a branch.",
+    "command": "git branch -m {{old}} {{new}}",
+    "keywords": [
+      "git",
+      "branch",
+      "old",
+      "new",
+      "rename"
+    ]
+  },
+  {
+    "title": "gcc",
+    "description": "Compile to the default a.out binary.",
+    "command": "gcc {{source}}",
+    "keywords": [
+      "gcc",
+      "source",
+      "compile",
+      "default",
+      "a.out",
+      "binary",
+      "implicit-output"
+    ]
+  },
+  {
+    "title": "gcc",
+    "description": "Compile to a named binary.",
+    "command": "gcc {{source}} -o {{binary}}",
+    "keywords": [
+      "gcc",
+      "source",
+      "binary",
+      "compile",
+      "named"
+    ]
+  },
+  {
+    "title": "gcc",
+    "description": "Compile to an object file without linking.",
+    "command": "gcc -c {{source}}",
+    "keywords": [
+      "gcc",
+      "source",
+      "compile",
+      "object",
+      "file",
+      "without",
+      "linking"
+    ]
+  },
+  {
+    "title": "gcc",
+    "description": "Link an object file into a binary.",
+    "command": "gcc {{object}}",
+    "keywords": [
+      "gcc",
+      "object",
+      "link",
+      "file",
+      "binary"
+    ]
+  },
+  {
+    "title": "gcc",
+    "description": "Compile with maximum optimization.",
+    "command": "gcc -O3 {{source}}",
+    "keywords": [
+      "gcc",
+      "o3",
+      "source",
+      "compile",
+      "maximum",
+      "optimization"
+    ]
+  },
+  {
+    "title": "gcc",
+    "description": "Compile with size optimization.",
+    "command": "gcc -Os {{source}}",
+    "keywords": [
+      "gcc",
+      "os",
+      "source",
+      "compile",
+      "size",
+      "optimization"
+    ]
+  },
+  {
+    "title": "gcc",
+    "description": "Emit assembly instead of an object file.",
+    "command": "gcc -S {{source}}",
+    "keywords": [
+      "gcc",
+      "source",
+      "emit",
+      "assembly",
+      "instead",
+      "object",
+      "file"
+    ]
+  },
+  {
+    "title": "virtualenv",
+    "description": "Create a virtual environment in the current directory.",
+    "command": "virtualenv .",
+    "keywords": [
+      "virtualenv",
+      "create",
+      "virtual",
+      "environment",
+      "current",
+      "directory",
+      "venv"
+    ]
+  },
+  {
+    "title": "virtualenv",
+    "description": "Create a virtual environment with a specific interpreter.",
+    "command": "virtualenv -p {{python}} .",
+    "keywords": [
+      "virtualenv",
+      "python",
+      "create",
+      "virtual",
+      "environment",
+      "specific",
+      "interpreter"
+    ]
+  },
+  {
+    "title": "virtualenv",
+    "description": "Create a virtual environment in a directory.",
+    "command": "virtualenv {{directory}}",
+    "keywords": [
+      "virtualenv",
+      "directory",
+      "create",
+      "virtual",
+      "environment",
+      "venv",
+      "named"
+    ]
+  },
+  {
+    "title": "adb",
+    "description": "List attached Android devices.",
+    "command": "adb devices",
+    "keywords": [
+      "adb",
+      "devices",
+      "list",
+      "attached",
+      "android",
+      "serials"
+    ]
+  },
+  {
+    "title": "adb",
+    "description": "Open an interactive shell on the device.",
+    "command": "adb shell",
+    "keywords": [
+      "adb",
+      "shell",
+      "open",
+      "interactive",
+      "device"
+    ]
+  },
+  {
+    "title": "adb",
+    "description": "Run one shell command on the device.",
+    "command": "adb shell {{command}}",
+    "keywords": [
+      "adb",
+      "shell",
+      "command",
+      "run",
+      "one",
+      "device"
+    ]
+  },
+  {
+    "title": "adb",
+    "description": "Reinstall an app while keeping its data.",
+    "command": "adb install -r {{path}}",
+    "keywords": [
+      "adb",
+      "install",
+      "path",
+      "reinstall",
+      "app",
+      "while",
+      "keeping",
+      "data"
+    ]
+  },
+  {
+    "title": "adb",
+    "description": "Uninstall an app by package name.",
+    "command": "adb uninstall {{package}}",
+    "keywords": [
+      "adb",
+      "uninstall",
+      "package",
+      "app",
+      "name"
+    ]
+  },
+  {
+    "title": "adb",
+    "description": "Dump the log and keep monitoring.",
+    "command": "adb logcat",
+    "keywords": [
+      "adb",
+      "logcat",
+      "dump",
+      "log",
+      "keep",
+      "monitoring"
+    ]
+  },
+  {
+    "title": "adb",
+    "description": "Dump the log and exit.",
+    "command": "adb logcat -d",
+    "keywords": [
+      "adb",
+      "logcat",
+      "dump",
+      "log",
+      "exit"
+    ]
+  },
+  {
+    "title": "adb",
+    "description": "Filter the log by tag.",
+    "command": "adb logcat -s {{tag}}",
+    "keywords": [
+      "adb",
+      "logcat",
+      "tag",
+      "filter",
+      "log"
+    ]
+  },
+  {
+    "title": "adb",
+    "description": "Show error-priority messages from all tags.",
+    "command": "adb logcat '*:E'",
+    "keywords": [
+      "adb",
+      "logcat",
+      "show",
+      "error-priority",
+      "messages",
+      "all",
+      "tags"
+    ]
+  },
+  {
+    "title": "adb",
+    "description": "Clear the device log.",
+    "command": "adb logcat -c",
+    "keywords": [
+      "adb",
+      "logcat",
+      "clear",
+      "device",
+      "log"
+    ]
+  },
+  {
+    "title": "adb",
+    "description": "Start an activity.",
+    "command": "adb shell am start {{package}}/.{{activity}}",
+    "keywords": [
+      "adb",
+      "shell",
+      "am",
+      "start",
+      "package",
+      "activity"
+    ]
+  },
+  {
+    "title": "adb",
+    "description": "Force stop an app.",
+    "command": "adb shell am force-stop {{package}}",
+    "keywords": [
+      "adb",
+      "shell",
+      "am",
+      "force-stop",
+      "package",
+      "force",
+      "stop",
+      "app"
+    ]
+  },
+  {
+    "title": "adb",
+    "description": "Broadcast an intent.",
+    "command": "adb shell am broadcast -a {{intent}}",
+    "keywords": [
+      "adb",
+      "shell",
+      "am",
+      "broadcast",
+      "intent"
+    ]
+  },
+  {
+    "title": "adb",
+    "description": "Dump all system services.",
+    "command": "adb shell dumpsys",
+    "keywords": [
+      "adb",
+      "shell",
+      "dumpsys",
+      "dump",
+      "all",
+      "system",
+      "services"
+    ]
+  },
+  {
+    "title": "adb",
+    "description": "Dump one system service.",
+    "command": "adb shell dumpsys {{service}}",
+    "keywords": [
+      "adb",
+      "shell",
+      "dumpsys",
+      "service",
+      "dump",
+      "one",
+      "system"
+    ]
+  },
+  {
+    "title": "adb",
+    "description": "Show memory use for a package.",
+    "command": "adb shell dumpsys meminfo {{package}}",
+    "keywords": [
+      "adb",
+      "shell",
+      "dumpsys",
+      "meminfo",
+      "package",
+      "show",
+      "memory",
+      "use"
+    ]
+  },
+  {
+    "title": "adb",
+    "description": "List running system services.",
+    "command": "adb shell service list",
+    "keywords": [
+      "adb",
+      "shell",
+      "service",
+      "list",
+      "running",
+      "system",
+      "services"
+    ]
+  },
+  {
+    "title": "adb",
+    "description": "Check whether a service exists.",
+    "command": "adb shell service check {{service}}",
+    "keywords": [
+      "adb",
+      "shell",
+      "service",
+      "check",
+      "whether",
+      "exists"
+    ]
+  },
+  {
+    "title": "adb",
+    "description": "List installed packages.",
+    "command": "adb shell pm list packages",
+    "keywords": [
+      "adb",
+      "shell",
+      "pm",
+      "list",
+      "packages",
+      "installed"
+    ]
+  },
+  {
+    "title": "adb",
+    "description": "List packages with their APK paths.",
+    "command": "adb shell pm list packages -f",
+    "keywords": [
+      "adb",
+      "shell",
+      "pm",
+      "list",
+      "packages",
+      "their",
+      "apk",
+      "paths"
+    ]
+  },
+  {
+    "title": "adb",
+    "description": "List dangerous permissions by group.",
+    "command": "adb shell pm list permissions -d -g",
+    "keywords": [
+      "adb",
+      "shell",
+      "pm",
+      "list",
+      "permissions",
+      "dangerous",
+      "group"
+    ]
+  },
+  {
+    "title": "adb",
+    "description": "Revoke a permission from a package.",
+    "command": "adb shell pm revoke {{package}} {{permission}}",
+    "keywords": [
+      "adb",
+      "shell",
+      "pm",
+      "revoke",
+      "package",
+      "permission"
+    ]
+  },
+  {
+    "title": "adb",
+    "description": "Dump package state.",
+    "command": "adb shell pm dump {{package}}",
+    "keywords": [
+      "adb",
+      "shell",
+      "pm",
+      "dump",
+      "package",
+      "state"
+    ]
+  },
+  {
+    "title": "adb",
+    "description": "Print a package's APK path.",
+    "command": "adb shell pm path {{package}}",
+    "keywords": [
+      "adb",
+      "shell",
+      "pm",
+      "path",
+      "package",
+      "print",
+      "apk"
+    ]
+  },
+  {
+    "title": "adb",
+    "description": "Back up an app's data to a file.",
+    "command": "adb backup -f {{backup}} {{package}}",
+    "keywords": [
+      "adb",
+      "backup",
+      "package",
+      "back",
+      "up",
+      "app",
+      "data",
+      "file"
+    ]
+  },
+  {
+    "title": "dd",
+    "description": "Extract the tar stream from an adb backup.",
+    "command": "dd if={{backup}} bs=1 skip=24 | python3 -c 'import zlib,sys; sys.stdout.write(zlib.decompress(sys.stdin.buffer.read()).decode())' | tar xf -",
+    "keywords": [
+      "dd",
+      "if",
+      "backup",
+      "bs",
+      "skip",
+      "24",
+      "python3",
+      "import",
+      "zlib",
+      "sys",
+      "sys.stdout.write",
+      "zlib.decompress",
+      "sys.stdin.buffer.read",
+      "decode",
+      "tar",
+      "xf",
+      "extract",
+      "stream",
+      "adb"
+    ]
+  },
+  {
+    "title": "keytool",
+    "description": "List keystore entries in detail.",
+    "command": "keytool -v -list -keystore {{keystore}}",
+    "keywords": [
+      "keytool",
+      "list",
+      "keystore",
+      "entries",
+      "detail"
+    ]
+  },
+  {
+    "title": "keytool",
+    "description": "List one alias in detail.",
+    "command": "keytool -v -list -keystore {{keystore}} -alias {{alias}}",
+    "keywords": [
+      "keytool",
+      "list",
+      "keystore",
+      "alias",
+      "one",
+      "detail",
+      "single-alias"
+    ]
+  },
+  {
+    "title": "keytool",
+    "description": "Print a certificate.",
+    "command": "keytool -v -printcert -file {{certificate}}",
+    "keywords": [
+      "keytool",
+      "printcert",
+      "file",
+      "certificate",
+      "print"
+    ]
+  },
+  {
+    "title": "keytool",
+    "description": "Delete an alias from a keystore.",
+    "command": "keytool -delete -alias {{alias}} -keystore {{keystore}}",
+    "keywords": [
+      "keytool",
+      "delete",
+      "alias",
+      "keystore"
+    ]
+  },
+  {
+    "title": "keytool",
+    "description": "Change the keystore password.",
+    "command": "keytool -storepasswd -keystore {{keystore}}",
+    "keywords": [
+      "keytool",
+      "storepasswd",
+      "keystore",
+      "change",
+      "password",
+      "interactive",
+      "prompt"
+    ]
+  },
+  {
+    "title": "keytool",
+    "description": "Change an alias's key password.",
+    "command": "keytool -keypasswd -alias {{alias}} -keystore {{keystore}}",
+    "keywords": [
+      "keytool",
+      "keypasswd",
+      "alias",
+      "keystore",
+      "change",
+      "key",
+      "password"
+    ]
+  },
+  {
+    "title": "keytool",
+    "description": "Generate an RSA key pair in a keystore.",
+    "command": "keytool -genkey -v -keystore {{keystore}} -alias {{alias}} -keyalg RSA -keysize 2048 -validity 10000",
+    "keywords": [
+      "keytool",
+      "genkey",
+      "keystore",
+      "alias",
+      "keyalg",
+      "rsa",
+      "keysize",
+      "2048",
+      "validity",
+      "10000",
+      "generate",
+      "key",
+      "pair"
+    ]
+  },
+  {
+    "title": "prqlc",
+    "description": "Compile PRQL from standard input interactively.",
+    "command": "prqlc compile",
+    "keywords": [
+      "prqlc",
+      "compile",
+      "prql",
+      "standard",
+      "input",
+      "interactively"
+    ]
+  },
+  {
+    "title": "prqlc",
+    "description": "Compile a PRQL file to standard output.",
+    "command": "prqlc compile {{source}}",
+    "keywords": [
+      "prqlc",
+      "compile",
+      "source",
+      "prql",
+      "file",
+      "standard",
+      "output"
+    ]
+  },
+  {
+    "title": "prqlc",
+    "description": "Compile a PRQL file to a SQL file.",
+    "command": "prqlc compile {{source}} {{destination}}",
+    "keywords": [
+      "prqlc",
+      "compile",
+      "source",
+      "destination",
+      "prql",
+      "file",
+      "sql"
+    ]
+  },
+  {
+    "title": "prqlc",
+    "description": "Compile a one-line PRQL query.",
+    "command": "echo 'from employees | filter has_dog | select salary' | prqlc compile",
+    "keywords": [
+      "echo",
+      "employees",
+      "filter",
+      "has_dog",
+      "select",
+      "salary",
+      "prqlc",
+      "compile",
+      "one-line",
+      "prql",
+      "query"
+    ]
+  },
+  {
+    "title": "prqlc",
+    "description": "Recompile files when they change.",
+    "command": "prqlc watch {{directory}}",
+    "keywords": [
+      "prqlc",
+      "watch",
+      "directory",
+      "recompile",
+      "files",
+      "when",
+      "they",
+      "change"
+    ]
+  },
+  {
+    "title": "eg",
+    "description": "Show examples for a command.",
+    "command": "eg {{command}}",
+    "keywords": [
+      "eg",
+      "command",
+      "show",
+      "examples"
+    ]
+  },
+  {
+    "title": "eg",
+    "description": "List commands with bundled examples.",
+    "command": "eg --list",
+    "keywords": [
+      "eg",
+      "list",
+      "commands",
+      "bundled",
+      "examples"
+    ]
+  },
+  {
+    "title": "eg",
+    "description": "Show examples without ANSI color.",
+    "command": "eg --no-color {{command}}",
+    "keywords": [
+      "eg",
+      "no-color",
+      "command",
+      "show",
+      "examples",
+      "without",
+      "ansi",
+      "color",
+      "plain",
+      "plain-text"
+    ]
+  },
+  {
+    "title": "eg",
+    "description": "Read configuration from a specific egrc file.",
+    "command": "eg -f={{path}} {{command}}",
+    "keywords": [
+      "eg",
+      "path",
+      "command",
+      "read",
+      "configuration",
+      "specific",
+      "egrc",
+      "file"
+    ]
+  },
+  {
+    "title": "eg",
+    "description": "Read custom examples from an alternate directory.",
+    "command": "eg -c={{directory}} {{command}}",
+    "keywords": [
+      "eg",
+      "directory",
+      "command",
+      "read",
+      "custom",
+      "examples",
+      "alternate"
+    ]
+  },
+  {
+    "title": "eg",
+    "description": "Page examples with color escape codes preserved.",
+    "command": "eg --pager-cmd='less -R' {{command}}",
+    "keywords": [
+      "eg",
+      "pager-cmd",
+      "less",
+      "command",
+      "page",
+      "examples",
+      "color",
+      "escape",
+      "codes",
+      "preserved"
+    ]
+  },
+  {
+    "title": "clip-view",
+    "description": "Render a local page.",
+    "command": "clip-view {{page}}",
+    "keywords": [
+      "clip-view",
+      "page",
+      "render",
+      "local"
+    ]
+  },
+  {
+    "title": "clip-view",
+    "description": "Render a page with a specific renderer.",
+    "command": "clip-view --render tldr {{page}}",
+    "keywords": [
+      "clip-view",
+      "render",
+      "tldr",
+      "page",
+      "specific",
+      "renderer"
+    ]
+  },
+  {
+    "title": "clip-view",
+    "description": "Render a page with a color theme.",
+    "command": "clip-view --theme {{theme}} {{page}}",
+    "keywords": [
+      "clip-view",
+      "theme",
+      "page",
+      "render",
+      "color"
+    ]
+  },
+  {
+    "title": "clip-view",
+    "description": "Render a page for another operating system.",
+    "command": "clip-view --operating-system windows {{command}}",
+    "keywords": [
+      "clip-view",
+      "operating-system",
+      "windows",
+      "command",
+      "render",
+      "page",
+      "another",
+      "operating",
+      "system"
+    ]
+  },
+  {
+    "title": "clip-view",
+    "description": "Clear the page cache.",
+    "command": "clip-view --clear-page-cache",
+    "keywords": [
+      "clip-view",
+      "clear-page-cache",
+      "clear",
+      "page",
+      "cache"
+    ]
+  },
+  {
+    "title": "clip-view",
+    "description": "Clear the theme cache.",
+    "command": "clip-view --clear-theme-cache",
+    "keywords": [
+      "clip-view",
+      "clear-theme-cache",
+      "clear",
+      "theme",
+      "cache"
+    ]
   }
 ]

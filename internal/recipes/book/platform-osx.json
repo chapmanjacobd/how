@@ -4633,5 +4633,280 @@
       "second",
       "blueutil"
     ]
+  },
+  {
+    "title": "ls",
+    "description": "Show full timestamps on macOS and BSD.",
+    "command": "ls -lT {{path}}",
+    "keywords": [
+      "ls",
+      "lt",
+      "path",
+      "show",
+      "full",
+      "timestamps",
+      "macos",
+      "bsd"
+    ]
+  },
+  {
+    "title": "tail",
+    "description": "Print lines in reverse order on BSD and macOS.",
+    "command": "tail -r {{path}}",
+    "keywords": [
+      "tail",
+      "path",
+      "print",
+      "lines",
+      "reverse",
+      "order",
+      "bsd",
+      "macos"
+    ]
+  },
+  {
+    "title": "ps",
+    "description": "Show all processes including thread information on macOS and BSD.",
+    "command": "ps -efM",
+    "keywords": [
+      "ps",
+      "efm",
+      "show",
+      "all",
+      "processes",
+      "including",
+      "thread",
+      "information",
+      "macos",
+      "bsd"
+    ]
+  },
+  {
+    "title": "top",
+    "description": "Sort by CPU and show ten processes on macOS.",
+    "command": "top -o cpu -n 10",
+    "keywords": [
+      "top",
+      "cpu",
+      "10",
+      "sort",
+      "show",
+      "ten",
+      "processes",
+      "macos"
+    ]
+  },
+  {
+    "title": "top",
+    "description": "Sort by memory with CPU as the secondary key.",
+    "command": "top -o mem -O cpu",
+    "keywords": [
+      "top",
+      "mem",
+      "cpu",
+      "sort",
+      "memory",
+      "secondary",
+      "key"
+    ]
+  },
+  {
+    "title": "top",
+    "description": "Accumulate statistics since top started on macOS.",
+    "command": "top -a",
+    "keywords": [
+      "top",
+      "accumulate",
+      "statistics",
+      "since",
+      "started",
+      "macos"
+    ]
+  },
+  {
+    "title": "top",
+    "description": "Monitor a single process on macOS.",
+    "command": "top -pid {{pid}}",
+    "keywords": [
+      "top",
+      "pid",
+      "monitor",
+      "single",
+      "process",
+      "macos"
+    ]
+  },
+  {
+    "title": "time",
+    "description": "Report detailed resource use on BSD and macOS without the shell keyword.",
+    "command": "/usr/bin/time -l {{command}}",
+    "keywords": [
+      "usr",
+      "bin",
+      "time",
+      "command",
+      "report",
+      "detailed",
+      "resource",
+      "use",
+      "bsd",
+      "macos",
+      "without",
+      "shell",
+      "keyword"
+    ]
+  },
+  {
+    "title": "brew",
+    "description": "List installed formulae.",
+    "command": "brew list",
+    "keywords": [
+      "brew",
+      "list",
+      "installed",
+      "formulae"
+    ]
+  },
+  {
+    "title": "brew",
+    "description": "Search available formulae.",
+    "command": "brew search {{formula}}",
+    "keywords": [
+      "brew",
+      "search",
+      "formula",
+      "available",
+      "formulae"
+    ]
+  },
+  {
+    "title": "brew",
+    "description": "Install a formula.",
+    "command": "brew install {{formula}}",
+    "keywords": [
+      "brew",
+      "install",
+      "formula"
+    ]
+  },
+  {
+    "title": "brew",
+    "description": "Upgrade one formula.",
+    "command": "brew upgrade {{formula}}",
+    "keywords": [
+      "brew",
+      "upgrade",
+      "formula",
+      "one"
+    ]
+  },
+  {
+    "title": "brew",
+    "description": "Update Homebrew and its taps.",
+    "command": "brew update",
+    "keywords": [
+      "brew",
+      "update",
+      "homebrew",
+      "taps"
+    ]
+  },
+  {
+    "title": "brew",
+    "description": "Print the Cellar path.",
+    "command": "brew --cellar",
+    "keywords": [
+      "brew",
+      "cellar",
+      "print",
+      "path"
+    ]
+  },
+  {
+    "title": "brew",
+    "description": "Remove a formula's links from the prefix.",
+    "command": "brew unlink {{formula}}",
+    "keywords": [
+      "brew",
+      "unlink",
+      "formula",
+      "remove",
+      "links",
+      "prefix"
+    ]
+  },
+  {
+    "title": "brew",
+    "description": "Link a formula into the prefix.",
+    "command": "brew link {{formula}}",
+    "keywords": [
+      "brew",
+      "link",
+      "formula",
+      "prefix"
+    ]
+  },
+  {
+    "title": "brew",
+    "description": "List configured taps.",
+    "command": "brew tap",
+    "keywords": [
+      "brew",
+      "tap",
+      "list",
+      "configured",
+      "taps"
+    ]
+  },
+  {
+    "title": "brew",
+    "description": "Add a tap.",
+    "command": "brew tap {{repository}}",
+    "keywords": [
+      "brew",
+      "tap",
+      "repository",
+      "add"
+    ]
+  },
+  {
+    "title": "brew",
+    "description": "Remove a tap.",
+    "command": "brew untap {{repository}}",
+    "keywords": [
+      "brew",
+      "untap",
+      "repository",
+      "remove",
+      "tap"
+    ]
+  },
+  {
+    "title": "brew",
+    "description": "Install a macOS app with the legacy Cask command.",
+    "command": "brew cask install {{cask}}",
+    "keywords": [
+      "brew",
+      "cask",
+      "install",
+      "macos",
+      "app",
+      "legacy",
+      "command"
+    ]
+  },
+  {
+    "title": "brew",
+    "description": "Search casks with the legacy command.",
+    "command": "brew cask search {{name}}",
+    "keywords": [
+      "brew",
+      "cask",
+      "search",
+      "name",
+      "casks",
+      "legacy",
+      "command"
+    ]
   }
 ]

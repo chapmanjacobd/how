@@ -11246,5 +11246,1460 @@
       "time",
       "exit"
     ]
+  },
+  {
+    "title": "pwd",
+    "description": "Print the current working directory.",
+    "command": "pwd",
+    "keywords": [
+      "pwd",
+      "print",
+      "current",
+      "working",
+      "directory"
+    ]
+  },
+  {
+    "title": "pwd",
+    "description": "Print the physical path with symbolic links resolved.",
+    "command": "pwd -P",
+    "keywords": [
+      "pwd",
+      "print",
+      "physical",
+      "path",
+      "symbolic",
+      "links",
+      "resolved"
+    ]
+  },
+  {
+    "title": "chmod",
+    "description": "Grant read, write, and execute permission to everyone.",
+    "command": "chmod a+rwx {{path}}",
+    "keywords": [
+      "chmod",
+      "a+rwx",
+      "path",
+      "grant",
+      "read",
+      "write",
+      "execute",
+      "permission",
+      "everyone"
+    ]
+  },
+  {
+    "title": "chmod",
+    "description": "Remove group write and execute permission.",
+    "command": "chmod g-wx {{path}}",
+    "keywords": [
+      "chmod",
+      "g-wx",
+      "path",
+      "remove",
+      "group",
+      "write",
+      "execute",
+      "permission"
+    ]
+  },
+  {
+    "title": "chmod",
+    "description": "Remove every permission from others.",
+    "command": "chmod o-rwx {{path}}",
+    "keywords": [
+      "chmod",
+      "o-rwx",
+      "path",
+      "remove",
+      "permission",
+      "others"
+    ]
+  },
+  {
+    "title": "chmod",
+    "description": "Remove read permission from everyone.",
+    "command": "chmod a-r {{path}}",
+    "keywords": [
+      "chmod",
+      "a-r",
+      "path",
+      "remove",
+      "read",
+      "permission",
+      "everyone"
+    ]
+  },
+  {
+    "title": "chown",
+    "description": "Change the owner of a file.",
+    "command": "sudo chown {{user}} {{path}}",
+    "keywords": [
+      "sudo",
+      "chown",
+      "user",
+      "path",
+      "change",
+      "owner",
+      "file"
+    ]
+  },
+  {
+    "title": "chown",
+    "description": "Change the owner and group together.",
+    "command": "sudo chown {{user}}:{{group}} {{path}}",
+    "keywords": [
+      "sudo",
+      "chown",
+      "user",
+      "group",
+      "path",
+      "change",
+      "owner",
+      "together"
+    ]
+  },
+  {
+    "title": "chown",
+    "description": "Change only the group owner.",
+    "command": "sudo chown :{{group}} {{path}}",
+    "keywords": [
+      "sudo",
+      "chown",
+      "group",
+      "path",
+      "change",
+      "only",
+      "owner"
+    ]
+  },
+  {
+    "title": "cp",
+    "description": "Copy a directory tree recursively without preserving metadata.",
+    "command": "cp -R {{source}} {{destination}}",
+    "keywords": [
+      "cp",
+      "source",
+      "destination",
+      "copy",
+      "directory",
+      "tree",
+      "recursively",
+      "without",
+      "preserving",
+      "metadata"
+    ]
+  },
+  {
+    "title": "cp",
+    "description": "Prompt before overwriting an existing file.",
+    "command": "cp -i {{source}} {{destination}}",
+    "keywords": [
+      "cp",
+      "source",
+      "destination",
+      "prompt",
+      "before",
+      "overwriting",
+      "existing",
+      "file"
+    ]
+  },
+  {
+    "title": "ln",
+    "description": "Create a hard link to a file.",
+    "command": "ln {{target}} {{link}}",
+    "keywords": [
+      "ln",
+      "target",
+      "link",
+      "create",
+      "hard",
+      "file"
+    ]
+  },
+  {
+    "title": "mkdir",
+    "description": "Create a directory with an explicit permission mode.",
+    "command": "mkdir -m 777 {{path}}",
+    "keywords": [
+      "mkdir",
+      "777",
+      "path",
+      "create",
+      "directory",
+      "explicit",
+      "permission",
+      "mode"
+    ]
+  },
+  {
+    "title": "touch",
+    "description": "Set a file's timestamp from a YYMMDDhhmm value.",
+    "command": "touch -t {{timestamp}} {{path}}",
+    "keywords": [
+      "touch",
+      "timestamp",
+      "path",
+      "set",
+      "file",
+      "yymmddhhmm",
+      "value"
+    ]
+  },
+  {
+    "title": "touch",
+    "description": "Update only the modification time.",
+    "command": "touch -m {{path}}",
+    "keywords": [
+      "touch",
+      "path",
+      "update",
+      "only",
+      "modification",
+      "time"
+    ]
+  },
+  {
+    "title": "touch",
+    "description": "Update only the access time.",
+    "command": "touch -a {{path}}",
+    "keywords": [
+      "touch",
+      "path",
+      "update",
+      "only",
+      "access",
+      "time"
+    ]
+  },
+  {
+    "title": "ls",
+    "description": "Append a type indicator to each entry.",
+    "command": "ls -F {{path}}",
+    "keywords": [
+      "ls",
+      "path",
+      "append",
+      "type",
+      "indicator",
+      "entry"
+    ]
+  },
+  {
+    "title": "more",
+    "description": "Page a file with the basic pager.",
+    "command": "more {{path}}",
+    "keywords": [
+      "more",
+      "path",
+      "page",
+      "file",
+      "basic",
+      "pager"
+    ]
+  },
+  {
+    "title": "more",
+    "description": "Start paging at a line number.",
+    "command": "more +{{line}} {{path}}",
+    "keywords": [
+      "more",
+      "line",
+      "path",
+      "start",
+      "paging",
+      "number"
+    ]
+  },
+  {
+    "title": "more",
+    "description": "Start paging at the first matching line.",
+    "command": "more +/{{pattern}} {{path}}",
+    "keywords": [
+      "more",
+      "pattern",
+      "path",
+      "start",
+      "paging",
+      "first",
+      "matching",
+      "line"
+    ]
+  },
+  {
+    "title": "less",
+    "description": "Open less at a line number.",
+    "command": "less +{{line}} {{path}}",
+    "keywords": [
+      "less",
+      "line",
+      "path",
+      "open",
+      "number"
+    ]
+  },
+  {
+    "title": "less",
+    "description": "Open less at the first matching line.",
+    "command": "less +/{{pattern}} {{path}}",
+    "keywords": [
+      "less",
+      "pattern",
+      "path",
+      "open",
+      "first",
+      "matching",
+      "line"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Print the first field of matching lines.",
+    "command": "awk '/{{pattern}}/ { print $1 }' {{path}}",
+    "keywords": [
+      "awk",
+      "pattern",
+      "print",
+      "path",
+      "first",
+      "field",
+      "matching",
+      "lines"
+    ]
+  },
+  {
+    "title": "awk",
+    "description": "Print each field except the last, one per record.",
+    "command": "awk '{ for (i = 1; i < NF; i++) print $i }' {{path}}",
+    "keywords": [
+      "awk",
+      "nf",
+      "print",
+      "path",
+      "field",
+      "except",
+      "last",
+      "one-per-record"
+    ]
+  },
+  {
+    "title": "cut",
+    "description": "Extract a range of tab-delimited fields.",
+    "command": "cut -f 2-8 {{path}}",
+    "keywords": [
+      "cut",
+      "2-8",
+      "path",
+      "extract",
+      "range",
+      "tab-delimited",
+      "fields"
+    ]
+  },
+  {
+    "title": "cut",
+    "description": "Extract the second character of each line.",
+    "command": "cut -c 2 {{path}}",
+    "keywords": [
+      "cut",
+      "path",
+      "extract",
+      "second",
+      "character",
+      "line"
+    ]
+  },
+  {
+    "title": "cut",
+    "description": "Extract the first ten characters of each line.",
+    "command": "cut -c 1-10 {{path}}",
+    "keywords": [
+      "cut",
+      "1-10",
+      "path",
+      "extract",
+      "first",
+      "ten",
+      "characters",
+      "line"
+    ]
+  },
+  {
+    "title": "cut",
+    "description": "Extract from the second field through the end of the line.",
+    "command": "cut -d ' ' -f 2- {{path}}",
+    "keywords": [
+      "cut",
+      "path",
+      "extract",
+      "second",
+      "field",
+      "through",
+      "end",
+      "line"
+    ]
+  },
+  {
+    "title": "cut",
+    "description": "Extract two noncontiguous fields.",
+    "command": "cut -d ':' -f 1,3 {{path}}",
+    "keywords": [
+      "cut",
+      "path",
+      "extract",
+      "two",
+      "noncontiguous",
+      "fields"
+    ]
+  },
+  {
+    "title": "echo",
+    "description": "Print text without a trailing newline.",
+    "command": "echo -n {{text}}",
+    "keywords": [
+      "echo",
+      "text",
+      "print",
+      "without",
+      "trailing",
+      "newline",
+      "unterminated"
+    ]
+  },
+  {
+    "title": "expand",
+    "description": "Convert tabs to four spaces.",
+    "command": "expand -t 4 {{path}}",
+    "keywords": [
+      "expand",
+      "path",
+      "convert",
+      "tabs",
+      "four",
+      "spaces"
+    ]
+  },
+  {
+    "title": "head",
+    "description": "Print the first ten bytes of a file.",
+    "command": "head -c 10 {{path}}",
+    "keywords": [
+      "head",
+      "10",
+      "path",
+      "print",
+      "first",
+      "ten",
+      "bytes",
+      "file"
+    ]
+  },
+  {
+    "title": "head",
+    "description": "Print the first twenty lines of each file with headers.",
+    "command": "head -n 20 {{file1}} {{file2}}",
+    "keywords": [
+      "head",
+      "20",
+      "file1",
+      "file2",
+      "print",
+      "first",
+      "twenty",
+      "lines",
+      "file",
+      "headers"
+    ]
+  },
+  {
+    "title": "tail",
+    "description": "Print the last ten bytes of a file.",
+    "command": "tail -c 10 {{path}}",
+    "keywords": [
+      "tail",
+      "10",
+      "path",
+      "print",
+      "last",
+      "ten",
+      "bytes",
+      "file"
+    ]
+  },
+  {
+    "title": "hexdump",
+    "description": "Format seven bytes per line with offsets and characters.",
+    "command": "hexdump -e '7/ \"%5_ad:%-5_c\" \"\\n\"' {{path}}",
+    "keywords": [
+      "hexdump",
+      "5_ad",
+      "5_c",
+      "path",
+      "format",
+      "seven",
+      "bytes",
+      "per",
+      "line",
+      "offsets",
+      "characters"
+    ]
+  },
+  {
+    "title": "sort",
+    "description": "Ignore leading blanks while sorting.",
+    "command": "sort -b {{path}}",
+    "keywords": [
+      "sort",
+      "path",
+      "ignore",
+      "leading",
+      "blanks",
+      "while",
+      "sorting"
+    ]
+  },
+  {
+    "title": "sort",
+    "description": "Sort in reverse order.",
+    "command": "sort -r {{path}}",
+    "keywords": [
+      "sort",
+      "path",
+      "reverse",
+      "order"
+    ]
+  },
+  {
+    "title": "sort",
+    "description": "Check whether a file is already sorted; report the first disorder.",
+    "command": "sort -c {{path}}",
+    "keywords": [
+      "sort",
+      "path",
+      "check",
+      "whether",
+      "file",
+      "already",
+      "sorted",
+      "report",
+      "first",
+      "disorder"
+    ]
+  },
+  {
+    "title": "uniq",
+    "description": "Prefix each unique line with its count.",
+    "command": "uniq -c {{path}}",
+    "keywords": [
+      "uniq",
+      "path",
+      "prefix",
+      "unique",
+      "line",
+      "count"
+    ]
+  },
+  {
+    "title": "uniq",
+    "description": "Print only lines that occur more than once.",
+    "command": "uniq -d {{path}}",
+    "keywords": [
+      "uniq",
+      "path",
+      "print",
+      "only",
+      "lines",
+      "occur",
+      "more",
+      "than",
+      "once"
+    ]
+  },
+  {
+    "title": "uniq",
+    "description": "Print only lines that occur once.",
+    "command": "uniq -u {{path}}",
+    "keywords": [
+      "uniq",
+      "path",
+      "print",
+      "only",
+      "lines",
+      "occur",
+      "once"
+    ]
+  },
+  {
+    "title": "uniq",
+    "description": "Compare lines case-insensitively.",
+    "command": "uniq -i {{path}}",
+    "keywords": [
+      "uniq",
+      "path",
+      "compare",
+      "lines",
+      "case-insensitively",
+      "casefold"
+    ]
+  },
+  {
+    "title": "wc",
+    "description": "Count lines, words, and bytes.",
+    "command": "wc {{path}}",
+    "keywords": [
+      "wc",
+      "path",
+      "count",
+      "lines",
+      "words",
+      "bytes"
+    ]
+  },
+  {
+    "title": "tr",
+    "description": "Squeeze repeated characters from a set.",
+    "command": "tr -s '{{chars}}'",
+    "keywords": [
+      "tr",
+      "chars",
+      "squeeze",
+      "repeated",
+      "characters",
+      "set"
+    ]
+  },
+  {
+    "title": "tr",
+    "description": "Delete every digit from the input.",
+    "command": "tr -d '[:digit:]'",
+    "keywords": [
+      "tr",
+      "digit",
+      "delete",
+      "input"
+    ]
+  },
+  {
+    "title": "tr",
+    "description": "Pad a translation set by repeating a character.",
+    "command": "tr {{chars}} '[{{char}}*{{count}}]{{suffix}}'",
+    "keywords": [
+      "tr",
+      "chars",
+      "char",
+      "count",
+      "suffix",
+      "pad",
+      "translation",
+      "set",
+      "repeating",
+      "character"
+    ]
+  },
+  {
+    "title": "diff",
+    "description": "Save a unified diff as a patch file.",
+    "command": "diff -u {{original}} {{modified}} > {{patch}}",
+    "keywords": [
+      "diff",
+      "original",
+      "modified",
+      "patch",
+      "save",
+      "unified",
+      "file"
+    ]
+  },
+  {
+    "title": "gzip",
+    "description": "Decompress a gzip file.",
+    "command": "gzip -d {{path}}",
+    "keywords": [
+      "gzip",
+      "path",
+      "decompress",
+      "file",
+      "uncompress"
+    ]
+  },
+  {
+    "title": "gzip",
+    "description": "Compress a file and keep the original.",
+    "command": "gzip --keep {{path}}",
+    "keywords": [
+      "gzip",
+      "keep",
+      "path",
+      "compress",
+      "file",
+      "original"
+    ]
+  },
+  {
+    "title": "gzip",
+    "description": "Decompress a file and keep the archive.",
+    "command": "gzip --keep -d {{path}}",
+    "keywords": [
+      "gzip",
+      "keep",
+      "path",
+      "decompress",
+      "file",
+      "archive"
+    ]
+  },
+  {
+    "title": "tar",
+    "description": "Extract one member from an archive to disk.",
+    "command": "tar -xf {{archive}} {{entry}}",
+    "keywords": [
+      "tar",
+      "xf",
+      "archive",
+      "entry",
+      "extract",
+      "one",
+      "member",
+      "disk"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "List directories under a path.",
+    "command": "find {{path}} -type d",
+    "keywords": [
+      "find",
+      "path",
+      "type",
+      "list",
+      "directories",
+      "under"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Print a long listing for matching entries.",
+    "command": "find {{path}} -name '{{pattern}}' -ls",
+    "keywords": [
+      "find",
+      "path",
+      "name",
+      "pattern",
+      "ls",
+      "print",
+      "long",
+      "listing",
+      "matching",
+      "entries"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Match files of an exact size.",
+    "command": "find {{path}} -size {{size}}",
+    "keywords": [
+      "find",
+      "path",
+      "size",
+      "match",
+      "files",
+      "exact"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Require both a size and a name match.",
+    "command": "find {{path}} -size +500k -and -name '{{pattern}}'",
+    "keywords": [
+      "find",
+      "path",
+      "size",
+      "500k",
+      "name",
+      "pattern",
+      "require",
+      "both",
+      "match"
+    ]
+  },
+  {
+    "title": "find",
+    "description": "Match either a size or a name condition.",
+    "command": "find {{path}} -size +500k -or -name '{{pattern}}'",
+    "keywords": [
+      "find",
+      "path",
+      "size",
+      "500k",
+      "name",
+      "pattern",
+      "match",
+      "either",
+      "condition"
+    ]
+  },
+  {
+    "title": "locate",
+    "description": "Match only the basename of stored paths.",
+    "command": "locate -b {{pattern}}",
+    "keywords": [
+      "locate",
+      "pattern",
+      "match",
+      "only",
+      "basename",
+      "stored",
+      "paths"
+    ]
+  },
+  {
+    "title": "locate",
+    "description": "Count matching paths.",
+    "command": "locate -c {{pattern}}",
+    "keywords": [
+      "locate",
+      "pattern",
+      "count",
+      "matching",
+      "paths"
+    ]
+  },
+  {
+    "title": "updatedb",
+    "description": "Refresh the locate database.",
+    "command": "sudo updatedb",
+    "keywords": [
+      "sudo",
+      "updatedb",
+      "refresh",
+      "locate",
+      "database"
+    ]
+  },
+  {
+    "title": "file",
+    "description": "Keep testing after the first match.",
+    "command": "file -k {{path}}",
+    "keywords": [
+      "file",
+      "path",
+      "keep",
+      "testing",
+      "after",
+      "first",
+      "match"
+    ]
+  },
+  {
+    "title": "file",
+    "description": "Look inside a compressed file.",
+    "command": "file -z {{path}}",
+    "keywords": [
+      "file",
+      "path",
+      "look",
+      "inside",
+      "compressed"
+    ]
+  },
+  {
+    "title": "file",
+    "description": "Identify a special file such as a block device.",
+    "command": "file -s {{path}}",
+    "keywords": [
+      "file",
+      "path",
+      "identify",
+      "special",
+      "such",
+      "block",
+      "device"
+    ]
+  },
+  {
+    "title": "which",
+    "description": "List every matching executable in PATH.",
+    "command": "which -a {{command}}",
+    "keywords": [
+      "which",
+      "command",
+      "list",
+      "matching",
+      "executable",
+      "path"
+    ]
+  },
+  {
+    "title": "whatis",
+    "description": "Look up the one-line manual description.",
+    "command": "whatis {{command}}",
+    "keywords": [
+      "whatis",
+      "command",
+      "look",
+      "up",
+      "one-line",
+      "manual",
+      "description"
+    ]
+  },
+  {
+    "title": "whereis",
+    "description": "Locate a command's binary, source, and manual paths.",
+    "command": "whereis {{command}}",
+    "keywords": [
+      "whereis",
+      "command",
+      "locate",
+      "binary",
+      "source",
+      "manual",
+      "paths"
+    ]
+  },
+  {
+    "title": "ps",
+    "description": "List processes owned by a user.",
+    "command": "ps -u {{user}}",
+    "keywords": [
+      "ps",
+      "user",
+      "list",
+      "processes",
+      "owned"
+    ]
+  },
+  {
+    "title": "ps",
+    "description": "Show all processes with verbose and extended details.",
+    "command": "ps -evf",
+    "keywords": [
+      "ps",
+      "evf",
+      "show",
+      "all",
+      "processes",
+      "verbose",
+      "extended",
+      "details"
+    ]
+  },
+  {
+    "title": "renice",
+    "description": "Raise the priority of a running process; requires privilege.",
+    "command": "renice -n -15 -p {{pid}}",
+    "keywords": [
+      "renice",
+      "15",
+      "pid",
+      "raise",
+      "priority",
+      "running",
+      "process",
+      "requires",
+      "privilege"
+    ]
+  },
+  {
+    "title": "renice",
+    "description": "Change the priority of every process owned by a user.",
+    "command": "renice -n 5 -u {{user}}",
+    "keywords": [
+      "renice",
+      "user",
+      "change",
+      "priority",
+      "process",
+      "owned"
+    ]
+  },
+  {
+    "title": "renice",
+    "description": "Change one process's nice value.",
+    "command": "renice -n {{priority}} -p {{pid}}",
+    "keywords": [
+      "renice",
+      "priority",
+      "pid",
+      "change",
+      "one",
+      "process",
+      "nice",
+      "value"
+    ]
+  },
+  {
+    "title": "kill",
+    "description": "List signal names and numbers.",
+    "command": "kill -l",
+    "keywords": [
+      "kill",
+      "list",
+      "signal",
+      "names",
+      "numbers"
+    ]
+  },
+  {
+    "title": "kill",
+    "description": "Map a signal name to its number.",
+    "command": "kill -l INT",
+    "keywords": [
+      "kill",
+      "int",
+      "map",
+      "signal",
+      "name",
+      "number"
+    ]
+  },
+  {
+    "title": "kill",
+    "description": "Send TERM to a background job by job number.",
+    "command": "kill %{{job}}",
+    "keywords": [
+      "kill",
+      "job",
+      "send",
+      "term",
+      "background",
+      "number"
+    ]
+  },
+  {
+    "title": "kill",
+    "description": "Send TERM to the most recent background job.",
+    "command": "kill %%",
+    "keywords": [
+      "kill",
+      "send",
+      "term",
+      "most",
+      "recent",
+      "background",
+      "job"
+    ]
+  },
+  {
+    "title": "kill",
+    "description": "Send a signal by name.",
+    "command": "kill -s INT {{pid}}",
+    "keywords": [
+      "kill",
+      "int",
+      "pid",
+      "send",
+      "signal",
+      "name"
+    ]
+  },
+  {
+    "title": "kill",
+    "description": "Send a signal by number.",
+    "command": "kill -{{number}} {{pid}}",
+    "keywords": [
+      "kill",
+      "number",
+      "pid",
+      "send",
+      "signal"
+    ]
+  },
+  {
+    "title": "sudo",
+    "description": "Run a command as another user.",
+    "command": "sudo -u {{user}} {{command}}",
+    "keywords": [
+      "sudo",
+      "user",
+      "command",
+      "run",
+      "another"
+    ]
+  },
+  {
+    "title": "su",
+    "description": "Switch to another user account.",
+    "command": "su {{user}}",
+    "keywords": [
+      "su",
+      "user",
+      "switch",
+      "another",
+      "account"
+    ]
+  },
+  {
+    "title": "su",
+    "description": "Open a root shell without a login environment.",
+    "command": "sudo su",
+    "keywords": [
+      "sudo",
+      "su",
+      "open",
+      "root",
+      "shell",
+      "without",
+      "login",
+      "environment"
+    ]
+  },
+  {
+    "title": "date",
+    "description": "Show the current time in another time zone.",
+    "command": "TZ='Europe/Paris' date",
+    "keywords": [
+      "tz",
+      "europe",
+      "paris",
+      "date",
+      "show",
+      "current",
+      "time",
+      "another",
+      "zone"
+    ]
+  },
+  {
+    "title": "df",
+    "description": "Show the filesystem that holds a path.",
+    "command": "df -h {{path}}",
+    "keywords": [
+      "df",
+      "path",
+      "show",
+      "filesystem",
+      "holds"
+    ]
+  },
+  {
+    "title": "df",
+    "description": "Include pseudo filesystems in the report.",
+    "command": "df -a",
+    "keywords": [
+      "df",
+      "include",
+      "pseudo",
+      "filesystems",
+      "report"
+    ]
+  },
+  {
+    "title": "df",
+    "description": "Show only local filesystems.",
+    "command": "df -l",
+    "keywords": [
+      "df",
+      "show",
+      "only",
+      "local",
+      "filesystems"
+    ]
+  },
+  {
+    "title": "df",
+    "description": "Show filesystems of a specific type.",
+    "command": "df -hT nfs",
+    "keywords": [
+      "df",
+      "ht",
+      "nfs",
+      "show",
+      "filesystems",
+      "specific",
+      "type"
+    ]
+  },
+  {
+    "title": "dd",
+    "description": "Skip bytes from the start of a file.",
+    "command": "dd if={{source}} bs=1 skip={{count}}",
+    "keywords": [
+      "dd",
+      "if",
+      "source",
+      "bs",
+      "skip",
+      "count",
+      "bytes",
+      "start",
+      "file"
+    ]
+  },
+  {
+    "title": "dd",
+    "description": "Skip whole blocks from the start of a file.",
+    "command": "dd if={{source}} bs={{block_size}} skip={{count}}",
+    "keywords": [
+      "dd",
+      "if",
+      "source",
+      "bs",
+      "block_size",
+      "skip",
+      "count",
+      "whole",
+      "blocks",
+      "start",
+      "file"
+    ]
+  },
+  {
+    "title": "dig",
+    "description": "Look up IPv6 addresses only.",
+    "command": "dig {{domain}} AAAA +short",
+    "keywords": [
+      "dig",
+      "domain",
+      "aaaa",
+      "short",
+      "look",
+      "up",
+      "ipv6",
+      "addresses",
+      "only"
+    ]
+  },
+  {
+    "title": "ping",
+    "description": "Stop pinging when a deadline elapses.",
+    "command": "ping -w {{seconds}} {{host}}",
+    "keywords": [
+      "ping",
+      "deadline",
+      "elapsed",
+      "stop"
+    ]
+  },
+  {
+    "title": "ping",
+    "description": "Set the interval between packets.",
+    "command": "ping -i {{seconds}} {{host}}",
+    "keywords": [
+      "ping",
+      "seconds",
+      "host",
+      "set",
+      "interval",
+      "between",
+      "packets"
+    ]
+  },
+  {
+    "title": "ping",
+    "description": "Set the packet payload size.",
+    "command": "ping -s {{size}} {{host}}",
+    "keywords": [
+      "ping",
+      "size",
+      "host",
+      "set",
+      "packet",
+      "payload"
+    ]
+  },
+  {
+    "title": "rsync",
+    "description": "Copy while following symbolic links.",
+    "command": "rsync -avL {{source}} {{destination}}",
+    "keywords": [
+      "rsync",
+      "avl",
+      "source",
+      "destination",
+      "copy",
+      "while",
+      "following",
+      "symbolic",
+      "links"
+    ]
+  },
+  {
+    "title": "rsync",
+    "description": "Copy several sources into one destination.",
+    "command": "rsync -av {{source1}} {{source2}} {{destination}}",
+    "keywords": [
+      "rsync",
+      "av",
+      "source1",
+      "source2",
+      "destination",
+      "copy",
+      "several",
+      "sources",
+      "one"
+    ]
+  },
+  {
+    "title": "rsync",
+    "description": "Use a custom SSH port for the transfer.",
+    "command": "rsync -av -e 'ssh -p {{port}}' {{source}} {{user}}@{{host}}:{{destination}}",
+    "keywords": [
+      "rsync",
+      "av",
+      "ssh",
+      "port",
+      "source",
+      "user",
+      "host",
+      "destination",
+      "use",
+      "custom",
+      "transfer"
+    ]
+  },
+  {
+    "title": "wget",
+    "description": "Download only when the server file is newer.",
+    "command": "wget -N {{url}}",
+    "keywords": [
+      "wget",
+      "url",
+      "download",
+      "only",
+      "when",
+      "server",
+      "file",
+      "newer"
+    ]
+  },
+  {
+    "title": "wget",
+    "description": "Recurse two levels and accept or reject by pattern.",
+    "command": "wget -r -l 2 -A png -R '{{pattern}}' {{url}}",
+    "keywords": [
+      "wget",
+      "png",
+      "pattern",
+      "url",
+      "recurse",
+      "two",
+      "levels",
+      "accept",
+      "reject"
+    ]
+  },
+  {
+    "title": "wget",
+    "description": "Mirror slowly while ignoring robots.txt.",
+    "command": "wget -e robots=off --wait={{seconds}} --limit-rate={{rate}} -m -k -p {{url}}",
+    "keywords": [
+      "wget",
+      "robots",
+      "off",
+      "wait",
+      "seconds",
+      "limit-rate",
+      "rate",
+      "url",
+      "mirror",
+      "slowly",
+      "while",
+      "ignoring",
+      "robots.txt"
+    ]
+  },
+  {
+    "title": "wget",
+    "description": "Save cookies, including session cookies.",
+    "command": "wget --save-cookies {{path}} --keep-session-cookies {{url}}",
+    "keywords": [
+      "wget",
+      "save-cookies",
+      "path",
+      "keep-session-cookies",
+      "url",
+      "save",
+      "cookies",
+      "including",
+      "session"
+    ]
+  },
+  {
+    "title": "wget",
+    "description": "Check links recursively without downloading files.",
+    "command": "wget -r --spider {{url}}",
+    "keywords": [
+      "wget",
+      "spider",
+      "url",
+      "check",
+      "links",
+      "recursively",
+      "without",
+      "downloading",
+      "files",
+      "link-check"
+    ]
+  },
+  {
+    "title": "xargs",
+    "description": "Run commands in parallel.",
+    "command": "xargs -P {{count}} {{command}}",
+    "keywords": [
+      "xargs",
+      "count",
+      "command",
+      "run",
+      "commands",
+      "parallel",
+      "jobs",
+      "concurrent"
+    ]
+  },
+  {
+    "title": "patch",
+    "description": "Apply a unified patch.",
+    "command": "patch < {{patch}}",
+    "keywords": [
+      "patch",
+      "apply",
+      "unified"
+    ]
+  },
+  {
+    "title": "patch",
+    "description": "Apply a patch without unified context to a file.",
+    "command": "patch {{path}} < {{patch}}",
+    "keywords": [
+      "patch",
+      "path",
+      "apply",
+      "without",
+      "unified",
+      "context",
+      "file",
+      "non-unified",
+      "old-style"
+    ]
+  },
+  {
+    "title": "patch",
+    "description": "Use the full path recorded in the patch.",
+    "command": "patch -p0 < {{patch}}",
+    "keywords": [
+      "patch",
+      "p0",
+      "use",
+      "full",
+      "path",
+      "recorded"
+    ]
+  },
+  {
+    "title": "patch",
+    "description": "Strip a number of leading path components.",
+    "command": "patch -p{{count}} < {{patch}}",
+    "keywords": [
+      "patch",
+      "count",
+      "strip",
+      "number",
+      "leading",
+      "path",
+      "components"
+    ]
   }
 ]

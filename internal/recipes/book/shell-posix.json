@@ -1020,5 +1020,69 @@
       "conditional",
       "cd"
     ]
+  },
+  {
+    "title": "set",
+    "description": "List all shell variables.",
+    "command": "set",
+    "keywords": [
+      "set",
+      "list",
+      "all",
+      "shell",
+      "variables"
+    ]
+  },
+  {
+    "title": "set",
+    "description": "Enable shell history in the current shell.",
+    "command": "set -o history",
+    "keywords": [
+      "set",
+      "history",
+      "enable",
+      "shell",
+      "current"
+    ]
+  },
+  {
+    "title": "set",
+    "description": "Turn off shell history in the current shell.",
+    "command": "set +o history",
+    "keywords": [
+      "set",
+      "history",
+      "disable",
+      "shell",
+      "current",
+      "command-history"
+    ]
+  },
+  {
+    "title": "source",
+    "description": "Activate a virtual environment created in the current directory.",
+    "command": "source bin/activate",
+    "keywords": [
+      "source",
+      "bin",
+      "activate",
+      "virtual",
+      "environment",
+      "created",
+      "current",
+      "directory"
+    ]
+  },
+  {
+    "title": "deactivate",
+    "description": "Leave the active virtual environment.",
+    "command": "deactivate",
+    "keywords": [
+      "deactivate",
+      "leave",
+      "active",
+      "virtual",
+      "environment"
+    ]
   }
 ]

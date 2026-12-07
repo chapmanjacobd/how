@@ -438,7 +438,7 @@
   },
   {
     "title": "mapfile",
-    "description": "Read NUL-separated filenames into an array",
+    "description": "Read NUL-terminated filenames into an array.",
     "command": "mapfile -d '' -t files < <(find {{path}} -type f -print0)",
     "keywords": [
       "read",

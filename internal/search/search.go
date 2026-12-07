@@ -251,6 +251,9 @@ func (s *Searcher) Search(query string, limit int) []Result {
 	}
 	targetGroups := mediaGroupsInQuery(queryWords)
 	wantsContainerList := queryTokens[stem("container")] && !strings.Contains(queryLower, "container image") && asksToList(queryLower)
+	wantsContainerStats := queryTokens[stem("container")] &&
+		(queryTokens[stem("usage")] || queryTokens[stem("resource")] ||
+			queryTokens[stem("cpu")] || queryTokens[stem("memory")] || queryTokens[stem("stats")])
 	queryNegative := hasNegation(queryLower)
 	modifiers := modifierWords(query)
 	convertSource, convertTarget, hasConversion := conversionPair(queryLower)
@@ -406,6 +409,12 @@ func (s *Searcher) Search(query string, limit int) []Result {
 		if wantsContainerList && (strings.HasPrefix(entry.Command, "docker ps") ||
 			strings.HasPrefix(entry.Command, "docker container ls") ||
 			strings.HasPrefix(entry.Command, "podman ps")) {
+			score += 0.10
+		}
+		if wantsContainerStats && (strings.HasPrefix(entry.Command, "docker stats") ||
+			strings.HasPrefix(entry.Command, "podman stats")) {
+			// A request for container CPU, memory, or resource usage wants the
+			// live statistics view, not a plain container listing.
 			score += 0.10
 		}
 		if prefix := view.commandPrefix; prefix != "" && strings.Contains(prefix, " ") {
