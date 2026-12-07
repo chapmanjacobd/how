@@ -199,17 +199,6 @@ Recipes for quality-of-life CLI replacements such as eza, bat, fd, ripgrep,
 fzf, zoxide, delta, btop, and dust cover the modern tooling the setup notes
 install.
 
-Some recipes are adapted from public TIL collections such as
-[simonw/til](https://github.com/simonw/til),
-[woodruffw/til](https://github.com/woodruffw/til),
-[ryancheley/til](https://github.com/ryancheley/til),
-[jwworth/til](https://github.com/jwworth/til), and
-[thoughtbot/til](https://github.com/thoughtbot/til), and from the author's setup
-notes in
-[chapmanjacobd/computer](https://github.com/chapmanjacobd/computer).
-Commands that appear in more than one source are indexed once, with tldr
-taking precedence over cheat.
-
 ## Usage
 
 ```console
@@ -508,15 +497,3 @@ The model/tokenizer tests use recorded token IDs from the real tokenizer in
 entries, and the tldr and cheat parser tests use small synthetic pages.
 
 ## Licenses and attribution
-
-- **how** code: MIT. See [LICENSE](LICENSE).
-- **tldr-pages** data: CC BY 4.0. The compiled index contains descriptions and
-  commands derived from tldr-pages. See [NOTICE](NOTICE).
-- **cheat/cheatsheets** data: CC0 1.0. The compiled index contains descriptions
-  and commands derived from cheat/cheatsheets. See [NOTICE](NOTICE).
-- **chapmanjacobd/computer** setup notes: ISC. Some recipes are adapted from
-  the Fedora, openSUSE, Debian, and Windows setup scripts in that repository.
-  See [NOTICE](NOTICE).
-- **Model2Vec `potion-base-8M`** and **`potion-retrieval-32M`**: MIT.
-- The tokenizer fixture in `internal/model/testdata/` comes from the
-  `potion-base-8M` model.
