@@ -190,6 +190,18 @@ collection.
     Released into the public domain under the Unlicense.
     https://unlicense.org/
 
+m42martin/navi-cheats
+=====================
+
+Some recipes are adapted from the Bash readline vi-mode, ANSI-C Unicode, Vim
+tab and window-resize, and Cargo package-update command examples in the
+m42martin/navi-cheats navi cheat sheet collection.
+
+    https://github.com/m42martin/navi-cheats
+    Copyright (c) m42martin
+    Licensed under the Apache License 2.0.
+    https://www.apache.org/licenses/LICENSE-2.0
+
 johannst/notes
 ==============
 
