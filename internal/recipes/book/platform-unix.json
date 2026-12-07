@@ -9971,5 +9971,39 @@
       "image",
       "microcontroller"
     ]
+  },
+  {
+    "title": "curl",
+    "description": "Extract the public commit email addresses from a GitHub user's recent events.",
+    "command": "curl -s https://api.github.com/users/{{user}}/events/public | grep -o '\"email\": *\"[^\"]*\"' | cut -d'\"' -f4 | sort -u",
+    "keywords": [
+      "extract",
+      "public",
+      "commit",
+      "email",
+      "addresses",
+      "github",
+      "user",
+      "events",
+      "profile",
+      "curl"
+    ]
+  },
+  {
+    "title": "wget",
+    "description": "Install a versioned tarball under /usr/lib, then link its stable name.",
+    "command": "wget {{url}} && tar xvf {{archive}} && sudo mv {{dir}} /usr/lib && sudo ln -s /usr/lib/{{dir}} /usr/lib/{{name}}",
+    "keywords": [
+      "install",
+      "versioned",
+      "tarball",
+      "usr/lib",
+      "link",
+      "symlink",
+      "stable",
+      "scala",
+      "wget",
+      "tar"
+    ]
   }
 ]

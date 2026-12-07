@@ -21430,5 +21430,206 @@
       "docker",
       "legacy"
     ]
+  },
+  {
+    "title": "pandoc",
+    "description": "Convert Markdown into DOCX, naming the input and output formats explicitly.",
+    "command": "pandoc -f markdown -t docx {{path}} -o {{destination}}",
+    "keywords": [
+      "convert",
+      "markdown",
+      "word",
+      "docx",
+      "explicit",
+      "input",
+      "output",
+      "writer",
+      "format",
+      "document",
+      "pandoc"
+    ]
+  },
+  {
+    "title": "python3",
+    "description": "As a Jupyter kernel, register the current Python 3 interpreter.",
+    "command": "python3 -m ipykernel install --user",
+    "keywords": [
+      "register",
+      "current",
+      "python",
+      "interpreter",
+      "jupyter",
+      "kernel",
+      "ipykernel",
+      "notebook",
+      "user"
+    ]
+  },
+  {
+    "title": "mysql",
+    "description": "Read a MySQL table's estimated row count from information_schema.",
+    "command": "mysql -u {{user}} -p {{database}} -e \"SELECT table_rows FROM information_schema.tables WHERE table_schema = '{{database}}' AND table_name = '{{table}}';\"",
+    "keywords": [
+      "read",
+      "table",
+      "row",
+      "count",
+      "estimate",
+      "information_schema",
+      "mysql",
+      "database",
+      "statistics",
+      "table_rows"
+    ]
+  },
+  {
+    "title": "mysql",
+    "description": "From a skip-grant-tables recovery shell, set the MySQL root password.",
+    "command": "mysql -u root -e \"UPDATE mysql.user SET authentication_string=PASSWORD('{{password}}') WHERE User='root'; FLUSH PRIVILEGES;\"",
+    "keywords": [
+      "set",
+      "mysql",
+      "root",
+      "password",
+      "reset",
+      "recovery",
+      "skip-grant-tables",
+      "authentication_string",
+      "user"
+    ]
+  },
+  {
+    "title": "aws s3",
+    "description": "Download an S3 object, zip it without its path, then upload the archive.",
+    "command": "aws s3 cp s3://{{bucket}}/{{key}} /tmp/{{key}} && zip -j /tmp/{{key}}.zip /tmp/{{key}} && aws s3 cp /tmp/{{key}}.zip s3://{{bucket}}/{{key}}.zip",
+    "keywords": [
+      "download",
+      "upload",
+      "s3",
+      "object",
+      "zip",
+      "archive",
+      "lambda",
+      "temporary",
+      "file",
+      "aws"
+    ]
+  },
+  {
+    "title": "pyspark",
+    "description": "Start the interactive PySpark shell.",
+    "command": "pyspark",
+    "keywords": [
+      "start",
+      "pyspark",
+      "interactive",
+      "shell",
+      "repl",
+      "spark",
+      "python"
+    ]
+  },
+  {
+    "title": "spark-submit",
+    "description": "To a YARN cluster, submit a Python Spark application.",
+    "command": "spark-submit --master yarn {{path}}.py",
+    "keywords": [
+      "submit",
+      "python",
+      "spark",
+      "application",
+      "yarn",
+      "cluster",
+      "script",
+      "spark-submit"
+    ]
+  },
+  {
+    "title": "spark-shell",
+    "description": "Start the interactive Scala shell provided by Spark.",
+    "command": "spark-shell",
+    "keywords": [
+      "start",
+      "scala",
+      "spark",
+      "interactive",
+      "shell",
+      "repl",
+      "spark-shell"
+    ]
+  },
+  {
+    "title": "spark-submit",
+    "description": "Submit a compiled Spark application to YARN, giving its main class.",
+    "command": "spark-submit --class {{class}} --master yarn {{path}}.jar",
+    "keywords": [
+      "submit",
+      "compiled",
+      "scala",
+      "java",
+      "spark",
+      "application",
+      "main",
+      "class",
+      "jar",
+      "yarn",
+      "cluster"
+    ]
+  },
+  {
+    "title": "hdfs",
+    "description": "Create a directory inside HDFS.",
+    "command": "hdfs dfs -mkdir {{path}}",
+    "keywords": [
+      "create",
+      "directory",
+      "hdfs",
+      "hadoop",
+      "filesystem",
+      "mkdir"
+    ]
+  },
+  {
+    "title": "hdfs",
+    "description": "Copy a file stored locally into HDFS.",
+    "command": "hdfs dfs -put {{path}} {{destination}}",
+    "keywords": [
+      "copy",
+      "upload",
+      "local",
+      "file",
+      "hdfs",
+      "hadoop",
+      "filesystem",
+      "put"
+    ]
+  },
+  {
+    "title": "hdfs",
+    "description": "Print the final line of an HDFS file, without copying it locally.",
+    "command": "hdfs dfs -cat {{path}} | tail -n 1",
+    "keywords": [
+      "print",
+      "last",
+      "line",
+      "hdfs",
+      "hadoop",
+      "file",
+      "tail",
+      "inspect",
+      "log"
+    ]
+  },
+  {
+    "title": "scala",
+    "description": "Print the version of Scala that is installed.",
+    "command": "scala -version",
+    "keywords": [
+      "print",
+      "show",
+      "installed",
+      "scala",
+      "version"
+    ]
   }
 ]
