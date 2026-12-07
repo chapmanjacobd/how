@@ -197,9 +197,30 @@ func isArchiveExtractor(command string) bool {
 	lower := " " + strings.ToLower(command) + " "
 	switch firstCommandWord(command) {
 	case "tar":
-		return strings.Contains(lower, " xf ") || strings.Contains(lower, " xzf ") ||
-			strings.Contains(lower, " -xf ") || strings.Contains(lower, " -xzf ") ||
-			strings.Contains(lower, " --extract") || strings.Contains(lower, " --get")
+		fields := strings.Fields(command)
+		for i, field := range fields {
+			if strings.ToLower(field) != "tar" {
+				continue
+			}
+			// Old-style tar options are a bare first argument such as `xf`
+			// or `xvf`.
+			if i+1 < len(fields) && !strings.HasPrefix(fields[i+1], "-") &&
+				strings.HasPrefix(fields[i+1], "x") {
+				return true
+			}
+			for _, option := range fields[i+1:] {
+				switch {
+				case option == "--extract" || option == "--get":
+					return true
+				case strings.HasPrefix(option, "-") && !strings.HasPrefix(option, "--") &&
+					strings.Contains(option[1:], "x"):
+					// Combined flags such as `-xf` and `-xvf` extract.
+					return true
+				}
+			}
+			return false
+		}
+		return false
 	case "unzip", "gunzip", "unxz", "unzstd", "unrar":
 		return true
 	case "7z":
@@ -252,6 +273,23 @@ func archiveFormatFamilies(query string) []string {
 		}
 	}
 	return families
+}
+
+// queryMentionsArchive reports whether an extraction request names an archive
+// format or container. "Extract one frame per second" is a media operation,
+// not an archive operation, even though it opens with the same verb.
+func queryMentionsArchive(query string) bool {
+	if len(archiveFormatFamilies(query)) > 0 {
+		return true
+	}
+	for _, word := range wordList(query) {
+		switch word {
+		case "archive", "archives", "tarball", "tarballs", "compressed",
+			"compression", "unpack", "untar", "unzip":
+			return true
+		}
+	}
+	return false
 }
 
 func archiveFamily(command string) string {
