@@ -16,6 +16,18 @@ The tldr source is downloaded at runtime; it is not redistributed in this
 repository. The generated index is a derivative work and carries the same
 attribution requirement.
 
+denisidoro/navi-tldr-pages
+==========================
+
+Some recipes are adapted from the generated navi `.cheat` files in
+denisidoro/navi-tldr-pages, a snapshot of tldr-pages.
+
+    https://github.com/denisidoro/navi-tldr-pages
+    Copyright (c) denisidoro/navi-tldr-pages contributors
+    Derived from tldr-pages, licensed under the Creative Commons
+    Attribution 4.0 International License.
+    https://creativecommons.org/licenses/by/4.0/
+
 cheat/cheatsheets
 =================
 
