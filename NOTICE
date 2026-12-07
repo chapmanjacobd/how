@@ -42,6 +42,17 @@ from the awesome-for-oneliner curated list.
     Licensed under the Creative Commons CC0 1.0 Universal License.
     https://creativecommons.org/publicdomain/zero/1.0/
 
+onceupon/Bash-Oneliner
+======================
+
+Some recipes are adapted from the shell, text-processing, system, networking,
+hardware, and data-wrangling one-liners in Bash-Oneliner.
+
+    https://github.com/onceupon/Bash-Oneliner
+    Copyright (c) 2019 I-Man Ng
+    Licensed under the MIT License.
+    https://opensource.org/licenses/MIT
+
 ryancheley/til
 ==============
 
