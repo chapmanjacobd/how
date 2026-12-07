@@ -190,6 +190,18 @@ collection.
     Released into the public domain under the Unlicense.
     https://unlicense.org/
 
+johannst/notes
+==============
+
+Some recipes are adapted from the Unix, Linux, shell, process, networking,
+binary-inspection, debugger, profiler, compiler, virtual-machine, and
+cross-compilation command examples in the johannst/notes notebook.
+
+    https://github.com/johannst/notes
+    Copyright (c) 2020 Johannes Stölp
+    Licensed under the MIT License.
+    https://opensource.org/licenses/MIT
+
 chapmanjacobd/computer setup notes
 ==================================
 
