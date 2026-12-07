@@ -166,6 +166,18 @@ browser.
     Licensed under the MIT License.
     https://opensource.org/licenses/MIT
 
+infosecstreams/cheat.sheets
+==========================
+
+Some recipes are adapted from the web fuzzing, password spraying, port
+scanning, Active Directory enumeration, credential access, and reverse-shell
+commands in the infosecstreams/cheat.sheets navi cheat sheet collection.
+
+    https://github.com/infosecstreams/cheat.sheets
+    Copyright (c) infosecstreams
+    Licensed under the Apache License 2.0.
+    https://www.apache.org/licenses/LICENSE-2.0
+
 chapmanjacobd/computer setup notes
 ==================================
 
