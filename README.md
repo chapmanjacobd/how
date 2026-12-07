@@ -202,8 +202,9 @@ install.
 Some recipes are adapted from public TIL collections such as
 [simonw/til](https://github.com/simonw/til),
 [woodruffw/til](https://github.com/woodruffw/til),
-[ryancheley/til](https://github.com/ryancheley/til), and
-[jwworth/til](https://github.com/jwworth/til), and from the author's setup
+[ryancheley/til](https://github.com/ryancheley/til),
+[jwworth/til](https://github.com/jwworth/til), and
+[thoughtbot/til](https://github.com/thoughtbot/til), and from the author's setup
 notes in
 [chapmanjacobd/computer](https://github.com/chapmanjacobd/computer).
 Commands that appear in more than one source are indexed once, with tldr
