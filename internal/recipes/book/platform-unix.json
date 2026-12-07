@@ -9743,5 +9743,19 @@
       "nix",
       "nix-prefetch-url"
     ]
+  },
+  {
+    "title": "lpr",
+    "description": "Print a file with a readable job title",
+    "command": "lpr -T '{{title}}' {{path}}",
+    "keywords": [
+      "print",
+      "file",
+      "job",
+      "name",
+      "title",
+      "cups",
+      "lpr"
+    ]
   }
 ]

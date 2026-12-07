@@ -17616,5 +17616,270 @@
       "save",
       "mediumexporter"
     ]
+  },
+  {
+    "title": "git",
+    "description": "Delete a tag locally and on the remote",
+    "command": "git tag -d {{name}} && git push origin :refs/tags/{{name}}",
+    "keywords": [
+      "delete",
+      "remove",
+      "tag",
+      "local",
+      "remote",
+      "release",
+      "cleanup",
+      "versions",
+      "git"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Delete a remote tag with a shorthand refspec",
+    "command": "git push origin :{{name}}",
+    "keywords": [
+      "delete",
+      "remove",
+      "remote",
+      "tag",
+      "shorthand",
+      "refspec",
+      "semantic",
+      "version",
+      "git"
+    ]
+  },
+  {
+    "title": "vim",
+    "description": "Delete comment lines from a file in Vim",
+    "command": "vim -c 'g/^\\s*#/d' -c 'wq' {{path}}",
+    "keywords": [
+      "delete",
+      "remove",
+      "comment",
+      "lines",
+      "hash",
+      "global",
+      "vim"
+    ]
+  },
+  {
+    "title": "vim",
+    "description": "Replace a whole word in a file in Vim",
+    "command": "vim -c '%s/\\<{{word}}\\>/{{replacement}}/g' -c 'wq' {{path}}",
+    "keywords": [
+      "replace",
+      "whole",
+      "word",
+      "boundary",
+      "substitute",
+      "vim"
+    ]
+  },
+  {
+    "title": "vim",
+    "description": "Read a man page inside Vim",
+    "command": "vim -c 'runtime! ftplugin/man.vim' -c 'Man {{command}}'",
+    "keywords": [
+      "read",
+      "man",
+      "page",
+      "manual",
+      "help",
+      "ftplugin",
+      "vim"
+    ]
+  },
+  {
+    "title": "vim",
+    "description": "Rebuild the tags file for a Vim documentation directory",
+    "command": "vim -c 'helptags {{path}}' -c 'q'",
+    "keywords": [
+      "rebuild",
+      "tags",
+      "helptags",
+      "vim",
+      "help",
+      "documentation",
+      "plugin",
+      "pathogen"
+    ]
+  },
+  {
+    "title": "psql",
+    "description": "Query the length of a PostgreSQL array by dimension",
+    "command": "psql {{name}} -c 'SELECT array_length({{column}}, 1) FROM {{table}};'",
+    "keywords": [
+      "query",
+      "length",
+      "size",
+      "postgresql",
+      "array",
+      "dimension",
+      "array_length",
+      "postgres",
+      "psql"
+    ]
+  },
+  {
+    "title": "psql",
+    "description": "Add an integer-array column that defaults to empty",
+    "command": "psql {{name}} -c \"ALTER TABLE {{table}} ADD COLUMN {{column}} integer[] NOT NULL DEFAULT '{}';\"",
+    "keywords": [
+      "add",
+      "column",
+      "integer",
+      "array",
+      "default",
+      "empty",
+      "not null",
+      "postgresql",
+      "migration",
+      "postgres",
+      "psql"
+    ]
+  },
+  {
+    "title": "psql",
+    "description": "Release a prepared PostgreSQL statement",
+    "command": "psql {{name}} -c 'DEALLOCATE {{statement}};'",
+    "keywords": [
+      "deallocate",
+      "release",
+      "prepared",
+      "statement",
+      "query",
+      "postgresql",
+      "postgres",
+      "psql"
+    ]
+  },
+  {
+    "title": "psql",
+    "description": "Create an unlogged PostgreSQL table that skips the write-ahead log",
+    "command": "psql {{name}} -c 'CREATE UNLOGGED TABLE {{table}} ({{columns}});'",
+    "keywords": [
+      "create",
+      "unlogged",
+      "table",
+      "postgresql",
+      "write-ahead",
+      "wal",
+      "cache",
+      "temporary",
+      "postgres",
+      "psql"
+    ]
+  },
+  {
+    "title": "psql",
+    "description": "Revoke public connect access before terminating sessions",
+    "command": "psql {{name}} -c 'REVOKE CONNECT ON DATABASE {{name}} FROM public;'",
+    "keywords": [
+      "revoke",
+      "connect",
+      "public",
+      "postgresql",
+      "database",
+      "permissions",
+      "terminate",
+      "sessions",
+      "postgres",
+      "psql"
+    ]
+  },
+  {
+    "title": "rake",
+    "description": "Generate a new Rails secret key",
+    "command": "rake secret",
+    "keywords": [
+      "generate",
+      "new",
+      "rails",
+      "secret",
+      "key",
+      "cookie",
+      "integrity",
+      "rake"
+    ]
+  },
+  {
+    "title": "bundle",
+    "description": "Reset one gem to its pristine installed state",
+    "command": "bundle pristine {{gem}}",
+    "keywords": [
+      "reset",
+      "restore",
+      "gem",
+      "pristine",
+      "bundle",
+      "dependencies",
+      "debug"
+    ]
+  },
+  {
+    "title": "gem",
+    "description": "Update RubyGems itself",
+    "command": "gem update --system",
+    "keywords": [
+      "update",
+      "upgrade",
+      "rubygems",
+      "gem",
+      "system",
+      "package",
+      "manager"
+    ]
+  },
+  {
+    "title": "gem",
+    "description": "List installed gems by last access time",
+    "command": "gem stale",
+    "keywords": [
+      "list",
+      "installed",
+      "gems",
+      "stale",
+      "access",
+      "time",
+      "unused",
+      "remove",
+      "rubygems",
+      "gem"
+    ]
+  },
+  {
+    "title": "rg",
+    "description": "Find Ruby getter methods that only return an instance variable",
+    "command": "rg -P 'def (\\w+);?\\s+@\\1;?\\s+end'",
+    "keywords": [
+      "find",
+      "search",
+      "ruby",
+      "getter",
+      "methods",
+      "instance",
+      "variable",
+      "regex",
+      "pcre",
+      "backreference",
+      "ripgrep",
+      "rg"
+    ]
+  },
+  {
+    "title": "ctags",
+    "description": "Generate tags recursively while excluding dependency directories",
+    "command": "ctags -R --exclude=.git --exclude=node_modules --exclude=.gem .",
+    "keywords": [
+      "generate",
+      "tags",
+      "recursive",
+      "exclude",
+      "git",
+      "node_modules",
+      "dependencies",
+      "ctags"
+    ]
   }
 ]

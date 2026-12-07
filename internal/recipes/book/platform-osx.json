@@ -4140,5 +4140,24 @@
       "kext",
       "macos"
     ]
+  },
+  {
+    "title": "yarn",
+    "description": "Rebuild React Native JavaScript and iOS dependencies",
+    "command": "rm -rf node_modules && yarn && (cd ios && pod deintegrate && pod install)",
+    "keywords": [
+      "rebuild",
+      "reset",
+      "react native",
+      "node_modules",
+      "yarn",
+      "ios",
+      "cocoapods",
+      "pod",
+      "deintegrate",
+      "install",
+      "dependencies",
+      "macos"
+    ]
   }
 ]
