@@ -4332,5 +4332,120 @@
       "tarball",
       "pkgdiff"
     ]
+  },
+  {
+    "title": "cat",
+    "description": "Create a file from standard input with cat",
+    "command": "cat > {{path}}",
+    "keywords": [
+      "create",
+      "file",
+      "standard",
+      "input",
+      "stdin",
+      "write",
+      "cat"
+    ]
+  },
+  {
+    "title": "tee",
+    "description": "Append a file to a write-protected file with sudo",
+    "command": "sudo tee -a {{destination}} < {{path}}",
+    "keywords": [
+      "append",
+      "write",
+      "protected",
+      "file",
+      "sudo",
+      "tee",
+      "root",
+      "permission"
+    ]
+  },
+  {
+    "title": "watch",
+    "description": "Run a command repeatedly every two seconds",
+    "command": "watch {{command}}",
+    "keywords": [
+      "run",
+      "command",
+      "repeatedly",
+      "every",
+      "two",
+      "seconds",
+      "monitor",
+      "watch",
+      "repeat"
+    ]
+  },
+  {
+    "title": "tmux",
+    "description": "Apply an updated tmux configuration file",
+    "command": "tmux source-file {{path}}",
+    "keywords": [
+      "reload",
+      "source",
+      "tmux",
+      "configuration",
+      "config",
+      "conf",
+      "apply"
+    ]
+  },
+  {
+    "title": "asdf",
+    "description": "Force asdf to rebuild its shims",
+    "command": "mv ~/.asdf/shims ~/.asdf/shims-bak && asdf reshim",
+    "keywords": [
+      "force",
+      "asdf",
+      "rebuild",
+      "shims",
+      "reshim",
+      "upgrade",
+      "version"
+    ]
+  },
+  {
+    "title": "lpr",
+    "description": "Print a file from the command line",
+    "command": "lpr {{path}}",
+    "keywords": [
+      "print",
+      "file",
+      "printer",
+      "command",
+      "line",
+      "lpr"
+    ]
+  },
+  {
+    "title": "lpr",
+    "description": "Print multiple copies to a specific printer",
+    "command": "lpr -# {{count}} -P {{printer}} {{path}}",
+    "keywords": [
+      "print",
+      "multiple",
+      "copies",
+      "specific",
+      "printer",
+      "lpr",
+      "count"
+    ]
+  },
+  {
+    "title": "jo",
+    "description": "Jump to a directory and open it in the file manager",
+    "command": "jo {{path}}",
+    "keywords": [
+      "jump",
+      "directory",
+      "open",
+      "file",
+      "manager",
+      "explorer",
+      "autojump",
+      "jo"
+    ]
   }
 ]

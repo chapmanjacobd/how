@@ -1390,5 +1390,23 @@
     "description": "Paste the clipboard to a file on macOS",
     "command": "pbpaste > {{destination}}",
     "keywords": ["paste", "clipboard", "save", "file", "macos", "mac"]
+  },
+  {
+    "title": "md5",
+    "description": "Calculate the MD5 checksum of a file on macOS",
+    "command": "md5 {{path}}",
+    "keywords": ["md5", "checksum", "hash", "signature", "file", "macos", "mac"]
+  },
+  {
+    "title": "pbcopy",
+    "description": "Copy command output to the clipboard on macOS",
+    "command": "{{command}} | pbcopy",
+    "keywords": ["copy", "command", "output", "clipboard", "stdout", "macos", "mac"]
+  },
+  {
+    "title": "postgres",
+    "description": "Start Postgres.app from the command line on macOS",
+    "command": "/Applications/Postgres.app/Contents/MacOS/Postgres",
+    "keywords": ["start", "postgres", "app", "command", "line", "server", "database", "macos", "mac"]
   }
 ]

@@ -8579,5 +8579,287 @@
       "seed",
       "uv"
     ]
+  },
+  {
+    "title": "git",
+    "description": "Apply a commit in reverse to the working tree",
+    "command": "git show {{commit}} | git apply -R",
+    "keywords": [
+      "apply",
+      "reverse",
+      "revert",
+      "undo",
+      "commit",
+      "patch",
+      "working",
+      "tree",
+      "git"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Revert one file from a commit in the working tree",
+    "command": "git show {{commit}} {{path}} | git apply -R",
+    "keywords": [
+      "apply",
+      "reverse",
+      "revert",
+      "undo",
+      "one",
+      "file",
+      "commit",
+      "patch",
+      "working",
+      "tree",
+      "git"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Delete a tag from the remote",
+    "command": "git push origin :refs/tags/{{name}}",
+    "keywords": [
+      "delete",
+      "remove",
+      "remote",
+      "tag",
+      "release",
+      "versions",
+      "git"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Force push after a rebase only if the remote has not changed",
+    "command": "git push --force-with-lease",
+    "keywords": [
+      "force",
+      "push",
+      "lease",
+      "rebase",
+      "safe",
+      "overwrite",
+      "remote",
+      "git"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Show commits since a date or time",
+    "command": "git log --since='{{pattern}}'",
+    "keywords": [
+      "log",
+      "commits",
+      "since",
+      "after",
+      "date",
+      "time",
+      "yesterday",
+      "history",
+      "git"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Show today's commits by an author",
+    "command": "git log --since=midnight --author='{{pattern}}'",
+    "keywords": [
+      "log",
+      "commits",
+      "today",
+      "author",
+      "midnight",
+      "since",
+      "history",
+      "git"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Snapshot work in a stash without removing it",
+    "command": "git stash push -m \"snapshot: $(date)\" && git stash apply \"stash@{0}\"",
+    "keywords": [
+      "snapshot",
+      "stash",
+      "save",
+      "work",
+      "without",
+      "removing",
+      "apply",
+      "timestamp",
+      "working",
+      "tree",
+      "git"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Show which gitignore rule ignores a file",
+    "command": "git check-ignore -v {{path}}",
+    "keywords": [
+      "show",
+      "which",
+      "gitignore",
+      "ignore",
+      "ignored",
+      "rule",
+      "file",
+      "check",
+      "git"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Show the first commit hash in the repository",
+    "command": "git rev-list --max-parents=0 HEAD",
+    "keywords": [
+      "show",
+      "first",
+      "initial",
+      "oldest",
+      "commit",
+      "root",
+      "repository",
+      "alpha",
+      "git"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Show the full contents of the first commit",
+    "command": "git show $(git rev-list --max-parents=0 HEAD)",
+    "keywords": [
+      "show",
+      "full",
+      "contents",
+      "first",
+      "initial",
+      "oldest",
+      "root",
+      "commit",
+      "diff",
+      "git"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Show the reflog of recent HEAD movements.",
+    "command": "git reflog",
+    "keywords": [
+      "show",
+      "recent",
+      "head",
+      "movements",
+      "reflog",
+      "history",
+      "recover",
+      "mistake",
+      "git"
+    ]
+  },
+  {
+    "title": "git",
+    "description": "Undo the last git operation with the reflog",
+    "command": "git reset --hard HEAD@{1}",
+    "keywords": [
+      "undo",
+      "last",
+      "git",
+      "operation",
+      "reflog",
+      "reset",
+      "hard",
+      "recover",
+      "mistake",
+      "head"
+    ]
+  },
+  {
+    "title": "psql",
+    "description": "Query the size of a PostgreSQL array",
+    "command": "psql {{name}} -c 'SELECT cardinality({{column}}) FROM {{table}};'",
+    "keywords": [
+      "query",
+      "size",
+      "length",
+      "postgresql",
+      "array",
+      "cardinality",
+      "postgres",
+      "psql"
+    ]
+  },
+  {
+    "title": "psql",
+    "description": "Terminate all connections to a PostgreSQL database",
+    "command": "psql {{name}} -c \"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE pid <> pg_backend_pid() AND datname = '{{name}}';\"",
+    "keywords": [
+      "terminate",
+      "kill",
+      "all",
+      "connections",
+      "sessions",
+      "postgresql",
+      "database",
+      "postgres",
+      "psql"
+    ]
+  },
+  {
+    "title": "psql",
+    "description": "Prepare a named PostgreSQL query",
+    "command": "psql {{name}} -c 'PREPARE {{statement}} AS {{command}};'",
+    "keywords": [
+      "prepare",
+      "named",
+      "postgresql",
+      "query",
+      "statement",
+      "postgres",
+      "psql"
+    ]
+  },
+  {
+    "title": "psql",
+    "description": "Execute a prepared PostgreSQL query",
+    "command": "psql {{name}} -c 'EXECUTE {{statement}};'",
+    "keywords": [
+      "execute",
+      "prepared",
+      "postgresql",
+      "query",
+      "statement",
+      "postgres",
+      "psql"
+    ]
+  },
+  {
+    "title": "svgo",
+    "description": "Minify an SVG with a project SVGO config",
+    "command": "svgo --config svgo.config.js {{path}} --output {{destination}}",
+    "keywords": [
+      "minify",
+      "compress",
+      "optimize",
+      "svg",
+      "svgo",
+      "config",
+      "image"
+    ]
+  },
+  {
+    "title": "circleci",
+    "description": "Validate a CircleCI configuration locally",
+    "command": "circleci config validate",
+    "keywords": [
+      "validate",
+      "check",
+      "circleci",
+      "configuration",
+      "config",
+      "ci",
+      "yaml",
+      "local"
+    ]
   }
 ]

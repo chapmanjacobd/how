@@ -28,5 +28,23 @@
     "description": "Create a command alias",
     "command": "alias {{name}}='{{command}}'",
     "keywords": ["create", "alias", "shortcut", "command"]
+  },
+  {
+    "title": "history",
+    "description": "Rerun the previous command",
+    "command": "!!",
+    "keywords": ["rerun", "repeat", "previous", "last", "command", "history", "bang"]
+  },
+  {
+    "title": "history",
+    "description": "Rerun a command by history number",
+    "command": "!{{count}}",
+    "keywords": ["rerun", "repeat", "command", "history", "number", "bang"]
+  },
+  {
+    "title": "history",
+    "description": "Rerun the last command that starts with a prefix",
+    "command": "!{{pattern}}",
+    "keywords": ["rerun", "repeat", "last", "command", "starts", "started", "prefix", "history", "bang", "git"]
   }
 ]

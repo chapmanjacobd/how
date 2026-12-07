@@ -634,5 +634,11 @@
     "description": "Install how completions in zsh",
     "command": "eval \"$(how completions zsh)\"",
     "keywords": ["install", "how", "completions", "completion", "zsh"]
+  },
+  {
+    "title": "man",
+    "description": "Read the manual page for zsh builtins",
+    "command": "man zshbuiltins",
+    "keywords": ["read", "manual", "page", "zsh", "builtins", "builtin", "help", "documentation"]
   }
 ]
