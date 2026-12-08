@@ -36,6 +36,16 @@ go install .
 If the shell cannot find `how` after installing, see
 [Troubleshooting](#troubleshooting).
 
+After installing or upgrading, finish the one-time setup before the first query:
+
+```console
+$ how index
+```
+
+Install scripts and package maintainers can run the same command as a
+post-install step. `make install` and `make install-local` run it automatically;
+pass `WARM=0` to skip it for offline builds or staged package installs.
+
 ## First run
 
 The first query downloads three pinned assets and verifies their checksums:
@@ -549,8 +559,9 @@ make            # build ./bin/how
 make check      # gofmt check, go vet, recipe check, and tests
 make lint       # golangci-lint with autofix
 make test-race  # tests with the race detector
-make install    # go install
-make install-local  # install to ~/.local/bin (override with PREFIX)
+make install    # go install, then prebuild the cache
+make install-local  # install to ~/.local/bin, then prebuild the cache
+make warm       # prebuild the cache from ./bin/how without installing
 make bump-snapshots # update pinned tldr/cheat revisions (maintainers)
 ```
 

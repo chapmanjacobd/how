@@ -16,7 +16,11 @@ GOFLAGS ?=
 LDFLAGS ?=
 GO_SOURCES := $(shell find . -name '*.go' -not -path './.git/*')
 
-.PHONY: all build install install-local test test-race vet lint fmt fmt-check check tidy clean run help recipes recipes-check bump-snapshots
+# Warm the cache after installing so the first query does not download or read
+# local documentation. Set WARM=0 for offline builds or package staging.
+WARM ?= 1
+
+.PHONY: all build install install-local warm test test-race vet lint fmt fmt-check check tidy clean run help recipes recipes-check bump-snapshots
 
 all: build
 
@@ -28,10 +32,19 @@ $(BIN): $(GO_SOURCES) go.mod go.sum
 
 install:
 	$(GO) install $(GOFLAGS) .
+	@if [ "$(WARM)" = 1 ]; then \
+		$(GO) run . index || printf '%s\n' "how: index warm-up failed; run 'how index' when online" >&2; \
+	fi
 
 install-local: build
 	install -d $(DESTDIR)$(BINDIR)
 	install -m 0755 $(BIN) $(DESTDIR)$(BINDIR)/$(BINARY)
+	@if [ "$(WARM)" = 1 ] && [ -z "$(DESTDIR)" ]; then \
+		$(BIN) index || printf '%s\n' "how: index warm-up failed; run 'how index' when online" >&2; \
+	fi
+
+warm: $(BIN)
+	$(BIN) index
 
 test:
 	$(GO) test $(GOFLAGS) ./...
@@ -81,8 +94,9 @@ help:
 		'' \
 		'Targets:' \
 		'  build          build ./$(BIN)' \
-		'  install        go install into GOBIN or GOPATH/bin' \
-		'  install-local  install to $$PREFIX/bin (default ~/.local/bin)' \
+		'  install        go install into GOBIN or GOPATH/bin, then warm the cache' \
+		'  install-local  install to $$PREFIX/bin (default ~/.local/bin), then warm the cache' \
+		'  warm           prebuild the model, snapshots, and index cache' \
 		'  test           run unit tests' \
 		'  test-race      run unit tests with the race detector' \
 		'  vet            run go vet' \
