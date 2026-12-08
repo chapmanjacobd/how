@@ -258,8 +258,9 @@ func clean(file string, entries []entry) report {
 }
 
 // cleanKeywords removes keyword noise. An option name, such as -o or
-// --untracked-files=no, only repeats the command text, and a possessive form
-// such as "jq's" should be its base word. Blank, duplicate, and
+// --untracked-files=no, only repeats the command text, a possessive form such
+// as "jq's" should be its base word, and a keyword that repeats the title is
+// already covered by the title's higher index weight. Blank, duplicate, and
 // punctuation-only keywords are dropped as well.
 func cleanKeywords(title, command string, keywords []string) ([]string, []string) {
 	title = strings.ToLower(strings.TrimSpace(title))
