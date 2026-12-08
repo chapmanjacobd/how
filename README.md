@@ -52,7 +52,7 @@ The first query downloads three pinned assets and verifies their checksums:
 
 | Asset | Size | Location |
 |---|---:|---|
-| `potion-base-8M` static embedding model | ~30 MB | `$XDG_DATA_HOME/how/models/potion-base-8M/` |
+| `blink-8M` static embedding model | ~30 MB | `$XDG_DATA_HOME/how/models/blink-8M/` |
 | tldr-pages snapshot | ~7 MB | `$XDG_CACHE_HOME/how/` |
 | cheat/cheatsheets snapshot | ~100 KB | `$XDG_CACHE_HOME/how/` |
 
@@ -463,7 +463,7 @@ Configuration is optional. The file is read from
 
 ```toml
 # The default model.
-model = "potion-base-8M"
+model = "blink-8M"
 
 # Print more candidates by default.
 results = 1
@@ -495,8 +495,10 @@ Environment variables override the file:
 
 ```console
 $ how model --list
-potion-base-8M         8M parameters, 256 dimensions, about 30 MB. The default.
-potion-retrieval-32M   32M parameters, 512 dimensions, about 130 MB. Better retrieval, slower first download.
+blink-8M               8M parameters, 256 dimensions, about 30 MB. The default.
+potion-base-8M         8M parameters, 256 dimensions, about 30 MB. The previous default.
+potion-code-16M-v2     16M parameters, 256 dimensions, about 32 MB. Tuned for code retrieval.
+potion-retrieval-32M   32M parameters, 512 dimensions, about 130 MB. Retrieval-tuned, slower first download.
 ```
 
 Changing the model in the config builds a separate index:
@@ -691,6 +693,7 @@ entries, and the tldr and cheat parser tests use small synthetic pages.
   tips. See [NOTICE](NOTICE).
 - **obahareth/knowledge**: MIT. Some recipes are adapted from its Kubernetes,
   Docker, Ruby on Rails, and command-line tips. See [NOTICE](NOTICE).
-- **Model2Vec `potion-base-8M`** and **`potion-retrieval-32M`**: MIT.
+- **Model2Vec `blink-8M`**, **`potion-base-8M`**, **`potion-code-16M-v2`**, and
+  **`potion-retrieval-32M`**: MIT.
 - The tokenizer fixture in `internal/model/testdata/` comes from the
   `potion-base-8M` model.

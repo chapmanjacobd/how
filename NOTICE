@@ -302,11 +302,14 @@ CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 Model2Vec
 =========
 
-The default embedding model is minishlab/potion-base-8M. The optional larger
-model is minishlab/potion-retrieval-32M. Both are MIT licensed.
+The default embedding model is minishlab/blink-8M. The optional models are
+minishlab/potion-base-8M, minishlab/potion-code-16M-v2, and
+minishlab/potion-retrieval-32M. All are MIT licensed.
 
     https://github.com/MinishLab/model2vec
+    https://huggingface.co/minishlab/blink-8M
     https://huggingface.co/minishlab/potion-base-8M
+    https://huggingface.co/minishlab/potion-code-16M-v2
     https://huggingface.co/minishlab/potion-retrieval-32M
 
 The tokenizer fixture in internal/model/testdata/ is from

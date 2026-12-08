@@ -40,7 +40,7 @@ const MaxResults = 1000
 // Default returns the built-in configuration.
 func Default() Config {
 	return Config{
-		Model:    "potion-base-8M",
+		Model:    "blink-8M",
 		Platform: "auto",
 		Results:  1,
 	}

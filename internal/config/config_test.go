@@ -12,7 +12,7 @@ func TestLoadMissingFileUsesDefaults(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Load() error = %v", err)
 	}
-	if cfg.Model != "potion-base-8M" {
+	if cfg.Model != "blink-8M" {
 		t.Errorf("Model = %q", cfg.Model)
 	}
 	if cfg.Platform != "auto" {

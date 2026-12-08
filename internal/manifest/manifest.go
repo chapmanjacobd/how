@@ -18,7 +18,7 @@ type Model struct {
 // Models is the built-in model registry.
 var Models = map[string]Model{
 	"potion-base-8M": {
-		Description: "8M parameters, 256 dimensions, about 30 MB. The default.",
+		Description: "8M parameters, 256 dimensions, about 30 MB. The previous default.",
 		Files: []fetch.File{
 			{
 				Name:   "model.safetensors",
@@ -40,8 +40,54 @@ var Models = map[string]Model{
 			},
 		},
 	},
+	"blink-8M": {
+		Description: "8M parameters, 256 dimensions, about 30 MB. The default.",
+		Files: []fetch.File{
+			{
+				Name:   "model.safetensors",
+				URL:    "https://huggingface.co/minishlab/blink-8M/resolve/54c84674b9493639220a4762db2ce261a61daa4d/model.safetensors",
+				SHA256: "e10d60e7e4b2cbaafaf3282f1eec108b597047f8013088f77178aa2ef0055866",
+				Size:   30720088,
+			},
+			{
+				Name:   "tokenizer.json",
+				URL:    "https://huggingface.co/minishlab/blink-8M/resolve/54c84674b9493639220a4762db2ce261a61daa4d/tokenizer.json",
+				SHA256: "37cd76732f3877bd1863b9dbc209984ebd70f8361e4e322f8d06426848e0ced1",
+				Size:   718504,
+			},
+			{
+				Name:   "config.json",
+				URL:    "https://huggingface.co/minishlab/blink-8M/resolve/54c84674b9493639220a4762db2ce261a61daa4d/config.json",
+				SHA256: "daa72b103b89a3fe0a5620710f518b5723347301a0142eef7b0413600382fa9a",
+				Size:   200,
+			},
+		},
+	},
+	"potion-code-16M-v2": {
+		Description: "16M parameters, 256 dimensions, about 32 MB. Tuned for code retrieval.",
+		Files: []fetch.File{
+			{
+				Name:   "model.safetensors",
+				URL:    "https://huggingface.co/minishlab/potion-code-16M-v2/resolve/e9d2a44ca6a05ac6685f3b23709ea57eb7352d5b/model.safetensors",
+				SHA256: "75cf7a6c2171b230ad19b1e7d8e0b1aee86da5a02af8e7cacedd9921d227623c",
+				Size:   32490072,
+			},
+			{
+				Name:   "tokenizer.json",
+				URL:    "https://huggingface.co/minishlab/potion-code-16M-v2/resolve/e9d2a44ca6a05ac6685f3b23709ea57eb7352d5b/tokenizer.json",
+				SHA256: "107bbdcbad4bff1d299b7a4c3a2fb17c52890688b7dd0e4c9deab79d3c4f3d45",
+				Size:   1024340,
+			},
+			{
+				Name:   "config.json",
+				URL:    "https://huggingface.co/minishlab/potion-code-16M-v2/resolve/e9d2a44ca6a05ac6685f3b23709ea57eb7352d5b/config.json",
+				SHA256: "148e5691a6fcc553437156859701fba017a1ba5d340b170f17e0f3668fb861a7",
+				Size:   59,
+			},
+		},
+	},
 	"potion-retrieval-32M": {
-		Description: "32M parameters, 512 dimensions, about 130 MB. Better retrieval, slower first download.",
+		Description: "32M parameters, 512 dimensions, about 130 MB. Retrieval-tuned, slower first download.",
 		Files: []fetch.File{
 			{
 				Name:   "model.safetensors",

@@ -358,7 +358,7 @@ func TestModelList(t *testing.T) {
 	if code := c.Run(context.Background(), []string{"model", "--list"}); code != 0 {
 		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
 	}
-	if !strings.Contains(stdout.String(), "potion-base-8M") {
+	if !strings.Contains(stdout.String(), "blink-8M") {
 		t.Errorf("model --list output = %q", stdout)
 	}
 }
