@@ -195,6 +195,37 @@ Recipes for quality-of-life CLI replacements such as eza, bat, fd, ripgrep,
 fzf, zoxide, delta, btop, and dust cover the modern tooling the setup notes
 install.
 
+The recipe book also covers shell, Git, terminal, container, cloud, database,
+language, media, accounting, and AI agent command-line tools.
+
+Some recipes are adapted from public TIL collections such as
+[simonw/til](https://github.com/simonw/til),
+[woodruffw/til](https://github.com/woodruffw/til),
+[ryancheley/til](https://github.com/ryancheley/til),
+[jwworth/til](https://github.com/jwworth/til), and
+[thoughtbot/til](https://github.com/thoughtbot/til), and from the author's
+setup notes in
+[chapmanjacobd/computer](https://github.com/chapmanjacobd/computer).
+Commands that appear in more than one source are indexed once, with tldr
+taking precedence over cheat.
+
+Some recipes are also adapted from the
+[chazeon/my-navi-cheats](https://github.com/chazeon/my-navi-cheats),
+[isene/cheats](https://github.com/isene/cheats),
+[m42martin/navi-cheats](https://github.com/m42martin/navi-cheats),
+[papanito/cheats](https://github.com/papanito/cheats), and
+[denisidoro/cheats](https://github.com/denisidoro/cheats) navi cheat sheets,
+and from the tldr-derived
+[denisidoro/navi-tldr-pages](https://github.com/denisidoro/navi-tldr-pages)
+snapshot.
+
+Some recipes are also adapted from the command examples in
+[srsudar/eg](https://github.com/srsudar/eg), the web discovery, port scanning,
+Active Directory enumeration, credential-access, and reverse-shell examples in
+[infosecstreams/cheat.sheets](https://github.com/infosecstreams/cheat.sheets),
+and the Unix, Linux, and systems-programming command examples in
+[johannst/notes](https://github.com/johannst/notes).
+
 Some recipes are also adapted from the Bash and HashiCorp Vault snippets in
 [jayamorin/rtfm](https://github.com/jayamorin/rtfm).
 
@@ -545,3 +576,69 @@ The model/tokenizer tests use recorded token IDs from the real tokenizer in
 entries, and the tldr and cheat parser tests use small synthetic pages.
 
 ## Licenses and attribution
+
+- **how** code: MIT. See [LICENSE](LICENSE).
+- **tldr-pages** data: CC BY 4.0. The compiled index contains descriptions and
+  commands derived from tldr-pages. See [NOTICE](NOTICE).
+- **cheat/cheatsheets** data: CC0 1.0. The compiled index contains descriptions
+  and commands derived from cheat/cheatsheets. See [NOTICE](NOTICE).
+- **chapmanjacobd/computer** setup notes: ISC. Some recipes are adapted from
+  the Fedora, openSUSE, Debian, and Windows setup scripts in that repository.
+  See [NOTICE](NOTICE).
+- **kevinslin/static-s3-cloudfront-site**: Apache 2.0. Some S3, ACM,
+  CloudFront, and Route 53 recipes are adapted from its deployment scripts.
+  See [NOTICE](NOTICE).
+- **denisidoro/cheats** data: CC0 1.0. Some recipes are adapted from its navi
+  cheat sheet command examples. See [NOTICE](NOTICE).
+- **denisidoro/navi-tldr-pages**: CC BY 4.0, derived from tldr-pages. Some
+  recipes are adapted from its generated navi cheat files. See
+  [NOTICE](NOTICE).
+- **srsudar/eg** examples: MIT. Some recipes are adapted from its command
+  example pages. See [NOTICE](NOTICE).
+- **infosecstreams/cheat.sheets**: Apache 2.0. Some recipes are adapted from
+  its web discovery, port scanning, Active Directory enumeration,
+  credential-access, and reverse-shell command examples. See [NOTICE](NOTICE).
+- **isene/cheats**: public domain (Unlicense). Some recipes are adapted from
+  its desktop, display, disk, media, and system-monitoring command examples.
+  See [NOTICE](NOTICE).
+- **m42martin/navi-cheats**: Apache 2.0. Some recipes are adapted from its
+  Bash readline vi-mode, ANSI-C Unicode, Vim tab and window-resize, and Cargo
+  package-update command examples. See [NOTICE](NOTICE).
+- **papanito/cheats**: CC0 1.0. Some recipes are adapted from its navigation
+  cheat sheet command examples. See [NOTICE](NOTICE).
+- **jayamorin/rtfm**: MIT. Some recipes are adapted from its Bash
+  parameter-expansion, array, file-test, error-trap, shell-option, glob-ignore,
+  and HashiCorp Vault command examples. See [NOTICE](NOTICE).
+- **johannst/notes**: MIT. Some recipes are adapted from its Unix, Linux, shell,
+  binary-inspection, debugger, profiler, virtual-machine, and cross-compilation
+  command examples. See [NOTICE](NOTICE).
+- **chazeon/my-navi-cheats**: MIT. Some recipes are adapted from its Slurm,
+  process inspection, tarball, and VSCode Remote cleanup examples. See
+  [NOTICE](NOTICE).
+- **sheepla/awesome-for-oneliner**: CC0 1.0. Some recipes are adapted from the
+  one-liner tools and command examples linked from that list. See
+  [NOTICE](NOTICE).
+- **onceupon/Bash-Oneliner**: MIT. Some recipes are adapted from its shell,
+  text-processing, system, networking, hardware, and data-wrangling one-liners.
+  See [NOTICE](NOTICE).
+- **ryancheley/til**: Apache 2.0. Some recipes are adapted from its shell, Git,
+  GitHub, Atuin, just, Python, and command-line tips. See [NOTICE](NOTICE).
+- **jwworth/til**: MIT. Some recipes are adapted from its shell, Git,
+  PostgreSQL, tmux, SVG, and CircleCI tips. See [NOTICE](NOTICE).
+- **thoughtbot/til**: CC BY 3.0. Some recipes are adapted from its bash,
+  Docker, Git, Homebrew, HTML, and Vim tips. See [NOTICE](NOTICE).
+- **simonw/til**: Apache 2.0. Some recipes are adapted from its command-line,
+  data, and web tips. See [NOTICE](NOTICE).
+- **woodruffw/til**: CC BY-SA 4.0. Some recipes are adapted from its
+  command-line and systems tips. See [NOTICE](NOTICE).
+- **the-book-of-secret-knowledge**: MIT. Some recipes are adapted from its
+  shell, networking, TLS, DNS, process, and text-processing tips. See
+  [NOTICE](NOTICE).
+- **ixartz/knowledge**: CC BY 4.0. Some recipes are adapted from its
+  command-line, Git, macOS, Kubernetes, Nix, GPG, zsh, and language toolchain
+  tips. See [NOTICE](NOTICE).
+- **obahareth/knowledge**: MIT. Some recipes are adapted from its Kubernetes,
+  Docker, Ruby on Rails, and command-line tips. See [NOTICE](NOTICE).
+- **Model2Vec `potion-base-8M`** and **`potion-retrieval-32M`**: MIT.
+- The tokenizer fixture in `internal/model/testdata/` comes from the
+  `potion-base-8M` model.

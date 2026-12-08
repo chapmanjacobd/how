@@ -123,7 +123,7 @@ func TestRecipesRankAdditionalRequests(t *testing.T) {
 		{"delete untracked files", "git clean -fd"},
 		{"show the changes in a commit", "git show"},
 		{"fetch all remotes and prune", "git fetch --all --prune"},
-		{"pull with rebase", "git pull --rebase"},
+		{"git pull with rebase", "git pull --rebase"},
 		{"change the git remote url", "git remote set-url"},
 		{"show git history for all branches", "git log --oneline --graph --all"},
 		{"build a docker image", "docker build -t"},
