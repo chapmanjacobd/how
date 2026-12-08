@@ -32,6 +32,30 @@ func TestQueryWantsPrintedDocument(t *testing.T) {
 	}
 }
 
+func TestQueryNamesPrinter(t *testing.T) {
+	tests := []struct {
+		query string
+		want  bool
+	}{
+		{"print pdf", false},
+		{"print pdf to the default printer", false},
+		{"print pdf to a named printer", true},
+		{"print pdf to a specific printer", true},
+		{"print pdf to printer office", false},
+	}
+	for _, tt := range tests {
+		t.Run(tt.query, func(t *testing.T) {
+			words := make(map[string]bool)
+			for _, word := range wordList(tt.query) {
+				words[word] = true
+			}
+			if got := queryNamesPrinter(words); got != tt.want {
+				t.Errorf("queryNamesPrinter(%q) = %v, want %v", tt.query, got, tt.want)
+			}
+		})
+	}
+}
+
 func TestIsPrintCommand(t *testing.T) {
 	tests := []struct {
 		command string

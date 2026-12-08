@@ -502,6 +502,11 @@ func (s *Searcher) Search(query string, limit int) []Result {
 			// "print a PDF" asks for a print job, not a command that displays
 			// PDF metadata such as pdfinfo or cpdf -info.
 			score += 0.30
+			if strings.Contains(entry.Command, "-print-to-default") && !queryNamesPrinter(queryWords) {
+				// A request that does not name a printer wants the default
+				// queue, not a command that leaves {{printer}} unfilled.
+				score += 0.02
+			}
 		}
 		if family := archiveFamily(entry.Command); family != "" && containsString(archiveFamilies, family) {
 			// "extract a tar.gz" should not hand back unzip just because

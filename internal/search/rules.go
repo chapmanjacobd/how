@@ -94,6 +94,11 @@ func queryWantsPrintedDocument(query string, words map[string]bool) bool {
 	return false
 }
 
+// queryNamesPrinter reports whether a request selects a particular printer.
+func queryNamesPrinter(words map[string]bool) bool {
+	return words["named"] || words["specific"] || words["name"]
+}
+
 // isPrintCommand reports whether a command submits a print job to a printer.
 func isPrintCommand(command string) bool {
 	first, _ := commandWords(command)

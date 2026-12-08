@@ -660,7 +660,7 @@
   },
   {
     "title": "SumatraPDF",
-    "description": "Print a PDF to the default printer",
+    "description": "Print a PDF document to the default printer.",
     "command": "SumatraPDF.exe -print-to-default {{path}}",
     "keywords": [
       "pdf",
@@ -671,22 +671,24 @@
   },
   {
     "title": "SumatraPDF",
-    "description": "Print a PDF to a specific printer",
+    "description": "Print a PDF document to a named printer.",
     "command": "SumatraPDF.exe -print-to \"{{printer}}\" {{path}}",
     "keywords": [
       "pdf",
       "document",
+      "named",
       "printer",
       "windows"
     ]
   },
   {
     "title": "SumatraPDF",
-    "description": "Print selected pages, multiple copies, and duplex long edge to a specific printer",
+    "description": "Print selected pages, multiple copies, and duplex long edge to a named printer.",
     "command": "SumatraPDF.exe -print-to \"{{printer}}\" -print-settings \"{{1-5,2x,duplexlong}}\" {{path}}",
     "keywords": [
       "pdf",
       "document",
+      "named",
       "printer",
       "pages",
       "copies",

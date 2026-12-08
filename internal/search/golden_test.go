@@ -92,6 +92,21 @@ func TestPrintRequestsPreferPrinterCommands(t *testing.T) {
 	}
 }
 
+func TestWindowsPrintRequestsPreferDefaultPrinter(t *testing.T) {
+	entries, err := recipes.Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := New(&index.Index{Entries: entries}, nil, "windows", "cmd")
+	results := s.Search("print pdf", 1)
+	if len(results) == 0 {
+		t.Fatal("Search() returned no results")
+	}
+	if got := results[0].Entry.Command; !strings.Contains(got, "-print-to-default") {
+		t.Errorf("Search() = %q, want the default printer command", got)
+	}
+}
+
 func TestPDFInformationRequestsDoNotPrint(t *testing.T) {
 	entries, err := recipes.Load()
 	if err != nil {
