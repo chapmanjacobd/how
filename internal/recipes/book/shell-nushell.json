@@ -3,1464 +3,3165 @@
     "title": "nu",
     "description": "Run a nushell command from another shell",
     "command": "nu -c '{{command}}'",
-    "keywords": ["run", "execute", "nushell", "command", "one-liner", "shell"]
+    "keywords": [
+      "run",
+      "execute",
+      "nushell",
+      "command",
+      "one-liner",
+      "shell"
+    ]
   },
   {
     "title": "nu",
     "description": "Run a nushell script",
     "command": "nu {{path}}",
-    "keywords": ["run", "execute", "script", "file", "nushell"]
+    "keywords": [
+      "run",
+      "execute",
+      "script",
+      "file",
+      "nushell"
+    ]
   },
   {
     "title": "nu",
     "description": "Run a nushell script without loading the user configuration",
     "command": "nu --no-config-file {{path}}",
-    "keywords": ["run", "script", "without", "config", "clean", "nushell"]
+    "keywords": [
+      "run",
+      "script",
+      "without",
+      "config",
+      "clean",
+      "nushell"
+    ]
   },
   {
     "title": "nu-check",
     "description": "Check a nushell script for syntax errors",
     "command": "nu-check {{path}}",
-    "keywords": ["check", "validate", "script", "syntax", "parse", "nushell"]
+    "keywords": [
+      "check",
+      "validate",
+      "script",
+      "syntax",
+      "parse",
+      "nushell"
+    ]
   },
   {
     "title": "nu-check",
     "description": "Check a nushell module for syntax errors",
     "command": "nu-check --as-module {{path}}",
-    "keywords": ["check", "validate", "module", "syntax", "parse", "nushell"]
+    "keywords": [
+      "check",
+      "validate",
+      "module",
+      "syntax",
+      "parse",
+      "nushell"
+    ]
   },
   {
     "title": "explain",
     "description": "Explain how a nushell pipeline is evaluated",
     "command": "explain {|| {{command}} } | table --expand",
-    "keywords": ["explain", "pipeline", "evaluate", "debug", "closure", "nushell"]
+    "keywords": [
+      "explain",
+      "pipeline",
+      "evaluate",
+      "debug",
+      "closure",
+      "nushell"
+    ]
   },
   {
     "title": "timeit",
     "description": "Measure how long a nushell command takes",
     "command": "timeit { {{command}} }",
-    "keywords": ["measure", "time", "benchmark", "duration", "command", "nushell"]
+    "keywords": [
+      "measure",
+      "time",
+      "benchmark",
+      "duration",
+      "command",
+      "nushell"
+    ]
   },
   {
     "title": "debug profile",
     "description": "Profile each step of a nushell pipeline",
     "command": "debug profile { {{command}} }",
-    "keywords": ["profile", "debug", "pipeline", "performance", "timing", "nushell"]
+    "keywords": [
+      "profile",
+      "debug",
+      "pipeline",
+      "performance",
+      "timing",
+      "nushell"
+    ]
   },
   {
     "title": "view source",
     "description": "Show the source of a nushell command or closure",
     "command": "view source {{command}}",
-    "keywords": ["show", "source", "definition", "command", "function", "nushell"]
+    "keywords": [
+      "show",
+      "source",
+      "definition",
+      "command",
+      "function",
+      "nushell"
+    ]
   },
   {
     "title": "describe",
     "description": "Show the type and structure of a nushell value",
     "command": "{{value}} | describe --detailed",
-    "keywords": ["show", "type", "structure", "value", "describe", "nushell"]
+    "keywords": [
+      "show",
+      "type",
+      "structure",
+      "value",
+      "describe",
+      "nushell"
+    ]
   },
   {
     "title": "metadata",
     "description": "Show metadata for a nushell pipeline value",
     "command": "{{value}} | metadata",
-    "keywords": ["show", "metadata", "pipeline", "value", "stream", "nushell"]
+    "keywords": [
+      "show",
+      "metadata",
+      "pipeline",
+      "value",
+      "stream",
+      "nushell"
+    ]
   },
   {
     "title": "str upcase",
     "description": "Convert text to uppercase in nushell",
     "command": "'{{text}}' | str upcase",
-    "keywords": ["convert", "uppercase", "upper", "text", "string", "case", "nushell"]
+    "keywords": [
+      "convert",
+      "uppercase",
+      "upper",
+      "text",
+      "string",
+      "case",
+      "nushell"
+    ]
   },
   {
     "title": "str downcase",
     "description": "Convert text to lowercase in nushell",
     "command": "'{{text}}' | str downcase",
-    "keywords": ["convert", "lowercase", "lower", "text", "string", "case", "nushell"]
+    "keywords": [
+      "convert",
+      "lowercase",
+      "lower",
+      "text",
+      "string",
+      "case",
+      "nushell"
+    ]
   },
   {
     "title": "str capitalize",
     "description": "Capitalize the first letter of text in nushell",
     "command": "'{{text}}' | str capitalize",
-    "keywords": ["capitalize", "first", "letter", "text", "string", "nushell"]
+    "keywords": [
+      "capitalize",
+      "first",
+      "letter",
+      "text",
+      "string",
+      "nushell"
+    ]
   },
   {
     "title": "str title-case",
     "description": "Convert text to title case in nushell",
     "command": "'{{text}}' | str title-case",
-    "keywords": ["convert", "title", "case", "text", "string", "nushell"]
+    "keywords": [
+      "convert",
+      "title",
+      "case",
+      "text",
+      "string",
+      "nushell"
+    ]
   },
   {
     "title": "str camel-case",
     "description": "Convert text to camel case in nushell",
     "command": "'{{text}}' | str camel-case",
-    "keywords": ["convert", "camel", "case", "text", "string", "nushell"]
+    "keywords": [
+      "convert",
+      "camel",
+      "case",
+      "text",
+      "string",
+      "nushell"
+    ]
   },
   {
     "title": "str kebab-case",
     "description": "Convert text to kebab case in nushell",
     "command": "'{{text}}' | str kebab-case",
-    "keywords": ["convert", "kebab", "case", "text", "string", "nushell"]
+    "keywords": [
+      "convert",
+      "kebab",
+      "case",
+      "text",
+      "string",
+      "nushell"
+    ]
   },
   {
     "title": "str snake-case",
     "description": "Convert text to snake case in nushell",
     "command": "'{{text}}' | str snake-case",
-    "keywords": ["convert", "snake", "case", "text", "string", "nushell"]
+    "keywords": [
+      "convert",
+      "snake",
+      "case",
+      "text",
+      "string",
+      "nushell"
+    ]
   },
   {
     "title": "str replace",
     "description": "Replace all occurrences of text in nushell",
     "command": "'{{text}}' | str replace --all '{{old}}' '{{new}}'",
-    "keywords": ["replace", "all", "text", "string", "substring", "nushell"]
+    "keywords": [
+      "replace",
+      "all",
+      "text",
+      "string",
+      "substring",
+      "nushell"
+    ]
   },
   {
     "title": "str replace",
     "description": "Replace text with a regular expression in nushell",
     "command": "'{{text}}' | str replace --regex '{{pattern}}' '{{replacement}}'",
-    "keywords": ["replace", "regex", "regular", "expression", "substitution", "string", "nushell"]
+    "keywords": [
+      "replace",
+      "regex",
+      "regular",
+      "expression",
+      "substitution",
+      "string",
+      "nushell"
+    ]
   },
   {
     "title": "str contains",
     "description": "Check whether text contains a substring in nushell",
     "command": "'{{text}}' | str contains '{{substring}}'",
-    "keywords": ["check", "contains", "substring", "text", "string", "nushell"]
+    "keywords": [
+      "check",
+      "contains",
+      "substring",
+      "text",
+      "string",
+      "nushell"
+    ]
   },
   {
     "title": "str starts-with",
     "description": "Check whether text starts with a prefix in nushell",
     "command": "'{{text}}' | str starts-with '{{prefix}}'",
-    "keywords": ["check", "starts", "with", "prefix", "text", "string", "nushell"]
+    "keywords": [
+      "check",
+      "starts",
+      "with",
+      "prefix",
+      "text",
+      "string",
+      "nushell"
+    ]
   },
   {
     "title": "str ends-with",
     "description": "Check whether text ends with a suffix in nushell",
     "command": "'{{text}}' | str ends-with '{{suffix}}'",
-    "keywords": ["check", "ends", "with", "suffix", "text", "string", "nushell"]
+    "keywords": [
+      "check",
+      "ends",
+      "with",
+      "suffix",
+      "text",
+      "string",
+      "nushell"
+    ]
   },
   {
     "title": "split row",
     "description": "Split a string into rows on a delimiter in nushell",
     "command": "'{{text}}' | split row '{{delimiter}}'",
-    "keywords": ["split", "string", "rows", "delimiter", "separator", "nushell"]
+    "keywords": [
+      "split",
+      "string",
+      "rows",
+      "delimiter",
+      "separator",
+      "nushell"
+    ]
   },
   {
     "title": "split column",
     "description": "Split a string into columns on a delimiter in nushell",
     "command": "'{{text}}' | split column '{{delimiter}}'",
-    "keywords": ["split", "string", "columns", "delimiter", "separator", "nushell"]
+    "keywords": [
+      "split",
+      "string",
+      "columns",
+      "delimiter",
+      "separator",
+      "nushell"
+    ]
   },
   {
     "title": "split words",
     "description": "Split text into words in nushell",
     "command": "'{{text}}' | split words",
-    "keywords": ["split", "text", "words", "tokens", "string", "nushell"]
+    "keywords": [
+      "split",
+      "text",
+      "words",
+      "tokens",
+      "string",
+      "nushell"
+    ]
   },
   {
     "title": "split chars",
     "description": "Split text into characters in nushell",
     "command": "'{{text}}' | split chars",
-    "keywords": ["split", "text", "characters", "chars", "string", "nushell"]
+    "keywords": [
+      "split",
+      "text",
+      "characters",
+      "chars",
+      "string",
+      "nushell"
+    ]
   },
   {
     "title": "parse",
     "description": "Extract named fields from text with a pattern in nushell",
     "command": "'{{text}}' | parse '{{pattern}}'",
-    "keywords": ["extract", "parse", "fields", "text", "pattern", "capture", "nushell"]
+    "keywords": [
+      "extract",
+      "parse",
+      "fields",
+      "text",
+      "pattern",
+      "capture",
+      "nushell"
+    ]
   },
   {
     "title": "parse",
     "description": "Extract fields with a regular expression in nushell",
     "command": "'{{text}}' | parse --regex '{{pattern}}'",
-    "keywords": ["extract", "parse", "regex", "regular", "expression", "fields", "nushell"]
+    "keywords": [
+      "extract",
+      "parse",
+      "regex",
+      "regular",
+      "expression",
+      "fields",
+      "nushell"
+    ]
   },
   {
     "title": "str substring",
     "description": "Extract a substring by character range in nushell",
     "command": "'{{text}}' | str substring {{start}}..{{end}}",
-    "keywords": ["extract", "substring", "part", "range", "string", "nushell"]
+    "keywords": [
+      "extract",
+      "substring",
+      "part",
+      "range",
+      "string",
+      "nushell"
+    ]
   },
   {
     "title": "str index-of",
     "description": "Find the position of a substring in nushell",
     "command": "'{{text}}' | str index-of '{{substring}}'",
-    "keywords": ["find", "position", "index", "substring", "string", "nushell"]
+    "keywords": [
+      "find",
+      "position",
+      "index",
+      "substring",
+      "string",
+      "nushell"
+    ]
   },
   {
     "title": "str trim",
     "description": "Trim whitespace from text in nushell",
     "command": "'{{text}}' | str trim",
-    "keywords": ["trim", "whitespace", "strip", "text", "string", "nushell"]
+    "keywords": [
+      "trim",
+      "whitespace",
+      "strip",
+      "text",
+      "string",
+      "nushell"
+    ]
   },
   {
     "title": "str trim",
     "description": "Trim specific characters from text in nushell",
     "command": "'{{text}}' | str trim --char '{{char}}'",
-    "keywords": ["trim", "characters", "strip", "text", "string", "nushell"]
+    "keywords": [
+      "trim",
+      "characters",
+      "strip",
+      "text",
+      "string",
+      "nushell"
+    ]
   },
   {
     "title": "str length",
     "description": "Count the characters in a string in nushell",
     "command": "'{{text}}' | str length",
-    "keywords": ["count", "characters", "length", "string", "nushell"]
+    "keywords": [
+      "count",
+      "characters",
+      "length",
+      "string",
+      "nushell"
+    ]
   },
   {
     "title": "str reverse",
     "description": "Reverse a string in nushell",
     "command": "'{{text}}' | str reverse",
-    "keywords": ["reverse", "flip", "string", "text", "nushell"]
+    "keywords": [
+      "reverse",
+      "flip",
+      "string",
+      "text",
+      "nushell"
+    ]
   },
   {
     "title": "str join",
     "description": "Join a list into a string with a delimiter in nushell",
     "command": "[{{items}}] | str join '{{delimiter}}'",
-    "keywords": ["join", "list", "string", "delimiter", "separator", "nushell"]
+    "keywords": [
+      "join",
+      "list",
+      "string",
+      "delimiter",
+      "separator",
+      "nushell"
+    ]
   },
   {
     "title": "str expand",
     "description": "Expand brace alternatives into a list in nushell",
     "command": "'{{pattern}}' | str expand",
-    "keywords": ["expand", "brace", "alternatives", "list", "pattern", "nushell"]
+    "keywords": [
+      "expand",
+      "brace",
+      "alternatives",
+      "list",
+      "pattern",
+      "nushell"
+    ]
   },
   {
     "title": "str stats",
     "description": "Count words, lines, and bytes in text in nushell",
     "command": "'{{text}}' | str stats",
-    "keywords": ["count", "words", "lines", "bytes", "statistics", "string", "nushell"]
+    "keywords": [
+      "count",
+      "words",
+      "lines",
+      "bytes",
+      "statistics",
+      "string",
+      "nushell"
+    ]
   },
   {
     "title": "ansi strip",
     "description": "Remove ANSI color codes from text in nushell",
     "command": "'{{text}}' | ansi strip",
-    "keywords": ["remove", "strip", "ansi", "color", "escape", "text", "nushell"]
+    "keywords": [
+      "remove",
+      "strip",
+      "ansi",
+      "color",
+      "escape",
+      "text",
+      "nushell"
+    ]
   },
   {
     "title": "format",
     "description": "Interpolate a value into a string in nushell",
     "command": "$'{{text}} ({{expression}})'",
-    "keywords": ["interpolate", "format", "string", "variable", "expression", "nushell"]
+    "keywords": [
+      "interpolate",
+      "format",
+      "string",
+      "variable",
+      "expression",
+      "nushell"
+    ]
   },
   {
     "title": "table",
     "description": "Create a table from inline rows in nushell",
     "command": "[[{{columns}}]; [{{values}}]]",
-    "keywords": ["create", "table", "inline", "rows", "columns", "literal", "nushell"]
+    "keywords": [
+      "create",
+      "table",
+      "inline",
+      "rows",
+      "columns",
+      "literal",
+      "nushell"
+    ]
   },
   {
     "title": "where",
     "description": "Filter rows by a condition in nushell",
     "command": "open {{path}} | where {{column}} == '{{value}}'",
-    "keywords": ["filter", "rows", "condition", "where", "table", "query", "nushell"]
+    "keywords": [
+      "filter",
+      "rows",
+      "condition",
+      "where",
+      "table",
+      "query",
+      "nushell"
+    ]
   },
   {
     "title": "where",
     "description": "Filter rows with a regular expression in nushell",
     "command": "open {{path}} | where {{column}} =~ '{{pattern}}'",
-    "keywords": ["filter", "rows", "regex", "pattern", "match", "table", "nushell"]
+    "keywords": [
+      "filter",
+      "rows",
+      "regex",
+      "pattern",
+      "match",
+      "table",
+      "nushell"
+    ]
   },
   {
     "title": "select",
     "description": "Select columns from a table in nushell",
     "command": "open {{path}} | select {{columns}}",
-    "keywords": ["select", "columns", "table", "project", "fields", "nushell"]
+    "keywords": [
+      "select",
+      "columns",
+      "table",
+      "project",
+      "fields",
+      "nushell"
+    ]
   },
   {
     "title": "reject",
     "description": "Remove columns from a table in nushell",
     "command": "open {{path}} | reject {{columns}}",
-    "keywords": ["remove", "drop", "columns", "table", "reject", "nushell"]
+    "keywords": [
+      "remove",
+      "drop",
+      "columns",
+      "table",
+      "reject",
+      "nushell"
+    ]
   },
   {
     "title": "rename",
     "description": "Rename columns in a table in nushell",
     "command": "open {{path}} | rename {{columns}}",
-    "keywords": ["rename", "columns", "table", "headers", "nushell"]
+    "keywords": [
+      "rename",
+      "columns",
+      "table",
+      "headers",
+      "nushell"
+    ]
   },
   {
     "title": "insert",
     "description": "Add a column to a table in nushell",
     "command": "open {{path}} | insert {{name}} '{{value}}'",
-    "keywords": ["add", "insert", "column", "table", "field", "nushell"]
+    "keywords": [
+      "add",
+      "insert",
+      "column",
+      "table",
+      "field",
+      "nushell"
+    ]
   },
   {
     "title": "update",
     "description": "Update a column in a table in nushell",
     "command": "open {{path}} | update {{column}} {{value}}",
-    "keywords": ["update", "change", "column", "table", "field", "nushell"]
+    "keywords": [
+      "update",
+      "change",
+      "column",
+      "table",
+      "field",
+      "nushell"
+    ]
   },
   {
     "title": "upsert",
     "description": "Add or update a column in a table in nushell",
     "command": "open {{path}} | upsert {{column}} {{value}}",
-    "keywords": ["add", "update", "upsert", "column", "table", "field", "nushell"]
+    "keywords": [
+      "add",
+      "update",
+      "upsert",
+      "column",
+      "table",
+      "field",
+      "nushell"
+    ]
   },
   {
     "title": "move",
     "description": "Move a column before another column in nushell",
     "command": "open {{path}} | move {{column}} --before {{other}}",
-    "keywords": ["move", "column", "reorder", "table", "before", "nushell"]
+    "keywords": [
+      "move",
+      "column",
+      "reorder",
+      "table",
+      "before",
+      "nushell"
+    ]
   },
   {
     "title": "merge",
     "description": "Merge two records in nushell",
     "command": "{ {{key}}: '{{value}}' } | merge { {{other_key}}: '{{other_value}}' }",
-    "keywords": ["merge", "combine", "records", "join", "nushell"]
+    "keywords": [
+      "merge",
+      "combine",
+      "records",
+      "join",
+      "nushell"
+    ]
   },
   {
     "title": "append",
     "description": "Append rows to a table in nushell",
     "command": "open {{path}} | append {{rows}}",
-    "keywords": ["append", "add", "rows", "table", "nushell"]
+    "keywords": [
+      "append",
+      "add",
+      "rows",
+      "table",
+      "nushell"
+    ]
   },
   {
     "title": "prepend",
     "description": "Prepend rows to a table in nushell",
     "command": "open {{path}} | prepend {{rows}}",
-    "keywords": ["prepend", "add", "rows", "table", "nushell"]
+    "keywords": [
+      "prepend",
+      "add",
+      "rows",
+      "table",
+      "nushell"
+    ]
   },
   {
     "title": "sort-by",
     "description": "Sort rows by a column in nushell",
     "command": "open {{path}} | sort-by {{column}}",
-    "keywords": ["sort", "rows", "column", "order", "table", "nushell"]
+    "keywords": [
+      "sort",
+      "rows",
+      "column",
+      "order",
+      "table",
+      "nushell"
+    ]
   },
   {
     "title": "sort-by",
     "description": "Sort rows by a column in reverse order in nushell",
     "command": "open {{path}} | sort-by {{column}} --reverse",
-    "keywords": ["sort", "rows", "reverse", "descending", "column", "table", "nushell"]
+    "keywords": [
+      "sort",
+      "rows",
+      "reverse",
+      "descending",
+      "column",
+      "table",
+      "nushell"
+    ]
   },
   {
     "title": "sort-by",
     "description": "Sort alphanumeric values naturally in nushell",
     "command": "open {{path}} | sort-by {{column}} --natural",
-    "keywords": ["sort", "natural", "alphanumeric", "column", "order", "nushell"]
+    "keywords": [
+      "sort",
+      "natural",
+      "alphanumeric",
+      "column",
+      "order",
+      "nushell"
+    ]
   },
   {
     "title": "uniq",
     "description": "Remove duplicate rows in nushell",
     "command": "open {{path}} | uniq",
-    "keywords": ["remove", "duplicate", "unique", "rows", "deduplicate", "nushell"]
+    "keywords": [
+      "remove",
+      "duplicate",
+      "unique",
+      "rows",
+      "deduplicate",
+      "nushell"
+    ]
   },
   {
     "title": "uniq",
     "description": "Count occurrences of each list value in nushell",
     "command": "[{{items}}] | uniq --count",
-    "keywords": ["count", "occurrences", "frequency", "list", "unique", "nushell"]
+    "keywords": [
+      "count",
+      "occurrences",
+      "frequency",
+      "list",
+      "unique",
+      "nushell"
+    ]
   },
   {
     "title": "uniq-by",
     "description": "Count unique values in a table column in nushell",
     "command": "open {{path}} | uniq-by {{column}} --count",
-    "keywords": ["count", "unique", "values", "column", "frequency", "nushell"]
+    "keywords": [
+      "count",
+      "unique",
+      "values",
+      "column",
+      "frequency",
+      "nushell"
+    ]
   },
   {
     "title": "group-by",
     "description": "Group table rows by a column in nushell",
     "command": "open {{path}} | group-by {{column}} --to-table",
-    "keywords": ["group", "rows", "column", "table", "aggregate", "nushell"]
+    "keywords": [
+      "group",
+      "rows",
+      "column",
+      "table",
+      "aggregate",
+      "nushell"
+    ]
   },
   {
     "title": "histogram",
     "description": "Show a histogram of a table column in nushell",
     "command": "open {{path}} | histogram {{column}}",
-    "keywords": ["histogram", "distribution", "frequency", "column", "table", "nushell"]
+    "keywords": [
+      "histogram",
+      "distribution",
+      "frequency",
+      "column",
+      "table",
+      "nushell"
+    ]
   },
   {
     "title": "each",
     "description": "Run an expression on every row in nushell",
     "command": "open {{path}} | each {|row| {{expression}} }",
-    "keywords": ["loop", "iterate", "each", "rows", "map", "table", "nushell"]
+    "keywords": [
+      "loop",
+      "iterate",
+      "each",
+      "rows",
+      "map",
+      "table",
+      "nushell"
+    ]
   },
   {
     "title": "par-each",
     "description": "Transform rows in parallel in nushell",
     "command": "open {{path}} | par-each {|row| {{expression}} }",
-    "keywords": ["parallel", "transform", "rows", "each", "concurrent", "nushell"]
+    "keywords": [
+      "parallel",
+      "transform",
+      "rows",
+      "each",
+      "concurrent",
+      "nushell"
+    ]
   },
   {
     "title": "reduce",
     "description": "Reduce a list to one value in nushell",
     "command": "[{{numbers}}] | reduce --fold 0 {|item, acc| $acc + $item }",
-    "keywords": ["reduce", "fold", "aggregate", "sum", "list", "accumulate", "nushell"]
+    "keywords": [
+      "reduce",
+      "fold",
+      "aggregate",
+      "sum",
+      "list",
+      "accumulate",
+      "nushell"
+    ]
   },
   {
     "title": "enumerate",
     "description": "Add row indexes to a list in nushell",
     "command": "[{{items}}] | enumerate",
-    "keywords": ["add", "index", "row", "number", "enumerate", "list", "nushell"]
+    "keywords": [
+      "add",
+      "index",
+      "row",
+      "number",
+      "enumerate",
+      "list",
+      "nushell"
+    ]
   },
   {
     "title": "zip",
     "description": "Combine two lists into pairs in nushell",
     "command": "[{{items}}] | zip [{{other_items}}]",
-    "keywords": ["combine", "zip", "pair", "lists", "merge", "nushell"]
+    "keywords": [
+      "combine",
+      "zip",
+      "pair",
+      "lists",
+      "merge",
+      "nushell"
+    ]
   },
   {
     "title": "flatten",
     "description": "Flatten nested lists in nushell",
     "command": "[{{items}}] | flatten",
-    "keywords": ["flatten", "nested", "lists", "unpack", "nushell"]
+    "keywords": [
+      "flatten",
+      "nested",
+      "lists",
+      "unpack",
+      "nushell"
+    ]
   },
   {
     "title": "compact",
     "description": "Remove null values from a list in nushell",
     "command": "[{{items}}] | compact",
-    "keywords": ["remove", "null", "empty", "values", "list", "compact", "nushell"]
+    "keywords": [
+      "remove",
+      "null",
+      "empty",
+      "values",
+      "list",
+      "compact",
+      "nushell"
+    ]
   },
   {
     "title": "default",
     "description": "Fill missing values in a table column in nushell",
     "command": "open {{path}} | default '{{value}}' {{column}}",
-    "keywords": ["fill", "missing", "default", "null", "column", "table", "nushell"]
+    "keywords": [
+      "fill",
+      "missing",
+      "default",
+      "null",
+      "column",
+      "table",
+      "nushell"
+    ]
   },
   {
     "title": "first",
     "description": "Take the first rows of a table in nushell",
     "command": "open {{path}} | first {{count}}",
-    "keywords": ["take", "first", "rows", "head", "table", "nushell"]
+    "keywords": [
+      "take",
+      "first",
+      "rows",
+      "head",
+      "table",
+      "nushell"
+    ]
   },
   {
     "title": "last",
     "description": "Take the last rows of a table in nushell",
     "command": "open {{path}} | last {{count}}",
-    "keywords": ["take", "last", "rows", "tail", "table", "nushell"]
+    "keywords": [
+      "take",
+      "last",
+      "rows",
+      "tail",
+      "table",
+      "nushell"
+    ]
   },
   {
     "title": "skip",
     "description": "Skip the first rows of a table in nushell",
     "command": "open {{path}} | skip {{count}}",
-    "keywords": ["skip", "rows", "ignore", "table", "nushell"]
+    "keywords": [
+      "skip",
+      "rows",
+      "ignore",
+      "table",
+      "nushell"
+    ]
   },
   {
     "title": "drop nth",
     "description": "Drop a row by index in nushell",
     "command": "open {{path}} | drop nth {{index}}",
-    "keywords": ["drop", "remove", "row", "index", "table", "nushell"]
+    "keywords": [
+      "drop",
+      "remove",
+      "row",
+      "index",
+      "table",
+      "nushell"
+    ]
   },
   {
     "title": "chunks",
     "description": "Split rows into fixed-size chunks in nushell",
     "command": "open {{path}} | chunks {{size}}",
-    "keywords": ["split", "chunks", "batch", "rows", "table", "nushell"]
+    "keywords": [
+      "split",
+      "chunks",
+      "batch",
+      "rows",
+      "table",
+      "nushell"
+    ]
   },
   {
     "title": "window",
     "description": "Create a sliding window over a list in nushell",
     "command": "[{{items}}] | window {{size}}",
-    "keywords": ["sliding", "window", "list", "pairs", "chunks", "nushell"]
+    "keywords": [
+      "sliding",
+      "window",
+      "list",
+      "pairs",
+      "chunks",
+      "nushell"
+    ]
   },
   {
     "title": "every",
     "description": "Take every nth row in nushell",
     "command": "open {{path}} | every {{stride}}",
-    "keywords": ["take", "every", "nth", "stride", "rows", "table", "nushell"]
+    "keywords": [
+      "take",
+      "every",
+      "nth",
+      "stride",
+      "rows",
+      "table",
+      "nushell"
+    ]
   },
   {
     "title": "take while",
     "description": "Take rows until a condition becomes false in nushell",
     "command": "open {{path}} | take while {|row| {{condition}} }",
-    "keywords": ["take", "while", "condition", "rows", "table", "nushell"]
+    "keywords": [
+      "take",
+      "while",
+      "condition",
+      "rows",
+      "table",
+      "nushell"
+    ]
   },
   {
     "title": "skip until",
     "description": "Skip rows until a condition becomes true in nushell",
     "command": "open {{path}} | skip until {|row| {{condition}} }",
-    "keywords": ["skip", "until", "condition", "rows", "table", "nushell"]
+    "keywords": [
+      "skip",
+      "until",
+      "condition",
+      "rows",
+      "table",
+      "nushell"
+    ]
   },
   {
     "title": "length",
     "description": "Count the rows in a table in nushell",
     "command": "open {{path}} | length",
-    "keywords": ["count", "rows", "length", "table", "size", "nushell"]
+    "keywords": [
+      "count",
+      "rows",
+      "length",
+      "table",
+      "size",
+      "nushell"
+    ]
   },
   {
     "title": "is-empty",
     "description": "Check whether a table or list is empty in nushell",
     "command": "open {{path}} | is-empty",
-    "keywords": ["check", "empty", "table", "list", "nushell"]
+    "keywords": [
+      "check",
+      "empty",
+      "table",
+      "list",
+      "nushell"
+    ]
   },
   {
     "title": "table",
     "description": "Show all table columns without truncation in nushell",
     "command": "open {{path}} | table --expand",
-    "keywords": ["show", "table", "expand", "columns", "untruncated", "nushell"]
+    "keywords": [
+      "show",
+      "table",
+      "expand",
+      "columns",
+      "untruncated",
+      "nushell"
+    ]
   },
   {
     "title": "transpose",
     "description": "Transpose table rows and columns in nushell",
     "command": "open {{path}} | transpose {{key}} {{value}}",
-    "keywords": ["transpose", "pivot", "rows", "columns", "table", "nushell"]
+    "keywords": [
+      "transpose",
+      "pivot",
+      "rows",
+      "columns",
+      "table",
+      "nushell"
+    ]
   },
   {
     "title": "transpose",
     "description": "Convert a table into a record in nushell",
     "command": "open {{path}} | transpose --header-row --as-record",
-    "keywords": ["convert", "table", "record", "header", "transpose", "nushell"]
+    "keywords": [
+      "convert",
+      "table",
+      "record",
+      "header",
+      "transpose",
+      "nushell"
+    ]
   },
   {
     "title": "to md",
     "description": "Convert a table to a Markdown table in nushell",
     "command": "open {{path}} | to md",
-    "keywords": ["convert", "table", "markdown", "md", "format", "nushell"]
+    "keywords": [
+      "convert",
+      "table",
+      "markdown",
+      "md",
+      "format",
+      "nushell"
+    ]
   },
   {
     "title": "to csv",
     "description": "Convert a table to CSV in nushell",
     "command": "open {{path}} | to csv",
-    "keywords": ["convert", "table", "csv", "format", "export", "nushell"]
+    "keywords": [
+      "convert",
+      "table",
+      "csv",
+      "format",
+      "export",
+      "nushell"
+    ]
   },
   {
     "title": "to json",
     "description": "Convert a table to JSON in nushell",
     "command": "open {{path}} | to json",
-    "keywords": ["convert", "table", "json", "format", "export", "nushell"]
+    "keywords": [
+      "convert",
+      "table",
+      "json",
+      "format",
+      "export",
+      "nushell"
+    ]
   },
   {
     "title": "to nuon",
     "description": "Convert a value to nushell object notation in nushell",
     "command": "open {{path}} | to nuon",
-    "keywords": ["convert", "nuon", "nushell", "object", "notation", "format"]
+    "keywords": [
+      "convert",
+      "nuon",
+      "nushell",
+      "object",
+      "notation",
+      "format"
+    ]
   },
   {
     "title": "into sqlite",
     "description": "Save a table to a SQLite database in nushell",
     "command": "open {{path}} | into sqlite {{database}}",
-    "keywords": ["save", "table", "sqlite", "database", "convert", "nushell"]
+    "keywords": [
+      "save",
+      "table",
+      "sqlite",
+      "database",
+      "convert",
+      "nushell"
+    ]
   },
   {
     "title": "query db",
     "description": "Run SQL against a SQLite database in nushell",
     "command": "open {{database}} | query db '{{sql}}'",
-    "keywords": ["query", "sql", "sqlite", "database", "select", "nushell"]
+    "keywords": [
+      "query",
+      "sql",
+      "sqlite",
+      "database",
+      "select",
+      "nushell"
+    ]
   },
   {
     "title": "join",
     "description": "Join two tables on a column in nushell",
     "command": "open {{path}} | join (open {{destination}}) {{column}}",
-    "keywords": ["join", "tables", "column", "merge", "sql", "nushell"]
+    "keywords": [
+      "join",
+      "tables",
+      "column",
+      "merge",
+      "sql",
+      "nushell"
+    ]
   },
   {
     "title": "roll up",
     "description": "Rotate table rows upward in nushell",
     "command": "open {{path}} | roll up",
-    "keywords": ["rotate", "roll", "rows", "shift", "table", "nushell"]
+    "keywords": [
+      "rotate",
+      "roll",
+      "rows",
+      "shift",
+      "table",
+      "nushell"
+    ]
   },
   {
     "title": "roll left",
     "description": "Rotate table columns left in nushell",
     "command": "open {{path}} | roll left",
-    "keywords": ["rotate", "roll", "columns", "shift", "table", "nushell"]
+    "keywords": [
+      "rotate",
+      "roll",
+      "columns",
+      "shift",
+      "table",
+      "nushell"
+    ]
   },
   {
     "title": "get",
     "description": "Read a field from a JSON file in nushell",
     "command": "open {{path}} | get {{field}}",
-    "keywords": ["read", "get", "field", "json", "file", "nushell"]
+    "keywords": [
+      "read",
+      "get",
+      "field",
+      "json",
+      "file",
+      "nushell"
+    ]
   },
   {
     "title": "get",
     "description": "Read an array element by index in nushell",
     "command": "open {{path}} | get {{index}}",
-    "keywords": ["read", "get", "array", "element", "index", "nushell"]
+    "keywords": [
+      "read",
+      "get",
+      "array",
+      "element",
+      "index",
+      "nushell"
+    ]
   },
   {
     "title": "flatten",
     "description": "Flatten nested JSON records in nushell",
     "command": "open {{path}} | flatten",
-    "keywords": ["flatten", "nested", "json", "records", "table", "nushell"]
+    "keywords": [
+      "flatten",
+      "nested",
+      "json",
+      "records",
+      "table",
+      "nushell"
+    ]
   },
   {
     "title": "from xml",
     "description": "Parse XML into nushell data in nushell",
     "command": "open {{path}} --raw | from xml",
-    "keywords": ["parse", "xml", "convert", "data", "nushell"]
+    "keywords": [
+      "parse",
+      "xml",
+      "convert",
+      "data",
+      "nushell"
+    ]
   },
   {
     "title": "from url",
     "description": "Parse a URL-encoded form into a record in nushell",
     "command": "'{{text}}' | from url",
-    "keywords": ["parse", "url", "encoded", "form", "record", "nushell"]
+    "keywords": [
+      "parse",
+      "url",
+      "encoded",
+      "form",
+      "record",
+      "nushell"
+    ]
   },
   {
     "title": "lines",
     "description": "Split file contents into non-empty lines in nushell",
     "command": "open {{path}} | lines --skip-empty",
-    "keywords": ["read", "file", "lines", "skip", "empty", "nushell"]
+    "keywords": [
+      "read",
+      "file",
+      "lines",
+      "skip",
+      "empty",
+      "nushell"
+    ]
   },
   {
     "title": "detect columns",
     "description": "Detect columns in plain text in nushell",
     "command": "open {{path}} --raw | detect columns",
-    "keywords": ["detect", "columns", "parse", "text", "table", "nushell"]
+    "keywords": [
+      "detect",
+      "columns",
+      "parse",
+      "text",
+      "table",
+      "nushell"
+    ]
   },
   {
     "title": "split column",
     "description": "Split file lines into columns in nushell",
     "command": "open {{path}} --raw | split column '{{delimiter}}' {{columns}}",
-    "keywords": ["split", "file", "lines", "columns", "delimiter", "table", "nushell"]
+    "keywords": [
+      "split",
+      "file",
+      "lines",
+      "columns",
+      "delimiter",
+      "table",
+      "nushell"
+    ]
   },
   {
     "title": "from json",
     "description": "Read newline-delimited JSON in nushell",
     "command": "open {{path}} | lines | each {|line| $line | from json }",
-    "keywords": ["read", "newline", "delimited", "json", "lines", "nushell"]
+    "keywords": [
+      "read",
+      "newline",
+      "delimited",
+      "json",
+      "lines",
+      "nushell"
+    ]
   },
   {
     "title": "save",
     "description": "Save structured data as JSON in nushell",
     "command": "open {{path}} | to json | save {{destination}}",
-    "keywords": ["save", "write", "json", "file", "export", "nushell"]
+    "keywords": [
+      "save",
+      "write",
+      "json",
+      "file",
+      "export",
+      "nushell"
+    ]
   },
   {
     "title": "save",
     "description": "Save structured data as CSV in nushell",
     "command": "open {{path}} | to csv | save {{destination}}",
-    "keywords": ["save", "write", "csv", "file", "export", "nushell"]
+    "keywords": [
+      "save",
+      "write",
+      "csv",
+      "file",
+      "export",
+      "nushell"
+    ]
   },
   {
     "title": "open",
     "description": "Read a file as raw text in nushell",
     "command": "open --raw {{path}}",
-    "keywords": ["read", "open", "raw", "text", "file", "nushell"]
+    "keywords": [
+      "read",
+      "open",
+      "raw",
+      "text",
+      "file",
+      "nushell"
+    ]
   },
   {
     "title": "path expand",
     "description": "Convert a path to an absolute path in nushell",
     "command": "'{{path}}' | path expand",
-    "keywords": ["convert", "absolute", "path", "expand", "resolve", "nushell"]
+    "keywords": [
+      "convert",
+      "absolute",
+      "path",
+      "expand",
+      "resolve",
+      "nushell"
+    ]
   },
   {
     "title": "path join",
     "description": "Join path components in nushell",
     "command": "['{{parent}}' '{{child}}'] | path join",
-    "keywords": ["join", "path", "components", "directory", "file", "nushell"]
+    "keywords": [
+      "join",
+      "path",
+      "components",
+      "directory",
+      "file",
+      "nushell"
+    ]
   },
   {
     "title": "path basename",
     "description": "Get the basename of a path in nushell",
     "command": "'{{path}}' | path basename",
-    "keywords": ["get", "basename", "filename", "path", "nushell"]
+    "keywords": [
+      "get",
+      "basename",
+      "filename",
+      "path",
+      "nushell"
+    ]
   },
   {
     "title": "path dirname",
     "description": "Get the directory of a path in nushell",
     "command": "'{{path}}' | path dirname",
-    "keywords": ["get", "directory", "dirname", "path", "parent", "nushell"]
+    "keywords": [
+      "get",
+      "directory",
+      "dirname",
+      "path",
+      "parent",
+      "nushell"
+    ]
   },
   {
     "title": "path parse",
     "description": "Get the extension of a path in nushell",
     "command": "'{{path}}' | path parse | get extension",
-    "keywords": ["get", "extension", "path", "file", "suffix", "nushell"]
+    "keywords": [
+      "get",
+      "extension",
+      "path",
+      "file",
+      "suffix",
+      "nushell"
+    ]
   },
   {
     "title": "path exists",
     "description": "Check whether a path exists in nushell",
     "command": "'{{path}}' | path exists",
-    "keywords": ["check", "path", "exists", "file", "directory", "nushell"]
+    "keywords": [
+      "check",
+      "path",
+      "exists",
+      "file",
+      "directory",
+      "nushell"
+    ]
   },
   {
     "title": "path type",
     "description": "Show whether a path is a file, directory, or symlink in nushell",
     "command": "'{{path}}' | path type",
-    "keywords": ["show", "path", "type", "file", "directory", "symlink", "nushell"]
+    "keywords": [
+      "show",
+      "path",
+      "type",
+      "file",
+      "directory",
+      "symlink",
+      "nushell"
+    ]
   },
   {
     "title": "path relative-to",
     "description": "Make a path relative to another directory in nushell",
     "command": "'{{path}}' | path relative-to '{{base}}'",
-    "keywords": ["make", "relative", "path", "directory", "base", "nushell"]
+    "keywords": [
+      "make",
+      "relative",
+      "path",
+      "directory",
+      "base",
+      "nushell"
+    ]
   },
   {
     "title": "path split",
     "description": "Split a path into its components in nushell",
     "command": "'{{path}}' | path split",
-    "keywords": ["split", "path", "components", "parts", "nushell"]
+    "keywords": [
+      "split",
+      "path",
+      "components",
+      "parts",
+      "nushell"
+    ]
   },
   {
     "title": "glob",
     "description": "Find files by extension recursively in nushell",
     "command": "glob '**/*.{{ext}}'",
-    "keywords": ["find", "files", "extension", "recursive", "glob", "nushell"]
+    "keywords": [
+      "find",
+      "files",
+      "extension",
+      "recursive",
+      "glob",
+      "nushell"
+    ]
   },
   {
     "title": "glob",
     "description": "Find files matching a name pattern in nushell",
     "command": "glob '**/*{{pattern}}*'",
-    "keywords": ["find", "files", "name", "pattern", "match", "glob", "nushell"]
+    "keywords": [
+      "find",
+      "files",
+      "name",
+      "pattern",
+      "match",
+      "glob",
+      "nushell"
+    ]
   },
   {
     "title": "glob",
     "description": "Limit a recursive glob to a depth in nushell",
     "command": "glob '**/*.{{ext}}' --depth {{depth}}",
-    "keywords": ["find", "files", "recursive", "depth", "limit", "glob", "nushell"]
+    "keywords": [
+      "find",
+      "files",
+      "recursive",
+      "depth",
+      "limit",
+      "glob",
+      "nushell"
+    ]
   },
   {
     "title": "glob",
     "description": "Find files without directories in nushell",
     "command": "glob '**/*' --no-dir",
-    "keywords": ["find", "files", "only", "without", "directories", "glob", "nushell"]
+    "keywords": [
+      "find",
+      "files",
+      "only",
+      "without",
+      "directories",
+      "glob",
+      "nushell"
+    ]
   },
   {
     "title": "glob",
     "description": "Exclude paths from a glob in nushell",
     "command": "glob '**/*' --exclude ['{{pattern}}']",
-    "keywords": ["exclude", "skip", "paths", "glob", "pattern", "nushell"]
+    "keywords": [
+      "exclude",
+      "skip",
+      "paths",
+      "glob",
+      "pattern",
+      "nushell"
+    ]
   },
   {
     "title": "ls",
     "description": "List the largest files in a directory in nushell",
     "command": "ls | sort-by size --reverse | first {{count}}",
-    "keywords": ["list", "largest", "files", "size", "sort", "nushell"]
+    "keywords": [
+      "list",
+      "largest",
+      "files",
+      "size",
+      "sort",
+      "nushell"
+    ]
   },
   {
     "title": "ls",
     "description": "Find files larger than a size in nushell",
     "command": "ls | where size > {{size}}",
-    "keywords": ["find", "files", "larger", "size", "filter", "nushell"]
+    "keywords": [
+      "find",
+      "files",
+      "larger",
+      "size",
+      "filter",
+      "nushell"
+    ]
   },
   {
     "title": "ls",
     "description": "Find files modified since a duration in nushell",
     "command": "ls | where modified > (date now) - {{duration}}",
-    "keywords": ["find", "files", "modified", "recent", "since", "duration", "nushell"]
+    "keywords": [
+      "find",
+      "files",
+      "modified",
+      "recent",
+      "since",
+      "duration",
+      "nushell"
+    ]
   },
   {
     "title": "ls",
     "description": "Sort files by modification time in nushell",
     "command": "ls | sort-by modified",
-    "keywords": ["sort", "files", "modification", "time", "modified", "nushell"]
+    "keywords": [
+      "sort",
+      "files",
+      "modification",
+      "time",
+      "modified",
+      "nushell"
+    ]
   },
   {
     "title": "path parse",
     "description": "Group files by their path extension",
     "command": "ls | get name | path parse | group-by extension --to-table",
-    "keywords": ["group", "files", "extension", "type", "count"]
+    "keywords": [
+      "group",
+      "files",
+      "extension",
+      "type",
+      "count"
+    ]
   },
   {
     "title": "histogram",
     "description": "Show a histogram of file types in nushell",
     "command": "ls | histogram type",
-    "keywords": ["histogram", "file", "types", "distribution", "count", "nushell"]
+    "keywords": [
+      "histogram",
+      "file",
+      "types",
+      "distribution",
+      "count",
+      "nushell"
+    ]
   },
   {
     "title": "du",
     "description": "Show disk usage of a directory in nushell",
     "command": "du {{path}}",
-    "keywords": ["show", "disk", "usage", "directory", "size", "nushell"]
+    "keywords": [
+      "show",
+      "disk",
+      "usage",
+      "directory",
+      "size",
+      "nushell"
+    ]
   },
   {
     "title": "du",
     "description": "Show disk usage by immediate subdirectory in nushell",
     "command": "du --max-depth 1 {{path}}",
-    "keywords": ["show", "disk", "usage", "subdirectory", "depth", "nushell"]
+    "keywords": [
+      "show",
+      "disk",
+      "usage",
+      "subdirectory",
+      "depth",
+      "nushell"
+    ]
   },
   {
     "title": "mktemp",
     "description": "Create a temporary directory in nushell",
     "command": "mktemp --directory",
-    "keywords": ["create", "temporary", "directory", "temp", "mktemp", "nushell"]
+    "keywords": [
+      "create",
+      "temporary",
+      "directory",
+      "temp",
+      "mktemp",
+      "nushell"
+    ]
   },
   {
     "title": "mktemp",
     "description": "Create a temporary file with an extension in nushell",
     "command": "mktemp --suffix '.{{ext}}'",
-    "keywords": ["create", "temporary", "file", "extension", "temp", "mktemp", "nushell"]
+    "keywords": [
+      "create",
+      "temporary",
+      "file",
+      "extension",
+      "temp",
+      "mktemp",
+      "nushell"
+    ]
   },
   {
     "title": "save",
     "description": "Write text to a file in nushell",
     "command": "'{{text}}' | save {{path}}",
-    "keywords": ["write", "save", "text", "file", "nushell"]
+    "keywords": [
+      "write",
+      "save",
+      "text",
+      "file",
+      "nushell"
+    ]
   },
   {
     "title": "save",
     "description": "Append text to a file in nushell",
     "command": "'{{text}}' | save --append {{path}}",
-    "keywords": ["append", "write", "save", "text", "file", "nushell"]
+    "keywords": [
+      "append",
+      "write",
+      "save",
+      "text",
+      "file",
+      "nushell"
+    ]
   },
   {
     "title": "save",
     "description": "Overwrite a file with pipeline output in nushell",
     "command": "{{data}} | save --force {{path}}",
-    "keywords": ["overwrite", "write", "save", "file", "pipeline", "nushell"]
+    "keywords": [
+      "overwrite",
+      "write",
+      "save",
+      "file",
+      "pipeline",
+      "nushell"
+    ]
   },
   {
     "title": "watch",
     "description": "Run a command when a file changes in nushell",
     "command": "watch {{path}} {|op, path, new_path| print $op $path }",
-    "keywords": ["watch", "file", "changes", "run", "command", "nushell"]
+    "keywords": [
+      "watch",
+      "file",
+      "changes",
+      "run",
+      "command",
+      "nushell"
+    ]
   },
   {
     "title": "config nu",
     "description": "Open the nushell configuration file",
     "command": "config nu",
-    "keywords": ["open", "edit", "nushell", "config", "configuration", "config.nu"]
+    "keywords": [
+      "open",
+      "edit",
+      "nushell",
+      "config",
+      "configuration",
+      "config.nu"
+    ]
   },
   {
     "title": "config env",
     "description": "Open the nushell environment configuration file",
     "command": "config env",
-    "keywords": ["open", "edit", "nushell", "environment", "config", "env.nu"]
+    "keywords": [
+      "open",
+      "edit",
+      "nushell",
+      "environment",
+      "config",
+      "env.nu"
+    ]
   },
   {
     "title": "config reset",
     "description": "Reset nushell configuration to defaults",
     "command": "config reset",
-    "keywords": ["reset", "restore", "default", "nushell", "config", "configuration"]
+    "keywords": [
+      "reset",
+      "restore",
+      "default",
+      "nushell",
+      "config",
+      "configuration"
+    ]
   },
   {
     "title": "source",
     "description": "Reload the nushell configuration",
     "command": "source ~/.config/nushell/config.nu",
-    "keywords": ["reload", "source", "nushell", "config", "configuration", "profile"]
+    "keywords": [
+      "reload",
+      "source",
+      "nushell",
+      "config",
+      "configuration",
+      "profile"
+    ]
   },
   {
     "title": "let",
     "description": "Create an immutable variable in nushell",
     "command": "let {{name}} = {{value}}",
-    "keywords": ["create", "set", "immutable", "variable", "let", "nushell"]
+    "keywords": [
+      "create",
+      "set",
+      "immutable",
+      "variable",
+      "let",
+      "nushell"
+    ]
   },
   {
     "title": "mut",
     "description": "Create a mutable variable in nushell",
     "command": "mut {{name}} = {{value}}; ${{name}} = {{new}}",
-    "keywords": ["create", "set", "mutable", "variable", "change", "nushell"]
+    "keywords": [
+      "create",
+      "set",
+      "mutable",
+      "variable",
+      "change",
+      "nushell"
+    ]
   },
   {
     "title": "const",
     "description": "Create a parse-time constant in nushell",
     "command": "const {{name}} = {{value}}",
-    "keywords": ["create", "constant", "parse", "time", "const", "nushell"]
+    "keywords": [
+      "create",
+      "constant",
+      "parse",
+      "time",
+      "const",
+      "nushell"
+    ]
   },
   {
     "title": "env",
     "description": "Set an environment variable in nushell",
     "command": "$env.{{name}} = '{{value}}'",
-    "keywords": ["set", "environment", "variable", "env", "export", "nushell"]
+    "keywords": [
+      "set",
+      "environment",
+      "variable",
+      "env",
+      "export",
+      "nushell"
+    ]
   },
   {
     "title": "with-env",
     "description": "Run a command with a temporary environment variable in nushell",
     "command": "with-env { {{name}}: '{{value}}' } { {{command}} }",
-    "keywords": ["run", "temporary", "environment", "variable", "with-env", "nushell"]
+    "keywords": [
+      "run",
+      "temporary",
+      "environment",
+      "variable",
+      "with-env",
+      "nushell"
+    ]
   },
   {
     "title": "load-env",
     "description": "Load environment variables from a record in nushell",
     "command": "load-env { {{name}}: '{{value}}' }",
-    "keywords": ["load", "environment", "variables", "record", "env", "nushell"]
+    "keywords": [
+      "load",
+      "environment",
+      "variables",
+      "record",
+      "env",
+      "nushell"
+    ]
   },
   {
     "title": "hide-env",
     "description": "Hide an environment variable in nushell",
     "command": "hide-env {{name}}",
-    "keywords": ["hide", "remove", "environment", "variable", "env", "nushell"]
+    "keywords": [
+      "hide",
+      "remove",
+      "environment",
+      "variable",
+      "env",
+      "nushell"
+    ]
   },
   {
     "title": "env",
     "description": "List environment variable names in nushell",
     "command": "$env | columns",
-    "keywords": ["list", "environment", "variable", "names", "env", "nushell"]
+    "keywords": [
+      "list",
+      "environment",
+      "variable",
+      "names",
+      "env",
+      "nushell"
+    ]
   },
   {
     "title": "env",
     "description": "Read an environment variable with a fallback in nushell",
     "command": "$env | get --ignore-errors {{name}} | default '{{value}}'",
-    "keywords": ["read", "get", "environment", "variable", "fallback", "default", "nushell"]
+    "keywords": [
+      "read",
+      "get",
+      "environment",
+      "variable",
+      "fallback",
+      "default",
+      "nushell"
+    ]
   },
   {
     "title": "env",
     "description": "Prepend a directory to PATH in nushell",
     "command": "$env.PATH = ($env.PATH | prepend '{{path}}')",
-    "keywords": ["add", "prepend", "directory", "path", "environment", "nushell"]
+    "keywords": [
+      "add",
+      "prepend",
+      "directory",
+      "path",
+      "environment",
+      "nushell"
+    ]
   },
   {
     "title": "env",
     "description": "Remove duplicate PATH entries in nushell",
     "command": "$env.PATH = ($env.PATH | uniq)",
-    "keywords": ["remove", "duplicate", "path", "entries", "unique", "nushell"]
+    "keywords": [
+      "remove",
+      "duplicate",
+      "path",
+      "entries",
+      "unique",
+      "nushell"
+    ]
   },
   {
     "title": "alias",
     "description": "Create a command alias in nushell",
     "command": "alias {{name}} = {{command}}",
-    "keywords": ["create", "alias", "shortcut", "command", "nushell"]
+    "keywords": [
+      "create",
+      "alias",
+      "shortcut",
+      "command",
+      "nushell"
+    ]
   },
   {
     "title": "def",
     "description": "Define a custom command in nushell",
     "command": "def {{name}} [{{param}}: string] { {{body}} }",
-    "keywords": ["define", "create", "custom", "command", "function", "def", "nushell"]
+    "keywords": [
+      "define",
+      "create",
+      "custom",
+      "command",
+      "function",
+      "def",
+      "nushell"
+    ]
   },
   {
     "title": "def",
     "description": "Define a custom command with rest arguments in nushell",
     "command": "def {{name}} [...{{args}}: string] { {{body}} }",
-    "keywords": ["define", "custom", "command", "rest", "variadic", "arguments", "nushell"]
+    "keywords": [
+      "define",
+      "custom",
+      "command",
+      "rest",
+      "variadic",
+      "arguments",
+      "nushell"
+    ]
   },
   {
     "title": "def",
     "description": "Define a command that changes the current directory in nushell",
     "command": "def --env {{name}} [] { cd {{path}} }",
-    "keywords": ["define", "command", "change", "directory", "cd", "environment", "nushell"]
+    "keywords": [
+      "define",
+      "command",
+      "change",
+      "directory",
+      "cd",
+      "environment",
+      "nushell"
+    ]
   },
   {
     "title": "source",
     "description": "Load command definitions from a nushell script",
     "command": "source {{path}}",
-    "keywords": ["load", "source", "definitions", "script", "commands", "nushell"]
+    "keywords": [
+      "load",
+      "source",
+      "definitions",
+      "script",
+      "commands",
+      "nushell"
+    ]
   },
   {
     "title": "source-env",
     "description": "Load environment variables from a nushell script",
     "command": "source-env {{path}}",
-    "keywords": ["load", "source", "environment", "variables", "script", "nushell"]
+    "keywords": [
+      "load",
+      "source",
+      "environment",
+      "variables",
+      "script",
+      "nushell"
+    ]
   },
   {
     "title": "module",
     "description": "Create a nushell module in nushell",
     "command": "module {{name}} { export def {{command}} [] { {{body}} } }",
-    "keywords": ["create", "module", "export", "command", "nushell"]
+    "keywords": [
+      "create",
+      "module",
+      "export",
+      "command",
+      "nushell"
+    ]
   },
   {
     "title": "use",
     "description": "Import all definitions from a nushell module",
     "command": "use {{module}} *",
-    "keywords": ["import", "use", "module", "definitions", "nushell"]
+    "keywords": [
+      "import",
+      "use",
+      "module",
+      "definitions",
+      "nushell"
+    ]
   },
   {
     "title": "overlay use",
     "description": "Activate a nushell module as an overlay",
     "command": "overlay use {{module}}",
-    "keywords": ["activate", "overlay", "module", "use", "nushell"]
+    "keywords": [
+      "activate",
+      "overlay",
+      "module",
+      "use",
+      "nushell"
+    ]
   },
   {
     "title": "overlay hide",
     "description": "Remove an active nushell overlay",
     "command": "overlay hide {{module}}",
-    "keywords": ["remove", "hide", "overlay", "module", "nushell"]
+    "keywords": [
+      "remove",
+      "hide",
+      "overlay",
+      "module",
+      "nushell"
+    ]
   },
   {
     "title": "scope modules",
     "description": "List loaded nushell modules",
     "command": "scope modules",
-    "keywords": ["list", "loaded", "modules", "scope", "nushell"]
+    "keywords": [
+      "list",
+      "loaded",
+      "modules",
+      "scope",
+      "nushell"
+    ]
   },
   {
     "title": "scope commands",
     "description": "List commands in the current nushell scope",
     "command": "scope commands",
-    "keywords": ["list", "commands", "scope", "nushell"]
+    "keywords": [
+      "list",
+      "commands",
+      "scope",
+      "nushell"
+    ]
   },
   {
     "title": "scope aliases",
     "description": "List aliases in the current nushell scope",
     "command": "scope aliases",
-    "keywords": ["list", "aliases", "scope", "nushell"]
+    "keywords": [
+      "list",
+      "aliases",
+      "scope",
+      "nushell"
+    ]
   },
   {
     "title": "scope variables",
     "description": "List variables in the current nushell scope",
     "command": "scope variables",
-    "keywords": ["list", "variables", "scope", "nushell"]
+    "keywords": [
+      "list",
+      "variables",
+      "scope",
+      "nushell"
+    ]
   },
   {
     "title": "which",
     "description": "Find the path of a command in nushell",
     "command": "which {{command}}",
-    "keywords": ["find", "path", "location", "command", "which", "nushell"]
+    "keywords": [
+      "find",
+      "path",
+      "location",
+      "command",
+      "which",
+      "nushell"
+    ]
   },
   {
     "title": "input",
     "description": "Prompt for input in nushell",
     "command": "input '{{prompt}} '",
-    "keywords": ["prompt", "input", "ask", "read", "variable", "nushell"]
+    "keywords": [
+      "prompt",
+      "input",
+      "ask",
+      "read",
+      "variable",
+      "nushell"
+    ]
   },
   {
     "title": "input list",
     "description": "Choose one item from a list in nushell",
     "command": "[{{items}}] | input list '{{prompt}}'",
-    "keywords": ["choose", "select", "item", "list", "menu", "input", "nushell"]
+    "keywords": [
+      "choose",
+      "select",
+      "item",
+      "list",
+      "menu",
+      "input",
+      "nushell"
+    ]
   },
   {
     "title": "input list",
     "description": "Choose several items from a list in nushell",
     "command": "[{{items}}] | input list --multi '{{prompt}}'",
-    "keywords": ["choose", "select", "multiple", "items", "list", "menu", "nushell"]
+    "keywords": [
+      "choose",
+      "select",
+      "multiple",
+      "items",
+      "list",
+      "menu",
+      "nushell"
+    ]
   },
   {
     "title": "input listen",
     "description": "Listen for a keypress in nushell",
     "command": "input listen --types [key]",
-    "keywords": ["listen", "keypress", "key", "input", "event", "nushell"]
+    "keywords": [
+      "listen",
+      "keypress",
+      "key",
+      "input",
+      "event",
+      "nushell"
+    ]
   },
   {
     "title": "commandline",
     "description": "Show the current nushell command line",
     "command": "let line = (commandline); print $line",
-    "keywords": ["show", "current", "command", "line", "buffer", "repl", "nushell"]
+    "keywords": [
+      "show",
+      "current",
+      "command",
+      "line",
+      "buffer",
+      "repl",
+      "nushell"
+    ]
   },
   {
     "title": "commandline edit",
     "description": "Replace the current nushell command line",
     "command": "commandline edit --replace '{{text}}'",
-    "keywords": ["replace", "current", "command", "line", "buffer", "nushell"]
+    "keywords": [
+      "replace",
+      "current",
+      "command",
+      "line",
+      "buffer",
+      "nushell"
+    ]
   },
   {
     "title": "commandline edit",
     "description": "Insert text at the nushell cursor",
     "command": "commandline edit --insert '{{text}}'",
-    "keywords": ["insert", "text", "cursor", "command", "line", "nushell"]
+    "keywords": [
+      "insert",
+      "text",
+      "cursor",
+      "command",
+      "line",
+      "nushell"
+    ]
   },
   {
     "title": "history",
     "description": "Search nushell command history",
     "command": "history | where command =~ '{{pattern}}' | get command",
-    "keywords": ["search", "history", "commands", "nushell", "shell"]
+    "keywords": [
+      "search",
+      "history",
+      "commands",
+      "nushell",
+      "shell"
+    ]
   },
   {
     "title": "history",
     "description": "Show the last nushell commands",
     "command": "history | last {{count}}",
-    "keywords": ["show", "last", "commands", "history", "nushell"]
+    "keywords": [
+      "show",
+      "last",
+      "commands",
+      "history",
+      "nushell"
+    ]
   },
   {
     "title": "history",
     "description": "Clear nushell command history",
     "command": "history --clear",
-    "keywords": ["clear", "delete", "history", "commands", "nushell"]
+    "keywords": [
+      "clear",
+      "delete",
+      "history",
+      "commands",
+      "nushell"
+    ]
   },
   {
     "title": "keybindings list",
     "description": "List available nushell keybinding options",
     "command": "keybindings list",
-    "keywords": ["list", "keybinding", "options", "keys", "nushell"]
+    "keywords": [
+      "list",
+      "keybinding",
+      "options",
+      "keys",
+      "nushell"
+    ]
   },
   {
     "title": "keybindings default",
     "description": "Show the default nushell keybindings",
     "command": "keybindings default",
-    "keywords": ["show", "default", "keybindings", "keys", "nushell"]
+    "keywords": [
+      "show",
+      "default",
+      "keybindings",
+      "keys",
+      "nushell"
+    ]
   },
   {
     "title": "term size",
     "description": "Show the terminal width and height in nushell",
     "command": "term size",
-    "keywords": ["show", "terminal", "width", "height", "size", "nushell"]
+    "keywords": [
+      "show",
+      "terminal",
+      "width",
+      "height",
+      "size",
+      "nushell"
+    ]
   },
   {
     "title": "do",
     "description": "Capture the output and exit code of a command in nushell",
     "command": "do { ^{{command}} } | complete",
-    "keywords": ["capture", "output", "exit", "code", "status", "command", "nushell"]
+    "keywords": [
+      "capture",
+      "output",
+      "exit",
+      "code",
+      "status",
+      "command",
+      "nushell"
+    ]
   },
   {
     "title": "run-external",
     "description": "Run an external command while bypassing nushell aliases",
     "command": "^{{command}}",
-    "keywords": ["run", "external", "command", "bypass", "alias", "nushell"]
+    "keywords": [
+      "run",
+      "external",
+      "command",
+      "bypass",
+      "alias",
+      "nushell"
+    ]
   },
   {
     "title": "exec",
     "description": "Replace nushell with another process",
     "command": "exec {{command}}",
-    "keywords": ["replace", "process", "exec", "command", "nushell"]
+    "keywords": [
+      "replace",
+      "process",
+      "exec",
+      "command",
+      "nushell"
+    ]
   },
   {
     "title": "if",
     "description": "Run a command conditionally in nushell",
     "command": "if {{condition}} { {{then}} } else { {{else}} }",
-    "keywords": ["run", "conditionally", "if", "else", "branch", "nushell"]
+    "keywords": [
+      "run",
+      "conditionally",
+      "if",
+      "else",
+      "branch",
+      "nushell"
+    ]
   },
   {
     "title": "match",
     "description": "Match a value against patterns in nushell",
     "command": "match {{value}} { '{{pattern}}' => {{result}}, _ => {{default}} }",
-    "keywords": ["match", "pattern", "switch", "branch", "condition", "nushell"]
+    "keywords": [
+      "match",
+      "pattern",
+      "switch",
+      "branch",
+      "condition",
+      "nushell"
+    ]
   },
   {
     "title": "try",
     "description": "Catch an error and print its message in nushell",
     "command": "try { {{command}} } catch {|err| print $err.msg }",
-    "keywords": ["catch", "error", "try", "exception", "handle", "nushell"]
+    "keywords": [
+      "catch",
+      "error",
+      "try",
+      "exception",
+      "handle",
+      "nushell"
+    ]
   },
   {
     "title": "error make",
     "description": "Create a custom error in nushell",
     "command": "error make {msg: '{{message}}'}",
-    "keywords": ["create", "custom", "error", "message", "throw", "nushell"]
+    "keywords": [
+      "create",
+      "custom",
+      "error",
+      "message",
+      "throw",
+      "nushell"
+    ]
   },
   {
     "title": "for",
     "description": "Loop over a list in nushell",
     "command": "for {{item}} in [{{items}}] { print ${{item}} }",
-    "keywords": ["loop", "iterate", "list", "for", "each", "nushell"]
+    "keywords": [
+      "loop",
+      "iterate",
+      "list",
+      "for",
+      "each",
+      "nushell"
+    ]
   },
   {
     "title": "while",
     "description": "Loop while a condition is true in nushell",
     "command": "while {{condition}} { {{body}} }",
-    "keywords": ["loop", "while", "condition", "repeat", "nushell"]
+    "keywords": [
+      "loop",
+      "while",
+      "condition",
+      "repeat",
+      "nushell"
+    ]
   },
   {
     "title": "collect",
     "description": "Read and write the same file in nushell",
     "command": "open {{path}} | collect | save --force {{path}}",
-    "keywords": ["read", "write", "same", "file", "collect", "in-place", "nushell"]
+    "keywords": [
+      "read",
+      "write",
+      "same",
+      "file",
+      "collect",
+      "in-place",
+      "nushell"
+    ]
   },
   {
     "title": "generate",
     "description": "Generate a sequence with a closure in nushell",
     "command": "generate {|i| if $i <= {{count}} { {out: $i, next: ($i + 1)} } } 0",
-    "keywords": ["generate", "sequence", "closure", "stream", "numbers", "nushell"]
+    "keywords": [
+      "generate",
+      "sequence",
+      "closure",
+      "stream",
+      "numbers",
+      "nushell"
+    ]
   },
   {
     "title": "items",
     "description": "Iterate over record key-value pairs in nushell",
     "command": "{ {{key}}: '{{value}}' } | items {|key, value| print $key $value }",
-    "keywords": ["iterate", "record", "key", "value", "pairs", "items", "nushell"]
+    "keywords": [
+      "iterate",
+      "record",
+      "key",
+      "value",
+      "pairs",
+      "items",
+      "nushell"
+    ]
   },
   {
     "title": "format pattern",
     "description": "Format table rows into strings in nushell",
     "command": "open {{path}} | format pattern '{{pattern}}'",
-    "keywords": ["format", "table", "rows", "strings", "pattern", "template", "nushell"]
+    "keywords": [
+      "format",
+      "table",
+      "rows",
+      "strings",
+      "pattern",
+      "template",
+      "nushell"
+    ]
   },
   {
     "title": "fill",
     "description": "Pad a string to a fixed width in nushell",
     "command": "'{{text}}' | fill --width {{width}} --alignment right",
-    "keywords": ["pad", "string", "width", "align", "fill", "nushell"]
+    "keywords": [
+      "pad",
+      "string",
+      "width",
+      "align",
+      "fill",
+      "nushell"
+    ]
   },
   {
     "title": "is-admin",
     "description": "Check whether nushell is running as root",
     "command": "is-admin",
-    "keywords": ["check", "root", "admin", "administrator", "privileges", "nushell"]
+    "keywords": [
+      "check",
+      "root",
+      "admin",
+      "administrator",
+      "privileges",
+      "nushell"
+    ]
   },
   {
     "title": "is-terminal",
     "description": "Check whether nushell output is a terminal",
     "command": "is-terminal --stdout",
-    "keywords": ["check", "terminal", "tty", "stdout", "nushell"]
+    "keywords": [
+      "check",
+      "terminal",
+      "tty",
+      "stdout",
+      "nushell"
+    ]
   },
   {
     "title": "sys",
     "description": "Show nushell system information",
     "command": "sys",
-    "keywords": ["show", "system", "information", "hardware", "nushell"]
+    "keywords": [
+      "show",
+      "system",
+      "information",
+      "hardware",
+      "nushell"
+    ]
   },
   {
     "title": "sys cpu",
     "description": "Show CPU information in nushell",
     "command": "sys cpu",
-    "keywords": ["show", "cpu", "processor", "information", "nushell"]
+    "keywords": [
+      "show",
+      "cpu",
+      "processor",
+      "information",
+      "nushell"
+    ]
   },
   {
     "title": "sys mem",
     "description": "Show memory information in nushell",
     "command": "sys mem",
-    "keywords": ["show", "memory", "ram", "information", "nushell"]
+    "keywords": [
+      "show",
+      "memory",
+      "ram",
+      "information",
+      "nushell"
+    ]
   },
   {
     "title": "sys disks",
     "description": "Show disk information in nushell",
     "command": "sys disks",
-    "keywords": ["show", "disk", "storage", "information", "nushell"]
+    "keywords": [
+      "show",
+      "disk",
+      "storage",
+      "information",
+      "nushell"
+    ]
   },
   {
     "title": "sys net",
     "description": "Show network interface information in nushell",
     "command": "sys net",
-    "keywords": ["show", "network", "interface", "information", "nushell"]
+    "keywords": [
+      "show",
+      "network",
+      "interface",
+      "information",
+      "nushell"
+    ]
   },
   {
     "title": "sys users",
     "description": "Show logged-in users in nushell",
     "command": "sys users",
-    "keywords": ["show", "users", "logged", "in", "nushell"]
+    "keywords": [
+      "show",
+      "users",
+      "logged",
+      "in",
+      "nushell"
+    ]
   },
   {
     "title": "sys temp",
     "description": "Show system temperatures in nushell",
     "command": "sys temp",
-    "keywords": ["show", "temperature", "sensors", "thermal", "nushell"]
+    "keywords": [
+      "show",
+      "temperature",
+      "sensors",
+      "thermal",
+      "nushell"
+    ]
   },
   {
     "title": "ps",
     "description": "Show the processes using the most CPU in nushell",
     "command": "ps | sort-by cpu --reverse | first {{count}}",
-    "keywords": ["show", "processes", "top", "cpu", "usage", "nushell"]
+    "keywords": [
+      "show",
+      "processes",
+      "top",
+      "cpu",
+      "usage",
+      "nushell"
+    ]
   },
   {
     "title": "ps",
     "description": "Show the processes using the most memory in nushell",
     "command": "ps | sort-by mem --reverse | first {{count}}",
-    "keywords": ["show", "processes", "top", "memory", "usage", "nushell"]
+    "keywords": [
+      "show",
+      "processes",
+      "top",
+      "memory",
+      "usage",
+      "nushell"
+    ]
   },
   {
     "title": "ps",
     "description": "Find a process by name in nushell",
     "command": "ps | where name =~ '{{pattern}}'",
-    "keywords": ["find", "process", "name", "search", "nushell"]
+    "keywords": [
+      "find",
+      "process",
+      "name",
+      "search",
+      "nushell"
+    ]
   },
   {
     "title": "port",
     "description": "Find a free TCP port in nushell",
     "command": "port {{start}} {{end}}",
-    "keywords": ["find", "free", "port", "tcp", "network", "nushell"]
+    "keywords": [
+      "find",
+      "free",
+      "port",
+      "tcp",
+      "network",
+      "nushell"
+    ]
   },
   {
     "title": "whoami",
     "description": "Show the current username in nushell",
     "command": "whoami",
-    "keywords": ["show", "current", "username", "user", "nushell"]
+    "keywords": [
+      "show",
+      "current",
+      "username",
+      "user",
+      "nushell"
+    ]
   },
   {
     "title": "uname",
     "description": "Show operating system information in nushell",
     "command": "uname",
-    "keywords": ["show", "operating", "system", "kernel", "information", "nushell"]
+    "keywords": [
+      "show",
+      "operating",
+      "system",
+      "kernel",
+      "information",
+      "nushell"
+    ]
   },
   {
     "title": "date now",
     "description": "Show the current date and time in nushell",
     "command": "date now",
-    "keywords": ["show", "current", "date", "time", "now", "nushell"]
+    "keywords": [
+      "show",
+      "current",
+      "date",
+      "time",
+      "now",
+      "nushell"
+    ]
   },
   {
     "title": "format date",
     "description": "Format the current date in nushell",
     "command": "date now | format date '{{format}}'",
-    "keywords": ["format", "current", "date", "time", "strftime", "nushell"]
+    "keywords": [
+      "format",
+      "current",
+      "date",
+      "time",
+      "strftime",
+      "nushell"
+    ]
   },
   {
     "title": "into datetime",
     "description": "Parse a date string in nushell",
     "command": "'{{date}}' | into datetime",
-    "keywords": ["parse", "convert", "date", "string", "datetime", "nushell"]
+    "keywords": [
+      "parse",
+      "convert",
+      "date",
+      "string",
+      "datetime",
+      "nushell"
+    ]
   },
   {
     "title": "date humanize",
     "description": "Show how long ago a date was in nushell",
     "command": "'{{date}}' | into datetime | date humanize",
-    "keywords": ["show", "how", "long", "ago", "date", "relative", "nushell"]
+    "keywords": [
+      "show",
+      "how",
+      "long",
+      "ago",
+      "date",
+      "relative",
+      "nushell"
+    ]
   },
   {
     "title": "date to-timezone",
     "description": "Convert the current time to another timezone in nushell",
     "command": "date now | date to-timezone '{{timezone}}'",
-    "keywords": ["convert", "time", "timezone", "date", "nushell"]
+    "keywords": [
+      "convert",
+      "time",
+      "timezone",
+      "date",
+      "nushell"
+    ]
   },
   {
     "title": "date to-record",
     "description": "Convert a date into a record in nushell",
     "command": "date now | date to-record",
-    "keywords": ["convert", "date", "record", "fields", "nushell"]
+    "keywords": [
+      "convert",
+      "date",
+      "record",
+      "fields",
+      "nushell"
+    ]
   },
   {
     "title": "seq date",
     "description": "List the next days in nushell",
     "command": "seq date --days {{count}}",
-    "keywords": ["list", "next", "days", "dates", "sequence", "nushell"]
+    "keywords": [
+      "list",
+      "next",
+      "days",
+      "dates",
+      "sequence",
+      "nushell"
+    ]
   },
   {
     "title": "math sum",
     "description": "Sum a list of numbers in nushell",
     "command": "[{{numbers}}] | math sum",
-    "keywords": ["sum", "add", "numbers", "list", "total", "nushell"]
+    "keywords": [
+      "sum",
+      "add",
+      "numbers",
+      "list",
+      "total",
+      "nushell"
+    ]
   },
   {
     "title": "math avg",
     "description": "Average a list of numbers in nushell",
     "command": "[{{numbers}}] | math avg",
-    "keywords": ["average", "mean", "numbers", "list", "nushell"]
+    "keywords": [
+      "average",
+      "mean",
+      "numbers",
+      "list",
+      "nushell"
+    ]
   },
   {
     "title": "math median",
     "description": "Find the median of a list of numbers in nushell",
     "command": "[{{numbers}}] | math median",
-    "keywords": ["median", "middle", "numbers", "list", "statistics", "nushell"]
+    "keywords": [
+      "median",
+      "middle",
+      "numbers",
+      "list",
+      "statistics",
+      "nushell"
+    ]
   },
   {
     "title": "math min",
     "description": "Find the smallest number in a list in nushell",
     "command": "[{{numbers}}] | math min",
-    "keywords": ["find", "smallest", "minimum", "min", "numbers", "list", "nushell"]
+    "keywords": [
+      "find",
+      "smallest",
+      "minimum",
+      "min",
+      "numbers",
+      "list",
+      "nushell"
+    ]
   },
   {
     "title": "math max",
     "description": "Find the largest number in a list in nushell",
     "command": "[{{numbers}}] | math max",
-    "keywords": ["find", "largest", "maximum", "max", "numbers", "list", "nushell"]
+    "keywords": [
+      "find",
+      "largest",
+      "maximum",
+      "max",
+      "numbers",
+      "list",
+      "nushell"
+    ]
   },
   {
     "title": "math round",
     "description": "Round a number to a precision in nushell",
     "command": "{{number}} | math round --precision {{precision}}",
-    "keywords": ["round", "number", "precision", "decimal", "math", "nushell"]
+    "keywords": [
+      "round",
+      "number",
+      "precision",
+      "decimal",
+      "math",
+      "nushell"
+    ]
   },
   {
     "title": "math sqrt",
     "description": "Calculate a square root in nushell",
     "command": "{{number}} | math sqrt",
-    "keywords": ["calculate", "square", "root", "sqrt", "math", "nushell"]
+    "keywords": [
+      "calculate",
+      "square",
+      "root",
+      "sqrt",
+      "math",
+      "nushell"
+    ]
   },
   {
     "title": "math stddev",
     "description": "Calculate standard deviation in nushell",
     "command": "[{{numbers}}] | math stddev",
-    "keywords": ["calculate", "standard", "deviation", "statistics", "numbers", "nushell"]
+    "keywords": [
+      "calculate",
+      "standard",
+      "deviation",
+      "statistics",
+      "numbers",
+      "nushell"
+    ]
   },
   {
     "title": "math variance",
     "description": "Calculate variance in nushell",
     "command": "[{{numbers}}] | math variance",
-    "keywords": ["calculate", "variance", "statistics", "numbers", "nushell"]
+    "keywords": [
+      "calculate",
+      "variance",
+      "statistics",
+      "numbers",
+      "nushell"
+    ]
   },
   {
     "title": "random int",
     "description": "Generate a random integer in nushell",
     "command": "random int {{min}}..{{max}}",
-    "keywords": ["generate", "random", "integer", "number", "range", "nushell"]
+    "keywords": [
+      "generate",
+      "random",
+      "integer",
+      "number",
+      "range",
+      "nushell"
+    ]
   },
   {
     "title": "random chars",
     "description": "Generate a random alphanumeric string in nushell",
     "command": "random chars --length {{length}}",
-    "keywords": ["generate", "random", "alphanumeric", "string", "password", "nushell"]
+    "keywords": [
+      "generate",
+      "random",
+      "alphanumeric",
+      "string",
+      "password",
+      "nushell"
+    ]
   },
   {
     "title": "random uuid",
     "description": "Generate a random UUID in nushell",
     "command": "random uuid",
-    "keywords": ["generate", "random", "uuid", "identifier", "nushell"]
+    "keywords": [
+      "generate",
+      "random",
+      "uuid",
+      "identifier",
+      "nushell"
+    ]
   },
   {
     "title": "shuffle",
     "description": "Shuffle a list in nushell",
     "command": "[{{items}}] | shuffle",
-    "keywords": ["shuffle", "randomize", "order", "list", "nushell"]
+    "keywords": [
+      "shuffle",
+      "randomize",
+      "order",
+      "list",
+      "nushell"
+    ]
   },
   {
     "title": "into int",
     "description": "Convert a hexadecimal string to an integer in nushell",
     "command": "'{{hex}}' | into int --radix 16",
-    "keywords": ["convert", "hexadecimal", "hex", "integer", "number", "radix", "nushell"]
+    "keywords": [
+      "convert",
+      "hexadecimal",
+      "hex",
+      "integer",
+      "number",
+      "radix",
+      "nushell"
+    ]
   },
   {
     "title": "format filesize",
     "description": "Format a byte count as megabytes in nushell",
     "command": "{{bytes}} | into filesize | format filesize MB",
-    "keywords": ["format", "bytes", "megabytes", "filesize", "human", "readable", "nushell"]
+    "keywords": [
+      "format",
+      "bytes",
+      "megabytes",
+      "filesize",
+      "human",
+      "readable",
+      "nushell"
+    ]
   },
   {
     "title": "into duration",
     "description": "Convert seconds to a duration in nushell",
     "command": "{{seconds}} | into duration --unit sec",
-    "keywords": ["convert", "seconds", "duration", "time", "nushell"]
+    "keywords": [
+      "convert",
+      "seconds",
+      "duration",
+      "time",
+      "nushell"
+    ]
   },
   {
     "title": "encode base64",
     "description": "Base64 encode a string in nushell",
     "command": "'{{text}}' | encode base64",
-    "keywords": ["base64", "encode", "string", "binary", "nushell"]
+    "keywords": [
+      "base64",
+      "encode",
+      "string",
+      "binary",
+      "nushell"
+    ]
   },
   {
     "title": "decode base64",
     "description": "Base64 decode a string in nushell",
     "command": "'{{base64}}' | decode base64",
-    "keywords": ["base64", "decode", "string", "binary", "nushell"]
+    "keywords": [
+      "base64",
+      "decode",
+      "string",
+      "binary",
+      "nushell"
+    ]
   },
   {
     "title": "encode hex",
     "description": "Hex encode a string in nushell",
     "command": "'{{text}}' | encode hex",
-    "keywords": ["hex", "encode", "string", "binary", "nushell"]
+    "keywords": [
+      "hex",
+      "encode",
+      "string",
+      "binary",
+      "nushell"
+    ]
   },
   {
     "title": "decode hex",
     "description": "Hex decode a string in nushell",
     "command": "'{{hex}}' | decode hex",
-    "keywords": ["hex", "decode", "string", "binary", "nushell"]
+    "keywords": [
+      "hex",
+      "decode",
+      "string",
+      "binary",
+      "nushell"
+    ]
   },
   {
     "title": "hash sha256",
     "description": "Hash a string with SHA-256 in nushell",
     "command": "'{{text}}' | hash sha256",
-    "keywords": ["hash", "sha256", "string", "checksum", "digest", "nushell"]
+    "keywords": [
+      "hash",
+      "sha256",
+      "string",
+      "checksum",
+      "digest",
+      "nushell"
+    ]
   },
   {
     "title": "hash sha256",
     "description": "Hash a file with SHA-256 in nushell",
     "command": "open --raw {{path}} | hash sha256",
-    "keywords": ["hash", "sha256", "file", "checksum", "digest", "nushell"]
+    "keywords": [
+      "hash",
+      "sha256",
+      "file",
+      "checksum",
+      "digest",
+      "nushell"
+    ]
   },
   {
     "title": "url encode",
     "description": "URL encode a string in nushell",
     "command": "'{{text}}' | url encode",
-    "keywords": ["url", "encode", "percent", "string", "escape", "nushell"]
+    "keywords": [
+      "url",
+      "encode",
+      "percent",
+      "string",
+      "escape",
+      "nushell"
+    ]
   },
   {
     "title": "url decode",
     "description": "URL decode a string in nushell",
     "command": "'{{text}}' | url decode",
-    "keywords": ["url", "decode", "percent", "string", "unescape", "nushell"]
+    "keywords": [
+      "url",
+      "decode",
+      "percent",
+      "string",
+      "unescape",
+      "nushell"
+    ]
   },
   {
     "title": "url parse",
     "description": "Parse a URL into its components in nushell",
     "command": "'{{url}}' | url parse",
-    "keywords": ["parse", "url", "components", "host", "path", "query", "nushell"]
+    "keywords": [
+      "parse",
+      "url",
+      "components",
+      "host",
+      "path",
+      "query",
+      "nushell"
+    ]
   },
   {
     "title": "url build-query",
     "description": "Build a URL query string from a record in nushell",
     "command": "{ {{key}}: '{{value}}' } | url build-query",
-    "keywords": ["build", "url", "query", "string", "record", "parameters", "nushell"]
+    "keywords": [
+      "build",
+      "url",
+      "query",
+      "string",
+      "record",
+      "parameters",
+      "nushell"
+    ]
   },
   {
     "title": "http get",
     "description": "Fetch a URL with an HTTP GET request in nushell",
     "command": "http get {{url}}",
-    "keywords": ["fetch", "get", "http", "request", "url", "nushell"]
+    "keywords": [
+      "fetch",
+      "get",
+      "http",
+      "request",
+      "url",
+      "nushell"
+    ]
   },
   {
     "title": "http get",
     "description": "Send custom headers with an HTTP GET request in nushell",
     "command": "http get --headers [{{header}} {{value}}] {{url}}",
-    "keywords": ["send", "custom", "headers", "http", "get", "request", "nushell"]
+    "keywords": [
+      "send",
+      "custom",
+      "headers",
+      "http",
+      "get",
+      "request",
+      "nushell"
+    ]
   },
   {
     "title": "http post",
     "description": "Send JSON with an HTTP POST request in nushell",
     "command": "http post {{url}} { {{key}}: '{{value}}' }",
-    "keywords": ["send", "json", "post", "http", "request", "nushell"]
+    "keywords": [
+      "send",
+      "json",
+      "post",
+      "http",
+      "request",
+      "nushell"
+    ]
   },
   {
     "title": "http get",
     "description": "Download a file with an HTTP GET request in nushell",
     "command": "http get {{url}} | save {{path}}",
-    "keywords": ["download", "file", "http", "get", "save", "nushell"]
+    "keywords": [
+      "download",
+      "file",
+      "http",
+      "get",
+      "save",
+      "nushell"
+    ]
   },
   {
     "title": "http get",
     "description": "Set a timeout for an HTTP request in nushell",
     "command": "http get --max-time {{seconds}} {{url}}",
-    "keywords": ["set", "timeout", "http", "request", "get", "nushell"]
+    "keywords": [
+      "set",
+      "timeout",
+      "http",
+      "request",
+      "get",
+      "nushell"
+    ]
   },
   {
     "title": "http get",
     "description": "Show the full HTTP response in nushell",
     "command": "http get --full {{url}}",
-    "keywords": ["show", "full", "http", "response", "headers", "status", "nushell"]
+    "keywords": [
+      "show",
+      "full",
+      "http",
+      "response",
+      "headers",
+      "status",
+      "nushell"
+    ]
   },
   {
     "title": "http get",
     "description": "Ignore TLS certificate errors in an HTTP request in nushell",
     "command": "http get --insecure {{url}}",
-    "keywords": ["ignore", "tls", "certificate", "errors", "insecure", "http", "nushell"]
+    "keywords": [
+      "ignore",
+      "tls",
+      "certificate",
+      "errors",
+      "insecure",
+      "http",
+      "nushell"
+    ]
   }
 ]

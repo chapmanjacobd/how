@@ -3,462 +3,931 @@
     "title": "var",
     "description": "Create a variable in elvish",
     "command": "var name = 'value'",
-    "keywords": ["create", "define", "variable", "assign", "elvish"]
+    "keywords": [
+      "create",
+      "define",
+      "variable",
+      "assign",
+      "elvish"
+    ]
   },
   {
     "title": "set",
     "description": "Change an existing variable in elvish",
     "command": "set name = 'value'",
-    "keywords": ["change", "update", "set", "variable", "elvish"]
+    "keywords": [
+      "change",
+      "update",
+      "set",
+      "variable",
+      "elvish"
+    ]
   },
   {
     "title": "fn",
     "description": "Define a function in elvish",
     "command": "fn greet {|name| echo Hello $name }",
-    "keywords": ["define", "function", "argument", "elvish"]
+    "keywords": [
+      "define",
+      "function",
+      "argument",
+      "elvish"
+    ]
   },
   {
     "title": "source",
     "description": "Reload the elvish configuration",
     "command": "source ~/.config/elvish/rc.elv",
-    "keywords": ["reload", "source", "config", "rc", "elvish"]
+    "keywords": [
+      "reload",
+      "source",
+      "config",
+      "rc",
+      "elvish"
+    ]
   },
   {
     "title": "use",
     "description": "Import a module in elvish",
     "command": "use str",
-    "keywords": ["import", "module", "use", "elvish"]
+    "keywords": [
+      "import",
+      "module",
+      "use",
+      "elvish"
+    ]
   },
   {
     "title": "echo",
     "description": "Print text in elvish",
     "command": "echo Hello world",
-    "keywords": ["print", "text", "output", "echo", "elvish"]
+    "keywords": [
+      "print",
+      "text",
+      "output",
+      "echo",
+      "elvish"
+    ]
   },
   {
     "title": "print",
     "description": "Print text without a trailing newline in elvish",
     "command": "print hello",
-    "keywords": ["print", "text", "newline", "output", "elvish"]
+    "keywords": [
+      "print",
+      "text",
+      "newline",
+      "output",
+      "elvish"
+    ]
   },
   {
     "title": "printf",
     "description": "Format text in elvish",
     "command": "printf '%s\\n' {{value}}",
-    "keywords": ["format", "printf", "print", "template", "elvish"]
+    "keywords": [
+      "format",
+      "printf",
+      "print",
+      "template",
+      "elvish"
+    ]
   },
   {
     "title": "set-env",
     "description": "Set an environment variable in elvish",
     "command": "set-env EDITOR nvim",
-    "keywords": ["set", "environment", "variable", "export", "elvish"]
+    "keywords": [
+      "set",
+      "environment",
+      "variable",
+      "export",
+      "elvish"
+    ]
   },
   {
     "title": "unset-env",
     "description": "Remove an environment variable in elvish",
     "command": "unset-env EDITOR",
-    "keywords": ["remove", "unset", "environment", "variable", "elvish"]
+    "keywords": [
+      "remove",
+      "unset",
+      "environment",
+      "variable",
+      "elvish"
+    ]
   },
   {
     "title": "get-env",
     "description": "Read an environment variable in elvish",
     "command": "get-env HOME",
-    "keywords": ["read", "get", "environment", "variable", "elvish"]
+    "keywords": [
+      "read",
+      "get",
+      "environment",
+      "variable",
+      "elvish"
+    ]
   },
   {
     "title": "has-env",
     "description": "Check whether an environment variable exists in elvish",
     "command": "has-env EDITOR",
-    "keywords": ["check", "exists", "environment", "variable", "elvish"]
+    "keywords": [
+      "check",
+      "exists",
+      "environment",
+      "variable",
+      "elvish"
+    ]
   },
   {
     "title": "paths",
     "description": "Add a directory to PATH in elvish",
     "command": "set paths = [$@paths ~/bin]",
-    "keywords": ["add", "path", "directory", "environment", "elvish"]
+    "keywords": [
+      "add",
+      "path",
+      "directory",
+      "environment",
+      "elvish"
+    ]
   },
   {
     "title": "has-external",
     "description": "Check whether a command exists in elvish",
     "command": "has-external {{command}}",
-    "keywords": ["check", "command", "exists", "external", "elvish"]
+    "keywords": [
+      "check",
+      "command",
+      "exists",
+      "external",
+      "elvish"
+    ]
   },
   {
     "title": "resolve",
     "description": "Show how elvish resolves a command",
     "command": "resolve {{command}}",
-    "keywords": ["show", "resolve", "command", "which", "elvish"]
+    "keywords": [
+      "show",
+      "resolve",
+      "command",
+      "which",
+      "elvish"
+    ]
   },
   {
     "title": "range",
     "description": "Generate a sequence of numbers in elvish",
     "command": "range 1 10",
-    "keywords": ["generate", "sequence", "numbers", "range", "elvish"]
+    "keywords": [
+      "generate",
+      "sequence",
+      "numbers",
+      "range",
+      "elvish"
+    ]
   },
   {
     "title": "each",
     "description": "Loop over a list in elvish",
     "command": "put lorem ipsum | each {|x| echo $x }",
-    "keywords": ["loop", "iterate", "list", "each", "elvish"]
+    "keywords": [
+      "loop",
+      "iterate",
+      "list",
+      "each",
+      "elvish"
+    ]
   },
   {
     "title": "peach",
     "description": "Loop over a list in parallel in elvish",
     "command": "put lorem ipsum | peach {|x| echo $x }",
-    "keywords": ["loop", "parallel", "list", "peach", "elvish"]
+    "keywords": [
+      "loop",
+      "parallel",
+      "list",
+      "peach",
+      "elvish"
+    ]
   },
   {
     "title": "order",
     "description": "Sort a list alphabetically in elvish",
     "command": "put foo bar ipsum | order",
-    "keywords": ["sort", "list", "alphabetically", "order", "elvish"]
+    "keywords": [
+      "sort",
+      "list",
+      "alphabetically",
+      "order",
+      "elvish"
+    ]
   },
   {
     "title": "order",
     "description": "Sort a list in reverse order in elvish",
     "command": "put foo bar ipsum | order &reverse",
-    "keywords": ["sort", "reverse", "list", "order", "elvish"]
+    "keywords": [
+      "sort",
+      "reverse",
+      "list",
+      "order",
+      "elvish"
+    ]
   },
   {
     "title": "compact",
     "description": "Remove consecutive duplicates from a list in elvish",
     "command": "put a a b b c | compact",
-    "keywords": ["remove", "duplicate", "unique", "list", "compact", "elvish"]
+    "keywords": [
+      "remove",
+      "duplicate",
+      "unique",
+      "list",
+      "compact",
+      "elvish"
+    ]
   },
   {
     "title": "count",
     "description": "Count the elements in an elvish list",
     "command": "count [lorem ipsum]",
-    "keywords": ["count", "length", "list", "elements", "elvish"]
+    "keywords": [
+      "count",
+      "length",
+      "list",
+      "elements",
+      "elvish"
+    ]
   },
   {
     "title": "take",
     "description": "Take the first items from an elvish list",
     "command": "put a b c | take 2",
-    "keywords": ["take", "first", "items", "list", "elvish"]
+    "keywords": [
+      "take",
+      "first",
+      "items",
+      "list",
+      "elvish"
+    ]
   },
   {
     "title": "drop",
     "description": "Drop the first items from an elvish list",
     "command": "put a b c | drop 1",
-    "keywords": ["drop", "skip", "first", "items", "list", "elvish"]
+    "keywords": [
+      "drop",
+      "skip",
+      "first",
+      "items",
+      "list",
+      "elvish"
+    ]
   },
   {
     "title": "range",
     "description": "Loop a fixed number of times in elvish",
     "command": "range 5 | each {|i| echo $i }",
-    "keywords": ["loop", "repeat", "number", "times", "range", "elvish"]
+    "keywords": [
+      "loop",
+      "repeat",
+      "number",
+      "times",
+      "range",
+      "elvish"
+    ]
   },
   {
     "title": "slurp",
     "description": "Read all input into a single string in elvish",
     "command": "slurp",
-    "keywords": ["read", "input", "string", "slurp", "elvish"]
+    "keywords": [
+      "read",
+      "input",
+      "string",
+      "slurp",
+      "elvish"
+    ]
   },
   {
     "title": "from-lines",
     "description": "Split input into lines in elvish",
     "command": "from-lines",
-    "keywords": ["split", "input", "lines", "from-lines", "elvish"]
+    "keywords": [
+      "split",
+      "input",
+      "lines",
+      "from-lines",
+      "elvish"
+    ]
   },
   {
     "title": "from-json",
     "description": "Parse JSON in elvish",
     "command": "from-json",
-    "keywords": ["parse", "json", "from-json", "elvish"]
+    "keywords": [
+      "parse",
+      "json",
+      "from-json",
+      "elvish"
+    ]
   },
   {
     "title": "to-json",
     "description": "Convert a value to JSON in elvish",
     "command": "to-json",
-    "keywords": ["convert", "json", "to-json", "elvish"]
+    "keywords": [
+      "convert",
+      "json",
+      "to-json",
+      "elvish"
+    ]
   },
   {
     "title": "to-lines",
     "description": "Join values into lines in elvish",
     "command": "to-lines",
-    "keywords": ["join", "values", "lines", "to-lines", "elvish"]
+    "keywords": [
+      "join",
+      "values",
+      "lines",
+      "to-lines",
+      "elvish"
+    ]
   },
   {
     "title": "str:split",
     "description": "Split a string on a delimiter in elvish",
     "command": "str:split , lorem,ipsum",
-    "keywords": ["split", "string", "delimiter", "str", "elvish"]
+    "keywords": [
+      "split",
+      "string",
+      "delimiter",
+      "str",
+      "elvish"
+    ]
   },
   {
     "title": "str:join",
     "description": "Join a list into a string in elvish",
     "command": "str:join , [lorem ipsum]",
-    "keywords": ["join", "list", "string", "delimiter", "str", "elvish"]
+    "keywords": [
+      "join",
+      "list",
+      "string",
+      "delimiter",
+      "str",
+      "elvish"
+    ]
   },
   {
     "title": "str:to-upper",
     "description": "Convert text to uppercase in elvish",
     "command": "str:to-upper hello",
-    "keywords": ["convert", "uppercase", "text", "str", "elvish"]
+    "keywords": [
+      "convert",
+      "uppercase",
+      "text",
+      "str",
+      "elvish"
+    ]
   },
   {
     "title": "str:to-lower",
     "description": "Convert text to lowercase in elvish",
     "command": "str:to-lower HELLO",
-    "keywords": ["convert", "lowercase", "text", "str", "elvish"]
+    "keywords": [
+      "convert",
+      "lowercase",
+      "text",
+      "str",
+      "elvish"
+    ]
   },
   {
     "title": "str:trim-space",
     "description": "Trim whitespace from text in elvish",
     "command": "str:trim-space ' hello '",
-    "keywords": ["trim", "whitespace", "text", "str", "elvish"]
+    "keywords": [
+      "trim",
+      "whitespace",
+      "text",
+      "str",
+      "elvish"
+    ]
   },
   {
     "title": "str:replace",
     "description": "Replace text in a string in elvish",
     "command": "str:replace old new 'old old'",
-    "keywords": ["replace", "text", "string", "str", "elvish"]
+    "keywords": [
+      "replace",
+      "text",
+      "string",
+      "str",
+      "elvish"
+    ]
   },
   {
     "title": "str:has-prefix",
     "description": "Check whether text starts with a prefix in elvish",
     "command": "str:has-prefix abc ab",
-    "keywords": ["check", "starts", "prefix", "text", "str", "elvish"]
+    "keywords": [
+      "check",
+      "starts",
+      "prefix",
+      "text",
+      "str",
+      "elvish"
+    ]
   },
   {
     "title": "str:has-suffix",
     "description": "Check whether text ends with a suffix in elvish",
     "command": "str:has-suffix abc bc",
-    "keywords": ["check", "ends", "suffix", "text", "str", "elvish"]
+    "keywords": [
+      "check",
+      "ends",
+      "suffix",
+      "text",
+      "str",
+      "elvish"
+    ]
   },
   {
     "title": "str:contains",
     "description": "Check whether text contains a substring in elvish",
     "command": "str:contains abcabc bc",
-    "keywords": ["check", "contains", "substring", "text", "str", "elvish"]
+    "keywords": [
+      "check",
+      "contains",
+      "substring",
+      "text",
+      "str",
+      "elvish"
+    ]
   },
   {
     "title": "str:fields",
     "description": "Split text into whitespace-separated fields in elvish",
     "command": "str:fields 'one two three'",
-    "keywords": ["split", "text", "whitespace", "fields", "str", "elvish"]
+    "keywords": [
+      "split",
+      "text",
+      "whitespace",
+      "fields",
+      "str",
+      "elvish"
+    ]
   },
   {
     "title": "re:match",
     "description": "Check whether text matches a regular expression in elvish",
     "command": "re:match '[a-z]+' hello",
-    "keywords": ["check", "match", "regex", "regular", "expression", "re", "elvish"]
+    "keywords": [
+      "check",
+      "match",
+      "regex",
+      "regular",
+      "expression",
+      "re",
+      "elvish"
+    ]
   },
   {
     "title": "re:replace",
     "description": "Replace text with a regular expression in elvish",
     "command": "re:replace 'foo(\\d+)' 'bar${1}' 'foo123'",
-    "keywords": ["replace", "regex", "regular", "expression", "re", "elvish"]
+    "keywords": [
+      "replace",
+      "regex",
+      "regular",
+      "expression",
+      "re",
+      "elvish"
+    ]
   },
   {
     "title": "re:split",
     "description": "Split text with a regular expression in elvish",
     "command": "re:split : /usr/bin:/bin",
-    "keywords": ["split", "regex", "regular", "expression", "re", "elvish"]
+    "keywords": [
+      "split",
+      "regex",
+      "regular",
+      "expression",
+      "re",
+      "elvish"
+    ]
   },
   {
     "title": "re:find",
     "description": "Find regular expression matches in elvish",
     "command": "re:find '[0-9]+' 'a1 b22'",
-    "keywords": ["find", "match", "regex", "regular", "expression", "re", "elvish"]
+    "keywords": [
+      "find",
+      "match",
+      "regex",
+      "regular",
+      "expression",
+      "re",
+      "elvish"
+    ]
   },
   {
     "title": "path:abs",
     "description": "Convert a path to an absolute path in elvish",
     "command": "path:abs {{path}}",
-    "keywords": ["convert", "absolute", "path", "elvish"]
+    "keywords": [
+      "convert",
+      "absolute",
+      "path",
+      "elvish"
+    ]
   },
   {
     "title": "path:base",
     "description": "Get the base name of a path in elvish",
     "command": "path:base {{path}}",
-    "keywords": ["base", "basename", "name", "path", "elvish"]
+    "keywords": [
+      "base",
+      "basename",
+      "name",
+      "path",
+      "elvish"
+    ]
   },
   {
     "title": "path:dir",
     "description": "Get the directory of a path in elvish",
     "command": "path:dir {{path}}",
-    "keywords": ["directory", "dirname", "parent", "path", "elvish"]
+    "keywords": [
+      "directory",
+      "dirname",
+      "parent",
+      "path",
+      "elvish"
+    ]
   },
   {
     "title": "path:ext",
     "description": "Get the extension of a path in elvish",
     "command": "path:ext {{path}}",
-    "keywords": ["extension", "suffix", "path", "elvish"]
+    "keywords": [
+      "extension",
+      "suffix",
+      "path",
+      "elvish"
+    ]
   },
   {
     "title": "path:join",
     "description": "Join path components in elvish",
     "command": "path:join {{path}} {{name}}",
-    "keywords": ["join", "path", "components", "elvish"]
+    "keywords": [
+      "join",
+      "path",
+      "components",
+      "elvish"
+    ]
   },
   {
     "title": "path:is-dir",
     "description": "Check whether a path is a directory in elvish",
     "command": "path:is-dir {{path}}",
-    "keywords": ["check", "directory", "path", "exists", "elvish"]
+    "keywords": [
+      "check",
+      "directory",
+      "path",
+      "exists",
+      "elvish"
+    ]
   },
   {
     "title": "path:is-regular",
     "description": "Check whether a path is a regular file in elvish",
     "command": "path:is-regular {{path}}",
-    "keywords": ["check", "file", "regular", "path", "elvish"]
+    "keywords": [
+      "check",
+      "file",
+      "regular",
+      "path",
+      "elvish"
+    ]
   },
   {
     "title": "path:temp-file",
     "description": "Create a temporary file in elvish",
     "command": "path:temp-file",
-    "keywords": ["create", "temporary", "temp", "file", "path", "elvish"]
+    "keywords": [
+      "create",
+      "temporary",
+      "temp",
+      "file",
+      "path",
+      "elvish"
+    ]
   },
   {
     "title": "path:temp-dir",
     "description": "Create a temporary directory in elvish",
     "command": "path:temp-dir",
-    "keywords": ["create", "temporary", "temp", "directory", "path", "elvish"]
+    "keywords": [
+      "create",
+      "temporary",
+      "temp",
+      "directory",
+      "path",
+      "elvish"
+    ]
   },
   {
     "title": "cd",
     "description": "Change the current directory in elvish",
     "command": "cd {{path}}",
-    "keywords": ["change", "directory", "cd", "elvish"]
+    "keywords": [
+      "change",
+      "directory",
+      "cd",
+      "elvish"
+    ]
   },
   {
     "title": "exit",
     "description": "Exit elvish with a status code",
     "command": "exit 0",
-    "keywords": ["exit", "quit", "status", "elvish"]
+    "keywords": [
+      "exit",
+      "quit",
+      "status",
+      "elvish"
+    ]
   },
   {
     "title": "edit:insert:binding",
     "description": "Bind a key in elvish insert mode",
     "command": "set edit:insert:binding[Ctrl-G] = { echo hello }",
-    "keywords": ["bind", "key", "keybinding", "insert", "edit", "elvish"]
+    "keywords": [
+      "bind",
+      "key",
+      "keybinding",
+      "insert",
+      "edit",
+      "elvish"
+    ]
   },
   {
     "title": "edit:abbr",
     "description": "Create an abbreviation in elvish",
     "command": "set edit:abbr['||'] = '| less'",
-    "keywords": ["create", "abbreviation", "abbr", "shortcut", "edit", "elvish"]
+    "keywords": [
+      "create",
+      "abbreviation",
+      "abbr",
+      "shortcut",
+      "edit",
+      "elvish"
+    ]
   },
   {
     "title": "edit:prompt",
     "description": "Set a custom prompt in elvish",
     "command": "set edit:prompt = { tilde-abbr $pwd; put '> ' }",
-    "keywords": ["set", "custom", "prompt", "edit", "elvish"]
+    "keywords": [
+      "set",
+      "custom",
+      "prompt",
+      "edit",
+      "elvish"
+    ]
   },
   {
     "title": "edit:command-history",
     "description": "Show command history in elvish",
     "command": "edit:command-history &cmd-only",
-    "keywords": ["show", "command", "history", "edit", "elvish"]
+    "keywords": [
+      "show",
+      "command",
+      "history",
+      "edit",
+      "elvish"
+    ]
   },
   {
     "title": "edit:complete-filename",
     "description": "Complete filenames in elvish",
     "command": "edit:complete-filename ''",
-    "keywords": ["complete", "filename", "completion", "edit", "elvish"]
+    "keywords": [
+      "complete",
+      "filename",
+      "completion",
+      "edit",
+      "elvish"
+    ]
   },
   {
     "title": "sleep",
     "description": "Pause for a duration in elvish",
     "command": "sleep 1",
-    "keywords": ["wait", "pause", "sleep", "delay", "elvish"]
+    "keywords": [
+      "wait",
+      "pause",
+      "sleep",
+      "delay",
+      "elvish"
+    ]
   },
   {
     "title": "benchmark",
     "description": "Measure how long a command takes in elvish",
     "command": "benchmark { {{command}} }",
-    "keywords": ["measure", "time", "duration", "benchmark", "elvish"]
+    "keywords": [
+      "measure",
+      "time",
+      "duration",
+      "benchmark",
+      "elvish"
+    ]
   },
   {
     "title": "randint",
     "description": "Generate a random integer in elvish",
     "command": "randint 1 100",
-    "keywords": ["random", "integer", "number", "randint", "elvish"]
+    "keywords": [
+      "random",
+      "integer",
+      "number",
+      "randint",
+      "elvish"
+    ]
   },
   {
     "title": "base",
     "description": "Convert a number to hexadecimal in elvish",
     "command": "base 16 255",
-    "keywords": ["convert", "number", "hexadecimal", "base", "elvish"]
+    "keywords": [
+      "convert",
+      "number",
+      "hexadecimal",
+      "base",
+      "elvish"
+    ]
   },
   {
     "title": "num",
     "description": "Convert a string to a number in elvish",
     "command": "num {{value}}",
-    "keywords": ["convert", "string", "number", "num", "elvish"]
+    "keywords": [
+      "convert",
+      "string",
+      "number",
+      "num",
+      "elvish"
+    ]
   },
   {
     "title": "repr",
     "description": "Show the representation of a value in elvish",
     "command": "repr [foo 'lorem ipsum']",
-    "keywords": ["show", "representation", "value", "repr", "elvish"]
+    "keywords": [
+      "show",
+      "representation",
+      "value",
+      "repr",
+      "elvish"
+    ]
   },
   {
     "title": "pprint",
     "description": "Pretty print a value in elvish",
     "command": "pprint {{value}}",
-    "keywords": ["pretty", "print", "value", "pprint", "elvish"]
+    "keywords": [
+      "pretty",
+      "print",
+      "value",
+      "pprint",
+      "elvish"
+    ]
   },
   {
     "title": "is",
     "description": "Check the type of a value in elvish",
     "command": "is {{value}}",
-    "keywords": ["check", "type", "value", "is", "elvish"]
+    "keywords": [
+      "check",
+      "type",
+      "value",
+      "is",
+      "elvish"
+    ]
   },
   {
     "title": "kind-of",
     "description": "Show the kind of a value in elvish",
     "command": "kind-of {{value}}",
-    "keywords": ["show", "kind", "type", "value", "elvish"]
+    "keywords": [
+      "show",
+      "kind",
+      "type",
+      "value",
+      "elvish"
+    ]
   },
   {
     "title": "ns",
     "description": "Create a namespace map in elvish",
     "command": "ns [&name=value]",
-    "keywords": ["create", "namespace", "map", "ns", "elvish"]
+    "keywords": [
+      "create",
+      "namespace",
+      "map",
+      "ns",
+      "elvish"
+    ]
   },
   {
     "title": "eval",
     "description": "Evaluate code from a string in elvish",
     "command": "eval '{{code}}'",
-    "keywords": ["evaluate", "run", "code", "string", "eval", "elvish"]
+    "keywords": [
+      "evaluate",
+      "run",
+      "code",
+      "string",
+      "eval",
+      "elvish"
+    ]
   },
   {
     "title": "fail",
     "description": "Raise an error in elvish",
     "command": "fail '{{message}}'",
-    "keywords": ["raise", "error", "fail", "exception", "elvish"]
+    "keywords": [
+      "raise",
+      "error",
+      "fail",
+      "exception",
+      "elvish"
+    ]
   },
   {
     "title": "try",
     "description": "Catch an error in elvish",
     "command": "try { {{command}} } catch e { echo $e }",
-    "keywords": ["catch", "error", "try", "exception", "elvish"]
+    "keywords": [
+      "catch",
+      "error",
+      "try",
+      "exception",
+      "elvish"
+    ]
   },
   {
     "title": "defer",
     "description": "Run a function when a block exits in elvish",
     "command": "defer { echo done }",
-    "keywords": ["run", "defer", "cleanup", "exit", "elvish"]
+    "keywords": [
+      "run",
+      "defer",
+      "cleanup",
+      "exit",
+      "elvish"
+    ]
   },
   {
     "title": "$pwd",
     "description": "Show the current directory in elvish",
     "command": "put $pwd",
-    "keywords": ["show", "current", "directory", "pwd", "elvish"]
+    "keywords": [
+      "show",
+      "current",
+      "directory",
+      "pwd",
+      "elvish"
+    ]
   },
   {
     "title": "$pid",
     "description": "Show the elvish process ID",
     "command": "put $pid",
-    "keywords": ["show", "process", "pid", "elvish"]
+    "keywords": [
+      "show",
+      "process",
+      "pid",
+      "elvish"
+    ]
   },
   {
     "title": "$version",
     "description": "Show the elvish version",
     "command": "put $version",
-    "keywords": ["show", "version", "elvish"]
+    "keywords": [
+      "show",
+      "version",
+      "elvish"
+    ]
   }
 ]

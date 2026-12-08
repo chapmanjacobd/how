@@ -339,7 +339,7 @@ func format(entries []entry) []byte {
 		b.WriteString(jsonString(current.Command))
 		b.WriteString(",\n")
 		b.WriteString("    \"keywords\": ")
-		b.WriteString(jsonStrings(current.Keywords))
+		b.WriteString(formatKeywords(current.Keywords))
 		b.WriteString("\n  }")
 	}
 	b.WriteString("\n]\n")
@@ -354,15 +354,21 @@ func jsonString(value string) string {
 	return strings.TrimSuffix(b.String(), "\n")
 }
 
-func jsonStrings(values []string) string {
+// formatKeywords renders one keyword per line so recipe diffs stay readable.
+// An empty list stays on one line.
+func formatKeywords(values []string) string {
+	if len(values) == 0 {
+		return "[]"
+	}
 	var b strings.Builder
-	b.WriteByte('[')
+	b.WriteString("[\n")
 	for i, value := range values {
 		if i > 0 {
-			b.WriteString(", ")
+			b.WriteString(",\n")
 		}
+		b.WriteString("      ")
 		b.WriteString(jsonString(value))
 	}
-	b.WriteByte(']')
+	b.WriteString("\n    ]")
 	return b.String()
 }

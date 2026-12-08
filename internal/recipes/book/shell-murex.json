@@ -3,522 +3,1019 @@
     "title": "murex",
     "description": "Run a murex command from another shell",
     "command": "murex -c 'out hello'",
-    "keywords": ["run", "execute", "murex", "command", "one-liner", "shell"]
+    "keywords": [
+      "run",
+      "execute",
+      "murex",
+      "command",
+      "one-liner",
+      "shell"
+    ]
   },
   {
     "title": "$foo",
     "description": "Create a variable in murex",
     "command": "$foo = \"bar\"",
-    "keywords": ["create", "define", "variable", "assign", "murex"]
+    "keywords": [
+      "create",
+      "define",
+      "variable",
+      "assign",
+      "murex"
+    ]
   },
   {
     "title": "$GLOBAL",
     "description": "Create a global variable in murex",
     "command": "$GLOBAL.foo = \"bar\"",
-    "keywords": ["create", "global", "variable", "murex"]
+    "keywords": [
+      "create",
+      "global",
+      "variable",
+      "murex"
+    ]
   },
   {
     "title": "$ENV",
     "description": "Set an environment variable in murex",
     "command": "$ENV.foo = \"bar\"",
-    "keywords": ["set", "environment", "variable", "murex"]
+    "keywords": [
+      "set",
+      "environment",
+      "variable",
+      "murex"
+    ]
   },
   {
     "title": "export",
     "description": "Export an environment variable in murex",
     "command": "export foo = \"bar\"",
-    "keywords": ["export", "environment", "variable", "murex"]
+    "keywords": [
+      "export",
+      "environment",
+      "variable",
+      "murex"
+    ]
   },
   {
     "title": "%[]",
     "description": "Create an array in murex",
     "command": "%[a b c]",
-    "keywords": ["create", "array", "list", "murex"]
+    "keywords": [
+      "create",
+      "array",
+      "list",
+      "murex"
+    ]
   },
   {
     "title": "%{}",
     "description": "Create an object in murex",
     "command": "%{ key: value }",
-    "keywords": ["create", "object", "map", "murex"]
+    "keywords": [
+      "create",
+      "object",
+      "map",
+      "murex"
+    ]
   },
   {
     "title": "[]",
     "description": "Read an array element in murex",
     "command": "$array[0]",
-    "keywords": ["read", "array", "element", "index", "murex"]
+    "keywords": [
+      "read",
+      "array",
+      "element",
+      "index",
+      "murex"
+    ]
   },
   {
     "title": "$object.key",
     "description": "Read an object field in murex",
     "command": "$object.key",
-    "keywords": ["read", "object", "field", "key", "murex"]
+    "keywords": [
+      "read",
+      "object",
+      "field",
+      "key",
+      "murex"
+    ]
   },
   {
     "title": "out",
     "description": "Print text in murex",
     "command": "out \"Hello Murex\"",
-    "keywords": ["print", "text", "output", "stdout", "murex"]
+    "keywords": [
+      "print",
+      "text",
+      "output",
+      "stdout",
+      "murex"
+    ]
   },
   {
     "title": "out",
     "description": "Print a variable in murex",
     "command": "out $foo",
-    "keywords": ["print", "variable", "output", "stdout", "murex"]
+    "keywords": [
+      "print",
+      "variable",
+      "output",
+      "stdout",
+      "murex"
+    ]
   },
   {
     "title": "err",
     "description": "Print an error message in murex",
     "command": "err \"message\"",
-    "keywords": ["print", "error", "message", "stderr", "murex"]
+    "keywords": [
+      "print",
+      "error",
+      "message",
+      "stderr",
+      "murex"
+    ]
   },
   {
     "title": "foreach",
     "description": "Loop over an array in murex",
     "command": "%[a b c] | foreach x { out $x }",
-    "keywords": ["loop", "iterate", "array", "foreach", "murex"]
+    "keywords": [
+      "loop",
+      "iterate",
+      "array",
+      "foreach",
+      "murex"
+    ]
   },
   {
     "title": "formap",
     "description": "Loop over a map in murex",
     "command": "%{a: 1, b: 2} | formap k v { out \"$k=$v\" }",
-    "keywords": ["loop", "iterate", "map", "object", "formap", "murex"]
+    "keywords": [
+      "loop",
+      "iterate",
+      "map",
+      "object",
+      "formap",
+      "murex"
+    ]
   },
   {
     "title": "for",
     "description": "Loop a fixed number of times in murex",
     "command": "for {$i=1; $i<6; $i++} { out $i }",
-    "keywords": ["loop", "repeat", "number", "times", "for", "murex"]
+    "keywords": [
+      "loop",
+      "repeat",
+      "number",
+      "times",
+      "for",
+      "murex"
+    ]
   },
   {
     "title": "while",
     "description": "Loop while a condition is true in murex",
     "command": "while { true } { break while }",
-    "keywords": ["loop", "while", "condition", "murex"]
+    "keywords": [
+      "loop",
+      "while",
+      "condition",
+      "murex"
+    ]
   },
   {
     "title": "if",
     "description": "Use a conditional in murex",
     "command": "if { true } then { out yes } else { out no }",
-    "keywords": ["conditional", "if", "then", "else", "murex"]
+    "keywords": [
+      "conditional",
+      "if",
+      "then",
+      "else",
+      "murex"
+    ]
   },
   {
     "title": "switch",
     "description": "Use a switch statement in murex",
     "command": "switch $foo { case bar { out yes } default { out no } }",
-    "keywords": ["switch", "case", "conditional", "murex"]
+    "keywords": [
+      "switch",
+      "case",
+      "conditional",
+      "murex"
+    ]
   },
   {
     "title": "try",
     "description": "Catch an error in murex",
     "command": "try { {{command}} } catch { err error }",
-    "keywords": ["catch", "error", "try", "exception", "murex"]
+    "keywords": [
+      "catch",
+      "error",
+      "try",
+      "exception",
+      "murex"
+    ]
   },
   {
     "title": "trypipe",
     "description": "Stop a pipeline on the first error in murex",
     "command": "trypipe { {{command}} }",
-    "keywords": ["pipeline", "error", "trypipe", "fail", "murex"]
+    "keywords": [
+      "pipeline",
+      "error",
+      "trypipe",
+      "fail",
+      "murex"
+    ]
   },
   {
     "title": "bg",
     "description": "Run a command in the background in murex",
     "command": "bg { {{command}} }",
-    "keywords": ["run", "background", "process", "bg", "murex"]
+    "keywords": [
+      "run",
+      "background",
+      "process",
+      "bg",
+      "murex"
+    ]
   },
   {
     "title": "exitnum",
     "description": "Show the exit status of the last command in murex",
     "command": "exitnum",
-    "keywords": ["show", "exit", "status", "code", "murex"]
+    "keywords": [
+      "show",
+      "exit",
+      "status",
+      "code",
+      "murex"
+    ]
   },
   {
     "title": "fid-list",
     "description": "List running functions in murex",
     "command": "fid-list",
-    "keywords": ["list", "running", "functions", "processes", "murex"]
+    "keywords": [
+      "list",
+      "running",
+      "functions",
+      "processes",
+      "murex"
+    ]
   },
   {
     "title": "jobs",
     "description": "List background jobs in murex",
     "command": "jobs",
-    "keywords": ["list", "background", "jobs", "murex"]
+    "keywords": [
+      "list",
+      "background",
+      "jobs",
+      "murex"
+    ]
   },
   {
     "title": "fg",
     "description": "Bring a background job to the foreground in murex",
     "command": "fg",
-    "keywords": ["foreground", "job", "process", "murex"]
+    "keywords": [
+      "foreground",
+      "job",
+      "process",
+      "murex"
+    ]
   },
   {
     "title": "bg",
     "description": "Resume a job in the background in murex",
     "command": "bg",
-    "keywords": ["background", "resume", "job", "murex"]
+    "keywords": [
+      "background",
+      "resume",
+      "job",
+      "murex"
+    ]
   },
   {
     "title": "g",
     "description": "Find files by glob in murex",
     "command": "g *.txt",
-    "keywords": ["find", "files", "glob", "pattern", "murex"]
+    "keywords": [
+      "find",
+      "files",
+      "glob",
+      "pattern",
+      "murex"
+    ]
   },
   {
     "title": "rx",
     "description": "Find files by regular expression in murex",
     "command": "rx '\\.txt$'",
-    "keywords": ["find", "files", "regex", "regular", "expression", "murex"]
+    "keywords": [
+      "find",
+      "files",
+      "regex",
+      "regular",
+      "expression",
+      "murex"
+    ]
   },
   {
     "title": "f",
     "description": "List directories in murex",
     "command": "f +d",
-    "keywords": ["list", "directories", "filesystem", "filter", "murex"]
+    "keywords": [
+      "list",
+      "directories",
+      "filesystem",
+      "filter",
+      "murex"
+    ]
   },
   {
     "title": "f",
     "description": "List symbolic links in murex",
     "command": "f +s",
-    "keywords": ["list", "symbolic", "links", "symlinks", "filesystem", "murex"]
+    "keywords": [
+      "list",
+      "symbolic",
+      "links",
+      "symlinks",
+      "filesystem",
+      "murex"
+    ]
   },
   {
     "title": "g",
     "description": "Find files by extension in murex",
     "command": "g *.txt | f +f",
-    "keywords": ["find", "files", "extension", "glob", "murex"]
+    "keywords": [
+      "find",
+      "files",
+      "extension",
+      "glob",
+      "murex"
+    ]
   },
   {
     "title": "format",
     "description": "Format data as JSON in murex",
     "command": "format json",
-    "keywords": ["format", "data", "json", "murex"]
+    "keywords": [
+      "format",
+      "data",
+      "json",
+      "murex"
+    ]
   },
   {
     "title": "format",
     "description": "Format data as YAML in murex",
     "command": "format yaml",
-    "keywords": ["format", "data", "yaml", "murex"]
+    "keywords": [
+      "format",
+      "data",
+      "yaml",
+      "murex"
+    ]
   },
   {
     "title": "cast",
     "description": "Treat input as JSON in murex",
     "command": "cast json",
-    "keywords": ["cast", "input", "json", "data type", "murex"]
+    "keywords": [
+      "cast",
+      "input",
+      "json",
+      "data type",
+      "murex"
+    ]
   },
   {
     "title": "pretty",
     "description": "Pretty print structured data in murex",
     "command": "pretty",
-    "keywords": ["pretty", "print", "structured", "data", "murex"]
+    "keywords": [
+      "pretty",
+      "print",
+      "structured",
+      "data",
+      "murex"
+    ]
   },
   {
     "title": "struct-keys",
     "description": "List object keys in murex",
     "command": "struct-keys",
-    "keywords": ["list", "object", "keys", "structure", "murex"]
+    "keywords": [
+      "list",
+      "object",
+      "keys",
+      "structure",
+      "murex"
+    ]
   },
   {
     "title": "[]",
     "description": "Read a field from structured data in murex",
     "command": "{{value}} | [key]",
-    "keywords": ["read", "field", "structured", "data", "murex"]
+    "keywords": [
+      "read",
+      "field",
+      "structured",
+      "data",
+      "murex"
+    ]
   },
   {
     "title": "[[]]",
     "description": "Read a nested field from structured data in murex",
     "command": "{{value}} | [[.path.to.element]]",
-    "keywords": ["read", "nested", "field", "structured", "data", "murex"]
+    "keywords": [
+      "read",
+      "nested",
+      "field",
+      "structured",
+      "data",
+      "murex"
+    ]
   },
   {
     "title": "count",
     "description": "Count items in a list in murex",
     "command": "count",
-    "keywords": ["count", "items", "list", "length", "murex"]
+    "keywords": [
+      "count",
+      "items",
+      "list",
+      "length",
+      "murex"
+    ]
   },
   {
     "title": "msort",
     "description": "Sort a list in murex",
     "command": "msort",
-    "keywords": ["sort", "list", "order", "murex"]
+    "keywords": [
+      "sort",
+      "list",
+      "order",
+      "murex"
+    ]
   },
   {
     "title": "mtac",
     "description": "Reverse a list in murex",
     "command": "mtac",
-    "keywords": ["reverse", "list", "order", "murex"]
+    "keywords": [
+      "reverse",
+      "list",
+      "order",
+      "murex"
+    ]
   },
   {
     "title": "prefix",
     "description": "Add a prefix to every list item in murex",
     "command": "prefix {{prefix}}",
-    "keywords": ["add", "prefix", "list", "items", "murex"]
+    "keywords": [
+      "add",
+      "prefix",
+      "list",
+      "items",
+      "murex"
+    ]
   },
   {
     "title": "suffix",
     "description": "Add a suffix to every list item in murex",
     "command": "suffix {{suffix}}",
-    "keywords": ["add", "suffix", "list", "items", "murex"]
+    "keywords": [
+      "add",
+      "suffix",
+      "list",
+      "items",
+      "murex"
+    ]
   },
   {
     "title": "append",
     "description": "Append an item to an array in murex",
     "command": "append {{value}}",
-    "keywords": ["append", "add", "item", "array", "murex"]
+    "keywords": [
+      "append",
+      "add",
+      "item",
+      "array",
+      "murex"
+    ]
   },
   {
     "title": "prepend",
     "description": "Prepend an item to an array in murex",
     "command": "prepend {{value}}",
-    "keywords": ["prepend", "add", "item", "array", "murex"]
+    "keywords": [
+      "prepend",
+      "add",
+      "item",
+      "array",
+      "murex"
+    ]
   },
   {
     "title": "mjoin",
     "description": "Join a list into a string in murex",
     "command": "mjoin {{separator}}",
-    "keywords": ["join", "list", "string", "separator", "murex"]
+    "keywords": [
+      "join",
+      "list",
+      "string",
+      "separator",
+      "murex"
+    ]
   },
   {
     "title": "match",
     "description": "Filter list items by exact match in murex",
     "command": "match {{pattern}}",
-    "keywords": ["filter", "list", "items", "match", "murex"]
+    "keywords": [
+      "filter",
+      "list",
+      "items",
+      "match",
+      "murex"
+    ]
   },
   {
     "title": "regexp",
     "description": "Filter list items by regular expression in murex",
     "command": "regexp 'm/{{pattern}}/'",
-    "keywords": ["filter", "list", "items", "regex", "regular", "expression", "murex"]
+    "keywords": [
+      "filter",
+      "list",
+      "items",
+      "regex",
+      "regular",
+      "expression",
+      "murex"
+    ]
   },
   {
     "title": "left",
     "description": "Take the left characters of strings in murex",
     "command": "left {{count}}",
-    "keywords": ["take", "left", "characters", "strings", "murex"]
+    "keywords": [
+      "take",
+      "left",
+      "characters",
+      "strings",
+      "murex"
+    ]
   },
   {
     "title": "right",
     "description": "Take the right characters of strings in murex",
     "command": "right {{count}}",
-    "keywords": ["take", "right", "characters", "strings", "murex"]
+    "keywords": [
+      "take",
+      "right",
+      "characters",
+      "strings",
+      "murex"
+    ]
   },
   {
     "title": "jsplit",
     "description": "Split input into a JSON array in murex",
     "command": "jsplit '{{pattern}}'",
-    "keywords": ["split", "input", "json", "array", "regex", "murex"]
+    "keywords": [
+      "split",
+      "input",
+      "json",
+      "array",
+      "regex",
+      "murex"
+    ]
   },
   {
     "title": "list.case",
     "description": "Change text to uppercase in murex",
     "command": "list.case upper",
-    "keywords": ["change", "text", "uppercase", "case", "murex"]
+    "keywords": [
+      "change",
+      "text",
+      "uppercase",
+      "case",
+      "murex"
+    ]
   },
   {
     "title": "rand",
     "description": "Generate random data in murex",
     "command": "rand",
-    "keywords": ["generate", "random", "data", "murex"]
+    "keywords": [
+      "generate",
+      "random",
+      "data",
+      "murex"
+    ]
   },
   {
     "title": "round",
     "description": "Round a number in murex",
     "command": "round {{precision}}",
-    "keywords": ["round", "number", "precision", "math", "murex"]
+    "keywords": [
+      "round",
+      "number",
+      "precision",
+      "math",
+      "murex"
+    ]
   },
   {
     "title": "expr",
     "description": "Evaluate an expression in murex",
     "command": "expr {{expression}}",
-    "keywords": ["evaluate", "expression", "math", "murex"]
+    "keywords": [
+      "evaluate",
+      "expression",
+      "math",
+      "murex"
+    ]
   },
   {
     "title": "alias",
     "description": "Create an alias in murex",
     "command": "alias gc=git commit",
-    "keywords": ["create", "alias", "shortcut", "murex"]
+    "keywords": [
+      "create",
+      "alias",
+      "shortcut",
+      "murex"
+    ]
   },
   {
     "title": "function",
     "description": "Define a function in murex",
     "command": "function greet { out \"Hello\" }",
-    "keywords": ["define", "function", "murex"]
+    "keywords": [
+      "define",
+      "function",
+      "murex"
+    ]
   },
   {
     "title": "function",
     "description": "Define a function with arguments in murex",
     "command": "function greet (name: str) { out \"Hello $name\" }",
-    "keywords": ["define", "function", "arguments", "parameters", "murex"]
+    "keywords": [
+      "define",
+      "function",
+      "arguments",
+      "parameters",
+      "murex"
+    ]
   },
   {
     "title": "!function",
     "description": "Remove a function in murex",
     "command": "!function greet",
-    "keywords": ["remove", "delete", "function", "undefine", "murex"]
+    "keywords": [
+      "remove",
+      "delete",
+      "function",
+      "undefine",
+      "murex"
+    ]
   },
   {
     "title": "source",
     "description": "Reload the murex configuration",
     "command": "source ~/.murex_profile",
-    "keywords": ["reload", "source", "config", "profile", "murex"]
+    "keywords": [
+      "reload",
+      "source",
+      "config",
+      "profile",
+      "murex"
+    ]
   },
   {
     "title": "history",
     "description": "Show command history in murex",
     "command": "history",
-    "keywords": ["show", "command", "history", "murex"]
+    "keywords": [
+      "show",
+      "command",
+      "history",
+      "murex"
+    ]
   },
   {
     "title": "autocomplete",
     "description": "Define tab completions in murex",
     "command": "autocomplete set {{command}} %[{ Flags: [ --help ] }]",
-    "keywords": ["define", "tab", "completion", "autocomplete", "murex"]
+    "keywords": [
+      "define",
+      "tab",
+      "completion",
+      "autocomplete",
+      "murex"
+    ]
   },
   {
     "title": "config",
     "description": "Show a configuration value in murex",
     "command": "config get shell",
-    "keywords": ["show", "configuration", "value", "config", "murex"]
+    "keywords": [
+      "show",
+      "configuration",
+      "value",
+      "config",
+      "murex"
+    ]
   },
   {
     "title": "config",
     "description": "Set a configuration value in murex",
     "command": "config set shell {{key}} {{value}}",
-    "keywords": ["set", "configuration", "value", "config", "murex"]
+    "keywords": [
+      "set",
+      "configuration",
+      "value",
+      "config",
+      "murex"
+    ]
   },
   {
     "title": "murex-docs",
     "description": "Show murex documentation for a builtin",
     "command": "murex-docs {{command}}",
-    "keywords": ["show", "documentation", "builtin", "man", "murex"]
+    "keywords": [
+      "show",
+      "documentation",
+      "builtin",
+      "man",
+      "murex"
+    ]
   },
   {
     "title": "runtime",
     "description": "List murex builtins",
     "command": "runtime --builtins",
-    "keywords": ["list", "builtins", "runtime", "murex"]
+    "keywords": [
+      "list",
+      "builtins",
+      "runtime",
+      "murex"
+    ]
   },
   {
     "title": "which",
     "description": "Show the path of a command in murex",
     "command": "which {{command}} -> [0]",
-    "keywords": ["show", "path", "command", "which", "murex"]
+    "keywords": [
+      "show",
+      "path",
+      "command",
+      "which",
+      "murex"
+    ]
   },
   {
     "title": "type",
     "description": "Show the type of a command in murex",
     "command": "type {{command}}",
-    "keywords": ["show", "type", "command", "murex"]
+    "keywords": [
+      "show",
+      "type",
+      "command",
+      "murex"
+    ]
   },
   {
     "title": "time",
     "description": "Measure how long a command takes in murex",
     "command": "time { {{command}} }",
-    "keywords": ["measure", "time", "duration", "benchmark", "murex"]
+    "keywords": [
+      "measure",
+      "time",
+      "duration",
+      "benchmark",
+      "murex"
+    ]
   },
   {
     "title": "version",
     "description": "Show the murex version",
     "command": "version",
-    "keywords": ["show", "version", "murex"]
+    "keywords": [
+      "show",
+      "version",
+      "murex"
+    ]
   },
   {
     "title": "os",
     "description": "Show the operating system in murex",
     "command": "os",
-    "keywords": ["show", "operating", "system", "murex"]
+    "keywords": [
+      "show",
+      "operating",
+      "system",
+      "murex"
+    ]
   },
   {
     "title": "cpucount",
     "description": "Show the number of CPU cores in murex",
     "command": "cpucount",
-    "keywords": ["show", "number", "cpu", "cores", "murex"]
+    "keywords": [
+      "show",
+      "number",
+      "cpu",
+      "cores",
+      "murex"
+    ]
   },
   {
     "title": "cpuarch",
     "description": "Show the CPU architecture in murex",
     "command": "cpuarch",
-    "keywords": ["show", "cpu", "architecture", "murex"]
+    "keywords": [
+      "show",
+      "cpu",
+      "architecture",
+      "murex"
+    ]
   },
   {
     "title": "tmp",
     "description": "Create a temporary file in murex",
     "command": "tmp",
-    "keywords": ["create", "temporary", "temp", "file", "murex"]
+    "keywords": [
+      "create",
+      "temporary",
+      "temp",
+      "file",
+      "murex"
+    ]
   },
   {
     "title": "bexists",
     "description": "Check whether a builtin exists in murex",
     "command": "bexists {{command}}",
-    "keywords": ["check", "builtin", "exists", "murex"]
+    "keywords": [
+      "check",
+      "builtin",
+      "exists",
+      "murex"
+    ]
   },
   {
     "title": "esccli",
     "description": "Escape a string for the command line in murex",
     "command": "esccli {{value}}",
-    "keywords": ["escape", "string", "command", "line", "murex"]
+    "keywords": [
+      "escape",
+      "string",
+      "command",
+      "line",
+      "murex"
+    ]
   },
   {
     "title": "escape",
     "description": "Quote a string in murex",
     "command": "escape {{value}}",
-    "keywords": ["quote", "escape", "string", "murex"]
+    "keywords": [
+      "quote",
+      "escape",
+      "string",
+      "murex"
+    ]
   },
   {
     "title": "eschtml",
     "description": "Escape HTML in murex",
     "command": "eschtml {{value}}",
-    "keywords": ["escape", "html", "encode", "murex"]
+    "keywords": [
+      "escape",
+      "html",
+      "encode",
+      "murex"
+    ]
   },
   {
     "title": "escurl",
     "description": "Escape a URL in murex",
     "command": "escurl {{value}}",
-    "keywords": ["escape", "url", "encode", "murex"]
+    "keywords": [
+      "escape",
+      "url",
+      "encode",
+      "murex"
+    ]
   },
   {
     "title": "base64",
     "description": "Base64 encode or decode in murex",
     "command": "base64",
-    "keywords": ["base64", "encode", "decode", "murex"]
+    "keywords": [
+      "base64",
+      "encode",
+      "decode",
+      "murex"
+    ]
   },
   {
     "title": "gz",
     "description": "Compress or decompress gzip in murex",
     "command": "gz",
-    "keywords": ["compress", "decompress", "gzip", "murex"]
+    "keywords": [
+      "compress",
+      "decompress",
+      "gzip",
+      "murex"
+    ]
   },
   {
     "title": "qr",
     "description": "Create a QR code in murex",
     "command": "qr",
-    "keywords": ["create", "qr", "code", "murex"]
+    "keywords": [
+      "create",
+      "qr",
+      "code",
+      "murex"
+    ]
   },
   {
     "title": "sleep",
     "description": "Pause for a duration in murex",
     "command": "sleep {{seconds}}",
-    "keywords": ["wait", "pause", "sleep", "delay", "murex"]
+    "keywords": [
+      "wait",
+      "pause",
+      "sleep",
+      "delay",
+      "murex"
+    ]
   },
   {
     "title": "man-summary",
     "description": "Show the man page summary of a command in murex",
     "command": "man-summary {{command}}",
-    "keywords": ["show", "man", "page", "summary", "murex"]
+    "keywords": [
+      "show",
+      "man",
+      "page",
+      "summary",
+      "murex"
+    ]
   },
   {
     "title": "man-get-flags",
     "description": "Extract flags from a man page in murex",
     "command": "man-get-flags {{command}}",
-    "keywords": ["extract", "flags", "man", "page", "murex"]
+    "keywords": [
+      "extract",
+      "flags",
+      "man",
+      "page",
+      "murex"
+    ]
   },
   {
     "title": "pt",
     "description": "Show pipe telemetry in murex",
     "command": "pt",
-    "keywords": ["show", "pipe", "telemetry", "stats", "murex"]
+    "keywords": [
+      "show",
+      "pipe",
+      "telemetry",
+      "stats",
+      "murex"
+    ]
   },
   {
     "title": "pipe",
     "description": "Manage named pipes in murex",
     "command": "pipe",
-    "keywords": ["manage", "named", "pipes", "murex"]
+    "keywords": [
+      "manage",
+      "named",
+      "pipes",
+      "murex"
+    ]
   }
 ]
