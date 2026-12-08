@@ -11,6 +11,7 @@ import (
 	"sort"
 	"strings"
 	"text/tabwriter"
+	"time"
 
 	"golang.org/x/term"
 
@@ -634,13 +635,23 @@ const (
 	docsProgressNameWidth = 24
 	// Longest progress line: prefix, brackets, " 100%", and the padded name.
 	docsProgressLineWidth = 24 + 2 + 5 + 1 + docsProgressNameWidth
+	// A page name that changes without the percentage moving is limited to
+	// this rate. Scanning publishes every page as it starts, but writing the
+	// terminal on each one would cost more than it shows.
+	docsProgressNameInterval = 50 * time.Millisecond
 )
 
 // docsProgress reports local documentation capture without hiding that the
 // first index build can take a while. It is used only when stderr is a
 // terminal, so scripts keep stderr quiet.
 func (c *CLI) docsProgress(w io.Writer) app.DocsProgress {
-	last := -1
+	return c.docsProgressWith(w, time.Now)
+}
+
+func (c *CLI) docsProgressWith(w io.Writer, now func() time.Time) app.DocsProgress {
+	lastPct := -1
+	lastName := ""
+	var lastWrite time.Time
 	shown := false
 	return app.DocsProgress{
 		Begin: func(firstRun bool) {
@@ -653,10 +664,16 @@ func (c *CLI) docsProgress(w io.Writer) app.DocsProgress {
 				return
 			}
 			pct := done * 100 / total
-			if pct == last {
+			if pct == lastPct && name == lastName {
 				return
 			}
-			last = pct
+			current := now()
+			if pct == lastPct && current.Sub(lastWrite) < docsProgressNameInterval {
+				return
+			}
+			lastPct = pct
+			lastName = name
+			lastWrite = current
 			shown = true
 			filled := docsProgressWidth * done / total
 			if filled > docsProgressWidth {

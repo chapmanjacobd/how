@@ -7,6 +7,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/chapmanjacobd/how/internal/config"
 	"github.com/chapmanjacobd/how/internal/index"
@@ -551,6 +552,38 @@ func TestDocsProgressShowsPageBeingRead(t *testing.T) {
 	got := out.String()
 	if !strings.Contains(got, "git-log") || !strings.Contains(got, "zsh") {
 		t.Errorf("docsProgress output = %q, want both pages", got)
+	}
+}
+
+func TestDocsProgressShowsPageWhenScanStarts(t *testing.T) {
+	c := &CLI{}
+	var out bytes.Buffer
+	current := time.Unix(0, 0)
+	progress := c.docsProgressWith(&out, func() time.Time { return current })
+	progress.Update(1, 4, "git-log")
+	out.Reset()
+	current = current.Add(docsProgressNameInterval)
+	progress.Update(1, 4, "zsh")
+	if got := out.String(); !strings.Contains(got, "zsh") {
+		t.Errorf("docsProgress output = %q, want the page that started scanning", got)
+	}
+}
+
+func TestDocsProgressThrottlesRapidPageChanges(t *testing.T) {
+	c := &CLI{}
+	var out bytes.Buffer
+	current := time.Unix(0, 0)
+	progress := c.docsProgressWith(&out, func() time.Time { return current })
+	progress.Update(1, 4, "git")
+	out.Reset()
+	progress.Update(1, 4, "git-log")
+	if got := out.String(); got != "" {
+		t.Errorf("docsProgress output = %q, want no write inside the throttle window", got)
+	}
+	current = current.Add(docsProgressNameInterval)
+	progress.Update(1, 4, "zsh")
+	if got := out.String(); !strings.Contains(got, "zsh") {
+		t.Errorf("docsProgress output = %q, want the page after the throttle window", got)
 	}
 }
 

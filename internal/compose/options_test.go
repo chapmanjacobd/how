@@ -447,6 +447,29 @@ func TestBuildCatalogReportsProgress(t *testing.T) {
 	}
 }
 
+func TestBuildCatalogReportsPageWhenScanStarts(t *testing.T) {
+	type report struct {
+		done int
+		name string
+	}
+	var mu sync.Mutex
+	var reports []report
+	buildCatalog(context.Background(), xdg.Paths{}, []string{"go log"}, func(_ context.Context, _ xdg.Paths, base, sub string) (*docs.Docs, error) {
+		return &docs.Docs{
+			Name:    base + "-" + sub,
+			Options: []docs.Option{{Long: "--json", Description: "print JSON"}},
+		}, nil
+	}, func(done, total int, name string) {
+		mu.Lock()
+		reports = append(reports, report{done: done, name: name})
+		mu.Unlock()
+	}, func(int) {})
+	want := []report{{done: 0, name: "go-log"}, {done: 1, name: "go-log"}}
+	if !reflect.DeepEqual(reports, want) {
+		t.Errorf("progress reports = %v, want the page before and after it is read %v", reports, want)
+	}
+}
+
 func TestBuildCatalogUsesResolvedNameAndSkipsUnknownCommands(t *testing.T) {
 	lookedUp := make(map[string]bool)
 	var mu sync.Mutex

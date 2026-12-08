@@ -124,7 +124,14 @@ func buildCatalog(ctx context.Context, paths xdg.Paths, commands []string, looku
 	var reportMu sync.Mutex
 	done := 0
 	total := len(refs)
-	report := func(name string) {
+	reportStart := func(name string) {
+		reportMu.Lock()
+		if update != nil {
+			update(done, total, name)
+		}
+		reportMu.Unlock()
+	}
+	reportDone := func(name string) {
 		reportMu.Lock()
 		done++
 		if update != nil {
@@ -146,6 +153,7 @@ func buildCatalog(ctx context.Context, paths xdg.Paths, commands []string, looku
 				if item.sub != "" {
 					name += "-" + item.sub
 				}
+				reportStart(name)
 				doc, err := lookup(ctx, paths, item.base, item.sub)
 				if err == nil && doc != nil && len(doc.Options) > 0 {
 					if doc.Name != "" {
@@ -158,7 +166,7 @@ func buildCatalog(ctx context.Context, paths xdg.Paths, commands []string, looku
 					}
 					mu.Unlock()
 				}
-				report(name)
+				reportDone(name)
 			}
 		}()
 	}

@@ -46,9 +46,9 @@ type App struct {
 
 // DocsProgress reports index-time documentation capture. Begin runs before
 // capture starts and reports whether no cached index existed, so the CLI can
-// explain the one-time work. Update runs as each command is processed and names
-// the page or completion that was just read; Finish runs once with the number
-// of commands captured.
+// explain the one-time work. Update runs when a command starts and when it
+// finishes, naming the page or completion being read; Finish runs once with the
+// number of commands captured.
 type DocsProgress struct {
 	Begin  func(firstRun bool)
 	Update func(done, total int, name string)
