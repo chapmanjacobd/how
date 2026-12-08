@@ -77,14 +77,14 @@ func TestAzureCLICommandsRank(t *testing.T) {
 			platform: "linux",
 			shell:    "bash",
 			query:    "create an Azure virtual machine from an existing SSH public key",
-			want:     "az vm create -g {{resource_group}} -n {{vm_name}} --image {{image}} --ssh-key-values {{path/to/key.pub}} --admin-username {{admin_user}} -l {{location}} --size {{vm_size}}",
+			want:     "az vm create -g {{resource_group}} -n {{vm_name}} --image {{image}} --ssh-key-values {{path}} --admin-username {{admin_user}} -l {{location}} --size {{vm_size}}",
 		},
 		{
 			name:     "create in availability set with cloud-init",
 			platform: "linux",
 			shell:    "bash",
 			query:    "create an Azure virtual machine in an availability set and NIC with cloud-init data and return before provisioning finishes",
-			want:     "az vm create -g {{resource_group}} -n {{vm_name}} --availability-set {{availability_set}} --nics {{nic}} --image {{image}} --admin-username {{admin_user}} --generate-ssh-keys --custom-data {{path/to/cloud-init.yml}} --no-wait",
+			want:     "az vm create -g {{resource_group}} -n {{vm_name}} --availability-set {{availability_set}} --nics {{nic}} --image {{image}} --admin-username {{admin_user}} --generate-ssh-keys --custom-data {{path}} --no-wait",
 		},
 		{
 			name:     "attach new data disk",

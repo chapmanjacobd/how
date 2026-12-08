@@ -301,7 +301,7 @@
   {
     "title": "kubectl",
     "description": "List contexts from a merged custom KUBECONFIG file",
-    "command": "export KUBECONFIG=\"{{$HOME/.kube/config:path/to/custom/kubeconfig.yaml}}\" kubectl config get-contexts",
+    "command": "export KUBECONFIG=\"{{path}}\" kubectl config get-contexts",
     "keywords": [
       "contexts",
       "merged",

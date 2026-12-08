@@ -1341,7 +1341,7 @@
   {
     "title": "chsh",
     "description": "Change your login shell",
-    "command": "chsh -s {{path/to/shell}}",
+    "command": "chsh -s {{path}}",
     "keywords": [
       "change",
       "shell",
@@ -3178,7 +3178,7 @@
   {
     "title": "dd",
     "description": "Back up a disk to an image file",
-    "command": "dd if={{/dev/source}} of={{path/to/image.img}} status=progress",
+    "command": "dd if={{source}} of={{path}} status=progress",
     "keywords": [
       "clone",
       "copy",
@@ -3191,7 +3191,7 @@
   {
     "title": "dd",
     "description": "Clone a disk to another disk",
-    "command": "dd bs=4M status=progress conv=fsync if={{/dev/source}} of={{/dev/dest}}",
+    "command": "dd bs=4M status=progress conv=fsync if={{source}} of={{destination}}",
     "keywords": [
       "clone",
       "copy",
@@ -12712,7 +12712,7 @@
   {
     "title": "tac",
     "description": "Reverse files and print the separator before each file",
-    "command": "tac -b {{path...}}",
+    "command": "tac -b {{paths}}",
     "keywords": [
       "reverse",
       "files",
@@ -12723,7 +12723,7 @@
   {
     "title": "parted",
     "description": "Create a new partition table with a specified label type",
-    "command": "parted --script {{/dev/sdX}} mklabel {{gpt|msdos}}",
+    "command": "parted --script {{device}} mklabel {{gpt|msdos}}",
     "keywords": [
       "new",
       "partition",
@@ -12746,7 +12746,7 @@
   {
     "title": "ssh-keygen",
     "description": "Change a private key's format in place",
-    "command": "ssh-keygen -p -N \"\" -m PEM -f {{~/.ssh/key}}",
+    "command": "ssh-keygen -p -N \"\" -m PEM -f {{path}}",
     "keywords": [
       "change",
       "private",

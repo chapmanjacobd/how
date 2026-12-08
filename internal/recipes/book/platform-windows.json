@@ -564,7 +564,7 @@
   {
     "title": "sc.exe",
     "description": "Create a Windows service",
-    "command": "sc.exe create {{service_name}} binpath= {{path\\to\\service_binary}}",
+    "command": "sc.exe create {{service_name}} binpath= {{path}}",
     "keywords": [
       "windows",
       "service"
@@ -684,7 +684,7 @@
   {
     "title": "SumatraPDF",
     "description": "Print selected pages, multiple copies, and duplex long edge to a named printer.",
-    "command": "SumatraPDF.exe -print-to \"{{printer}}\" -print-settings \"{{1-5,2x,duplexlong}}\" {{path}}",
+    "command": "SumatraPDF.exe -print-to \"{{printer}}\" -print-settings \"{{print_settings}}\" {{path}}",
     "keywords": [
       "pdf",
       "document",

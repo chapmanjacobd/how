@@ -121,7 +121,7 @@
   {
     "title": "swww",
     "description": "Set the wallpaper on specific outputs",
-    "command": "swww img -o {{output1,output2}} {{path_to_image}}",
+    "command": "swww img -o {{outputs}} {{path_to_image}}",
     "keywords": [
       "wallpaper",
       "specific",

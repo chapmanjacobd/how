@@ -83,7 +83,7 @@ func TestDefaultSystemRecipeTricksRank(t *testing.T) {
 		{"no swap scope", "start a transient user scope with swap disabled", "systemd-run --user --scope -p MemorySwapMax=0M {{command}}"},
 		{"memory limit wait", "run a command with a 4g memory limit and stream its output", "systemd-run --user --wait --pipe --collect --same-dir -p MemoryMax=4G -- {{command}}"},
 		{"package details", "show dnf package version repository and size", "sudo dnf info {{package}}"},
-		{"enable copr", "enable a fedora copr repository", "sudo dnf copr enable {{owner/project}}"},
+		{"enable copr", "enable a fedora copr repository", "sudo dnf copr enable {{copr_project}}"},
 		{"download upgrade", "download a fedora release upgrade for an offline upgrade", "sudo dnf system-upgrade download --releasever={{version}}"},
 		{"package files", "list the files owned by an installed package with rpmquery", "rpmquery -ql {{package}}"},
 		{"transaction details", "show the packages in a dnf transaction", "sudo dnf history info {{id}}"},

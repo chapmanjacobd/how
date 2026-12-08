@@ -218,14 +218,14 @@ func TestJohannstNotesRecipeTricksRank(t *testing.T) {
 			platform: "linux",
 			shell:    "bash",
 			query:    "Pin all tasks of a new command to a CPU list.",
-			want:     "taskset -ac {{cpu-list}} {{command}}",
+			want:     "taskset -ac {{cpu_list}} {{command}}",
 		},
 		{
 			name:     "029-pin-all-tasks-of-an-already-running-process",
 			platform: "linux",
 			shell:    "bash",
 			query:    "Pin all tasks of an already running process.",
-			want:     "taskset -ac {{cpu-list}} -p {{pid}}",
+			want:     "taskset -ac {{cpu_list}} -p {{pid}}",
 		},
 		{
 			name:     "030-list-failed-units-in-the-current-user-s-service-manager",
@@ -1387,7 +1387,7 @@ func TestJohannstNotesRecipeTricksRank(t *testing.T) {
 			platform: "linux",
 			shell:    "zsh",
 			query:    "Tie an array to a string with a separator in zsh.",
-			want:     "typeset -T {{VEC}} {{vec}} '|'",
+			want:     "typeset -T {{array}} {{vec}} '|'",
 		},
 		{
 			name:     "196-declare-a-zsh-array-that-drops-duplicate-elements-automatica",

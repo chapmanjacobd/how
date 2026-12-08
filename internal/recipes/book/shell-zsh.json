@@ -1532,7 +1532,7 @@
   {
     "title": "zsh",
     "description": "Tie an array to a string with a separator in zsh.",
-    "command": "typeset -T {{VEC}} {{vec}} '|'",
+    "command": "typeset -T {{array}} {{vec}} '|'",
     "keywords": []
   },
   {
@@ -1562,7 +1562,7 @@
   {
     "title": "antibody",
     "description": "Bundle zsh plugins for static loading",
-    "command": "antibody bundle < {{~/.zsh_plugins.txt}} > {{~/.zsh_plugins.sh}}",
+    "command": "antibody bundle < {{source}} > {{destination}}",
     "keywords": [
       "bundle",
       "zsh",

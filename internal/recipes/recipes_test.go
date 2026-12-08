@@ -1,6 +1,7 @@
 package recipes
 
 import (
+	"regexp"
 	"strings"
 	"testing"
 
@@ -51,6 +52,48 @@ func TestLoad(t *testing.T) {
 	if len(seen) < len(entries)-2 {
 		t.Errorf("only %d unique commands for %d entries", len(seen), len(entries))
 	}
+}
+
+// TestPlaceholderNamesAreUniform keeps how placeholders lowercase and free of
+// path or address syntax. Commands also contain native Go template actions,
+// such as {{.Names}} and {{range .}}, and value alternatives, such as
+// {{Inbound|Outbound}}; those are not how placeholders and are left alone.
+func TestPlaceholderNamesAreUniform(t *testing.T) {
+	entries, err := Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	placeholderRE := regexp.MustCompile(`\{\{([^{}]*)\}\}`)
+	for _, entry := range entries {
+		for _, match := range placeholderRE.FindAllStringSubmatch(entry.Command, -1) {
+			key := match[1]
+			if isNativeTemplateKey(key) || strings.Contains(key, "|") {
+				continue
+			}
+			if strings.ContainsAny(key, "ABCDEFGHIJKLMNOPQRSTUVWXYZ/\\~@:, ") {
+				t.Errorf("recipe %q command %q has non-uniform placeholder %q; use a lowercase snake_case name",
+					entry.Title, entry.Command, key)
+			}
+		}
+	}
+}
+
+func isNativeTemplateKey(key string) bool {
+	key = strings.TrimSpace(key)
+	if strings.HasPrefix(key, ".") || strings.Contains(key, `"`) {
+		return true
+	}
+	switch key {
+	case "end", "else", "break", "continue":
+		return true
+	}
+	for _, prefix := range []string{"range ", "if ", "with ", "define ", "template ", "block "} {
+		if strings.HasPrefix(key, prefix) {
+			return true
+		}
+	}
+	return false
 }
 
 // TestRecipeCommandsAreUniquePerEnvironment keeps the book free of two entries
@@ -992,7 +1035,7 @@ func TestOSXRecipeTricksRank(t *testing.T) {
 		{"Show the last boot time", `sysctl -n kern.boottime`},
 		{"Show what is preventing the Mac from sleeping", `pmset -g assertions`},
 		{"Show the CPU thermal pressure", `pmset -g therm`},
-		{"Schedule a one-time sleep", `sudo pmset schedule sleep "{{MM/dd/yy HH:mm:ss}}"`},
+		{"Schedule a one-time sleep", `sudo pmset schedule sleep "{{datetime}}"`},
 		{"Cancel all scheduled sleep and wake events", `sudo pmset schedule cancelall`},
 		{"Enable Low Power Mode on battery power", `sudo pmset -b lowpowermode 1`},
 		{"Run the daily, weekly, and monthly maintenance scripts", `sudo periodic daily weekly monthly`},
@@ -1029,23 +1072,23 @@ func TestOSXRecipeTricksRank(t *testing.T) {
 		{"Stop macOS from writing .DS_Store files on network volumes", `defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true`},
 		{"Stop macOS from writing .DS_Store files on USB volumes", `defaults write com.apple.desktopservices DSDontWriteUSBStores -bool true`},
 		{"Flush the DNS cache", `sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder`},
-		{"Show the DNS servers for a network service", `networksetup -getdnsservers "{{Wi-Fi}}"`},
-		{"Set DNS servers for a network service", `sudo networksetup -setdnsservers "{{Wi-Fi}}" {{1.1.1.1}} {{8.8.8.8}}`},
-		{"Reset DNS servers for a network service to DHCP", `sudo networksetup -setdnsservers "{{Wi-Fi}}" Empty`},
+		{"Show the DNS servers for a network service", `networksetup -getdnsservers "{{network_service}}"`},
+		{"Set DNS servers for a network service", `sudo networksetup -setdnsservers "{{network_service}}" {{dns1}} {{dns2}}`},
+		{"Reset DNS servers for a network service to DHCP", `sudo networksetup -setdnsservers "{{network_service}}" Empty`},
 		{"List hardware network ports", `networksetup -listallhardwareports`},
 		{"Turn Wi-Fi off", `networksetup -setairportpower {{en0}} off`},
 		{"Turn Wi-Fi on", `networksetup -setairportpower {{en0}} on`},
 		{"List saved Wi-Fi networks", `networksetup -listpreferredwirelessnetworks {{en0}}`},
 		{"Forget a saved Wi-Fi network", `sudo networksetup -removepreferredwirelessnetwork {{en0}} "{{ssid}}"`},
 		{"List network locations", `networksetup -listlocations`},
-		{"Switch to a network location", `networksetup -switchtolocation "{{Home}}"`},
+		{"Switch to a network location", `networksetup -switchtolocation "{{location}}"`},
 		{"Show full DHCP information for an interface", `ipconfig getsummary {{en0}}`},
 		{"Renew the DHCP lease for an interface", `sudo ipconfig set {{en0}} DHCP`},
 		{"Show Wi-Fi signal and connection diagnostics", `sudo wdutil info`},
 		{"Show the default gateway", `route -n get default`},
 		{"List VPN connections", `scutil --nc list`},
-		{"Start a VPN connection", `scutil --nc start "{{VPN}}"`},
-		{"Stop a VPN connection", `scutil --nc stop "{{VPN}}"`},
+		{"Start a VPN connection", `scutil --nc start "{{vpn_name}}"`},
+		{"Stop a VPN connection", `scutil --nc stop "{{vpn_name}}"`},
 		{"Show the local hostname", `scutil --get LocalHostName`},
 		{"Set the local hostname", `sudo scutil --set LocalHostName {{name}}`},
 		{"Discover AirPlay devices with Bonjour on the local network", `dns-sd -B _airplay._tcp local`},
@@ -1067,16 +1110,16 @@ func TestOSXRecipeTricksRank(t *testing.T) {
 		{"Eject all ejectable disks", `osascript -e 'tell application "Finder" to eject (every disk whose ejectable is true)'`},
 		{"List login items", `osascript -e 'tell application "System Events" to get the name of every login item'`},
 		{"Open a URL in the default browser", `open "{{url}}"`},
-		{"Open a file with a specific application", `open -a "{{Application}}" {{path}}`},
-		{"Open an application and wait for it to exit", `open -W -a "{{Application}}"`},
-		{"Launch an application with arguments", `open -a "{{Application}}" --args {{arguments}}`},
+		{"Open a file with a specific application", `open -a "{{app}}" {{path}}`},
+		{"Open an application and wait for it to exit", `open -W -a "{{app}}"`},
+		{"Launch an application with arguments", `open -a "{{app}}" --args {{arguments}}`},
 		{"Open a file in the default text editor", `open -t {{path}}`},
 		{"Show the bundle ID of the frontmost application", `lsappinfo info -only bundleID $(lsappinfo front)`},
 		{"Show the name of the frontmost application", `lsappinfo info -only name $(lsappinfo front)`},
-		{"Resize an image on macOS to fit within a maximum dimension", `sips -Z {{1920}} {{path}} --out {{destination}}`},
-		{"Rotate an image", `sips -r {{90}} {{path}} --out {{destination}}`},
-		{"Set the JPEG quality of an image", `sips -s format jpeg -s formatOptions {{80}} {{path}} --out {{destination}}`},
-		{"Set the DPI of an image", `sips -s dpiWidth {{300}} -s dpiHeight {{300}} {{path}} --out {{destination}}`},
+		{"Resize an image on macOS to fit within a maximum dimension", `sips -Z {{max_dimension}} {{path}} --out {{destination}}`},
+		{"Rotate an image", `sips -r {{degrees}} {{path}} --out {{destination}}`},
+		{"Set the JPEG quality of an image", `sips -s format jpeg -s formatOptions {{quality}} {{path}} --out {{destination}}`},
+		{"Set the DPI of an image", `sips -s dpiWidth {{dpi}} -s dpiHeight {{dpi}} {{path}} --out {{destination}}`},
 		{"Flip an image horizontally on macOS", `sips -f horizontal {{path}} --out {{destination}}`},
 		{"Crop an image to a specific size", `sips --cropToHeightWidth {{height}} {{width}} {{path}} --out {{destination}}`},
 		{"Convert an iconset folder to an icns file", `iconutil -c icns {{icon.iconset}}`},
@@ -1087,7 +1130,7 @@ func TestOSXRecipeTricksRank(t *testing.T) {
 		{"Take a screenshot in JPEG format", `screencapture -t jpg {{path}}`},
 		{"Convert audio to AAC in an M4A container", `afconvert -f m4af -d aac {{path}} {{destination}}`},
 		{"Convert audio to 16-bit WAV", `afconvert -f WAVE -d LEI16 {{path}} {{destination}}`},
-		{"Play an audio file at half volume on macOS", `afplay -v {{0.5}} {{path}}`},
+		{"Play an audio file at half volume on macOS", `afplay -v {{volume}} {{path}}`},
 		{"Convert a document to DOCX", `textutil -convert docx {{path}}`},
 		{"Read a password from the keychain", `security find-generic-password -a {{account}} -s {{service}} -w`},
 		{"Store a password in the keychain", `security add-generic-password -a {{account}} -s {{service}} -w {{password}}`},
@@ -1096,7 +1139,7 @@ func TestOSXRecipeTricksRank(t *testing.T) {
 		{"Show the default keychain", `security default-keychain`},
 		{"Lock the default keychain", `security lock-keychain`},
 		{"Unlock the default keychain", `security unlock-keychain`},
-		{"Make a keychain lock after 15 minutes", `security set-keychain-settings -lut {{900}}`},
+		{"Make a keychain lock after 15 minutes", `security set-keychain-settings -lut {{seconds}}`},
 		{"Show the signature details of an application", `codesign -dvvv {{app}}`},
 		{"Show the entitlements of an application", `codesign -d --entitlements :- {{app}}`},
 		{"Ad-hoc sign an application", `codesign --force --deep --sign - {{app}}`},
@@ -1153,7 +1196,7 @@ func TestOSXRecipeTricksRank(t *testing.T) {
 		{"Stop Finder from warning when changing a file extension", `defaults write com.apple.finder FXEnableExtensionChangeWarning -bool false; killall Finder`},
 		{"Stop Finder from warning when emptying the Trash", `defaults write com.apple.finder WarnOnEmptyTrash -bool false; killall Finder`},
 		{"Enable Dock autohide", `defaults write com.apple.dock autohide -bool true; killall Dock`},
-		{"Set the Dock icon size", `defaults write com.apple.dock tilesize -int {{36}}; killall Dock`},
+		{"Set the Dock icon size", `defaults write com.apple.dock tilesize -int {{size}}; killall Dock`},
 		{"Remove the Dock autohide animation", `defaults write com.apple.dock autohide-time-modifier -float 0; killall Dock`},
 		{"Use the scale effect when minimizing windows", `defaults write com.apple.dock mineffect -string scale; killall Dock`},
 		{"Minimize windows into their application icons", `defaults write com.apple.dock minimize-to-application -bool true; killall Dock`},
@@ -1197,8 +1240,8 @@ func TestOSXRecipeTricksRank(t *testing.T) {
 		{"Create a disk image from a folder", `hdiutil create -srcfolder {{path}} {{destination}}`},
 		{"Verify a disk image", `hdiutil verify {{path}}`},
 		{"Show the MAC address of an interface", `networksetup -getmacaddress {{en0}}`},
-		{"Configure an interface to use DHCP", `sudo networksetup -setdhcp "{{Wi-Fi}}"`},
-		{"Configure an interface with a static IP address", `sudo networksetup -setmanual "{{Wi-Fi}}" {{ip_address}} {{subnet_mask}} {{router}}`},
+		{"Configure an interface to use DHCP", `sudo networksetup -setdhcp "{{network_service}}"`},
+		{"Configure an interface with a static IP address", `sudo networksetup -setmanual "{{network_service}}" {{ip_address}} {{subnet_mask}} {{router}}`},
 		{"Check whether Wi-Fi is on", `networksetup -getairportpower {{en0}}`},
 		{"Erase the unified system log", `sudo log erase --all`},
 		{"Add an application to the login items", `osascript -e 'tell application "System Events" to make login item at end with properties {path:"{{path}}", hidden:false}'`},

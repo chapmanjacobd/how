@@ -192,7 +192,7 @@
   {
     "title": "pmset",
     "description": "Schedule a one-time sleep",
-    "command": "sudo pmset schedule sleep \"{{MM/dd/yy HH:mm:ss}}\"",
+    "command": "sudo pmset schedule sleep \"{{datetime}}\"",
     "keywords": [
       "schedule",
       "sleep",
@@ -711,7 +711,7 @@
   {
     "title": "networksetup",
     "description": "Show the DNS servers for a network service",
-    "command": "networksetup -getdnsservers \"{{Wi-Fi}}\"",
+    "command": "networksetup -getdnsservers \"{{network_service}}\"",
     "keywords": [
       "show",
       "dns",
@@ -725,7 +725,7 @@
   {
     "title": "networksetup",
     "description": "Set DNS servers for a network service",
-    "command": "sudo networksetup -setdnsservers \"{{Wi-Fi}}\" {{1.1.1.1}} {{8.8.8.8}}",
+    "command": "sudo networksetup -setdnsservers \"{{network_service}}\" {{dns1}} {{dns2}}",
     "keywords": [
       "set",
       "dns",
@@ -739,7 +739,7 @@
   {
     "title": "networksetup",
     "description": "Reset DNS servers for a network service to DHCP",
-    "command": "sudo networksetup -setdnsservers \"{{Wi-Fi}}\" Empty",
+    "command": "sudo networksetup -setdnsservers \"{{network_service}}\" Empty",
     "keywords": [
       "reset",
       "dns",
@@ -836,7 +836,7 @@
   {
     "title": "networksetup",
     "description": "Switch to a network location",
-    "command": "networksetup -switchtolocation \"{{Home}}\"",
+    "command": "networksetup -switchtolocation \"{{location}}\"",
     "keywords": [
       "switch",
       "network",
@@ -917,7 +917,7 @@
   {
     "title": "scutil",
     "description": "Start a VPN connection",
-    "command": "scutil --nc start \"{{VPN}}\"",
+    "command": "scutil --nc start \"{{vpn_name}}\"",
     "keywords": [
       "start",
       "connect",
@@ -931,7 +931,7 @@
   {
     "title": "scutil",
     "description": "Stop a VPN connection",
-    "command": "scutil --nc stop \"{{VPN}}\"",
+    "command": "scutil --nc stop \"{{vpn_name}}\"",
     "keywords": [
       "stop",
       "disconnect",
@@ -1238,7 +1238,7 @@
   {
     "title": "open",
     "description": "Open a file with a specific application",
-    "command": "open -a \"{{Application}}\" {{path}}",
+    "command": "open -a \"{{app}}\" {{path}}",
     "keywords": [
       "file",
       "specific",
@@ -1251,7 +1251,7 @@
   {
     "title": "open",
     "description": "Open an application and wait for it to exit",
-    "command": "open -W -a \"{{Application}}\"",
+    "command": "open -W -a \"{{app}}\"",
     "keywords": [
       "application",
       "wait",
@@ -1264,7 +1264,7 @@
   {
     "title": "open",
     "description": "Launch an application with arguments",
-    "command": "open -a \"{{Application}}\" --args {{arguments}}",
+    "command": "open -a \"{{app}}\" --args {{arguments}}",
     "keywords": [
       "launch",
       "application",
@@ -1291,7 +1291,7 @@
   {
     "title": "sips",
     "description": "Resize an image on macOS to fit within a maximum dimension",
-    "command": "sips -Z {{1920}} {{path}} --out {{destination}}",
+    "command": "sips -Z {{max_dimension}} {{path}} --out {{destination}}",
     "keywords": [
       "resize",
       "image",
@@ -1305,7 +1305,7 @@
   {
     "title": "sips",
     "description": "Rotate an image",
-    "command": "sips -r {{90}} {{path}} --out {{destination}}",
+    "command": "sips -r {{degrees}} {{path}} --out {{destination}}",
     "keywords": [
       "rotate",
       "image",
@@ -1318,7 +1318,7 @@
   {
     "title": "sips",
     "description": "Set the JPEG quality of an image",
-    "command": "sips -s format jpeg -s formatOptions {{80}} {{path}} --out {{destination}}",
+    "command": "sips -s format jpeg -s formatOptions {{quality}} {{path}} --out {{destination}}",
     "keywords": [
       "set",
       "jpeg",
@@ -1332,7 +1332,7 @@
   {
     "title": "sips",
     "description": "Set the DPI of an image",
-    "command": "sips -s dpiWidth {{300}} -s dpiHeight {{300}} {{path}} --out {{destination}}",
+    "command": "sips -s dpiWidth {{dpi}} -s dpiHeight {{dpi}} {{path}} --out {{destination}}",
     "keywords": [
       "set",
       "dpi",
@@ -1485,7 +1485,7 @@
   {
     "title": "afplay",
     "description": "Play an audio file at half volume on macOS",
-    "command": "afplay -v {{0.5}} {{path}}",
+    "command": "afplay -v {{volume}} {{path}}",
     "keywords": [
       "play",
       "audio",
@@ -1605,7 +1605,7 @@
   {
     "title": "security",
     "description": "Make a keychain lock after 15 minutes",
-    "command": "security set-keychain-settings -lut {{900}}",
+    "command": "security set-keychain-settings -lut {{seconds}}",
     "keywords": [
       "make",
       "keychain",
@@ -2338,7 +2338,7 @@
   {
     "title": "defaults",
     "description": "Set the Dock icon size",
-    "command": "defaults write com.apple.dock tilesize -int {{36}}; killall Dock",
+    "command": "defaults write com.apple.dock tilesize -int {{size}}; killall Dock",
     "keywords": [
       "set",
       "dock",
@@ -2954,7 +2954,7 @@
   {
     "title": "networksetup",
     "description": "Configure an interface to use DHCP",
-    "command": "sudo networksetup -setdhcp \"{{Wi-Fi}}\"",
+    "command": "sudo networksetup -setdhcp \"{{network_service}}\"",
     "keywords": [
       "configure",
       "interface",
@@ -2968,7 +2968,7 @@
   {
     "title": "networksetup",
     "description": "Configure an interface with a static IP address",
-    "command": "sudo networksetup -setmanual \"{{Wi-Fi}}\" {{ip_address}} {{subnet_mask}} {{router}}",
+    "command": "sudo networksetup -setmanual \"{{network_service}}\" {{ip_address}} {{subnet_mask}} {{router}}",
     "keywords": [
       "configure",
       "interface",

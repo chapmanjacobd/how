@@ -94,7 +94,7 @@ func TestNaviTldrPagesRecipeTricksRank(t *testing.T) {
 			shell:    "bash",
 			display:  "",
 			query:    "reverse file order and print a separator before each file with tac",
-			want:     "tac -b {{path...}}",
+			want:     "tac -b {{paths}}",
 		},
 		{
 			name:     "009-mkfs-ext2",
@@ -102,7 +102,7 @@ func TestNaviTldrPagesRecipeTricksRank(t *testing.T) {
 			shell:    "bash",
 			display:  "",
 			query:    "create an ext2 filesystem on a partition",
-			want:     "mkfs.ext2 {{/dev/sdb1}}",
+			want:     "mkfs.ext2 {{device}}",
 		},
 		{
 			name:     "010-mkfs-ext3",
@@ -110,7 +110,7 @@ func TestNaviTldrPagesRecipeTricksRank(t *testing.T) {
 			shell:    "bash",
 			display:  "",
 			query:    "create an ext3 filesystem on a partition",
-			want:     "mkfs.ext3 {{/dev/sdb1}}",
+			want:     "mkfs.ext3 {{device}}",
 		},
 		{
 			name:     "011-mkfs-vfat",
@@ -118,7 +118,7 @@ func TestNaviTldrPagesRecipeTricksRank(t *testing.T) {
 			shell:    "bash",
 			display:  "",
 			query:    "create a fat filesystem with a volume label",
-			want:     "mkfs.vfat -n {{volume_name}} {{/dev/sdb1}}",
+			want:     "mkfs.vfat -n {{volume_name}} {{device}}",
 		},
 		{
 			name:     "012-mkfs-vfat",
@@ -126,7 +126,7 @@ func TestNaviTldrPagesRecipeTricksRank(t *testing.T) {
 			shell:    "bash",
 			display:  "",
 			query:    "create a fat filesystem with five file allocation tables",
-			want:     "mkfs.vfat -f 5 {{/dev/sdb1}}",
+			want:     "mkfs.vfat -f 5 {{device}}",
 		},
 		{
 			name:     "013-parted",
@@ -134,7 +134,7 @@ func TestNaviTldrPagesRecipeTricksRank(t *testing.T) {
 			shell:    "bash",
 			display:  "",
 			query:    "create a new partition table with a specified label type",
-			want:     "parted --script {{/dev/sdX}} mklabel {{gpt|msdos}}",
+			want:     "parted --script {{device}} mklabel {{gpt|msdos}}",
 		},
 		{
 			name:     "014-tune2fs",
@@ -142,7 +142,7 @@ func TestNaviTldrPagesRecipeTricksRank(t *testing.T) {
 			shell:    "bash",
 			display:  "",
 			query:    "toggle a filesystem mount option with tune2fs without rewriting the filesystem",
-			want:     "tune2fs -o^{{nobarrier}} {{/dev/sdXN}}",
+			want:     "tune2fs -o^{{nobarrier}} {{device}}",
 		},
 		{
 			name:     "015-loadkeys",
@@ -286,7 +286,7 @@ func TestNaviTldrPagesRecipeTricksRank(t *testing.T) {
 			shell:    "bash",
 			display:  "",
 			query:    "search fedora packages by keyword",
-			want:     "dnf5 search {{keyword...}}",
+			want:     "dnf5 search {{keywords}}",
 		},
 		{
 			name:     "033-dnf5",
@@ -302,7 +302,7 @@ func TestNaviTldrPagesRecipeTricksRank(t *testing.T) {
 			shell:    "bash",
 			display:  "",
 			query:    "install one or more fedora packages",
-			want:     "dnf5 install {{package...}}",
+			want:     "dnf5 install {{packages}}",
 		},
 		{
 			name:     "035-dnf5",
@@ -310,7 +310,7 @@ func TestNaviTldrPagesRecipeTricksRank(t *testing.T) {
 			shell:    "bash",
 			display:  "",
 			query:    "remove one or more fedora packages",
-			want:     "dnf5 remove {{package...}}",
+			want:     "dnf5 remove {{packages}}",
 		},
 		{
 			name:     "036-dnf5",
@@ -398,7 +398,7 @@ func TestNaviTldrPagesRecipeTricksRank(t *testing.T) {
 			shell:    "cmd",
 			display:  "",
 			query:    "create a windows service",
-			want:     "sc.exe create {{service_name}} binpath= {{path\\to\\service_binary}}",
+			want:     "sc.exe create {{service_name}} binpath= {{path}}",
 		},
 		{
 			name:     "047-sc-exe",
@@ -486,7 +486,7 @@ func TestNaviTldrPagesRecipeTricksRank(t *testing.T) {
 			shell:    "zsh",
 			display:  "",
 			query:    "bundle zsh plugins for static loading",
-			want:     "antibody bundle < {{~/.zsh_plugins.txt}} > {{~/.zsh_plugins.sh}}",
+			want:     "antibody bundle < {{source}} > {{destination}}",
 		},
 		{
 			name:     "058-helix",
@@ -542,7 +542,7 @@ func TestNaviTldrPagesRecipeTricksRank(t *testing.T) {
 			shell:    "bash",
 			display:  "",
 			query:    "download files from a hugging face repository",
-			want:     "huggingface-cli download --repo-type {{repo_type}} {{repo_id}} {{filename...}}",
+			want:     "huggingface-cli download --repo-type {{repo_type}} {{repo_id}} {{filenames}}",
 		},
 		{
 			name:     "065-huggingface-cli",
@@ -614,7 +614,7 @@ func TestNaviTldrPagesRecipeTricksRank(t *testing.T) {
 			shell:    "bash",
 			display:  "",
 			query:    "look up end-of-life dates for one or more products",
-			want:     "eol {{product...}} --format {{format}}",
+			want:     "eol {{products}} --format {{format}}",
 		},
 		{
 			name:     "074-conan",
@@ -638,7 +638,7 @@ func TestNaviTldrPagesRecipeTricksRank(t *testing.T) {
 			shell:    "bash",
 			display:  "",
 			query:    "install, update, or remove grafana plugins",
-			want:     "grafana-cli plugins {{install|update|remove}} {{plugin...}}",
+			want:     "grafana-cli plugins {{install|update|remove}} {{plugins}}",
 		},
 		{
 			name:     "077-ibmcloud",
@@ -654,7 +654,7 @@ func TestNaviTldrPagesRecipeTricksRank(t *testing.T) {
 			shell:    "bash",
 			display:  "",
 			query:    "run a headless locust load test",
-			want:     "locust --no-web --clients={{100}} --hatch-rate={{1}} --host={{url}}",
+			want:     "locust --no-web --clients={{clients}} --hatch-rate={{hatch_rate}} --host={{url}}",
 		},
 		{
 			name:     "079-meson",
@@ -710,7 +710,7 @@ func TestNaviTldrPagesRecipeTricksRank(t *testing.T) {
 			shell:    "posix",
 			display:  "",
 			query:    "list contexts from a merged custom kubeconfig file",
-			want:     "export KUBECONFIG=\"{{$HOME/.kube/config:path/to/custom/kubeconfig.yaml}}\" kubectl config get-contexts",
+			want:     "export KUBECONFIG=\"{{path}}\" kubectl config get-contexts",
 		},
 		{
 			name:     "086-ssh-keygen",
@@ -718,7 +718,7 @@ func TestNaviTldrPagesRecipeTricksRank(t *testing.T) {
 			shell:    "bash",
 			display:  "",
 			query:    "change a private key's format in place",
-			want:     "ssh-keygen -p -N \"\" -m PEM -f {{~/.ssh/key}}",
+			want:     "ssh-keygen -p -N \"\" -m PEM -f {{path}}",
 		},
 		{
 			name:     "087-ssh",
@@ -726,7 +726,7 @@ func TestNaviTldrPagesRecipeTricksRank(t *testing.T) {
 			shell:    "bash",
 			display:  "",
 			query:    "ssh -L 9999:example.org:80 -N -T user@host",
-			want:     "ssh -L {{9999}}:{{example.org}}:{{80}} -N -T {{user}}@{{host}}",
+			want:     "ssh -L {{local_port}}:{{remote_host}}:{{remote_port}} -N -T {{user}}@{{host}}",
 		},
 		{
 			name:     "088-cloudflared",
@@ -742,7 +742,7 @@ func TestNaviTldrPagesRecipeTricksRank(t *testing.T) {
 			shell:    "bash",
 			display:  "",
 			query:    "analyze docker image layers with dockerslim",
-			want:     "docker-slim xray --target {{image:tag}}",
+			want:     "docker-slim xray --target {{image_name}}",
 		},
 		{
 			name:     "090-docker-slim",
@@ -750,7 +750,7 @@ func TestNaviTldrPagesRecipeTricksRank(t *testing.T) {
 			shell:    "bash",
 			display:  "",
 			query:    "lint a dockerfile with dockerslim",
-			want:     "docker-slim lint --target {{path_to_Dockerfile}}",
+			want:     "docker-slim lint --target {{path}}",
 		},
 		{
 			name:     "091-docker-slim",
@@ -758,7 +758,7 @@ func TestNaviTldrPagesRecipeTricksRank(t *testing.T) {
 			shell:    "bash",
 			display:  "",
 			query:    "build an optimized image with dockerslim",
-			want:     "docker-slim build {{image:tag}}",
+			want:     "docker-slim build {{image_name}}",
 		},
 		{
 			name:     "092-qemu-img",
@@ -798,7 +798,7 @@ func TestNaviTldrPagesRecipeTricksRank(t *testing.T) {
 			shell:    "bash",
 			display:  "",
 			query:    "open multiple ssh sessions in separate windows",
-			want:     "mssh {{user@host1}} {{user@host2}}",
+			want:     "mssh {{user}}@{{host1}} {{user}}@{{host2}}",
 		},
 		{
 			name:     "097-mlr",
@@ -830,7 +830,7 @@ func TestNaviTldrPagesRecipeTricksRank(t *testing.T) {
 			shell:    "bash",
 			display:  "",
 			query:    "merge several pdf files into one",
-			want:     "pdftk {{file1.pdf file2.pdf ...}} cat output {{output.pdf}}",
+			want:     "pdftk {{files}} cat output {{destination}}",
 		},
 		{
 			name:     "101-libreoffice",
@@ -838,7 +838,7 @@ func TestNaviTldrPagesRecipeTricksRank(t *testing.T) {
 			shell:    "bash",
 			display:  "",
 			query:    "open one or more files read-only",
-			want:     "libreoffice --view {{file...}}",
+			want:     "libreoffice --view {{files}}",
 		},
 		{
 			name:     "102-libreoffice",
@@ -846,7 +846,7 @@ func TestNaviTldrPagesRecipeTricksRank(t *testing.T) {
 			shell:    "bash",
 			display:  "",
 			query:    "print file contents to stdout",
-			want:     "libreoffice --cat {{file...}}",
+			want:     "libreoffice --cat {{files}}",
 		},
 		{
 			name:     "103-libreoffice",
@@ -854,7 +854,7 @@ func TestNaviTldrPagesRecipeTricksRank(t *testing.T) {
 			shell:    "bash",
 			display:  "",
 			query:    "print files with a specific printer",
-			want:     "libreoffice --pt {{printer_name}} {{file...}}",
+			want:     "libreoffice --pt {{printer_name}} {{files}}",
 		},
 		{
 			name:     "104-perldoc",
@@ -894,7 +894,7 @@ func TestNaviTldrPagesRecipeTricksRank(t *testing.T) {
 			shell:    "bash",
 			display:  "",
 			query:    "list duplicate or similar files in directories",
-			want:     "czkawka-cli {{dup|image}} --directories {{path_to_directory...}}",
+			want:     "czkawka-cli {{dup|image}} --directories {{directories}}",
 		},
 		{
 			name:     "109-czkawka-cli",
@@ -902,7 +902,7 @@ func TestNaviTldrPagesRecipeTricksRank(t *testing.T) {
 			shell:    "bash",
 			display:  "",
 			query:    "find duplicate files and delete them with a chosen method",
-			want:     "czkawka-cli dup --directories {{path_to_directory...}} --delete-method {{AEN|AEO|ON|OO|HARD|NONE}}",
+			want:     "czkawka-cli dup --directories {{directories}} --delete-method {{AEN|AEO|ON|OO|HARD|NONE}}",
 		},
 		{
 			name:     "110-fclones",
@@ -926,7 +926,7 @@ func TestNaviTldrPagesRecipeTricksRank(t *testing.T) {
 			shell:    "bash",
 			display:  "",
 			query:    "show historical end balances for a period",
-			want:     "hledger balance --historical --period '{{quarterly in 2024}}' {{assets}} {{liabilities}}",
+			want:     "hledger balance --historical --period '{{period}}' {{assets}} {{liabilities}}",
 		},
 		{
 			name:     "113-minetest",
@@ -982,7 +982,7 @@ func TestNaviTldrPagesRecipeTricksRank(t *testing.T) {
 			shell:    "bash",
 			display:  "",
 			query:    "publish the contents of a file from stdin",
-			want:     "mosquitto_pub -t {{sensors/temperature}} -s < {{data.txt}}",
+			want:     "mosquitto_pub -t {{topic}} -s < {{data.txt}}",
 		},
 		{
 			name:     "120-journalctl",
@@ -1030,7 +1030,7 @@ func TestNaviTldrPagesRecipeTricksRank(t *testing.T) {
 			shell:    "bash",
 			display:  "wayland",
 			query:    "set the wallpaper on specific outputs",
-			want:     "swww img -o {{output1,output2}} {{path_to_image}}",
+			want:     "swww img -o {{outputs}} {{path_to_image}}",
 		},
 		{
 			name:     "126-swww",
@@ -1070,7 +1070,7 @@ func TestNaviTldrPagesRecipeTricksRank(t *testing.T) {
 			shell:    "bash",
 			display:  "",
 			query:    "play a wav file at a specific volume",
-			want:     "pw-play --volume={{0.1}} {{path_to_file.wav}}",
+			want:     "pw-play --volume={{volume}} {{path_to_file.wav}}",
 		},
 		{
 			name:     "131-pw-record",
@@ -1086,7 +1086,7 @@ func TestNaviTldrPagesRecipeTricksRank(t *testing.T) {
 			shell:    "bash",
 			display:  "",
 			query:    "record audio at a specific volume",
-			want:     "pw-record --volume={{0.1}} {{path_to_file.wav}}",
+			want:     "pw-record --volume={{volume}} {{path_to_file.wav}}",
 		},
 		{
 			name:     "133-pw-record",
@@ -1094,7 +1094,7 @@ func TestNaviTldrPagesRecipeTricksRank(t *testing.T) {
 			shell:    "bash",
 			display:  "",
 			query:    "record audio at a specific sample rate",
-			want:     "pw-record --rate={{6000}} {{path_to_file.wav}}",
+			want:     "pw-record --rate={{sample_rate}} {{path_to_file.wav}}",
 		},
 		{
 			name:     "134-waydroid",
@@ -1110,7 +1110,7 @@ func TestNaviTldrPagesRecipeTricksRank(t *testing.T) {
 			shell:    "bash",
 			display:  "",
 			query:    "launch an android app in waydroid by package name",
-			want:     "waydroid app launch {{com.example.app}}",
+			want:     "waydroid app launch {{package}}",
 		},
 		{
 			name:     "136-hwinfo",
@@ -1126,7 +1126,7 @@ func TestNaviTldrPagesRecipeTricksRank(t *testing.T) {
 			shell:    "bash",
 			display:  "",
 			query:    "create a virtual krfb monitor",
-			want:     "krfb-virtualmonitor --resolution {{1920}}x{{1080}} --name {{monitor_name}} --password {{password}} --port {{5900}}",
+			want:     "krfb-virtualmonitor --resolution {{width}}x{{height}} --name {{monitor_name}} --password {{password}} --port {{port}}",
 		},
 		{
 			name:     "138-genisoimage",
@@ -1198,7 +1198,7 @@ func TestNaviTldrPagesRecipeTricksRank(t *testing.T) {
 			shell:    "bash",
 			display:  "",
 			query:    "dither with the atkinson method and a fixed seed",
-			want:     "ppmditherbw -atkinson -randomseed {{1337}} {{path_to_image.pgm}} > {{path_to_output.pgm}}",
+			want:     "ppmditherbw -atkinson -randomseed {{seed}} {{path_to_image.pgm}} > {{path_to_output.pgm}}",
 		},
 		{
 			name:     "147-pampick",
@@ -1206,7 +1206,7 @@ func TestNaviTldrPagesRecipeTricksRank(t *testing.T) {
 			shell:    "bash",
 			display:  "",
 			query:    "pick images from a pam stream",
-			want:     "pampick {{image_number...}} < {{path_to_image.pam}} > {{path_to_output.pam}}",
+			want:     "pampick {{image_numbers}} < {{path_to_image.pam}} > {{path_to_output.pam}}",
 		},
 		{
 			name:     "148-pamshadedrelief",
@@ -1366,7 +1366,7 @@ func TestNaviTldrPagesRecipeTricksRank(t *testing.T) {
 			shell:    "bash",
 			display:  "",
 			query:    "roll dice until the result is greater than a threshold",
-			want:     "roll \"{{2d20}}>{{10}}\"",
+			want:     "roll \"{{dice}}>{{target}}\"",
 		},
 		{
 			name:     "168-protonvpn",

@@ -676,7 +676,7 @@
   {
     "title": "test",
     "description": "Test whether a variable is empty",
-    "command": "[ -z \"$var\" ] && echo \"{{empty message}}\"",
+    "command": "[ -z \"$var\" ] && echo \"{{message}}\"",
     "keywords": [
       "variable",
       "empty",
@@ -688,7 +688,7 @@
   {
     "title": "test",
     "description": "Test whether a variable is non-empty and echo a fallback",
-    "command": "test -n \"$var\" && echo \"$var\" || echo \"{{unset message}}\"",
+    "command": "test -n \"$var\" && echo \"$var\" || echo \"{{message}}\"",
     "keywords": [
       "variable",
       "non-empty",

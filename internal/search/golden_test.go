@@ -31,9 +31,9 @@ func TestRecipesHandleCommonRequests(t *testing.T) {
 		{"extract a tar.gz file", "tar xf {{path}}"},
 		{"compress a folder", "tar czf {{destination}} {{path}}"},
 		{"change file permissions", "chmod {{mode}} {{path}}"},
-		{"format a disk", "sudo mkfs {{/dev/sdXY}}"},
-		{"format a usb drive", "sudo mkfs.vfat {{/dev/sdX}}"},
-		{"create a filesystem", "sudo mkfs {{/dev/sdXY}}"},
+		{"format a disk", "sudo mkfs {{device}}"},
+		{"format a usb drive", "sudo mkfs.vfat {{device}}"},
+		{"create a filesystem", "sudo mkfs {{device}}"},
 		{"find which files changed today", "find {{path}} -type f -mtime 0"},
 		{"squash the last 3 commits", "git rebase -i HEAD~{{count}}"},
 		{"rebase onto main", "git rebase {{branch}}"},
@@ -49,7 +49,7 @@ func TestRecipesHandleCommonRequests(t *testing.T) {
 		{"stop all docker containers", "docker stop $(docker ps -q)"},
 		{"delete all local branches", "git branch | grep -v '\\*' | xargs -r git branch -d"},
 		{"see running processes", "ps aux"},
-		{"change my shell", "chsh -s {{path/to/shell}}"},
+		{"change my shell", "chsh -s {{path}}"},
 		{"stash my changes", "git stash push"},
 	}
 	for _, tt := range tests {

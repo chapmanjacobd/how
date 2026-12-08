@@ -25266,7 +25266,7 @@
   {
     "title": "huggingface-cli",
     "description": "Download files from a Hugging Face repository",
-    "command": "huggingface-cli download --repo-type {{repo_type}} {{repo_id}} {{filename...}}",
+    "command": "huggingface-cli download --repo-type {{repo_type}} {{repo_id}} {{filenames}}",
     "keywords": [
       "download",
       "files",
@@ -25362,7 +25362,7 @@
   {
     "title": "eol",
     "description": "Look up end-of-life dates for one or more products",
-    "command": "eol {{product...}} --format {{format}}",
+    "command": "eol {{products}} --format {{format}}",
     "keywords": [
       "look",
       "up",
@@ -25392,7 +25392,7 @@
   {
     "title": "grafana-cli",
     "description": "Install, update, or remove Grafana plugins",
-    "command": "grafana-cli plugins {{install|update|remove}} {{plugin...}}",
+    "command": "grafana-cli plugins {{install|update|remove}} {{plugins}}",
     "keywords": [
       "install",
       "update",
@@ -25416,7 +25416,7 @@
   {
     "title": "locust",
     "description": "Run a headless Locust load test",
-    "command": "locust --no-web --clients={{100}} --hatch-rate={{1}} --host={{url}}",
+    "command": "locust --no-web --clients={{clients}} --hatch-rate={{hatch_rate}} --host={{url}}",
     "keywords": [
       "headless",
       "load",
@@ -25498,7 +25498,7 @@
   {
     "title": "ssh",
     "description": "Forward a local port without allocating a remote shell",
-    "command": "ssh -L {{9999}}:{{example.org}}:{{80}} -N -T {{user}}@{{host}}",
+    "command": "ssh -L {{local_port}}:{{remote_host}}:{{remote_port}} -N -T {{user}}@{{host}}",
     "keywords": [
       "forward",
       "local",
@@ -25526,7 +25526,7 @@
   {
     "title": "docker-slim",
     "description": "Analyze Docker image layers with DockerSlim",
-    "command": "docker-slim xray --target {{image:tag}}",
+    "command": "docker-slim xray --target {{image_name}}",
     "keywords": [
       "analyze",
       "docker",
@@ -25538,7 +25538,7 @@
   {
     "title": "docker-slim",
     "description": "Lint a Dockerfile with DockerSlim",
-    "command": "docker-slim lint --target {{path_to_Dockerfile}}",
+    "command": "docker-slim lint --target {{path}}",
     "keywords": [
       "lint",
       "dockerfile",
@@ -25548,7 +25548,7 @@
   {
     "title": "docker-slim",
     "description": "Build an optimized image with DockerSlim",
-    "command": "docker-slim build {{image:tag}}",
+    "command": "docker-slim build {{image_name}}",
     "keywords": [
       "build",
       "optimized",
@@ -25605,7 +25605,7 @@
   {
     "title": "pdftk",
     "description": "Merge several PDF files into one",
-    "command": "pdftk {{file1.pdf file2.pdf ...}} cat output {{output.pdf}}",
+    "command": "pdftk {{files}} cat output {{destination}}",
     "keywords": [
       "merge",
       "several",
@@ -25616,7 +25616,7 @@
   {
     "title": "libreoffice",
     "description": "Open one or more files read-only",
-    "command": "libreoffice --view {{file...}}",
+    "command": "libreoffice --view {{files}}",
     "keywords": [
       "open",
       "files",
@@ -25626,7 +25626,7 @@
   {
     "title": "libreoffice",
     "description": "Print file contents to stdout",
-    "command": "libreoffice --cat {{file...}}",
+    "command": "libreoffice --cat {{files}}",
     "keywords": [
       "file",
       "contents",
@@ -25636,7 +25636,7 @@
   {
     "title": "libreoffice",
     "description": "Print files with a specific printer",
-    "command": "libreoffice --pt {{printer_name}} {{file...}}",
+    "command": "libreoffice --pt {{printer_name}} {{files}}",
     "keywords": [
       "files",
       "specific",
@@ -25679,7 +25679,7 @@
   {
     "title": "czkawka-cli",
     "description": "List duplicate or similar files in directories",
-    "command": "czkawka-cli {{dup|image}} --directories {{path_to_directory...}}",
+    "command": "czkawka-cli {{dup|image}} --directories {{directories}}",
     "keywords": [
       "duplicate",
       "similar",
@@ -25689,7 +25689,7 @@
   {
     "title": "czkawka-cli",
     "description": "Find duplicate files and delete them with a chosen method",
-    "command": "czkawka-cli dup --directories {{path_to_directory...}} --delete-method {{AEN|AEO|ON|OO|HARD|NONE}}",
+    "command": "czkawka-cli dup --directories {{directories}} --delete-method {{AEN|AEO|ON|OO|HARD|NONE}}",
     "keywords": [
       "find",
       "duplicate",
@@ -25721,7 +25721,7 @@
   {
     "title": "hledger",
     "description": "Show historical end balances for a period",
-    "command": "hledger balance --historical --period '{{quarterly in 2024}}' {{assets}} {{liabilities}}",
+    "command": "hledger balance --historical --period '{{period}}' {{assets}} {{liabilities}}",
     "keywords": [
       "end",
       "balances"
@@ -25792,7 +25792,7 @@
   {
     "title": "mosquitto_pub",
     "description": "Publish the contents of a file from stdin",
-    "command": "mosquitto_pub -t {{sensors/temperature}} -s < {{data.txt}}",
+    "command": "mosquitto_pub -t {{topic}} -s < {{data.txt}}",
     "keywords": [
       "publish",
       "contents",
@@ -25861,7 +25861,7 @@
   {
     "title": "ppmditherbw",
     "description": "Dither with the Atkinson method and a fixed seed",
-    "command": "ppmditherbw -atkinson -randomseed {{1337}} {{path_to_image.pgm}} > {{path_to_output.pgm}}",
+    "command": "ppmditherbw -atkinson -randomseed {{seed}} {{path_to_image.pgm}} > {{path_to_output.pgm}}",
     "keywords": [
       "dither",
       "method",
@@ -25872,7 +25872,7 @@
   {
     "title": "pampick",
     "description": "Pick images from a PAM stream",
-    "command": "pampick {{image_number...}} < {{path_to_image.pam}} > {{path_to_output.pam}}",
+    "command": "pampick {{image_numbers}} < {{path_to_image.pam}} > {{path_to_output.pam}}",
     "keywords": [
       "pick",
       "images",
@@ -26043,7 +26043,7 @@
   {
     "title": "roll",
     "description": "Roll dice until the result is greater than a threshold",
-    "command": "roll \"{{2d20}}>{{10}}\"",
+    "command": "roll \"{{dice}}>{{target}}\"",
     "keywords": [
       "dice",
       "until",
@@ -28367,7 +28367,7 @@
   {
     "title": "az",
     "description": "Create an Azure virtual machine using an existing SSH public key.",
-    "command": "az vm create -g {{resource_group}} -n {{vm_name}} --image {{image}} --ssh-key-values {{path/to/key.pub}} --admin-username {{admin_user}} -l {{location}} --size {{vm_size}}",
+    "command": "az vm create -g {{resource_group}} -n {{vm_name}} --image {{image}} --ssh-key-values {{path}} --admin-username {{admin_user}} -l {{location}} --size {{vm_size}}",
     "keywords": [
       "azure",
       "create",
@@ -28385,7 +28385,7 @@
   {
     "title": "az",
     "description": "Create an Azure virtual machine in an availability set and NIC with cloud-init data, returning before provisioning finishes.",
-    "command": "az vm create -g {{resource_group}} -n {{vm_name}} --availability-set {{availability_set}} --nics {{nic}} --image {{image}} --admin-username {{admin_user}} --generate-ssh-keys --custom-data {{path/to/cloud-init.yml}} --no-wait",
+    "command": "az vm create -g {{resource_group}} -n {{vm_name}} --availability-set {{availability_set}} --nics {{nic}} --image {{image}} --admin-username {{admin_user}} --generate-ssh-keys --custom-data {{path}} --no-wait",
     "keywords": [
       "azure",
       "create",

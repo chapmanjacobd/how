@@ -384,7 +384,7 @@
   {
     "title": "mkfs",
     "description": "Create or format a filesystem on a disk partition",
-    "command": "sudo mkfs {{/dev/sdXY}}",
+    "command": "sudo mkfs {{device}}",
     "keywords": [
       "create",
       "format",
@@ -396,7 +396,7 @@
   {
     "title": "mkfs.ext4",
     "description": "Format a partition with the ext4 filesystem",
-    "command": "sudo mkfs.ext4 {{/dev/sdXY}}",
+    "command": "sudo mkfs.ext4 {{device}}",
     "keywords": [
       "format",
       "create",
@@ -409,7 +409,7 @@
   {
     "title": "mkfs.vfat",
     "description": "Format a USB drive as FAT32",
-    "command": "sudo mkfs.vfat {{/dev/sdX}}",
+    "command": "sudo mkfs.vfat {{device}}",
     "keywords": [
       "format",
       "usb",
@@ -4069,7 +4069,7 @@
   {
     "title": "dnf",
     "description": "Enable a Fedora Copr repository",
-    "command": "sudo dnf copr enable {{owner/project}}",
+    "command": "sudo dnf copr enable {{copr_project}}",
     "keywords": [
       "enable",
       "fedora",
@@ -8622,13 +8622,13 @@
   {
     "title": "taskset",
     "description": "Pin all tasks of a new command to a CPU list.",
-    "command": "taskset -ac {{cpu-list}} {{command}}",
+    "command": "taskset -ac {{cpu_list}} {{command}}",
     "keywords": []
   },
   {
     "title": "taskset",
     "description": "Pin all tasks of an already running process.",
-    "command": "taskset -ac {{cpu-list}} -p {{pid}}",
+    "command": "taskset -ac {{cpu_list}} -p {{pid}}",
     "keywords": []
   },
   {
@@ -9564,7 +9564,7 @@
   {
     "title": "mkfs.ext2",
     "description": "Create an ext2 filesystem on a partition",
-    "command": "mkfs.ext2 {{/dev/sdb1}}",
+    "command": "mkfs.ext2 {{device}}",
     "keywords": [
       "ext2",
       "filesystem",
@@ -9574,7 +9574,7 @@
   {
     "title": "mkfs.ext3",
     "description": "Create an ext3 filesystem on a partition",
-    "command": "mkfs.ext3 {{/dev/sdb1}}",
+    "command": "mkfs.ext3 {{device}}",
     "keywords": [
       "ext3",
       "filesystem",
@@ -9584,7 +9584,7 @@
   {
     "title": "mkfs.vfat",
     "description": "Create a FAT filesystem with a volume label",
-    "command": "mkfs.vfat -n {{volume_name}} {{/dev/sdb1}}",
+    "command": "mkfs.vfat -n {{volume_name}} {{device}}",
     "keywords": [
       "fat",
       "filesystem",
@@ -9595,7 +9595,7 @@
   {
     "title": "mkfs.vfat",
     "description": "Create a FAT filesystem with five file allocation tables",
-    "command": "mkfs.vfat -f 5 {{/dev/sdb1}}",
+    "command": "mkfs.vfat -f 5 {{device}}",
     "keywords": [
       "fat",
       "filesystem",
@@ -9608,7 +9608,7 @@
   {
     "title": "tune2fs",
     "description": "Toggle a filesystem mount option without rewriting the filesystem",
-    "command": "tune2fs -o^{{nobarrier}} {{/dev/sdXN}}",
+    "command": "tune2fs -o^{{nobarrier}} {{device}}",
     "keywords": [
       "toggle",
       "filesystem",
@@ -9804,7 +9804,7 @@
   {
     "title": "dnf5",
     "description": "Search Fedora packages by keyword",
-    "command": "dnf5 search {{keyword...}}",
+    "command": "dnf5 search {{keywords}}",
     "keywords": [
       "search",
       "fedora",
@@ -9826,7 +9826,7 @@
   {
     "title": "dnf5",
     "description": "Install one or more Fedora packages",
-    "command": "dnf5 install {{package...}}",
+    "command": "dnf5 install {{packages}}",
     "keywords": [
       "install",
       "fedora",
@@ -9836,7 +9836,7 @@
   {
     "title": "dnf5",
     "description": "Remove one or more Fedora packages",
-    "command": "dnf5 remove {{package...}}",
+    "command": "dnf5 remove {{packages}}",
     "keywords": [
       "fedora",
       "packages"
@@ -9973,7 +9973,7 @@
   {
     "title": "mssh",
     "description": "Open multiple SSH sessions in separate windows",
-    "command": "mssh {{user@host1}} {{user@host2}}",
+    "command": "mssh {{user}}@{{host1}} {{user}}@{{host2}}",
     "keywords": [
       "open",
       "multiple",
@@ -10011,7 +10011,7 @@
   {
     "title": "pw-play",
     "description": "Play a WAV file at a specific volume",
-    "command": "pw-play --volume={{0.1}} {{path_to_file.wav}}",
+    "command": "pw-play --volume={{volume}} {{path_to_file.wav}}",
     "keywords": [
       "play",
       "wav",
@@ -10033,7 +10033,7 @@
   {
     "title": "pw-record",
     "description": "Record audio at a specific volume",
-    "command": "pw-record --volume={{0.1}} {{path_to_file.wav}}",
+    "command": "pw-record --volume={{volume}} {{path_to_file.wav}}",
     "keywords": [
       "record",
       "audio",
@@ -10044,7 +10044,7 @@
   {
     "title": "pw-record",
     "description": "Record audio at a specific sample rate",
-    "command": "pw-record --rate={{6000}} {{path_to_file.wav}}",
+    "command": "pw-record --rate={{sample_rate}} {{path_to_file.wav}}",
     "keywords": [
       "record",
       "audio",
@@ -10064,7 +10064,7 @@
   {
     "title": "waydroid",
     "description": "Launch an Android app by package name",
-    "command": "waydroid app launch {{com.example.app}}",
+    "command": "waydroid app launch {{package}}",
     "keywords": [
       "launch",
       "android",
@@ -10087,7 +10087,7 @@
   {
     "title": "krfb-virtualmonitor",
     "description": "Create a virtual KRFB monitor",
-    "command": "krfb-virtualmonitor --resolution {{1920}}x{{1080}} --name {{monitor_name}} --password {{password}} --port {{5900}}",
+    "command": "krfb-virtualmonitor --resolution {{width}}x{{height}} --name {{monitor_name}} --password {{password}} --port {{port}}",
     "keywords": [
       "virtual",
       "krfb",
@@ -10638,7 +10638,7 @@
   {
     "title": "journalctl",
     "description": "Show this boot's journal entries for one executable",
-    "command": "journalctl -b 0 {{path/to/executable}}",
+    "command": "journalctl -b 0 {{path}}",
     "keywords": [
       "boot",
       "entries",

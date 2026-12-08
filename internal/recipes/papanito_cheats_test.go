@@ -273,7 +273,7 @@ func TestPapanitoCheatsRecipeTricksRank(t *testing.T) {
 			platform: "linux",
 			shell:    "bash",
 			query:    "Show this boot's journal entries for one executable",
-			want:     "journalctl -b 0 {{path/to/executable}}",
+			want:     "journalctl -b 0 {{path}}",
 		},
 		{
 			name:     "036-loginctl",

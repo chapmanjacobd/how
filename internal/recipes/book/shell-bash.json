@@ -1676,7 +1676,7 @@
   {
     "title": "complete",
     "description": "Register a fixed list of words for tab completion of a command",
-    "command": "complete -W \"{{word1 word2 ...}}\" {{command}}",
+    "command": "complete -W \"{{words}}\" {{command}}",
     "keywords": [
       "register",
       "completion",
