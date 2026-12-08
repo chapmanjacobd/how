@@ -6754,7 +6754,7 @@
   },
   {
     "title": "sqlite-utils",
-    "description": "Show the schema of a SQLite database",
+    "description": "Show the schema of a SQLite database with sqlite-utils",
     "command": "sqlite-utils schema {{path}}",
     "keywords": [
       "show",

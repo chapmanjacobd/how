@@ -2866,7 +2866,7 @@
   },
   {
     "title": "pwdx",
-    "description": "Show the working directory of a process",
+    "description": "Show the working directory of a process with pwdx",
     "command": "pwdx {{pid}}",
     "keywords": [
       "pwdx",

@@ -183,23 +183,14 @@
     "keywords": [
       "remove",
       "delete",
-      "directory",
-      "folder",
-      "recursive",
-      "contents"
-    ]
-  },
-  {
-    "title": "rm",
-    "description": "Remove files or directories recursively",
-    "command": "rm --recursive {{path}}",
-    "keywords": [
-      "remove",
-      "delete",
       "files",
+      "directory",
       "directories",
       "folder",
-      "all"
+      "recursive",
+      "contents",
+      "all",
+      "everything"
     ]
   },
   {

@@ -53,6 +53,37 @@ func TestLoad(t *testing.T) {
 	}
 }
 
+// TestRecipeCommandsAreUniquePerEnvironment keeps the book free of two entries
+// that provide the same command under the same platform, shell, and display
+// tags. The same command may appear under different tags when the variants are
+// genuinely intended for different environments.
+func TestRecipeCommandsAreUniquePerEnvironment(t *testing.T) {
+	entries, err := Load()
+	if err != nil {
+		t.Fatalf("Load() error = %v", err)
+	}
+
+	type environment struct {
+		platform string
+		shell    string
+		display  string
+	}
+	seen := make(map[environment]map[string]string)
+	for _, entry := range entries {
+		env := environment{entry.Platform, entry.Shell, entry.DisplayServer}
+		if seen[env] == nil {
+			seen[env] = make(map[string]string)
+		}
+		if previous, ok := seen[env][entry.Command]; ok {
+			t.Errorf("%s: command %q is used by both %q and %q",
+				Constraints{Platform: entry.Platform, Shell: entry.Shell, DisplayServer: entry.DisplayServer},
+				entry.Command, previous, entry.Description)
+			continue
+		}
+		seen[env][entry.Command] = entry.Description
+	}
+}
+
 // TestLinuxOnlyRecipesAreLinuxPlatform keeps systemd, distro package manager,
 // Linux firewall, and kernel utilities off the unix platform. "unix" includes
 // macOS, where those commands do not exist.
