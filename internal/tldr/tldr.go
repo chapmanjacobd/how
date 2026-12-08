@@ -127,13 +127,28 @@ func pagePath(name string) (platform, file string, ok bool) {
 	return "", "", false
 }
 
-var emphasisRE = regexp.MustCompile(`\[([A-Za-z])\]`)
+var (
+	emphasisRE  = regexp.MustCompile(`\[([A-Za-z])\]`)
+	printInfoRE = regexp.MustCompile(`(?i)^print (.+\b(information|metadata|details|properties|status)\b.*)$`)
+)
 
 // cleanDescription removes tldr's single-letter emphasis markers, so
 // "[c]reate a [f]ile" is indexed as "create a file" rather than split into
 // "c reate f ile" tokens.
 func cleanDescription(text string) string {
 	return emphasisRE.ReplaceAllString(text, "$1")
+}
+
+// displayDescription rewrites tldr's "Print ... information" phrasing to
+// "Show ...", because those commands display metadata rather than send a file
+// to a printer. The original verb is kept as a keyword so a request that says
+// "print" still finds the command.
+func displayDescription(text string) (string, []string) {
+	match := printInfoRE.FindStringSubmatch(text)
+	if match == nil {
+		return text, nil
+	}
+	return "Show " + match[1], []string{"print"}
 }
 
 func parsePage(platform, file, content string) []index.Entry {
@@ -161,6 +176,7 @@ func parsePage(platform, file, content string) []index.Entry {
 		if description == "" {
 			continue
 		}
+		description, keywords := displayDescription(description)
 		command, next := readCommand(lines, i+1)
 		if command == "" {
 			continue
@@ -171,6 +187,7 @@ func parsePage(platform, file, content string) []index.Entry {
 			Command:     command,
 			Platform:    platform,
 			Source:      source,
+			Keywords:    keywords,
 		})
 		i = next - 1
 	}

@@ -2886,7 +2886,9 @@
       "info",
       "title",
       "author",
-      "pages"
+      "pages",
+      "print",
+      "viewer"
     ]
   },
   {

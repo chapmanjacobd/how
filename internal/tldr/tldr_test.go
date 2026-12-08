@@ -142,6 +142,54 @@ func TestCleanDescription(t *testing.T) {
 	}
 }
 
+func TestDisplayDescription(t *testing.T) {
+	tests := []struct {
+		name     string
+		in       string
+		want     string
+		keywords []string
+	}{
+		{
+			name:     "file information",
+			in:       "Print PDF file information:",
+			want:     "Show PDF file information:",
+			keywords: []string{"print"},
+		},
+		{
+			name:     "metadata and status",
+			in:       "Print PDF page count, page size, metadata, and encryption status.",
+			want:     "Show PDF page count, page size, metadata, and encryption status.",
+			keywords: []string{"print"},
+		},
+		{
+			name: "actual printing",
+			in:   "Print a file from the command line",
+			want: "Print a file from the command line",
+		},
+		{
+			name: "file contents",
+			in:   "Print the contents of a file",
+			want: "Print the contents of a file",
+		},
+		{
+			name: "not a leading verb",
+			in:   "Extract image metadata",
+			want: "Extract image metadata",
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got, keywords := displayDescription(tt.in)
+			if got != tt.want {
+				t.Errorf("displayDescription(%q) = %q, want %q", tt.in, got, tt.want)
+			}
+			if !reflect.DeepEqual(keywords, tt.keywords) {
+				t.Errorf("displayDescription(%q) keywords = %v, want %v", tt.in, keywords, tt.keywords)
+			}
+		})
+	}
+}
+
 func TestEntriesFromDirRejectsMissingOrEmptyRoot(t *testing.T) {
 	tests := []struct {
 		name string
