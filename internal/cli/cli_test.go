@@ -473,7 +473,7 @@ func TestDocsProgressReportsBarAndSummary(t *testing.T) {
 	var out bytes.Buffer
 	progress := c.docsProgress(&out)
 	progress.Begin(true)
-	progress.Update(1, 2)
+	progress.Update(1, 2, "git-log")
 	progress.Finish(2)
 	got := out.String()
 	if !strings.Contains(got, "first run") || !strings.Contains(got, "only done once") {
@@ -481,6 +481,9 @@ func TestDocsProgressReportsBarAndSummary(t *testing.T) {
 	}
 	if !strings.Contains(got, "reading local docs") {
 		t.Errorf("docsProgress output = %q, want a progress line", got)
+	}
+	if !strings.Contains(got, "git-log") {
+		t.Errorf("docsProgress output = %q, want the page being read", got)
 	}
 	if !strings.Contains(got, "captured options for 2 commands") {
 		t.Errorf("docsProgress output = %q, want a summary", got)
@@ -531,11 +534,38 @@ func TestDocsProgressRendersVisibleTrack(t *testing.T) {
 			c := &CLI{}
 			var out bytes.Buffer
 			progress := c.docsProgress(&out)
-			progress.Update(tt.done, tt.total)
+			progress.Update(tt.done, tt.total, "git")
 			if got := out.String(); !strings.Contains(got, tt.want) {
 				t.Errorf("docsProgress Update(%d, %d) = %q, want %q", tt.done, tt.total, got, tt.want)
 			}
 		})
+	}
+}
+
+func TestDocsProgressShowsPageBeingRead(t *testing.T) {
+	c := &CLI{}
+	var out bytes.Buffer
+	progress := c.docsProgress(&out)
+	progress.Update(1, 4, "git-log")
+	progress.Update(2, 4, "zsh")
+	got := out.String()
+	if !strings.Contains(got, "git-log") || !strings.Contains(got, "zsh") {
+		t.Errorf("docsProgress output = %q, want both pages", got)
+	}
+}
+
+func TestDocsProgressTruncatesLongPageName(t *testing.T) {
+	c := &CLI{}
+	var out bytes.Buffer
+	progress := c.docsProgress(&out)
+	long := strings.Repeat("a", docsProgressNameWidth+20)
+	progress.Update(1, 2, long)
+	got := out.String()
+	if strings.Contains(got, long) {
+		t.Errorf("docsProgress output = %q, want the page name truncated", got)
+	}
+	if !strings.Contains(got, strings.Repeat("a", docsProgressNameWidth-3)+"...") {
+		t.Errorf("docsProgress output = %q, want a truncated page name", got)
 	}
 }
 

@@ -49,8 +49,8 @@ The first query downloads three pinned assets and verifies their checksums:
 It then embeds the reference entries and captures options, documented value
 choices, and completion value types from local man pages and completion files,
 caching a ~10 MB index in `$XDG_DATA_HOME/how/index/`. The man page pass can
-take a minute or more; on a terminal it shows a progress bar. After setup,
-queries are local and CPU-only.
+take a minute or more; on a terminal it shows a progress bar and the page being
+read. After setup, queries are local and CPU-only.
 
 ```console
 $ how "convert png to jpg"      # downloads and indexes on first use

@@ -422,13 +422,14 @@ func TestLookupDocsFallsBackToLocalDocs(t *testing.T) {
 
 func TestBuildCatalogReportsProgress(t *testing.T) {
 	var gotDone, gotTotal, captured int
-	catalog := buildCatalog(context.Background(), xdg.Paths{}, []string{"go version"}, func(_ context.Context, _ xdg.Paths, base, sub string) (*docs.Docs, error) {
+	var gotName string
+	catalog := buildCatalog(context.Background(), xdg.Paths{}, []string{"go log"}, func(_ context.Context, _ xdg.Paths, base, sub string) (*docs.Docs, error) {
 		return &docs.Docs{
-			Name:    base,
+			Name:    base + "-" + sub,
 			Options: []docs.Option{{Long: "--json", Description: "print JSON"}},
 		}, nil
-	}, func(done, total int) {
-		gotDone, gotTotal = done, total
+	}, func(done, total int, name string) {
+		gotDone, gotTotal, gotName = done, total, name
 	}, func(n int) {
 		captured = n
 	})
@@ -437,6 +438,9 @@ func TestBuildCatalogReportsProgress(t *testing.T) {
 	}
 	if gotDone != 1 || gotTotal != 1 {
 		t.Errorf("progress = %d/%d, want 1/1", gotDone, gotTotal)
+	}
+	if gotName != "go-log" {
+		t.Errorf("progress name = %q, want the page that was read", gotName)
 	}
 	if captured != 1 {
 		t.Errorf("captured = %d, want 1", captured)

@@ -627,7 +627,12 @@ func (c *CLI) newProgress(w io.Writer) fetch.Progress {
 	}
 }
 
-const docsProgressWidth = 24
+const (
+	docsProgressWidth     = 24
+	docsProgressNameWidth = 24
+	// Longest progress line: prefix, brackets, " 100%", and the padded name.
+	docsProgressLineWidth = 24 + 2 + 5 + 1 + docsProgressNameWidth
+)
 
 // docsProgress reports local documentation capture without hiding that the
 // first index build can take a while. It is used only when stderr is a
@@ -641,7 +646,7 @@ func (c *CLI) docsProgress(w io.Writer) app.DocsProgress {
 				c.print(w, "how: first run: reading local man pages and completions (only done once)\n")
 			}
 		},
-		Update: func(done, total int) {
+		Update: func(done, total int, name string) {
 			if total <= 0 {
 				return
 			}
@@ -659,11 +664,11 @@ func (c *CLI) docsProgress(w io.Writer) app.DocsProgress {
 			if filled < docsProgressWidth {
 				bar += ">" + strings.Repeat("-", docsProgressWidth-filled-1)
 			}
-			c.print(w, "\rhow: reading local docs [%s] %d%%", bar, pct)
+			c.print(w, "\rhow: reading local docs [%s] %d%% %-*s", bar, pct, docsProgressNameWidth, fitDocsProgressName(name))
 		},
 		Finish: func(captured int) {
 			if shown {
-				c.print(w, "\r%s\r", strings.Repeat(" ", docsProgressWidth+32))
+				c.print(w, "\r%s\r", strings.Repeat(" ", docsProgressLineWidth))
 			}
 			switch {
 			case captured > 0:
@@ -673,6 +678,15 @@ func (c *CLI) docsProgress(w io.Writer) app.DocsProgress {
 			}
 		},
 	}
+}
+
+// fitDocsProgressName keeps the progress line a fixed width so a shorter name
+// never leaves characters from the previous one behind.
+func fitDocsProgressName(name string) string {
+	if len(name) <= docsProgressNameWidth {
+		return name
+	}
+	return name[:docsProgressNameWidth-3] + "..."
 }
 
 func (c *CLI) usage(w io.Writer) {

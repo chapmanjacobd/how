@@ -82,14 +82,14 @@ func lookupDocsWith(ctx context.Context, paths xdg.Paths, catalog index.DocsCata
 // by commands. It is best-effort: commands without local man pages or
 // completion files are omitted. Rendering man pages is the dominant cost of an
 // index build, so lookups run in parallel and report progress.
-func BuildCatalog(ctx context.Context, paths xdg.Paths, commands []string, update func(done, total int), finish func(captured int)) index.DocsCatalog {
+func BuildCatalog(ctx context.Context, paths xdg.Paths, commands []string, update func(done, total int, name string), finish func(captured int)) index.DocsCatalog {
 	if ctx == nil {
 		ctx = context.Background()
 	}
 	return buildCatalog(ctx, paths, commands, docs.Lookup, update, finish)
 }
 
-func buildCatalog(ctx context.Context, paths xdg.Paths, commands []string, lookup func(context.Context, xdg.Paths, string, string) (*docs.Docs, error), update func(done, total int), finish func(captured int)) index.DocsCatalog {
+func buildCatalog(ctx context.Context, paths xdg.Paths, commands []string, lookup func(context.Context, xdg.Paths, string, string) (*docs.Docs, error), update func(done, total int, name string), finish func(captured int)) index.DocsCatalog {
 	type ref struct {
 		base string
 		sub  string
@@ -124,11 +124,11 @@ func buildCatalog(ctx context.Context, paths xdg.Paths, commands []string, looku
 	var reportMu sync.Mutex
 	done := 0
 	total := len(refs)
-	report := func() {
+	report := func(name string) {
 		reportMu.Lock()
 		done++
 		if update != nil {
-			update(done, total)
+			update(done, total, name)
 		}
 		reportMu.Unlock()
 	}
@@ -142,8 +142,15 @@ func buildCatalog(ctx context.Context, paths xdg.Paths, commands []string, looku
 				if ctx.Err() != nil {
 					return
 				}
+				name := item.base
+				if item.sub != "" {
+					name += "-" + item.sub
+				}
 				doc, err := lookup(ctx, paths, item.base, item.sub)
 				if err == nil && doc != nil && len(doc.Options) > 0 {
+					if doc.Name != "" {
+						name = doc.Name
+					}
 					converted := commandDocs(doc)
 					mu.Lock()
 					if _, exists := catalog[converted.Name]; !exists {
@@ -151,7 +158,7 @@ func buildCatalog(ctx context.Context, paths xdg.Paths, commands []string, looku
 					}
 					mu.Unlock()
 				}
-				report()
+				report(name)
 			}
 		}()
 	}
