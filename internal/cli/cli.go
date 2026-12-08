@@ -36,7 +36,46 @@ type CLI struct {
 
 // New returns a CLI using the process streams.
 func New(version string, stdout, stderr io.Writer, stdin io.Reader) *CLI {
-	return &CLI{Version: version, Stdout: stdout, Stderr: stderr, Stdin: stdin, Paths: xdg.FromEnv()}
+	return &CLI{Version: version, Stdout: stdout, Stderr: colorStderr(stderr), Stdin: stdin, Paths: xdg.FromEnv()}
+}
+
+const (
+	ansiRed   = "\x1b[31m"
+	ansiReset = "\x1b[0m"
+)
+
+// redWriter paints everything sent to stderr red. The terminal is responsible
+// for showing which lines came from stderr, so this mirrors libstderred for Go
+// programs, whose raw writes libstderred cannot intercept.
+type redWriter struct {
+	w io.Writer
+}
+
+func (w redWriter) Write(p []byte) (int, error) {
+	if len(p) == 0 {
+		return 0, nil
+	}
+	out := make([]byte, 0, len(ansiRed)+len(p)+len(ansiReset))
+	out = append(out, ansiRed...)
+	out = append(out, p...)
+	out = append(out, ansiReset...)
+	if _, err := w.w.Write(out); err != nil {
+		return 0, err
+	}
+	return len(p), nil
+}
+
+// colorStderr wraps a terminal stderr in red unless the user asked for plain
+// output. Pipes and files stay byte-for-byte raw.
+func colorStderr(w io.Writer) io.Writer {
+	f, ok := w.(*os.File)
+	if !ok || !term.IsTerminal(int(f.Fd())) {
+		return w
+	}
+	if os.Getenv("NO_COLOR") != "" {
+		return w
+	}
+	return redWriter{w: w}
 }
 
 // Run executes args and returns a process exit code.
@@ -561,7 +600,11 @@ func (c *CLI) stdinIsTerminal() bool {
 }
 
 func (c *CLI) stderrIsTerminal() bool {
-	f, ok := c.Stderr.(*os.File)
+	w := c.Stderr
+	if red, ok := w.(redWriter); ok {
+		w = red.w
+	}
+	f, ok := w.(*os.File)
 	return ok && term.IsTerminal(int(f.Fd()))
 }
 
@@ -660,7 +703,8 @@ Usage:
   how version                          print the version
 
 Each printed command is preceded by its "# title — description" line on
-stderr. Use --no-description to suppress it.
+stderr, shown in red on a terminal. Use --no-description to suppress it or
+NO_COLOR to keep stderr plain.
 
 how uses the network only when a required file is missing. Models and indexes
 live in $XDG_DATA_HOME/how. Snapshots live in $XDG_CACHE_HOME/how.

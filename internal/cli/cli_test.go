@@ -76,6 +76,26 @@ func TestQueryPrintsDescriptionToStderr(t *testing.T) {
 	}
 }
 
+func TestRedWriterPaintsStderrRed(t *testing.T) {
+	var stderr bytes.Buffer
+	w := redWriter{w: &stderr}
+	if _, err := w.Write([]byte("this is stderr\n")); err != nil {
+		t.Fatal(err)
+	}
+	if got, want := stderr.String(), "\x1b[31mthis is stderr\n\x1b[0m"; got != want {
+		t.Errorf("stderr = %q, want %q", got, want)
+	}
+}
+
+func TestNewLeavesNonTerminalStderrPlain(t *testing.T) {
+	var stderr bytes.Buffer
+	c := New("test", &bytes.Buffer{}, &stderr, strings.NewReader(""))
+	c.println(c.Stderr, "this is stderr")
+	if got, want := stderr.String(), "this is stderr\n"; got != want {
+		t.Errorf("stderr = %q, want %q", got, want)
+	}
+}
+
 func TestQueryNoDescription(t *testing.T) {
 	c, _, stderr := testCLI(t)
 	code := c.Run(context.Background(), []string{"--lexical", "--no-description", "follow", "a", "log", "file"})

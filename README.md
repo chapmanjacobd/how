@@ -248,9 +248,10 @@ how random [-n 3] [--table]      print random commands from the index
 ```
 
 Each command printed on stdout is preceded by its `# title — description` line
-on stderr. Pass `--no-description` when another program consumes stdout and the
-descriptions would be noise. `--table` keeps the description beside the command
-on stdout instead.
+on stderr. That line is red on an interactive terminal; set `NO_COLOR` to keep
+stderr plain. Pass `--no-description` when another program consumes stdout and
+the descriptions would be noise. `--table` keeps the description beside the
+command on stdout instead.
 
 Queries can also come from stdin:
 
