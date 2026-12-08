@@ -77,7 +77,6 @@
       "wayland",
       "clipboard",
       "mime",
-      "type",
       "put",
       "text",
       "image",
@@ -98,8 +97,7 @@
       "newline",
       "print",
       "data",
-      "specific",
-      "type"
+      "specific"
     ]
   },
   {

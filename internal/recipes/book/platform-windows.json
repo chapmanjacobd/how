@@ -17,7 +17,6 @@
     "keywords": [
       "update",
       "upgrade",
-      "all",
       "packages",
       "scoop",
       "windows"
@@ -105,7 +104,6 @@
     "keywords": [
       "update",
       "upgrade",
-      "all",
       "packages",
       "winget",
       "windows"

@@ -228,7 +228,7 @@ func clean(file string, entries []entry) report {
 	descriptionCounts := make(map[string]int, len(entries))
 
 	for _, current := range entries {
-		keywords, removed := cleanKeywords(current.Keywords)
+		keywords, removed := cleanKeywords(current.Title, current.Command, current.Keywords)
 		current.Title = strings.TrimSpace(current.Title)
 		current.Description = strings.TrimSpace(current.Description)
 		current.Command = strings.TrimSpace(current.Command)
@@ -257,13 +257,33 @@ func clean(file string, entries []entry) report {
 	return result
 }
 
-func cleanKeywords(keywords []string) ([]string, []string) {
+// cleanKeywords removes keyword noise. An option name, such as -o or
+// --untracked-files=no, only repeats the command text, and a possessive form
+// such as "jq's" should be its base word. Blank, duplicate, and
+// punctuation-only keywords are dropped as well.
+func cleanKeywords(title, command string, keywords []string) ([]string, []string) {
+	title = strings.ToLower(strings.TrimSpace(title))
+	flagBodies := optionBodies(command)
 	out := make([]string, 0, len(keywords))
 	seen := make(map[string]bool, len(keywords))
 	var removed []string
 	for _, keyword := range keywords {
 		keyword = strings.Join(strings.Fields(keyword), " ")
 		if keyword == "" {
+			removed = append(removed, keyword)
+			continue
+		}
+		if redundantKeyword(keyword, flagBodies) {
+			removed = append(removed, keyword)
+			continue
+		}
+		base := strings.TrimSuffix(strings.TrimSuffix(keyword, "'s"), "'")
+		if base != keyword && strings.EqualFold(strings.TrimSpace(base), title) {
+			removed = append(removed, keyword)
+			continue
+		}
+		keyword = base
+		if keyword == "" || redundantKeyword(keyword, flagBodies) {
 			removed = append(removed, keyword)
 			continue
 		}
@@ -276,6 +296,37 @@ func cleanKeywords(keywords []string) ([]string, []string) {
 		out = append(out, keyword)
 	}
 	return out, removed
+}
+
+// redundantKeyword reports whether a keyword only restates an option name or
+// option punctuation from the command.
+func redundantKeyword(keyword string, flagBodies map[string]bool) bool {
+	if strings.HasPrefix(keyword, "-") || strings.HasSuffix(keyword, "=") {
+		return true
+	}
+	if !strings.ContainsAny(keyword, "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789") {
+		return true
+	}
+	return flagBodies[strings.ToLower(keyword)]
+}
+
+// optionBodies collects the text after the leading dashes of every option in
+// command. Keywords such as "RX" or "Qmq" are bare fragments of -RX and -Qmq
+// and add nothing beyond the command text.
+func optionBodies(command string) map[string]bool {
+	bodies := make(map[string]bool)
+	for _, field := range strings.Fields(command) {
+		if !strings.HasPrefix(field, "-") || field == "-" {
+			continue
+		}
+		body := strings.TrimLeft(field, "-")
+		body = strings.TrimRight(body, `'"`)
+		if body == "" {
+			continue
+		}
+		bodies[strings.ToLower(body)] = true
+	}
+	return bodies
 }
 
 func entryKey(entry entry) string {

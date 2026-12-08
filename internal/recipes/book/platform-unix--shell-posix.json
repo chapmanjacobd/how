@@ -132,7 +132,6 @@
       "indexes",
       "send",
       "whole",
-      "stdout",
       "format-patch"
     ]
   },
@@ -151,7 +150,6 @@
       "collect",
       "paths",
       "across",
-      "all",
       "branches",
       "log",
       "sort"
@@ -189,10 +187,7 @@
       "attach",
       "remove",
       "exit",
-      "bash",
-      "--rm",
-      "-it",
-      "-v"
+      "bash"
     ]
   },
   {
@@ -222,11 +217,8 @@
       "openssl",
       "rand",
       "jks",
-      "keystore",
       "random",
-      "alias",
       "password",
-      "genkeypair",
       "rsa",
       "throwaway",
       "test",
@@ -246,7 +238,6 @@
       "sign",
       "resign",
       "random",
-      "keystore",
       "jks",
       "android",
       "copy",
@@ -300,7 +291,6 @@
       "images",
       "jpeg",
       "png",
-      "resize",
       "1920x1080",
       "uuidgen",
       "find"

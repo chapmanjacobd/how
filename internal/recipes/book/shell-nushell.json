@@ -240,7 +240,6 @@
     "command": "'{{text}}' | str replace --all '{{old}}' '{{new}}'",
     "keywords": [
       "replace",
-      "all",
       "text",
       "string",
       "substring",
@@ -253,7 +252,6 @@
     "command": "'{{text}}' | str replace --regex '{{pattern}}' '{{replacement}}'",
     "keywords": [
       "replace",
-      "regex",
       "regular",
       "expression",
       "substitution",
@@ -375,7 +373,6 @@
     "keywords": [
       "extract",
       "parse",
-      "regex",
       "regular",
       "expression",
       "fields",
@@ -654,7 +651,6 @@
       "column",
       "reorder",
       "table",
-      "before",
       "nushell"
     ]
   },
@@ -714,7 +710,6 @@
     "keywords": [
       "sort",
       "rows",
-      "reverse",
       "descending",
       "column",
       "table",
@@ -727,7 +722,6 @@
     "command": "open {{path}} | sort-by {{column}} --natural",
     "keywords": [
       "sort",
-      "natural",
       "alphanumeric",
       "column",
       "order",
@@ -752,7 +746,6 @@
     "description": "Count occurrences of each list value in nushell",
     "command": "[{{items}}] | uniq --count",
     "keywords": [
-      "count",
       "occurrences",
       "frequency",
       "list",
@@ -765,7 +758,6 @@
     "description": "Count unique values in a table column in nushell",
     "command": "open {{path}} | uniq-by {{column}} --count",
     "keywords": [
-      "count",
       "unique",
       "values",
       "column",
@@ -832,7 +824,6 @@
     "command": "[{{numbers}}] | reduce --fold 0 {|item, acc| $acc + $item }",
     "keywords": [
       "reduce",
-      "fold",
       "aggregate",
       "sum",
       "list",
@@ -1056,7 +1047,6 @@
     "keywords": [
       "show",
       "table",
-      "expand",
       "columns",
       "untruncated",
       "nushell"
@@ -1355,7 +1345,6 @@
     "keywords": [
       "read",
       "open",
-      "raw",
       "text",
       "file",
       "nushell"
@@ -1512,7 +1501,6 @@
       "find",
       "files",
       "recursive",
-      "depth",
       "limit",
       "glob",
       "nushell"
@@ -1537,7 +1525,6 @@
     "description": "Exclude paths from a glob in nushell",
     "command": "glob '**/*' --exclude ['{{pattern}}']",
     "keywords": [
-      "exclude",
       "skip",
       "paths",
       "glob",
@@ -1656,7 +1643,6 @@
     "keywords": [
       "create",
       "temporary",
-      "directory",
       "temp",
       "mktemp",
       "nushell"
@@ -1693,7 +1679,6 @@
     "description": "Append text to a file in nushell",
     "command": "'{{text}}' | save --append {{path}}",
     "keywords": [
-      "append",
       "write",
       "save",
       "text",
@@ -2182,7 +2167,6 @@
     "description": "Replace the current nushell command line",
     "command": "commandline edit --replace '{{text}}'",
     "keywords": [
-      "replace",
       "current",
       "command",
       "line",
@@ -2195,7 +2179,6 @@
     "description": "Insert text at the nushell cursor",
     "command": "commandline edit --insert '{{text}}'",
     "keywords": [
-      "insert",
       "text",
       "cursor",
       "command",
@@ -2232,7 +2215,6 @@
     "description": "Clear nushell command history",
     "command": "history --clear",
     "keywords": [
-      "clear",
       "delete",
       "history",
       "commands",
@@ -2454,7 +2436,6 @@
     "keywords": [
       "pad",
       "string",
-      "width",
       "align",
       "fill",
       "nushell"
@@ -2481,7 +2462,6 @@
       "check",
       "terminal",
       "tty",
-      "stdout",
       "nushell"
     ]
   },
@@ -2729,7 +2709,6 @@
     "keywords": [
       "list",
       "next",
-      "days",
       "dates",
       "sequence",
       "nushell"
@@ -2808,7 +2787,6 @@
     "keywords": [
       "round",
       "number",
-      "precision",
       "decimal",
       "math",
       "nushell"
@@ -2912,7 +2890,6 @@
       "hex",
       "integer",
       "number",
-      "radix",
       "nushell"
     ]
   },
@@ -3090,7 +3067,6 @@
     "keywords": [
       "send",
       "custom",
-      "headers",
       "http",
       "get",
       "request",
@@ -3142,7 +3118,6 @@
     "command": "http get --full {{url}}",
     "keywords": [
       "show",
-      "full",
       "http",
       "response",
       "headers",
@@ -3159,7 +3134,6 @@
       "tls",
       "certificate",
       "errors",
-      "insecure",
       "http",
       "nushell"
     ]

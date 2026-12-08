@@ -35,7 +35,6 @@
       "files",
       "name",
       "glob",
-      "filter",
       "powershell"
     ]
   },
@@ -217,7 +216,6 @@
       "find",
       "process",
       "pid",
-      "name",
       "running",
       "powershell"
     ]
@@ -230,7 +228,6 @@
       "kill",
       "stop",
       "process",
-      "name",
       "powershell"
     ]
   },
@@ -284,7 +281,6 @@
       "check",
       "connection",
       "host",
-      "port",
       "network",
       "powershell"
     ]
@@ -346,7 +342,6 @@
       "grep",
       "find",
       "text",
-      "pattern",
       "files",
       "powershell"
     ]
@@ -409,7 +404,6 @@
       "show",
       "last",
       "lines",
-      "tail",
       "file",
       "powershell"
     ]
@@ -514,7 +508,6 @@
       "file",
       "single",
       "string",
-      "raw",
       "powershell"
     ]
   },
@@ -523,7 +516,6 @@
     "description": "Replace text in a file with PowerShell",
     "command": "(Get-Content {{path}} -Raw) -replace '{{old}}', '{{new}}' | Set-Content {{path}}",
     "keywords": [
-      "replace",
       "text",
       "file",
       "string",
@@ -536,7 +528,6 @@
     "description": "Replace text in all files recursively with PowerShell",
     "command": "Get-ChildItem {{path}} -Recurse -File | ForEach-Object { (Get-Content $_.FullName -Raw) -replace '{{old}}', '{{new}}' | Set-Content $_.FullName }",
     "keywords": [
-      "replace",
       "text",
       "all",
       "files",
@@ -566,7 +557,6 @@
       "remove",
       "duplicate",
       "lines",
-      "unique",
       "file",
       "powershell"
     ]
@@ -614,7 +604,6 @@
     "command": "Get-Content {{path}} -Tail 20 -Wait",
     "keywords": [
       "follow",
-      "tail",
       "log",
       "file",
       "watch",
@@ -673,7 +662,6 @@
       "contain",
       "match",
       "text",
-      "pattern",
       "powershell"
     ]
   },
@@ -684,7 +672,6 @@
     "keywords": [
       "count",
       "matches",
-      "pattern",
       "text",
       "file",
       "powershell"
@@ -711,7 +698,6 @@
       "search",
       "find",
       "files",
-      "depth",
       "levels",
       "recursive",
       "powershell"
@@ -910,7 +896,6 @@
     "command": "Split-Path {{path}} -Parent",
     "keywords": [
       "show",
-      "parent",
       "directory",
       "dirname",
       "path",
@@ -1032,7 +1017,6 @@
       "set",
       "write",
       "registry",
-      "value",
       "key",
       "powershell"
     ]
@@ -1084,7 +1068,6 @@
     "keywords": [
       "rename",
       "files",
-      "replace",
       "text",
       "names",
       "bulk",
@@ -1175,7 +1158,6 @@
     "command": "Get-Content {{path}} -Raw | ConvertFrom-Json | ConvertTo-Json -Compress -Depth 100",
     "keywords": [
       "minify",
-      "compress",
       "json",
       "file",
       "powershell"
@@ -1473,7 +1455,6 @@
     "command": "Get-NetFirewallRule -Enabled True | Select-Object DisplayName, Direction, Action",
     "keywords": [
       "list",
-      "enabled",
       "firewall",
       "rules",
       "windows",
@@ -1738,7 +1719,6 @@
     "command": "Repair-Volume -DriveLetter {{name}} -Scan",
     "keywords": [
       "check",
-      "scan",
       "repair",
       "drive",
       "errors",
@@ -2098,7 +2078,6 @@
       "local",
       "user",
       "account",
-      "password",
       "windows",
       "powershell"
     ]
@@ -2111,8 +2090,6 @@
       "add",
       "user",
       "local",
-      "group",
-      "member",
       "windows",
       "powershell"
     ]
@@ -2137,7 +2114,6 @@
       "list",
       "members",
       "local",
-      "group",
       "users",
       "windows",
       "powershell"
@@ -2259,7 +2235,6 @@
       "kill",
       "stop",
       "process",
-      "id",
       "pid",
       "powershell"
     ]
@@ -2372,7 +2347,6 @@
     "keywords": [
       "run",
       "commands",
-      "parallel",
       "foreach",
       "throttle",
       "powershell",
@@ -2424,7 +2398,6 @@
     "keywords": [
       "find",
       "commands",
-      "verb",
       "powershell"
     ]
   },
@@ -2435,7 +2408,6 @@
     "keywords": [
       "find",
       "commands",
-      "noun",
       "powershell"
     ]
   },
@@ -2445,7 +2417,6 @@
     "command": "Get-Command {{name}} -Syntax",
     "keywords": [
       "show",
-      "syntax",
       "command",
       "help",
       "usage",
@@ -2511,8 +2482,6 @@
     "keywords": [
       "list",
       "distinct",
-      "unique",
-      "file",
       "extensions",
       "powershell"
     ]
@@ -2942,7 +2911,6 @@
       "hook",
       "integration",
       "init",
-      "pick",
       "fzf",
       "powershell",
       "ctrl-g"
@@ -2966,7 +2934,6 @@
     "command": "pwsh -ExecutionPolicy {{policy}}",
     "keywords": [
       "pwsh",
-      "-ExecutionPolicy",
       "set",
       "powershell",
       "execution",
@@ -3062,8 +3029,6 @@
       "filter",
       "firewall",
       "rules",
-      "direction",
-      "action",
       "inbound",
       "outbound",
       "allow",
@@ -3081,7 +3046,6 @@
       "existing",
       "firewall",
       "rule",
-      "name",
       "powershell"
     ]
   },
@@ -3094,7 +3058,6 @@
       "shell",
       "powershell",
       "tcp",
-      "nop",
       "profile",
       "sockets",
       "client"

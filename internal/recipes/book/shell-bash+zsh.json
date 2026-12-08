@@ -123,7 +123,6 @@
     "command": "textimg $'\\x1b[31mRED\\x1b[0m' -o {{destination}}",
     "keywords": [
       "textimg",
-      "-o",
       "convert",
       "ansi-colored",
       "text",
@@ -140,9 +139,6 @@
     "keywords": [
       "deepl",
       "deepl-cli",
-      "-F",
-      "-T",
-      "-s",
       "translate",
       "literal",
       "string",
@@ -157,8 +153,6 @@
     "keywords": [
       "deepl",
       "deepl-cli",
-      "-T",
-      "-s",
       "translate",
       "literal",
       "string",
@@ -341,8 +335,7 @@
       "launch",
       "node.js",
       "repl",
-      "specific",
-      "version"
+      "specific"
     ]
   },
   {
@@ -352,12 +345,10 @@
     "keywords": [
       "openssl",
       "create",
-      "x509",
       "key",
       "subject",
       "alternative",
       "name",
-      "config",
       "process-substitution"
     ]
   },
@@ -368,7 +359,6 @@
     "keywords": [
       "show",
       "paths",
-      "cached",
       "unchanged",
       "disk",
       "process-substitution",

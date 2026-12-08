@@ -873,8 +873,7 @@
       "ssh",
       "agent",
       "export",
-      "environment",
-      "-s"
+      "environment"
     ]
   },
   {
@@ -887,9 +886,7 @@
       "most",
       "recent",
       "history",
-      "entries",
-      "-l",
-      "-10"
+      "entries"
     ]
   },
   {
@@ -969,7 +966,6 @@
     "description": "Start an SSH agent and add the default keys. Load the agent variables into the shell and then add identities.",
     "command": "eval \"$(ssh-agent -s)\"; ssh-add",
     "keywords": [
-      "-s",
       "ssh",
       "agent",
       "key",
@@ -1299,7 +1295,6 @@
     "command": "kubectl -n cattle-system get pods -l app=rancher --no-headers -o custom-columns=name:.metadata.name | while read rancherpod; do kubectl -n cattle-system exec \"$rancherpod\" -c rancher -- loglevel --set {{level}}; done",
     "keywords": [
       "kubectl",
-      "set",
       "rancher",
       "log",
       "level",

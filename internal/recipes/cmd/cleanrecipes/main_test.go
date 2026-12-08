@@ -9,6 +9,8 @@ import (
 func TestCleanKeywords(t *testing.T) {
 	tests := []struct {
 		name    string
+		title   string
+		command string
 		in      []string
 		want    []string
 		removed []string
@@ -41,10 +43,53 @@ func TestCleanKeywords(t *testing.T) {
 			in:   nil,
 			want: []string{},
 		},
+		{
+			name:    "option names repeat the command",
+			command: "ls --sort=size -l",
+			in:      []string{"--sort=size", "-l", "size"},
+			want:    []string{"size"},
+			removed: []string{"--sort=size", "-l"},
+		},
+		{
+			name:    "bare short option fragments are removed",
+			command: "cp -RX {{source}} {{destination}}",
+			in:      []string{"RX", "extended", "metadata"},
+			want:    []string{"extended", "metadata"},
+			removed: []string{"RX"},
+		},
+		{
+			name:    "options written as name=value are removed",
+			command: "git status --untracked-files=no",
+			in:      []string{"untracked-files=no", "clean"},
+			want:    []string{"clean"},
+			removed: []string{"untracked-files=no"},
+		},
+		{
+			name:    "possessives become their base word",
+			title:   "jq",
+			command: "jq . {{path}}",
+			in:      []string{"jq's", "color's", "dateutils'"},
+			want:    []string{"color", "dateutils"},
+			removed: []string{"jq's"},
+		},
+		{
+			name:    "a possessive of the title is removed",
+			title:   "ugrep",
+			command: "ugrep -e {{pattern}}",
+			in:      []string{"ugrep's", "ripgrep"},
+			want:    []string{"ripgrep"},
+			removed: []string{"ugrep's"},
+		},
+		{
+			name:    "punctuation-only tags are removed",
+			in:      []string{"--", "??", "image"},
+			want:    []string{"image"},
+			removed: []string{"--", "??"},
+		},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			got, removed := cleanKeywords(tt.in)
+			got, removed := cleanKeywords(tt.title, tt.command, tt.in)
 			if !reflect.DeepEqual(got, tt.want) {
 				t.Errorf("cleanKeywords(%q) = %q, want %q", tt.in, got, tt.want)
 			}

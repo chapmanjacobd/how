@@ -774,7 +774,6 @@
     "command": "runtime --builtins",
     "keywords": [
       "list",
-      "builtins",
       "runtime",
       "murex"
     ]

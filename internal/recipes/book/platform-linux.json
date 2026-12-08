@@ -142,7 +142,6 @@
     "command": "systemctl list-units --failed",
     "keywords": [
       "list",
-      "failed",
       "services",
       "systemd"
     ]
@@ -189,7 +188,6 @@
     "description": "Show swap devices and usage",
     "command": "swapon --show",
     "keywords": [
-      "show",
       "swap",
       "memory",
       "usage"
@@ -798,8 +796,7 @@
       "files",
       "modified",
       "minutes",
-      "recent",
-      "mmin"
+      "recent"
     ]
   },
   {
@@ -811,8 +808,7 @@
       "files",
       "changed",
       "minutes",
-      "recent",
-      "cmin"
+      "recent"
     ]
   },
   {
@@ -824,8 +820,7 @@
       "files",
       "accessed",
       "minutes",
-      "recent",
-      "amin"
+      "recent"
     ]
   },
   {
@@ -837,8 +832,7 @@
       "files",
       "owner",
       "user",
-      "orphan",
-      "nouser"
+      "orphan"
     ]
   },
   {
@@ -850,8 +844,7 @@
       "files",
       "group",
       "owner",
-      "orphan",
-      "nogroup"
+      "orphan"
     ]
   },
   {
@@ -863,8 +856,7 @@
       "symbolic",
       "links",
       "symlink",
-      "target",
-      "lname"
+      "target"
     ]
   },
   {
@@ -885,7 +877,6 @@
     "command": "findmnt --tree",
     "keywords": [
       "mount",
-      "tree",
       "filesystems",
       "findmnt",
       "hierarchy"
@@ -919,7 +910,6 @@
     "command": "findmnt --fstab",
     "keywords": [
       "mount",
-      "fstab",
       "entries",
       "findmnt",
       "boot"
@@ -932,7 +922,6 @@
     "keywords": [
       "mount",
       "filesystems",
-      "json",
       "findmnt",
       "structured"
     ]
@@ -958,8 +947,7 @@
       "unmount",
       "monitor",
       "events",
-      "findmnt",
-      "poll"
+      "findmnt"
     ]
   },
   {
@@ -1007,7 +995,6 @@
     "keywords": [
       "disk",
       "space",
-      "total",
       "filesystems",
       "usage"
     ]
@@ -1363,7 +1350,6 @@
     "description": "Retry a failed request",
     "command": "curl --retry 3 --retry-delay 2 -O {{url}}",
     "keywords": [
-      "retry",
       "failed",
       "request",
       "download",
@@ -1390,7 +1376,6 @@
     "command": "curl --json '{{json}}' {{url}}",
     "keywords": [
       "send",
-      "json",
       "body",
       "post",
       "request",
@@ -1454,7 +1439,6 @@
     "description": "Rotate the system journal",
     "command": "sudo journalctl --rotate",
     "keywords": [
-      "rotate",
       "journal",
       "logs",
       "systemd"
@@ -1492,7 +1476,6 @@
     "command": "journalctl --user",
     "keywords": [
       "show",
-      "user",
       "journal",
       "logs",
       "systemd"
@@ -1533,7 +1516,6 @@
       "command",
       "memory",
       "limit",
-      "scope",
       "systemd"
     ]
   },
@@ -1916,7 +1898,6 @@
     "command": "apt list --installed",
     "keywords": [
       "list",
-      "installed",
       "packages",
       "apt",
       "debian",
@@ -1929,7 +1910,6 @@
     "command": "apt list --installed 2>/dev/null | tail -n +2 | wc -l",
     "keywords": [
       "count",
-      "installed",
       "packages",
       "apt",
       "debian",
@@ -2170,7 +2150,6 @@
     "command": "flatpak install --user -y flathub {{package}}",
     "keywords": [
       "install",
-      "user",
       "application",
       "flatpak",
       "flathub"
@@ -2965,7 +2944,6 @@
     "command": "for i in $(seq 0 9); do date -d \"{{start}} +${i} days\" \"+%F\"; done",
     "keywords": [
       "date",
-      "-d",
       "generate",
       "sequence",
       "dates",
@@ -3264,7 +3242,6 @@
       "process",
       "list",
       "tree",
-      "forest",
       "ps",
       "hierarchy"
     ]
@@ -3377,7 +3354,6 @@
       "read",
       "saved",
       "journal",
-      "file",
       "specific",
       "date",
       "onward",
@@ -4005,7 +3981,6 @@
     "description": "Delete broken symlinks",
     "command": "find {{path}} -xtype l -delete",
     "keywords": [
-      "delete",
       "broken",
       "symlinks",
       "dangling",
@@ -4119,8 +4094,6 @@
     "command": "systemctl --user list-timers --all --no-pager",
     "keywords": [
       "list",
-      "all",
-      "user",
       "systemd",
       "timers",
       "inactive",
@@ -4134,7 +4107,6 @@
     "keywords": [
       "show",
       "logs",
-      "since",
       "time",
       "journal",
       "journalctl"
@@ -4152,7 +4124,6 @@
       "timestamps",
       "facility",
       "dmesg",
-      "decode",
       "names"
     ]
   },
@@ -4194,8 +4165,7 @@
       "tailscale",
       "interface",
       "firewall",
-      "zone",
-      "permanent"
+      "zone"
     ]
   },
   {
@@ -4224,7 +4194,6 @@
       "show",
       "recent",
       "logs",
-      "user",
       "unit",
       "journal",
       "pager"
@@ -4249,7 +4218,6 @@
     "description": "Import an RPM signing key",
     "command": "rpm --import {{url}}",
     "keywords": [
-      "import",
       "rpm",
       "signing",
       "key",
@@ -4278,10 +4246,8 @@
     "keywords": [
       "enable",
       "start",
-      "user",
       "timer",
-      "systemd",
-      "now"
+      "systemd"
     ]
   },
   {
@@ -4292,7 +4258,6 @@
       "show",
       "main",
       "pid",
-      "user",
       "service",
       "systemd",
       "mainpid"
@@ -4308,7 +4273,6 @@
       "without",
       "swap",
       "memory",
-      "scope",
       "systemd-run",
       "swap disabled",
       "no swap",
@@ -4324,12 +4288,10 @@
       "command",
       "memory",
       "limit",
-      "wait",
       "stream",
       "systemd-run",
       "4G",
-      "stream output",
-      "collect"
+      "stream output"
     ]
   },
   {
@@ -4495,7 +4457,6 @@
       "sectors",
       "image",
       "partition",
-      "json",
       "parted"
     ]
   },
@@ -4684,7 +4645,6 @@
       "partition",
       "table",
       "partitions",
-      "script",
       "parted"
     ]
   },
@@ -4922,9 +4882,7 @@
       "grep",
       "configured",
       "apt",
-      "sources",
-      "-rhe",
-      "-src"
+      "sources"
     ]
   },
   {
@@ -4934,8 +4892,7 @@
     "keywords": [
       "mount",
       "device",
-      "only",
-      "-o"
+      "only"
     ]
   },
   {
@@ -4957,8 +4914,7 @@
       "replace",
       "file",
       "extension",
-      "rename",
-      "-s"
+      "rename"
     ]
   },
   {
@@ -4982,8 +4938,7 @@
       "process",
       "table",
       "parent",
-      "pids",
-      "-eo"
+      "pids"
     ]
   },
   {
@@ -5005,9 +4960,7 @@
       "enable",
       "unit",
       "boot",
-      "systemctl",
-      "now",
-      "-now"
+      "systemctl"
     ]
   },
   {
@@ -5019,11 +4972,8 @@
       "check",
       "state",
       "systemd",
-      "user",
       "service",
-      "pager",
-      "-user",
-      "-no-pager"
+      "pager"
     ]
   },
   {
@@ -5034,12 +4984,8 @@
       "systemctl",
       "enable",
       "systemd",
-      "user",
       "service",
-      "immediately",
-      "now",
-      "-user",
-      "-now"
+      "immediately"
     ]
   },
   {
@@ -5047,11 +4993,8 @@
     "description": "List the user services with systemctl.",
     "command": "systemctl --user list-units --type=service",
     "keywords": [
-      "user",
       "services",
-      "systemctl",
-      "-user",
-      "-type"
+      "systemctl"
     ]
   },
   {
@@ -5064,10 +5007,7 @@
       "logs",
       "systemd",
       "unit",
-      "pager",
-      "-u",
-      "-n",
-      "-no-pager"
+      "pager"
     ]
   },
   {
@@ -5079,11 +5019,7 @@
       "recent",
       "logs",
       "systemd",
-      "user",
-      "unit",
-      "-user",
-      "-u",
-      "-n"
+      "unit"
     ]
   },
   {
@@ -5127,8 +5063,7 @@
     "keywords": [
       "disable",
       "dnf",
-      "repository",
-      "-set-disabled"
+      "repository"
     ]
   },
   {
@@ -5139,8 +5074,7 @@
       "sudo",
       "dependencies",
       "dnf",
-      "package",
-      "-requires"
+      "package"
     ]
   },
   {
@@ -5150,8 +5084,7 @@
     "keywords": [
       "enable",
       "dnf",
-      "repository",
-      "-set-enabled"
+      "repository"
     ]
   },
   {
@@ -5200,9 +5133,7 @@
       "download",
       "yum",
       "package",
-      "installing",
-      "-downloadonly",
-      "-downloaddir"
+      "installing"
     ]
   },
   {
@@ -5213,11 +5144,8 @@
       "apply",
       "only",
       "critical",
-      "security",
       "updates",
-      "yum",
-      "-security",
-      "-sec-severity"
+      "yum"
     ]
   },
   {
@@ -5228,9 +5156,7 @@
       "install",
       "all",
       "yum",
-      "security",
-      "updates",
-      "-security"
+      "updates"
     ]
   },
   {
@@ -5278,8 +5204,7 @@
       "package",
       "preferred",
       "apt",
-      "release",
-      "-t"
+      "release"
     ]
   },
   {
@@ -5287,10 +5212,8 @@
     "description": "List the APT packages that are upgradeable.",
     "command": "apt list --upgradeable",
     "keywords": [
-      "upgradeable",
       "apt",
-      "packages",
-      "-upgradeable"
+      "packages"
     ]
   },
   {
@@ -5365,8 +5288,7 @@
       "local",
       "deb",
       "file",
-      "dpkg",
-      "-i"
+      "dpkg"
     ]
   },
   {
@@ -5378,8 +5300,7 @@
       "files",
       "installed",
       "debian",
-      "package",
-      "-l"
+      "package"
     ]
   },
   {
@@ -5392,8 +5313,7 @@
       "debian",
       "package",
       "owns",
-      "file",
-      "-s"
+      "file"
     ]
   },
   {
@@ -5405,9 +5325,7 @@
       "finish",
       "interrupted",
       "dpkg",
-      "configuration",
-      "-configure",
-      "-a"
+      "configuration"
     ]
   },
   {
@@ -5420,8 +5338,7 @@
       "version",
       "package",
       "dpkg",
-      "query",
-      "-w"
+      "query"
     ]
   },
   {
@@ -5434,9 +5351,7 @@
       "version",
       "field",
       "installed",
-      "package",
-      "-showformat",
-      "-show"
+      "package"
     ]
   },
   {
@@ -5447,8 +5362,7 @@
       "pacman",
       "install",
       "arch",
-      "package",
-      "-s"
+      "package"
     ]
   },
   {
@@ -5460,8 +5374,7 @@
       "arch",
       "package",
       "unneeded",
-      "dependencies",
-      "-rns"
+      "dependencies"
     ]
   },
   {
@@ -5473,8 +5386,7 @@
       "search",
       "installed",
       "arch",
-      "packages",
-      "-qs"
+      "packages"
     ]
   },
   {
@@ -5486,8 +5398,7 @@
       "files",
       "owned",
       "arch",
-      "package",
-      "-ql"
+      "package"
     ]
   },
   {
@@ -5499,8 +5410,7 @@
       "dnf5",
       "package",
       "repository",
-      "disabled",
-      "-disable-repo"
+      "disabled"
     ]
   },
   {
@@ -5511,8 +5421,7 @@
       "download",
       "dnf5",
       "package",
-      "installing",
-      "-downloadonly"
+      "installing"
     ]
   },
   {
@@ -5525,8 +5434,7 @@
       "apt",
       "package",
       "non",
-      "interactively",
-      "-y"
+      "interactively"
     ]
   },
   {
@@ -5540,8 +5448,7 @@
       "get",
       "autoremove",
       "preview",
-      "removals",
-      "-s"
+      "removals"
     ]
   },
   {
@@ -5562,9 +5469,6 @@
     "command": "sudo mysqld_safe --user=mysql --skip-grant-tables --skip-networking &",
     "keywords": [
       "mysqld_safe",
-      "--user",
-      "--skip-grant-tables",
-      "--skip-networking",
       "start",
       "mysql",
       "recovery",
@@ -5580,11 +5484,9 @@
     "command": "sudo nixos-rebuild switch --flake .#myhost",
     "keywords": [
       "nixos-rebuild",
-      "--flake",
       "switch",
       "nixos",
       "host",
-      "flake",
       "configuration"
     ]
   },
@@ -5970,7 +5872,6 @@
       "list",
       "display",
       "outputs",
-      "json",
       "show",
       "connectors",
       "modes",
@@ -6134,7 +6035,6 @@
     "keywords": [
       "sg_format",
       "low-level",
-      "format",
       "scsi",
       "device",
       "reformat",
@@ -6152,7 +6052,6 @@
       "unpack",
       "untar",
       "archive",
-      "one-top-level",
       "directory",
       "named",
       "after",
@@ -6266,10 +6165,6 @@
     "description": "List enabled service unit files. Show services enabled by default.",
     "command": "systemctl list-unit-files --type=service --state=enabled",
     "keywords": [
-      "--type=service",
-      "type=service",
-      "--state=enabled",
-      "state=enabled",
       "systemctl",
       "systemd",
       "service",
@@ -6282,10 +6177,6 @@
     "description": "List disabled service unit files. Show the services that are installed but not enabled.",
     "command": "systemctl list-unit-files --type=service --state=disabled",
     "keywords": [
-      "--type=service",
-      "type=service",
-      "--state=disabled",
-      "state=disabled",
       "systemctl",
       "systemd",
       "service",
@@ -6298,10 +6189,6 @@
     "description": "List active service names. Strip the unit suffix and table columns from the active units.",
     "command": "systemctl list-units --type=service --state=active | awk '{print $1}' | grep .service | sed 's/\\.service$//'",
     "keywords": [
-      "--type=service",
-      "type=service",
-      "--state=active",
-      "state=active",
       "awk",
       "grep",
       "sed",
@@ -6317,10 +6204,6 @@
     "description": "List inactive service names. Strip the unit suffix and table columns from the inactive units.",
     "command": "systemctl list-units --type=service --state=inactive | awk '{print $1}' | grep .service | sed 's/\\.service$//'",
     "keywords": [
-      "--type=service",
-      "type=service",
-      "--state=inactive",
-      "state=inactive",
       "awk",
       "grep",
       "sed",
@@ -6336,9 +6219,6 @@
     "description": "List every service name. Include loaded, active, and inactive units.",
     "command": "systemctl list-units --type=service --all | awk '{print $1}' | grep .service | sed 's/\\.service$//'",
     "keywords": [
-      "--type=service",
-      "type=service",
-      "--all",
       "awk",
       "grep",
       "sed",
@@ -6354,10 +6234,6 @@
     "description": "List enabled service names. Extract names from the unit-file table.",
     "command": "systemctl list-unit-files --type=service --state=enabled | awk '{print $1}' | grep .service | sed 's/\\.service$//'",
     "keywords": [
-      "--type=service",
-      "type=service",
-      "--state=enabled",
-      "state=enabled",
       "awk",
       "grep",
       "sed",
@@ -6373,10 +6249,6 @@
     "description": "List disabled service names. Extract names from the unit-file table.",
     "command": "systemctl list-unit-files --type=service --state=disabled | awk '{print $1}' | grep .service | sed 's/\\.service$//'",
     "keywords": [
-      "--type=service",
-      "type=service",
-      "--state=disabled",
-      "state=disabled",
       "awk",
       "grep",
       "sed",
@@ -6392,7 +6264,6 @@
     "description": "List all available versions of a package. Show every candidate from the configured repositories.",
     "command": "apt list -a {{package}}",
     "keywords": [
-      "-a",
       "apt",
       "debian",
       "ubuntu",
@@ -6405,8 +6276,6 @@
     "description": "Upgrade one installed package without installing it when absent. Restrict the operation to an existing package.",
     "command": "apt install --only-upgrade {{package}}",
     "keywords": [
-      "--only-upgrade",
-      "only-upgrade",
       "apt",
       "debian",
       "ubuntu",
@@ -6534,10 +6403,6 @@
     "description": "Remove packages that are no longer in any repository. Feed the foreign-package list into the recursive removal command.",
     "command": "sudo pacman -Qmq | pacman -Rs -",
     "keywords": [
-      "-Qmq",
-      "Qmq",
-      "-Rs",
-      "Rs",
       "pacman",
       "arch",
       "archlinux",
@@ -6550,9 +6415,6 @@
     "description": "Install a package as a dependency. Do not mark it as explicitly requested.",
     "command": "sudo pacman -S --asdeps {{package}}",
     "keywords": [
-      "-S",
-      "--asdeps",
-      "asdeps",
       "pacman",
       "arch",
       "archlinux",
@@ -6565,8 +6427,6 @@
     "description": "Download a package without installing it. Keep the package file in the cache.",
     "command": "sudo pacman -Sw {{package}}",
     "keywords": [
-      "-Sw",
-      "Sw",
       "pacman",
       "arch",
       "archlinux",
@@ -6579,8 +6439,6 @@
     "description": "Show a package changelog. Print the changelog recorded in the local package metadata.",
     "command": "sudo pacman -Qc {{package}}",
     "keywords": [
-      "-Qc",
-      "Qc",
       "pacman",
       "arch",
       "archlinux",
@@ -6593,8 +6451,6 @@
     "description": "List packages in all repositories. Show every package available to the package manager.",
     "command": "sudo pacman -Sl",
     "keywords": [
-      "-Sl",
-      "Sl",
       "pacman",
       "arch",
       "archlinux",
@@ -6620,8 +6476,6 @@
     "description": "Search locally installed packages. Match names or descriptions without querying the repositories.",
     "command": "sudo pacman -Qs {{keyword}}",
     "keywords": [
-      "-Qs",
-      "Qs",
       "pacman",
       "arch",
       "archlinux",
@@ -6634,8 +6488,6 @@
     "description": "List packages not required by another package. Show orphaned dependencies.",
     "command": "sudo pacman -Qt",
     "keywords": [
-      "-Qt",
-      "Qt",
       "pacman",
       "arch",
       "archlinux",
@@ -6648,8 +6500,6 @@
     "description": "List packages installed as dependencies. Show the packages that were not explicitly requested.",
     "command": "sudo pacman -Qd",
     "keywords": [
-      "-Qd",
-      "Qd",
       "pacman",
       "arch",
       "archlinux",
@@ -6662,8 +6512,6 @@
     "description": "Show package information and reverse dependencies. Print the detailed record for a repository package.",
     "command": "sudo pacman -Sii {{package}}",
     "keywords": [
-      "-Sii",
-      "Sii",
       "pacman",
       "arch",
       "archlinux",
@@ -6676,8 +6524,6 @@
     "description": "Refresh the package databases. Download repository metadata without upgrading installed packages.",
     "command": "sudo pacman -Sy",
     "keywords": [
-      "-Sy",
-      "Sy",
       "pacman",
       "arch",
       "archlinux",
@@ -6690,8 +6536,6 @@
     "description": "Verify installed package files. Check that the files recorded in the database still exist.",
     "command": "sudo pacman -Qk",
     "keywords": [
-      "-Qk",
-      "Qk",
       "pacman",
       "arch",
       "archlinux",
@@ -6704,8 +6548,6 @@
     "description": "Query a package file. Inspect an uninstalled package without touching the database.",
     "command": "sudo pacman -Qp {{package}}",
     "keywords": [
-      "-Qp",
-      "Qp",
       "pacman",
       "arch",
       "archlinux",
@@ -6718,8 +6560,6 @@
     "description": "List the contents of a package file. Print the paths inside an uninstalled package.",
     "command": "sudo pacman -Qpl {{package}}",
     "keywords": [
-      "-Qpl",
-      "Qpl",
       "pacman",
       "arch",
       "archlinux",
@@ -6732,8 +6572,6 @@
     "description": "Build dependencies only, then clean up. Install missing build dependencies and remove leftovers after the build.",
     "command": "makepkg -seoc",
     "keywords": [
-      "-seoc",
-      "seoc",
       "pacman",
       "arch",
       "archlinux",
@@ -6746,7 +6584,6 @@
     "description": "Download the sources for a PKGBUILD. Fetch the source files without building the package.",
     "command": "makepkg -o",
     "keywords": [
-      "-o",
       "pacman",
       "arch",
       "archlinux",
@@ -6824,8 +6661,6 @@
     "description": "Download a package without installing it. Keep the RPM in the local cache.",
     "command": "sudo zypper install --download-only {{package}}",
     "keywords": [
-      "--download-only",
-      "download-only",
       "zypper",
       "opensuse",
       "suse",
@@ -6838,8 +6673,6 @@
     "description": "Force-install a package version. Allow a downgrade or an otherwise refused install.",
     "command": "sudo zypper install --force {{package}}={{version}}",
     "keywords": [
-      "--force",
-      "force",
       "zypper",
       "opensuse",
       "suse",
@@ -6864,8 +6697,6 @@
     "description": "Remove a package and its unneeded dependencies. Clean up the dependency chain in one step.",
     "command": "sudo zypper remove --clean-deps {{package}}",
     "keywords": [
-      "--clean-deps",
-      "clean-deps",
       "zypper",
       "opensuse",
       "suse",
@@ -6878,8 +6709,6 @@
     "description": "Download updates without installing them. Fetch the available package updates into the cache.",
     "command": "sudo zypper update --download-only",
     "keywords": [
-      "--download-only",
-      "download-only",
       "zypper",
       "opensuse",
       "suse",
@@ -6916,8 +6745,6 @@
     "description": "Search the package file lists. Find packages that contain a matching file.",
     "command": "sudo zypper search --file-list {{query}}",
     "keywords": [
-      "--file-list",
-      "file-list",
       "zypper",
       "opensuse",
       "suse",
@@ -6930,8 +6757,6 @@
     "description": "List packages that require a capability. Show reverse dependencies in the repository.",
     "command": "sudo zypper search --requires {{package}}",
     "keywords": [
-      "--requires",
-      "requires",
       "zypper",
       "opensuse",
       "suse",
@@ -6968,8 +6793,6 @@
     "description": "List a package's dependencies. Print the capabilities required by the package.",
     "command": "sudo zypper info --requires {{package}}",
     "keywords": [
-      "--requires",
-      "requires",
       "zypper",
       "opensuse",
       "suse",
@@ -6982,8 +6805,6 @@
     "description": "List what a package provides. Print the capabilities supplied by the package.",
     "command": "sudo zypper info --provides {{package}}",
     "keywords": [
-      "--provides",
-      "provides",
       "zypper",
       "opensuse",
       "suse",
@@ -7008,8 +6829,6 @@
     "description": "List installed packages. Restrict the package inventory to local installs.",
     "command": "sudo zypper packages --installed-only",
     "keywords": [
-      "--installed-only",
-      "installed-only",
       "zypper",
       "opensuse",
       "suse",
@@ -7034,7 +6853,6 @@
     "description": "Clean both metadata and package caches. Remove all cached repository data.",
     "command": "sudo zypper clean --all",
     "keywords": [
-      "--all",
       "zypper",
       "opensuse",
       "suse",
@@ -7451,9 +7269,6 @@
     "description": "List installed Flatpak application IDs. Extract the application column from the tab-separated table.",
     "command": "flatpak list --app | awk -F '\\t' '{print $2}'",
     "keywords": [
-      "--app",
-      "app",
-      "-F",
       "awk",
       "flatpak",
       "linux",
@@ -7514,10 +7329,6 @@
     "command": "pacman --sync --refresh --sysupgrade --ignore {{package}}",
     "keywords": [
       "pacman",
-      "--sync",
-      "--refresh",
-      "--sysupgrade",
-      "--ignore",
       "upgrade",
       "system",
       "hold",
@@ -7530,13 +7341,10 @@
     "command": "pacman --query --foreign",
     "keywords": [
       "pacman",
-      "--query",
-      "--foreign",
       "list",
       "installed",
       "packages",
-      "repository",
-      "foreign"
+      "repository"
     ]
   },
   {
@@ -7545,8 +7353,6 @@
     "command": "pacman --query --upgrades",
     "keywords": [
       "pacman",
-      "--query",
-      "--upgrades",
       "list",
       "installed",
       "packages",
@@ -7561,8 +7367,6 @@
     "command": "pacman --remove --print {{package}}",
     "keywords": [
       "pacman",
-      "--remove",
-      "--print",
       "show",
       "package",
       "removal",
@@ -7575,8 +7379,6 @@
     "command": "pacman --files --regex '{{pattern}}'",
     "keywords": [
       "pacman",
-      "--files",
-      "--regex",
       "find",
       "package",
       "owns",
@@ -7591,10 +7393,6 @@
     "command": "pacman --query --list --quiet {{package}}",
     "keywords": [
       "pacman",
-      "--query",
-      "--list",
-      "--quiet",
-      "list",
       "files",
       "owned",
       "package",
@@ -7608,10 +7406,6 @@
     "command": "pacman --database --check --quiet",
     "keywords": [
       "pacman",
-      "--database",
-      "--check",
-      "--quiet",
-      "check",
       "local",
       "dependency",
       "consistency",
@@ -7639,8 +7433,6 @@
     "command": "aura --downgrade {{package}}",
     "keywords": [
       "aura",
-      "--downgrade",
-      "downgrade",
       "arch",
       "package",
       "local",
@@ -7696,7 +7488,6 @@
     "keywords": [
       "semanage",
       "dontaudit",
-      "-S",
       "enable",
       "disable",
       "selinux",
@@ -7710,12 +7501,9 @@
     "command": "pw-cat --playback --list-targets",
     "keywords": [
       "pw-cat",
-      "--playback",
-      "--list-targets",
       "list",
       "available",
       "pipewire",
-      "playback",
       "targets"
     ]
   },
@@ -7725,8 +7513,6 @@
     "command": "pw-cat --record --list-targets",
     "keywords": [
       "pw-cat",
-      "--record",
-      "--list-targets",
       "list",
       "available",
       "pipewire",
@@ -7912,7 +7698,6 @@
     "command": "date --iso-8601",
     "keywords": [
       "date",
-      "iso-8601",
       "print",
       "iso",
       "8601"
@@ -7924,7 +7709,6 @@
     "command": "date --rfc-2822",
     "keywords": [
       "date",
-      "rfc-2822",
       "print",
       "rfc",
       "2822"
@@ -8215,7 +7999,6 @@
       "inet",
       "127.0.0.1",
       "cut",
-      "f2",
       "print",
       "non-loopback",
       "ipv4",
@@ -8277,7 +8060,6 @@
     "command": "strace --summary-only {{command}}",
     "keywords": [
       "strace",
-      "summary-only",
       "command",
       "print",
       "only",
@@ -8497,7 +8279,6 @@
     "command": "find {{path}} -executable",
     "keywords": [
       "find",
-      "executable",
       "execute",
       "permission",
       "bit",
@@ -8515,8 +8296,7 @@
       "group",
       "other",
       "all",
-      "mode",
-      "022"
+      "mode"
     ]
   },
   {
@@ -8596,7 +8376,6 @@
     "keywords": [
       "ps",
       "processes",
-      "forest",
       "tree",
       "ascii",
       "hierarchy",
@@ -8743,7 +8522,6 @@
       "disable",
       "account",
       "user",
-      "expiredate",
       "lock"
     ]
   },
@@ -8796,7 +8574,6 @@
     "keywords": [
       "sysctl",
       "reload",
-      "system",
       "configuration",
       "kernel",
       "settings",
@@ -10554,7 +10331,6 @@
       "ntp",
       "query",
       "tool",
-      "interactive",
       "mode"
     ]
   },
@@ -10586,7 +10362,6 @@
       "apt-add-repository",
       "apt",
       "repository",
-      "update",
       "package",
       "cache"
     ]
@@ -10667,7 +10442,6 @@
     "command": "dnf5 list --installed",
     "keywords": [
       "dnf5",
-      "installed",
       "fedora",
       "packages"
     ]
@@ -10922,7 +10696,6 @@
       "disks",
       "cd-rom",
       "drives",
-      "short",
       "form"
     ]
   },
@@ -10979,9 +10752,7 @@
     "keywords": [
       "wodim",
       "burn",
-      "data",
       "disc",
-      "eject",
       "done"
     ]
   },
@@ -10992,7 +10763,6 @@
     "keywords": [
       "wodim",
       "burn",
-      "data",
       "disc",
       "track-at-once"
     ]
@@ -11068,11 +10838,7 @@
       "protonvpn",
       "connect",
       "random",
-      "server",
-      "-r",
-      "-p",
-      "r",
-      "p"
+      "server"
     ]
   },
   {
@@ -11109,7 +10875,6 @@
       "immediate",
       "subdirectories",
       "directories",
-      "maxdepth",
       "shallow"
     ]
   },
@@ -11123,8 +10888,7 @@
       "subdirectories",
       "hidden",
       "dotfiles",
-      "skip",
-      "maxdepth"
+      "skip"
     ]
   },
   {
@@ -11164,8 +10928,7 @@
       "modified",
       "between",
       "range",
-      "dates",
-      "newermt"
+      "dates"
     ]
   },
   {
@@ -11179,8 +10942,7 @@
       "between",
       "range",
       "dates",
-      "atime",
-      "newerat"
+      "atime"
     ]
   },
   {
@@ -11193,7 +10955,6 @@
       "suid",
       "symbolic",
       "permission",
-      "perm",
       "files"
     ]
   },
@@ -11207,7 +10968,6 @@
       "sgid",
       "symbolic",
       "permission",
-      "perm",
       "files"
     ]
   },
@@ -11221,8 +10981,7 @@
       "owner",
       "group",
       "others",
-      "permission",
-      "perm"
+      "permission"
     ]
   },
   {
@@ -11235,8 +10994,7 @@
       "other",
       "users",
       "numeric",
-      "permission",
-      "perm"
+      "permission"
     ]
   },
   {
@@ -11249,8 +11007,7 @@
       "links",
       "symlinks",
       "target",
-      "directory",
-      "xtype"
+      "directory"
     ]
   },
   {
@@ -11293,7 +11050,6 @@
       "files",
       "directories",
       "size",
-      "one-file-system",
       "sort",
       "human-readable"
     ]
@@ -11308,7 +11064,6 @@
       "size",
       "directory",
       "modification",
-      "time",
       "mtime"
     ]
   },
@@ -11324,9 +11079,7 @@
       "major",
       "device",
       "ids",
-      "filter",
-      "nodeps",
-      "noheadings"
+      "filter"
     ]
   },
   {
@@ -11350,7 +11103,6 @@
     "command": "tar --delete -f {{archive}} {{entry}}",
     "keywords": [
       "tar",
-      "delete",
       "remove",
       "member",
       "entry",
@@ -11536,7 +11288,6 @@
       "journalctl",
       "kernel",
       "messages",
-      "since",
       "time",
       "date"
     ]
@@ -11646,7 +11397,6 @@
       "chrt",
       "run",
       "command",
-      "batch",
       "scheduling",
       "policy",
       "priority",
@@ -11830,7 +11580,6 @@
       "ss",
       "socket",
       "statistics",
-      "events",
       "counters",
       "network",
       "churn"
@@ -11902,7 +11651,6 @@
       "nix-env",
       "list",
       "system",
-      "profile",
       "generations",
       "nixos",
       "bootloader",
@@ -11918,7 +11666,6 @@
       "switch",
       "nixos",
       "system",
-      "profile",
       "specific",
       "generation"
     ]
@@ -11932,7 +11679,6 @@
       "delete",
       "specific",
       "system",
-      "profile",
       "generations",
       "nixos"
     ]
@@ -12003,7 +11749,6 @@
       "kubectl",
       "collect",
       "current",
-      "previous",
       "rancher",
       "logs",
       "pods",

@@ -955,7 +955,6 @@
     "description": "Show the scope and attributes of a variable",
     "command": "set --show {{name}}",
     "keywords": [
-      "show",
       "variable",
       "scope",
       "attributes",
@@ -1056,7 +1055,6 @@
     "keywords": [
       "list",
       "functions",
-      "names",
       "fish"
     ]
   },
@@ -1114,7 +1112,6 @@
     "keywords": [
       "list",
       "event",
-      "handlers",
       "functions",
       "fish"
     ]
@@ -1137,7 +1134,6 @@
     "keywords": [
       "create",
       "alias",
-      "save",
       "persist",
       "fish"
     ]
@@ -1494,7 +1490,6 @@
     "keywords": [
       "search",
       "history",
-      "prefix",
       "commands",
       "fish"
     ]
@@ -1507,7 +1502,6 @@
       "delete",
       "remove",
       "history",
-      "exact",
       "command",
       "fish"
     ]
@@ -1585,7 +1579,6 @@
       "create",
       "abbreviation",
       "abbr",
-      "regex",
       "pattern",
       "fish"
     ]
@@ -1621,7 +1614,6 @@
     "description": "Erase a key binding",
     "command": "bind --erase {{key}}",
     "keywords": [
-      "erase",
       "delete",
       "key",
       "binding",
@@ -1734,9 +1726,7 @@
     "command": "complete --erase --command {{command}}",
     "keywords": [
       "remove",
-      "erase",
       "completion",
-      "command",
       "fish"
     ]
   },
@@ -1863,7 +1853,6 @@
     "description": "Move a directory to the front of PATH",
     "command": "fish_add_path --move {{path}}",
     "keywords": [
-      "move",
       "directory",
       "front",
       "path",
@@ -1875,7 +1864,6 @@
     "description": "Append a directory to PATH",
     "command": "fish_add_path --append {{path}}",
     "keywords": [
-      "append",
       "directory",
       "path",
       "fish"
@@ -2186,7 +2174,6 @@
       "hook",
       "integration",
       "init",
-      "pick",
       "fzf",
       "fish",
       "ctrl-g"
@@ -2227,8 +2214,7 @@
       "fish",
       "against",
       "regular",
-      "expression",
-      "-r"
+      "expression"
     ]
   },
   {

@@ -316,7 +316,6 @@
       "memory",
       "map",
       "virtual",
-      "summary",
       "macos",
       "vmmap",
       "mac"
@@ -662,7 +661,6 @@
       "disk",
       "image",
       "dmg",
-      "size",
       "macos",
       "hdiutil",
       "mac"
@@ -678,7 +676,6 @@
       "image",
       "dmg",
       "read-only",
-      "nobrowse",
       "macos",
       "hdiutil",
       "mac"
@@ -1030,7 +1027,6 @@
     "description": "Set the local hostname",
     "command": "sudo scutil --set LocalHostName {{name}}",
     "keywords": [
-      "set",
       "local",
       "hostname",
       "bonjour",
@@ -1608,7 +1604,6 @@
     "description": "Convert a document to DOCX",
     "command": "textutil -convert docx {{path}}",
     "keywords": [
-      "convert",
       "document",
       "docx",
       "word",
@@ -1752,7 +1747,6 @@
     "command": "codesign -d --entitlements :- {{app}}",
     "keywords": [
       "show",
-      "entitlements",
       "application",
       "codesign",
       "macos",
@@ -1765,7 +1759,6 @@
     "command": "codesign --force --deep --sign - {{app}}",
     "keywords": [
       "ad-hoc",
-      "sign",
       "application",
       "codesign",
       "macos",
@@ -1777,10 +1770,8 @@
     "description": "Verify an application signature strictly",
     "command": "codesign --verify --deep --strict {{app}}",
     "keywords": [
-      "verify",
       "application",
       "signature",
-      "strict",
       "codesign",
       "macos",
       "mac"
@@ -1793,7 +1784,6 @@
     "keywords": [
       "show",
       "gatekeeper",
-      "status",
       "security",
       "macos",
       "spctl",
@@ -1835,7 +1825,6 @@
     "description": "List local user accounts",
     "command": "dscl . -list /Users",
     "keywords": [
-      "list",
       "local",
       "user",
       "accounts",
@@ -1864,7 +1853,6 @@
     "description": "List local groups",
     "command": "dscl . -list /Groups",
     "keywords": [
-      "list",
       "local",
       "groups",
       "macos",
@@ -2190,7 +2178,6 @@
     "description": "List the schemes and targets of an Xcode project",
     "command": "xcodebuild -list",
     "keywords": [
-      "list",
       "schemes",
       "targets",
       "xcode",
@@ -2238,7 +2225,6 @@
       "show",
       "available",
       "destinations",
-      "scheme",
       "xcode",
       "macos",
       "xcodebuild",
@@ -2252,7 +2238,6 @@
     "keywords": [
       "run",
       "tests",
-      "scheme",
       "simulator",
       "xcode",
       "macos",
@@ -2990,7 +2975,6 @@
     "keywords": [
       "show",
       "update",
-      "history",
       "installed",
       "macos",
       "softwareupdate",
@@ -3031,7 +3015,6 @@
     "description": "Forget an installed package receipt",
     "command": "sudo pkgutil --forget {{package_id}}",
     "keywords": [
-      "forget",
       "remove",
       "installed",
       "package",
@@ -3797,8 +3780,7 @@
       "macos",
       "bsd",
       "sed",
-      "syntax",
-      "-i"
+      "syntax"
     ]
   },
   {
@@ -3845,8 +3827,6 @@
     "command": "sudo mdutil -a -i off",
     "keywords": [
       "mdutil",
-      "-a",
-      "-i",
       "turn",
       "off",
       "spotlight",
@@ -3860,7 +3840,6 @@
     "command": "sudo networksetup -setsocksfirewallproxy Wi-Fi 127.0.0.1 9999",
     "keywords": [
       "networksetup",
-      "-setsocksfirewallproxy",
       "set",
       "socks",
       "proxy",
@@ -3875,7 +3854,6 @@
     "command": "sudo networksetup -setsocksfirewallproxystate Wi-Fi off",
     "keywords": [
       "networksetup",
-      "-setsocksfirewallproxystate",
       "turn",
       "off",
       "socks",
@@ -3891,7 +3869,6 @@
     "command": "sudo mdutil -i on /Volumes/Data",
     "keywords": [
       "mdutil",
-      "-i",
       "turn",
       "spotlight",
       "indexing",
@@ -3904,7 +3881,6 @@
     "command": "sudo mdutil -E /Volumes/Data",
     "keywords": [
       "mdutil",
-      "-E",
       "erase",
       "rebuild",
       "spotlight",
@@ -3917,7 +3893,6 @@
     "description": "Delete Finder .DS_Store metadata files under a directory",
     "command": "find {{path}} -iname '.DS_Store' -delete",
     "keywords": [
-      "delete",
       "remove",
       "finder",
       "metadata",
@@ -4188,7 +4163,6 @@
       "screen",
       "capture",
       "rtp",
-      "framerate",
       "sdp",
       "webcam",
       "device"
@@ -4199,8 +4173,6 @@
     "description": "Copy on macOS without preserving extended attributes. Remove quarantine and resource-fork metadata from the copy.",
     "command": "cp -RX {{source}} {{destination}}",
     "keywords": [
-      "-RX",
-      "RX",
       "macos",
       "mac",
       "finder",
@@ -4212,8 +4184,6 @@
     "description": "Clear extended attributes recursively. Remove macOS metadata such as quarantine flags from a tree.",
     "command": "xattr -rc {{path}}",
     "keywords": [
-      "-rc",
-      "rc",
       "macos",
       "mac",
       "finder",
@@ -4225,8 +4195,6 @@
     "description": "Show desktop icons in Finder. Write the preference and restart Finder.",
     "command": "defaults write com.apple.finder CreateDesktop -bool true; killall Finder",
     "keywords": [
-      "-bool",
-      "bool",
       "macos",
       "mac",
       "finder",
@@ -4238,8 +4206,6 @@
     "description": "Hide desktop icons in Finder. Write the preference and restart Finder.",
     "command": "defaults write com.apple.finder CreateDesktop -bool false; killall Finder",
     "keywords": [
-      "-bool",
-      "bool",
       "macos",
       "mac",
       "finder",
@@ -4251,10 +4217,6 @@
     "description": "List macOS disk devices. Find raw and partition device nodes under /dev.",
     "command": "find /dev -maxdepth 1 -name 'disk*s*'",
     "keywords": [
-      "-maxdepth",
-      "maxdepth",
-      "-name",
-      "name",
       "/dev",
       "macos",
       "mac",
@@ -4267,14 +4229,6 @@
     "description": "List mounted volumes. Enumerate the directories under /Volumes without including the parent.",
     "command": "find /Volumes ! -path /Volumes -maxdepth 1 -type d -name '*'",
     "keywords": [
-      "-path",
-      "path",
-      "-maxdepth",
-      "maxdepth",
-      "-type",
-      "type",
-      "-name",
-      "name",
       "/Volumes",
       "macos",
       "mac",
@@ -4321,8 +4275,6 @@
     "description": "Link a keg-only formula. Add its files to the Homebrew prefix even when the formula is normally unlinked.",
     "command": "brew link --force {{formula}}",
     "keywords": [
-      "--force",
-      "force",
       "brew",
       "homebrew",
       "formula",
@@ -4334,8 +4286,6 @@
     "description": "Link a formula and replace conflicting files. Delete files that already exist in the Homebrew prefix while linking.",
     "command": "brew link --overwrite {{formula}}",
     "keywords": [
-      "--overwrite",
-      "overwrite",
       "brew",
       "homebrew",
       "formula",
@@ -4551,7 +4501,6 @@
       "three",
       "fallbacks",
       "killall",
-      "kill",
       "osascript"
     ]
   },
@@ -4628,7 +4577,6 @@
       "scan",
       "bluetooth",
       "devices",
-      "inquiry",
       "macos",
       "second",
       "blueutil"
@@ -4640,7 +4588,6 @@
     "command": "ls -lT {{path}}",
     "keywords": [
       "ls",
-      "lt",
       "path",
       "show",
       "full",
@@ -4670,7 +4617,6 @@
     "command": "ps -efM",
     "keywords": [
       "ps",
-      "efm",
       "show",
       "all",
       "processes",
@@ -4729,7 +4675,6 @@
     "command": "top -pid {{pid}}",
     "keywords": [
       "top",
-      "pid",
       "monitor",
       "single",
       "process",
@@ -4817,7 +4762,6 @@
     "command": "brew --cellar",
     "keywords": [
       "brew",
-      "cellar",
       "print",
       "path"
     ]

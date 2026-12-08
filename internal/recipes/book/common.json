@@ -209,7 +209,6 @@
       "history",
       "log",
       "commits",
-      "graph",
       "git"
     ]
   },
@@ -246,8 +245,7 @@
       "last",
       "commit",
       "keep",
-      "changes",
-      "soft"
+      "changes"
     ]
   },
   {
@@ -270,7 +268,6 @@
     "description": "Amend the last commit",
     "command": "git commit --amend",
     "keywords": [
-      "amend",
       "last",
       "commit",
       "message",
@@ -333,7 +330,6 @@
       "show",
       "diff",
       "changes",
-      "staged",
       "git"
     ]
   },
@@ -649,7 +645,6 @@
     "description": "Resize an image",
     "command": "magick {{path}} -resize 50% {{destination}}",
     "keywords": [
-      "resize",
       "scale",
       "image",
       "smaller",
@@ -669,7 +664,6 @@
       "picture",
       "reduce",
       "size",
-      "quality",
       "smaller",
       "optimize",
       "shrink"
@@ -822,7 +816,6 @@
       "build",
       "compile",
       "rust",
-      "release",
       "cargo"
     ]
   },
@@ -1001,7 +994,6 @@
     "keywords": [
       "unstage",
       "file",
-      "staged",
       "keep",
       "changes"
     ]
@@ -1052,7 +1044,6 @@
       "fetch",
       "update",
       "remotes",
-      "prune",
       "branches"
     ]
   },
@@ -1063,7 +1054,6 @@
     "keywords": [
       "pull",
       "update",
-      "rebase",
       "remote",
       "commits",
       "with rebase"
@@ -1088,10 +1078,7 @@
     "keywords": [
       "history",
       "log",
-      "all",
-      "branches",
-      "graph",
-      "decorate"
+      "branches"
     ]
   },
   {
@@ -1318,8 +1305,7 @@
       "url",
       "reachable",
       "exists",
-      "wget",
-      "spider"
+      "wget"
     ]
   },
   {
@@ -1538,7 +1524,6 @@
     "keywords": [
       "remove",
       "metadata",
-      "strip",
       "image",
       "privacy"
     ]
@@ -1549,7 +1534,6 @@
     "command": "magick {{path}} -thumbnail 200x200 {{destination}}",
     "keywords": [
       "create",
-      "thumbnail",
       "small",
       "image",
       "resize"
@@ -1751,8 +1735,7 @@
     "keywords": [
       "test",
       "coverage",
-      "go",
-      "cover"
+      "go"
     ]
   },
   {
@@ -1855,7 +1838,6 @@
     "description": "Decrypt a PDF",
     "command": "qpdf --decrypt {{path}} {{destination}}",
     "keywords": [
-      "decrypt",
       "remove",
       "password",
       "pdf",
@@ -1867,7 +1849,6 @@
     "description": "Encrypt a PDF with a password",
     "command": "qpdf --encrypt {{password}} {{password}} 256 -- {{path}} {{destination}}",
     "keywords": [
-      "encrypt",
       "password",
       "protect",
       "pdf",
@@ -1953,7 +1934,6 @@
     "description": "Resize an image to a maximum width of 1920",
     "command": "magick {{path}} -resize '1920x>' {{destination}}",
     "keywords": [
-      "resize",
       "image",
       "width",
       "scale",
@@ -1978,7 +1958,6 @@
     "description": "Crop an image to a square",
     "command": "magick {{path}} -gravity center -crop 1000x1000+0+0 +repage {{destination}}",
     "keywords": [
-      "crop",
       "image",
       "square",
       "center",
@@ -1990,7 +1969,6 @@
     "description": "Trim empty borders from an image",
     "command": "magick {{path}} -fuzz 10% -trim +repage {{destination}}",
     "keywords": [
-      "trim",
       "borders",
       "crop",
       "whitespace",
@@ -2003,7 +1981,6 @@
     "command": "magick {{path}} -border 10 -bordercolor white {{destination}}",
     "keywords": [
       "add",
-      "border",
       "frame",
       "image",
       "white"
@@ -2025,7 +2002,6 @@
     "description": "Flip an image vertically",
     "command": "magick {{path}} -flip {{destination}}",
     "keywords": [
-      "flip",
       "image",
       "vertical",
       "upside",
@@ -2037,7 +2013,6 @@
     "description": "Blur an image",
     "command": "magick {{path}} -blur 0x8 {{destination}}",
     "keywords": [
-      "blur",
       "soften",
       "image"
     ]
@@ -2047,7 +2022,6 @@
     "description": "Sharpen an image",
     "command": "magick {{path}} -sharpen 0x1 {{destination}}",
     "keywords": [
-      "sharpen",
       "image",
       "crisp"
     ]
@@ -2115,7 +2089,6 @@
     "description": "Show the main colors used in an image",
     "command": "magick {{path}} -colors 8 -unique-colors txt:-",
     "keywords": [
-      "colors",
       "palette",
       "dominant",
       "image"
@@ -2128,7 +2101,6 @@
     "keywords": [
       "favicon",
       "icon",
-      "resize",
       "image",
       "32"
     ]
@@ -2672,7 +2644,6 @@
     "keywords": [
       "clone",
       "shallow",
-      "depth",
       "one",
       "repository",
       "git"
@@ -2819,7 +2790,6 @@
     "keywords": [
       "push",
       "upload",
-      "tags",
       "release",
       "git"
     ]
@@ -2895,7 +2865,6 @@
     "command": "git diff --staged --name-only",
     "keywords": [
       "list",
-      "staged",
       "files",
       "diff",
       "names",
@@ -2911,7 +2880,6 @@
       "commit",
       "files",
       "changed",
-      "stat",
       "git"
     ]
   },
@@ -3028,7 +2996,6 @@
     "command": "git status --ignored",
     "keywords": [
       "show",
-      "ignored",
       "files",
       "status",
       "git"
@@ -3064,7 +3031,6 @@
     "description": "Hard reset to the previous commit",
     "command": "git reset --hard HEAD~1",
     "keywords": [
-      "hard",
       "reset",
       "undo",
       "commit",
@@ -3187,7 +3153,6 @@
     "description": "Autosquash fixup commits",
     "command": "git rebase -i --autosquash HEAD~{{count}}",
     "keywords": [
-      "autosquash",
       "rebase",
       "fixup",
       "squash",
@@ -3228,7 +3193,6 @@
     "description": "Continue a rebase after resolving conflicts",
     "command": "git rebase --continue",
     "keywords": [
-      "continue",
       "rebase",
       "conflicts",
       "git"
@@ -3239,7 +3203,6 @@
     "description": "Abort a rebase",
     "command": "git rebase --abort",
     "keywords": [
-      "abort",
       "cancel",
       "rebase",
       "conflicts",
@@ -3251,7 +3214,6 @@
     "description": "Abort a merge",
     "command": "git merge --abort",
     "keywords": [
-      "abort",
       "cancel",
       "merge",
       "conflicts",
@@ -3278,7 +3240,6 @@
     "keywords": [
       "resolve",
       "conflict",
-      "theirs",
       "remote",
       "version",
       "git"
@@ -3291,7 +3252,6 @@
     "keywords": [
       "resolve",
       "conflict",
-      "ours",
       "local",
       "version",
       "git"
@@ -3315,7 +3275,6 @@
     "description": "Count the commits in the repository",
     "command": "git rev-list --count HEAD",
     "keywords": [
-      "count",
       "commits",
       "total",
       "history",
@@ -3404,7 +3363,6 @@
     "description": "Delete a remote branch",
     "command": "git push origin --delete {{name}}",
     "keywords": [
-      "delete",
       "remove",
       "remote",
       "branch",
@@ -3416,7 +3374,6 @@
     "description": "List the Git configuration",
     "command": "git config --list",
     "keywords": [
-      "list",
       "show",
       "config",
       "settings",
@@ -3469,7 +3426,6 @@
       "changes",
       "file",
       "statistics",
-      "stat",
       "git"
     ]
   },
@@ -3538,7 +3494,6 @@
     "description": "Show the short hash of the current commit",
     "command": "git rev-parse --short HEAD",
     "keywords": [
-      "short",
       "hash",
       "commit",
       "revision",
@@ -3574,7 +3529,6 @@
     "description": "Check for whitespace errors",
     "command": "git diff --check",
     "keywords": [
-      "check",
       "whitespace",
       "errors",
       "lint",
@@ -3612,9 +3566,7 @@
     "command": "git submodule update --init --recursive",
     "keywords": [
       "update",
-      "init",
       "submodules",
-      "recursive",
       "git"
     ]
   },
@@ -3909,7 +3861,6 @@
     "description": "Scale a compose service",
     "command": "docker compose up -d --scale {{name}}={{count}}",
     "keywords": [
-      "scale",
       "replicas",
       "compose",
       "service",
@@ -4137,7 +4088,6 @@
     "description": "Run a specific Go test",
     "command": "go test -run {{pattern}} ./...",
     "keywords": [
-      "run",
       "specific",
       "test",
       "go",
@@ -4151,7 +4101,6 @@
     "keywords": [
       "run",
       "tests",
-      "race",
       "detector",
       "go"
     ]
@@ -4186,7 +4135,6 @@
       "clear",
       "clean",
       "build",
-      "cache",
       "go"
     ]
   },
@@ -4433,7 +4381,6 @@
     "command": "python -m pip list --outdated",
     "keywords": [
       "list",
-      "outdated",
       "python",
       "packages",
       "pip",
@@ -4457,7 +4404,6 @@
     "description": "Upgrade a Python package",
     "command": "python -m pip install --upgrade {{package}}",
     "keywords": [
-      "upgrade",
       "update",
       "python",
       "package",
@@ -4495,7 +4441,6 @@
     "keywords": [
       "lint",
       "check",
-      "fix",
       "python",
       "ruff"
     ]
@@ -4575,7 +4520,6 @@
     "description": "Build a CMake project",
     "command": "cmake --build build -j$(nproc)",
     "keywords": [
-      "build",
       "compile",
       "cmake",
       "project",
@@ -4646,7 +4590,6 @@
     "keywords": [
       "run",
       "java",
-      "jar",
       "application"
     ]
   },
@@ -4776,7 +4719,6 @@
       "export",
       "sqlite",
       "table",
-      "csv",
       "save"
     ]
   },
@@ -4950,9 +4892,7 @@
     "keywords": [
       "list",
       "redis",
-      "keys",
-      "pattern",
-      "scan"
+      "keys"
     ]
   },
   {
@@ -5034,7 +4974,6 @@
     "keywords": [
       "generate",
       "random",
-      "hex",
       "string",
       "token",
       "secret"
@@ -5153,7 +5092,6 @@
     "keywords": [
       "pretty",
       "print",
-      "format",
       "xml"
     ]
   },
@@ -5173,7 +5111,6 @@
     "description": "Run an XPath query on an XML file",
     "command": "xmllint --xpath '{{pattern}}' {{path}}",
     "keywords": [
-      "xpath",
       "query",
       "xml",
       "select"
@@ -6211,7 +6148,6 @@
     "command": "git clone --branch {{name}} --single-branch {{url}}",
     "keywords": [
       "clone",
-      "branch",
       "single",
       "shallow",
       "download"
@@ -6278,8 +6214,7 @@
       "pull",
       "request",
       "pr",
-      "merge",
-      "squash"
+      "merge"
     ]
   },
   {
@@ -6312,8 +6247,7 @@
       "github",
       "issue",
       "create",
-      "new",
-      "title"
+      "new"
     ]
   },
   {
@@ -6351,7 +6285,6 @@
       "actions",
       "workflow",
       "rerun",
-      "failed",
       "ci"
     ]
   },
@@ -6426,7 +6359,6 @@
       "repository",
       "repo",
       "create",
-      "public",
       "new"
     ]
   },
@@ -6438,8 +6370,7 @@
       "github",
       "repository",
       "repo",
-      "fork",
-      "clone"
+      "fork"
     ]
   },
   {
@@ -6685,7 +6616,6 @@
     "description": "Stream a JSON array as individual objects",
     "command": "jq -cn --stream 'fromstream(1|truncate_stream(inputs))' {{path}}",
     "keywords": [
-      "stream",
       "json",
       "array",
       "objects",
@@ -6698,7 +6628,6 @@
     "command": "sqlite3 :memory: -cmd '.import -csv {{csv}} {{name}}' 'SELECT * FROM {{name}} LIMIT 10;'",
     "keywords": [
       "query",
-      "csv",
       "sql",
       "sqlite",
       "memory",
@@ -6789,7 +6718,6 @@
     "command": "sqlite3 -json {{path}} 'SELECT * FROM {{name}} LIMIT 10;'",
     "keywords": [
       "query",
-      "json",
       "sqlite",
       "export",
       "table",
@@ -6816,7 +6744,6 @@
     "keywords": [
       "insert",
       "import",
-      "csv",
       "sqlite",
       "database",
       "table"
@@ -6942,7 +6869,6 @@
     "command": "sqlite-utils transform {{path}} {{name}} --type {{column}} integer",
     "keywords": [
       "transform",
-      "type",
       "column",
       "sqlite",
       "integer",
@@ -7205,7 +7131,6 @@
     "keywords": [
       "heroku",
       "logs",
-      "tail",
       "app",
       "debug"
     ]
@@ -7219,8 +7144,7 @@
       "postgresql",
       "psql",
       "database",
-      "prompt",
-      "app"
+      "prompt"
     ]
   },
   {
@@ -7401,7 +7325,6 @@
       "flyctl",
       "deploy",
       "docker",
-      "image",
       "hosting"
     ]
   },
@@ -7502,7 +7425,6 @@
     "command": "magick {{path}} -loop 0 {{destination}}",
     "keywords": [
       "gif",
-      "loop",
       "repeat",
       "animation",
       "magick"
@@ -7528,7 +7450,6 @@
       "gif",
       "compress",
       "optimize",
-      "colors",
       "size",
       "gifsicle"
     ]
@@ -7593,7 +7514,6 @@
     "command": "ogrinfo {{path}} -sql 'SELECT * FROM {{name}} LIMIT 10' -geom=NO -q",
     "keywords": [
       "gis",
-      "sql",
       "query",
       "vector",
       "layers",
@@ -7672,7 +7592,6 @@
     "keywords": [
       "uv",
       "python",
-      "script",
       "inline",
       "dependencies",
       "run"
@@ -7685,8 +7604,6 @@
     "keywords": [
       "list",
       "files",
-      "icons",
-      "git",
       "status",
       "directories",
       "eza"
@@ -7699,7 +7616,6 @@
     "keywords": [
       "show",
       "directory",
-      "tree",
       "recursive",
       "files",
       "eza"
@@ -7738,7 +7654,6 @@
     "keywords": [
       "print",
       "file",
-      "plain",
       "no",
       "line",
       "numbers",
@@ -7764,7 +7679,6 @@
     "command": "fd --hidden --no-ignore {{pattern}} {{path}}",
     "keywords": [
       "find",
-      "hidden",
       "ignored",
       "files",
       "fd"
@@ -7787,7 +7701,6 @@
     "command": "rg --hidden --no-ignore {{pattern}} {{path}}",
     "keywords": [
       "search",
-      "hidden",
       "ignored",
       "files",
       "text",
@@ -7829,7 +7742,6 @@
       "fuzzy",
       "find",
       "file",
-      "preview",
       "fzf",
       "bat"
     ]
@@ -7841,7 +7753,6 @@
     "keywords": [
       "pick",
       "file",
-      "preview",
       "fuzzy",
       "fd",
       "fzf",
@@ -7865,7 +7776,6 @@
     "description": "List zoxide directories by rank",
     "command": "zoxide query --list",
     "keywords": [
-      "list",
       "directories",
       "rank",
       "zoxide"
@@ -7878,7 +7788,6 @@
     "keywords": [
       "choose",
       "directory",
-      "interactive",
       "fuzzy",
       "zoxide"
     ]
@@ -8212,9 +8121,7 @@
       "atuin",
       "successful",
       "succeeded",
-      "exit",
       "status",
-      "after",
       "time",
       "history"
     ]
@@ -8256,7 +8163,6 @@
       "atuin",
       "history",
       "dedup",
-      "before",
       "date",
       "duplicates"
     ]
@@ -8298,8 +8204,7 @@
       "scripts",
       "new",
       "recent",
-      "commands",
-      "tags"
+      "commands"
     ]
   },
   {
@@ -8387,7 +8292,6 @@
     "description": "List the recipes in a justfile",
     "command": "just --list",
     "keywords": [
-      "list",
       "just",
       "recipes",
       "justfile",
@@ -8400,7 +8304,6 @@
     "command": "just --choose",
     "keywords": [
       "pick",
-      "choose",
       "just",
       "recipe",
       "interactive",
@@ -8412,12 +8315,10 @@
     "description": "Check justfile formatting",
     "command": "just --fmt --check",
     "keywords": [
-      "check",
       "just",
       "justfile",
       "format",
       "formatting",
-      "fmt",
       "ci"
     ]
   },
@@ -8428,8 +8329,7 @@
     "keywords": [
       "format",
       "just",
-      "justfile",
-      "fmt"
+      "justfile"
     ]
   },
   {
@@ -8441,7 +8341,6 @@
       "just",
       "recipe",
       "arguments",
-      "usage",
       "parameters"
     ]
   },
@@ -8453,7 +8352,6 @@
       "list",
       "just",
       "recipe",
-      "groups",
       "categories"
     ]
   },
@@ -8462,10 +8360,8 @@
     "description": "List the recipes in a just group",
     "command": "just --list --group {{group}}",
     "keywords": [
-      "list",
       "just",
       "recipes",
-      "group",
       "justfile"
     ]
   },
@@ -8595,7 +8491,6 @@
       "environment",
       "venv",
       "pip",
-      "seed",
       "uv"
     ]
   },
@@ -8787,7 +8682,6 @@
       "operation",
       "reflog",
       "reset",
-      "hard",
       "recover",
       "mistake",
       "head"
@@ -8862,7 +8756,6 @@
       "optimize",
       "svg",
       "svgo",
-      "config",
       "image"
     ]
   },
@@ -8901,7 +8794,6 @@
     "description": "Squash all commits from a branch into staged changes",
     "command": "git merge --squash {{branch}}",
     "keywords": [
-      "squash",
       "commits",
       "branch",
       "merge",
@@ -8950,7 +8842,6 @@
       "listen",
       "all",
       "interfaces",
-      "binding",
       "docker",
       "development"
     ]
@@ -9004,7 +8895,6 @@
     "keywords": [
       "clone",
       "bare",
-      "mirror",
       "repository",
       "history",
       "rewrite",
@@ -9070,7 +8960,6 @@
       "get",
       "cloudwatch",
       "metric",
-      "statistics",
       "range",
       "time",
       "aws",
@@ -9115,7 +9004,6 @@
       "access",
       "block",
       "s3",
-      "bucket",
       "website",
       "aws",
       "s3api"
@@ -9132,7 +9020,6 @@
       "site",
       "s3",
       "bucket",
-      "delete",
       "removed",
       "files",
       "deploy",
@@ -9149,7 +9036,6 @@
       "website",
       "hosting",
       "s3",
-      "bucket",
       "index",
       "error",
       "aws",
@@ -9229,8 +9115,6 @@
       "read",
       "objects",
       "s3",
-      "bucket",
-      "policy",
       "static",
       "website",
       "hosting",
@@ -9332,11 +9216,9 @@
     "command": "gpg --export --armor '{{user}}' > {{destination}}",
     "keywords": [
       "gpg",
-      "export",
       "public",
       "key",
-      "ascii",
-      "armor"
+      "ascii"
     ]
   },
   {
@@ -9359,7 +9241,6 @@
     "keywords": [
       "gpg",
       "search",
-      "keyserver",
       "public",
       "key",
       "recipient"
@@ -9385,11 +9266,9 @@
     "keywords": [
       "http",
       "httpie",
-      "follow",
       "redirects",
       "skip",
-      "tls",
-      "verify"
+      "tls"
     ]
   },
   {
@@ -9739,7 +9618,6 @@
       "create",
       "new",
       "branch",
-      "orphan",
       "without",
       "history",
       "git"
@@ -9797,8 +9675,7 @@
       "key",
       "sign",
       "commits",
-      "git",
-      "global"
+      "git"
     ]
   },
   {
@@ -9841,7 +9718,6 @@
       "branch",
       "specific",
       "commit",
-      "hard",
       "discard",
       "git"
     ]
@@ -9913,7 +9789,6 @@
     "description": "Watch Kubernetes pods for changes",
     "command": "kubectl get pods --watch",
     "keywords": [
-      "watch",
       "pods",
       "changes",
       "live",
@@ -10052,7 +9927,6 @@
     "description": "Force delete a stuck Kubernetes pod",
     "command": "kubectl delete pod {{pod}} --grace-period=0 --force",
     "keywords": [
-      "force",
       "delete",
       "remove",
       "pod",
@@ -10275,7 +10149,6 @@
       "default",
       "namespace",
       "context",
-      "current",
       "kubernetes",
       "kubectl"
     ]
@@ -10574,9 +10447,7 @@
     "keywords": [
       "rg",
       "ripgrep",
-      "--json",
       "matches",
-      "json",
       "lines",
       "another",
       "program",
@@ -10591,8 +10462,6 @@
     "keywords": [
       "rg",
       "ripgrep",
-      "--type-add",
-      "-t",
       "custom",
       "type",
       "search",
@@ -10608,7 +10477,6 @@
     "keywords": [
       "rg",
       "ripgrep",
-      "-f",
       "search",
       "pattern",
       "listed",
@@ -10625,7 +10493,6 @@
     "keywords": [
       "fd",
       "fd-find",
-      "--changed-within",
       "find",
       "entries",
       "modified",
@@ -10642,7 +10509,6 @@
     "keywords": [
       "fd",
       "fd-find",
-      "-e",
       "feed",
       "nul-separated",
       "paths",
@@ -10659,9 +10525,6 @@
     "keywords": [
       "fd",
       "fd-find",
-      "-e",
-      "-x",
-      "-i",
       "format",
       "source",
       "place",
@@ -10676,7 +10539,6 @@
     "keywords": [
       "bat",
       "batcat",
-      "--diff",
       "only",
       "lines",
       "changed",
@@ -10693,7 +10555,6 @@
     "keywords": [
       "bat",
       "batcat",
-      "--map-syntax",
       "treat",
       "matching",
       "glob",
@@ -10710,7 +10571,6 @@
     "keywords": [
       "bat",
       "batcat",
-      "--generate-config-file",
       "write",
       "commented",
       "default",
@@ -10728,7 +10588,6 @@
       "ag",
       "silver-searcher",
       "the-silver-searcher",
-      "--ignore-dir",
       "search",
       "tree",
       "skipping",
@@ -10745,7 +10604,6 @@
       "ag",
       "silver-searcher",
       "the-silver-searcher",
-      "-w",
       "match",
       "whole",
       "words",
@@ -10760,14 +10618,11 @@
     "command": "ugrep -e '{{pattern1}}' --and '{{pattern2}}' {{path}}",
     "keywords": [
       "ugrep",
-      "-e",
-      "--and",
       "require",
       "two",
       "patterns",
       "line",
       "form",
-      "ugrep's",
       "boolean"
     ]
   },
@@ -10777,8 +10632,6 @@
     "command": "ugrep -e '{{pattern1}}' --andnot '{{pattern2}}' {{path}}",
     "keywords": [
       "ugrep",
-      "-e",
-      "--andnot",
       "keep",
       "lines",
       "match",
@@ -10793,13 +10646,9 @@
     "command": "rich --print '{{markup}}' --rule --rule-style {{style}}",
     "keywords": [
       "rich",
-      "--print",
-      "--rule",
-      "--rule-style",
       "markup",
       "string",
       "horizontal",
-      "rule",
       "above",
       "below"
     ]
@@ -10810,7 +10659,6 @@
     "command": "glow -w {{width}} {{path}}",
     "keywords": [
       "glow",
-      "-w",
       "render",
       "markdown",
       "fixed",
@@ -10827,7 +10675,6 @@
     "command": "glow -s {{style}} {{path}}",
     "keywords": [
       "glow",
-      "-s",
       "named",
       "json",
       "style",
@@ -10841,7 +10688,6 @@
     "command": "sd -F '{{literal}}' '{{replacement}}' {{path}}",
     "keywords": [
       "sd",
-      "-F",
       "replace",
       "fixed",
       "string",
@@ -10858,7 +10704,6 @@
     "command": "sd -A '{{pattern}}' '{{replacement}}' {{path}}",
     "keywords": [
       "sd",
-      "-A",
       "replacement",
       "across",
       "whole",
@@ -10875,7 +10720,6 @@
     "command": "jq -n 'reduce inputs as $x (0; . + $x)' {{path}}",
     "keywords": [
       "jq",
-      "-n",
       "sum",
       "stream",
       "json",
@@ -10910,13 +10754,12 @@
     "keywords": [
       "yq",
       "kislyuk",
-      "-y",
       "query",
       "yaml",
       "emit",
       "instead",
       "json",
-      "wrapper's",
+      "wrapper",
       "yaml-output"
     ]
   },
@@ -10927,7 +10770,6 @@
     "keywords": [
       "yq",
       "kislyuk",
-      "-Y",
       "query",
       "yaml",
       "preserving",
@@ -10944,8 +10786,6 @@
     "keywords": [
       "yq",
       "kislyuk",
-      "-i",
-      "-y",
       "edit",
       "yaml",
       "place",
@@ -10962,7 +10802,6 @@
       "jo",
       "json",
       "object-builder",
-      "-p",
       "build",
       "pretty-printed",
       "object",
@@ -10979,7 +10818,6 @@
       "jo",
       "json",
       "object-builder",
-      "-a",
       "build",
       "array",
       "one",
@@ -11000,7 +10838,6 @@
       "jo",
       "json",
       "object-builder",
-      "-p",
       "nest",
       "objects",
       "command",
@@ -11064,7 +10901,6 @@
     "command": "jql -r '\"{{key}}\"' {{path}}",
     "keywords": [
       "jql",
-      "-r",
       "string",
       "result",
       "surrounding",
@@ -11080,7 +10916,6 @@
     "command": "jql -s '\"{{key}}\"' {{path}}",
     "keywords": [
       "jql",
-      "-s",
       "process",
       "one",
       "json",
@@ -11103,7 +10938,6 @@
       "bits",
       "losing",
       "precision",
-      "gojq's",
       "number",
       "handling",
       "64-bit",
@@ -11118,7 +10952,6 @@
     "command": "gojq -n 'def fact($n): if $n < 1 then 1 else $n * fact($n - 1) end; fact(50)'",
     "keywords": [
       "gojq",
-      "-n",
       "evaluate",
       "recursive",
       "function",
@@ -11138,7 +10971,7 @@
       "different",
       "input",
       "shapes",
-      "jq's",
+      "jq",
       "alternative",
       "destructuring"
     ]
@@ -11151,7 +10984,6 @@
       "rjo",
       "json",
       "rust",
-      "-p",
       "build",
       "pretty-printed",
       "object",
@@ -11168,7 +11000,6 @@
       "rjo",
       "json",
       "rust",
-      "-a",
       "build",
       "array",
       "one",
@@ -11189,7 +11020,6 @@
       "rjo",
       "json",
       "rust",
-      "-p",
       "nest",
       "objects",
       "command",
@@ -11204,7 +11034,6 @@
       "rjo",
       "json",
       "rust",
-      "-e",
       "multiple",
       "key",
       "lines",
@@ -11220,7 +11049,6 @@
     "keywords": [
       "tv",
       "tidy-viewer",
-      "-s",
       "sort",
       "table",
       "rows",
@@ -11235,7 +11063,6 @@
     "keywords": [
       "tv",
       "tidy-viewer",
-      "--style",
       "emit",
       "markdown",
       "table",
@@ -11268,7 +11095,6 @@
     "command": "csvq -d '\\t' 'select count(*) from stdin' < {{path}}",
     "keywords": [
       "csvq",
-      "-d",
       "query",
       "tab-separated",
       "input",
@@ -11283,13 +11109,11 @@
     "command": "csvq --no-header 'select c1, c2 from stdin' < {{path}}",
     "keywords": [
       "csvq",
-      "--no-header",
       "query",
       "headerless",
       "csv",
       "columns",
       "named",
-      "no-header",
       "c1",
       "c2",
       "header"
@@ -11301,7 +11125,6 @@
     "command": "csvq -f json 'select integer({{column}}) as id, {{column}} from stdin' < {{path}}",
     "keywords": [
       "csvq",
-      "-f",
       "emit",
       "query",
       "results",
@@ -11318,7 +11141,6 @@
     "command": "csvq -o {{destination}} 'select * from stdin' < {{path}}",
     "keywords": [
       "csvq",
-      "-o",
       "write",
       "query",
       "results",
@@ -11362,7 +11184,6 @@
     "command": "echo '#foo>span.bar*3' | emmet -p",
     "keywords": [
       "emmet",
-      "-p",
       "expand",
       "abbreviation",
       "lsp-style",
@@ -11379,7 +11200,6 @@
     "command": "cell -to {{destination}} '[\"A1\"]=\"Hello, Excel\"'",
     "keywords": [
       "cell",
-      "-to",
       "xlsx",
       "set",
       "expression",
@@ -11396,8 +11216,6 @@
     "command": "cell -from {{path}} -n 'puts([\"A\".NER])'",
     "keywords": [
       "cell",
-      "-from",
-      "-n",
       "read",
       "column",
       "existing",
@@ -11413,7 +11231,6 @@
     "command": "echo \"Hello, world\" | cell -to {{destination}} '[\"A1\"]=gets()'",
     "keywords": [
       "cell",
-      "-to",
       "write",
       "standard",
       "input",
@@ -11430,9 +11247,6 @@
     "command": "cell -from {{path}} -N -s 2 'puts(\"INSERT INTO {{table}}({{columns}}) (\" . [\"A\".NER] . \",\" . [\"B\".NER] . \");\")' | psql {{database}}",
     "keywords": [
       "cell",
-      "-from",
-      "-N",
-      "-s",
       "turn",
       "worksheet",
       "rows",
@@ -11449,13 +11263,11 @@
       "frawk",
       "awk",
       "csv",
-      "-icsv",
       "filter",
       "rows",
       "numeric",
       "fields",
-      "syntax",
-      "icsv"
+      "syntax"
     ]
   },
   {
@@ -11466,7 +11278,6 @@
       "frawk",
       "awk",
       "csv",
-      "-icsv",
       "sum",
       "two",
       "numeric",
@@ -11483,12 +11294,9 @@
       "frawk",
       "awk",
       "csv",
-      "-icsv",
-      "-pr",
       "aggregation",
       "parallel",
       "enables",
-      "frawk's",
       "runtime",
       "sum",
       "columns",
@@ -11503,7 +11311,6 @@
       "frawk",
       "awk",
       "csv",
-      "-F",
       "select",
       "columns",
       "tsv",
@@ -11520,7 +11327,6 @@
       "frawk",
       "awk",
       "csv",
-      "-icsv",
       "compute",
       "group",
       "mean",
@@ -11602,7 +11408,6 @@
       "opy",
       "python",
       "awk",
-      "-n",
       "list",
       "comprehension",
       "selected",
@@ -11634,7 +11439,6 @@
     "command": "grex -c {{string1}} {{string2}}",
     "keywords": [
       "grex",
-      "-c",
       "generate",
       "regular",
       "expression",
@@ -11651,8 +11455,6 @@
     "command": "grex -e --with-surrogates {{string1}} {{string2}}",
     "keywords": [
       "grex",
-      "-e",
-      "--with-surrogates",
       "escape",
       "non-ascii",
       "characters",
@@ -11680,7 +11482,6 @@
     "command": "align center -n {{width}} {{path}}",
     "keywords": [
       "align",
-      "-n",
       "center",
       "line",
       "within",
@@ -11722,8 +11523,6 @@
     "command": "ffmpeg -i {{path}} -vf hflip {{destination}}",
     "keywords": [
       "ffmpeg",
-      "-i",
-      "-vf",
       "mirror",
       "video",
       "horizontally",
@@ -11737,9 +11536,6 @@
     "command": "ffmpeg -i {{path}} -t {{duration}} -c copy {{destination}}",
     "keywords": [
       "ffmpeg",
-      "-i",
-      "-t",
-      "-c",
       "cut",
       "first",
       "duration",
@@ -11755,7 +11551,6 @@
     "keywords": [
       "magick",
       "imagemagick",
-      "-auto-orient",
       "rotate",
       "image",
       "according",
@@ -11772,9 +11567,6 @@
     "keywords": [
       "magick",
       "imagemagick",
-      "-resize",
-      "-gravity",
-      "-extent",
       "fill",
       "exact",
       "x600",
@@ -11789,7 +11581,6 @@
     "keywords": [
       "magick",
       "imagemagick",
-      "-metric",
       "count",
       "pixels",
       "differ",
@@ -11806,7 +11597,6 @@
     "keywords": [
       "magick",
       "imagemagick",
-      "-format",
       "single",
       "exif",
       "timestamp",
@@ -11821,9 +11611,6 @@
     "command": "pandoc {{path}} -o {{destination}} --toc --toc-depth={{depth}}",
     "keywords": [
       "pandoc",
-      "-o",
-      "--toc",
-      "--toc-depth",
       "add",
       "generated",
       "table",
@@ -11838,9 +11625,6 @@
     "command": "pandoc {{path}} -t markdown --wrap=none -o {{destination}}",
     "keywords": [
       "pandoc",
-      "-t",
-      "--wrap",
-      "-o",
       "markdown",
       "hard-wrapping",
       "paragraphs",
@@ -11855,8 +11639,6 @@
     "command": "pandoc {{path}} -o {{destination}} --reference-doc={{template}}",
     "keywords": [
       "pandoc",
-      "-o",
-      "--reference-doc",
       "reference",
       "docx",
       "odt",
@@ -11871,14 +11653,12 @@
     "command": "cpdf -info {{path}}",
     "keywords": [
       "cpdf",
-      "-info",
       "page",
       "count",
       "size",
       "metadata",
       "encryption",
       "status",
-      "info",
       "pdf"
     ]
   },
@@ -11888,8 +11668,6 @@
     "command": "cpdf -compress {{path}} -o {{destination}}",
     "keywords": [
       "cpdf",
-      "-compress",
-      "-o",
       "shrink",
       "pdf",
       "changing",
@@ -11903,15 +11681,11 @@
     "command": "cpdf -squeeze {{path}} -o {{destination}}",
     "keywords": [
       "cpdf",
-      "-squeeze",
-      "-o",
       "apply",
-      "cpdf's",
       "stronger",
       "lossless",
       "size",
       "reduction",
-      "squeeze",
       "smaller",
       "pdf"
     ]
@@ -11922,14 +11696,10 @@
     "command": "echo -e '\\x1b[31mRED\\x1b[0m' | textimg --background black -o {{destination}}",
     "keywords": [
       "textimg",
-      "-e",
-      "--background",
-      "-o",
       "render",
       "colored",
       "text",
       "solid",
-      "background",
       "black",
       "png",
       "image",
@@ -11942,8 +11712,6 @@
     "command": "bat --color=always {{path}} | textimg -o {{destination}}",
     "keywords": [
       "textimg",
-      "--color",
-      "-o",
       "turn",
       "syntax-highlighted",
       "source",
@@ -11973,7 +11741,7 @@
     "keywords": [
       "pastel",
       "increase",
-      "color's",
+      "color",
       "saturation",
       "fraction"
     ]
@@ -12001,9 +11769,6 @@
     "command": "pastel paint -n {{color}} --on {{background}} --bold '{{text}}'",
     "keywords": [
       "pastel",
-      "-n",
-      "--on",
-      "--bold",
       "text",
       "explicit",
       "foreground",
@@ -12074,7 +11839,6 @@
     "keywords": [
       "uni",
       "unicode",
-      "-as",
       "render",
       "block",
       "compact",
@@ -12105,13 +11869,11 @@
     "keywords": [
       "uni",
       "unicode",
-      "-gender",
       "search",
       "person-themed",
       "emoji",
       "group",
       "specific",
-      "gender",
       "presentation"
     ]
   },
@@ -12122,8 +11884,6 @@
     "keywords": [
       "uni",
       "unicode",
-      "-as",
-      "-f",
       "emit",
       "available",
       "property",
@@ -12157,11 +11917,9 @@
       "chr",
       "unicode",
       "character",
-      "--name",
       "search",
       "characters",
-      "official",
-      "name"
+      "official"
     ]
   },
   {
@@ -12172,7 +11930,6 @@
       "chr",
       "unicode",
       "character",
-      "--colorize",
       "add",
       "syntax",
       "highlighting",
@@ -12186,8 +11943,6 @@
     "keywords": [
       "trans",
       "translate-shell",
-      "-b",
-      "-no-ansi",
       "brief",
       "translation",
       "terminal",
@@ -12203,8 +11958,6 @@
     "keywords": [
       "deepl",
       "deepl-cli",
-      "-f",
-      "-T",
       "translate",
       "text",
       "file",
@@ -12222,9 +11975,6 @@
     "keywords": [
       "translatepy",
       "translate",
-      "--dest-lang",
-      "--text",
-      "text",
       "through",
       "service",
       "wrapper",
@@ -12238,10 +11988,7 @@
     "keywords": [
       "translatepy",
       "translate",
-      "--dest-lang",
-      "--text",
       "transliterate",
-      "text",
       "target",
       "script",
       "instead",
@@ -12273,7 +12020,6 @@
       "headers",
       "local",
       "http",
-      "proxy",
       "curl"
     ]
   },
@@ -12414,7 +12160,6 @@
       "compact",
       "colored",
       "commit",
-      "graph",
       "refs",
       "age",
       "author",
@@ -12520,7 +12265,6 @@
       "subnet",
       "show",
       "only",
-      "open",
       "ports",
       "nmap"
     ]
@@ -12704,7 +12448,6 @@
       "file",
       "atomically",
       "part",
-      "retry",
       "resume",
       "curl"
     ]
@@ -12717,7 +12460,6 @@
       "upload",
       "file",
       "ftp",
-      "globoff",
       "insecure",
       "curl"
     ]
@@ -12733,9 +12475,7 @@
       "quietly",
       "fail",
       "http",
-      "errors",
-      "-fssl",
-      "-o"
+      "errors"
     ]
   },
   {
@@ -12749,8 +12489,7 @@
       "basic",
       "authentication",
       "username",
-      "password",
-      "-u"
+      "password"
     ]
   },
   {
@@ -12763,8 +12502,7 @@
       "request",
       "through",
       "http",
-      "proxy",
-      "-x"
+      "proxy"
     ]
   },
   {
@@ -12775,10 +12513,7 @@
       "curl",
       "download",
       "file",
-      "retries",
-      "-fl",
-      "-retry",
-      "-o"
+      "retries"
     ]
   },
   {
@@ -12790,8 +12525,7 @@
       "file",
       "curl",
       "form",
-      "fields",
-      "-f"
+      "fields"
     ]
   },
   {
@@ -12804,9 +12538,7 @@
       "redirects",
       "save",
       "response",
-      "body",
-      "-fl",
-      "-o"
+      "body"
     ]
   },
   {
@@ -12820,11 +12552,7 @@
       "permissions",
       "links",
       "converted",
-      "pages",
-      "-m",
-      "-k",
-      "-p",
-      "-np"
+      "pages"
     ]
   },
   {
@@ -12835,9 +12563,7 @@
       "send",
       "post",
       "request",
-      "wget",
-      "-header",
-      "-post-data"
+      "wget"
     ]
   },
   {
@@ -12849,8 +12575,7 @@
       "through",
       "bastion",
       "host",
-      "ssh",
-      "-j"
+      "ssh"
     ]
   },
   {
@@ -12864,9 +12589,7 @@
       "supports",
       "ml",
       "dsa",
-      "keys",
-      "-q",
-      "-i"
+      "keys"
     ]
   },
   {
@@ -12880,8 +12603,7 @@
       "through",
       "ssh",
       "jump",
-      "host",
-      "-j"
+      "host"
     ]
   },
   {
@@ -12896,8 +12618,7 @@
       "non",
       "default",
       "ssh",
-      "port",
-      "-p"
+      "port"
     ]
   },
   {
@@ -12912,9 +12633,6 @@
       "ssh",
       "key",
       "keygen",
-      "-t",
-      "-b",
-      "-c",
       "p384"
     ]
   },
@@ -12930,9 +12648,7 @@
       "dsa",
       "ssh",
       "key",
-      "keygen",
-      "-t",
-      "-c"
+      "keygen"
     ]
   },
   {
@@ -12961,10 +12677,7 @@
       "need",
       "post",
       "quantum",
-      "replacement",
-      "-l",
-      "-e",
-      "-ve"
+      "replacement"
     ]
   },
   {
@@ -12973,7 +12686,6 @@
     "command": "git status --short",
     "keywords": [
       "git",
-      "--short",
       "show",
       "compact",
       "working-tree",
@@ -12986,7 +12698,6 @@
     "command": "git diff --stat",
     "keywords": [
       "git",
-      "--stat",
       "show",
       "changed",
       "files",
@@ -13000,7 +12711,6 @@
     "command": "git branch -vv",
     "keywords": [
       "git",
-      "-vv",
       "list",
       "branches",
       "upstream",
@@ -13014,7 +12724,6 @@
     "command": "git merge --no-ff {{branch}}",
     "keywords": [
       "git",
-      "--no-ff",
       "merge",
       "explicit",
       "commit"
@@ -13038,12 +12747,10 @@
     "command": "git reflog --oneline",
     "keywords": [
       "git",
-      "--oneline",
       "show",
       "recent",
       "head",
       "movements",
-      "oneline",
       "one-line"
     ]
   },
@@ -13053,7 +12760,6 @@
     "command": "git revert --no-commit {{commit}}",
     "keywords": [
       "git",
-      "--no-commit",
       "revert",
       "commit",
       "without",
@@ -13077,7 +12783,6 @@
     "command": "git stash push -u",
     "keywords": [
       "git",
-      "-u",
       "stash",
       "tracked",
       "untracked",
@@ -13090,7 +12795,6 @@
     "command": "git stash push -p",
     "keywords": [
       "git",
-      "-p",
       "choose",
       "hunks",
       "stash"
@@ -13102,7 +12806,6 @@
     "command": "git stash show -p",
     "keywords": [
       "git",
-      "-p",
       "show",
       "patch",
       "stored",
@@ -13115,11 +12818,9 @@
     "command": "git stash apply --index",
     "keywords": [
       "git",
-      "--index",
       "apply",
       "stash",
-      "restore",
-      "index"
+      "restore"
     ]
   },
   {
@@ -13139,7 +12840,6 @@
     "command": "git worktree list -v",
     "keywords": [
       "git",
-      "-v",
       "list",
       "worktrees",
       "branches"
@@ -13161,7 +12861,6 @@
     "command": "git fsck --lost-found",
     "keywords": [
       "git",
-      "--lost-found",
       "find",
       "unreachable",
       "commits",
@@ -13175,7 +12874,6 @@
     "command": "git reset --hard ORIG_HEAD",
     "keywords": [
       "git",
-      "--hard",
       "recover",
       "previous",
       "branch",
@@ -13190,9 +12888,6 @@
     "command": "gh repo create {{name}} --private --source=. --push",
     "keywords": [
       "gh",
-      "--private",
-      "--source",
-      "--push",
       "create",
       "github",
       "repository",
@@ -13206,7 +12901,6 @@
     "command": "gh pr view {{number}} --web",
     "keywords": [
       "gh",
-      "--web",
       "open",
       "pull",
       "request",
@@ -13219,8 +12913,6 @@
     "command": "gh issue create -t {{title}} -b {{body}}",
     "keywords": [
       "gh",
-      "-t",
-      "-b",
       "open",
       "issue",
       "title",
@@ -13233,7 +12925,6 @@
     "command": "gh run view {{id}} --log-failed",
     "keywords": [
       "gh",
-      "--log-failed",
       "show",
       "logs",
       "failed",
@@ -13258,10 +12949,7 @@
     "command": "gh release create {{tag}} --draft -F {{path}}",
     "keywords": [
       "gh",
-      "--draft",
-      "-F",
       "create",
-      "draft",
       "release",
       "notes"
     ]
@@ -13283,13 +12971,10 @@
     "command": "gh pr list --json number --template '{{range .}}#{{.number}} {{end}}'",
     "keywords": [
       "gh",
-      "--json",
-      "--template",
       "list",
       "pull",
       "request",
-      "numbers",
-      "template"
+      "numbers"
     ]
   },
   {
@@ -13298,10 +12983,7 @@
     "command": "gh alias set --shell count 'gh pr list --json number | jq length'",
     "keywords": [
       "gh",
-      "--shell",
-      "--json",
       "define",
-      "shell",
       "alias",
       "github",
       "cli"
@@ -13335,8 +13017,6 @@
     "command": "glab ci status --wait",
     "keywords": [
       "glab",
-      "--wait",
-      "wait",
       "pipeline",
       "finish"
     ]
@@ -13380,11 +13060,7 @@
     "command": "glab mr note create {{number}} -m \"{{message}}\" --file {{path}} --line {{line}}",
     "keywords": [
       "glab",
-      "-m",
-      "--file",
-      "--line",
       "comment",
-      "line",
       "merge",
       "request",
       "gitlab",
@@ -13397,9 +13073,6 @@
     "command": "glab repo clone -g {{group}} --archived=false --paginate",
     "keywords": [
       "glab",
-      "-g",
-      "--archived",
-      "--paginate",
       "clone",
       "repository",
       "gitlab",
@@ -13412,9 +13085,6 @@
     "command": "glab api issues --paginate --output ndjson | jq 'select(.state == \"opened\")'",
     "keywords": [
       "glab",
-      "--paginate",
-      "--output",
-      "paginate",
       "gitlab",
       "api",
       "results",
@@ -13428,7 +13098,6 @@
     "command": "rg -w {{pattern}}",
     "keywords": [
       "rg",
-      "-w",
       "match",
       "whole",
       "words"
@@ -13440,7 +13109,6 @@
     "command": "rg -v {{pattern}}",
     "keywords": [
       "rg",
-      "-v",
       "print",
       "lines",
       "match"
@@ -13452,9 +13120,7 @@
     "command": "rg --files",
     "keywords": [
       "rg",
-      "--files",
       "list",
-      "files",
       "ripgrep",
       "search"
     ]
@@ -13465,7 +13131,6 @@
     "command": "rg -g '{{glob}}' {{pattern}}",
     "keywords": [
       "rg",
-      "-g",
       "limit",
       "search",
       "glob"
@@ -13477,7 +13142,6 @@
     "command": "rg -t {{type}} {{pattern}}",
     "keywords": [
       "rg",
-      "-t",
       "limit",
       "search",
       "file",
@@ -13490,10 +13154,7 @@
     "command": "rg --hidden -g '!.git/**' {{pattern}}",
     "keywords": [
       "rg",
-      "--hidden",
-      "-g",
       "search",
-      "hidden",
       "files",
       "but",
       "skip",
@@ -13506,8 +13167,6 @@
     "command": "rg -o '{{regex}}' -r '{{replacement}}' {{path}}",
     "keywords": [
       "rg",
-      "-o",
-      "-r",
       "rewrite",
       "matched",
       "text",
@@ -13520,8 +13179,6 @@
     "command": "rg -n -o '{{pattern}}' {{path}}",
     "keywords": [
       "rg",
-      "-n",
-      "-o",
       "print",
       "matching",
       "text",
@@ -13537,7 +13194,6 @@
     "command": "fd -x {{command}}",
     "keywords": [
       "fd",
-      "-x",
       "run",
       "command",
       "match"
@@ -13549,15 +13205,12 @@
     "command": "fd --type f --strip-cwd-prefix | fzf",
     "keywords": [
       "fd",
-      "--type",
-      "--strip-cwd-prefix",
       "respect",
       "gitignore",
       "when",
       "picking",
       "file",
       "fzf",
-      "strip-cwd-prefix",
       "choosing"
     ]
   },
@@ -13577,7 +13230,6 @@
     "command": "bat -n {{path}}",
     "keywords": [
       "bat",
-      "-n",
       "show",
       "line",
       "numbers"
@@ -13589,7 +13241,6 @@
     "command": "bat -H {{range}} {{path}}",
     "keywords": [
       "bat",
-      "-H",
       "highlight",
       "line",
       "range"
@@ -13601,8 +13252,6 @@
     "command": "bat -d --diff-context=1 {{path}}",
     "keywords": [
       "bat",
-      "-d",
-      "--diff-context",
       "show",
       "git",
       "changes",
@@ -13617,8 +13266,6 @@
     "command": "bat --pager='less -R' {{path}}",
     "keywords": [
       "bat",
-      "--pager",
-      "-R",
       "page",
       "output",
       "through",
@@ -13632,7 +13279,6 @@
     "command": "bat --style=numbers,changes,header {{path}}",
     "keywords": [
       "bat",
-      "--style",
       "show",
       "line",
       "numbers",
@@ -13646,7 +13292,6 @@
     "command": "fzf -m",
     "keywords": [
       "fzf",
-      "-m",
       "select",
       "multiple",
       "items"
@@ -13658,8 +13303,6 @@
     "command": "fzf --preview 'cat {}'",
     "keywords": [
       "fzf",
-      "--preview",
-      "preview",
       "highlighted",
       "file"
     ]
@@ -13670,11 +13313,7 @@
     "command": "fzf --height 40% --reverse --border",
     "keywords": [
       "fzf",
-      "--height",
-      "--reverse",
-      "--border",
       "compact",
-      "reverse",
       "layout"
     ]
   },
@@ -13684,8 +13323,6 @@
     "command": "fzf -m --print0 | xargs -0 {{command}}",
     "keywords": [
       "fzf",
-      "-m",
-      "--print0",
       "pass",
       "several",
       "selections",
@@ -13698,10 +13335,7 @@
     "command": "fzf --preview 'cat {}' --preview-window down:3",
     "keywords": [
       "fzf",
-      "--preview",
-      "--preview-window",
       "show",
-      "preview",
       "three-line",
       "window",
       "bottom"
@@ -13713,7 +13347,6 @@
     "command": "zellij -s {{name}}",
     "keywords": [
       "zellij",
-      "-s",
       "start",
       "named",
       "session",
@@ -13746,11 +13379,8 @@
     "command": "zellij run --stacked -- tail -f {{path}}",
     "keywords": [
       "zellij",
-      "--stacked",
-      "-f",
       "run",
       "command",
-      "stacked",
       "pane"
     ]
   },
@@ -13760,8 +13390,6 @@
     "command": "zellij -s {{name}} -l compact",
     "keywords": [
       "zellij",
-      "-s",
-      "-l",
       "start",
       "session",
       "compact",
@@ -13774,7 +13402,6 @@
     "command": "yazi --chooser-file={{path}}",
     "keywords": [
       "yazi",
-      "--chooser-file",
       "write",
       "chosen",
       "paths",
@@ -13788,7 +13415,6 @@
     "command": "jq -c '[.[] | {name, id}]' file.json",
     "keywords": [
       "jq",
-      "-c",
       "build",
       "compact",
       "array",
@@ -13801,7 +13427,6 @@
     "command": "jq -s 'add' a.json b.json",
     "keywords": [
       "jq",
-      "-s",
       "merge",
       "array",
       "json",
@@ -13814,10 +13439,6 @@
     "command": "jq -n -c --arg name Ada --argjson n 2 '{name: $name, n: $n}'",
     "keywords": [
       "jq",
-      "-n",
-      "-c",
-      "--arg",
-      "--argjson",
       "build",
       "json",
       "string",
@@ -13831,7 +13452,6 @@
     "command": "jq -r '.users[] | if .active then \"in\" else \"out\" end' api.json",
     "keywords": [
       "jq",
-      "-r",
       "choose",
       "output",
       "conditional"
@@ -13879,7 +13499,6 @@
     "command": "watchexec -e py -- pytest",
     "keywords": [
       "watchexec",
-      "-e",
       "re-run",
       "tests",
       "when",
@@ -13894,7 +13513,6 @@
     "command": "watchexec -r -- command",
     "keywords": [
       "watchexec",
-      "-r",
       "restart",
       "command",
       "when",
@@ -13908,8 +13526,6 @@
     "command": "watchexec --signal SIGHUP -- nginx -g 'daemon off;'",
     "keywords": [
       "watchexec",
-      "--signal",
-      "-g",
       "send",
       "sighup",
       "service",
@@ -13924,8 +13540,6 @@
     "command": "watchexec -r --stop-timeout 5s -- my_server",
     "keywords": [
       "watchexec",
-      "-r",
-      "--stop-timeout",
       "restart",
       "command",
       "after",
@@ -13940,8 +13554,6 @@
     "command": "watchexec -w src -- rsync -a src dest",
     "keywords": [
       "watchexec",
-      "-w",
-      "-a",
       "watch",
       "directory",
       "run",
@@ -13968,7 +13580,6 @@
     "command": "docker ps -q",
     "keywords": [
       "docker",
-      "-q",
       "print",
       "container",
       "ids"
@@ -13980,13 +13591,9 @@
     "command": "docker run -d --name {{name}} -p 8080:80 {{image}}",
     "keywords": [
       "docker",
-      "-d",
-      "--name",
-      "-p",
       "run",
       "detached",
       "container",
-      "name",
       "port"
     ]
   },
@@ -13996,10 +13603,6 @@
     "command": "docker run --rm -it -v \"$PWD\":/app -w /app image command",
     "keywords": [
       "docker",
-      "--rm",
-      "-it",
-      "-v",
-      "-w",
       "run",
       "command",
       "disposable",
@@ -14015,7 +13618,6 @@
     "command": "docker logs --tail 100 {{name}}",
     "keywords": [
       "docker",
-      "--tail",
       "show",
       "last",
       "hundred",
@@ -14042,16 +13644,11 @@
     "command": "docker buildx build --platform linux/amd64,linux/arm64 -t {{name}} --push .",
     "keywords": [
       "docker",
-      "--platform",
-      "-t",
-      "--push",
       "cross-compile",
-      "push",
       "multi-architecture",
       "container",
       "image",
-      "buildx",
-      "platform"
+      "buildx"
     ]
   },
   {
@@ -14060,7 +13657,6 @@
     "command": "docker compose logs -f {{service}}",
     "keywords": [
       "docker",
-      "-f",
       "follow",
       "logs",
       "one",
@@ -14074,13 +13670,10 @@
     "command": "docker build --build-arg APP_HOME=/app -t {{name}} .",
     "keywords": [
       "docker",
-      "--build-arg",
-      "-t",
       "build",
       "container",
       "artifact",
-      "argument",
-      "build-arg"
+      "argument"
     ]
   },
   {
@@ -14089,13 +13682,10 @@
     "command": "docker build --platform linux/amd64 -t {{name}} .",
     "keywords": [
       "docker",
-      "--platform",
-      "-t",
       "build",
       "container",
       "artifact",
       "one",
-      "platform",
       "amd64",
       "single"
     ]
@@ -14106,7 +13696,6 @@
     "command": "kubectl get pods -A",
     "keywords": [
       "kubectl",
-      "-A",
       "list",
       "pods",
       "namespace"
@@ -14130,7 +13719,6 @@
     "command": "kubectl get pod {{name}} -o yaml",
     "keywords": [
       "kubectl",
-      "-o",
       "print",
       "pod",
       "manifest",
@@ -14145,10 +13733,8 @@
     "command": "kubectl logs --previous {{name}}",
     "keywords": [
       "kubectl",
-      "--previous",
       "read",
       "logs",
-      "previous",
       "instance",
       "container"
     ]
@@ -14159,7 +13745,6 @@
     "command": "kubectl apply -f {{path}}",
     "keywords": [
       "kubectl",
-      "-f",
       "apply",
       "kubernetes",
       "manifest",
@@ -14173,7 +13758,6 @@
     "command": "kubectl apply -k {{path}}",
     "keywords": [
       "kubectl",
-      "-k",
       "apply",
       "kustomization",
       "directory"
@@ -14185,7 +13769,6 @@
     "command": "kubectl diff -f {{path}}",
     "keywords": [
       "kubectl",
-      "-f",
       "preview",
       "what",
       "kubernetes",
@@ -14223,8 +13806,6 @@
     "command": "kubectl get events -A --field-selector type=Warning",
     "keywords": [
       "kubectl",
-      "-A",
-      "--field-selector",
       "show",
       "recent",
       "warning",
@@ -14239,8 +13820,6 @@
     "command": "kubectl get secret {{name}} -o jsonpath='{.data.key}' | base64 -d",
     "keywords": [
       "kubectl",
-      "-o",
-      "-d",
       "decode",
       "one",
       "kubernetes",
@@ -14254,9 +13833,6 @@
     "command": "kubectl create deployment {{name}} --image={{image}} --dry-run=client -o yaml > {{path}}",
     "keywords": [
       "kubectl",
-      "--image",
-      "--dry-run",
-      "-o",
       "generate",
       "kubernetes",
       "deployment",
@@ -14271,9 +13847,6 @@
     "command": "kubectl debug -it {{pod}} --image={{image}} --target={{container}}",
     "keywords": [
       "kubectl",
-      "-it",
-      "--image",
-      "--target",
       "debug",
       "kubernetes",
       "pod",
@@ -14287,9 +13860,6 @@
     "command": "kubectl autoscale deploy/{{name}} --min=2 --max=5 --cpu=70%",
     "keywords": [
       "kubectl",
-      "--min",
-      "--max",
-      "--cpu",
       "autoscale",
       "kubernetes",
       "deployment",
@@ -14346,12 +13916,10 @@
     "command": "aws s3 sync s3://{{bucket}}/{{prefix}} {{destination}} --delete",
     "keywords": [
       "aws",
-      "--delete",
       "mirror",
       "prefix",
       "local",
       "directory",
-      "delete",
       "extraneous",
       "files",
       "s3"
@@ -14363,7 +13931,6 @@
     "command": "aws s3 presign s3://{{bucket}}/{{path}} --expires-in 3600",
     "keywords": [
       "aws",
-      "--expires-in",
       "create",
       "one-hour",
       "presigned",
@@ -14386,10 +13953,6 @@
     "command": "aws s3api list-objects-v2 --bucket {{bucket}} --prefix {{prefix}} --query 'Contents[].{Key:Key,Size:Size}' --output table",
     "keywords": [
       "aws",
-      "--bucket",
-      "--prefix",
-      "--query",
-      "--output",
       "list",
       "objects",
       "size",
@@ -14402,9 +13965,6 @@
     "command": "aws s3 cp {{source}} s3://{{bucket}}/{{prefix}} --recursive --exclude \"*\" --include \"*.js\" --include \"*.css\"",
     "keywords": [
       "aws",
-      "--recursive",
-      "--exclude",
-      "--include",
       "upload",
       "javascript",
       "css",
@@ -14417,9 +13977,6 @@
     "command": "aws s3 ls s3://{{bucket}}/{{prefix}} --recursive --human-readable --summarize",
     "keywords": [
       "aws",
-      "--recursive",
-      "--human-readable",
-      "--summarize",
       "list",
       "prefix",
       "recursively",
@@ -14432,7 +13989,6 @@
     "command": "terraform plan -out {{path}}",
     "keywords": [
       "terraform",
-      "-out",
       "create",
       "plan",
       "file"
@@ -14455,9 +14011,6 @@
     "command": "terraform plan -input=false -no-color -detailed-exitcode",
     "keywords": [
       "terraform",
-      "-input",
-      "-no-color",
-      "-detailed-exitcode",
       "run",
       "plan",
       "detailed",
@@ -14471,8 +14024,6 @@
     "command": "terraform plan -out=tfplan -detailed-exitcode",
     "keywords": [
       "terraform",
-      "-out",
-      "-detailed-exitcode",
       "save",
       "plan",
       "detailed",
@@ -14486,8 +14037,6 @@
     "command": "terraform init -backend=false -input=false",
     "keywords": [
       "terraform",
-      "-backend",
-      "-input",
       "initialize",
       "without",
       "backend"
@@ -14499,7 +14048,6 @@
     "command": "ansible all -m ping",
     "keywords": [
       "ansible",
-      "-m",
       "test",
       "connectivity",
       "host"
@@ -14535,8 +14083,6 @@
     "command": "heroku apps:destroy -a {{app}} --confirm {{app}}",
     "keywords": [
       "heroku",
-      "-a",
-      "--confirm",
       "destroy",
       "app",
       "without",
@@ -14549,7 +14095,6 @@
     "command": "heroku pg:backups:schedule {{database_url}} --at '02:00 UTC'",
     "keywords": [
       "heroku",
-      "--at",
       "schedule",
       "daily",
       "database",
@@ -14562,11 +14107,9 @@
     "command": "heroku create {{name}} --stack container",
     "keywords": [
       "heroku",
-      "--stack",
       "create",
       "app",
-      "container",
-      "stack"
+      "container"
     ]
   },
   {
@@ -14597,12 +14140,7 @@
     "command": "vercel --scope my-team --project my-app --cwd apps/web",
     "keywords": [
       "vercel",
-      "--scope",
-      "--project",
-      "--cwd",
       "deploy",
-      "scope",
-      "project",
       "working",
       "directory"
     ]
@@ -14613,9 +14151,6 @@
     "command": "vercel --cwd apps/web --project my-web-app --yes",
     "keywords": [
       "vercel",
-      "--cwd",
-      "--project",
-      "--yes",
       "deploy",
       "monorepo",
       "app",
@@ -14629,11 +14164,8 @@
     "command": "vercel env add API_URL --environment preview --git-branch feature-x",
     "keywords": [
       "vercel",
-      "--environment",
-      "--git-branch",
       "add",
       "branch-specific",
-      "environment",
       "variable"
     ]
   },
@@ -14688,7 +14220,6 @@
     "command": "n8n execute --id={{id}}",
     "keywords": [
       "n8n",
-      "--id",
       "run",
       "workflow"
     ]
@@ -14699,8 +14230,6 @@
     "command": "n8n export:workflow --id={{id}} --output={{path}}",
     "keywords": [
       "n8n",
-      "--id",
-      "--output",
       "export",
       "workflow"
     ]
@@ -14711,7 +14240,6 @@
     "command": "n8n import:workflow --input={{path}}",
     "keywords": [
       "n8n",
-      "--input",
       "import",
       "workflow"
     ]
@@ -14722,11 +14250,7 @@
     "command": "n8n export:credentials --all --decrypted --output={{path}}",
     "keywords": [
       "n8n",
-      "--all",
-      "--decrypted",
-      "--output",
       "export",
-      "decrypted",
       "credential"
     ]
   },
@@ -14736,11 +14260,8 @@
     "command": "n8n import:credentials --separate --input={{path}}",
     "keywords": [
       "n8n",
-      "--separate",
-      "--input",
       "import",
       "credentials",
-      "separate",
       "files"
     ]
   },
@@ -14750,8 +14271,6 @@
     "command": "n8n export:credentials --backup --output={{path}}",
     "keywords": [
       "n8n",
-      "--backup",
-      "--output",
       "back",
       "credentials",
       "directory"
@@ -14763,15 +14282,11 @@
     "command": "bolt apply -e \"notify { 'hi': }\" -t localhost --noop",
     "keywords": [
       "bolt",
-      "-e",
-      "-t",
-      "--noop",
       "preview",
       "catalog",
       "change",
       "without",
-      "applying",
-      "noop"
+      "applying"
     ]
   },
   {
@@ -14780,8 +14295,6 @@
     "command": "bolt task run myproject::hello --params '{\"name\":\"Ada\"}' -t localhost",
     "keywords": [
       "bolt",
-      "--params",
-      "-t",
       "pass",
       "json",
       "parameters",
@@ -14794,7 +14307,6 @@
     "command": "bolt task run myproject::hello name=Ada -t localhost",
     "keywords": [
       "bolt",
-      "-t",
       "pass",
       "parameters",
       "task",
@@ -14840,12 +14352,9 @@
     "command": "sqlite3 -header -csv {{path}} 'SELECT * FROM {{table}};'",
     "keywords": [
       "sqlite3",
-      "-header",
-      "-csv",
       "export",
       "sqlite",
-      "query",
-      "csv"
+      "query"
     ]
   },
   {
@@ -14854,13 +14363,9 @@
     "command": "sqlite3 {{path}} \".import --csv --skip 1 {{csv}} {{table}}\"",
     "keywords": [
       "sqlite3",
-      "--csv",
-      "--skip",
       "import",
-      "csv",
       "file",
       "sqlite",
-      "skip",
       "header"
     ]
   },
@@ -14897,7 +14402,6 @@
     "command": "psql -c 'SELECT * FROM {{table}} LIMIT 10;' {{database}}",
     "keywords": [
       "psql",
-      "-c",
       "run",
       "one",
       "postgresql",
@@ -14910,7 +14414,6 @@
     "command": "psql -f {{path}} {{database}}",
     "keywords": [
       "psql",
-      "-f",
       "run",
       "sql",
       "file",
@@ -14923,9 +14426,6 @@
     "command": "mysql -u {{user}} -p -e 'SHOW DATABASES;'",
     "keywords": [
       "mysql",
-      "-u",
-      "-p",
-      "-e",
       "list",
       "databases"
     ]
@@ -14936,9 +14436,6 @@
     "command": "mysql -u {{user}} -p -e 'CREATE DATABASE IF NOT EXISTS {{database}}'",
     "keywords": [
       "mysql",
-      "-u",
-      "-p",
-      "-e",
       "create",
       "database",
       "exist"
@@ -14950,16 +14447,9 @@
     "command": "mysqldump -u {{user}} -p --single-transaction --routines --triggers {{database}} > {{path}}",
     "keywords": [
       "mysqldump",
-      "-u",
-      "-p",
-      "--single-transaction",
-      "--routines",
-      "--triggers",
       "dump",
       "mysql",
-      "database",
-      "routines",
-      "triggers"
+      "database"
     ]
   },
   {
@@ -14968,9 +14458,6 @@
     "command": "mysqldump -u {{user}} -p --no-data {{database}} > {{path}}",
     "keywords": [
       "mysqldump",
-      "-u",
-      "-p",
-      "--no-data",
       "dump",
       "mysql",
       "schema",
@@ -14995,7 +14482,6 @@
     "command": "mongosh {{database}} --eval 'db.{{collection}}.find().limit(10)'",
     "keywords": [
       "mongosh",
-      "--eval",
       "run",
       "mongodb",
       "query",
@@ -15009,7 +14495,6 @@
     "command": "mongosh {{database}} --eval 'db.{{collection}}.createIndex({ {{field}}: 1 })'",
     "keywords": [
       "mongosh",
-      "--eval",
       "create",
       "mongodb",
       "index"
@@ -15068,8 +14553,6 @@
     "command": "redis-cli -h {{host}} -p 6379 PING",
     "keywords": [
       "redis-cli",
-      "-h",
-      "-p",
       "connect",
       "remote",
       "redis",
@@ -15083,7 +14566,6 @@
     "command": "redis-cli -u redis://localhost:6379/2 PING",
     "keywords": [
       "redis-cli",
-      "-u",
       "connect",
       "redis",
       "url"
@@ -15095,9 +14577,7 @@
     "command": "redis-cli --raw GET {{key}}",
     "keywords": [
       "redis-cli",
-      "--raw",
       "print",
-      "raw",
       "redis",
       "reply"
     ]
@@ -15186,7 +14666,6 @@
     "command": "knex seed:run --specific={{path}}",
     "keywords": [
       "knex",
-      "--specific",
       "run",
       "one",
       "seed",
@@ -15199,7 +14678,6 @@
     "command": "knex migrate:make {{name}} -x ts",
     "keywords": [
       "knex",
-      "-x",
       "create",
       "typescript",
       "migration"
@@ -15211,7 +14689,6 @@
     "command": "knex seed:make {{name}} -x ts",
     "keywords": [
       "knex",
-      "-x",
       "create",
       "typescript",
       "seed"
@@ -15223,9 +14700,7 @@
     "command": "ledger bal --unbudgeted Expenses",
     "keywords": [
       "ledger",
-      "--unbudgeted",
       "show",
-      "unbudgeted",
       "expenses"
     ]
   },
@@ -15235,10 +14710,6 @@
     "command": "mysqlcheck -u root -p --all-databases --fast",
     "keywords": [
       "mysqlcheck",
-      "-u",
-      "-p",
-      "--all-databases",
-      "--fast",
       "check",
       "repair",
       "mysql",
@@ -15251,14 +14722,10 @@
     "command": "mysqlcheck -u root -p --auto-repair app",
     "keywords": [
       "mysqlcheck",
-      "-u",
-      "-p",
-      "--auto-repair",
       "repair",
       "one",
       "mysql",
-      "database",
-      "auto-repair"
+      "database"
     ]
   },
   {
@@ -15267,10 +14734,6 @@
     "command": "hledger bal expenses -M --chart -o {{path}}",
     "keywords": [
       "hledger",
-      "-M",
-      "--chart",
-      "-o",
-      "chart",
       "monthly",
       "expenses",
       "svg"
@@ -15282,10 +14745,6 @@
     "command": "hledger bal expenses -M --chart -w 40",
     "keywords": [
       "hledger",
-      "-M",
-      "--chart",
-      "-w",
-      "chart",
       "monthly",
       "expenses",
       "terminal"
@@ -15297,8 +14756,6 @@
     "command": "hledger -f {{path}} import {{csv}} --dry-run",
     "keywords": [
       "hledger",
-      "-f",
-      "--dry-run",
       "preview",
       "csv",
       "import"
@@ -15310,7 +14767,6 @@
     "command": "hledger reg -M expenses change:'>10'",
     "keywords": [
       "hledger",
-      "-M",
       "filter",
       "register",
       "periods",
@@ -15324,7 +14780,6 @@
     "command": "hledger accounts --show-aliases",
     "keywords": [
       "hledger",
-      "--show-aliases",
       "list",
       "account",
       "aliases"
@@ -15348,7 +14803,6 @@
     "command": "ledger csv --csv-format '%(date),%(payee),%(amount)'",
     "keywords": [
       "ledger",
-      "--csv-format",
       "choose",
       "csv",
       "columns"
@@ -15360,7 +14814,6 @@
     "command": "npm init -y",
     "keywords": [
       "npm",
-      "-y",
       "create",
       "package.json",
       "defaults"
@@ -15385,7 +14838,6 @@
     "command": "npm install -D {{package}}",
     "keywords": [
       "npm",
-      "-D",
       "add",
       "development",
       "dependency"
@@ -15397,9 +14849,6 @@
     "command": "npm trust github --file release.yml --repo owner/pkg --allow-publish",
     "keywords": [
       "npm",
-      "--file",
-      "--repo",
-      "--allow-publish",
       "configure",
       "trusted",
       "publishing",
@@ -15412,8 +14861,6 @@
     "command": "npm run test --workspaces --if-present",
     "keywords": [
       "npm",
-      "--workspaces",
-      "--if-present",
       "run",
       "tests",
       "workspace",
@@ -15427,7 +14874,6 @@
     "command": "npm i https://site.com/archive.tgz --allow-remote=all",
     "keywords": [
       "npm",
-      "--allow-remote",
       "install",
       "package",
       "url"
@@ -15449,7 +14895,6 @@
     "command": "pnpm add -D {{package}}",
     "keywords": [
       "pnpm",
-      "-D",
       "add",
       "development",
       "dependency"
@@ -15471,7 +14916,6 @@
     "command": "pnpm --filter {{package}} run {{script}}",
     "keywords": [
       "pnpm",
-      "--filter",
       "run",
       "script",
       "one",
@@ -15485,7 +14929,6 @@
     "command": "pnpm -r run {{script}}",
     "keywords": [
       "pnpm",
-      "-r",
       "run",
       "script",
       "workspace",
@@ -15511,8 +14954,6 @@
     "command": "pnpm -r run --if-present test",
     "keywords": [
       "pnpm",
-      "-r",
-      "--if-present",
       "run",
       "tests",
       "workspaces",
@@ -15527,7 +14968,6 @@
     "command": "pnpm --filter '{packages/**}[main]' run build",
     "keywords": [
       "pnpm",
-      "--filter",
       "run",
       "build",
       "packages",
@@ -15562,8 +15002,6 @@
     "command": "yarn dlx -p typescript -p ts-node ts-node -e \"1 + 1\"",
     "keywords": [
       "yarn",
-      "-p",
-      "-e",
       "run",
       "typescript",
       "expression",
@@ -15576,8 +15014,6 @@
     "command": "yarn workspaces foreach -A -pt run build",
     "keywords": [
       "yarn",
-      "-A",
-      "-pt",
       "run",
       "build",
       "workspace",
@@ -15590,10 +15026,7 @@
     "command": "yarn workspaces focus -A --production",
     "keywords": [
       "yarn",
-      "-A",
-      "--production",
       "install",
-      "production",
       "dependencies",
       "workspaces"
     ]
@@ -15634,9 +15067,6 @@
     "command": "bun build ./src/a.ts ./src/b.ts --outdir ./dist --splitting --target browser",
     "keywords": [
       "bun",
-      "--outdir",
-      "--splitting",
-      "--target",
       "build",
       "multiple",
       "entry",
@@ -15651,12 +15081,9 @@
     "command": "bun build ./src/index.ts --target browser --minify",
     "keywords": [
       "bun",
-      "--target",
-      "--minify",
       "build",
       "bundle",
-      "browser",
-      "minify"
+      "browser"
     ]
   },
   {
@@ -15665,7 +15092,6 @@
     "command": "bun --env-file=.env.local run dev",
     "keywords": [
       "bun",
-      "--env-file",
       "load",
       "environment",
       "file"
@@ -15677,7 +15103,6 @@
     "command": "uv add --dev {{package}}",
     "keywords": [
       "uv",
-      "--dev",
       "add",
       "development",
       "python",
@@ -15714,8 +15139,6 @@
     "command": "uv export --format requirements.txt -o requirements.txt",
     "keywords": [
       "uv",
-      "--format",
-      "-o",
       "export",
       "lockfile",
       "requirements.txt"
@@ -15727,8 +15150,6 @@
     "command": "uv export --format pylock.toml -o pylock.toml",
     "keywords": [
       "uv",
-      "--format",
-      "-o",
       "export",
       "lockfile",
       "pylock.toml"
@@ -15740,13 +15161,10 @@
     "command": "uv tree --invert --package markdown-it-py",
     "keywords": [
       "uv",
-      "--invert",
-      "--package",
       "show",
       "which",
       "packages",
-      "depend",
-      "package"
+      "depend"
     ]
   },
   {
@@ -15755,7 +15173,6 @@
     "command": "pip install -e .",
     "keywords": [
       "pip",
-      "-e",
       "install",
       "project",
       "editable",
@@ -15815,7 +15232,6 @@
     "command": "pyenv install -l | grep 3.12",
     "keywords": [
       "pyenv",
-      "-l",
       "list",
       "python",
       "versions",
@@ -15828,15 +15244,13 @@
     "command": "pyenv latest --known 3.12",
     "keywords": [
       "pyenv",
-      "--known",
       "show",
       "latest",
       "available",
       "version",
       "matching",
       "python",
-      "prefix",
-      "known"
+      "prefix"
     ]
   },
   {
@@ -15845,7 +15259,6 @@
     "command": "pyenv init --install",
     "keywords": [
       "pyenv",
-      "--install",
       "set",
       "shell"
     ]
@@ -15892,9 +15305,6 @@
     "command": "mise use --path .tool-versions --pin node@24",
     "keywords": [
       "mise",
-      "--path",
-      "--pin",
-      "pin",
       "tool",
       "version",
       "project"
@@ -15917,12 +15327,10 @@
     "command": "cargo build --profile \"$usage_profile\"",
     "keywords": [
       "cargo",
-      "--profile",
       "build",
       "rust",
       "project",
-      "custom",
-      "profile"
+      "custom"
     ]
   },
   {
@@ -15953,8 +15361,6 @@
     "command": "dotnet publish -c Release -o out",
     "keywords": [
       "dotnet",
-      "-c",
-      "-o",
       "publish",
       "net",
       "project",
@@ -15968,11 +15374,9 @@
     "command": "dotnet package list --project api/api.csproj",
     "keywords": [
       "dotnet",
-      "--project",
       "list",
       "packages",
-      "net",
-      "project"
+      "net"
     ]
   },
   {
@@ -15991,9 +15395,7 @@
     "command": "php artisan make:controller {{name}} --invokable",
     "keywords": [
       "php",
-      "--invokable",
       "generate",
-      "invokable",
       "laravel",
       "controller"
     ]
@@ -16004,9 +15406,7 @@
     "command": "php artisan make:controller {{name}} --resource",
     "keywords": [
       "php",
-      "--resource",
       "generate",
-      "resource",
       "laravel",
       "controller"
     ]
@@ -16017,7 +15417,6 @@
     "command": "php -l {{path}}",
     "keywords": [
       "php",
-      "-l",
       "running"
     ]
   },
@@ -16071,7 +15470,6 @@
     "command": "gem owner foogem -a rico@ricostacruz.com",
     "keywords": [
       "gem",
-      "-a",
       "manage",
       "ruby",
       "owners"
@@ -16083,7 +15481,6 @@
     "command": "gem yank foogem -v 0.0.1",
     "keywords": [
       "gem",
-      "-v",
       "yank",
       "ruby",
       "version"
@@ -16095,7 +15492,6 @@
     "command": "gem search -r rails",
     "keywords": [
       "gem",
-      "-r",
       "search",
       "rubygems"
     ]
@@ -16138,7 +15534,6 @@
     "command": "rake -T spec",
     "keywords": [
       "rake",
-      "-T",
       "list",
       "rspec",
       "tasks"
@@ -16207,7 +15602,6 @@
     "command": "mix phx.new hello --database sqlite3",
     "keywords": [
       "mix",
-      "--database",
       "create",
       "phoenix",
       "project",
@@ -16220,7 +15614,6 @@
     "command": "mix phx.new hello --no-assets",
     "keywords": [
       "mix",
-      "--no-assets",
       "create",
       "phoenix",
       "project",
@@ -16303,8 +15696,6 @@
     "command": "adb logcat --pid=\"$(adb shell pidof \"$pkg\" | head -n1)\"",
     "keywords": [
       "adb",
-      "--pid",
-      "-n1",
       "filter",
       "android",
       "logcat",
@@ -16318,8 +15709,6 @@
     "command": "adb logcat -e 'Exception' -m 20",
     "keywords": [
       "adb",
-      "-e",
-      "-m",
       "filter",
       "android",
       "logcat",
@@ -16333,7 +15722,6 @@
     "command": "adb -s emulator-5554 wait-for-device",
     "keywords": [
       "adb",
-      "-s",
       "wait",
       "specific",
       "android",
@@ -16372,7 +15760,6 @@
     "command": "npx prettier --write .",
     "keywords": [
       "npx",
-      "--write",
       "format",
       "current",
       "directory",
@@ -16385,12 +15772,10 @@
     "command": "uvx --from httpie http GET example.com",
     "keywords": [
       "uvx",
-      "--from",
       "run",
       "command",
       "specific",
       "package",
-      "from",
       "httpie"
     ]
   },
@@ -16400,10 +15785,8 @@
     "command": "bunx --bun vite",
     "keywords": [
       "bunx",
-      "--bun",
       "run",
       "vite",
-      "bun",
       "runtime",
       "through"
     ]
@@ -16424,8 +15807,6 @@
     "command": "gunicorn \"app:create_app()\" --workers 4 --bind 0.0.0.0:8000",
     "keywords": [
       "gunicorn",
-      "--workers",
-      "--bind",
       "run",
       "flask",
       "app"
@@ -16437,8 +15818,6 @@
     "command": "rollup src/main.js -o bundle.js -f es",
     "keywords": [
       "rollup",
-      "-o",
-      "-f",
       "bundle",
       "cli"
     ]
@@ -16449,8 +15828,6 @@
     "command": "vite build --base=/app/ --sourcemap",
     "keywords": [
       "vite",
-      "--base",
-      "--sourcemap",
       "build",
       "app",
       "base",
@@ -16465,8 +15842,6 @@
     "command": "vite --host 0.0.0.0 --port 5174",
     "keywords": [
       "vite",
-      "--host",
-      "--port",
       "start",
       "dev",
       "server",
@@ -16479,11 +15854,7 @@
     "command": "flask --app app run --debug",
     "keywords": [
       "flask",
-      "--app",
-      "--debug",
       "run",
-      "app",
-      "debug",
       "mode"
     ]
   },
@@ -16493,7 +15864,6 @@
     "command": "gunicorn mysite.wsgi:application --bind 0.0.0.0:8000",
     "keywords": [
       "gunicorn",
-      "--bind",
       "serve",
       "django",
       "app"
@@ -16505,8 +15875,6 @@
     "command": "rollup -c -w",
     "keywords": [
       "rollup",
-      "-c",
-      "-w",
       "watch",
       "files",
       "rebuild"
@@ -16518,9 +15886,7 @@
     "command": "rollup --config rollup.config.prod.mjs",
     "keywords": [
       "rollup",
-      "--config",
       "production",
-      "config",
       "file"
     ]
   },
@@ -16530,7 +15896,6 @@
     "command": "vite build && vite preview --port 4173",
     "keywords": [
       "vite",
-      "--port",
       "build",
       "preview",
       "app"
@@ -16574,13 +15939,9 @@
     "command": "bunx -p typescript sh -c \"tsc --version\"",
     "keywords": [
       "bunx",
-      "-p",
-      "-c",
-      "--version",
       "run",
       "typescript",
       "compiler",
-      "version",
       "through"
     ]
   },
@@ -16590,8 +15951,6 @@
     "command": "tsc -p . --noEmit && ls src/db.ts",
     "keywords": [
       "tsc",
-      "-p",
-      "--noEmit",
       "check",
       "typescript",
       "alias",
@@ -16659,8 +16018,6 @@
     "command": "ffmpeg -i {{path}} -c copy {{destination}}",
     "keywords": [
       "ffmpeg",
-      "-i",
-      "-c",
       "remux",
       "video",
       "container",
@@ -16674,9 +16031,6 @@
     "command": "ffmpeg -i {{path}} -vn -c:a copy {{destination}}",
     "keywords": [
       "ffmpeg",
-      "-i",
-      "-vn",
-      "-c",
       "extract",
       "audio",
       "stream",
@@ -16690,8 +16044,6 @@
     "command": "ffmpeg -i {{path}} -vf scale=1280:-2 {{destination}}",
     "keywords": [
       "ffmpeg",
-      "-i",
-      "-vf",
       "scale",
       "video",
       "1280",
@@ -16705,10 +16057,6 @@
     "command": "ffmpeg -ss 00:01:00 -i {{path}} -t 10 -c copy {{destination}}",
     "keywords": [
       "ffmpeg",
-      "-ss",
-      "-i",
-      "-t",
-      "-c",
       "cut",
       "ten-second",
       "clip",
@@ -16722,8 +16070,6 @@
     "command": "ffmpeg -i {{path}} -vf fps=1 frame_%04d.png",
     "keywords": [
       "ffmpeg",
-      "-i",
-      "-vf",
       "extract",
       "one",
       "frame",
@@ -16739,9 +16085,6 @@
     "command": "ffmpeg -i {{path}} -af volumedetect -f null /dev/null",
     "keywords": [
       "ffmpeg",
-      "-i",
-      "-af",
-      "-f",
       "measure",
       "volume",
       "audio",
@@ -16754,10 +16097,6 @@
     "command": "ffmpeg -ss 0:01:30 -t 5 -i {{path}} -vf \"fps=15,scale=480:-1\" {{destination}}",
     "keywords": [
       "ffmpeg",
-      "-ss",
-      "-t",
-      "-i",
-      "-vf",
       "trim",
       "resize",
       "video",
@@ -16770,7 +16109,6 @@
     "command": "ffmpeg -i {{path}} {{destination}}.gif",
     "keywords": [
       "ffmpeg",
-      "-i",
       "convert",
       "video",
       "gif",
@@ -16784,10 +16122,6 @@
     "command": "convert {{path}} -resize 800x800^ -gravity center -extent 800x800 {{destination}}",
     "keywords": [
       "convert",
-      "-resize",
-      "-gravity",
-      "-extent",
-      "resize",
       "center-crop",
       "image",
       "square"
@@ -16812,8 +16146,6 @@
     "command": "mogrify -format jpg -quality 85 *.png",
     "keywords": [
       "mogrify",
-      "-format",
-      "-quality",
       "convert",
       "png",
       "jpeg",
@@ -16826,7 +16158,6 @@
     "command": "yt-dlp -f \"bv*+ba/b\" {{url}}",
     "keywords": [
       "yt-dlp",
-      "-f",
       "download",
       "best",
       "video",
@@ -16839,7 +16170,6 @@
     "command": "yt-dlp -o \"%(title)s.%(ext)s\" {{url}}",
     "keywords": [
       "yt-dlp",
-      "-o",
       "name",
       "downloads",
       "title"
@@ -16851,7 +16181,6 @@
     "command": "yt-dlp --download-archive {{path}} {{url}}",
     "keywords": [
       "yt-dlp",
-      "--download-archive",
       "skip",
       "videos",
       "already",
@@ -16865,8 +16194,6 @@
     "command": "yt-dlp --embed-subs --sub-langs en {{url}}",
     "keywords": [
       "yt-dlp",
-      "--embed-subs",
-      "--sub-langs",
       "embed",
       "subtitles",
       "downloaded",
@@ -16879,7 +16206,6 @@
     "command": "yt-dlp --cookies-from-browser firefox {{url}}",
     "keywords": [
       "yt-dlp",
-      "--cookies-from-browser",
       "firefox",
       "cookies",
       "download"
@@ -16891,9 +16217,6 @@
     "command": "yt-dlp -f \"bv*+ba/b\" -S \"vcodec:h264,acodec:aac\" --merge-output-format mp4 {{url}}",
     "keywords": [
       "yt-dlp",
-      "-f",
-      "-S",
-      "--merge-output-format",
       "merge",
       "downloads",
       "mp4",
@@ -16907,9 +16230,6 @@
     "command": "yt-dlp --embed-subs --sub-langs \"en.*\" --merge-output-format mkv {{url}}",
     "keywords": [
       "yt-dlp",
-      "--embed-subs",
-      "--sub-langs",
-      "--merge-output-format",
       "embed",
       "subtitles",
       "merge",
@@ -16922,8 +16242,6 @@
     "command": "yt-dlp --download-archive {{path}} --playlist-items 1-10 {{url}}",
     "keywords": [
       "yt-dlp",
-      "--download-archive",
-      "--playlist-items",
       "download",
       "first",
       "ten",
@@ -16937,7 +16255,6 @@
     "command": "pandoc {{path}} -o {{destination}}.html",
     "keywords": [
       "pandoc",
-      "-o",
       "convert",
       "markdown",
       "html"
@@ -16949,7 +16266,6 @@
     "command": "pandoc {{path}} -o {{destination}}.docx",
     "keywords": [
       "pandoc",
-      "-o",
       "convert",
       "markdown",
       "docx",
@@ -16962,9 +16278,6 @@
     "command": "pandoc {{path}} -s -V author={{author}} -o {{destination}}",
     "keywords": [
       "pandoc",
-      "-s",
-      "-V",
-      "-o",
       "write",
       "standalone",
       "html",
@@ -16979,9 +16292,6 @@
     "command": "pandoc {{path}} --citeproc --bibliography={{bibliography}} -o {{destination}}",
     "keywords": [
       "pandoc",
-      "--citeproc",
-      "--bibliography",
-      "-o",
       "render",
       "citations",
       "bibliography"
@@ -17006,8 +16316,6 @@
     "command": "zbarimg -q --raw {{image}} | pass otp insert {{entry}}",
     "keywords": [
       "zbarimg",
-      "-q",
-      "--raw",
       "insert",
       "totp",
       "token",
@@ -17055,7 +16363,6 @@
     "command": "hledger bal expenses -M",
     "keywords": [
       "hledger",
-      "-M",
       "show",
       "monthly",
       "expense",
@@ -17068,11 +16375,8 @@
     "command": "hledger bal expenses -M --chart",
     "keywords": [
       "hledger",
-      "-M",
-      "--chart",
       "draw",
       "terminal",
-      "chart",
       "monthly",
       "expenses"
     ]
@@ -17083,9 +16387,7 @@
     "command": "hledger bal assets liabilities --tree",
     "keywords": [
       "hledger",
-      "--tree",
       "show",
-      "tree",
       "assets",
       "liabilities"
     ]
@@ -17096,9 +16398,6 @@
     "command": "hledger print --export -O beancount",
     "keywords": [
       "hledger",
-      "--export",
-      "-O",
-      "export",
       "journal",
       "beancount"
     ]
@@ -17141,7 +16440,6 @@
     "command": "ledger bal Expenses --budget",
     "keywords": [
       "ledger",
-      "--budget",
       "show",
       "budgeted",
       "expenses"
@@ -17153,7 +16451,6 @@
     "command": "ledger reg Expenses -S amount",
     "keywords": [
       "ledger",
-      "-S",
       "sort",
       "expense",
       "register",
@@ -17178,7 +16475,6 @@
     "command": "claude -p {{prompt}}",
     "keywords": [
       "claude",
-      "-p",
       "run",
       "one-shot",
       "prompt"
@@ -17190,7 +16486,6 @@
     "command": "claude -c",
     "keywords": [
       "claude",
-      "-c",
       "continue",
       "recent",
       "session"
@@ -17202,8 +16497,6 @@
     "command": "claude --resume {{id}}",
     "keywords": [
       "claude",
-      "--resume",
-      "resume",
       "specific",
       "session"
     ]
@@ -17214,8 +16507,6 @@
     "command": "claude -p \"list the failing tests\" --output-format json",
     "keywords": [
       "claude",
-      "-p",
-      "--output-format",
       "run",
       "capture",
       "json",
@@ -17228,7 +16519,6 @@
     "command": "claude --bg \"migrate the auth tests\"",
     "keywords": [
       "claude",
-      "--bg",
       "run",
       "task",
       "background"
@@ -17250,8 +16540,6 @@
     "command": "codex -s workspace-write -a on-request",
     "keywords": [
       "codex",
-      "-s",
-      "-a",
       "run",
       "workspace",
       "writes",
@@ -17265,8 +16553,6 @@
     "command": "codex -s read-only -a never",
     "keywords": [
       "codex",
-      "-s",
-      "-a",
       "run",
       "read-only",
       "without",
@@ -17279,7 +16565,6 @@
     "command": "gemini -p {{prompt}}",
     "keywords": [
       "gemini",
-      "-p",
       "run",
       "one-shot",
       "prompt"
@@ -17291,9 +16576,6 @@
     "command": "gemini -p \"summarize package.json\" --output-format json | jq -r '.response'",
     "keywords": [
       "gemini",
-      "-p",
-      "--output-format",
-      "-r",
       "capture",
       "answer",
       "json"
@@ -17305,7 +16587,6 @@
     "command": "gemini mcp add files npx -y @modelcontextprotocol/server-filesystem .",
     "keywords": [
       "gemini",
-      "-y",
       "add",
       "stdio",
       "mcp",
@@ -17328,7 +16609,6 @@
     "command": "opencode run --format json \"list the TODO comments\" | jq",
     "keywords": [
       "opencode",
-      "--format",
       "capture",
       "output",
       "json"
@@ -17340,9 +16620,7 @@
     "command": "opencode run --file src/auth.ts \"review error handling\"",
     "keywords": [
       "opencode",
-      "--file",
-      "review",
-      "file"
+      "review"
     ]
   },
   {
@@ -17351,10 +16629,8 @@
     "command": "opencode --server http://localhost:4096",
     "keywords": [
       "opencode",
-      "--server",
       "connect",
-      "shared",
-      "server"
+      "shared"
     ]
   },
   {
@@ -17398,7 +16674,6 @@
     "command": "ollama create assistant -f Modelfile",
     "keywords": [
       "ollama",
-      "-f",
       "create",
       "model",
       "modelfile"
@@ -17420,7 +16695,6 @@
     "command": "llama-server -m {{path}}",
     "keywords": [
       "llama-server",
-      "-m",
       "start",
       "llama.cpp",
       "http",
@@ -17433,7 +16707,6 @@
     "command": "copilot -p {{prompt}}",
     "keywords": [
       "copilot",
-      "-p",
       "run",
       "one-shot",
       "prompt"
@@ -17445,8 +16718,6 @@
     "command": "copilot -p \"fix the lint errors\" --allow-tool='shell(npm:*), write'",
     "keywords": [
       "copilot",
-      "-p",
-      "--allow-tool",
       "allow",
       "specific",
       "tools",
@@ -17459,10 +16730,7 @@
     "command": "copilot -p \"explain @src/app.js\" --model claude-haiku-4.5",
     "keywords": [
       "copilot",
-      "-p",
-      "--model",
       "pin",
-      "model",
       "prompt"
     ]
   },
@@ -17472,8 +16740,6 @@
     "command": "copilot -p \"list failing tests\" --output-format json",
     "keywords": [
       "copilot",
-      "-p",
-      "--output-format",
       "capture",
       "output",
       "json"
@@ -17485,13 +16751,9 @@
     "command": "herdr agent start reviewer --kind claude --pane w1:p2 -- --model sonnet",
     "keywords": [
       "herdr",
-      "--kind",
-      "--pane",
-      "--model",
       "start",
       "claude",
-      "agent",
-      "pane"
+      "agent"
     ]
   },
   {
@@ -17500,14 +16762,9 @@
     "command": "herdr agent start reviewer --kind codex --pane w1:p2 --timeout 30000",
     "keywords": [
       "herdr",
-      "--kind",
-      "--pane",
-      "--timeout",
       "start",
       "codex",
-      "agent",
-      "pane",
-      "timeout"
+      "agent"
     ]
   },
   {
@@ -17516,7 +16773,6 @@
     "command": "herdr integration status --outdated-only",
     "keywords": [
       "herdr",
-      "--outdated-only",
       "show",
       "outdated",
       "integrations"
@@ -17528,10 +16784,8 @@
     "command": "herdr pane list --workspace w1",
     "keywords": [
       "herdr",
-      "--workspace",
       "list",
-      "panes",
-      "workspace"
+      "panes"
     ]
   },
   {
@@ -17550,9 +16804,6 @@
     "command": "agy -p \"summarize README\" --output-format json | jq -r '.response'",
     "keywords": [
       "agy",
-      "-p",
-      "--output-format",
-      "-r",
       "capture",
       "antigravity",
       "answer",
@@ -17565,7 +16816,6 @@
     "command": "agy -i \"/plan a fix for the failing checkout tests\"",
     "keywords": [
       "agy",
-      "-i",
       "plan",
       "fix",
       "antigravity",
@@ -17701,7 +16951,6 @@
       "upgrade",
       "update",
       "interactive",
-      "latest",
       "dependencies",
       "packages",
       "yarn"
@@ -17715,7 +16964,6 @@
       "build",
       "solana",
       "program",
-      "verifiable",
       "anchor",
       "blockchain"
     ]
@@ -17955,7 +17203,6 @@
       "upgrade",
       "rubygems",
       "gem",
-      "system",
       "package",
       "manager"
     ]
@@ -18021,7 +17268,6 @@
       "text",
       "case-insensitively",
       "ripgrep",
-      "hidden",
       "files",
       "while",
       "skipping",
@@ -18042,7 +17288,6 @@
       "syntax",
       "highlighting",
       "use",
-      "theme",
       "matches",
       "terminal",
       "palette",
@@ -18075,9 +17320,7 @@
       "fd",
       "multiple",
       "extension",
-      "files",
-      "-e",
-      "-x"
+      "files"
     ]
   },
   {
@@ -18107,8 +17350,7 @@
       "virtualenv",
       "let",
       "create",
-      "manage",
-      "venv"
+      "manage"
     ]
   },
   {
@@ -18290,7 +17532,6 @@
       "without",
       "source",
       "overrides",
-      "clear",
       "directory",
       "locked",
       "sources"
@@ -18302,7 +17543,6 @@
     "command": "uv lock --upgrade --exclude-newer '60 hours'",
     "keywords": [
       "uv",
-      "upgrade",
       "lockfile",
       "release",
       "cooldown",
@@ -18343,7 +17583,6 @@
       "eza",
       "list",
       "files",
-      "git",
       "status",
       "type",
       "grouping",
@@ -18362,9 +17601,6 @@
     "command": "mogrify -strip -interlace Plane -sampling-factor 4:2:0 -quality 85% -colorspace RGB -format jpg -resize '2048x1080^' -gravity center -crop 2048x1080+0+0 +repage {{paths}}",
     "keywords": [
       "mogrify",
-      "strip",
-      "resize",
-      "crop",
       "images",
       "place",
       "convert",
@@ -18454,7 +17690,6 @@
     "command": "convert {{image}} -resize '{{size}}x{{size}}>' -auto-orient {{destination}}",
     "keywords": [
       "convert",
-      "resize",
       "image",
       "fit",
       "square",
@@ -18718,7 +17953,6 @@
       "write",
       "detailed",
       "decode",
-      "report",
       "save",
       "diagnostic",
       "log",
@@ -19233,7 +18467,6 @@
       "git",
       "apply",
       "patch",
-      "reverse",
       "undo",
       "working",
       "tree"
@@ -19246,7 +18479,6 @@
     "keywords": [
       "git",
       "clone",
-      "sparse",
       "checkout",
       "blobs",
       "commits",
@@ -19255,8 +18487,7 @@
       "filter",
       "materialize",
       "paths",
-      "blob:none",
-      "--sparse"
+      "blob:none"
     ]
   },
   {
@@ -19384,7 +18615,6 @@
     "keywords": [
       "git",
       "diff",
-      "shortstat",
       "summarize",
       "today",
       "since",
@@ -19438,7 +18668,6 @@
     "keywords": [
       "git",
       "hash",
-      "stdin",
       "blob",
       "print",
       "object",
@@ -19459,7 +18688,6 @@
       "line",
       "statistics",
       "across",
-      "all",
       "branches",
       "print",
       "per-file",
@@ -19478,11 +18706,9 @@
       "git",
       "show",
       "local",
-      "branches",
       "unpushed",
       "commits",
       "find",
-      "not",
       "reachable",
       "any",
       "remote",
@@ -19514,7 +18740,6 @@
     "keywords": [
       "git",
       "list",
-      "ignored",
       "files",
       "show",
       "matched",
@@ -19537,7 +18762,6 @@
       "nul",
       "separators",
       "include",
-      "sparse",
       "directory",
       "entries",
       "make",
@@ -19574,7 +18798,6 @@
       "git",
       "pack",
       "objects",
-      "stdout",
       "create",
       "stream",
       "transport",
@@ -19632,10 +18855,8 @@
       "paths",
       "head",
       "index",
-      "worktree",
       "discard",
       "both",
-      "staged",
       "unstaged",
       "changes",
       "selected"
@@ -19777,7 +18998,6 @@
     "command": "gh pr checks --interval 30 --watch {{id}}",
     "keywords": [
       "gh",
-      "watch",
       "pull",
       "request",
       "checks",
@@ -19819,10 +19039,7 @@
       "request",
       "merge",
       "custom",
-      "squash",
       "commit",
-      "subject",
-      "body",
       "pr"
     ]
   },
@@ -19859,7 +19076,6 @@
       "raise",
       "concurrency",
       "show",
-      "progress",
       "skip",
       "files",
       "already",
@@ -19946,7 +19162,6 @@
       "tailscale",
       "show",
       "status",
-      "json",
       "print",
       "peer",
       "relay",
@@ -20144,7 +19359,6 @@
       "ogr2ogr",
       "transform",
       "dataset",
-      "sql",
       "run",
       "query",
       "write",
@@ -20259,7 +19473,6 @@
       "ogrinfo",
       "summarize",
       "dataset",
-      "json",
       "open",
       "read-only",
       "print",
@@ -20502,7 +19715,6 @@
       "get",
       "pod",
       "show",
-      "template",
       "init",
       "container",
       "status",
@@ -20580,7 +19792,6 @@
       "all",
       "every",
       "namespaces",
-      "containers",
       "cpu",
       "memory",
       "usage",
@@ -20712,7 +19923,6 @@
       "environment",
       "argument",
       "pass",
-      "-e",
       "separator"
     ]
   },
@@ -20992,7 +20202,6 @@
       "leave",
       "pods",
       "running",
-      "cascade=false",
       "controller"
     ]
   },
@@ -21065,7 +20274,6 @@
       "generated",
       "deployment",
       "service",
-      "expose",
       "port",
       "image",
       "one",
@@ -21085,9 +20293,7 @@
       "pod",
       "instead",
       "deployment",
-      "expose",
       "restart",
-      "restart=never",
       "port",
       "image",
       "legacy"
@@ -21123,7 +20329,6 @@
       "component",
       "status",
       "alternate",
-      "kubeconfig",
       "deprecated"
     ]
   },
@@ -21215,7 +20420,6 @@
       "sql",
       "reverses",
       "undo",
-      "backwards",
       "django",
       "migration",
       "sqlmigrate",
@@ -21232,7 +20436,6 @@
       "django",
       "migration",
       "applied",
-      "fake",
       "without",
       "running",
       "sql",
@@ -21302,7 +20505,6 @@
       "release",
       "commit",
       "tag",
-      "pin",
       "gh"
     ]
   },
@@ -21334,8 +20536,7 @@
       "datasette",
       "database",
       "stdout",
-      "html",
-      "get"
+      "html"
     ]
   },
   {
@@ -21348,7 +20549,6 @@
       "file",
       "url",
       "fixed",
-      "viewport",
       "width",
       "height",
       "image",
@@ -21368,7 +20568,6 @@
       "usage",
       "period",
       "model",
-      "breakdown",
       "ccusage",
       "npx"
     ]
@@ -21484,8 +20683,7 @@
       "jupyter",
       "kernel",
       "ipykernel",
-      "notebook",
-      "user"
+      "notebook"
     ]
   },
   {
@@ -21593,7 +20791,6 @@
       "spark",
       "application",
       "main",
-      "class",
       "jar",
       "yarn",
       "cluster"
@@ -21608,8 +20805,7 @@
       "directory",
       "hdfs",
       "hadoop",
-      "filesystem",
-      "mkdir"
+      "filesystem"
     ]
   },
   {
@@ -21623,8 +20819,7 @@
       "file",
       "hdfs",
       "hadoop",
-      "filesystem",
-      "put"
+      "filesystem"
     ]
   },
   {
@@ -21651,8 +20846,7 @@
       "print",
       "show",
       "installed",
-      "scala",
-      "version"
+      "scala"
     ]
   },
   {
@@ -21662,10 +20856,7 @@
     "keywords": [
       "git",
       "log",
-      "--author",
-      "--pretty",
       "tformat",
-      "--numstat",
       "awk",
       "summarize",
       "author",
@@ -21684,11 +20875,6 @@
     "keywords": [
       "git",
       "log",
-      "graph",
-      "decorate",
-      "oneline",
-      "--simplify-by-decoration",
-      "--all",
       "branches",
       "tags",
       "refs",
@@ -21703,7 +20889,6 @@
     "keywords": [
       "git",
       "apply",
-      "--stat",
       "patch",
       "diffstat",
       "summary",
@@ -21719,7 +20904,6 @@
     "keywords": [
       "git",
       "am",
-      "-s",
       "mailbox",
       "patch",
       "signed-off-by",
@@ -21734,8 +20918,6 @@
     "command": "gitk --simplify-by-decoration --all",
     "keywords": [
       "gitk",
-      "--simplify-by-decoration",
-      "--all",
       "gui",
       "decorate",
       "refs",
@@ -21752,15 +20934,11 @@
       "ffmpeg",
       "hls",
       "segment",
-      "-f",
-      "segment_list",
-      "segment_time",
       "ts",
       "playlist",
       "m3u8",
       "split",
-      "copy",
-      "map"
+      "copy"
     ]
   },
   {
@@ -21770,10 +20948,8 @@
     "keywords": [
       "ffmpeg",
       "rtp",
-      "-re",
       "h264",
       "copy",
-      "-f",
       "sdp",
       "stream",
       "send",
@@ -21788,8 +20964,6 @@
     "keywords": [
       "ffmpeg",
       "rtp",
-      "-re",
-      "fflags",
       "genpts",
       "h264",
       "fps",
@@ -21808,14 +20982,11 @@
       "ffmpeg",
       "rtp",
       "sdp",
-      "protocol_whitelist",
       "receive",
       "segment",
       "mpegts",
       "playlist",
-      "libx264",
-      "segment_time",
-      "segment_list"
+      "libx264"
     ]
   },
   {
@@ -21826,10 +20997,7 @@
       "ffmpeg",
       "rtp",
       "sdp",
-      "protocol_whitelist",
       "hls",
-      "hls_time",
-      "hls_playlist_type",
       "vod",
       "playlist",
       "receive",
@@ -21851,7 +21019,6 @@
       "facebook",
       "google",
       "sdk",
-      "exportcert",
       "certificate"
     ]
   },
@@ -21861,8 +21028,6 @@
     "command": "keytool -printcert -jarfile {{apk}}",
     "keywords": [
       "keytool",
-      "printcert",
-      "jarfile",
       "apk",
       "android",
       "certificate",
@@ -21945,11 +21110,6 @@
     "command": "keytool -list -v -keystore {{keystore}} -alias {{alias}} -storepass {{password}}",
     "keywords": [
       "keytool",
-      "-list",
-      "-v",
-      "keystore",
-      "alias",
-      "storepass",
       "password",
       "certificate",
       "fingerprint",
@@ -21965,9 +21125,7 @@
       "bundletool",
       "build-apks",
       "install-apks",
-      "bundle",
       "aab",
-      "apks",
       "android",
       "install",
       "sign",
@@ -21988,9 +21146,7 @@
       "directory",
       "output",
       "force",
-      "overwrite",
-      "-o",
-      "-f"
+      "overwrite"
     ]
   },
   {
@@ -22005,8 +21161,7 @@
       "android",
       "directory",
       "output",
-      "path",
-      "-o"
+      "path"
     ]
   },
   {
@@ -22044,8 +21199,6 @@
     "description": "Render a QR code in the terminal with a remote service. Post the content to qrenco.de and print the result.",
     "command": "echo '{{content}}' | curl -F-='<-' qrenco.de",
     "keywords": [
-      "-F-=",
-      "F-=",
       "curl"
     ]
   },
@@ -22054,8 +21207,6 @@
     "description": "Show the weather for the current location. Strip the service announcement lines from wttr.in.",
     "command": "curl -s 'wttr.in' | grep -v 'New feature' | grep -v Follow",
     "keywords": [
-      "-s",
-      "-v",
       "grep"
     ]
   },
@@ -22064,8 +21215,6 @@
     "description": "Show the weather for a named location. Strip the service announcement lines from wttr.in.",
     "command": "curl -s 'wttr.in/{{location}}' | grep -v 'New feature' | grep -v Follow",
     "keywords": [
-      "-s",
-      "-v",
       "grep"
     ]
   },
@@ -22074,7 +21223,6 @@
     "description": "Send an HTTP request with an explicit method. Use GET, POST, PUT, PATCH, or DELETE without a body.",
     "command": "curl -X {{method}} {{url}}",
     "keywords": [
-      "-X",
       "curl",
       "http",
       "request",
@@ -22086,7 +21234,6 @@
     "description": "Show the request and response details. Print the HTTP exchange while transferring.",
     "command": "curl -v {{url}}",
     "keywords": [
-      "-v",
       "curl",
       "http",
       "request",
@@ -22098,8 +21245,6 @@
     "description": "Send a request and save the response body. Write the reply to a named file instead of standard output.",
     "command": "curl -X {{method}} -o {{path}} {{url}}",
     "keywords": [
-      "-X",
-      "-o",
       "curl",
       "http",
       "request",
@@ -22111,12 +21256,6 @@
     "description": "Shallow clone every branch and its submodules. Fetch one commit deep.",
     "command": "git clone --depth=1 --no-single-branch --recurse-submodules {{repository}} {{directory}}",
     "keywords": [
-      "--depth=1",
-      "depth=1",
-      "--no-single-branch",
-      "no-single-branch",
-      "--recurse-submodules",
-      "recurse-submodules",
       "git",
       "repository",
       "branch",
@@ -22128,8 +21267,6 @@
     "description": "Turn a shallow clone into a full clone. Fetch the missing history from origin.",
     "command": "git fetch --unshallow origin",
     "keywords": [
-      "--unshallow",
-      "unshallow",
       "git",
       "repository",
       "branch",
@@ -22141,8 +21278,6 @@
     "description": "Pull only when the merge can fast-forward. Refuse to create a merge commit.",
     "command": "git pull --ff-only",
     "keywords": [
-      "--ff-only",
-      "ff-only",
       "git",
       "repository",
       "branch",
@@ -22154,9 +21289,6 @@
     "description": "Create a backdated commit. Set the author date while committing the staged files.",
     "command": "git commit --date='{{days}} days ago' -m '{{message}}'",
     "keywords": [
-      "--date=",
-      "date=",
-      "-m",
       "git",
       "repository",
       "branch",
@@ -22168,8 +21300,6 @@
     "description": "Skip the pre-commit and commit-msg hooks.",
     "command": "git commit --no-verify",
     "keywords": [
-      "--no-verify",
-      "no-verify",
       "git",
       "repository",
       "branch",
@@ -22181,8 +21311,6 @@
     "description": "Rebase onto master and sign every rewritten commit. Force the signed history onto the branch.",
     "command": "git rebase master -S -f",
     "keywords": [
-      "-S",
-      "-f",
       "git",
       "repository",
       "branch",
@@ -22217,11 +21345,6 @@
     "description": "List unstaged and staged files without untracked files. Print only the paths.",
     "command": "git status --untracked-files=no -s --porcelain | awk '{print $NF}'",
     "keywords": [
-      "--untracked-files=no",
-      "untracked-files=no",
-      "-s",
-      "--porcelain",
-      "porcelain",
       "awk",
       "git",
       "repository",
@@ -22234,11 +21357,6 @@
     "description": "List all changed files including untracked ones. Print only the paths.",
     "command": "git status --untracked-files=all -s --porcelain | awk '{print $NF}'",
     "keywords": [
-      "--untracked-files=all",
-      "untracked-files=all",
-      "-s",
-      "--porcelain",
-      "porcelain",
       "awk",
       "git",
       "repository",
@@ -22261,9 +21379,6 @@
     "description": "Follow a container's last hundred log lines. Show recent output and keep streaming.",
     "command": "docker logs --tail 100 -f {{container}}",
     "keywords": [
-      "--tail",
-      "tail",
-      "-f",
       "docker",
       "container",
       "compose"
@@ -22274,7 +21389,6 @@
     "description": "Start one Compose service in the background. Recreate only the named service and its dependencies.",
     "command": "docker compose up -d {{service}}",
     "keywords": [
-      "-d",
       "docker",
       "container",
       "compose"
@@ -22285,9 +21399,6 @@
     "description": "Follow one Compose service's recent logs. Show the last hundred lines and keep streaming.",
     "command": "docker compose logs -f --tail 100 {{service}}",
     "keywords": [
-      "-f",
-      "--tail",
-      "tail",
       "docker",
       "container",
       "compose"
@@ -22298,8 +21409,6 @@
     "description": "Install a project's dependencies in another directory. Run the install against a different package root.",
     "command": "npm install --prefix {{directory}}",
     "keywords": [
-      "--prefix",
-      "prefix",
       "node",
       "javascript",
       "package",
@@ -22311,8 +21420,6 @@
     "description": "Install a package into another project directory. Write the dependency to that package root.",
     "command": "npm install {{package}} --prefix {{directory}}",
     "keywords": [
-      "--prefix",
-      "prefix",
       "node",
       "javascript",
       "package",
@@ -22324,10 +21431,6 @@
     "description": "Install a development dependency into another project directory. Write it to that package root.",
     "command": "npm install {{package}} --save-dev --prefix {{directory}}",
     "keywords": [
-      "--save-dev",
-      "save-dev",
-      "--prefix",
-      "prefix",
       "node",
       "javascript",
       "package",
@@ -22339,8 +21442,6 @@
     "description": "Run a package script in another project directory. Use that directory's package.json.",
     "command": "npm run {{script}} --prefix {{directory}}",
     "keywords": [
-      "--prefix",
-      "prefix",
       "node",
       "javascript",
       "package",
@@ -22352,7 +21453,6 @@
     "description": "List the scripts in package.json. Print one script name per line.",
     "command": "node -p \"Object.keys(require('./package.json').scripts).join('\\n')\"",
     "keywords": [
-      "-p",
       "node",
       "javascript",
       "package",
@@ -22372,8 +21472,6 @@
     "description": "Follow a pod's logs in a namespace. Stream the named pod's output from the selected namespace.",
     "command": "kubectl logs -f pods/{{name}} -n {{namespace}}",
     "keywords": [
-      "-f",
-      "-n",
       "kubectl",
       "kubens",
       "kubernetes",
@@ -22386,7 +21484,6 @@
     "description": "Show the current namespace. Print the active namespace for the current context.",
     "command": "kubens -c",
     "keywords": [
-      "-c",
       "kubectl",
       "kubens",
       "kubernetes",
@@ -22419,7 +21516,6 @@
     "description": "Serve one Firebase feature locally. Restrict the local server to hosting, functions, or another feature.",
     "command": "firebase serve --only {{feature}}",
     "keywords": [
-      "--only",
       "firebase",
       "google",
       "deploy"
@@ -22430,7 +21526,6 @@
     "description": "Serve one feature from a content folder. Point the local Firebase server at a specific directory.",
     "command": "firebase serve --only {{feature}}:{{content_folder}}",
     "keywords": [
-      "--only",
       "firebase",
       "google",
       "deploy"
@@ -22441,7 +21536,6 @@
     "description": "Deploy one Firebase feature. Upload only the selected feature.",
     "command": "firebase deploy --only {{feature}}",
     "keywords": [
-      "--only",
       "firebase",
       "google",
       "deploy"
@@ -22452,7 +21546,6 @@
     "description": "Deploy one feature from a content folder. Restrict the deployment to a specific directory.",
     "command": "firebase deploy --only {{feature}}:{{content_folder}}",
     "keywords": [
-      "--only",
       "firebase",
       "google",
       "deploy"
@@ -22473,8 +21566,6 @@
     "description": "Deploy with a CI token. Authenticate a non-interactive deployment without a browser login.",
     "command": "firebase deploy --token {{token}}",
     "keywords": [
-      "--token",
-      "token",
       "firebase",
       "google",
       "deploy"
@@ -22507,7 +21598,6 @@
     "description": "Show the request and response. Print the HTTP exchange verbosely.",
     "command": "http -v {{url}}",
     "keywords": [
-      "-v",
       "http",
       "httpie",
       "request",
@@ -22530,9 +21620,6 @@
     "description": "Create a UTF-8 MySQL database. Set the character set and binary collation in one statement.",
     "command": "mysql -u {{user}} -p -e \"create database {{database}} character set UTF8mb4 collate utf8mb4_bin\"",
     "keywords": [
-      "-u",
-      "-p",
-      "-e",
       "mysql",
       "database",
       "sql"
@@ -22543,11 +21630,6 @@
     "description": "Turn JSON into YAML with Ruby. Parse standard input as JSON and print YAML.",
     "command": "cat {{file}}.json | ruby -ryaml -rjson -e 'puts YAML.dump(JSON.load(ARGF))'",
     "keywords": [
-      "-ryaml",
-      "ryaml",
-      "-rjson",
-      "rjson",
-      "-e",
       "ruby",
       "json",
       "yaml",
@@ -22559,8 +21641,6 @@
     "description": "List attached Android device IDs. Strip the header and the device state column.",
     "command": "adb devices | grep -v devices | grep device | cut -f 1",
     "keywords": [
-      "-v",
-      "-f",
       "grep",
       "cut",
       "adb",
@@ -22574,8 +21654,6 @@
     "description": "Show Android logs with timestamps. Target one device and use the time format.",
     "command": "adb -s {{device}} logcat -v time",
     "keywords": [
-      "-s",
-      "-v",
       "adb",
       "android",
       "device",
@@ -22587,8 +21665,6 @@
     "description": "Reinstall an APK on one Android device. Keep the app's data and target a specific serial.",
     "command": "adb -s {{device}} install -r {{path}}",
     "keywords": [
-      "-s",
-      "-r",
       "adb",
       "android",
       "device",
@@ -22600,7 +21676,6 @@
     "description": "Read one Android system property. Query a property on a specific device.",
     "command": "adb -s {{device}} shell getprop {{property}}",
     "keywords": [
-      "-s",
       "adb",
       "android",
       "device",
@@ -22612,7 +21687,6 @@
     "description": "Clear an Android app's user data. Remove the package's local state on one device.",
     "command": "adb -s {{device}} shell pm clear {{package}}",
     "keywords": [
-      "-s",
       "adb",
       "android",
       "device",
@@ -22624,7 +21698,6 @@
     "description": "Open a deep link on Android. Start an activity from a URI on a specific device.",
     "command": "adb -s {{device}} shell am start {{uri}}",
     "keywords": [
-      "-s",
       "adb",
       "android",
       "device",
@@ -22636,7 +21709,6 @@
     "description": "Enable debug logging for one Android log tag. Raise the tag's log level on a device.",
     "command": "adb -s {{device}} shell setprop log.tag.{{tag}} DEBUG",
     "keywords": [
-      "-s",
       "adb",
       "android",
       "device",
@@ -22648,12 +21720,6 @@
     "description": "Start an Android emulator. Launch the named AVD with no simulated network delay and full network speed.",
     "command": "\"$ANDROID_HOME/tools/emulator\" -avd {{emulator}} -netdelay none -netspeed full",
     "keywords": [
-      "-avd",
-      "avd",
-      "-netdelay",
-      "netdelay",
-      "-netspeed",
-      "netspeed",
       "adb",
       "android",
       "device",
@@ -22665,8 +21731,6 @@
     "description": "List available Android emulators. Print the AVD names known to the SDK emulator.",
     "command": "\"$ANDROID_HOME/tools/emulator\" -list-avds",
     "keywords": [
-      "-list-avds",
-      "list-avds",
       "adb",
       "android",
       "device",
@@ -22678,14 +21742,6 @@
     "description": "Generate a certificate signing request from a keystore entry. Write the CSR to a file.",
     "command": "keytool -certreq -alias {{alias}} -keystore {{keystore}} -file {{csr}}",
     "keywords": [
-      "-certreq",
-      "certreq",
-      "-alias",
-      "alias",
-      "-keystore",
-      "keystore",
-      "-file",
-      "file",
       "keytool",
       "java",
       "jks",
@@ -22697,16 +21753,6 @@
     "description": "Import a root CA certificate into a Java keystore. Trust the certificate under the root alias.",
     "command": "keytool -import -trustcacerts -alias root -file {{cert}} -keystore {{keystore}}",
     "keywords": [
-      "-import",
-      "import",
-      "-trustcacerts",
-      "trustcacerts",
-      "-alias",
-      "alias",
-      "-file",
-      "file",
-      "-keystore",
-      "keystore",
       "keytool",
       "java",
       "jks",
@@ -22718,16 +21764,6 @@
     "description": "Import a signed certificate into a Java keystore. Replace or add the entry under its alias.",
     "command": "keytool -import -trustcacerts -alias {{alias}} -file {{cert}} -keystore {{keystore}}",
     "keywords": [
-      "-import",
-      "import",
-      "-trustcacerts",
-      "trustcacerts",
-      "-alias",
-      "alias",
-      "-file",
-      "file",
-      "-keystore",
-      "keystore",
       "keytool",
       "java",
       "jks",
@@ -22739,14 +21775,6 @@
     "description": "Export a certificate from a Java keystore. Write the entry to a certificate file.",
     "command": "keytool -export -alias {{alias}} -file {{cert}} -keystore {{keystore}}",
     "keywords": [
-      "-export",
-      "export",
-      "-alias",
-      "alias",
-      "-file",
-      "file",
-      "-keystore",
-      "keystore",
       "keytool",
       "java",
       "jks",
@@ -22758,11 +21786,6 @@
     "description": "Change a keystore password non-interactively. Supply the new password on the command line.",
     "command": "keytool -storepasswd -keystore {{keystore}} -new {{password}}",
     "keywords": [
-      "-storepasswd",
-      "storepasswd",
-      "-keystore",
-      "keystore",
-      "-new",
       "keytool",
       "java",
       "jks",
@@ -22774,10 +21797,6 @@
     "description": "List the default Java truststore. Inspect the JDK's trusted CA certificates.",
     "command": "keytool -list -v -keystore $JAVA_HOME/jre/lib/security/cacerts",
     "keywords": [
-      "-list",
-      "-v",
-      "-keystore",
-      "keystore",
       "keytool",
       "java",
       "jks",
@@ -22789,16 +21808,6 @@
     "description": "Add a CA certificate to the default Java truststore. Make the JDK trust a new certificate authority.",
     "command": "keytool -import -trustcacerts -file {{cert}} -alias {{alias}} -keystore $JAVA_HOME/jre/lib/security/cacerts",
     "keywords": [
-      "-import",
-      "import",
-      "-trustcacerts",
-      "trustcacerts",
-      "-file",
-      "file",
-      "-alias",
-      "alias",
-      "-keystore",
-      "keystore",
       "keytool",
       "java",
       "jks",
@@ -22978,11 +21987,6 @@
     "description": "Log in and select an org and space. Set the full Cloud Foundry target in one command.",
     "command": "cf login -a {{api_url}} -u {{username}} -p {{password}} -o {{org}} -s {{space}}",
     "keywords": [
-      "-a",
-      "-u",
-      "-p",
-      "-o",
-      "-s",
       "cf",
       "cloudfoundry",
       "cloud",
@@ -22994,7 +21998,6 @@
     "description": "Select an organization. Change the current org without changing the space.",
     "command": "cf target -o {{org}}",
     "keywords": [
-      "-o",
       "cf",
       "cloudfoundry",
       "cloud",
@@ -23006,8 +22009,6 @@
     "description": "Select an organization and space. Set both levels of the Cloud Foundry target.",
     "command": "cf target -o {{org}} -s {{space}}",
     "keywords": [
-      "-o",
-      "-s",
       "cf",
       "cloudfoundry",
       "cloud",
@@ -23019,8 +22020,6 @@
     "description": "Show an application's GUID. Print the internal identifier used by the API.",
     "command": "cf app {{app}} --guid",
     "keywords": [
-      "--guid",
-      "guid",
       "cf",
       "cloudfoundry",
       "cloud",
@@ -23098,7 +22097,6 @@
     "description": "Delete an application without prompting. Force the removal.",
     "command": "cf delete {{app}} -f",
     "keywords": [
-      "-f",
       "cf",
       "cloudfoundry",
       "cloud",
@@ -23110,7 +22108,6 @@
     "description": "Delete an application and its routes. Remove the app and the associated routes.",
     "command": "cf delete {{app}} -r",
     "keywords": [
-      "-r",
       "cf",
       "cloudfoundry",
       "cloud",
@@ -23122,12 +22119,6 @@
     "description": "Allow app-to-app traffic. Add a network policy from one app to another.",
     "command": "cf add-network-policy {{source}} --destination-app {{destination}} --protocol {{protocol}} --port {{port}}",
     "keywords": [
-      "--destination-app",
-      "destination-app",
-      "--protocol",
-      "protocol",
-      "--port",
-      "port",
       "cf",
       "cloudfoundry",
       "cloud",
@@ -23139,12 +22130,6 @@
     "description": "Remove app-to-app traffic. Delete a network policy between two apps.",
     "command": "cf remove-network-policy {{source}} --destination-app {{destination}} --protocol {{protocol}} --port {{port}}",
     "keywords": [
-      "--destination-app",
-      "destination-app",
-      "--protocol",
-      "protocol",
-      "--port",
-      "port",
       "cf",
       "cloudfoundry",
       "cloud",
@@ -23167,8 +22152,6 @@
     "description": "Share a service instance with another space. Make the service available across spaces.",
     "command": "cf share-service {{service}} -o {{org}} -s {{space}}",
     "keywords": [
-      "-o",
-      "-s",
       "cf",
       "cloudfoundry",
       "cloud",
@@ -23180,8 +22163,6 @@
     "description": "Stop sharing a service instance. Remove it from another space.",
     "command": "cf unshare-service {{service}} -o {{org}} -s {{space}}",
     "keywords": [
-      "-o",
-      "-s",
       "cf",
       "cloudfoundry",
       "cloud",
@@ -23205,7 +22186,6 @@
     "description": "List spaces in an organization. Change the org quietly, then extract the space names.",
     "command": "cf target -o {{org}} > /dev/null && cf spaces | awk 'NR>3 {print $1}'",
     "keywords": [
-      "-o",
       "/dev/null",
       "awk",
       "cf",
@@ -23232,7 +22212,6 @@
     "description": "List routes as host-domain-path strings. Reconstruct the route from the table columns.",
     "command": "cf routes | awk 'NR>3 {if ($4 ~ /^\\//){ print $2 \".\" $3 $4} else {print $2 \".\" $3}}'",
     "keywords": [
-      "///",
       "awk",
       "cf",
       "cloudfoundry",
@@ -23292,10 +22271,6 @@
     "description": "Create a multi-node k3s cluster. Start one server container and the requested worker containers.",
     "command": "k3d create --name {{cluster}} --workers {{count}}",
     "keywords": [
-      "--name",
-      "name",
-      "--workers",
-      "workers",
       "k3d",
       "k3s",
       "kubernetes",
@@ -23307,8 +22282,6 @@
     "description": "Stop a k3d cluster. Keep the cluster definition while stopping its containers.",
     "command": "k3d stop --name {{cluster}}",
     "keywords": [
-      "--name",
-      "name",
       "k3d",
       "k3s",
       "kubernetes",
@@ -23320,8 +22293,6 @@
     "description": "Start a stopped k3d cluster. Restart the existing cluster containers.",
     "command": "k3d start --name {{cluster}}",
     "keywords": [
-      "--name",
-      "name",
       "k3d",
       "k3s",
       "kubernetes",
@@ -23333,8 +22304,6 @@
     "description": "Print a k3d cluster's kubeconfig path. Locate the file generated for the cluster.",
     "command": "k3d get-kubeconfig --name {{cluster}}",
     "keywords": [
-      "--name",
-      "name",
       "k3d",
       "k3s",
       "kubernetes",
@@ -23346,7 +22315,6 @@
     "description": "List k3d cluster names. Drop blank lines and the table header from the cluster listing.",
     "command": "k3d list | awk '{print $2}' | awk 'NF {print $0}' | tail -n +2",
     "keywords": [
-      "-n",
       "awk",
       "tail",
       "k3d",
@@ -23360,8 +22328,6 @@
     "description": "Delete a saved Concourse target. Remove its URL and credentials from fly.",
     "command": "fly --target {{target}} delete-target",
     "keywords": [
-      "--target",
-      "target",
       "fly",
       "concourse",
       "pipeline",
@@ -23373,8 +22339,6 @@
     "description": "List the teams in a Concourse target. Show the teams available to the logged-in user.",
     "command": "fly --target {{target}} teams",
     "keywords": [
-      "--target",
-      "target",
       "fly",
       "concourse",
       "pipeline",
@@ -23386,10 +22350,6 @@
     "description": "Show a Concourse team's configuration. Print the team record.",
     "command": "fly --target {{target}} get-team --team-name {{team}}",
     "keywords": [
-      "--target",
-      "target",
-      "--team-name",
-      "team-name",
       "fly",
       "concourse",
       "pipeline",
@@ -23401,9 +22361,6 @@
     "description": "Delete a Concourse team. Remove the team from the installation.",
     "command": "fly --target {{target}} destroy-team -n {{team}}",
     "keywords": [
-      "--target",
-      "target",
-      "-n",
       "fly",
       "concourse",
       "pipeline",
@@ -23415,10 +22372,6 @@
     "description": "Make a pipeline public. Allow unauthenticated access to the pipeline.",
     "command": "fly --target {{target}} expose-pipeline --pipeline {{pipeline}}",
     "keywords": [
-      "--target",
-      "target",
-      "--pipeline",
-      "pipeline",
       "fly",
       "concourse",
       "ci"
@@ -23429,10 +22382,6 @@
     "description": "Make a pipeline private. Restore authenticated access.",
     "command": "fly --target {{target}} hide-pipeline --pipeline {{pipeline}}",
     "keywords": [
-      "--target",
-      "target",
-      "--pipeline",
-      "pipeline",
       "fly",
       "concourse",
       "ci"
@@ -23443,10 +22392,6 @@
     "description": "Pause a pipeline. Stop the pipeline from scheduling new jobs.",
     "command": "fly --target {{target}} pause-pipeline --pipeline {{pipeline}}",
     "keywords": [
-      "--target",
-      "target",
-      "--pipeline",
-      "pipeline",
       "fly",
       "concourse",
       "ci"
@@ -23457,12 +22402,6 @@
     "description": "Rename a pipeline. Move the pipeline configuration to a new name.",
     "command": "fly --target {{target}} rename-pipeline --old-name {{pipeline}} --new-name {{new_pipeline}}",
     "keywords": [
-      "--target",
-      "target",
-      "--old-name",
-      "old-name",
-      "--new-name",
-      "new-name",
       "fly",
       "concourse",
       "pipeline",
@@ -23474,14 +22413,6 @@
     "description": "Create or update a pipeline with variables. Load the variable file while applying the pipeline config.",
     "command": "fly --target {{target}} set-pipeline --pipeline {{pipeline}} --config {{pipeline_yaml}} --load-vars-from {{pipeline_vars}}",
     "keywords": [
-      "--target",
-      "target",
-      "--pipeline",
-      "pipeline",
-      "--config",
-      "config",
-      "--load-vars-from",
-      "load-vars-from",
       "fly",
       "concourse",
       "ci"
@@ -23492,8 +22423,6 @@
     "description": "Validate a pipeline configuration. Check the YAML before applying it.",
     "command": "fly validate-pipeline --config {{pipeline_yaml}}",
     "keywords": [
-      "--config",
-      "config",
       "fly",
       "concourse",
       "pipeline",
@@ -23506,10 +22435,6 @@
     "description": "Validate a pipeline with variables. Check the config after substituting the variable file.",
     "command": "fly validate-pipeline --config {{pipeline_yaml}} --load-vars-from {{pipeline_vars}}",
     "keywords": [
-      "--config",
-      "config",
-      "--load-vars-from",
-      "load-vars-from",
       "fly",
       "concourse",
       "pipeline",
@@ -23522,10 +22447,6 @@
     "description": "List a pipeline's jobs. Show the job names in the selected pipeline.",
     "command": "fly --target {{target}} jobs --pipeline {{pipeline}}",
     "keywords": [
-      "--target",
-      "target",
-      "--pipeline",
-      "pipeline",
       "fly",
       "concourse",
       "ci"
@@ -23536,10 +22457,6 @@
     "description": "Pause one Concourse job. Stop the job from scheduling new builds.",
     "command": "fly --target {{target}} pause-job --job={{pipeline}}/{{job}}",
     "keywords": [
-      "--target",
-      "target",
-      "--job=",
-      "job=",
       "fly",
       "concourse",
       "pipeline",
@@ -23551,10 +22468,6 @@
     "description": "Resume one Concourse job. Allow the job to schedule builds again.",
     "command": "fly --target {{target}} unpause-job --job={{pipeline}}/{{job}}",
     "keywords": [
-      "--target",
-      "target",
-      "--job=",
-      "job=",
       "fly",
       "concourse",
       "pipeline",
@@ -23566,10 +22479,6 @@
     "description": "Trigger a Concourse job. Start a build manually.",
     "command": "fly --target {{target}} trigger-job --job={{pipeline}}/{{job}}",
     "keywords": [
-      "--target",
-      "target",
-      "--job=",
-      "job=",
       "fly",
       "concourse",
       "pipeline",
@@ -23581,12 +22490,6 @@
     "description": "List a job's latest builds. Limit the output to the requested number of builds.",
     "command": "fly --target {{target}} builds --job={{pipeline}}/{{job}} --count={{amount}}",
     "keywords": [
-      "--target",
-      "target",
-      "--job=",
-      "job=",
-      "--count=",
-      "count=",
       "fly",
       "concourse",
       "pipeline",
@@ -23598,12 +22501,6 @@
     "description": "Hijack a build container. Open a shell inside a running job for debugging.",
     "command": "fly --target {{target}} hijack --job={{pipeline}}/{{job}} --build {{build}}",
     "keywords": [
-      "--target",
-      "target",
-      "--job=",
-      "job=",
-      "--build",
-      "build",
       "fly",
       "concourse",
       "pipeline",
@@ -23615,12 +22512,6 @@
     "description": "Watch a running build. Stream its log output.",
     "command": "fly --target {{target}} watch --job={{pipeline}}/{{job}} --build {{build}}",
     "keywords": [
-      "--target",
-      "target",
-      "--job=",
-      "job=",
-      "--build",
-      "build",
       "fly",
       "concourse",
       "pipeline",
@@ -23632,12 +22523,6 @@
     "description": "Abort a running build. Stop the selected build and its tasks.",
     "command": "fly --target {{target}} abort-build --job={{pipeline}}/{{job}} --build {{build}}",
     "keywords": [
-      "--target",
-      "target",
-      "--job=",
-      "job=",
-      "--build",
-      "build",
       "fly",
       "concourse",
       "pipeline",
@@ -23649,8 +22534,6 @@
     "description": "List recently active Concourse users. Show users active during the past two months.",
     "command": "fly --target {{target}} active-users",
     "keywords": [
-      "--target",
-      "target",
       "fly",
       "concourse",
       "pipeline",
@@ -23662,8 +22545,6 @@
     "description": "Show the current user's access. Print the logged-in user's permissions.",
     "command": "fly --target {{target}} userinfo",
     "keywords": [
-      "--target",
-      "target",
       "fly",
       "concourse",
       "pipeline",
@@ -23675,10 +22556,6 @@
     "description": "List a pipeline's resources. Show the resource names.",
     "command": "fly --target {{target}} resources --pipeline {{pipeline}}",
     "keywords": [
-      "--target",
-      "target",
-      "--pipeline",
-      "pipeline",
       "fly",
       "concourse",
       "ci"
@@ -23689,10 +22566,6 @@
     "description": "Check a pipeline resource. Force a resource check.",
     "command": "fly --target {{target}} check-resource --resource={{pipeline}}/{{resource}}",
     "keywords": [
-      "--target",
-      "target",
-      "--resource=",
-      "resource=",
       "fly",
       "concourse",
       "pipeline",
@@ -23704,10 +22577,6 @@
     "description": "List a resource's versions. Show the versions recorded for the resource.",
     "command": "fly --target {{target}} resource-versions --resource={{pipeline}}/{{resource}}",
     "keywords": [
-      "--target",
-      "target",
-      "--resource=",
-      "resource=",
       "fly",
       "concourse",
       "pipeline",
@@ -23719,12 +22588,6 @@
     "description": "Pin a resource version. Keep the pipeline on the selected version.",
     "command": "fly --target {{target}} pin-resource --resource={{pipeline}}/{{resource}} --version {{version}}",
     "keywords": [
-      "--target",
-      "target",
-      "--resource=",
-      "resource=",
-      "--version",
-      "version",
       "fly",
       "concourse",
       "pipeline",
@@ -23736,10 +22599,6 @@
     "description": "Unpin a resource version. Allow the pipeline to use new versions again.",
     "command": "fly --target {{target}} unpin-resource --resource={{pipeline}}/{{resource}}",
     "keywords": [
-      "--target",
-      "target",
-      "--resource=",
-      "resource=",
       "fly",
       "concourse",
       "pipeline",
@@ -23752,10 +22611,6 @@
     "command": "curl --fail --remote-name --location --continue-at - {{url}}",
     "keywords": [
       "curl",
-      "--fail",
-      "--remote-name",
-      "--location",
-      "--continue-at",
       "resume",
       "download",
       "redirect",
@@ -23768,12 +22623,10 @@
     "command": "basenc --base64url {{path}}",
     "keywords": [
       "basenc",
-      "--base64url",
       "encode",
       "file",
       "url-safe",
-      "base64",
-      "base64url"
+      "base64"
     ]
   },
   {
@@ -23810,7 +22663,6 @@
     "command": "rmlint --match-extension {{path}}",
     "keywords": [
       "rmlint",
-      "--match-extension",
       "find",
       "duplicate",
       "files",
@@ -23824,7 +22676,6 @@
     "command": "cargo build --jobs {{threads}}",
     "keywords": [
       "cargo",
-      "--jobs",
       "build",
       "rust",
       "project",
@@ -23838,7 +22689,6 @@
     "command": "cargo doc --offline",
     "keywords": [
       "cargo",
-      "--offline",
       "doc",
       "build",
       "rust",
@@ -23852,7 +22702,6 @@
     "command": "poetry add --group dev {{dependency}}",
     "keywords": [
       "poetry",
-      "--group",
       "dev",
       "add",
       "development",
@@ -23866,7 +22715,6 @@
     "command": "bats --filter-tags {{tags}} {{tests}}",
     "keywords": [
       "bats",
-      "--filter-tags",
       "run",
       "tests",
       "tags",
@@ -23880,7 +22728,6 @@
     "command": "bats --print-output-on-failure {{tests}}",
     "keywords": [
       "bats",
-      "--print-output-on-failure",
       "run",
       "tests",
       "print",
@@ -23907,7 +22754,6 @@
     "command": "checkmake --list-rules",
     "keywords": [
       "checkmake",
-      "--list-rules",
       "list",
       "rules",
       "lint"
@@ -23919,7 +22765,6 @@
     "command": "commitlint --edit",
     "keywords": [
       "commitlint",
-      "--edit",
       "lint",
       "last",
       "commit",
@@ -24002,11 +22847,9 @@
     "command": "scrcpy --fullscreen",
     "keywords": [
       "scrcpy",
-      "--fullscreen",
       "mirror",
       "android",
       "device",
-      "fullscreen",
       "screen"
     ]
   },
@@ -24017,7 +22860,6 @@
     "keywords": [
       "cloudflared",
       "tunnel",
-      "--hostname",
       "expose",
       "local",
       "service",
@@ -24031,7 +22873,6 @@
     "command": "syncthing -device-id",
     "keywords": [
       "syncthing",
-      "-device-id",
       "print",
       "device",
       "id"
@@ -24043,7 +22884,6 @@
     "command": "syncthing -reset-deltas",
     "keywords": [
       "syncthing",
-      "-reset-deltas",
       "force",
       "full",
       "index",
@@ -24058,11 +22898,9 @@
     "command": "syncthing -paths",
     "keywords": [
       "syncthing",
-      "-paths",
       "show",
       "configuration",
-      "database",
-      "paths"
+      "database"
     ]
   },
   {
@@ -24071,7 +22909,6 @@
     "command": "syncthing -no-restart",
     "keywords": [
       "syncthing",
-      "-no-restart",
       "disable",
       "monitor",
       "process",
@@ -24084,11 +22921,6 @@
     "command": "ffuf -w {{wordlist}} -u {{url}}/FUZZ -maxtime-job 60 -recursion -recursion-depth 2",
     "keywords": [
       "ffuf",
-      "-w",
-      "-u",
-      "-maxtime-job",
-      "-recursion",
-      "-recursion-depth",
       "discover",
       "directories",
       "recursive",
@@ -24102,9 +22934,6 @@
     "keywords": [
       "amass",
       "db",
-      "-dir",
-      "-list",
-      "list",
       "enumerations",
       "database"
     ]
@@ -24116,10 +22945,7 @@
     "keywords": [
       "amass",
       "viz",
-      "-d3",
-      "-dir",
       "generate",
-      "d3",
       "graph",
       "data"
     ]
@@ -24131,11 +22957,8 @@
     "keywords": [
       "amass",
       "viz",
-      "-dot",
-      "-dir",
       "generate",
       "graphviz",
-      "dot",
       "file",
       "data"
     ]
@@ -24147,10 +22970,7 @@
     "keywords": [
       "amass",
       "viz",
-      "-gexf",
-      "-dir",
       "generate",
-      "gexf",
       "graph",
       "data"
     ]
@@ -24175,7 +22995,6 @@
     "command": "musescore --audio-driver {{driver}}",
     "keywords": [
       "musescore",
-      "--audio-driver",
       "start",
       "audio",
       "driver",
@@ -24217,10 +23036,7 @@
     "keywords": [
       "hledger",
       "print",
-      "-f-",
-      "-I",
       "balance",
-      "--depth",
       "compute",
       "cash",
       "spent",
@@ -24259,7 +23075,6 @@
     "command": "genid --script snowflake",
     "keywords": [
       "genid",
-      "--script",
       "snowflake",
       "generate",
       "discord",
@@ -24286,7 +23101,6 @@
     "command": "rc -lp {{port}}",
     "keywords": [
       "rc",
-      "-lp",
       "listen",
       "tcp",
       "port",
@@ -24299,7 +23113,6 @@
     "command": "rc {{host}} {{port}} -r {{shell}}",
     "keywords": [
       "rc",
-      "-r",
       "start",
       "reverse",
       "shell",
@@ -24314,8 +23127,6 @@
     "keywords": [
       "protonvpn-cli",
       "connect",
-      "--fastest",
-      "fastest",
       "vpn",
       "server"
     ]
@@ -24327,11 +23138,7 @@
     "keywords": [
       "protonvpn-cli",
       "connect",
-      "--random",
-      "--protocol",
-      "random",
       "vpn",
-      "protocol",
       "udp",
       "tcp",
       "over"
@@ -24344,9 +23151,7 @@
     "keywords": [
       "protonvpn-cli",
       "netshield",
-      "--malware",
       "block",
-      "malware",
       "vpn"
     ]
   },
@@ -24357,7 +23162,6 @@
     "keywords": [
       "protonvpn-cli",
       "killswitch",
-      "--on",
       "enable",
       "kill",
       "switch",
@@ -24384,7 +23188,6 @@
       "spatial",
       "local",
       "launch",
-      "--snapshot",
       "start",
       "spatialos",
       "deployment",
@@ -24465,7 +23268,6 @@
     "command": "forkrun -z {{command}}",
     "keywords": [
       "forkrun",
-      "-z",
       "run",
       "command",
       "parallel",
@@ -24485,9 +23287,7 @@
       "branch",
       "current",
       "symbolic",
-      "rev-parse",
-      "abbrev-ref",
-      "symbolic-full-name"
+      "rev-parse"
     ]
   },
   {
@@ -24504,8 +23304,7 @@
       "git",
       "work",
       "tree",
-      "rev-parse",
-      "is-inside-work-tree"
+      "rev-parse"
     ]
   },
   {
@@ -24534,7 +23333,6 @@
       "describe",
       "git",
       "order",
-      "tags",
       "rev-list",
       "max-count"
     ]
@@ -24544,7 +23342,6 @@
     "description": "Delete the local branches already merged into HEAD.",
     "command": "git branch --no-color --merged | grep -vE \"^(\\*|\\s*(master|develop|dev)\\s*$)\" | xargs -n 1 git branch -d",
     "keywords": [
-      "merged",
       "local",
       "branches",
       "cleanup",
@@ -24552,7 +23349,6 @@
       "already",
       "head",
       "branch",
-      "no-color",
       "grep",
       "master",
       "develop",
@@ -24600,7 +23396,6 @@
       "linearize",
       "pulling",
       "merge commits",
-      "global",
       "pull.rebase",
       "true",
       "instead"
@@ -24620,7 +23415,6 @@
       "commits",
       "during",
       "interactive",
-      "global",
       "rebase.autosquash",
       "true"
     ]
@@ -24638,7 +23432,6 @@
       "longer",
       "exist",
       "remote",
-      "global",
       "fetch.prune",
       "true"
     ]
@@ -24655,7 +23448,6 @@
       "config",
       "remote",
       "name",
-      "global",
       "push.default"
     ]
   },
@@ -24667,7 +23459,6 @@
       "paths",
       "visit",
       "frequency",
-      "sorted",
       "ordered",
       "fre"
     ]
@@ -24815,7 +23606,6 @@
       "commit",
       "pretty",
       "oneline",
-      "abbrev-commit",
       "color",
       "always",
       "column"
@@ -24867,9 +23657,7 @@
       "files",
       "commit",
       "diff-index",
-      "name-only",
       "diff-filter",
-      "cached",
       "head"
     ]
   },
@@ -24878,7 +23666,6 @@
     "description": "Show a compact commit graph in color with relative dates.",
     "command": "git log --graph --color=always --format='%C(auto)%h%d %s %C(black)%C(bold)%cr'",
     "keywords": [
-      "graph",
       "compact",
       "relative",
       "dates",
@@ -24901,7 +23688,6 @@
       "ignore",
       "local",
       "changes",
-      "assume-unchanged",
       "tracked",
       "tell",
       "git",
@@ -24923,7 +23709,6 @@
       "before",
       "rebasing",
       "config",
-      "global",
       "rebase.autostash",
       "true"
     ]
@@ -24933,7 +23718,6 @@
     "description": "Use one global file to hold the ignore patterns.",
     "command": "git config --global core.excludesfile ~/.gitignore",
     "keywords": [
-      "global",
       "ignore",
       "patterns",
       "excludesfile",
@@ -24957,7 +23741,6 @@
       "prefix",
       "urls",
       "config",
-      "global",
       "url",
       "github.com"
     ]
@@ -24977,7 +23760,6 @@
       "against",
       "their",
       "config",
-      "global",
       "branch.autosetuprebase",
       "always"
     ]
@@ -24998,7 +23780,6 @@
       "file",
       "machine-local",
       "settings",
-      "global",
       "include.path",
       "gitconfig.local"
     ]
@@ -25013,7 +23794,6 @@
       "https",
       "git",
       "config",
-      "global",
       "credential.helper",
       "manager-core"
     ]
@@ -25034,7 +23814,6 @@
       "files",
       "alone",
       "config",
-      "global",
       "core.autocrlf",
       "input"
     ]
@@ -25161,12 +23940,10 @@
     "command": "nvim --headless --noplugin -n -u NONE -c ':normal gg=G' +wq {{file}}",
     "keywords": [
       "reindent",
-      "headless",
       "file",
       "neovim",
       "normal",
       "nvim",
-      "noplugin",
       "none"
     ]
   },
@@ -25180,9 +23957,7 @@
       "binary",
       "maximum",
       "upx",
-      "settings",
-      "best",
-      "lzma"
+      "settings"
     ]
   },
   {
@@ -25192,8 +23967,6 @@
     "keywords": [
       "cross-compile",
       "rust",
-      "target",
-      "release",
       "project",
       "another",
       "cross",
@@ -25208,7 +23981,6 @@
       "install",
       "crate",
       "nightly",
-      "no-default-features",
       "toolchain",
       "default",
       "features",
@@ -25226,7 +23998,6 @@
       "component",
       "install",
       "rust",
-      "toolchain",
       "rustup",
       "llvm-tools-preview"
     ]
@@ -25302,8 +24073,6 @@
       "skipping",
       "unit",
       "checks",
-      "nounit",
-      "nolint",
       "excuse"
     ]
   },
@@ -25315,8 +24084,6 @@
       "wake",
       "machine",
       "mac",
-      "host",
-      "port",
       "wake-on-lan",
       "through",
       "specific",
@@ -25357,8 +24124,7 @@
       "verify",
       "gpg",
       "pretty",
-      "short",
-      "show-signature"
+      "short"
     ]
   },
   {
@@ -25369,9 +24135,7 @@
       "diff-tree",
       "commit",
       "files",
-      "changed",
-      "no-commit-id",
-      "name-only"
+      "changed"
     ]
   },
   {
@@ -25399,7 +24163,6 @@
     "keywords": [
       "push",
       "branches",
-      "tags",
       "origin",
       "branch",
       "tag",
@@ -25496,8 +24259,7 @@
       "ignoring",
       "tracked",
       "file",
-      "update-index",
-      "no-assume-unchanged"
+      "update-index"
     ]
   },
   {
@@ -25513,7 +24275,6 @@
       "file",
       "names",
       "git",
-      "global",
       "core.ignorecase",
       "false"
     ]
@@ -25532,7 +24293,6 @@
       "introduce",
       "errors",
       "config",
-      "global",
       "apply.whitespace"
     ]
   },
@@ -25550,7 +24310,6 @@
       "regular",
       "expressions",
       "git",
-      "global",
       "grep.patterntype"
     ]
   },
@@ -25567,7 +24326,6 @@
       "git",
       "output",
       "writing",
-      "global",
       "column.ui",
       "auto"
     ]
@@ -25587,7 +24345,6 @@
       "untracked-file",
       "caching",
       "checks",
-      "global",
       "core.untrackedcache",
       "true"
     ]
@@ -25676,7 +24433,6 @@
     "command": "od -a -Ad {{path}}",
     "keywords": [
       "od",
-      "ad",
       "path",
       "dump",
       "named",
@@ -25749,7 +24505,6 @@
     "command": "nice -n -15 {{command}}",
     "keywords": [
       "nice",
-      "15",
       "command",
       "raise",
       "priority",
@@ -25779,7 +24534,6 @@
     "keywords": [
       "curl",
       "post",
-      "data-binary",
       "path",
       "url",
       "file",
@@ -25794,7 +24548,6 @@
     "command": "curl -v --cookie '{{cookie}}' {{url}}",
     "keywords": [
       "curl",
-      "cookie",
       "url",
       "send",
       "show",
@@ -25907,7 +24660,6 @@
     "keywords": [
       "git",
       "push",
-      "all",
       "origin",
       "local",
       "branch"
@@ -26000,7 +24752,6 @@
     "keywords": [
       "git",
       "reset",
-      "hard",
       "head",
       "discard",
       "all",
@@ -26016,8 +24767,6 @@
     "keywords": [
       "git",
       "config",
-      "list",
-      "global",
       "only",
       "configuration"
     ]
@@ -26029,7 +24778,6 @@
     "keywords": [
       "git",
       "config",
-      "global",
       "user.name",
       "read",
       "configured",
@@ -26062,7 +24810,6 @@
     "keywords": [
       "git",
       "reset",
-      "soft",
       "head",
       "count",
       "commit",
@@ -26143,7 +24890,6 @@
     "command": "gcc -O3 {{source}}",
     "keywords": [
       "gcc",
-      "o3",
       "source",
       "compile",
       "maximum",
@@ -26156,7 +24902,6 @@
     "command": "gcc -Os {{source}}",
     "keywords": [
       "gcc",
-      "os",
       "source",
       "compile",
       "size",
@@ -26586,8 +25331,6 @@
     "command": "keytool -v -list -keystore {{keystore}}",
     "keywords": [
       "keytool",
-      "list",
-      "keystore",
       "entries",
       "detail"
     ]
@@ -26598,9 +25341,6 @@
     "command": "keytool -v -list -keystore {{keystore}} -alias {{alias}}",
     "keywords": [
       "keytool",
-      "list",
-      "keystore",
-      "alias",
       "one",
       "detail",
       "single-alias"
@@ -26612,8 +25352,6 @@
     "command": "keytool -v -printcert -file {{certificate}}",
     "keywords": [
       "keytool",
-      "printcert",
-      "file",
       "certificate",
       "print"
     ]
@@ -26623,10 +25361,7 @@
     "description": "Delete an alias from a keystore.",
     "command": "keytool -delete -alias {{alias}} -keystore {{keystore}}",
     "keywords": [
-      "keytool",
-      "delete",
-      "alias",
-      "keystore"
+      "keytool"
     ]
   },
   {
@@ -26635,8 +25370,6 @@
     "command": "keytool -storepasswd -keystore {{keystore}}",
     "keywords": [
       "keytool",
-      "storepasswd",
-      "keystore",
       "change",
       "password",
       "interactive",
@@ -26649,9 +25382,6 @@
     "command": "keytool -keypasswd -alias {{alias}} -keystore {{keystore}}",
     "keywords": [
       "keytool",
-      "keypasswd",
-      "alias",
-      "keystore",
       "change",
       "key",
       "password"
@@ -26663,14 +25393,8 @@
     "command": "keytool -genkey -v -keystore {{keystore}} -alias {{alias}} -keyalg RSA -keysize 2048 -validity 10000",
     "keywords": [
       "keytool",
-      "genkey",
-      "keystore",
-      "alias",
-      "keyalg",
       "rsa",
-      "keysize",
       "2048",
-      "validity",
       "10000",
       "generate",
       "key",
@@ -26768,7 +25492,6 @@
     "command": "eg --list",
     "keywords": [
       "eg",
-      "list",
       "commands",
       "bundled",
       "examples"
@@ -26780,7 +25503,6 @@
     "command": "eg --no-color {{command}}",
     "keywords": [
       "eg",
-      "no-color",
       "command",
       "show",
       "examples",
@@ -26854,7 +25576,6 @@
     "command": "clip-view --render tldr {{page}}",
     "keywords": [
       "clip-view",
-      "render",
       "tldr",
       "page",
       "specific",
@@ -26867,7 +25588,6 @@
     "command": "clip-view --theme {{theme}} {{page}}",
     "keywords": [
       "clip-view",
-      "theme",
       "page",
       "render",
       "color"
@@ -26879,7 +25599,6 @@
     "command": "clip-view --operating-system windows {{command}}",
     "keywords": [
       "clip-view",
-      "operating-system",
       "windows",
       "command",
       "render",
@@ -26895,7 +25614,6 @@
     "command": "clip-view --clear-page-cache",
     "keywords": [
       "clip-view",
-      "clear-page-cache",
       "clear",
       "page",
       "cache"
@@ -26907,7 +25625,6 @@
     "command": "clip-view --clear-theme-cache",
     "keywords": [
       "clip-view",
-      "clear-theme-cache",
       "clear",
       "theme",
       "cache"
@@ -26936,7 +25653,6 @@
       "docker",
       "scout",
       "recommendations",
-      "tag",
       "image",
       "specific",
       "security",
@@ -26981,7 +25697,6 @@
       "always",
       "detached",
       "detach",
-      "name",
       "container",
       "reboot"
     ]
@@ -26994,8 +25709,6 @@
       "docker",
       "run",
       "detached",
-      "name",
-      "network",
       "user-defined",
       "container",
       "sh"
@@ -27040,7 +25753,6 @@
       "docker",
       "run",
       "capability",
-      "cap-add",
       "linux",
       "grant",
       "container",
@@ -27054,7 +25766,6 @@
     "keywords": [
       "docker",
       "run",
-      "device",
       "host",
       "expose",
       "container",
@@ -27100,7 +25811,6 @@
     "keywords": [
       "git",
       "filter-repo",
-      "dry-run",
       "replace",
       "text",
       "preview",
@@ -27115,8 +25825,6 @@
     "keywords": [
       "git",
       "clone",
-      "mirror",
-      "no-local",
       "local",
       "hardlink",
       "safe",
@@ -27131,8 +25839,6 @@
     "keywords": [
       "git",
       "push",
-      "force",
-      "all",
       "branches",
       "overwrite",
       "remote",
@@ -27146,8 +25852,6 @@
     "keywords": [
       "git",
       "push",
-      "force",
-      "tags",
       "overwrite",
       "remote",
       "rewrite",
@@ -27163,7 +25867,6 @@
       "reflog",
       "expire",
       "time",
-      "all",
       "unreachable",
       "objects",
       "history"
@@ -27175,7 +25878,6 @@
     "command": "diff --color .git/filter-repo/fast-export.original .git/filter-repo/fast-export.filtered",
     "keywords": [
       "diff",
-      "color",
       "filter-repo",
       "fast-export",
       "original",
@@ -27242,7 +25944,6 @@
       "named",
       "network",
       "session",
-      "iface",
       "instead"
     ]
   },
@@ -27252,7 +25953,6 @@
     "command": "bettercap -caplet {{caplet}} -eval \"set arp.spoof.targets {{ip}}\"",
     "keywords": [
       "bettercap",
-      "caplet",
       "load",
       "override",
       "arp",
@@ -27388,7 +26088,6 @@
     "command": "nxc smb {{host}} -u '' -p '' --shares",
     "keywords": [
       "smb",
-      "shares",
       "null",
       "session",
       "list",
@@ -27403,7 +26102,6 @@
     "command": "nxc smb {{host}} -u {{username}} -p {{password}} --users",
     "keywords": [
       "smb",
-      "users",
       "enumerate",
       "domain",
       "authenticated",
@@ -27417,7 +26115,6 @@
     "command": "nxc ldap {{host}} -u {{username}} -p {{password}} --users",
     "keywords": [
       "ldap",
-      "users",
       "enumerate",
       "domain",
       "authenticated",
@@ -27431,7 +26128,6 @@
     "command": "nxc ldap {{host}} -u {{username}} -p {{password}} --groups",
     "keywords": [
       "ldap",
-      "groups",
       "enumerate",
       "domain",
       "authenticated",
@@ -27447,7 +26143,6 @@
       "smb",
       "password",
       "policy",
-      "pass-pol",
       "lockout",
       "threshold",
       "domain",
@@ -27481,7 +26176,6 @@
       "force",
       "enumerate",
       "users",
-      "log",
       "guest",
       "netexec",
       "nxc"
@@ -27544,7 +26238,6 @@
     "keywords": [
       "smb",
       "put",
-      "put-file",
       "upload",
       "file",
       "remote",
@@ -27560,7 +26253,6 @@
     "keywords": [
       "smb",
       "get",
-      "get-file",
       "download",
       "file",
       "remote",
@@ -27576,7 +26268,6 @@
     "keywords": [
       "smb",
       "relay",
-      "gen-relay-list",
       "signing",
       "hosts",
       "list",
@@ -27594,8 +26285,6 @@
       "password",
       "users",
       "list",
-      "continue-on-success",
-      "no-bruteforce",
       "lockout",
       "netexec",
       "nxc"
@@ -27607,7 +26296,6 @@
     "command": "nxc ldap {{host}} -u '' -p '' --query \"(objectclass=*)\" \"\"",
     "keywords": [
       "ldap",
-      "query",
       "anonymous",
       "entries",
       "search",
@@ -27621,11 +26309,9 @@
     "command": "nxc ldap {{host}} -u {{username}} -p {{password}} --kerberoasting {{output_file}} --kdcHost {{dc_host}}",
     "keywords": [
       "ldap",
-      "kerberoasting",
       "spn",
       "hashes",
       "kdc",
-      "kdcHost",
       "save",
       "netexec",
       "nxc"
@@ -27642,8 +26328,7 @@
       "spn",
       "users",
       "target",
-      "domain",
-      "no-pass"
+      "domain"
     ]
   },
   {
@@ -27652,9 +26337,6 @@
     "command": "nxc smb {{host}} -u {{username}} -p {{password}} --sam --lsa --dpapi",
     "keywords": [
       "smb",
-      "sam",
-      "lsa",
-      "dpapi",
       "dump",
       "secrets",
       "cached",
@@ -27685,7 +26367,6 @@
     "command": "nxc smb {{host}} -d {{domain}} -u {{username}} -p {{password}} --ntds",
     "keywords": [
       "smb",
-      "ntds",
       "dcsync",
       "domain",
       "credentials",
@@ -27737,7 +26418,6 @@
     "command": "nxc smb {{host}} -u {{username}} -p {{password}} --laps",
     "keywords": [
       "smb",
-      "laps",
       "local",
       "administrator",
       "passwords",
@@ -27773,8 +26453,6 @@
       "mssql",
       "authentication",
       "check",
-      "local-auth",
-      "port",
       "non-default",
       "sql",
       "netexec",
@@ -27880,7 +26558,6 @@
     "command": "nxc ldap {{host}} -u {{username}} -p {{password}} --dc-list",
     "keywords": [
       "ldap",
-      "dc-list",
       "domain",
       "controllers",
       "trusts",
@@ -27917,7 +26594,6 @@
       "usage",
       "free",
       "space",
-      "hide",
       "special",
       "devices",
       "table",
@@ -28253,7 +26929,6 @@
       "720p",
       "1280x720",
       "libx264",
-      "preset",
       "profile",
       "ffmpeg",
       "downscale",
@@ -28593,7 +27268,6 @@
       "pull",
       "request",
       "custom",
-      "subject",
       "commit",
       "message",
       "pr_number",
@@ -28614,9 +27288,7 @@
       "shell",
       "9999",
       "example.org",
-      "80",
-      "-N",
-      "-T"
+      "80"
     ]
   },
   {
@@ -28796,8 +27468,7 @@
       "format",
       "python",
       "file",
-      "place",
-      "diff"
+      "place"
     ]
   },
   {
@@ -28808,8 +27479,7 @@
       "czkawka-cli",
       "duplicate",
       "similar",
-      "files",
-      "directories"
+      "files"
     ]
   },
   {
@@ -28832,8 +27502,6 @@
     "command": "fclones link --soft < {{path_to_file.txt}} --dry-run",
     "keywords": [
       "fclones",
-      "dry-run",
-      "soft",
       "links",
       "file"
     ]
@@ -28855,10 +27523,8 @@
     "command": "hledger balance --historical --period '{{quarterly in 2024}}' {{assets}} {{liabilities}}",
     "keywords": [
       "hledger",
-      "historical",
       "end",
-      "balances",
-      "period"
+      "balances"
     ]
   },
   {
@@ -28868,8 +27534,6 @@
     "keywords": [
       "minetest",
       "host",
-      "world",
-      "server",
       "mode"
     ]
   },
@@ -28925,7 +27589,6 @@
     "command": "minetestserver --migrate {{sqlite3|leveldb|redis}}",
     "keywords": [
       "minetestserver",
-      "migrate",
       "minetest",
       "world",
       "another",
@@ -28965,8 +27628,7 @@
       "jpeg",
       "xl",
       "image",
-      "maximum",
-      "effort"
+      "maximum"
     ]
   },
   {
@@ -28979,7 +27641,6 @@
       "stl",
       "file",
       "gts",
-      "revert",
       "face",
       "normals"
     ]
@@ -29016,7 +27677,6 @@
     "keywords": [
       "ppmditherbw",
       "dither",
-      "atkinson",
       "method",
       "fixed",
       "seed"
@@ -29066,7 +27726,6 @@
     "keywords": [
       "pgmtexture",
       "generate",
-      "diagonal",
       "grayscale",
       "map"
     ]
@@ -29141,7 +27800,6 @@
     "command": "zlib-flate -compress < {{path_to_input_file}} > {{path_to_compressed.zlib}}",
     "keywords": [
       "zlib-flate",
-      "compress",
       "file",
       "zlib"
     ]
@@ -29152,7 +27810,6 @@
     "command": "zlib-flate -uncompress < {{path_to_compressed.zlib}} > {{path_to_output_file}}",
     "keywords": [
       "zlib-flate",
-      "uncompress",
       "zlib",
       "file"
     ]
@@ -29520,7 +28177,6 @@
     "command": "gpg --import revoke.asc",
     "keywords": [
       "gpg",
-      "import",
       "revocation",
       "certificate",
       "revoke",
@@ -29537,8 +28193,7 @@
       "random",
       "password",
       "length",
-      "ascii",
-      "armor"
+      "ascii"
     ]
   },
   {
@@ -29550,7 +28205,6 @@
       "find",
       "nearest",
       "tag",
-      "contains",
       "commit",
       "abbreviated",
       "describe"
@@ -29583,7 +28237,6 @@
       "alternate",
       "configuration",
       "config",
-      "file",
       "gitconfig"
     ]
   },
@@ -29613,7 +28266,6 @@
       "author",
       "last",
       "commit",
-      "amend",
       "message",
       "email"
     ]
@@ -29630,8 +28282,7 @@
       "commits",
       "gpg",
       "key",
-      "rebase",
-      "exec"
+      "rebase"
     ]
   },
   {
@@ -29644,7 +28295,6 @@
       "modified",
       "files",
       "filter",
-      "porcelain",
       "status",
       "codes"
     ]
@@ -29659,7 +28309,6 @@
       "deleted",
       "files",
       "filter",
-      "porcelain",
       "status",
       "codes"
     ]
@@ -29705,8 +28354,7 @@
       "committer",
       "identity",
       "last",
-      "commit",
-      "amend"
+      "commit"
     ]
   },
   {
@@ -29768,8 +28416,7 @@
       "titles",
       "only",
       "github",
-      "api",
-      "jq"
+      "api"
     ]
   },
   {
@@ -29815,8 +28462,7 @@
       "authenticated",
       "user",
       "graphql",
-      "cursor",
-      "paginate"
+      "cursor"
     ]
   },
   {
@@ -29858,7 +28504,6 @@
       "gitlab",
       "repository",
       "repo",
-      "group",
       "directory"
     ]
   },
@@ -30117,7 +28762,6 @@
     "command": "glab issue list --search \"{{query}}\"",
     "keywords": [
       "glab",
-      "search",
       "gitlab",
       "project",
       "issues",
@@ -30210,7 +28854,6 @@
       "names",
       "resource",
       "type",
-      "context",
       "custom-columns"
     ]
   },
@@ -30236,7 +28879,6 @@
     "command": "kubectl delete ns {{namespace}} --force --grace-period=0 --wait=false",
     "keywords": [
       "kubectl",
-      "force",
       "delete",
       "namespace",
       "without",
@@ -30453,8 +29095,7 @@
       "events",
       "attached",
       "pod",
-      "namespace",
-      "field-selector"
+      "namespace"
     ]
   },
   {
@@ -30567,8 +29208,7 @@
       "bucket",
       "vfs",
       "cache",
-      "background",
-      "daemon"
+      "background"
     ]
   },
   {
@@ -30578,10 +29218,8 @@
     "keywords": [
       "restic",
       "restore",
-      "host",
       "snapshot",
-      "directory",
-      "target"
+      "directory"
     ]
   },
   {
@@ -30594,8 +29232,7 @@
       "only",
       "file",
       "directory",
-      "snapshot",
-      "include"
+      "snapshot"
     ]
   },
   {
@@ -30607,7 +29244,6 @@
       "restore",
       "snapshot",
       "excluding",
-      "exclude",
       "file",
       "directory"
     ]
@@ -30636,8 +29272,7 @@
       "backup",
       "directory",
       "excluding",
-      "patterns",
-      "exclude-file"
+      "patterns"
     ]
   },
   {
@@ -30690,8 +29325,7 @@
       "restore",
       "create",
       "existing",
-      "backup",
-      "from-backup"
+      "backup"
     ]
   },
   {
@@ -30874,7 +29508,6 @@
     "keywords": [
       "atuin",
       "review",
-      "delete",
       "history",
       "entries",
       "start",
@@ -30888,7 +29521,6 @@
     "command": "atuin search --exclude-exit=0 \"\" --delete",
     "keywords": [
       "atuin",
-      "delete",
       "every",
       "history",
       "entry",
@@ -30924,8 +29556,7 @@
       "lowercase",
       "uppercase",
       "symbols",
-      "numbers",
-      "length"
+      "numbers"
     ]
   },
   {
@@ -31030,10 +29661,8 @@
       "obs",
       "create",
       "note",
-      "content",
       "overwriting",
-      "existing",
-      "overwrite"
+      "existing"
     ]
   },
   {
@@ -31042,8 +29671,6 @@
     "command": "obs create \"{{note}}\" --content \"{{content}}\" --append",
     "keywords": [
       "obs",
-      "append",
-      "content",
       "existing",
       "note"
     ]
@@ -31100,7 +29727,6 @@
       "new",
       "machine",
       "clone",
-      "apply",
       "repository"
     ]
   },
@@ -31112,7 +29738,6 @@
       "chezmoi",
       "add",
       "file",
-      "encrypt",
       "source",
       "state",
       "managed"
@@ -31156,8 +29781,7 @@
       "attribute",
       "managed",
       "file",
-      "chattr",
-      "encrypted"
+      "chattr"
     ]
   },
   {
@@ -31168,7 +29792,6 @@
       "sh",
       "install",
       "chezmoi",
-      "apply",
       "user",
       "dotfiles",
       "fresh",
@@ -31188,8 +29811,7 @@
       "dotfiles",
       "remove",
       "disposable",
-      "environment",
-      "one-shot"
+      "environment"
     ]
   },
   {
@@ -31453,9 +30075,7 @@
       "named",
       "service",
       "principal",
-      "contributor",
-      "role",
-      "scopes"
+      "contributor"
     ]
   },
   {
@@ -31485,8 +30105,7 @@
       "principal",
       "certificate",
       "key",
-      "vault",
-      "keyvault"
+      "vault"
     ]
   },
   {
@@ -31516,7 +30135,6 @@
       "service",
       "principal",
       "object",
-      "id",
       "identifier"
     ]
   },
@@ -31614,7 +30232,6 @@
     "keywords": [
       "az",
       "azure",
-      "append",
       "certificate",
       "service",
       "principal",
@@ -31766,9 +30383,7 @@
       "key",
       "admin",
       "username",
-      "location",
-      "size",
-      "image"
+      "location"
     ]
   },
   {
@@ -31785,15 +30400,12 @@
       "availability",
       "set",
       "nic",
-      "image",
       "admin",
       "username",
       "generate",
       "ssh",
       "keys",
-      "cloud-init",
-      "custom-data",
-      "no-wait"
+      "cloud-init"
     ]
   },
   {
@@ -31805,9 +30417,7 @@
       "azure",
       "create",
       "attach",
-      "new",
       "data",
-      "disk",
       "size",
       "virtual",
       "machine",
@@ -31896,8 +30506,6 @@
       "group",
       "nsg",
       "rule",
-      "priority",
-      "protocol",
       "destination",
       "port",
       "range"
@@ -31916,7 +30524,6 @@
       "nic",
       "virtual",
       "vnet",
-      "subnet",
       "security",
       "group",
       "load",
@@ -31957,9 +30564,7 @@
       "probe",
       "checks",
       "backend",
-      "instances",
-      "protocol",
-      "port"
+      "instances"
     ]
   },
   {
@@ -32138,7 +30743,6 @@
       "mpeg",
       "pal",
       "dvd",
-      "aspect",
       "bitrate",
       "video"
     ]
@@ -32153,10 +30757,7 @@
       "subtitle",
       "stream",
       "video",
-      "re-encode",
-      "crf",
-      "preset",
-      "map"
+      "re-encode"
     ]
   },
   {
@@ -32170,7 +30771,6 @@
       "cover",
       "image",
       "audio",
-      "shortest",
       "album"
     ]
   },

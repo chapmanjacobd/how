@@ -2316,8 +2316,7 @@
       "associative",
       "array",
       "map",
-      "literal",
-      "-a"
+      "literal"
     ]
   },
   {
@@ -2343,11 +2342,7 @@
       "filenames",
       "safely",
       "including",
-      "spaces",
-      "-name",
-      "-print0",
-      "-r",
-      "-d"
+      "spaces"
     ]
   },
   {
@@ -2358,8 +2353,7 @@
       "mapfile",
       "all",
       "file",
-      "array",
-      "-t"
+      "array"
     ]
   },
   {
@@ -2369,9 +2363,7 @@
     "keywords": [
       "prompt",
       "backslash",
-      "processing",
-      "-r",
-      "-p"
+      "processing"
     ]
   },
   {
@@ -2380,7 +2372,6 @@
     "command": "rbash -c '{{command}}'",
     "keywords": [
       "rbash",
-      "-c",
       "run",
       "command",
       "restricted",
@@ -2394,7 +2385,6 @@
     "command": "rbash -x {{script}}",
     "keywords": [
       "rbash",
-      "-x",
       "trace",
       "restricted",
       "bash",
@@ -2407,7 +2397,6 @@
     "command": "rbash -e {{script}}",
     "keywords": [
       "rbash",
-      "-e",
       "stop",
       "restricted",
       "bash",
@@ -2441,8 +2430,7 @@
       "through",
       "process",
       "substitution",
-      "bash",
-      "fssl"
+      "bash"
     ]
   },
   {
