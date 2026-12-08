@@ -301,7 +301,8 @@ func (s *Searcher) Search(query string, limit int) []Result {
 	asksForMessage := queryAsksForMessage(queryWords)
 	wantsDirectoryRemoval := queryRemovesDirectory(queryLower)
 	wantsDirectoryEmptied := queryEmptiesDirectory(queryLower)
-	wantsContentsCleanup := queryClearsDirectoryContents(queryLower)
+	wantsContentsCleanup := queryClearsDirectoryContents(queryLower) ||
+		(wantsAll && queryMentionsGenericFile(queryLower) && !wantsDirectoryRemoval)
 	wantsArchiveExtract := action == "extract" && queryMentionsArchive(queryLower)
 	wantsDirectoryArchive := action == "compress" && queryMentionsDirectory(queryLower)
 	archiveFamilies := archiveFormatFamilies(queryLower)

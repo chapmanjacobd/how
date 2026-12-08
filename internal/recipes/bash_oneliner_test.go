@@ -114,6 +114,8 @@ func TestBashOnelinerRecipeTricksRank(t *testing.T) {
 		{"set quota", "set a user's soft and hard block quotas on a filesystem", "setquota"},
 		{"wall no banner", "broadcast a message without the banner header", "wall -n"},
 		{"kill user processes", "kill all processes belonging to a user by real uid", "pkill -U"},
+		{"kill long running processes", "pkill long running processes", "pkill --older {{seconds}} {{pattern}}"},
+		{"kill processes older than a duration", "pkill older", "pkill --older {{seconds}} {{pattern}}"},
 		{"hardware platform", "print the hardware platform name", "uname -i"},
 		{"sysv runlevel", "print the current sysv runlevel", "who -r"},
 		{"journal file since", "read a saved journal file from a specific date onward", "journalctl --file"},
