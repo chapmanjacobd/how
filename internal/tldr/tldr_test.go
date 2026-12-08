@@ -144,22 +144,19 @@ func TestCleanDescription(t *testing.T) {
 
 func TestDisplayDescription(t *testing.T) {
 	tests := []struct {
-		name     string
-		in       string
-		want     string
-		keywords []string
+		name string
+		in   string
+		want string
 	}{
 		{
-			name:     "file information",
-			in:       "Print PDF file information:",
-			want:     "Show PDF file information:",
-			keywords: []string{"print"},
+			name: "file information",
+			in:   "Print PDF file information:",
+			want: "Show PDF file information:",
 		},
 		{
-			name:     "metadata and status",
-			in:       "Print PDF page count, page size, metadata, and encryption status.",
-			want:     "Show PDF page count, page size, metadata, and encryption status.",
-			keywords: []string{"print"},
+			name: "metadata and status",
+			in:   "Print PDF page count, page size, metadata, and encryption status.",
+			want: "Show PDF page count, page size, metadata, and encryption status.",
 		},
 		{
 			name: "actual printing",
@@ -179,12 +176,8 @@ func TestDisplayDescription(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			got, keywords := displayDescription(tt.in)
-			if got != tt.want {
+			if got := displayDescription(tt.in); got != tt.want {
 				t.Errorf("displayDescription(%q) = %q, want %q", tt.in, got, tt.want)
-			}
-			if !reflect.DeepEqual(keywords, tt.keywords) {
-				t.Errorf("displayDescription(%q) keywords = %v, want %v", tt.in, keywords, tt.keywords)
 			}
 		})
 	}
