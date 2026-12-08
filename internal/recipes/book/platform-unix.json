@@ -3287,31 +3287,6 @@
     ]
   },
   {
-    "title": "iostat",
-    "description": "Show disk input and output statistics",
-    "command": "iostat -xz 1 3",
-    "keywords": [
-      "disk",
-      "io",
-      "input",
-      "output",
-      "statistics",
-      "performance"
-    ]
-  },
-  {
-    "title": "fdisk",
-    "description": "List the partition table of all disks",
-    "command": "sudo fdisk -l",
-    "keywords": [
-      "list",
-      "partition",
-      "table",
-      "disks",
-      "fdisk"
-    ]
-  },
-  {
     "title": "dd",
     "description": "Back up a disk to an image file",
     "command": "dd if={{/dev/source}} of={{path/to/image.img}} status=progress",

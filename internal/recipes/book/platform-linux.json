@@ -3305,7 +3305,6 @@
       "long",
       "running",
       "processes",
-      "older",
       "than",
       "seconds",
       "age",
@@ -11748,6 +11747,86 @@
       "files",
       "container",
       "gzip"
+    ]
+  },
+  {
+    "title": "lsmod",
+    "description": "List loaded kernel modules",
+    "command": "lsmod",
+    "keywords": [
+      "list",
+      "loaded",
+      "kernel",
+      "modules",
+      "drivers"
+    ]
+  },
+  {
+    "title": "blkid",
+    "description": "Show disk UUIDs and filesystem types",
+    "command": "blkid",
+    "keywords": [
+      "disk",
+      "uuid",
+      "filesystem",
+      "type",
+      "blkid"
+    ]
+  },
+  {
+    "title": "getcap",
+    "description": "Show the capabilities of a binary",
+    "command": "getcap {{path}}",
+    "keywords": [
+      "capabilities",
+      "binary",
+      "permissions",
+      "getcap"
+    ]
+  },
+  {
+    "title": "bpftrace",
+    "description": "Trace every process exec with arguments. Print PID, command name, and argv for new processes",
+    "command": "bpftrace -e 'tracepoint:syscalls:sys_enter_exec* { printf(\"%d %s \", pid, comm); join(args->argv); }'",
+    "keywords": [
+      "bpftrace",
+      "trace",
+      "every",
+      "process",
+      "exec",
+      "arguments",
+      "print",
+      "pid",
+      "command",
+      "name",
+      "argv",
+      "new",
+      "processes"
+    ]
+  },
+  {
+    "title": "iostat",
+    "description": "Show disk input and output statistics",
+    "command": "iostat -xz 1 3",
+    "keywords": [
+      "disk",
+      "io",
+      "input",
+      "output",
+      "statistics",
+      "performance"
+    ]
+  },
+  {
+    "title": "fdisk",
+    "description": "List the partition table of all disks",
+    "command": "sudo fdisk -l",
+    "keywords": [
+      "list",
+      "partition",
+      "table",
+      "disks",
+      "fdisk"
     ]
   }
 ]

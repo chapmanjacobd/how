@@ -3965,18 +3965,6 @@
     ]
   },
   {
-    "title": "lsmod",
-    "description": "List loaded kernel modules",
-    "command": "lsmod",
-    "keywords": [
-      "list",
-      "loaded",
-      "kernel",
-      "modules",
-      "drivers"
-    ]
-  },
-  {
     "title": "sysctl",
     "description": "Read a kernel parameter",
     "command": "sysctl {{name}}",
@@ -4008,18 +3996,6 @@
       "status",
       "charge",
       "power"
-    ]
-  },
-  {
-    "title": "blkid",
-    "description": "Show disk UUIDs and filesystem types",
-    "command": "blkid",
-    "keywords": [
-      "disk",
-      "uuid",
-      "filesystem",
-      "type",
-      "blkid"
     ]
   },
   {
@@ -4506,18 +4482,17 @@
   {
     "title": "cmake",
     "description": "Build a CMake project",
-    "command": "cmake --build build -j$(nproc)",
+    "command": "cmake --build build --parallel",
     "keywords": [
       "compile",
       "cmake",
-      "project",
-      "parallel"
+      "project"
     ]
   },
   {
     "title": "make",
     "description": "Run make with all CPU cores",
-    "command": "make -j$(nproc)",
+    "command": "make -j",
     "keywords": [
       "build",
       "compile",
@@ -4942,17 +4917,6 @@
       "user",
       "access",
       "file"
-    ]
-  },
-  {
-    "title": "getcap",
-    "description": "Show the capabilities of a binary",
-    "command": "getcap {{path}}",
-    "keywords": [
-      "capabilities",
-      "binary",
-      "permissions",
-      "getcap"
     ]
   },
   {
@@ -19466,26 +19430,6 @@
       "print",
       "layer",
       "metadata"
-    ]
-  },
-  {
-    "title": "bpftrace",
-    "description": "Trace every process exec with arguments. Print PID, command name, and argv for new processes",
-    "command": "bpftrace -e 'tracepoint:syscalls:sys_enter_exec* { printf(\"%d %s \", pid, comm); join(args->argv); }'",
-    "keywords": [
-      "bpftrace",
-      "trace",
-      "every",
-      "process",
-      "exec",
-      "arguments",
-      "print",
-      "pid",
-      "command",
-      "name",
-      "argv",
-      "new",
-      "processes"
     ]
   },
   {
