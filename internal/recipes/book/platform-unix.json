@@ -49,7 +49,7 @@
   {
     "title": "find",
     "description": "Find files by extension",
-    "command": "find {{path}} -type f -name '{{pattern}}'",
+    "command": "find {{path}} -type f -name '*.{{ext}}'",
     "keywords": [
       "extension",
       "suffix"
@@ -1095,7 +1095,7 @@
   {
     "title": "sleep",
     "description": "Wait for a number of seconds",
-    "command": "sleep {{count}}",
+    "command": "sleep {{seconds}}",
     "keywords": [
       "wait",
       "sleep",
@@ -4296,19 +4296,6 @@
       "bytes",
       "inspect",
       "binary"
-    ]
-  },
-  {
-    "title": "awk",
-    "description": "Add a prefix to every line",
-    "command": "awk '{print \"-f \" $0}' {{path}}",
-    "keywords": [
-      "prefix",
-      "line",
-      "add",
-      "awk",
-      "text",
-      "transform"
     ]
   },
   {

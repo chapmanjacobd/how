@@ -422,18 +422,6 @@
   },
   {
     "title": "docker",
-    "description": "List container names",
-    "command": "docker ps --format '{{.Names}}'",
-    "keywords": [
-      "list",
-      "container",
-      "names",
-      "hostnames",
-      "docker"
-    ]
-  },
-  {
-    "title": "docker",
     "description": "List containers with selected columns such as name, status, image, ports, ID, size, or labels",
     "command": "docker ps --format '{{.Names}}'",
     "keywords": [

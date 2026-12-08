@@ -460,7 +460,7 @@
   },
   {
     "title": "nmcli",
-    "description": "Connect to a Wi-Fi network",
+    "description": "Connect to a Wi-Fi network with a password",
     "command": "nmcli device wifi connect {{name}} password {{password}}",
     "keywords": [
       "connect",
@@ -668,6 +668,7 @@
     "description": "Show the working directory of a process",
     "command": "readlink /proc/{{pid}}/cwd",
     "keywords": [
+      "readlink",
       "process",
       "working",
       "directory",
@@ -680,6 +681,7 @@
     "description": "Show the executable path of a process",
     "command": "readlink /proc/{{pid}}/exe",
     "keywords": [
+      "readlink",
       "process",
       "executable",
       "path",
@@ -2778,32 +2780,6 @@
     ]
   },
   {
-    "title": "readlink",
-    "description": "Show the working directory of a process",
-    "command": "readlink -f /proc/{{pid}}/cwd",
-    "keywords": [
-      "readlink",
-      "process",
-      "working",
-      "directory",
-      "cwd",
-      "proc"
-    ]
-  },
-  {
-    "title": "readlink",
-    "description": "Show the executable path of a process",
-    "command": "readlink -f /proc/{{pid}}/exe",
-    "keywords": [
-      "readlink",
-      "process",
-      "executable",
-      "path",
-      "exe",
-      "proc"
-    ]
-  },
-  {
     "title": "mount",
     "description": "Remount a filesystem as read-write",
     "command": "sudo mount -o remount,rw {{destination}}",
@@ -3317,22 +3293,6 @@
       "user",
       "real",
       "uid",
-      "pkill"
-    ]
-  },
-  {
-    "title": "pkill",
-    "description": "Kill processes that have been running longer than a number of seconds",
-    "command": "pkill --older {{seconds}} {{pattern}}",
-    "keywords": [
-      "kill",
-      "long",
-      "running",
-      "processes",
-      "older",
-      "than",
-      "seconds",
-      "age",
       "pkill"
     ]
   },
@@ -4682,7 +4642,7 @@
   },
   {
     "title": "nmcli",
-    "description": "Connect to a Wi-Fi network",
+    "description": "Connect to a Wi-Fi network and prompt for the password",
     "command": "nmcli -a device wifi connect '{{ssid}}'",
     "keywords": [
       "connect",
