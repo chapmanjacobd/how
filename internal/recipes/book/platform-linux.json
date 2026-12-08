@@ -3297,6 +3297,22 @@
     ]
   },
   {
+    "title": "pkill",
+    "description": "Kill processes that have been running longer than a number of seconds",
+    "command": "pkill --older {{seconds}} {{pattern}}",
+    "keywords": [
+      "kill",
+      "long",
+      "running",
+      "processes",
+      "older",
+      "than",
+      "seconds",
+      "age",
+      "pkill"
+    ]
+  },
+  {
     "title": "uname",
     "description": "Print the hardware platform name",
     "command": "uname -i",
