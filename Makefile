@@ -15,6 +15,7 @@ DESTDIR ?=
 GOFLAGS ?=
 LDFLAGS ?=
 GO_SOURCES := $(shell find . -name '*.go' -not -path './.git/*')
+BOOK_SOURCES := $(shell find internal/recipes/book -name '*.json')
 
 # Warm the cache after installing so the first query does not download or read
 # local documentation. Set WARM=0 for offline builds or package staging.
@@ -26,7 +27,7 @@ all: build
 
 build: $(BIN)
 
-$(BIN): $(GO_SOURCES) go.mod go.sum
+$(BIN): $(GO_SOURCES) $(BOOK_SOURCES) go.mod go.sum
 	@mkdir -p $(BIN_DIR)
 	$(GO) build $(GOFLAGS) -trimpath -ldflags '$(LDFLAGS)' -o $@ .
 
