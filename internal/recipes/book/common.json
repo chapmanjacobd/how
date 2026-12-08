@@ -14483,7 +14483,7 @@
   {
     "title": "gem",
     "description": "Manage the owners of a Ruby gem.",
-    "command": "gem owner foogem -a rico@ricostacruz.com",
+    "command": "gem owner foogem -a {{email}}",
     "keywords": [
       "manage",
       "ruby",

@@ -292,7 +292,7 @@ func TestDeveloperToolsCommandsRank(t *testing.T) {
 		{"create a laravel project with composer", "linux", "create a laravel project with composer", "composer create-project laravel/laravel {{name}}"},
 		{"install a ruby gem", "linux", "install a ruby gem", "gem install {{package}}"},
 		{"update installed ruby gems", "linux", "update installed ruby gems with gem", "gem update"},
-		{"manage ruby gem owners", "linux", "manage ruby gem owners", "gem owner foogem -a rico@ricostacruz.com"},
+		{"manage ruby gem owners", "linux", "manage ruby gem owners", "gem owner foogem -a {{email}}"},
 		{"yank a ruby gem version", "linux", "yank a ruby gem version", "gem yank foogem -v 0.0.1"},
 		{"search rubygems for a gem", "linux", "search rubygems for a gem", "gem search -r rails"},
 		{"run a command with the bundle environment", "linux", "run a command with the bundle environment", "bundle exec {{command}}"},
