@@ -478,7 +478,7 @@ func (s *Searcher) Search(query string, limit int) []Result {
 			score += 0.20
 		}
 		if queryNamesCommand(queryLower, view.firstCommandWord) &&
-			!(queryLeading != "" && queryLeading != "inspect" && leadingAction(view) == "inspect") {
+			(queryLeading == "" || queryLeading == "inspect" || leadingAction(view) != "inspect") {
 			// "extract an archive with cpio" should use cpio even when a more
 			// common tool shares the same action words. A request that opens
 			// with a concrete action such as "install ... with dnf" must not
@@ -850,11 +850,6 @@ func clamp(v, lo, hi float64) float64 {
 func firstCommandWord(command string) string {
 	first, _ := commandWords(command)
 	return first
-}
-
-func commandPrefix(command string) string {
-	_, prefix := commandWords(command)
-	return prefix
 }
 
 func isCommandWord(word string) bool {

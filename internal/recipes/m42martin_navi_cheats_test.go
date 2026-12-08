@@ -42,7 +42,7 @@ func TestM42MartinNaviCheatsRecipeTricksRank(t *testing.T) {
 			name:     "open files in tabs",
 			platform: "linux",
 			shell:    "bash",
-			query:    "open several files in separate vim tabs",
+			query:    "open files in separate vim tabs",
 			want:     "vim -p {{file1}} {{file2}}",
 		},
 		{

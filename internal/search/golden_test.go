@@ -77,7 +77,7 @@ func TestRecipesRemoveDirectoryRecursively(t *testing.T) {
 	}
 	command := results[0].Entry.Command
 	if !strings.HasPrefix(command, "rm ") ||
-		!(strings.Contains(command, " -r ") || strings.Contains(command, " --recursive ")) {
+		(!strings.Contains(command, " -r ") && !strings.Contains(command, " --recursive ")) {
 		t.Errorf("top = %q, want a recursive rm", command)
 	}
 }

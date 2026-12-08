@@ -494,5 +494,5 @@ func mentionsFormat(view *entryView) bool {
 // only command that currently needs one: it cannot remove a directory with
 // contents, so it must not answer a request that says otherwise.
 func entryAllowed(view *entryView, query string) bool {
-	return !(view.firstCommandWord == "rmdir" && !queryAllowsRmdir(query))
+	return view.firstCommandWord != "rmdir" || queryAllowsRmdir(query)
 }

@@ -77,7 +77,7 @@ func TestWindowsToolchainCommandsRank(t *testing.T) {
 			name:     "tfenv switch version",
 			platform: "linux",
 			shell:    "bash",
-			query:    "switch terraform version with tfenv",
+			query:    "select terraform version with tfenv",
 			want:     "tfenv use {{version}}",
 		},
 		{

@@ -747,7 +747,7 @@ func isChoiceToken(value string) bool {
 func ValueKindFromName(name string) string {
 	name = strings.ToLower(strings.TrimSpace(name))
 	for _, token := range strings.FieldsFunc(name, func(r rune) bool {
-		return !((r >= 'a' && r <= 'z') || (r >= '0' && r <= '9'))
+		return (r < 'a' || r > 'z') && (r < '0' || r > '9')
 	}) {
 		switch token {
 		case "file", "files", "filename", "filenames":
@@ -1055,9 +1055,7 @@ func ParseZsh(text string) []Option {
 
 func applyZshValueSpec(option *Option, rest string) {
 	rest = strings.TrimLeft(rest, " \t")
-	if strings.HasPrefix(rest, "=") {
-		rest = rest[1:]
-	}
+	rest = strings.TrimPrefix(rest, "=")
 	if strings.HasPrefix(rest, "[") {
 		if end := strings.Index(rest, "]"); end >= 0 {
 			rest = rest[end+1:]

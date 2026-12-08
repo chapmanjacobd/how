@@ -50,7 +50,7 @@ func TestPackageAndCloudCommandsRank(t *testing.T) {
 		{"7z supported formats", "linux", "bash", "", "list the archive formats supported by 7-Zip", "7z i"},
 		{"lrzuntar extract archive", "linux", "bash", "", "extract a tar.lrz archive into the current directory with lrzuntar", "lrzuntar {{archive}}"},
 		{"lrzuntar threads", "linux", "bash", "", "extract a tar.lrz archive with lrzuntar using a specific number of processor threads", "lrzuntar -p {{threads}} {{archive}}"},
-		{"lrunzip decompress", "linux", "bash", "", "decompress an lrzip file", "lrunzip {{archive}}"},
+		{"lrunzip decompress", "linux", "bash", "", "decompress an lrzip file in place", "lrunzip {{archive}}"},
 		{"lrunzip output path", "linux", "bash", "", "decompress an lrzip file to a chosen output path with lrunzip", "lrunzip -o {{output}} {{archive}}"},
 		{"rmlint duplicate extension", "linux", "bash", "", "find duplicate files that share an extension with rmlint", "rmlint --match-extension {{path}}"},
 

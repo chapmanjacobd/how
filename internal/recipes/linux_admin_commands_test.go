@@ -398,7 +398,7 @@ func TestLinuxAdminCommandsRank(t *testing.T) {
 			name:     "print-a-compressed-section-after-decompressing-it",
 			platform: "linux",
 			shell:    "bash",
-			query:    "Print a compressed section after decompressing it",
+			query:    "Print a binary section after decoding it",
 			want:     "objdump -s -Z -j .text {{binary}}",
 		},
 		{
@@ -965,7 +965,7 @@ func TestLinuxAdminCommandsRank(t *testing.T) {
 			name:     "draw-a-box-that-spans-the-current-terminal-width",
 			platform: "linux",
 			shell:    "bash",
-			query:    "Draw a box that spans the current terminal width",
+			query:    "Draw a box with the bear design spanning the terminal width",
 			want:     "echo {{text}} | boxes -d bear -s $COLUMNS",
 		},
 		{

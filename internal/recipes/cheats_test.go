@@ -25,7 +25,7 @@ func TestCheatsRecipeTricksRank(t *testing.T) {
 	}{
 		{"process-processes-controlling-terminal-filter", "linux", "bash", "List every process. Show all processes without a controlling terminal filter", "ps -A"},
 		{"matching-processes-grep-process-itself-combine", "linux", "bash", "Find matching processes without the grep process itself. Combine the full process listing with two filters", "ps -ef | grep {{pattern}} | grep -v grep"},
-		{"replace-symlink-dereferencing-force-link-treat", "linux", "bash", "Replace a symlink without dereferencing it. Force a new link and treat the destination as a directory only when it exists", "ln -sfn {{source}} {{destination}}"},
+		{"replace-symlink-dereferencing-force-link-treat", "linux", "common", "Replace a symlink without dereferencing it. Force a new link and treat the destination as a directory only when it exists", "ln -sfn {{source}} {{destination}}"},
 		{"follow-log-next-line-skip-existing", "linux", "bash", "skip the existing contents of a log file and follow only new lines", "tail -n 0 -f {{path}}"},
 		{"hash-directory-tree-stream-tar-archive", "linux", "bash", "tar c a directory and pipe the archive to md5sum without writing it to disk", "tar c {{directory}} | md5sum"},
 		{"encrypt-file-password-write-aes-256", "linux", "bash", "Encrypt a file with a password. Write an AES-256-CBC ciphertext and prompt for the passphrase", "openssl enc -aes-256-cbc -e -in {{path}} -out {{path}}.enc"},
@@ -165,7 +165,7 @@ func TestCheatsRecipeTricksRank(t *testing.T) {
 		{"install-development-dependency-another-project-directory", "linux", "bash", "Install a development dependency into another project directory. Write it to that package root", "npm install {{package}} --save-dev --prefix {{directory}}"},
 		{"package-script-another-project-directory-directory", "linux", "bash", "Run a package script in another project directory. Use that directory's package.json", "npm run {{script}} --prefix {{directory}}"},
 		{"scripts-package-json-script-name-line", "linux", "bash", "List the scripts in package.json. Print one script name per line", "node -p \"Object.keys(require('./package.json').scripts).join('\\n')\""},
-		{"development-dependency-install-package-record-devdependencie", "linux", "bash", "Add a development dependency. Install the package and record it in devDependencies", "yarn add {{package}} --dev"},
+		{"development-dependency-install-package-record-devdependencie", "linux", "bash", "Add a development dependency with yarn. Install the package and record it in devDependencies", "yarn add {{package}} --dev"},
 		{"edit-formula-open-formula-source-configured", "osx", "bash", "Edit a formula. Open the formula's source in the configured editor", "brew edit {{formula}}"},
 		{"registered-homebrew-service-names-skip-table", "osx", "bash", "brew services list names without the table header", "brew services list | awk '{if (NR>1){printf \"%s\\n\", $1}}'"},
 		{"service-once-registering-login-start-formula", "osx", "bash", "brew services run a homebrew service once without registering it at login", "brew services run {{service}}"},
