@@ -67,6 +67,47 @@ func queryAction(query string) string {
 	return inspect
 }
 
+// queryWantsPrintedDocument reports whether a request asks for a print job
+// rather than a command that displays or converts a document.
+func queryWantsPrintedDocument(query string, words map[string]bool) bool {
+	if !words["print"] && !words["printing"] {
+		return false
+	}
+	for _, word := range []string{
+		"information", "info", "metadata", "details", "properties", "status",
+		"contents", "stdout", "output", "count", "summary",
+	} {
+		if words[word] {
+			return false
+		}
+	}
+	if strings.Contains(query, "to pdf") || strings.Contains(query, "into pdf") || strings.Contains(query, "as pdf") {
+		return false
+	}
+	for _, word := range []string{
+		"pdf", "pdfs", "document", "documents",
+	} {
+		if words[word] {
+			return true
+		}
+	}
+	return false
+}
+
+// isPrintCommand reports whether a command submits a print job to a printer.
+func isPrintCommand(command string) bool {
+	first, _ := commandWords(command)
+	switch first {
+	case "lp", "lpr", "sumatrapdf", "sumatrapdf.exe", "out-printer", "print":
+		return true
+	case "libreoffice":
+		lower := strings.ToLower(command)
+		return strings.Contains(lower, " --pt ") || strings.Contains(lower, " -pt ")
+	default:
+		return false
+	}
+}
+
 // actionAffinity reports how closely an entry's own action matches the
 // query's action family. The leading verb in the description is the entry's
 // action: "Preview which files would be deleted" is an inspection command,

@@ -298,6 +298,7 @@ func (s *Searcher) Search(query string, limit int) []Result {
 	action := queryAction(queryLower)
 	queryLeading := leadingActionText(queryLower)
 	wantsAll := queryWantsAll(queryLower)
+	wantsPrintedDocument := queryWantsPrintedDocument(queryLower, queryWords)
 	asksForMessage := queryAsksForMessage(queryWords)
 	wantsDirectoryRemoval := queryRemovesDirectory(queryLower)
 	wantsDirectoryEmptied := queryEmptiesDirectory(queryLower)
@@ -496,6 +497,11 @@ func (s *Searcher) Search(query string, limit int) []Result {
 			// "remove all containers" needs a command that acts on every
 			// container, not one that names a single target.
 			score += 0.12
+		}
+		if wantsPrintedDocument && isPrintCommand(entry.Command) {
+			// "print a PDF" asks for a print job, not a command that displays
+			// PDF metadata such as pdfinfo or cpdf -info.
+			score += 0.30
 		}
 		if family := archiveFamily(entry.Command); family != "" && containsString(archiveFamilies, family) {
 			// "extract a tar.gz" should not hand back unzip just because

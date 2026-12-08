@@ -65,6 +65,52 @@ func TestRecipesHandleCommonRequests(t *testing.T) {
 	}
 }
 
+func TestPrintRequestsPreferPrinterCommands(t *testing.T) {
+	entries, err := recipes.Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := New(&index.Index{Entries: entries}, nil, "linux", "bash")
+	tests := []struct {
+		query string
+		want  string
+	}{
+		{"print pdf cli", "lp -d"},
+		{"print a pdf", "lp -d"},
+		{"print document", "lp -d"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.query, func(t *testing.T) {
+			results := s.Search(tt.query, 1)
+			if len(results) == 0 {
+				t.Fatalf("Search(%q) returned no results", tt.query)
+			}
+			if got := results[0].Entry.Command; !strings.HasPrefix(got, tt.want) {
+				t.Errorf("Search(%q) = %q, want it to start with %q", tt.query, got, tt.want)
+			}
+		})
+	}
+}
+
+func TestPDFInformationRequestsDoNotPrint(t *testing.T) {
+	entries, err := recipes.Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := New(&index.Index{Entries: entries}, nil, "linux", "bash")
+	for _, query := range []string{"pdf file information", "show pdf metadata"} {
+		t.Run(query, func(t *testing.T) {
+			results := s.Search(query, 1)
+			if len(results) == 0 {
+				t.Fatalf("Search(%q) returned no results", query)
+			}
+			if got := results[0].Entry.Command; isPrintCommand(got) {
+				t.Errorf("Search(%q) = %q, want a metadata command", query, got)
+			}
+		})
+	}
+}
+
 func TestRecipesRemoveDirectoryRecursively(t *testing.T) {
 	entries, err := recipes.Load()
 	if err != nil {

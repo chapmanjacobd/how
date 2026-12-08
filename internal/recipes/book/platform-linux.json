@@ -8816,9 +8816,28 @@
   },
   {
     "title": "lp",
-    "description": "Print selected pages, multiple copies, two pages per sheet, and duplex long edge in one job.",
+    "description": "Print a PDF document with selected pages, multiple copies, two pages per sheet, and duplex long edge in one job.",
     "command": "lp -d {{printer}} -n {{copies}} -P {{pages}} -o media=a4 -o number-up=2 -o sides=two-sided-long-edge {{file}}",
-    "keywords": []
+    "keywords": [
+      "pdf",
+      "document",
+      "printer",
+      "file"
+    ]
+  },
+  {
+    "title": "lp",
+    "description": "Print a PDF document to a printer.",
+    "command": "lp -d {{printer}} -n {{copies}} -P {{pages}} -o sides=two-sided-long-edge {{file}}",
+    "keywords": [
+      "pdf",
+      "document",
+      "printer",
+      "copies",
+      "pages",
+      "duplex",
+      "file"
+    ]
   },
   {
     "title": "bash",

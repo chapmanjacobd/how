@@ -657,5 +657,41 @@
       "product",
       "key"
     ]
+  },
+  {
+    "title": "SumatraPDF",
+    "description": "Print a PDF to the default printer",
+    "command": "SumatraPDF.exe -print-to-default {{path}}",
+    "keywords": [
+      "pdf",
+      "document",
+      "printer",
+      "windows"
+    ]
+  },
+  {
+    "title": "SumatraPDF",
+    "description": "Print a PDF to a specific printer",
+    "command": "SumatraPDF.exe -print-to \"{{printer}}\" {{path}}",
+    "keywords": [
+      "pdf",
+      "document",
+      "printer",
+      "windows"
+    ]
+  },
+  {
+    "title": "SumatraPDF",
+    "description": "Print selected pages, multiple copies, and duplex long edge to a specific printer",
+    "command": "SumatraPDF.exe -print-to \"{{printer}}\" -print-settings \"{{1-5,2x,duplexlong}}\" {{path}}",
+    "keywords": [
+      "pdf",
+      "document",
+      "printer",
+      "pages",
+      "copies",
+      "duplex",
+      "windows"
+    ]
   }
 ]
