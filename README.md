@@ -239,6 +239,45 @@ and the Unix, Linux, and systems-programming command examples in
 Some recipes are also adapted from the Bash and HashiCorp Vault snippets in
 [jayamorin/rtfm](https://github.com/jayamorin/rtfm).
 
+## User and project recipes
+
+Add your own recipes without rebuilding the index. A user-wide file lives at
+`$XDG_CONFIG_HOME/how/recipes.json` and is available everywhere. A project
+file lives at `.how-recipes.json` in the project root, or any parent of the
+current directory, and is only available while you are inside that project.
+
+```json
+[
+  {
+    "title": "Deploy staging",
+    "description": "Build and deploy the service to staging",
+    "command": "make deploy ENV=staging",
+    "keywords": ["deploy", "staging"]
+  },
+  {
+    "title": "Open the service dashboard",
+    "description": "Open the staging dashboard in a browser",
+    "command": "xdg-open https://staging.example.com",
+    "platform": "linux",
+    "display_server": "x11"
+  }
+]
+```
+
+The file uses the same array shape as the built-in recipe book. Each entry
+needs `title`, `description`, and `command`; `keywords` is optional. Unlike the
+built-in book, a user entry may also declare `platform`, `shell`, and
+`display_server`, using the same values as the command-line filters. Invalid
+files are reported instead of being ignored.
+
+`how` looks for `.how-recipes.json` from the current directory upward and uses
+the nearest file. Commit it with the project so commands specific to that
+codebase, such as its deploy or test command, travel with the code. Project
+recipes rank above the global reference table when they match, but they are
+only loaded inside their project. User-wide recipes are always available and
+receive the normal recipe boost. Both kinds are included in `how random` and
+`--json` output, where project entries carry `"project": true`.
+
 ## Usage
 
 ```console

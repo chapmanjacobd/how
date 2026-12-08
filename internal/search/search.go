@@ -385,6 +385,12 @@ func (s *Searcher) Search(query string, limit int) []Result {
 		} else if hasTitleBoost(view, queryTokens) {
 			score += 0.08
 		}
+		if entry.Project {
+			// Project recipes are only loaded inside their own directory. When
+			// one matches, prefer it over the global table so a project's own
+			// deploy or test command beats a generic answer.
+			score += 0.30
+		}
 		if s.shellSpecific(entry.Shell) {
 			// Prefer a recipe written for the shell the user is running when
 			// its score is otherwise close to a shell-independent entry.

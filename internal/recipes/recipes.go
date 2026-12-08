@@ -222,9 +222,13 @@ func Load() ([]index.Entry, error) {
 }
 
 func decodeRecipes(data []byte) ([]recipeEntry, error) {
+	return decodeArray[recipeEntry](data)
+}
+
+func decodeArray[T any](data []byte) ([]T, error) {
 	dec := json.NewDecoder(bytes.NewReader(data))
 	dec.DisallowUnknownFields()
-	var entries []recipeEntry
+	var entries []T
 	if err := dec.Decode(&entries); err != nil {
 		return nil, err
 	}

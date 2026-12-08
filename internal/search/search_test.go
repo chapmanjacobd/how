@@ -251,6 +251,21 @@ func TestSearchPrefersConversionDirection(t *testing.T) {
 	}
 }
 
+func TestSearchPrefersProjectRecipes(t *testing.T) {
+	entries := []index.Entry{
+		{Title: "deploy", Description: "Deploy the service", Command: "kubectl apply -f deploy.yaml", Platform: "common", Recipe: true},
+		{Title: "deploy", Description: "Deploy the service", Command: "make deploy", Platform: "common", Recipe: true, Project: true},
+	}
+	s := New(&index.Index{Entries: entries}, nil, "linux")
+	results := s.Search("deploy the service", 1)
+	if len(results) == 0 {
+		t.Fatal("Search() returned no results")
+	}
+	if got, want := results[0].Entry.Command, "make deploy"; got != want {
+		t.Errorf("Search() top = %q, want the project recipe %q", got, want)
+	}
+}
+
 func TestSearchEmptyQuery(t *testing.T) {
 	s := newTestSearcher()
 	if results := s.Search("   ", 3); len(results) != 0 {

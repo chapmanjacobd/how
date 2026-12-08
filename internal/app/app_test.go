@@ -3,6 +3,7 @@ package app
 import (
 	"context"
 	"io"
+	"os"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -11,6 +12,7 @@ import (
 	"github.com/chapmanjacobd/how/internal/index"
 	"github.com/chapmanjacobd/how/internal/manifest"
 	"github.com/chapmanjacobd/how/internal/model"
+	"github.com/chapmanjacobd/how/internal/recipes"
 	"github.com/chapmanjacobd/how/internal/xdg"
 )
 
@@ -134,6 +136,172 @@ func TestSearchUsesDocsCatalogForOptions(t *testing.T) {
 	}
 	if !results[0].Generated {
 		t.Error("Search() did not mark the documented option as generated")
+	}
+}
+
+func TestSearchPrefersProjectRecipesInsideTheProject(t *testing.T) {
+	global := []index.Entry{
+		{
+			Title:       "deploy",
+			Description: "Deploy the service",
+			Command:     "kubectl apply -f deploy.yaml",
+			Platform:    "common",
+			Recipe:      true,
+		},
+	}
+	a := newCachedApp(t, global)
+
+	project := t.TempDir()
+	writeRecipeFile(t, filepath.Join(project, recipes.ProjectFileName), `[
+		{
+			"title": "deploy",
+			"description": "Deploy the service",
+			"command": "make deploy"
+		}
+	]`)
+	other := t.TempDir()
+
+	a.WorkDir = project
+	inside, err := a.Search(context.Background(), projectSearchOptions())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got, want := inside[0].Entry.Command, "make deploy"; got != want {
+		t.Errorf("inside project top = %q, want %q", got, want)
+	}
+	if !inside[0].Entry.Project {
+		t.Error("inside project result is not marked as a project recipe")
+	}
+
+	a.WorkDir = other
+	outside, err := a.Search(context.Background(), projectSearchOptions())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got, want := outside[0].Entry.Command, "kubectl apply -f deploy.yaml"; got != want {
+		t.Errorf("outside project top = %q, want %q", got, want)
+	}
+}
+
+func TestSearchIncludesUserWideRecipes(t *testing.T) {
+	global := []index.Entry{
+		{
+			Title:       "deploy",
+			Description: "Deploy the service",
+			Command:     "kubectl apply -f deploy.yaml",
+			Platform:    "common",
+			Recipe:      true,
+		},
+	}
+	a := newCachedApp(t, global)
+	writeRecipeFile(t, a.Paths.UserRecipesFile(), `[
+		{
+			"title": "deploy",
+			"description": "Deploy the service",
+			"command": "make deploy"
+		}
+	]`)
+	a.WorkDir = t.TempDir()
+
+	results, err := a.Search(context.Background(), projectSearchOptions())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got, want := results[0].Entry.Command, "make deploy"; got != want {
+		t.Errorf("top = %q, want the user-wide recipe %q", got, want)
+	}
+}
+
+func TestSearchReportsMalformedProjectRecipes(t *testing.T) {
+	a := newCachedApp(t, []index.Entry{
+		{Title: "deploy", Description: "Deploy the service", Command: "make deploy", Platform: "common"},
+	})
+	project := t.TempDir()
+	writeRecipeFile(t, filepath.Join(project, recipes.ProjectFileName), `[{"title": "Deploy"}]`)
+	a.WorkDir = project
+
+	_, err := a.Search(context.Background(), projectSearchOptions())
+	if err == nil {
+		t.Fatal("Search() error = nil, want a recipe error")
+	}
+	if !strings.Contains(err.Error(), recipes.ProjectFileName) {
+		t.Errorf("Search() error = %q, want it to name the project recipe file", err)
+	}
+}
+
+func TestRandomIncludesUserAndProjectRecipes(t *testing.T) {
+	a := newCachedApp(t, []index.Entry{
+		{Title: "build", Description: "Build the project", Command: "make build", Platform: "common"},
+	})
+	writeRecipeFile(t, a.Paths.UserRecipesFile(), `[
+		{"title": "Test everything", "description": "Run every test", "command": "make test"}
+	]`)
+	project := t.TempDir()
+	writeRecipeFile(t, filepath.Join(project, recipes.ProjectFileName), `[
+		{"title": "Deploy", "description": "Deploy the project", "command": "make deploy"}
+	]`)
+	a.WorkDir = project
+
+	results, err := a.Random(context.Background(), SearchOptions{
+		Limit:         10,
+		Platform:      "linux",
+		Shell:         "bash",
+		DisplayServer: "common",
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	commands := make(map[string]bool, len(results))
+	for _, result := range results {
+		commands[result.Entry.Command] = true
+	}
+	for _, want := range []string{"make build", "make test", "make deploy"} {
+		if !commands[want] {
+			t.Errorf("Random() missed %q; got %v", want, commands)
+		}
+	}
+}
+
+func newCachedApp(t *testing.T, entries []index.Entry) *App {
+	t.Helper()
+	paths := xdg.Paths{
+		ConfigHome: t.TempDir(),
+		DataHome:   t.TempDir(),
+		CacheHome:  t.TempDir(),
+	}
+	idx, err := index.Build(entries, testEmbedder{}, "test")
+	if err != nil {
+		t.Fatal(err)
+	}
+	modelName := config.Default().Model
+	if err := idx.Save(paths.IndexFile(manifest.IndexName(modelName))); err != nil {
+		t.Fatal(err)
+	}
+	return &App{
+		Paths:  paths,
+		Config: config.Config{Model: modelName},
+		Err:    io.Discard,
+	}
+}
+
+func writeRecipeFile(t *testing.T, path, content string) {
+	t.Helper()
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(path, []byte(content), 0o644); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func projectSearchOptions() SearchOptions {
+	return SearchOptions{
+		Query:         "deploy the service",
+		Limit:         1,
+		Lexical:       true,
+		Platform:      "linux",
+		Shell:         "bash",
+		DisplayServer: "common",
 	}
 }
 

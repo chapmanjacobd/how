@@ -538,6 +538,7 @@ type jsonResult struct {
 	Platform    string  `json:"platform"`
 	Source      string  `json:"source,omitempty"`
 	Recipe      bool    `json:"recipe"`
+	Project     bool    `json:"project"`
 	Generated   bool    `json:"generated"`
 	Score       float64 `json:"score"`
 	Semantic    float64 `json:"semantic"`
@@ -554,6 +555,7 @@ func (c *CLI) printJSON(results []search.Result) int {
 			Platform:    result.Entry.Platform,
 			Source:      result.Entry.Source,
 			Recipe:      result.Recipe,
+			Project:     result.Entry.Project,
 			Generated:   result.Generated,
 			Score:       result.Score,
 			Semantic:    result.Semantic,
@@ -724,6 +726,8 @@ how uses the network only when a required file is missing. Models and indexes
 live in $XDG_DATA_HOME/how. Snapshots live in $XDG_CACHE_HOME/how.
 
 Configuration: $XDG_CONFIG_HOME/how/config.toml
+User recipes:  $XDG_CONFIG_HOME/how/recipes.json
+Project recipes: .how-recipes.json, found in the current directory or a parent
 `)
 }
 

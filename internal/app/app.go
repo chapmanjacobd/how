@@ -36,6 +36,9 @@ type App struct {
 	Err      io.Writer
 	Version  string
 	Progress fetch.Progress
+	// WorkDir is the directory searched for a project recipe file. An empty
+	// value means the process working directory.
+	WorkDir string
 	// DocsProgress reports local documentation capture during index building.
 	// Both callbacks are optional.
 	DocsProgress DocsProgress
@@ -344,6 +347,21 @@ func (a *App) Search(ctx context.Context, opts SearchOptions) ([]search.Result, 
 		m = nil
 	}
 
+	extraEntries, err := a.userEntries()
+	if err != nil {
+		return nil, err
+	}
+	if len(extraEntries) > 0 {
+		var embedder index.Embedder
+		if m != nil {
+			embedder = m
+		}
+		referenceIndex, err = index.Extend(referenceIndex, extraEntries, embedder)
+		if err != nil {
+			return nil, fmt.Errorf("user recipes unavailable: %w", err)
+		}
+	}
+
 	for _, warning := range warnings {
 		if _, err := fmt.Fprintln(a.Err, "how:", warning); err != nil {
 			return nil, err
@@ -382,11 +400,66 @@ func (a *App) Random(ctx context.Context, opts SearchOptions) ([]search.Result, 
 	if err != nil {
 		return nil, fmt.Errorf("reference index unavailable: %w", err)
 	}
+	extraEntries, err := a.userEntries()
+	if err != nil {
+		return nil, err
+	}
+	if len(extraEntries) > 0 {
+		referenceIndex, err = index.Extend(referenceIndex, extraEntries, nil)
+		if err != nil {
+			return nil, fmt.Errorf("user recipes unavailable: %w", err)
+		}
+	}
 	results := search.Random(referenceIndex, platform, shellName, displayServer, opts.Limit)
 	if len(results) == 0 {
 		return nil, errors.New("no matching command")
 	}
 	return results, nil
+}
+
+// userEntries loads the user-wide recipe file and the nearest project recipe
+// file. Project entries are added last so they win when both files define the
+// same command.
+func (a *App) userEntries() ([]index.Entry, error) {
+	var entries []index.Entry
+
+	userPath := a.Paths.UserRecipesFile()
+	if fileExists(userPath) {
+		loaded, err := recipes.LoadUserFile(userPath)
+		if err != nil {
+			return nil, fmt.Errorf("user recipes unavailable: %w", err)
+		}
+		for i := range loaded {
+			loaded[i].Source = "user recipe " + userPath
+		}
+		entries = append(entries, loaded...)
+	}
+
+	workDir := a.WorkDir
+	if workDir == "" {
+		if dir, err := os.Getwd(); err == nil {
+			workDir = dir
+		}
+	}
+	if workDir == "" {
+		return entries, nil
+	}
+	projectPath, err := recipes.FindProjectFile(workDir)
+	if err != nil {
+		return nil, fmt.Errorf("project recipes unavailable: %w", err)
+	}
+	if projectPath == "" {
+		return entries, nil
+	}
+	loaded, err := recipes.LoadUserFile(projectPath)
+	if err != nil {
+		return nil, fmt.Errorf("project recipes unavailable: %w", err)
+	}
+	for i := range loaded {
+		loaded[i].Project = true
+		loaded[i].Source = "project recipe " + projectPath
+	}
+	return append(entries, loaded...), nil
 }
 
 func (a *App) downloader() *fetch.Downloader {
@@ -426,6 +499,28 @@ func (a *App) Doctor() string {
 	add("tldr snapshot:  %s\n", manifest.TldrSnapshot.Revision)
 	add("cheat snapshot: %s\n", manifest.CheatSnapshot.Revision)
 	add("recipes:       %d\n", len(recipeEntries))
+	if userPath := a.Paths.UserRecipesFile(); fileExists(userPath) {
+		if entries, err := recipes.LoadUserFile(userPath); err != nil {
+			add("user recipes:   error (%v)\n", err)
+		} else {
+			add("user recipes:   %d (%s)\n", len(entries), userPath)
+		}
+	}
+	workDir := a.WorkDir
+	if workDir == "" {
+		workDir, _ = os.Getwd()
+	}
+	if workDir != "" {
+		if path, err := recipes.FindProjectFile(workDir); err != nil {
+			add("project recipe: error (%v)\n", err)
+		} else if path != "" {
+			if entries, err := recipes.LoadUserFile(path); err != nil {
+				add("project recipe: error (%v)\n", err)
+			} else {
+				add("project recipe: %d (%s)\n", len(entries), path)
+			}
+		}
+	}
 	add("platform:      %s\n", config.ResolvePlatform(a.Config.Platform))
 	add("display:       %s\n", display.Detect())
 	return string(b)

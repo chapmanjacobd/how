@@ -63,6 +63,12 @@ func (p Paths) ConfigFile() string {
 	return filepath.Join(p.ConfigHome, "how", "config.toml")
 }
 
+// UserRecipesFile is the path of the user-wide recipe file. Project recipes
+// live in a .how-recipes.json file inside the project instead.
+func (p Paths) UserRecipesFile() string {
+	return filepath.Join(p.ConfigHome, "how", "recipes.json")
+}
+
 // DataDir is how's data directory.
 func (p Paths) DataDir() string {
 	return filepath.Join(p.DataHome, "how")

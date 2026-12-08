@@ -51,6 +51,10 @@ type Entry struct {
 	Source        string   `json:"source,omitempty"`
 	Keywords      []string `json:"keywords,omitempty"`
 	Recipe        bool     `json:"recipe,omitempty"`
+	// Project marks a recipe loaded from the current project directory. Project
+	// entries are only eligible inside that project and rank above the global
+	// reference table when they match.
+	Project bool `json:"project,omitempty"`
 }
 
 // Flag is one documented command-line option. Man page prose is reduced to the
