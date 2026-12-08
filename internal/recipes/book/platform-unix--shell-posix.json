@@ -21,8 +21,7 @@
       "secret",
       "environment",
       "variable",
-      "export",
-      "op"
+      "export"
     ]
   },
   {
@@ -34,7 +33,6 @@
       "users",
       "usernames",
       "passwd",
-      "read",
       "fields",
       "colon",
       "posix"
@@ -46,7 +44,6 @@
     "command": "eval $(minikube docker-env)",
     "keywords": [
       "use",
-      "minikube",
       "docker",
       "daemon",
       "environment",
@@ -59,7 +56,6 @@
     "description": "Diff against the commit before a date. Compare the worktree with a historical commit",
     "command": "git diff --no-textconv \"$(git rev-list -n 1 --before='{{date}}' HEAD)\"",
     "keywords": [
-      "git",
       "diff",
       "against",
       "commit",
@@ -76,7 +72,6 @@
     "description": "List files with only added lines. Keep files whose diff has additions and no deletions",
     "command": "git diff --numstat HEAD | awk '$1 != 0 && $2 == 0 {print $3}'",
     "keywords": [
-      "git",
       "list",
       "files",
       "only",
@@ -98,7 +93,6 @@
     "description": "List files with only deleted lines. Keep files whose diff has deletions and no additions",
     "command": "git diff --numstat HEAD | awk '$1 == 0 && $2 != 0 {print $3}'",
     "keywords": [
-      "git",
       "list",
       "files",
       "only",
@@ -120,7 +114,6 @@
     "description": "Write a patch series to one file. Include full blob indexes and send the whole series to stdout",
     "command": "git format-patch --full-index --stdout {{range}} > {{patch}}",
     "keywords": [
-      "git",
       "write",
       "patch",
       "series",
@@ -140,7 +133,6 @@
     "description": "List every path ever deleted in the repository. Collect deleted paths across all branches",
     "command": "git log --all --pretty=format: --name-only --diff-filter=D | sort -u",
     "keywords": [
-      "git",
       "list",
       "every",
       "path",
@@ -160,7 +152,6 @@
     "description": "List skip-worktree files. Show paths marked with the skip-worktree bit",
     "command": "git ls-files -v | grep '^S'",
     "keywords": [
-      "git",
       "list",
       "skip-worktree",
       "files",
@@ -177,7 +168,6 @@
     "description": "Run a throwaway shell in a container with the current directory attached at /wd",
     "command": "docker run --rm -it -v $(pwd):/wd {{image}} /bin/bash",
     "keywords": [
-      "docker",
       "run",
       "throwaway",
       "shell",
@@ -195,7 +185,6 @@
     "description": "Watch the current window focus and print it whenever it changes.",
     "command": "prev=''; while true; do cur=$(adb -s {{device}} shell dumpsys window | grep -e mCurrentFocus | grep -e Window); if [ \"$cur\" != \"$prev\" ]; then echo \"$cur\"; prev=\"$cur\"; fi; sleep 0.3; done",
     "keywords": [
-      "adb",
       "dumpsys",
       "window",
       "focus",
@@ -213,7 +202,6 @@
     "description": "Generate a throwaway JKS keystore using a random alias and password.",
     "command": "R=$(openssl rand -base64 9 | tr -dc 'A-Za-z0-9'); keytool -genkeypair -alias \"$R\" -keyalg RSA -keysize 2048 -validity 3650 -keystore \"$R.jks\" -storepass \"$R\" -keypass \"$R\" -dname \"CN=Random, OU=Dev, O=Company, L=City, ST=State, C=CN\" -storetype JKS",
     "keywords": [
-      "keytool",
       "openssl",
       "rand",
       "jks",
@@ -230,7 +218,6 @@
     "description": "Generate a random keystore, then re-sign an APK to a signed copy.",
     "command": "R=$(openssl rand -base64 9 | tr -dc 'A-Za-z0-9'); keytool -genkeypair -alias \"$R\" -keyalg RSA -keysize 2048 -validity 3650 -keystore \"$R.jks\" -storepass \"$R\" -keypass \"$R\" -dname \"CN=Random, OU=Dev, O=Company, L=City, ST=State, C=CN\" -storetype JKS; jarsigner -verbose -keystore \"$R.jks\" -storepass \"$R\" -keypass \"$R\" {{apk}} \"$R\"; cp {{apk}} {{apk_signed}}",
     "keywords": [
-      "jarsigner",
       "keytool",
       "openssl",
       "rand",
@@ -257,7 +244,6 @@
       "shell",
       "exits",
       "interrupted",
-      "mktemp",
       "term"
     ]
   },
@@ -272,7 +258,6 @@
       "interactive",
       "upgrade",
       "stabilize",
-      "stty",
       "nc"
     ]
   },
@@ -281,7 +266,6 @@
     "description": "Create blurred wallpaper backgrounds from every JPEG and PNG in the current directory",
     "command": "mkdir -p blurrybackgrounds && find . -maxdepth 1 -type f \\( -iname '*.jpg' -o -iname '*.png' \\) -exec sh -c 'for i do magick \"$i\" -quality 75 -strip -auto-orient -resize 4x4 -resize \"1920x1080!\" \"blurrybackgrounds/$(uuidgen).jpg\"; done' sh {} +",
     "keywords": [
-      "magick",
       "imagemagick",
       "blur",
       "blurred",
@@ -319,7 +303,6 @@
     "description": "List contexts from a merged custom KUBECONFIG file",
     "command": "export KUBECONFIG=\"{{$HOME/.kube/config:path/to/custom/kubeconfig.yaml}}\" kubectl config get-contexts",
     "keywords": [
-      "kubectl",
       "contexts",
       "merged",
       "custom",

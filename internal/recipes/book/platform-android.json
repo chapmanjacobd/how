@@ -4,7 +4,6 @@
     "description": "Print an Android package's APK path.",
     "command": "pm path {{package}}",
     "keywords": [
-      "pm",
       "path",
       "print",
       "apk",
@@ -22,8 +21,7 @@
       "storage",
       "android",
       "access",
-      "grant",
-      "termux-setup-storage"
+      "grant"
     ]
   },
   {
@@ -38,8 +36,7 @@
       "android",
       "start",
       "shell",
-      "conventional",
-      "termux-chroot"
+      "conventional"
     ]
   },
   {
@@ -51,8 +48,7 @@
       "devices",
       "termux",
       "android",
-      "visible",
-      "termux-usb"
+      "visible"
     ]
   },
   {
@@ -65,8 +61,7 @@
       "usb",
       "device",
       "termux",
-      "access",
-      "termux-usb"
+      "access"
     ]
   },
   {
@@ -79,7 +74,6 @@
       "device",
       "termux",
       "access",
-      "termux-usb",
       "executable"
     ]
   }

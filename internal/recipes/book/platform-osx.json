@@ -9,7 +9,6 @@
       "png",
       "image",
       "macos",
-      "sips",
       "mac"
     ]
   },
@@ -23,7 +22,6 @@
       "jpg",
       "image",
       "macos",
-      "sips",
       "mac"
     ]
   },
@@ -36,7 +34,6 @@
       "image",
       "width",
       "macos",
-      "sips",
       "mac"
     ]
   },
@@ -50,7 +47,6 @@
       "image",
       "size",
       "macos",
-      "sips",
       "mac"
     ]
   },
@@ -91,8 +87,7 @@
       "filesystem",
       "process",
       "open",
-      "macos",
-      "fs_usage"
+      "macos"
     ]
   },
   {
@@ -121,7 +116,6 @@
       "capacity",
       "laptop",
       "macos",
-      "ioreg",
       "mac"
     ]
   },
@@ -136,7 +130,6 @@
       "count",
       "processors",
       "macos",
-      "sysctl",
       "mac"
     ]
   },
@@ -151,7 +144,6 @@
       "size",
       "bytes",
       "macos",
-      "sysctl",
       "mac"
     ]
   },
@@ -166,7 +158,6 @@
       "uptime",
       "started",
       "macos",
-      "sysctl",
       "mac"
     ]
   },
@@ -181,7 +172,6 @@
       "assertions",
       "power",
       "macos",
-      "pmset",
       "mac"
     ]
   },
@@ -196,7 +186,6 @@
       "temperature",
       "throttling",
       "macos",
-      "pmset",
       "mac"
     ]
   },
@@ -210,7 +199,6 @@
       "power",
       "one-time",
       "macos",
-      "pmset",
       "mac"
     ]
   },
@@ -225,7 +213,6 @@
       "wake",
       "power",
       "macos",
-      "pmset",
       "mac"
     ]
   },
@@ -240,7 +227,6 @@
       "mode",
       "battery",
       "macos",
-      "pmset",
       "mac"
     ]
   },
@@ -256,7 +242,6 @@
       "weekly",
       "monthly",
       "macos",
-      "periodic",
       "mac"
     ]
   },
@@ -271,7 +256,6 @@
       "ram",
       "cache",
       "macos",
-      "purge",
       "mac"
     ]
   },
@@ -286,7 +270,6 @@
       "logs",
       "support",
       "macos",
-      "sysdiagnose",
       "mac"
     ]
   },
@@ -295,7 +278,6 @@
     "description": "Profile a process for a set duration with sample",
     "command": "sudo sample {{pid}} {{seconds}} -file {{destination}}",
     "keywords": [
-      "sample",
       "process",
       "profile",
       "performance",
@@ -317,7 +299,6 @@
       "map",
       "virtual",
       "macos",
-      "vmmap",
       "mac"
     ]
   },
@@ -328,7 +309,6 @@
     "keywords": [
       "list",
       "process",
-      "heap",
       "allocations",
       "memory",
       "macos",
@@ -346,7 +326,6 @@
       "exec",
       "diagnostics",
       "macos",
-      "execsnoop",
       "mac"
     ]
   },
@@ -361,7 +340,6 @@
       "requests",
       "storage",
       "macos",
-      "iosnoop",
       "mac"
     ]
   },
@@ -375,7 +353,6 @@
       "devices",
       "hardware",
       "macos",
-      "system_profiler",
       "mac"
     ]
   },
@@ -390,7 +367,6 @@
       "gpu",
       "hardware",
       "macos",
-      "system_profiler",
       "mac"
     ]
   },
@@ -405,7 +381,6 @@
       "network",
       "details",
       "macos",
-      "system_profiler",
       "mac"
     ]
   },
@@ -420,7 +395,6 @@
       "apps",
       "software",
       "macos",
-      "system_profiler",
       "mac"
     ]
   },
@@ -435,7 +409,6 @@
       "sound",
       "hardware",
       "macos",
-      "system_profiler",
       "mac"
     ]
   },
@@ -449,7 +422,6 @@
       "devices",
       "hardware",
       "macos",
-      "system_profiler",
       "mac"
     ]
   },
@@ -464,7 +436,6 @@
       "details",
       "hardware",
       "macos",
-      "system_profiler",
       "mac"
     ]
   },
@@ -479,7 +450,6 @@
       "volumes",
       "disks",
       "macos",
-      "diskutil",
       "mac"
     ]
   },
@@ -493,7 +463,6 @@
       "volume",
       "disk",
       "details",
-      "diskutil",
       "macos",
       "mac"
     ]
@@ -509,7 +478,6 @@
       "filesystem",
       "disk",
       "macos",
-      "diskutil",
       "mac"
     ]
   },
@@ -524,7 +492,6 @@
       "volume",
       "backup",
       "macos",
-      "diskutil",
       "mac"
     ]
   },
@@ -540,7 +507,6 @@
       "snapshots",
       "backup",
       "macos",
-      "tmutil",
       "mac"
     ]
   },
@@ -555,7 +521,6 @@
       "destinations",
       "backup",
       "macos",
-      "tmutil",
       "mac"
     ]
   },
@@ -570,7 +535,6 @@
       "machine",
       "backup",
       "macos",
-      "tmutil",
       "mac"
     ]
   },
@@ -586,7 +550,6 @@
       "machine",
       "backup",
       "macos",
-      "tmutil",
       "mac"
     ]
   },
@@ -601,7 +564,6 @@
       "machine",
       "backup",
       "macos",
-      "tmutil",
       "mac"
     ]
   },
@@ -616,7 +578,6 @@
       "backups",
       "dates",
       "macos",
-      "tmutil",
       "mac"
     ]
   },
@@ -632,7 +593,6 @@
       "dmg",
       "apfs",
       "macos",
-      "hdiutil",
       "mac"
     ]
   },
@@ -648,7 +608,6 @@
       "compress",
       "read-only",
       "macos",
-      "hdiutil",
       "mac"
     ]
   },
@@ -662,7 +621,6 @@
       "image",
       "dmg",
       "macos",
-      "hdiutil",
       "mac"
     ]
   },
@@ -677,7 +635,6 @@
       "dmg",
       "read-only",
       "macos",
-      "hdiutil",
       "mac"
     ]
   },
@@ -692,7 +649,6 @@
       "index",
       "metadata",
       "macos",
-      "mdimport",
       "mac"
     ]
   },
@@ -707,7 +663,6 @@
       "resource",
       "forks",
       "macos",
-      "ditto",
       "mac"
     ]
   },
@@ -722,7 +677,6 @@
       "volumes",
       "finder",
       "macos",
-      "defaults",
       "mac"
     ]
   },
@@ -737,7 +691,6 @@
       "volumes",
       "finder",
       "macos",
-      "defaults",
       "mac"
     ]
   },
@@ -752,7 +705,6 @@
       "resolve",
       "network",
       "macos",
-      "dscacheutil",
       "mac"
     ]
   },
@@ -767,7 +719,6 @@
       "network",
       "service",
       "macos",
-      "networksetup",
       "mac"
     ]
   },
@@ -782,7 +733,6 @@
       "network",
       "service",
       "macos",
-      "networksetup",
       "mac"
     ]
   },
@@ -797,7 +747,6 @@
       "dhcp",
       "network",
       "macos",
-      "networksetup",
       "mac"
     ]
   },
@@ -812,7 +761,6 @@
       "ports",
       "interfaces",
       "macos",
-      "networksetup",
       "mac"
     ]
   },
@@ -827,7 +775,6 @@
       "disable",
       "airport",
       "macos",
-      "networksetup",
       "mac"
     ]
   },
@@ -842,7 +789,6 @@
       "enable",
       "airport",
       "macos",
-      "networksetup",
       "mac"
     ]
   },
@@ -857,7 +803,6 @@
       "networks",
       "preferred",
       "macos",
-      "networksetup",
       "mac"
     ]
   },
@@ -872,7 +817,6 @@
       "wifi",
       "network",
       "macos",
-      "networksetup",
       "mac"
     ]
   },
@@ -886,7 +830,6 @@
       "locations",
       "profiles",
       "macos",
-      "networksetup",
       "mac"
     ]
   },
@@ -900,7 +843,6 @@
       "location",
       "profile",
       "macos",
-      "networksetup",
       "mac"
     ]
   },
@@ -915,7 +857,6 @@
       "interface",
       "network",
       "macos",
-      "ipconfig",
       "mac"
     ]
   },
@@ -930,7 +871,6 @@
       "interface",
       "network",
       "macos",
-      "ipconfig",
       "mac"
     ]
   },
@@ -945,7 +885,6 @@
       "connection",
       "diagnostics",
       "macos",
-      "wdutil",
       "mac"
     ]
   },
@@ -957,7 +896,6 @@
       "show",
       "default",
       "gateway",
-      "route",
       "network",
       "macos",
       "mac"
@@ -973,7 +911,6 @@
       "connections",
       "network",
       "macos",
-      "scutil",
       "mac"
     ]
   },
@@ -988,7 +925,6 @@
       "connection",
       "network",
       "macos",
-      "scutil",
       "mac"
     ]
   },
@@ -1003,7 +939,6 @@
       "connection",
       "network",
       "macos",
-      "scutil",
       "mac"
     ]
   },
@@ -1018,7 +953,6 @@
       "bonjour",
       "network",
       "macos",
-      "scutil",
       "mac"
     ]
   },
@@ -1032,7 +966,6 @@
       "bonjour",
       "network",
       "macos",
-      "scutil",
       "mac"
     ]
   },
@@ -1048,7 +981,6 @@
       "bonjour",
       "network",
       "macos",
-      "dns-sd",
       "mac"
     ]
   },
@@ -1063,7 +995,6 @@
       "bonjour",
       "network",
       "macos",
-      "dns-sd",
       "mac"
     ]
   },
@@ -1092,7 +1023,6 @@
       "firewall",
       "rules",
       "macos",
-      "pfctl",
       "mac"
     ]
   },
@@ -1107,7 +1037,6 @@
       "state",
       "table",
       "macos",
-      "pfctl",
       "mac"
     ]
   },
@@ -1122,7 +1051,6 @@
       "statistics",
       "status",
       "macos",
-      "pfctl",
       "mac"
     ]
   },
@@ -1137,7 +1065,6 @@
       "ssh",
       "security",
       "macos",
-      "systemsetup",
       "mac"
     ]
   },
@@ -1152,7 +1079,6 @@
       "ssh",
       "security",
       "macos",
-      "systemsetup",
       "mac"
     ]
   },
@@ -1167,7 +1093,6 @@
       "zone",
       "clock",
       "macos",
-      "systemsetup",
       "mac"
     ]
   },
@@ -1182,7 +1107,6 @@
       "files",
       "finder",
       "macos",
-      "osascript",
       "mac"
     ]
   },
@@ -1197,7 +1121,6 @@
       "picture",
       "background",
       "macos",
-      "osascript",
       "mac"
     ]
   },
@@ -1212,7 +1135,6 @@
       "sound",
       "audio",
       "macos",
-      "osascript",
       "mac"
     ]
   },
@@ -1227,7 +1149,6 @@
       "sound",
       "volume",
       "macos",
-      "osascript",
       "mac"
     ]
   },
@@ -1242,7 +1163,6 @@
       "alert",
       "message",
       "macos",
-      "osascript",
       "mac"
     ]
   },
@@ -1257,7 +1177,6 @@
       "applications",
       "apps",
       "macos",
-      "osascript",
       "mac"
     ]
   },
@@ -1272,7 +1191,6 @@
       "folder",
       "directory",
       "macos",
-      "osascript",
       "mac"
     ]
   },
@@ -1287,7 +1205,6 @@
       "disks",
       "volumes",
       "macos",
-      "osascript",
       "mac"
     ]
   },
@@ -1302,7 +1219,6 @@
       "startup",
       "autostart",
       "macos",
-      "osascript",
       "mac"
     ]
   },
@@ -1311,7 +1227,6 @@
     "description": "Open a URL in the default browser",
     "command": "open \"{{url}}\"",
     "keywords": [
-      "open",
       "url",
       "browser",
       "website",
@@ -1325,7 +1240,6 @@
     "description": "Open a file with a specific application",
     "command": "open -a \"{{Application}}\" {{path}}",
     "keywords": [
-      "open",
       "file",
       "specific",
       "application",
@@ -1339,7 +1253,6 @@
     "description": "Open an application and wait for it to exit",
     "command": "open -W -a \"{{Application}}\"",
     "keywords": [
-      "open",
       "application",
       "wait",
       "exit",
@@ -1367,7 +1280,6 @@
     "description": "Open a file in the default text editor",
     "command": "open -t {{path}}",
     "keywords": [
-      "open",
       "file",
       "default",
       "text",
@@ -1387,7 +1299,6 @@
       "maximum",
       "dimension",
       "macos",
-      "sips",
       "mac"
     ]
   },
@@ -1401,7 +1312,6 @@
       "angle",
       "degrees",
       "macos",
-      "sips",
       "mac"
     ]
   },
@@ -1416,7 +1326,6 @@
       "image",
       "compress",
       "macos",
-      "sips",
       "mac"
     ]
   },
@@ -1431,7 +1340,6 @@
       "resolution",
       "print",
       "macos",
-      "sips",
       "mac"
     ]
   },
@@ -1445,7 +1353,6 @@
       "horizontal",
       "mirror",
       "macos",
-      "sips",
       "mac"
     ]
   },
@@ -1460,7 +1367,6 @@
       "height",
       "width",
       "macos",
-      "sips",
       "mac"
     ]
   },
@@ -1475,7 +1381,6 @@
       "icns",
       "icon",
       "macos",
-      "iconutil",
       "mac"
     ]
   },
@@ -1490,7 +1395,6 @@
       "iconset",
       "icon",
       "macos",
-      "iconutil",
       "mac"
     ]
   },
@@ -1505,7 +1409,6 @@
       "screen",
       "capture",
       "macos",
-      "screencapture",
       "mac"
     ]
   },
@@ -1520,7 +1423,6 @@
       "window",
       "capture",
       "macos",
-      "screencapture",
       "mac"
     ]
   },
@@ -1535,7 +1437,6 @@
       "region",
       "rectangle",
       "macos",
-      "screencapture",
       "mac"
     ]
   },
@@ -1550,7 +1451,6 @@
       "jpg",
       "format",
       "macos",
-      "screencapture",
       "mac"
     ]
   },
@@ -1565,7 +1465,6 @@
       "m4a",
       "compress",
       "macos",
-      "afconvert",
       "mac"
     ]
   },
@@ -1580,7 +1479,6 @@
       "16-bit",
       "pcm",
       "macos",
-      "afconvert",
       "mac"
     ]
   },
@@ -1595,7 +1493,6 @@
       "volume",
       "sound",
       "macos",
-      "afplay",
       "mac"
     ]
   },
@@ -1609,7 +1506,6 @@
       "word",
       "text",
       "macos",
-      "textutil",
       "mac"
     ]
   },
@@ -1624,7 +1520,6 @@
       "keychain",
       "credentials",
       "macos",
-      "security",
       "mac"
     ]
   },
@@ -1639,7 +1534,6 @@
       "keychain",
       "credentials",
       "macos",
-      "security",
       "mac"
     ]
   },
@@ -1655,7 +1549,6 @@
       "keychain",
       "credentials",
       "macos",
-      "security",
       "mac"
     ]
   },
@@ -1670,7 +1563,6 @@
       "identities",
       "certificates",
       "macos",
-      "security",
       "mac"
     ]
   },
@@ -1682,7 +1574,6 @@
       "show",
       "default",
       "keychain",
-      "security",
       "macos",
       "mac"
     ]
@@ -1695,7 +1586,6 @@
       "lock",
       "default",
       "keychain",
-      "security",
       "macos",
       "mac"
     ]
@@ -1708,7 +1598,6 @@
       "unlock",
       "default",
       "keychain",
-      "security",
       "macos",
       "mac"
     ]
@@ -1722,7 +1611,6 @@
       "keychain",
       "lock",
       "timeout",
-      "security",
       "macos",
       "mac"
     ]
@@ -1736,7 +1624,6 @@
       "signature",
       "details",
       "application",
-      "codesign",
       "macos",
       "mac"
     ]
@@ -1748,7 +1635,6 @@
     "keywords": [
       "show",
       "application",
-      "codesign",
       "macos",
       "mac"
     ]
@@ -1760,7 +1646,6 @@
     "keywords": [
       "ad-hoc",
       "application",
-      "codesign",
       "macos",
       "mac"
     ]
@@ -1772,7 +1657,6 @@
     "keywords": [
       "application",
       "signature",
-      "codesign",
       "macos",
       "mac"
     ]
@@ -1786,7 +1670,6 @@
       "gatekeeper",
       "security",
       "macos",
-      "spctl",
       "mac"
     ]
   },
@@ -1801,7 +1684,6 @@
       "gatekeeper",
       "security",
       "macos",
-      "spctl",
       "mac"
     ]
   },
@@ -1816,7 +1698,6 @@
       "file",
       "security",
       "macos",
-      "xattr",
       "mac"
     ]
   },
@@ -1830,7 +1711,6 @@
       "accounts",
       "users",
       "macos",
-      "dscl",
       "mac"
     ]
   },
@@ -1844,7 +1724,6 @@
       "user",
       "account",
       "macos",
-      "dscl",
       "mac"
     ]
   },
@@ -1856,7 +1735,6 @@
       "local",
       "groups",
       "macos",
-      "dscl",
       "mac"
     ]
   },
@@ -1870,7 +1748,6 @@
       "group",
       "membership",
       "macos",
-      "dseditgroup",
       "mac"
     ]
   },
@@ -1884,7 +1761,6 @@
       "group",
       "membership",
       "macos",
-      "dseditgroup",
       "mac"
     ]
   },
@@ -1900,7 +1776,6 @@
       "status",
       "filevault",
       "macos",
-      "sysadminctl",
       "mac"
     ]
   },
@@ -1915,7 +1790,6 @@
       "domain",
       "services",
       "macos",
-      "launchctl",
       "mac"
     ]
   },
@@ -1930,7 +1804,6 @@
       "services",
       "launchd",
       "macos",
-      "launchctl",
       "mac"
     ]
   },
@@ -1945,7 +1818,6 @@
       "services",
       "agents",
       "macos",
-      "launchctl",
       "mac"
     ]
   },
@@ -1961,7 +1833,6 @@
       "bootstrap",
       "service",
       "macos",
-      "launchctl",
       "mac"
     ]
   },
@@ -1977,7 +1848,6 @@
       "bootout",
       "service",
       "macos",
-      "launchctl",
       "mac"
     ]
   },
@@ -1992,7 +1862,6 @@
       "kickstart",
       "service",
       "macos",
-      "launchctl",
       "mac"
     ]
   },
@@ -2007,7 +1876,6 @@
       "simulators",
       "devices",
       "macos",
-      "xcrun",
       "simctl",
       "mac"
     ]
@@ -2023,7 +1891,6 @@
       "simulator",
       "device",
       "macos",
-      "xcrun",
       "simctl",
       "mac"
     ]
@@ -2040,7 +1907,6 @@
       "ios",
       "simulators",
       "macos",
-      "xcrun",
       "simctl",
       "mac"
     ]
@@ -2056,7 +1922,6 @@
       "ios",
       "simulators",
       "macos",
-      "xcrun",
       "simctl",
       "mac"
     ]
@@ -2072,7 +1937,6 @@
       "simulator",
       "ios",
       "macos",
-      "xcrun",
       "simctl",
       "mac"
     ]
@@ -2088,7 +1952,6 @@
       "simulator",
       "ios",
       "macos",
-      "xcrun",
       "simctl",
       "mac"
     ]
@@ -2104,7 +1967,6 @@
       "simulator",
       "ios",
       "macos",
-      "xcrun",
       "simctl",
       "mac"
     ]
@@ -2120,7 +1982,6 @@
       "booted",
       "simulator",
       "macos",
-      "xcrun",
       "simctl",
       "mac"
     ]
@@ -2136,7 +1997,6 @@
       "simulator",
       "application",
       "macos",
-      "xcrun",
       "simctl",
       "mac"
     ]
@@ -2152,7 +2012,6 @@
       "simulator",
       "application",
       "macos",
-      "xcrun",
       "simctl",
       "mac"
     ]
@@ -2168,7 +2027,6 @@
       "simulator",
       "application",
       "macos",
-      "xcrun",
       "simctl",
       "mac"
     ]
@@ -2183,7 +2041,6 @@
       "xcode",
       "project",
       "macos",
-      "xcodebuild",
       "mac"
     ]
   },
@@ -2197,7 +2054,6 @@
       "settings",
       "xcode",
       "project",
-      "xcodebuild",
       "macos",
       "mac"
     ]
@@ -2213,7 +2069,6 @@
       "dependencies",
       "xcode",
       "macos",
-      "xcodebuild",
       "mac"
     ]
   },
@@ -2227,7 +2082,6 @@
       "destinations",
       "xcode",
       "macos",
-      "xcodebuild",
       "mac"
     ]
   },
@@ -2241,7 +2095,6 @@
       "simulator",
       "xcode",
       "macos",
-      "xcodebuild",
       "mac"
     ]
   },
@@ -2255,7 +2108,6 @@
       "notarization",
       "apple",
       "macos",
-      "xcrun",
       "notarytool",
       "mac"
     ]
@@ -2270,7 +2122,6 @@
       "ticket",
       "application",
       "macos",
-      "xcrun",
       "stapler",
       "mac"
     ]
@@ -2286,7 +2137,6 @@
       "ticket",
       "application",
       "macos",
-      "xcrun",
       "stapler",
       "mac"
     ]
@@ -2302,7 +2152,6 @@
       "binary",
       "dependencies",
       "macos",
-      "otool",
       "mac"
     ]
   },
@@ -2316,7 +2165,6 @@
       "symbols",
       "binary",
       "macos",
-      "nm",
       "mac"
     ]
   },
@@ -2332,7 +2180,6 @@
       "iphone",
       "ipad",
       "macos",
-      "xcrun",
       "devicectl",
       "mac"
     ]
@@ -2347,7 +2194,6 @@
       "files",
       "finder",
       "macos",
-      "defaults",
       "mac"
     ]
   },
@@ -2361,7 +2207,6 @@
       "files",
       "finder",
       "macos",
-      "defaults",
       "mac"
     ]
   },
@@ -2376,7 +2221,6 @@
       "extensions",
       "finder",
       "macos",
-      "defaults",
       "mac"
     ]
   },
@@ -2390,7 +2234,6 @@
       "path",
       "bar",
       "macos",
-      "defaults",
       "mac"
     ]
   },
@@ -2404,7 +2247,6 @@
       "status",
       "bar",
       "macos",
-      "defaults",
       "mac"
     ]
   },
@@ -2419,7 +2261,6 @@
       "default",
       "finder",
       "macos",
-      "defaults",
       "mac"
     ]
   },
@@ -2434,7 +2275,6 @@
       "files",
       "finder",
       "macos",
-      "defaults",
       "mac"
     ]
   },
@@ -2450,7 +2290,6 @@
       "column",
       "view",
       "macos",
-      "defaults",
       "mac"
     ]
   },
@@ -2466,7 +2305,6 @@
       "file",
       "extension",
       "macos",
-      "defaults",
       "mac"
     ]
   },
@@ -2481,7 +2319,6 @@
       "emptying",
       "trash",
       "macos",
-      "defaults",
       "mac"
     ]
   },
@@ -2495,7 +2332,6 @@
       "autohide",
       "hide",
       "macos",
-      "defaults",
       "mac"
     ]
   },
@@ -2510,7 +2346,6 @@
       "size",
       "tilesize",
       "macos",
-      "defaults",
       "mac"
     ]
   },
@@ -2525,7 +2360,6 @@
       "animation",
       "speed",
       "macos",
-      "defaults",
       "mac"
     ]
   },
@@ -2541,7 +2375,6 @@
       "windows",
       "dock",
       "macos",
-      "defaults",
       "mac"
     ]
   },
@@ -2556,7 +2389,6 @@
       "icons",
       "dock",
       "macos",
-      "defaults",
       "mac"
     ]
   },
@@ -2571,7 +2403,6 @@
       "applications",
       "dock",
       "macos",
-      "defaults",
       "mac"
     ]
   },
@@ -2585,7 +2416,6 @@
       "applications",
       "dock",
       "macos",
-      "defaults",
       "mac"
     ]
   },
@@ -2601,7 +2431,6 @@
       "screen",
       "orientation",
       "macos",
-      "defaults",
       "mac"
     ]
   },
@@ -2616,7 +2445,6 @@
       "location",
       "folder",
       "macos",
-      "defaults",
       "mac"
     ]
   },
@@ -2631,7 +2459,6 @@
       "jpg",
       "format",
       "macos",
-      "defaults",
       "mac"
     ]
   },
@@ -2645,7 +2472,6 @@
       "window",
       "screenshots",
       "macos",
-      "defaults",
       "mac"
     ]
   },
@@ -2659,7 +2485,6 @@
       "thumbnail",
       "preview",
       "macos",
-      "defaults",
       "mac"
     ]
   },
@@ -2674,7 +2499,6 @@
       "faster",
       "keyboard",
       "macos",
-      "defaults",
       "mac"
     ]
   },
@@ -2690,7 +2514,6 @@
       "key",
       "keyboard",
       "macos",
-      "defaults",
       "mac"
     ]
   },
@@ -2705,7 +2528,6 @@
       "typing",
       "keyboard",
       "macos",
-      "defaults",
       "mac"
     ]
   },
@@ -2721,7 +2543,6 @@
       "smart",
       "quotes",
       "macos",
-      "defaults",
       "mac"
     ]
   },
@@ -2737,7 +2558,6 @@
       "smart",
       "dashes",
       "macos",
-      "defaults",
       "mac"
     ]
   },
@@ -2752,7 +2572,6 @@
       "default",
       "dialogs",
       "macos",
-      "defaults",
       "mac"
     ]
   },
@@ -2768,7 +2587,6 @@
       "icloud",
       "default",
       "macos",
-      "defaults",
       "mac"
     ]
   },
@@ -2784,7 +2602,6 @@
       "count",
       "processors",
       "macos",
-      "sysctl",
       "mac"
     ]
   },
@@ -2799,7 +2616,6 @@
       "usage",
       "memory",
       "macos",
-      "sysctl",
       "mac"
     ]
   },
@@ -2814,7 +2630,6 @@
       "pressure",
       "ram",
       "macos",
-      "memory_pressure",
       "mac"
     ]
   },
@@ -2828,7 +2643,6 @@
       "number",
       "dice",
       "macos",
-      "jot",
       "mac"
     ]
   },
@@ -2843,7 +2657,6 @@
       "file",
       "sparse",
       "macos",
-      "mkfile",
       "mac"
     ]
   },
@@ -2858,7 +2671,6 @@
       "never",
       "power",
       "macos",
-      "pmset",
       "mac"
     ]
   },
@@ -2874,7 +2686,6 @@
       "womp",
       "power",
       "macos",
-      "pmset",
       "mac"
     ]
   },
@@ -2889,7 +2700,6 @@
       "sleep",
       "battery",
       "macos",
-      "pmset",
       "mac"
     ]
   },
@@ -2904,7 +2714,6 @@
       "settings",
       "backup",
       "macos",
-      "defaults",
       "mac"
     ]
   },
@@ -2919,7 +2728,6 @@
       "settings",
       "restore",
       "macos",
-      "defaults",
       "mac"
     ]
   },
@@ -2934,7 +2742,6 @@
       "property",
       "list",
       "macos",
-      "plistbuddy",
       "mac"
     ]
   },
@@ -2949,7 +2756,6 @@
       "property",
       "list",
       "macos",
-      "plistbuddy",
       "mac"
     ]
   },
@@ -2964,7 +2770,6 @@
       "database",
       "applications",
       "macos",
-      "lsregister",
       "mac"
     ]
   },
@@ -2977,7 +2782,6 @@
       "update",
       "installed",
       "macos",
-      "softwareupdate",
       "mac"
     ]
   },
@@ -2991,7 +2795,6 @@
       "macos",
       "installer",
       "upgrade",
-      "softwareupdate",
       "mac"
     ]
   },
@@ -3006,7 +2809,6 @@
       "package",
       "receipt",
       "macos",
-      "pkgutil",
       "mac"
     ]
   },
@@ -3020,7 +2822,6 @@
       "package",
       "receipt",
       "macos",
-      "pkgutil",
       "mac"
     ]
   },
@@ -3035,7 +2836,6 @@
       "file",
       "automation",
       "macos",
-      "shortcuts",
       "mac"
     ]
   },
@@ -3050,7 +2850,6 @@
       "output",
       "automation",
       "macos",
-      "shortcuts",
       "mac"
     ]
   },
@@ -3066,7 +2865,6 @@
       "file",
       "metadata",
       "macos",
-      "mdls",
       "mac"
     ]
   },
@@ -3081,7 +2879,6 @@
       "importers",
       "metadata",
       "macos",
-      "mdimport",
       "mac"
     ]
   },
@@ -3096,7 +2893,6 @@
       "volume",
       "disk",
       "macos",
-      "diskutil",
       "mac"
     ]
   },
@@ -3111,7 +2907,6 @@
       "machine",
       "backup",
       "macos",
-      "tmutil",
       "mac"
     ]
   },
@@ -3126,7 +2921,6 @@
       "folder",
       "dmg",
       "macos",
-      "hdiutil",
       "mac"
     ]
   },
@@ -3141,7 +2935,6 @@
       "image",
       "dmg",
       "macos",
-      "hdiutil",
       "mac"
     ]
   },
@@ -3155,8 +2948,7 @@
       "address",
       "interface",
       "network",
-      "macos",
-      "networksetup"
+      "macos"
     ]
   },
   {
@@ -3170,7 +2962,6 @@
       "automatic",
       "network",
       "macos",
-      "networksetup",
       "mac"
     ]
   },
@@ -3186,7 +2977,6 @@
       "address",
       "network",
       "macos",
-      "networksetup",
       "mac"
     ]
   },
@@ -3202,7 +2992,6 @@
       "off",
       "airport",
       "macos",
-      "networksetup",
       "mac"
     ]
   },
@@ -3215,7 +3004,6 @@
       "clear",
       "unified",
       "system",
-      "log",
       "macos",
       "mac"
     ]
@@ -3232,7 +3020,6 @@
       "startup",
       "autostart",
       "macos",
-      "osascript",
       "mac"
     ]
   },
@@ -3248,7 +3035,6 @@
       "startup",
       "autostart",
       "macos",
-      "osascript",
       "mac"
     ]
   },
@@ -3263,7 +3049,6 @@
       "appearance",
       "theme",
       "macos",
-      "osascript",
       "mac"
     ]
   },
@@ -3279,7 +3064,6 @@
       "window",
       "titles",
       "macos",
-      "defaults",
       "mac"
     ]
   },
@@ -3294,7 +3078,6 @@
       "desktop",
       "finder",
       "macos",
-      "defaults",
       "mac"
     ]
   },
@@ -3309,7 +3092,6 @@
       "desktop",
       "finder",
       "macos",
-      "defaults",
       "mac"
     ]
   },
@@ -3324,7 +3106,6 @@
       "profile",
       "mobileprovision",
       "macos",
-      "security",
       "mac"
     ]
   },
@@ -3337,7 +3118,6 @@
       "certificate",
       "file",
       "tls",
-      "security",
       "macos",
       "mac"
     ]
@@ -3353,7 +3133,6 @@
       "runtimes",
       "ios",
       "macos",
-      "xcrun",
       "simctl",
       "mac"
     ]
@@ -3369,7 +3148,6 @@
       "booted",
       "simulator",
       "macos",
-      "xcrun",
       "simctl",
       "mac"
     ]
@@ -3385,7 +3163,6 @@
       "booted",
       "simulator",
       "macos",
-      "xcrun",
       "simctl",
       "mac"
     ]
@@ -3450,7 +3227,6 @@
     "description": "Calculate the MD5 checksum of a file on macOS",
     "command": "md5 {{path}}",
     "keywords": [
-      "md5",
       "checksum",
       "hash",
       "signature",
@@ -3479,7 +3255,6 @@
     "command": "/Applications/Postgres.app/Contents/MacOS/Postgres",
     "keywords": [
       "start",
-      "postgres",
       "app",
       "command",
       "line",
@@ -3502,8 +3277,7 @@
       "username",
       "keychain",
       "osxkeychain",
-      "macos",
-      "git"
+      "macos"
     ]
   },
   {
@@ -3516,7 +3290,6 @@
       "versions",
       "homebrew",
       "formula",
-      "brew",
       "package"
     ]
   },
@@ -3533,7 +3306,6 @@
       "timestamp",
       "date",
       "macos",
-      "screencapture",
       "mac"
     ]
   },
@@ -3550,7 +3322,6 @@
       "interface",
       "clipboard",
       "macos",
-      "ipconfig",
       "mac"
     ]
   },
@@ -3564,7 +3335,6 @@
       "version",
       "system",
       "release",
-      "defaults",
       "mac"
     ]
   },
@@ -3579,7 +3349,6 @@
       "layout",
       "dock",
       "macos",
-      "defaults",
       "mac"
     ]
   },
@@ -3595,7 +3364,6 @@
       "tabs",
       "windows",
       "macos",
-      "osascript",
       "mac"
     ]
   },
@@ -3612,7 +3380,6 @@
       "page",
       "document",
       "macos",
-      "osascript",
       "mac"
     ]
   },
@@ -3628,7 +3395,6 @@
       "keyboard",
       "keystroke",
       "macos",
-      "osascript",
       "mac"
     ]
   },
@@ -3645,7 +3411,6 @@
       "application",
       "keyboard",
       "macos",
-      "osascript",
       "mac"
     ]
   },
@@ -3663,7 +3428,6 @@
       "application",
       "keyboard",
       "macos",
-      "osascript",
       "mac"
     ]
   },
@@ -3680,7 +3444,6 @@
       "root",
       "sudo",
       "macos",
-      "osascript",
       "mac"
     ]
   },
@@ -3698,7 +3461,6 @@
       "application location",
       "where installed",
       "macos",
-      "osascript",
       "mac"
     ]
   },
@@ -3713,7 +3475,6 @@
       "alfred",
       "launcher",
       "macos",
-      "osascript",
       "mac"
     ]
   },
@@ -3729,7 +3490,6 @@
       "chrome",
       "tab",
       "macos",
-      "osascript",
       "jxa",
       "mac"
     ]
@@ -3747,7 +3507,6 @@
       "tab",
       "execute",
       "macos",
-      "osascript",
       "jxa",
       "mac"
     ]
@@ -3764,7 +3523,6 @@
       "except",
       "frontmost",
       "macos",
-      "osascript",
       "jxa",
       "mac"
     ]
@@ -3779,7 +3537,6 @@
       "place",
       "macos",
       "bsd",
-      "sed",
       "syntax"
     ]
   },
@@ -3788,7 +3545,6 @@
     "description": "Remove the single-app Dock setting on macOS.",
     "command": "defaults delete com.apple.dock single-app",
     "keywords": [
-      "defaults",
       "remove",
       "macos",
       "single-app",
@@ -3801,7 +3557,6 @@
     "description": "Load a launchd job from a plist on macOS.",
     "command": "launchctl load {{path}}",
     "keywords": [
-      "launchctl",
       "load",
       "macos",
       "launchd",
@@ -3814,7 +3569,6 @@
     "description": "Disable a job under launchd on macOS.",
     "command": "sudo launchctl disable system/com.example.daemon",
     "keywords": [
-      "launchctl",
       "disable",
       "launchd",
       "job",
@@ -3826,7 +3580,6 @@
     "description": "Turn Spotlight indexing off on all volumes.",
     "command": "sudo mdutil -a -i off",
     "keywords": [
-      "mdutil",
       "turn",
       "off",
       "spotlight",
@@ -3839,7 +3592,6 @@
     "description": "Set a SOCKS proxy for a network service on macOS.",
     "command": "sudo networksetup -setsocksfirewallproxy Wi-Fi 127.0.0.1 9999",
     "keywords": [
-      "networksetup",
       "set",
       "socks",
       "proxy",
@@ -3853,7 +3605,6 @@
     "description": "Turn the SOCKS proxy off for a network service on macOS.",
     "command": "sudo networksetup -setsocksfirewallproxystate Wi-Fi off",
     "keywords": [
-      "networksetup",
       "turn",
       "off",
       "socks",
@@ -3868,7 +3619,6 @@
     "description": "Turn Spotlight indexing on for a volume.",
     "command": "sudo mdutil -i on /Volumes/Data",
     "keywords": [
-      "mdutil",
       "turn",
       "spotlight",
       "indexing",
@@ -3880,7 +3630,6 @@
     "description": "Erase the Spotlight index for a volume, then rebuild it.",
     "command": "sudo mdutil -E /Volumes/Data",
     "keywords": [
-      "mdutil",
       "erase",
       "rebuild",
       "spotlight",
@@ -3915,7 +3664,6 @@
       "autohide",
       "animation",
       "speed",
-      "defaults",
       "macos"
     ]
   },
@@ -3932,8 +3680,7 @@
       "grave",
       "tilde",
       "system events",
-      "macos",
-      "osascript"
+      "macos"
     ]
   },
   {
@@ -3948,8 +3695,7 @@
       "safari",
       "jxa",
       "javascript",
-      "macos",
-      "osascript"
+      "macos"
     ]
   },
   {
@@ -3962,8 +3708,7 @@
       "macro",
       "engine",
       "automation",
-      "macos",
-      "osascript"
+      "macos"
     ]
   },
   {
@@ -3976,8 +3721,7 @@
       "abbreviation",
       "text",
       "automation",
-      "macos",
-      "osascript"
+      "macos"
     ]
   },
   {
@@ -3990,8 +3734,7 @@
       "text",
       "clipboard",
       "applescript",
-      "macos",
-      "osascript"
+      "macos"
     ]
   },
   {
@@ -4005,8 +3748,7 @@
       "windows",
       "tabs",
       "number",
-      "macos",
-      "osascript"
+      "macos"
     ]
   },
   {
@@ -4020,7 +3762,6 @@
       "mouse",
       "countdown",
       "preference",
-      "defaults",
       "macos"
     ]
   },
@@ -4036,7 +3777,6 @@
       "current",
       "project",
       "preference",
-      "defaults",
       "macos"
     ]
   },
@@ -4051,7 +3791,6 @@
       "suggestion",
       "default",
       "preference",
-      "defaults",
       "macos"
     ]
   },
@@ -4067,8 +3806,7 @@
       "code",
       "applescript",
       "automation",
-      "macos",
-      "osascript"
+      "macos"
     ]
   },
   {
@@ -4083,7 +3821,6 @@
       "background",
       "without",
       "activate",
-      "open",
       "macos"
     ]
   },
@@ -4125,7 +3862,6 @@
       "reset",
       "react native",
       "node_modules",
-      "yarn",
       "ios",
       "cocoapods",
       "pod",
@@ -4147,7 +3883,6 @@
       "version",
       "homebrew",
       "formula",
-      "brew",
       "legacy"
     ]
   },
@@ -4156,7 +3891,6 @@
     "description": "Capture an AVFoundation camera or screen device, then send it over RTP.",
     "command": "ffmpeg -f avfoundation -framerate {{fps}} -i \"{{device}}\" -f rtp rtp://{{host}}:{{port}} > {{output.sdp}}",
     "keywords": [
-      "ffmpeg",
       "avfoundation",
       "macos",
       "camera",
@@ -4241,7 +3975,6 @@
     "description": "Edit a formula. Open the formula's source in the configured editor.",
     "command": "brew edit {{formula}}",
     "keywords": [
-      "brew",
       "homebrew",
       "formula",
       "macos"
@@ -4253,7 +3986,6 @@
     "command": "brew services list | awk '{if (NR>1){printf \"%s\\n\", $1}}'",
     "keywords": [
       "awk",
-      "brew",
       "homebrew",
       "formula",
       "macos"
@@ -4264,7 +3996,6 @@
     "description": "Run a service once without registering it at login. Start the formula under brew services for this session only.",
     "command": "brew services run {{service}}",
     "keywords": [
-      "brew",
       "homebrew",
       "formula",
       "macos"
@@ -4275,7 +4006,6 @@
     "description": "Link a keg-only formula. Add its files to the Homebrew prefix even when the formula is normally unlinked.",
     "command": "brew link --force {{formula}}",
     "keywords": [
-      "brew",
       "homebrew",
       "formula",
       "macos"
@@ -4286,7 +4016,6 @@
     "description": "Link a formula and replace conflicting files. Delete files that already exist in the Homebrew prefix while linking.",
     "command": "brew link --overwrite {{formula}}",
     "keywords": [
-      "brew",
       "homebrew",
       "formula",
       "macos"
@@ -4297,7 +4026,6 @@
     "description": "Start a Homebrew service as root. Register the formula at login for the system-wide service manager.",
     "command": "sudo brew services start {{service}}",
     "keywords": [
-      "brew",
       "homebrew",
       "formula",
       "macos"
@@ -4308,7 +4036,6 @@
     "description": "List Homebrew services as root. Show the system-wide service state.",
     "command": "sudo brew services list",
     "keywords": [
-      "brew",
       "homebrew",
       "formula",
       "macos"
@@ -4319,7 +4046,6 @@
     "description": "Run a Homebrew service as root without registering it at login. Start the system-wide service for this session only.",
     "command": "sudo brew services run {{service}}",
     "keywords": [
-      "brew",
       "homebrew",
       "formula",
       "macos"
@@ -4330,7 +4056,6 @@
     "description": "Stop a Homebrew service as root. Unregister the system-wide service and stop it.",
     "command": "sudo brew services stop {{service}}",
     "keywords": [
-      "brew",
       "homebrew",
       "formula",
       "macos"
@@ -4341,7 +4066,6 @@
     "description": "Restart a Homebrew service as root. Reload the system-wide service and keep it registered.",
     "command": "sudo brew services restart {{service}}",
     "keywords": [
-      "brew",
       "homebrew",
       "formula",
       "macos"
@@ -4352,7 +4076,6 @@
     "description": "Remove unused root-owned Homebrew services. Clean up service registrations that no longer have a formula.",
     "command": "sudo brew services cleanup",
     "keywords": [
-      "brew",
       "homebrew",
       "formula",
       "macos"
@@ -4363,7 +4086,6 @@
     "description": "Generate an Xcode project from a Swift package.",
     "command": "swift package generate-xcodeproj",
     "keywords": [
-      "swift",
       "package",
       "generate-xcodeproj",
       "generate",
@@ -4383,7 +4105,6 @@
       "app",
       "bring",
       "macos",
-      "osascript",
       "tell"
     ]
   },
@@ -4400,7 +4121,6 @@
       "command",
       "keeps",
       "output",
-      "script",
       "null"
     ]
   },
@@ -4414,7 +4134,6 @@
       "appearance",
       "macos",
       "switch",
-      "osascript",
       "tell",
       "system",
       "events",
@@ -4432,8 +4151,7 @@
       "minutes",
       "macos",
       "sleeping",
-      "number",
-      "caffeinate"
+      "number"
     ]
   },
   {
@@ -4447,7 +4165,6 @@
       "macos",
       "contents",
       "place",
-      "pbpaste",
       "upper",
       "lower"
     ]
@@ -4463,7 +4180,6 @@
       "macos",
       "contents",
       "place",
-      "pbpaste",
       "lower",
       "upper",
       "capitalize"
@@ -4477,7 +4193,6 @@
       "wallpaper",
       "desktop",
       "macos",
-      "osascript",
       "tell",
       "application",
       "system",
@@ -4500,7 +4215,6 @@
       "through",
       "three",
       "fallbacks",
-      "killall",
       "osascript"
     ]
   },
@@ -4513,7 +4227,6 @@
       "uuid",
       "macos",
       "platform",
-      "ioreg",
       "ioplatformexpertdevice",
       "ioplatformuuid",
       "nf-1"
@@ -4527,8 +4240,7 @@
       "bluetooth",
       "enable",
       "macos",
-      "turn",
-      "blueutil"
+      "turn"
     ]
   },
   {
@@ -4540,8 +4252,7 @@
       "off",
       "disable",
       "macos",
-      "turn",
-      "blueutil"
+      "turn"
     ]
   },
   {
@@ -4553,7 +4264,6 @@
       "send",
       "hotkey",
       "macos",
-      "skhd",
       "ctrl"
     ]
   },
@@ -4565,8 +4275,7 @@
       "display",
       "brightness",
       "external",
-      "ddc",
-      "ddcctl"
+      "ddc"
     ]
   },
   {
@@ -4578,8 +4287,7 @@
       "bluetooth",
       "devices",
       "macos",
-      "second",
-      "blueutil"
+      "second"
     ]
   },
   {
@@ -4587,7 +4295,6 @@
     "description": "Show full timestamps on macOS and BSD.",
     "command": "ls -lT {{path}}",
     "keywords": [
-      "ls",
       "path",
       "show",
       "full",
@@ -4601,7 +4308,6 @@
     "description": "Print lines in reverse order on BSD and macOS.",
     "command": "tail -r {{path}}",
     "keywords": [
-      "tail",
       "path",
       "print",
       "lines",
@@ -4616,7 +4322,6 @@
     "description": "Show all processes including thread information on macOS and BSD.",
     "command": "ps -efM",
     "keywords": [
-      "ps",
       "show",
       "all",
       "processes",
@@ -4632,7 +4337,6 @@
     "description": "Sort by CPU and show ten processes on macOS.",
     "command": "top -o cpu -n 10",
     "keywords": [
-      "top",
       "cpu",
       "10",
       "sort",
@@ -4647,7 +4351,6 @@
     "description": "Sort by memory with CPU as the secondary key.",
     "command": "top -o mem -O cpu",
     "keywords": [
-      "top",
       "mem",
       "cpu",
       "sort",
@@ -4661,7 +4364,6 @@
     "description": "Accumulate statistics since top started on macOS.",
     "command": "top -a",
     "keywords": [
-      "top",
       "accumulate",
       "statistics",
       "since",
@@ -4674,7 +4376,6 @@
     "description": "Monitor a single process on macOS.",
     "command": "top -pid {{pid}}",
     "keywords": [
-      "top",
       "monitor",
       "single",
       "process",
@@ -4688,7 +4389,6 @@
     "keywords": [
       "usr",
       "bin",
-      "time",
       "command",
       "report",
       "detailed",
@@ -4706,7 +4406,6 @@
     "description": "List installed formulae.",
     "command": "brew list",
     "keywords": [
-      "brew",
       "list",
       "installed",
       "formulae"
@@ -4717,7 +4416,6 @@
     "description": "Search available formulae.",
     "command": "brew search {{formula}}",
     "keywords": [
-      "brew",
       "search",
       "formula",
       "available",
@@ -4729,7 +4427,6 @@
     "description": "Install a formula.",
     "command": "brew install {{formula}}",
     "keywords": [
-      "brew",
       "install",
       "formula"
     ]
@@ -4739,7 +4436,6 @@
     "description": "Upgrade one formula.",
     "command": "brew upgrade {{formula}}",
     "keywords": [
-      "brew",
       "upgrade",
       "formula",
       "one"
@@ -4750,7 +4446,6 @@
     "description": "Update Homebrew and its taps.",
     "command": "brew update",
     "keywords": [
-      "brew",
       "update",
       "homebrew",
       "taps"
@@ -4761,7 +4456,6 @@
     "description": "Print the Cellar path.",
     "command": "brew --cellar",
     "keywords": [
-      "brew",
       "print",
       "path"
     ]
@@ -4771,7 +4465,6 @@
     "description": "Remove a formula's links from the prefix.",
     "command": "brew unlink {{formula}}",
     "keywords": [
-      "brew",
       "unlink",
       "formula",
       "remove",
@@ -4784,7 +4477,6 @@
     "description": "Link a formula into the prefix.",
     "command": "brew link {{formula}}",
     "keywords": [
-      "brew",
       "link",
       "formula",
       "prefix"
@@ -4795,7 +4487,6 @@
     "description": "List configured taps.",
     "command": "brew tap",
     "keywords": [
-      "brew",
       "tap",
       "list",
       "configured",
@@ -4807,7 +4498,6 @@
     "description": "Add a tap.",
     "command": "brew tap {{repository}}",
     "keywords": [
-      "brew",
       "tap",
       "repository",
       "add"
@@ -4818,7 +4508,6 @@
     "description": "Remove a tap.",
     "command": "brew untap {{repository}}",
     "keywords": [
-      "brew",
       "untap",
       "repository",
       "remove",
@@ -4830,7 +4519,6 @@
     "description": "Install a macOS app with the legacy Cask command.",
     "command": "brew cask install {{cask}}",
     "keywords": [
-      "brew",
       "cask",
       "install",
       "macos",
@@ -4844,7 +4532,6 @@
     "description": "Search casks with the legacy command.",
     "command": "brew cask search {{name}}",
     "keywords": [
-      "brew",
       "cask",
       "search",
       "name",
@@ -4858,7 +4545,6 @@
     "description": "Filter the macOS clipboard through grep",
     "command": "pbpaste | grep {{pattern}}",
     "keywords": [
-      "pbpaste",
       "filter",
       "macos",
       "clipboard",

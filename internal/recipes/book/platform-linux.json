@@ -30,8 +30,7 @@
     "keywords": [
       "memory",
       "ram",
-      "usage",
-      "free"
+      "usage"
     ]
   },
   {
@@ -95,7 +94,6 @@
     "description": "Show IP addresses",
     "command": "ip addr show",
     "keywords": [
-      "ip",
       "address",
       "network",
       "interface",
@@ -109,8 +107,7 @@
     "keywords": [
       "routes",
       "network",
-      "gateway",
-      "ip"
+      "gateway"
     ]
   },
   {
@@ -132,8 +129,7 @@
     "keywords": [
       "search",
       "find",
-      "package",
-      "apt"
+      "package"
     ]
   },
   {
@@ -394,8 +390,7 @@
       "format",
       "filesystem",
       "disk",
-      "partition",
-      "mkfs"
+      "partition"
     ]
   },
   {
@@ -478,7 +473,6 @@
       "arp",
       "table",
       "neighbors",
-      "ip",
       "mac",
       "addresses"
     ]
@@ -491,8 +485,7 @@
       "route",
       "path",
       "host",
-      "gateway",
-      "ip"
+      "gateway"
     ]
   },
   {
@@ -503,8 +496,7 @@
       "disk",
       "model",
       "serial",
-      "size",
-      "lsblk"
+      "size"
     ]
   },
   {
@@ -535,8 +527,7 @@
     "keywords": [
       "lock",
       "screen",
-      "session",
-      "loginctl"
+      "session"
     ]
   },
   {
@@ -548,8 +539,7 @@
       "sessions",
       "logged",
       "in",
-      "users",
-      "loginctl"
+      "users"
     ]
   },
   {
@@ -561,8 +551,7 @@
       "audio",
       "output",
       "devices",
-      "speakers",
-      "pactl"
+      "speakers"
     ]
   },
   {
@@ -597,8 +586,7 @@
       "default",
       "gateway",
       "route",
-      "network",
-      "ip"
+      "network"
     ]
   },
   {
@@ -607,8 +595,7 @@
     "command": "flatpak install {{package}}",
     "keywords": [
       "install",
-      "application",
-      "flatpak"
+      "application"
     ]
   },
   {
@@ -620,8 +607,7 @@
       "syscalls",
       "process",
       "debug",
-      "linux",
-      "strace"
+      "linux"
     ]
   },
   {
@@ -633,8 +619,7 @@
       "syscalls",
       "summary",
       "process",
-      "debug",
-      "strace"
+      "debug"
     ]
   },
   {
@@ -646,8 +631,7 @@
       "syscalls",
       "stack",
       "process",
-      "debug",
-      "strace"
+      "debug"
     ]
   },
   {
@@ -655,7 +639,6 @@
     "description": "Show the environment variables of a process",
     "command": "tr '\\0' '\\n' < /proc/{{pid}}/environ",
     "keywords": [
-      "process",
       "environment",
       "variables",
       "environ",
@@ -669,7 +652,6 @@
     "command": "readlink /proc/{{pid}}/cwd",
     "keywords": [
       "readlink",
-      "process",
       "working",
       "directory",
       "cwd",
@@ -682,7 +664,6 @@
     "command": "readlink /proc/{{pid}}/exe",
     "keywords": [
       "readlink",
-      "process",
       "executable",
       "path",
       "exe",
@@ -694,7 +675,6 @@
     "description": "List the file descriptors of a process",
     "command": "ls -l /proc/{{pid}}/fd",
     "keywords": [
-      "process",
       "file",
       "descriptors",
       "fd",
@@ -707,7 +687,6 @@
     "description": "Show the resource limits of a process",
     "command": "cat /proc/{{pid}}/limits",
     "keywords": [
-      "process",
       "resource",
       "limits",
       "ulimit",
@@ -719,7 +698,6 @@
     "description": "Show the I/O statistics of a process",
     "command": "cat /proc/{{pid}}/io",
     "keywords": [
-      "process",
       "io",
       "input",
       "output",
@@ -732,7 +710,6 @@
     "description": "Show the status of a process",
     "command": "cat /proc/{{pid}}/status",
     "keywords": [
-      "process",
       "status",
       "memory",
       "state",
@@ -748,8 +725,7 @@
       "process",
       "finish",
       "exit",
-      "pid",
-      "tail"
+      "pid"
     ]
   },
   {
@@ -760,7 +736,6 @@
       "process",
       "children",
       "child",
-      "pgrep",
       "pid"
     ]
   },
@@ -794,7 +769,6 @@
     "description": "Find files modified in the last N minutes",
     "command": "find {{path}} -type f -mmin -{{minutes}}",
     "keywords": [
-      "find",
       "files",
       "modified",
       "minutes",
@@ -806,7 +780,6 @@
     "description": "Find files changed in the last N minutes",
     "command": "find {{path}} -type f -cmin -{{minutes}}",
     "keywords": [
-      "find",
       "files",
       "changed",
       "minutes",
@@ -818,7 +791,6 @@
     "description": "Find files accessed in the last N minutes",
     "command": "find {{path}} -type f -amin -{{minutes}}",
     "keywords": [
-      "find",
       "files",
       "accessed",
       "minutes",
@@ -830,7 +802,6 @@
     "description": "Find files owned by no user",
     "command": "find {{path}} -nouser",
     "keywords": [
-      "find",
       "files",
       "owner",
       "user",
@@ -842,7 +813,6 @@
     "description": "Find files owned by no group",
     "command": "find {{path}} -nogroup",
     "keywords": [
-      "find",
       "files",
       "group",
       "owner",
@@ -854,7 +824,6 @@
     "description": "Find symbolic links pointing to a target",
     "command": "find {{path}} -lname '{{pattern}}'",
     "keywords": [
-      "find",
       "symbolic",
       "links",
       "symlink",
@@ -868,7 +837,6 @@
     "keywords": [
       "path",
       "relative",
-      "realpath",
       "directory",
       "absolute"
     ]
@@ -880,7 +848,6 @@
     "keywords": [
       "mount",
       "filesystems",
-      "findmnt",
       "hierarchy"
     ]
   },
@@ -891,7 +858,6 @@
     "keywords": [
       "filesystem",
       "type",
-      "findmnt",
       "path"
     ]
   },
@@ -902,7 +868,6 @@
     "keywords": [
       "mount",
       "options",
-      "findmnt",
       "path"
     ]
   },
@@ -913,7 +878,6 @@
     "keywords": [
       "mount",
       "entries",
-      "findmnt",
       "boot"
     ]
   },
@@ -924,7 +888,6 @@
     "keywords": [
       "mount",
       "filesystems",
-      "findmnt",
       "structured"
     ]
   },
@@ -936,7 +899,6 @@
       "mount",
       "source",
       "device",
-      "findmnt",
       "find"
     ]
   },
@@ -948,8 +910,7 @@
       "mount",
       "unmount",
       "monitor",
-      "events",
-      "findmnt"
+      "events"
     ]
   },
   {
@@ -960,7 +921,6 @@
       "ram",
       "disk",
       "tmpfs",
-      "mount",
       "memory",
       "temporary"
     ]
@@ -970,7 +930,6 @@
     "description": "Show mounted filesystems as a table",
     "command": "mount | column -t",
     "keywords": [
-      "mount",
       "filesystems",
       "table",
       "columns",
@@ -1006,7 +965,6 @@
     "description": "Show the inode number of a file",
     "command": "stat -c '%i %n' {{path}}",
     "keywords": [
-      "stat",
       "inode",
       "number",
       "file"
@@ -1017,7 +975,6 @@
     "description": "Show block devices as key value pairs",
     "command": "lsblk -P",
     "keywords": [
-      "lsblk",
       "block",
       "devices",
       "key",
@@ -1031,7 +988,6 @@
     "description": "Show full device paths for block devices",
     "command": "lsblk -p",
     "keywords": [
-      "lsblk",
       "block",
       "devices",
       "paths",
@@ -1058,7 +1014,6 @@
     "keywords": [
       "io",
       "scheduler",
-      "disk",
       "queue",
       "performance"
     ]
@@ -1071,7 +1026,6 @@
       "set",
       "io",
       "scheduler",
-      "disk",
       "performance"
     ]
   },
@@ -1080,7 +1034,6 @@
     "description": "Show the kernel boot parameters",
     "command": "cat /proc/cmdline",
     "keywords": [
-      "kernel",
       "boot",
       "parameters",
       "cmdline",
@@ -1092,7 +1045,6 @@
     "description": "Show the current CPU frequency of all cores",
     "command": "grep 'cpu MHz' /proc/cpuinfo",
     "keywords": [
-      "cpu",
       "frequency",
       "mhz",
       "cores",
@@ -1110,7 +1062,6 @@
       "file",
       "contains",
       "string",
-      "grep",
       "quiet"
     ]
   },
@@ -1124,8 +1075,7 @@
       "not",
       "containing",
       "missing",
-      "pattern",
-      "grep"
+      "pattern"
     ]
   },
   {
@@ -1137,8 +1087,7 @@
       "match",
       "pcre",
       "regex",
-      "lookbehind",
-      "grep"
+      "lookbehind"
     ]
   },
   {
@@ -1146,7 +1095,6 @@
     "description": "Sort months chronologically",
     "command": "sort -M {{path}}",
     "keywords": [
-      "sort",
       "months",
       "chronological",
       "date",
@@ -1162,8 +1110,7 @@
       "validate",
       "json",
       "string",
-      "syntax",
-      "jq"
+      "syntax"
     ]
   },
   {
@@ -1174,8 +1121,7 @@
       "merge",
       "combine",
       "json",
-      "objects",
-      "jq"
+      "objects"
     ]
   },
   {
@@ -1187,8 +1133,7 @@
       "json",
       "array",
       "tsv",
-      "table",
-      "jq"
+      "table"
     ]
   },
   {
@@ -1200,8 +1145,7 @@
       "local",
       "ip",
       "addresses",
-      "network",
-      "hostname"
+      "network"
     ]
   },
   {
@@ -1209,7 +1153,6 @@
     "description": "Show the SSH configuration for a host",
     "command": "ssh -G {{host}}",
     "keywords": [
-      "ssh",
       "configuration",
       "config",
       "host",
@@ -1235,7 +1178,6 @@
     "command": "last -x | grep shutdown | head -n 5",
     "keywords": [
       "show",
-      "last",
       "shutdown",
       "times",
       "history",
@@ -1251,7 +1193,6 @@
       "detached",
       "sign",
       "signature",
-      "gpg",
       "file"
     ]
   },
@@ -1264,7 +1205,6 @@
       "certificate",
       "ca",
       "bundle",
-      "openssl",
       "tls"
     ]
   },
@@ -1278,8 +1218,7 @@
       "system",
       "release",
       "version",
-      "distro",
-      "os"
+      "distro"
     ]
   },
   {
@@ -1291,8 +1230,7 @@
       "gpu",
       "graphics",
       "model",
-      "driver",
-      "lspci"
+      "driver"
     ]
   },
   {
@@ -1302,7 +1240,6 @@
     "keywords": [
       "show",
       "current",
-      "cpu",
       "governor",
       "frequency",
       "scaling"
@@ -1314,7 +1251,6 @@
     "command": "echo performance | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor",
     "keywords": [
       "set",
-      "cpu",
       "governor",
       "performance",
       "frequency",
@@ -1330,8 +1266,7 @@
       "password",
       "saved",
       "wifi",
-      "network",
-      "nmcli"
+      "network"
     ]
   },
   {
@@ -1343,8 +1278,7 @@
       "domain",
       "registration",
       "expires",
-      "expiry",
-      "whois"
+      "expiry"
     ]
   },
   {
@@ -1355,7 +1289,6 @@
       "failed",
       "request",
       "download",
-      "curl",
       "network"
     ]
   },
@@ -1368,7 +1301,6 @@
       "timeout",
       "request",
       "connect",
-      "curl",
       "network"
     ]
   },
@@ -1380,8 +1312,7 @@
       "send",
       "body",
       "post",
-      "request",
-      "curl"
+      "request"
     ]
   },
   {
@@ -1393,8 +1324,7 @@
       "custom",
       "ca",
       "certificate",
-      "tls",
-      "curl"
+      "tls"
     ]
   },
   {
@@ -1406,8 +1336,7 @@
       "file",
       "server",
       "filename",
-      "content-disposition",
-      "curl"
+      "content-disposition"
     ]
   },
   {
@@ -1419,8 +1348,7 @@
       "existing",
       "files",
       "download",
-      "no-clobber",
-      "wget"
+      "no-clobber"
     ]
   },
   {
@@ -1544,8 +1472,7 @@
       "services",
       "running",
       "logout",
-      "linger",
-      "loginctl"
+      "linger"
     ]
   },
   {
@@ -1558,8 +1485,7 @@
       "codecs",
       "multimedia",
       "fedora",
-      "repository",
-      "dnf"
+      "repository"
     ]
   },
   {
@@ -1574,8 +1500,7 @@
       "codecs",
       "video",
       "acceleration",
-      "fedora",
-      "dnf"
+      "fedora"
     ]
   },
   {
@@ -1589,8 +1514,7 @@
       "gstreamer",
       "video",
       "audio",
-      "fedora",
-      "dnf"
+      "fedora"
     ]
   },
   {
@@ -1601,8 +1525,7 @@
       "install",
       "group",
       "package",
-      "fedora",
-      "dnf"
+      "fedora"
     ]
   },
   {
@@ -1614,7 +1537,6 @@
       "uninstall",
       "delete",
       "package",
-      "dnf",
       "fedora"
     ]
   },
@@ -1628,7 +1550,6 @@
       "orphaned",
       "packages",
       "cleanup",
-      "dnf",
       "fedora"
     ]
   },
@@ -1640,7 +1561,6 @@
       "search",
       "find",
       "package",
-      "dnf",
       "fedora"
     ]
   },
@@ -1653,7 +1573,6 @@
       "history",
       "transactions",
       "packages",
-      "dnf",
       "fedora"
     ]
   },
@@ -1666,7 +1585,6 @@
       "package",
       "url",
       "rpm",
-      "dnf",
       "fedora"
     ]
   },
@@ -1680,7 +1598,6 @@
       "updates",
       "timer",
       "systemd",
-      "dnf",
       "fedora"
     ]
   },
@@ -1691,7 +1608,6 @@
     "keywords": [
       "list",
       "installed",
-      "rpm",
       "packages",
       "fedora",
       "opensuse",
@@ -1705,7 +1621,6 @@
     "keywords": [
       "count",
       "installed",
-      "rpm",
       "packages",
       "fedora",
       "opensuse",
@@ -1733,7 +1648,6 @@
       "refresh",
       "update",
       "repositories",
-      "zypper",
       "opensuse",
       "suse"
     ]
@@ -1747,7 +1661,6 @@
       "upgrade",
       "all",
       "packages",
-      "zypper",
       "opensuse",
       "suse"
     ]
@@ -1763,7 +1676,6 @@
       "upgrade",
       "vendor",
       "change",
-      "zypper",
       "opensuse",
       "suse"
     ]
@@ -1778,7 +1690,6 @@
       "multimedia",
       "ffmpeg",
       "packman",
-      "zypper",
       "opensuse",
       "suse"
     ]
@@ -1790,7 +1701,6 @@
     "keywords": [
       "install",
       "package",
-      "zypper",
       "opensuse",
       "suse"
     ]
@@ -1804,7 +1714,6 @@
       "uninstall",
       "delete",
       "package",
-      "zypper",
       "opensuse",
       "suse"
     ]
@@ -1817,7 +1726,6 @@
       "search",
       "find",
       "package",
-      "zypper",
       "opensuse",
       "suse"
     ]
@@ -1830,7 +1738,6 @@
       "add",
       "repository",
       "repo",
-      "zypper",
       "opensuse",
       "suse"
     ]
@@ -1844,7 +1751,6 @@
       "package",
       "url",
       "rpm",
-      "zypper",
       "opensuse",
       "suse"
     ]
@@ -1859,7 +1765,6 @@
       "repository",
       "signing",
       "key",
-      "gpg",
       "debian",
       "ubuntu"
     ]
@@ -1889,7 +1794,6 @@
       "orphaned",
       "packages",
       "cleanup",
-      "apt",
       "debian",
       "ubuntu"
     ]
@@ -1901,7 +1805,6 @@
     "keywords": [
       "list",
       "packages",
-      "apt",
       "debian",
       "ubuntu"
     ]
@@ -1913,7 +1816,6 @@
     "keywords": [
       "count",
       "packages",
-      "apt",
       "debian",
       "ubuntu"
     ]
@@ -1928,7 +1830,6 @@
       "installed",
       "available",
       "package",
-      "apt",
       "debian",
       "ubuntu"
     ]
@@ -1943,7 +1844,6 @@
       "delete",
       "package",
       "config",
-      "apt",
       "debian",
       "ubuntu"
     ]
@@ -1958,7 +1858,6 @@
       "deb",
       "package",
       "file",
-      "apt",
       "debian",
       "ubuntu"
     ]
@@ -2079,8 +1978,7 @@
       "keyboard",
       "layout",
       "keymap",
-      "console",
-      "localectl"
+      "console"
     ]
   },
   {
@@ -2091,8 +1989,7 @@
       "switch",
       "login",
       "shell",
-      "fish",
-      "chsh"
+      "fish"
     ]
   },
   {
@@ -2130,7 +2027,6 @@
       "add",
       "flathub",
       "repository",
-      "flatpak",
       "apps"
     ]
   },
@@ -2142,8 +2038,7 @@
       "remove",
       "delete",
       "fedora",
-      "repository",
-      "flatpak"
+      "repository"
     ]
   },
   {
@@ -2153,7 +2048,6 @@
     "keywords": [
       "install",
       "application",
-      "flatpak",
       "flathub"
     ]
   },
@@ -2166,8 +2060,7 @@
       "package",
       "immutable",
       "fedora",
-      "silverblue",
-      "rpm-ostree"
+      "silverblue"
     ]
   },
   {
@@ -2179,8 +2072,7 @@
       "upgrade",
       "immutable",
       "fedora",
-      "silverblue",
-      "rpm-ostree"
+      "silverblue"
     ]
   },
   {
@@ -2191,8 +2083,7 @@
       "apply",
       "live",
       "deployment",
-      "reboot",
-      "rpm-ostree"
+      "reboot"
     ]
   },
   {
@@ -2202,7 +2093,6 @@
     "keywords": [
       "create",
       "container",
-      "distrobox",
       "packages"
     ]
   },
@@ -2213,7 +2103,6 @@
     "keywords": [
       "enter",
       "container",
-      "distrobox",
       "shell"
     ]
   },
@@ -2271,7 +2160,6 @@
     "keywords": [
       "install",
       "package",
-      "apt",
       "debian",
       "ubuntu"
     ]
@@ -2284,7 +2172,6 @@
       "update",
       "upgrade",
       "packages",
-      "apt",
       "system"
     ]
   },
@@ -2433,8 +2320,7 @@
       "load",
       "kernel",
       "module",
-      "driver",
-      "modprobe"
+      "driver"
     ]
   },
   {
@@ -2457,8 +2343,7 @@
       "firewall",
       "rules",
       "status",
-      "show",
-      "ufw"
+      "show"
     ]
   },
   {
@@ -2469,8 +2354,7 @@
       "firewall",
       "allow",
       "open",
-      "port",
-      "ufw"
+      "port"
     ]
   },
   {
@@ -2481,8 +2365,7 @@
       "firewall",
       "block",
       "deny",
-      "port",
-      "ufw"
+      "port"
     ]
   },
   {
@@ -2492,8 +2375,7 @@
     "keywords": [
       "enable",
       "start",
-      "firewall",
-      "ufw"
+      "firewall"
     ]
   },
   {
@@ -2514,8 +2396,7 @@
     "keywords": [
       "firewall",
       "rules",
-      "list",
-      "iptables"
+      "list"
     ]
   },
   {
@@ -2526,8 +2407,7 @@
       "flush",
       "clear",
       "dns",
-      "cache",
-      "resolvectl"
+      "cache"
     ]
   },
   {
@@ -2538,8 +2418,7 @@
       "benchmark",
       "disk",
       "read",
-      "speed",
-      "hdparm"
+      "speed"
     ]
   },
   {
@@ -2551,7 +2430,6 @@
       "system",
       "calls",
       "syscalls",
-      "strace",
       "debug"
     ]
   },
@@ -2562,8 +2440,7 @@
     "keywords": [
       "immutable",
       "protect",
-      "file",
-      "chattr"
+      "file"
     ]
   },
   {
@@ -2572,7 +2449,6 @@
     "command": "sudo service {{service}} start",
     "keywords": [
       "start",
-      "service",
       "init",
       "daemon"
     ]
@@ -2584,7 +2460,6 @@
     "keywords": [
       "install",
       "package",
-      "dnf",
       "fedora"
     ]
   },
@@ -2595,8 +2470,7 @@
     "keywords": [
       "update",
       "upgrade",
-      "packages",
-      "dnf"
+      "packages"
     ]
   },
   {
@@ -2606,7 +2480,6 @@
     "keywords": [
       "install",
       "package",
-      "snap",
       "ubuntu"
     ]
   },
@@ -2618,8 +2491,7 @@
       "show",
       "cpu",
       "usage",
-      "core",
-      "mpstat"
+      "core"
     ]
   },
   {
@@ -2630,8 +2502,7 @@
       "show",
       "historical",
       "cpu",
-      "usage",
-      "sar"
+      "usage"
     ]
   },
   {
@@ -2642,8 +2513,7 @@
       "show",
       "system",
       "hardware",
-      "bios",
-      "dmidecode"
+      "bios"
     ]
   },
   {
@@ -2656,8 +2526,7 @@
       "separated",
       "file",
       "table",
-      "columns",
-      "column"
+      "columns"
     ]
   },
   {
@@ -2670,8 +2539,7 @@
       "passwd",
       "users",
       "table",
-      "columns",
-      "column"
+      "columns"
     ]
   },
   {
@@ -2684,8 +2552,7 @@
       "separated",
       "file",
       "json",
-      "columns",
-      "column"
+      "columns"
     ]
   },
   {
@@ -2698,8 +2565,7 @@
       "passwd",
       "users",
       "json",
-      "columns",
-      "column"
+      "columns"
     ]
   },
   {
@@ -2707,7 +2573,6 @@
     "description": "Trace a process and its child processes",
     "command": "strace -f -p {{pid}}",
     "keywords": [
-      "strace",
       "trace",
       "process",
       "children",
@@ -2719,7 +2584,6 @@
     "description": "Trace a command for 30 seconds",
     "command": "timeout 30 strace {{command}}",
     "keywords": [
-      "strace",
       "trace",
       "command",
       "timeout",
@@ -2732,7 +2596,6 @@
     "description": "Trace network system calls with timings",
     "command": "strace -f -e trace=network -T -s 10000 {{command}}",
     "keywords": [
-      "strace",
       "network",
       "system",
       "calls",
@@ -2745,7 +2608,6 @@
     "description": "Record a terminal session with timing",
     "command": "script --timing={{destination}} {{path}}",
     "keywords": [
-      "script",
       "record",
       "terminal",
       "session",
@@ -2758,7 +2620,6 @@
     "description": "Replay a recorded terminal session",
     "command": "scriptreplay --timing={{destination}} {{path}}",
     "keywords": [
-      "scriptreplay",
       "replay",
       "terminal",
       "session",
@@ -2771,7 +2632,6 @@
     "description": "Report progress of a running dd",
     "command": "watch --interval 5 killall -USR1 dd",
     "keywords": [
-      "dd",
       "progress",
       "running",
       "status",
@@ -2784,7 +2644,6 @@
     "description": "Remount a filesystem as read-write",
     "command": "sudo mount -o remount,rw {{destination}}",
     "keywords": [
-      "mount",
       "remount",
       "filesystem",
       "read-write",
@@ -2796,7 +2655,6 @@
     "description": "Show all processes matching a command name",
     "command": "ps -lfC {{name}}",
     "keywords": [
-      "ps",
       "process",
       "match",
       "command",
@@ -2808,7 +2666,6 @@
     "description": "Monitor only processes matching a name",
     "command": "top -p $(pgrep -d , {{pattern}})",
     "keywords": [
-      "top",
       "monitor",
       "process",
       "name",
@@ -2820,7 +2677,6 @@
     "description": "Show system utilization with timestamps",
     "command": "vmstat 2 20 -t -w",
     "keywords": [
-      "vmstat",
       "system",
       "utilization",
       "timestamp",
@@ -2833,7 +2689,6 @@
     "description": "Show a summary of disk operations",
     "command": "vmstat -D",
     "keywords": [
-      "vmstat",
       "disk",
       "operations",
       "summary",
@@ -2845,7 +2700,6 @@
     "description": "Show only disk utilization",
     "command": "iostat 2 10 -t -m -d",
     "keywords": [
-      "iostat",
       "disk",
       "utilization",
       "statistics",
@@ -2857,7 +2711,6 @@
     "description": "Limit a process to 50 percent CPU",
     "command": "cpulimit -p {{pid}} -l 50",
     "keywords": [
-      "cpulimit",
       "limit",
       "cpu",
       "process",
@@ -2869,7 +2722,6 @@
     "description": "Show the working directory of a process with pwdx",
     "command": "pwdx {{pid}}",
     "keywords": [
-      "pwdx",
       "process",
       "working",
       "directory",
@@ -2881,7 +2733,6 @@
     "description": "Run a command on one CPU core",
     "command": "taskset -c 0 {{command}}",
     "keywords": [
-      "taskset",
       "cpu",
       "affinity",
       "core",
@@ -2896,8 +2747,7 @@
       "send",
       "desktop",
       "notification",
-      "alert",
-      "notify-send"
+      "alert"
     ]
   },
   {
@@ -2910,8 +2760,7 @@
       "finished",
       "complete",
       "long-running",
-      "command",
-      "notify-send"
+      "command"
     ]
   },
   {
@@ -2919,7 +2768,6 @@
     "description": "Generate a sequence of dates with a shell loop and GNU date.",
     "command": "for i in $(seq 0 9); do date -d \"{{start}} +${i} days\" \"+%F\"; done",
     "keywords": [
-      "date",
       "generate",
       "sequence",
       "dates",
@@ -2945,8 +2793,7 @@
       "markers",
       "pcre",
       "lookbehind",
-      "lookahead",
-      "grep"
+      "lookahead"
     ]
   },
   {
@@ -2960,7 +2807,6 @@
       "pcre",
       "reset",
       "operator",
-      "grep",
       "match"
     ]
   },
@@ -2973,7 +2819,6 @@
       "devices",
       "directory",
       "search",
-      "grep",
       "device"
     ]
   },
@@ -2987,7 +2832,6 @@
       "lines",
       "case-insensitive",
       "in-place",
-      "sed",
       "ignore-case"
     ]
   },
@@ -3001,8 +2845,7 @@
       "before",
       "specific",
       "line",
-      "numbers",
-      "sed"
+      "numbers"
     ]
   },
   {
@@ -3015,7 +2858,6 @@
       "every",
       "four",
       "characters",
-      "sed",
       "wrap"
     ]
   },
@@ -3030,8 +2872,7 @@
       "line",
       "each",
       "file",
-      "concatenate",
-      "sed"
+      "concatenate"
     ]
   },
   {
@@ -3044,8 +2885,7 @@
       "third",
       "line",
       "beginning",
-      "step",
-      "sed"
+      "step"
     ]
   },
   {
@@ -3060,7 +2900,6 @@
       "third",
       "each",
       "line",
-      "sed",
       "extended-regex"
     ]
   },
@@ -3075,7 +2914,6 @@
       "line",
       "gawk",
       "asort",
-      "awk",
       "tab"
     ]
   },
@@ -3089,8 +2927,7 @@
       "tabs",
       "instead",
       "whitespace",
-      "delimiter",
-      "xargs"
+      "delimiter"
     ]
   },
   {
@@ -3102,8 +2939,7 @@
       "command-line",
       "length",
       "limits",
-      "apply",
-      "xargs"
+      "apply"
     ]
   },
   {
@@ -3117,7 +2953,6 @@
       "names",
       "matching",
       "files",
-      "find",
       "basename"
     ]
   },
@@ -3130,8 +2965,7 @@
       "time",
       "nanosecond",
       "precision",
-      "clock",
-      "date"
+      "clock"
     ]
   },
   {
@@ -3159,7 +2993,6 @@
       "unit",
       "interface",
       "mtu",
-      "ifconfig",
       "network"
     ]
   },
@@ -3173,7 +3006,6 @@
       "connection",
       "profiles",
       "disk",
-      "nmcli",
       "network",
       "profile",
       "network profile"
@@ -3190,7 +3022,6 @@
       "snapshots",
       "one-second",
       "intervals",
-      "free",
       "ram"
     ]
   },
@@ -3205,7 +3036,6 @@
       "memory",
       "custom",
       "columns",
-      "ps",
       "sort"
     ]
   },
@@ -3218,7 +3048,6 @@
       "process",
       "list",
       "tree",
-      "ps",
       "hierarchy"
     ]
   },
@@ -3233,7 +3062,6 @@
       "items",
       "directory",
       "kilobytes",
-      "du",
       "sort"
     ]
   },
@@ -3248,7 +3076,6 @@
       "without",
       "printing",
       "pid",
-      "pgrep",
       "quiet"
     ]
   },
@@ -3263,8 +3090,7 @@
       "hard",
       "block",
       "quotas",
-      "filesystem",
-      "setquota"
+      "filesystem"
     ]
   },
   {
@@ -3277,7 +3103,6 @@
       "without",
       "banner",
       "header",
-      "wall",
       "users"
     ]
   },
@@ -3292,8 +3117,7 @@
       "belonging",
       "user",
       "real",
-      "uid",
-      "pkill"
+      "uid"
     ]
   },
   {
@@ -3307,8 +3131,7 @@
       "processes",
       "than",
       "seconds",
-      "age",
-      "pkill"
+      "age"
     ]
   },
   {
@@ -3320,7 +3143,6 @@
       "hardware",
       "platform",
       "name",
-      "uname",
       "architecture"
     ]
   },
@@ -3333,7 +3155,6 @@
       "current",
       "sysv",
       "runlevel",
-      "who",
       "boot"
     ]
   },
@@ -3347,8 +3168,7 @@
       "journal",
       "specific",
       "date",
-      "onward",
-      "journalctl"
+      "onward"
     ]
   },
   {
@@ -3361,7 +3181,6 @@
       "unit",
       "files",
       "enabled",
-      "systemctl",
       "services"
     ]
   },
@@ -3378,8 +3197,7 @@
       "vendor",
       "size",
       "rotational",
-      "flag",
-      "lsblk"
+      "flag"
     ]
   },
   {
@@ -3393,7 +3211,6 @@
       "controllers",
       "colored",
       "matches",
-      "lspci",
       "ethernet"
     ]
   },
@@ -3409,7 +3226,6 @@
       "returns",
       "line",
       "ends",
-      "diff",
       "crlf"
     ]
   },
@@ -3418,7 +3234,6 @@
     "description": "Split a file into 1000-line chunks with numeric suffixes",
     "command": "split -d -l 1000 {{path}}",
     "keywords": [
-      "split",
       "file",
       "1000-line",
       "chunks",
@@ -3431,7 +3246,6 @@
     "description": "Split a file into 10-byte chunks with ten-character suffixes",
     "command": "split -b 10 -a 10 {{path}}",
     "keywords": [
-      "split",
       "file",
       "10-byte",
       "chunks",
@@ -3451,7 +3265,6 @@
       "server",
       "over",
       "ipmi",
-      "ipmitool",
       "status"
     ]
   },
@@ -3465,7 +3278,6 @@
       "server",
       "over",
       "ipmi",
-      "ipmitool",
       "boot"
     ]
   },
@@ -3480,8 +3292,7 @@
       "identify",
       "light",
       "255",
-      "seconds",
-      "ipmitool"
+      "seconds"
     ]
   },
   {
@@ -3493,8 +3304,7 @@
       "temperature",
       "sensors",
       "ipmi",
-      "device",
-      "ipmitool"
+      "device"
     ]
   },
   {
@@ -3508,8 +3318,7 @@
       "baseboard",
       "management",
       "controller",
-      "bmc",
-      "ipmitool"
+      "bmc"
     ]
   },
   {
@@ -3523,7 +3332,6 @@
       "configuration",
       "channel",
       "1",
-      "ipmitool",
       "network"
     ]
   },
@@ -3539,8 +3347,7 @@
       "address",
       "channel",
       "1",
-      "interface",
-      "ipmitool"
+      "interface"
     ]
   },
   {
@@ -3553,7 +3360,6 @@
       "scsi",
       "sata",
       "disks",
-      "lsscsi",
       "drives"
     ]
   },
@@ -3566,7 +3372,6 @@
       "latest",
       "entries",
       "saved",
-      "sar",
       "data",
       "file",
       "sysstat"
@@ -3578,7 +3383,6 @@
     "command": "mail -a {{attachment}} -s \"{{subject}}\" {{address}}",
     "keywords": [
       "send",
-      "mail",
       "attachment",
       "subject",
       "address",
@@ -3596,7 +3400,6 @@
       "workbook",
       "csv",
       "text",
-      "xls2csv",
       "spreadsheet"
     ]
   },
@@ -3611,8 +3414,7 @@
       "shell",
       "without",
       "recording",
-      "session",
-      "script"
+      "session"
     ]
   },
   {
@@ -3626,8 +3428,7 @@
       "times",
       "zero",
       "final",
-      "remove",
-      "shred"
+      "remove"
     ]
   },
   {
@@ -3639,7 +3440,6 @@
       "device",
       "random",
       "pass",
-      "shred",
       "urandom"
     ]
   },
@@ -3652,8 +3452,7 @@
       "test",
       "device",
       "random",
-      "patterns",
-      "badblocks"
+      "patterns"
     ]
   },
   {
@@ -3665,8 +3464,7 @@
       "event",
       "counters",
       "memory",
-      "statistics",
-      "vmstat"
+      "statistics"
     ]
   },
   {
@@ -3679,8 +3477,7 @@
       "slab",
       "cache",
       "usage",
-      "memory",
-      "vmstat"
+      "memory"
     ]
   },
   {
@@ -3695,8 +3492,7 @@
       "files",
       "expected",
       "reboot",
-      "panic",
-      "last"
+      "panic"
     ]
   },
   {
@@ -3706,7 +3502,6 @@
     "keywords": [
       "reboot",
       "re-executing",
-      "init",
       "runlevel",
       "exec",
       "restart"
@@ -3722,7 +3517,6 @@
       "permission",
       "chmod",
       "acl",
-      "setfacl",
       "recovery"
     ]
   },
@@ -3738,8 +3532,7 @@
       "processes",
       "timing",
       "long",
-      "string",
-      "strace"
+      "string"
     ]
   },
   {
@@ -3752,7 +3545,6 @@
       "syscall",
       "opening",
       "listener",
-      "strace",
       "nc"
     ]
   },
@@ -3765,7 +3557,6 @@
       "device",
       "dod",
       "pattern",
-      "scrub",
       "wipe"
     ]
   },
@@ -3775,7 +3566,6 @@
     "command": "scrub -p dod -r {{path}}",
     "keywords": [
       "recursively",
-      "scrub",
       "files",
       "dod",
       "pattern",
@@ -3790,7 +3580,6 @@
       "securely",
       "remove",
       "file",
-      "srm",
       "delete"
     ]
   },
@@ -3804,7 +3593,6 @@
       "free",
       "space",
       "filesystem",
-      "sfill",
       "wipe"
     ]
   },
@@ -3816,8 +3604,7 @@
       "wipe",
       "free",
       "ram",
-      "memory",
-      "sdmem"
+      "memory"
     ]
   },
   {
@@ -3829,7 +3616,6 @@
       "swap",
       "wipe",
       "device",
-      "sswap",
       "swapoff"
     ]
   },
@@ -3838,7 +3624,6 @@
     "description": "Dump a filesystem to a file",
     "command": "dump -y -u -f {{destination}} /",
     "keywords": [
-      "dump",
       "filesystem",
       "file",
       "backup"
@@ -3849,7 +3634,6 @@
     "description": "Restore a dump archive",
     "command": "restore -rf {{path}}",
     "keywords": [
-      "restore",
       "dump",
       "archive",
       "backup"
@@ -3889,7 +3673,6 @@
     "keywords": [
       "stop",
       "command",
-      "timeout",
       "duration",
       "interrupt",
       "status",
@@ -3908,8 +3691,7 @@
       "line",
       "endings",
       "control",
-      "characters",
-      "cat"
+      "characters"
     ]
   },
   {
@@ -3917,7 +3699,6 @@
     "description": "Split a file into size-limited parts without breaking lines",
     "command": "split -d -C 50MB {{file}} {{prefix}}",
     "keywords": [
-      "split",
       "file",
       "size",
       "parts",
@@ -3935,7 +3716,6 @@
       "iso",
       "minute",
       "timestamp",
-      "date",
       "time",
       "format"
     ]
@@ -3988,7 +3768,6 @@
       "command",
       "exclusive",
       "lock",
-      "flock",
       "timeout",
       "busy"
     ]
@@ -4003,7 +3782,6 @@
       "file",
       "descriptors",
       "counts",
-      "lsfd",
       "sockets",
       "fd types"
     ]
@@ -4074,7 +3852,6 @@
       "zstd",
       "compressed",
       "archive",
-      "tar",
       "filter",
       "tzst"
     ]
@@ -4099,8 +3876,7 @@
       "show",
       "logs",
       "time",
-      "journal",
-      "journalctl"
+      "journal"
     ]
   },
   {
@@ -4114,7 +3890,6 @@
       "logs",
       "timestamps",
       "facility",
-      "dmesg",
       "names"
     ]
   },
@@ -4127,7 +3902,6 @@
       "repository",
       "repo",
       "file",
-      "dnf",
       "enable",
       "fedora"
     ]
@@ -4140,7 +3914,6 @@
       "replace",
       "swap",
       "package",
-      "dnf",
       "remove",
       "install",
       "dnf swap",
@@ -4170,7 +3943,6 @@
       "lines",
       "hostname",
       "unprintable",
-      "journalctl",
       "last lines",
       "hide hostname",
       "hostname hidden",
@@ -4209,7 +3981,6 @@
     "description": "Import an RPM signing key",
     "command": "rpm --import {{url}}",
     "keywords": [
-      "rpm",
       "signing",
       "key",
       "trust",
@@ -4226,7 +3997,6 @@
       "every",
       "installed",
       "package",
-      "rpm",
       "license"
     ]
   },
@@ -4264,7 +4034,6 @@
       "without",
       "swap",
       "memory",
-      "systemd-run",
       "swap disabled",
       "no swap",
       "memory swap"
@@ -4280,7 +4049,6 @@
       "memory",
       "limit",
       "stream",
-      "systemd-run",
       "4G",
       "stream output"
     ]
@@ -4295,8 +4063,7 @@
       "details",
       "version",
       "repository",
-      "size",
-      "dnf"
+      "size"
     ]
   },
   {
@@ -4308,7 +4075,6 @@
       "fedora",
       "copr",
       "repository",
-      "dnf",
       "metadata"
     ]
   },
@@ -4334,7 +4100,6 @@
       "files",
       "installed",
       "package",
-      "rpmquery",
       "paths"
     ]
   },
@@ -4344,7 +4109,6 @@
     "command": "sudo dnf history info {{id}}",
     "keywords": [
       "show",
-      "dnf",
       "transaction",
       "history",
       "id",
@@ -4359,7 +4123,6 @@
       "rebalance",
       "partly",
       "used",
-      "btrfs",
       "data",
       "chunks",
       "balance",
@@ -4372,7 +4135,6 @@
     "command": "btrfs filesystem du -s {{path}}",
     "keywords": [
       "show",
-      "btrfs",
       "exclusive",
       "shared",
       "size",
@@ -4390,8 +4152,7 @@
       "compression",
       "ratios",
       "referenced",
-      "compressed",
-      "compsize"
+      "compressed"
     ]
   },
   {
@@ -4405,8 +4166,7 @@
       "mount",
       "filesystem",
       "details",
-      "uuid",
-      "lsblk"
+      "uuid"
     ]
   },
   {
@@ -4419,8 +4179,7 @@
       "blocks",
       "filesystem",
       "discard",
-      "ssd",
-      "fstrim"
+      "ssd"
     ]
   },
   {
@@ -4447,8 +4206,7 @@
       "used",
       "sectors",
       "image",
-      "partition",
-      "parted"
+      "partition"
     ]
   },
   {
@@ -4460,8 +4218,7 @@
       "device",
       "desktop",
       "user",
-      "udisks",
-      "udisksctl"
+      "udisks"
     ]
   },
   {
@@ -4473,8 +4230,7 @@
       "filesystem",
       "signatures",
       "device",
-      "repartition",
-      "wipefs"
+      "repartition"
     ]
   },
   {
@@ -4484,7 +4240,6 @@
     "keywords": [
       "create",
       "read-only",
-      "btrfs",
       "snapshot",
       "subvolume",
       "backup"
@@ -4496,7 +4251,6 @@
     "command": "btrfs scrub status {{mountpoint}}",
     "keywords": [
       "show",
-      "btrfs",
       "scrub",
       "progress",
       "status",
@@ -4511,7 +4265,6 @@
     "keywords": [
       "send",
       "only",
-      "btrfs",
       "metadata",
       "changes",
       "incremental",
@@ -4524,7 +4277,6 @@
     "command": "btrfs filesystem usage {{mountpoint}}",
     "keywords": [
       "show",
-      "btrfs",
       "space",
       "allocation",
       "data",
@@ -4538,7 +4290,6 @@
     "command": "btrfs scrub start {{device}}",
     "keywords": [
       "start",
-      "btrfs",
       "scrub",
       "verify",
       "checksums",
@@ -4552,7 +4303,6 @@
     "command": "btrfs subvolume delete --commit-each {{path}}",
     "keywords": [
       "delete",
-      "btrfs",
       "snapshots",
       "commit",
       "subvolume",
@@ -4565,7 +4315,6 @@
     "command": "btrfs filesystem defragment -r {{path}}",
     "keywords": [
       "defragment",
-      "btrfs",
       "tree",
       "recursively",
       "extents",
@@ -4578,7 +4327,6 @@
     "command": "btrfs balance status {{mountpoint}}",
     "keywords": [
       "show",
-      "btrfs",
       "balance",
       "progress",
       "status",
@@ -4591,7 +4339,6 @@
     "command": "btrfs device stats {{mountpoint}}",
     "keywords": [
       "show",
-      "btrfs",
       "device",
       "error",
       "counts",
@@ -4606,7 +4353,6 @@
     "command": "btrfs inspect-internal dump-super {{device}}",
     "keywords": [
       "dump",
-      "btrfs",
       "superblock",
       "inspect",
       "recovery",
@@ -4635,8 +4381,7 @@
       "print",
       "partition",
       "table",
-      "partitions",
-      "parted"
+      "partitions"
     ]
   },
   {
@@ -4666,7 +4411,6 @@
       "network",
       "ssid",
       "credentials",
-      "nmcli",
       "prompt",
       "ask",
       "interactive"
@@ -4710,8 +4454,7 @@
       "networks",
       "refresh",
       "access",
-      "points",
-      "nmcli"
+      "points"
     ]
   },
   {
@@ -4723,8 +4466,7 @@
       "dns",
       "servers",
       "connection",
-      "networkmanager",
-      "nmcli"
+      "networkmanager"
     ]
   },
   {
@@ -4737,8 +4479,7 @@
       "dns",
       "connection",
       "manual",
-      "networkmanager",
-      "nmcli"
+      "networkmanager"
     ]
   },
   {
@@ -4750,8 +4491,7 @@
       "networkmanager",
       "connection",
       "up",
-      "bring",
-      "nmcli"
+      "bring"
     ]
   },
   {
@@ -4765,8 +4505,7 @@
       "stack",
       "counters",
       "statistics",
-      "zero",
-      "nstat"
+      "zero"
     ]
   },
   {
@@ -4779,8 +4518,7 @@
       "server",
       "configuration",
       "syntax",
-      "test",
-      "sshd"
+      "test"
     ]
   },
   {
@@ -4792,8 +4530,7 @@
       "tcp",
       "sockets",
       "connections",
-      "network",
-      "ss"
+      "network"
     ]
   },
   {
@@ -4806,8 +4543,7 @@
       "console",
       "font",
       "virtual",
-      "terminal",
-      "setfont"
+      "terminal"
     ]
   },
   {
@@ -4819,8 +4555,7 @@
       "scancode",
       "keycode",
       "keyboard",
-      "laptop",
-      "setkeycodes"
+      "laptop"
     ]
   },
   {
@@ -4830,7 +4565,6 @@
     "keywords": [
       "delete",
       "dangling",
-      "symlinks",
       "recursively",
       "broken",
       "links",
@@ -4861,8 +4595,7 @@
       "nfs",
       "filesystems",
       "exports",
-      "options",
-      "exportfs"
+      "options"
     ]
   },
   {
@@ -4870,7 +4603,6 @@
     "description": "Show the APT sources that are configured.",
     "command": "grep -rhE '^deb(-src)? |^URIs:' /etc/apt/sources.list /etc/apt/sources.list.d/",
     "keywords": [
-      "grep",
       "configured",
       "apt",
       "sources"
@@ -4881,7 +4613,6 @@
     "description": "Mount a device as read-only.",
     "command": "mount -o ro {{device}} {{mountpoint}}",
     "keywords": [
-      "mount",
       "device",
       "only"
     ]
@@ -4891,7 +4622,6 @@
     "description": "Rename files using a Perl substitution.",
     "command": "rename 's/old/new/' *.txt",
     "keywords": [
-      "rename",
       "files",
       "perl",
       "substitution"
@@ -4904,8 +4634,7 @@
     "keywords": [
       "replace",
       "file",
-      "extension",
-      "rename"
+      "extension"
     ]
   },
   {
@@ -4913,7 +4642,6 @@
     "description": "Rename files through a regex substitution.",
     "command": "rename 's/hello/world/' *.txt",
     "keywords": [
-      "rename",
       "files",
       "regex",
       "substitution"
@@ -4924,7 +4652,6 @@
     "description": "Show a custom process table that includes parent PIDs.",
     "command": "ps -eo pid,ppid,cmd",
     "keywords": [
-      "ps",
       "custom",
       "process",
       "table",
@@ -4937,7 +4664,6 @@
     "description": "Restart a unit in systemd.",
     "command": "systemctl restart {{unit}}",
     "keywords": [
-      "systemctl",
       "restart",
       "systemd",
       "unit"
@@ -4950,8 +4676,7 @@
     "keywords": [
       "enable",
       "unit",
-      "boot",
-      "systemctl"
+      "boot"
     ]
   },
   {
@@ -4959,7 +4684,6 @@
     "description": "Check the state of a user systemd service without a pager.",
     "command": "systemctl --user status {{service}} --no-pager",
     "keywords": [
-      "systemctl",
       "check",
       "state",
       "systemd",
@@ -4972,7 +4696,6 @@
     "description": "Using --now, enable a systemd user service immediately.",
     "command": "systemctl --user enable --now {{service}}",
     "keywords": [
-      "systemctl",
       "enable",
       "systemd",
       "service",
@@ -4984,8 +4707,7 @@
     "description": "List the user services with systemctl.",
     "command": "systemctl --user list-units --type=service",
     "keywords": [
-      "services",
-      "systemctl"
+      "services"
     ]
   },
   {
@@ -4994,7 +4716,6 @@
     "command": "journalctl -u {{service}} -n 20 --no-pager",
     "keywords": [
       "recent",
-      "journalctl",
       "logs",
       "systemd",
       "unit",
@@ -5006,7 +4727,6 @@
     "description": "Read the recent logs of a systemd user unit.",
     "command": "journalctl --user -u {{service}} -n 20",
     "keywords": [
-      "journalctl",
       "recent",
       "logs",
       "systemd",
@@ -5018,7 +4738,6 @@
     "description": "Verify a calendar schedule for systemd.",
     "command": "systemd-analyze calendar 'Mon..Fri 09:00:00'",
     "keywords": [
-      "systemd-analyze",
       "verify",
       "systemd",
       "calendar",
@@ -5032,7 +4751,6 @@
     "keywords": [
       "sudo",
       "undo",
-      "dnf",
       "package",
       "transaction"
     ]
@@ -5043,7 +4761,6 @@
     "command": "dnf repolist",
     "keywords": [
       "enabled",
-      "dnf",
       "repositories"
     ]
   },
@@ -5053,7 +4770,6 @@
     "command": "dnf config-manager --set-disabled {{repo}}",
     "keywords": [
       "disable",
-      "dnf",
       "repository"
     ]
   },
@@ -5064,7 +4780,6 @@
     "keywords": [
       "sudo",
       "dependencies",
-      "dnf",
       "package"
     ]
   },
@@ -5074,7 +4789,6 @@
     "command": "dnf config-manager --set-enabled {{repo}}",
     "keywords": [
       "enable",
-      "dnf",
       "repository"
     ]
   },
@@ -5083,7 +4797,6 @@
     "description": "On older RHEL systems, install a package.",
     "command": "yum install {{package}}",
     "keywords": [
-      "yum",
       "install",
       "package",
       "older",
@@ -5096,7 +4809,6 @@
     "description": "On older RHEL systems, remove a package.",
     "command": "yum remove {{package}}",
     "keywords": [
-      "yum",
       "package",
       "older",
       "rhel",
@@ -5108,7 +4820,6 @@
     "description": "On older RHEL systems, update packages.",
     "command": "yum update",
     "keywords": [
-      "yum",
       "update",
       "packages",
       "older",
@@ -5122,7 +4833,6 @@
     "command": "yum install --downloadonly --downloaddir={{directory}} {{package}}",
     "keywords": [
       "download",
-      "yum",
       "package",
       "installing"
     ]
@@ -5135,8 +4845,7 @@
       "apply",
       "only",
       "critical",
-      "updates",
-      "yum"
+      "updates"
     ]
   },
   {
@@ -5146,7 +4855,6 @@
     "keywords": [
       "install",
       "all",
-      "yum",
       "updates"
     ]
   },
@@ -5155,7 +4863,6 @@
     "description": "Remove an APT package while keeping its configuration.",
     "command": "apt remove {{package}}",
     "keywords": [
-      "apt",
       "package",
       "but",
       "keep",
@@ -5167,7 +4874,6 @@
     "description": "Show the metadata of an APT package.",
     "command": "apt show {{package}}",
     "keywords": [
-      "apt",
       "package",
       "metadata"
     ]
@@ -5178,7 +4884,6 @@
     "command": "apt full-upgrade",
     "keywords": [
       "upgrade",
-      "apt",
       "packages",
       "allow",
       "dependency",
@@ -5194,7 +4899,6 @@
       "install",
       "package",
       "preferred",
-      "apt",
       "release"
     ]
   },
@@ -5203,7 +4907,6 @@
     "description": "List the APT packages that are upgradeable.",
     "command": "apt list --upgradeable",
     "keywords": [
-      "apt",
       "packages"
     ]
   },
@@ -5215,7 +4918,6 @@
       "sudo",
       "clean",
       "old",
-      "apt",
       "package",
       "files"
     ]
@@ -5225,7 +4927,6 @@
     "description": "Show the reverse dependencies of an APT package.",
     "command": "apt-cache rdepends {{package}}",
     "keywords": [
-      "apt-cache",
       "reverse",
       "dependencies",
       "apt",
@@ -5237,7 +4938,6 @@
     "description": "List the versions of an APT package that are available.",
     "command": "apt-cache madison {{package}}",
     "keywords": [
-      "apt-cache",
       "available",
       "versions",
       "apt",
@@ -5249,7 +4949,6 @@
     "description": "With apt-cache, show what an APT package depends on.",
     "command": "apt-cache depends {{package}}",
     "keywords": [
-      "apt-cache",
       "what",
       "apt",
       "package",
@@ -5278,8 +4977,7 @@
       "install",
       "local",
       "deb",
-      "file",
-      "dpkg"
+      "file"
     ]
   },
   {
@@ -5287,7 +4985,6 @@
     "description": "List the files that a Debian package installed.",
     "command": "dpkg -L {{package}}",
     "keywords": [
-      "dpkg",
       "files",
       "installed",
       "debian",
@@ -5299,7 +4996,6 @@
     "description": "Find the Debian package owning a file.",
     "command": "dpkg -S {{path}}",
     "keywords": [
-      "dpkg",
       "find",
       "debian",
       "package",
@@ -5315,7 +5011,6 @@
       "sudo",
       "finish",
       "interrupted",
-      "dpkg",
       "configuration"
     ]
   },
@@ -5324,7 +5019,6 @@
     "description": "With dpkg-query, show the version of a package that is installed.",
     "command": "dpkg-query -W {{package}}",
     "keywords": [
-      "dpkg-query",
       "installed",
       "version",
       "package",
@@ -5337,7 +5031,6 @@
     "description": "Print only the version field for a package that is installed.",
     "command": "dpkg-query --showformat='${Version}\\n' --show {{package}}",
     "keywords": [
-      "dpkg-query",
       "only",
       "version",
       "field",
@@ -5350,7 +5043,6 @@
     "description": "Install a package on Arch.",
     "command": "pacman -S {{package}}",
     "keywords": [
-      "pacman",
       "install",
       "arch",
       "package"
@@ -5361,7 +5053,6 @@
     "description": "Remove an Arch package along with its unneeded dependencies.",
     "command": "pacman -Rns {{package}}",
     "keywords": [
-      "pacman",
       "arch",
       "package",
       "unneeded",
@@ -5373,7 +5064,6 @@
     "description": "Search the installed packages on Arch.",
     "command": "pacman -Qs {{pattern}}",
     "keywords": [
-      "pacman",
       "search",
       "installed",
       "arch",
@@ -5385,7 +5075,6 @@
     "description": "List the files that an Arch package owns.",
     "command": "pacman -Ql {{package}}",
     "keywords": [
-      "pacman",
       "files",
       "owned",
       "arch",
@@ -5398,7 +5087,6 @@
     "command": "dnf5 --disable-repo={{repo}} install {{package}}",
     "keywords": [
       "install",
-      "dnf5",
       "package",
       "repository",
       "disabled"
@@ -5410,7 +5098,6 @@
     "command": "dnf5 install --downloadonly {{package}}",
     "keywords": [
       "download",
-      "dnf5",
       "package",
       "installing"
     ]
@@ -5433,7 +5120,6 @@
     "description": "Simulate apt-get autoremove so you can preview removals.",
     "command": "apt-get -s autoremove",
     "keywords": [
-      "apt-get",
       "simulate",
       "apt",
       "get",
@@ -5459,7 +5145,6 @@
     "description": "Start MySQL in recovery mode so the root password can be reset.",
     "command": "sudo mysqld_safe --user=mysql --skip-grant-tables --skip-networking &",
     "keywords": [
-      "mysqld_safe",
       "start",
       "mysql",
       "recovery",
@@ -5474,7 +5159,6 @@
     "description": "Switch a NixOS host over to a flake configuration.",
     "command": "sudo nixos-rebuild switch --flake .#myhost",
     "keywords": [
-      "nixos-rebuild",
       "switch",
       "nixos",
       "host",
@@ -5486,7 +5170,6 @@
     "description": "Show the value of a NixOS option.",
     "command": "nixos-option services.nginx.enable",
     "keywords": [
-      "nixos-option",
       "show",
       "nixos",
       "option",
@@ -5498,7 +5181,6 @@
     "description": "Attach strace to a matching process. Trace system calls of the first process whose command line matches",
     "command": "strace -p $(pgrep -fn {{pattern}})",
     "keywords": [
-      "strace",
       "attach",
       "matching",
       "process",
@@ -5517,7 +5199,6 @@
     "description": "Show the process tree with arguments and PIDs. Print a compact tree of processes, their arguments, and thread names",
     "command": "pstree -alpTs",
     "keywords": [
-      "pstree",
       "show",
       "process",
       "tree",
@@ -5536,7 +5217,6 @@
     "description": "Watch a directory for changes. Print file events recursively until interrupted",
     "command": "inotifywait -e modify,create,delete,moved_to,moved_from -r {{path}}",
     "keywords": [
-      "inotifywait",
       "watch",
       "directory",
       "changes",
@@ -5553,7 +5233,6 @@
     "description": "Trace library calls of a process. Follow children and count library calls",
     "command": "ltrace -fcp {{pid}}",
     "keywords": [
-      "ltrace",
       "trace",
       "library",
       "calls",
@@ -5568,7 +5247,6 @@
     "description": "Show progress for a running coreutils command. Attach progress reporting to cp, mv, dd, or tar by PID",
     "command": "progress -p {{pid}}",
     "keywords": [
-      "progress",
       "show",
       "running",
       "coreutils",
@@ -5587,7 +5265,6 @@
     "description": "Expose a disk image as a block device. Attach an image over NBD; detach with qemu-nbd -d /dev/nbd0",
     "command": "qemu-nbd -c /dev/nbd0 -- {{image}}",
     "keywords": [
-      "qemu-nbd",
       "expose",
       "disk",
       "image",
@@ -5606,7 +5283,6 @@
     "description": "Show bandwidth by connection. Print numeric hosts, bar graphs, ports, and a 40-second sort window",
     "command": "iftop -n -b -P -t -o 40s -L 4",
     "keywords": [
-      "iftop",
       "show",
       "bandwidth",
       "connection",
@@ -5626,7 +5302,6 @@
     "description": "Reload KWin configuration. Ask the window manager to reread its settings",
     "command": "qdbus org.kde.KWin /KWin reconfigure",
     "keywords": [
-      "qdbus",
       "reload",
       "kwin",
       "configuration",
@@ -5645,7 +5320,6 @@
     "description": "Change the default audio output. Switch PulseAudio or PipeWire to a named sink",
     "command": "pactl set-default-sink {{sink}}",
     "keywords": [
-      "pactl",
       "change",
       "default",
       "audio",
@@ -5663,7 +5337,6 @@
     "description": "Quit the Plasma shell. Stop plasmashell; restart it with systemd-run or kstart",
     "command": "kquitapp6 plasmashell",
     "keywords": [
-      "kquitapp6",
       "quit",
       "plasma",
       "shell",
@@ -5679,7 +5352,6 @@
     "description": "Set a display's brightness. Change the backlight for one output",
     "command": "kscreenctl {{output}} set-brightness '{{percent}}%'",
     "keywords": [
-      "kscreenctl",
       "set",
       "display",
       "brightness",
@@ -5695,7 +5367,6 @@
     "description": "Make a display the primary output. Move the primary desktop to the named connector",
     "command": "kscreenctl {{output}} set-primary",
     "keywords": [
-      "kscreenctl",
       "make",
       "display",
       "primary",
@@ -5712,7 +5383,6 @@
     "description": "Mirror one display onto another. Make an output replicate another; use none to stop mirroring",
     "command": "kscreenctl {{output}} set-replica-of {{other}}",
     "keywords": [
-      "kscreenctl",
       "mirror",
       "one",
       "display",
@@ -5733,7 +5403,6 @@
     "description": "Rotate a display output. Set the output rotation to normal, left, right, or inverted",
     "command": "kscreenctl {{output}} set-rotation {{rotation}}",
     "keywords": [
-      "kscreenctl",
       "rotate",
       "display",
       "output",
@@ -5751,7 +5420,6 @@
     "description": "Set a display's scale factor. Scale the output without changing its mode",
     "command": "kscreenctl {{output}} set-scale {{scale}}",
     "keywords": [
-      "kscreenctl",
       "set",
       "display",
       "scale",
@@ -5769,7 +5437,6 @@
     "description": "Set the default sink volume. Change volume as a percentage of the maximum",
     "command": "pactl set-sink-volume @DEFAULT_SINK@ '{{percent}}%'",
     "keywords": [
-      "pactl",
       "set",
       "default",
       "sink",
@@ -5785,7 +5452,6 @@
     "description": "Unload a PulseAudio module. Remove a dynamically loaded module by index",
     "command": "pactl unload-module {{module}}",
     "keywords": [
-      "pactl",
       "unload",
       "pulseaudio",
       "module",
@@ -5801,7 +5467,6 @@
     "description": "Unload a KWin script. Stop and remove a scripting plugin from the running session",
     "command": "qdbus org.kde.KWin /Scripting org.kde.kwin.Scripting.unloadScript '{{plugin}}'",
     "keywords": [
-      "qdbus",
       "unload",
       "kwin",
       "script",
@@ -5820,7 +5485,6 @@
     "description": "Set screen brightness through KDE. Change the brightness without showing an OSD",
     "command": "qdbus org.kde.Solid.PowerManagement /org/kde/Solid/PowerManagement/Actions/BrightnessControl setBrightnessSilent {{value}}",
     "keywords": [
-      "qdbus",
       "set",
       "screen",
       "brightness",
@@ -5839,7 +5503,6 @@
     "description": "Inhibit color correction temporarily. Keep KDE's color profile from changing during a sensitive capture",
     "command": "kde-inhibit --colorCorrect sleep 0.1",
     "keywords": [
-      "kde-inhibit",
       "inhibit",
       "color",
       "correction",
@@ -5859,7 +5522,6 @@
     "description": "List display outputs as JSON. Show connectors, modes, and enabled state in a machine-readable form",
     "command": "kscreenctl list-outputs --json",
     "keywords": [
-      "kscreenctl",
       "list",
       "display",
       "outputs",
@@ -5878,7 +5540,6 @@
     "description": "Make KWin focus follow the mouse. Update kwinrc and reconfigure KWin to apply it",
     "command": "kwriteconfig6 --file kwinrc --group Windows --key FocusPolicy FocusFollowsMouse",
     "keywords": [
-      "kwriteconfig6",
       "make",
       "kwin",
       "focus",
@@ -5898,7 +5559,6 @@
     "description": "Turn all displays on. Enable connected outputs; use off to disable them",
     "command": "kscreenctl on",
     "keywords": [
-      "kscreenctl",
       "turn",
       "all",
       "displays",
@@ -5916,7 +5576,6 @@
     "description": "Enable one display output. Activate a named connector",
     "command": "kscreenctl {{output}} set-enabled true",
     "keywords": [
-      "kscreenctl",
       "enable",
       "one",
       "display",
@@ -5933,7 +5592,6 @@
     "description": "Set a display's resolution and refresh rate. Apply a mode ID from kscreenctl list-outputs",
     "command": "kscreenctl {{output}} set-mode {{mode}}",
     "keywords": [
-      "kscreenctl",
       "set",
       "display",
       "resolution",
@@ -5951,7 +5609,6 @@
     "description": "Set Ryzen power limits. Adjust sustained and boost power limits in milliwatts",
     "command": "ryzenadj --stapm-limit={{milliwatts}} --fast-limit={{milliwatts}} --slow-limit={{milliwatts}}",
     "keywords": [
-      "ryzenadj",
       "set",
       "ryzen",
       "power",
@@ -5967,7 +5624,6 @@
     "description": "Trace file access events. Print create, modify, and delete events with the responsible process",
     "command": "fatrace -f C {{mountpoint}}",
     "keywords": [
-      "fatrace",
       "trace",
       "file",
       "access",
@@ -5985,7 +5641,6 @@
     "description": "Show bytes written by process. Aggregate write return values and print totals every five seconds",
     "command": "bpftrace -e 'tracepoint:syscalls:sys_exit_write /args.ret/ { @writes_sum[comm] = sum(args.ret); } interval:s:5 { print(@writes_sum); }'",
     "keywords": [
-      "bpftrace",
       "show",
       "bytes",
       "written",
@@ -6006,7 +5661,6 @@
     "description": "Show drive identification and capabilities. Print model, firmware, and supported ATA features",
     "command": "hdparm -I {{device}}",
     "keywords": [
-      "hdparm",
       "show",
       "drive",
       "identification",
@@ -6024,7 +5678,6 @@
     "description": "Low-level format a SCSI device. Reformat a disk with 512-byte sectors",
     "command": "sg_format --format --size=512 {{device}}",
     "keywords": [
-      "sg_format",
       "low-level",
       "scsi",
       "device",
@@ -6046,8 +5699,7 @@
       "directory",
       "named",
       "after",
-      "gnu",
-      "tar"
+      "gnu"
     ]
   },
   {
@@ -6138,7 +5790,6 @@
       "mass",
       "all",
       "slurm",
-      "scancel",
       "awk",
       "xargs"
     ]
@@ -6156,7 +5807,6 @@
     "description": "List enabled service unit files. Show services enabled by default.",
     "command": "systemctl list-unit-files --type=service --state=enabled",
     "keywords": [
-      "systemctl",
       "systemd",
       "service",
       "unit",
@@ -6168,7 +5818,6 @@
     "description": "List disabled service unit files. Show the services that are installed but not enabled.",
     "command": "systemctl list-unit-files --type=service --state=disabled",
     "keywords": [
-      "systemctl",
       "systemd",
       "service",
       "unit",
@@ -6183,7 +5832,6 @@
       "awk",
       "grep",
       "sed",
-      "systemctl",
       "systemd",
       "service",
       "unit",
@@ -6198,7 +5846,6 @@
       "awk",
       "grep",
       "sed",
-      "systemctl",
       "systemd",
       "service",
       "unit",
@@ -6213,7 +5860,6 @@
       "awk",
       "grep",
       "sed",
-      "systemctl",
       "systemd",
       "service",
       "unit",
@@ -6228,7 +5874,6 @@
       "awk",
       "grep",
       "sed",
-      "systemctl",
       "systemd",
       "service",
       "unit",
@@ -6243,7 +5888,6 @@
       "awk",
       "grep",
       "sed",
-      "systemctl",
       "systemd",
       "service",
       "unit",
@@ -6255,7 +5899,6 @@
     "description": "List all available versions of a package. Show every candidate from the configured repositories.",
     "command": "apt list -a {{package}}",
     "keywords": [
-      "apt",
       "debian",
       "ubuntu",
       "package",
@@ -6267,7 +5910,6 @@
     "description": "Upgrade one installed package without installing it when absent. Restrict the operation to an existing package.",
     "command": "apt install --only-upgrade {{package}}",
     "keywords": [
-      "apt",
       "debian",
       "ubuntu",
       "package",
@@ -6279,7 +5921,6 @@
     "description": "Install a specific package version. Pin the candidate selected from the available versions.",
     "command": "apt install {{package}}={{version}}",
     "keywords": [
-      "apt",
       "debian",
       "ubuntu",
       "package",
@@ -6291,7 +5932,6 @@
     "description": "List packages that depend on a package.",
     "command": "apt rdepends {{package}}",
     "keywords": [
-      "apt",
       "debian",
       "ubuntu",
       "package",
@@ -6303,7 +5943,6 @@
     "description": "List available packages. Show packages that can be installed from the enabled repositories.",
     "command": "yum list available",
     "keywords": [
-      "yum",
       "rhel",
       "centos",
       "fedora",
@@ -6316,7 +5955,6 @@
     "description": "List installed packages. Show the local package set without searching the repositories.",
     "command": "yum list installed",
     "keywords": [
-      "yum",
       "rhel",
       "centos",
       "fedora",
@@ -6329,7 +5967,6 @@
     "description": "Show yum transaction history. List previous installs, updates, and removals.",
     "command": "yum history list",
     "keywords": [
-      "yum",
       "rhel",
       "centos",
       "fedora",
@@ -6342,7 +5979,6 @@
     "description": "Check for available updates. Exit with a status that indicates whether updates exist.",
     "command": "yum check-update",
     "keywords": [
-      "yum",
       "rhel",
       "centos",
       "fedora",
@@ -6355,7 +5991,6 @@
     "description": "Update one package. Apply the available upgrade without touching the rest of the system.",
     "command": "yum update {{package}}",
     "keywords": [
-      "yum",
       "rhel",
       "centos",
       "fedora",
@@ -6368,7 +6003,6 @@
     "description": "Downgrade a package. Install an older version from the repositories.",
     "command": "yum downgrade {{package}}",
     "keywords": [
-      "yum",
       "rhel",
       "centos",
       "fedora",
@@ -6381,7 +6015,6 @@
     "description": "Remove unneeded dependencies. Delete packages that were installed as dependencies and are no longer required.",
     "command": "yum autoremove",
     "keywords": [
-      "yum",
       "rhel",
       "centos",
       "fedora",
@@ -6394,7 +6027,6 @@
     "description": "Remove packages that are no longer in any repository. Feed the foreign-package list into the recursive removal command.",
     "command": "sudo pacman -Qmq | pacman -Rs -",
     "keywords": [
-      "pacman",
       "arch",
       "archlinux",
       "package",
@@ -6406,7 +6038,6 @@
     "description": "Install a package as a dependency. Do not mark it as explicitly requested.",
     "command": "sudo pacman -S --asdeps {{package}}",
     "keywords": [
-      "pacman",
       "arch",
       "archlinux",
       "package",
@@ -6418,7 +6049,6 @@
     "description": "Download a package without installing it. Keep the package file in the cache.",
     "command": "sudo pacman -Sw {{package}}",
     "keywords": [
-      "pacman",
       "arch",
       "archlinux",
       "package",
@@ -6430,7 +6060,6 @@
     "description": "Show a package changelog. Print the changelog recorded in the local package metadata.",
     "command": "sudo pacman -Qc {{package}}",
     "keywords": [
-      "pacman",
       "arch",
       "archlinux",
       "package",
@@ -6442,7 +6071,6 @@
     "description": "List packages in all repositories. Show every package available to the package manager.",
     "command": "sudo pacman -Sl",
     "keywords": [
-      "pacman",
       "arch",
       "archlinux",
       "package",
@@ -6457,7 +6085,6 @@
       "count",
       "installed",
       "packages",
-      "pacman",
       "arch",
       "archlinux"
     ]
@@ -6467,7 +6094,6 @@
     "description": "Search locally installed packages. Match names or descriptions without querying the repositories.",
     "command": "sudo pacman -Qs {{keyword}}",
     "keywords": [
-      "pacman",
       "arch",
       "archlinux",
       "package",
@@ -6479,7 +6105,6 @@
     "description": "List packages not required by another package. Show orphaned dependencies.",
     "command": "sudo pacman -Qt",
     "keywords": [
-      "pacman",
       "arch",
       "archlinux",
       "package",
@@ -6491,7 +6116,6 @@
     "description": "List packages installed as dependencies. Show the packages that were not explicitly requested.",
     "command": "sudo pacman -Qd",
     "keywords": [
-      "pacman",
       "arch",
       "archlinux",
       "package",
@@ -6503,7 +6127,6 @@
     "description": "Show package information and reverse dependencies. Print the detailed record for a repository package.",
     "command": "sudo pacman -Sii {{package}}",
     "keywords": [
-      "pacman",
       "arch",
       "archlinux",
       "package",
@@ -6515,7 +6138,6 @@
     "description": "Refresh the package databases. Download repository metadata without upgrading installed packages.",
     "command": "sudo pacman -Sy",
     "keywords": [
-      "pacman",
       "arch",
       "archlinux",
       "package",
@@ -6527,7 +6149,6 @@
     "description": "Verify installed package files. Check that the files recorded in the database still exist.",
     "command": "sudo pacman -Qk",
     "keywords": [
-      "pacman",
       "arch",
       "archlinux",
       "package",
@@ -6539,7 +6160,6 @@
     "description": "Query a package file. Inspect an uninstalled package without touching the database.",
     "command": "sudo pacman -Qp {{package}}",
     "keywords": [
-      "pacman",
       "arch",
       "archlinux",
       "package",
@@ -6551,7 +6171,6 @@
     "description": "List the contents of a package file. Print the paths inside an uninstalled package.",
     "command": "sudo pacman -Qpl {{package}}",
     "keywords": [
-      "pacman",
       "arch",
       "archlinux",
       "package",
@@ -6588,7 +6207,6 @@
     "command": "less /etc/pacman.conf",
     "keywords": [
       "/etc/pacman.conf",
-      "pacman",
       "arch",
       "archlinux",
       "package",
@@ -6601,7 +6219,6 @@
     "command": "less /etc/pacman.d/mirrorlist",
     "keywords": [
       "/etc/pacman.d/mirrorlist",
-      "pacman",
       "arch",
       "archlinux",
       "package",
@@ -6614,7 +6231,6 @@
     "command": "sudo less /var/log/pacman.log",
     "keywords": [
       "/var/log/pacman.log",
-      "pacman",
       "arch",
       "archlinux",
       "package",
@@ -6627,7 +6243,6 @@
     "command": "sudo $EDITOR /etc/pacman.conf",
     "keywords": [
       "/etc/pacman.conf",
-      "pacman",
       "arch",
       "archlinux",
       "package",
@@ -6640,7 +6255,6 @@
     "command": "sudo cp {{package_file}} /var/cache/pacman/pkg/",
     "keywords": [
       "/var/cache/pacman/pkg/",
-      "pacman",
       "arch",
       "archlinux",
       "package",
@@ -6652,7 +6266,6 @@
     "description": "Download a package without installing it. Keep the RPM in the local cache.",
     "command": "sudo zypper install --download-only {{package}}",
     "keywords": [
-      "zypper",
       "opensuse",
       "suse",
       "package",
@@ -6664,7 +6277,6 @@
     "description": "Force-install a package version. Allow a downgrade or an otherwise refused install.",
     "command": "sudo zypper install --force {{package}}={{version}}",
     "keywords": [
-      "zypper",
       "opensuse",
       "suse",
       "package",
@@ -6676,7 +6288,6 @@
     "description": "Install and remove packages in one transaction. Add one package and drop another with a single command.",
     "command": "sudo zypper install {{package1}} -{{package2}}",
     "keywords": [
-      "zypper",
       "opensuse",
       "suse",
       "package",
@@ -6688,7 +6299,6 @@
     "description": "Remove a package and its unneeded dependencies. Clean up the dependency chain in one step.",
     "command": "sudo zypper remove --clean-deps {{package}}",
     "keywords": [
-      "zypper",
       "opensuse",
       "suse",
       "package",
@@ -6700,7 +6310,6 @@
     "description": "Download updates without installing them. Fetch the available package updates into the cache.",
     "command": "sudo zypper update --download-only",
     "keywords": [
-      "zypper",
       "opensuse",
       "suse",
       "package",
@@ -6712,7 +6321,6 @@
     "description": "List available package updates. Show the candidate versions without installing them.",
     "command": "sudo zypper list-updates",
     "keywords": [
-      "zypper",
       "opensuse",
       "suse",
       "package",
@@ -6724,7 +6332,6 @@
     "description": "Update one package. Apply the available version for a single package.",
     "command": "sudo zypper update {{package}}",
     "keywords": [
-      "zypper",
       "opensuse",
       "suse",
       "package",
@@ -6736,7 +6343,6 @@
     "description": "Search the package file lists. Find packages that contain a matching file.",
     "command": "sudo zypper search --file-list {{query}}",
     "keywords": [
-      "zypper",
       "opensuse",
       "suse",
       "package",
@@ -6748,7 +6354,6 @@
     "description": "List packages that require a capability. Show reverse dependencies in the repository.",
     "command": "sudo zypper search --requires {{package}}",
     "keywords": [
-      "zypper",
       "opensuse",
       "suse",
       "package",
@@ -6760,7 +6365,6 @@
     "description": "Find the package that provides a capability. Resolve a command, library, or virtual name.",
     "command": "sudo zypper what-provides {{query}}",
     "keywords": [
-      "zypper",
       "opensuse",
       "suse",
       "package",
@@ -6772,7 +6376,6 @@
     "description": "Show package information. Print the version, repository, and description.",
     "command": "sudo zypper info {{package}}",
     "keywords": [
-      "zypper",
       "opensuse",
       "suse",
       "package",
@@ -6784,7 +6387,6 @@
     "description": "List a package's dependencies. Print the capabilities required by the package.",
     "command": "sudo zypper info --requires {{package}}",
     "keywords": [
-      "zypper",
       "opensuse",
       "suse",
       "package",
@@ -6796,7 +6398,6 @@
     "description": "List what a package provides. Print the capabilities supplied by the package.",
     "command": "sudo zypper info --provides {{package}}",
     "keywords": [
-      "zypper",
       "opensuse",
       "suse",
       "package",
@@ -6808,7 +6409,6 @@
     "description": "List all available packages. Print the packages known to the repositories.",
     "command": "sudo zypper packages",
     "keywords": [
-      "zypper",
       "opensuse",
       "suse",
       "package",
@@ -6820,7 +6420,6 @@
     "description": "List installed packages. Restrict the package inventory to local installs.",
     "command": "sudo zypper packages --installed-only",
     "keywords": [
-      "zypper",
       "opensuse",
       "suse",
       "package",
@@ -6832,7 +6431,6 @@
     "description": "Clean the local package caches. Remove cached metadata and packages.",
     "command": "sudo zypper clean",
     "keywords": [
-      "zypper",
       "opensuse",
       "suse",
       "package",
@@ -6844,7 +6442,6 @@
     "description": "Clean both metadata and package caches. Remove all cached repository data.",
     "command": "sudo zypper clean --all",
     "keywords": [
-      "zypper",
       "opensuse",
       "suse",
       "package",
@@ -6856,7 +6453,6 @@
     "description": "Start an interactive zypper shell. Enter several package-manager commands in one session.",
     "command": "sudo zypper shell",
     "keywords": [
-      "zypper",
       "opensuse",
       "suse",
       "package",
@@ -6868,7 +6464,6 @@
     "description": "Add a package repository. Register a repository name with its index URI.",
     "command": "eopkg ar {{repo}} {{indexuri}}",
     "keywords": [
-      "eopkg",
       "solus",
       "package"
     ]
@@ -6878,7 +6473,6 @@
     "description": "Remove a package repository. Unregister a repository from the package manager.",
     "command": "eopkg rr {{repo}}",
     "keywords": [
-      "eopkg",
       "solus",
       "package"
     ]
@@ -6888,7 +6482,6 @@
     "description": "Enable a package repository. Make a disabled repository active again.",
     "command": "eopkg er {{repo}}",
     "keywords": [
-      "eopkg",
       "solus",
       "package"
     ]
@@ -6898,7 +6491,6 @@
     "description": "Disable a package repository. Stop using a repository without removing it.",
     "command": "eopkg dr {{repo}}",
     "keywords": [
-      "eopkg",
       "solus",
       "package"
     ]
@@ -6908,7 +6500,6 @@
     "description": "Update a repository index. Refresh the package list for one repository.",
     "command": "eopkg ur {{repo}}",
     "keywords": [
-      "eopkg",
       "solus",
       "package"
     ]
@@ -6918,7 +6509,6 @@
     "description": "Update all repository indexes. Refresh the package lists for every configured repository.",
     "command": "eopkg ur",
     "keywords": [
-      "eopkg",
       "solus",
       "package"
     ]
@@ -6928,7 +6518,6 @@
     "description": "Install packages. Add one or more packages from the configured repositories.",
     "command": "eopkg it {{package}}",
     "keywords": [
-      "eopkg",
       "solus",
       "package"
     ]
@@ -6938,7 +6527,6 @@
     "description": "Remove packages. Delete one or more installed packages.",
     "command": "eopkg rm {{package}}",
     "keywords": [
-      "eopkg",
       "solus",
       "package"
     ]
@@ -6948,7 +6536,6 @@
     "description": "Force-remove packages. Delete packages even when dependency checks complain.",
     "command": "eopkg rmf {{package}}",
     "keywords": [
-      "eopkg",
       "solus",
       "package"
     ]
@@ -6958,7 +6545,6 @@
     "description": "Remove orphaned packages. Delete dependencies that are no longer needed.",
     "command": "eopkg rmo",
     "keywords": [
-      "eopkg",
       "solus",
       "package"
     ]
@@ -6968,7 +6554,6 @@
     "description": "Upgrade all installed packages. Apply every available repository update.",
     "command": "eopkg up",
     "keywords": [
-      "eopkg",
       "solus",
       "package"
     ]
@@ -6978,7 +6563,6 @@
     "description": "Update one installed package. Apply the repository candidate for a single package.",
     "command": "eopkg up {{package}}",
     "keywords": [
-      "eopkg",
       "solus",
       "package"
     ]
@@ -6988,7 +6572,6 @@
     "description": "Fetch a package. Download a package into the local cache without installing it.",
     "command": "eopkg fc {{package}}",
     "keywords": [
-      "eopkg",
       "solus",
       "package"
     ]
@@ -6998,7 +6581,6 @@
     "description": "Configure pending packages. Finish the configuration step for packages that need it.",
     "command": "eopkg cp",
     "keywords": [
-      "eopkg",
       "solus",
       "package"
     ]
@@ -7008,7 +6590,6 @@
     "description": "Delete cached packages. Clear the local package cache.",
     "command": "eopkg dc",
     "keywords": [
-      "eopkg",
       "solus",
       "package"
     ]
@@ -7018,7 +6599,6 @@
     "description": "Clean stale locks. Remove leftover package-manager lock files.",
     "command": "eopkg clean",
     "keywords": [
-      "eopkg",
       "solus",
       "package"
     ]
@@ -7028,7 +6608,6 @@
     "description": "Rebuild the package databases. Regenerate the local eopkg metadata.",
     "command": "eopkg rdb",
     "keywords": [
-      "eopkg",
       "solus",
       "package"
     ]
@@ -7038,7 +6617,6 @@
     "description": "Verify installed packages. Check the package database and installed files.",
     "command": "eopkg check",
     "keywords": [
-      "eopkg",
       "solus",
       "package"
     ]
@@ -7048,7 +6626,6 @@
     "description": "Show eopkg transaction history. List previous installs, removals, and upgrades.",
     "command": "eopkg hs",
     "keywords": [
-      "eopkg",
       "solus",
       "package"
     ]
@@ -7058,7 +6635,6 @@
     "description": "Show package owner and release information. Print the package build metadata.",
     "command": "eopkg bl",
     "keywords": [
-      "eopkg",
       "solus",
       "package"
     ]
@@ -7068,7 +6644,6 @@
     "description": "Show package information. Print the description, version, and dependencies.",
     "command": "eopkg info {{package}}",
     "keywords": [
-      "eopkg",
       "solus",
       "package"
     ]
@@ -7078,7 +6653,6 @@
     "description": "List installed packages. Print the local package inventory.",
     "command": "eopkg li",
     "keywords": [
-      "eopkg",
       "solus",
       "package"
     ]
@@ -7091,7 +6665,6 @@
       "count",
       "installed",
       "packages",
-      "eopkg",
       "solus"
     ]
   },
@@ -7100,7 +6673,6 @@
     "description": "List available packages. Print the packages in all repositories.",
     "command": "eopkg la",
     "keywords": [
-      "eopkg",
       "solus",
       "package"
     ]
@@ -7110,7 +6682,6 @@
     "description": "List available packages in one repository. Restrict the package inventory to a named repository.",
     "command": "eopkg la {{repo}}",
     "keywords": [
-      "eopkg",
       "solus",
       "package"
     ]
@@ -7120,7 +6691,6 @@
     "description": "List the newest packages. Show recently added repository packages.",
     "command": "eopkg ln",
     "keywords": [
-      "eopkg",
       "solus",
       "package"
     ]
@@ -7130,7 +6700,6 @@
     "description": "List the newest packages in one repository. Show recently added packages in a named repository.",
     "command": "eopkg ln {{repo}}",
     "keywords": [
-      "eopkg",
       "solus",
       "package"
     ]
@@ -7140,7 +6709,6 @@
     "description": "List available components. Show the component groups used by the repository.",
     "command": "eopkg lc",
     "keywords": [
-      "eopkg",
       "solus",
       "package"
     ]
@@ -7150,7 +6718,6 @@
     "description": "List pending packages. Show packages waiting to be configured or processed.",
     "command": "eopkg lp",
     "keywords": [
-      "eopkg",
       "solus",
       "package"
     ]
@@ -7160,7 +6727,6 @@
     "description": "List repositories. Print the configured package sources.",
     "command": "eopkg lr",
     "keywords": [
-      "eopkg",
       "solus",
       "package"
     ]
@@ -7170,7 +6736,6 @@
     "description": "List available sources. Print the package source records.",
     "command": "eopkg ls",
     "keywords": [
-      "eopkg",
       "solus",
       "package"
     ]
@@ -7180,7 +6745,6 @@
     "description": "List packages that can be upgraded. Show the installed packages with newer candidates.",
     "command": "eopkg lu",
     "keywords": [
-      "eopkg",
       "solus",
       "package"
     ]
@@ -7190,7 +6754,6 @@
     "description": "Search the repositories for a package. Match names and descriptions in the configured package sources.",
     "command": "eopkg sr {{query}}",
     "keywords": [
-      "eopkg",
       "solus",
       "package"
     ]
@@ -7200,7 +6763,6 @@
     "description": "Find the installed package that owns a file. Resolve one or more paths to their packages.",
     "command": "eopkg sf {{path}}",
     "keywords": [
-      "eopkg",
       "solus",
       "package"
     ]
@@ -7210,7 +6772,6 @@
     "description": "Index package files in a directory. Build the metadata for a local repository.",
     "command": "eopkg ix {{directory}}",
     "keywords": [
-      "eopkg",
       "solus",
       "package"
     ]
@@ -7220,7 +6781,6 @@
     "description": "Build and install a source package from a repository. Compile the source package and install the result.",
     "command": "eopkg em {{package}}",
     "keywords": [
-      "eopkg",
       "solus",
       "package"
     ]
@@ -7230,7 +6790,6 @@
     "description": "Create a delta package. Generate a smaller update from two package versions.",
     "command": "eopkg dt",
     "keywords": [
-      "eopkg",
       "solus",
       "package"
     ]
@@ -7240,7 +6799,6 @@
     "description": "Build an eopkg package. Create a package from the current build description.",
     "command": "eopkg bi",
     "keywords": [
-      "eopkg",
       "solus",
       "package"
     ]
@@ -7250,7 +6808,6 @@
     "description": "Stop a running Flatpak application. Terminate the application by its ID.",
     "command": "flatpak kill {{app}}",
     "keywords": [
-      "flatpak",
       "linux",
       "application"
     ]
@@ -7261,7 +6818,6 @@
     "command": "flatpak list --app | awk -F '\\t' '{print $2}'",
     "keywords": [
       "awk",
-      "flatpak",
       "linux",
       "application"
     ]
@@ -7272,7 +6828,6 @@
     "command": "flatpak remote-list | awk '{print $1}'",
     "keywords": [
       "awk",
-      "flatpak",
       "linux",
       "application"
     ]
@@ -7283,7 +6838,6 @@
     "command": "flatpak ps | awk '{print $3}'",
     "keywords": [
       "awk",
-      "flatpak",
       "linux",
       "application"
     ]
@@ -7293,7 +6847,6 @@
     "description": "Delete every routing policy rule.",
     "command": "ip rule flush",
     "keywords": [
-      "ip",
       "rule",
       "flush",
       "delete",
@@ -7307,7 +6860,6 @@
     "description": "Print the version of btrfs-progs that is installed.",
     "command": "btrfs version",
     "keywords": [
-      "btrfs",
       "version",
       "print",
       "installed",
@@ -7319,7 +6871,6 @@
     "description": "Upgrade the system while holding back one package.",
     "command": "pacman --sync --refresh --sysupgrade --ignore {{package}}",
     "keywords": [
-      "pacman",
       "upgrade",
       "system",
       "hold",
@@ -7331,7 +6882,6 @@
     "description": "List the installed packages that no repository contains.",
     "command": "pacman --query --foreign",
     "keywords": [
-      "pacman",
       "list",
       "installed",
       "packages",
@@ -7343,7 +6893,6 @@
     "description": "List installed packages that have newer versions available.",
     "command": "pacman --query --upgrades",
     "keywords": [
-      "pacman",
       "list",
       "installed",
       "packages",
@@ -7357,7 +6906,6 @@
     "description": "Show what removing a package would affect, without removing anything.",
     "command": "pacman --remove --print {{package}}",
     "keywords": [
-      "pacman",
       "show",
       "package",
       "removal",
@@ -7369,7 +6917,6 @@
     "description": "Find the package owning a file that matches a regular expression.",
     "command": "pacman --files --regex '{{pattern}}'",
     "keywords": [
-      "pacman",
       "find",
       "package",
       "owns",
@@ -7383,7 +6930,6 @@
     "description": "List a package's files as absolute paths.",
     "command": "pacman --query --list --quiet {{package}}",
     "keywords": [
-      "pacman",
       "files",
       "owned",
       "package",
@@ -7396,7 +6942,6 @@
     "description": "Check the consistency of local dependencies and print only errors.",
     "command": "pacman --database --check --quiet",
     "keywords": [
-      "pacman",
       "local",
       "dependency",
       "consistency",
@@ -7408,7 +6953,6 @@
     "description": "Remove .deb files that were partially downloaded and can no longer be fetched.",
     "command": "nala autoclean",
     "keywords": [
-      "nala",
       "autoclean",
       "remove",
       "partially",
@@ -7423,7 +6967,6 @@
     "description": "Downgrade an Arch package with the local package cache.",
     "command": "aura --downgrade {{package}}",
     "keywords": [
-      "aura",
       "arch",
       "package",
       "local",
@@ -7435,7 +6978,6 @@
     "description": "Delete a virtual machine that is running, along with its definition.",
     "command": "virsh destroy {{guest}} && virsh undefine {{guest}}",
     "keywords": [
-      "virsh",
       "destroy",
       "undefine",
       "delete",
@@ -7451,7 +6993,6 @@
     "description": "Show the detailed system status of Pi-hole.",
     "command": "pihole chronometer",
     "keywords": [
-      "pihole",
       "chronometer",
       "show",
       "detailed",
@@ -7464,7 +7005,6 @@
     "description": "Without restarting the server itself, restart the Pi-hole DNS daemon.",
     "command": "pihole restartdns",
     "keywords": [
-      "pihole",
       "restartdns",
       "restart",
       "dns",
@@ -7477,7 +7017,6 @@
     "description": "Enable or disable dontaudit rules in a policy store for SELinux.",
     "command": "semanage dontaudit -S {{store}} {{on|off}}",
     "keywords": [
-      "semanage",
       "dontaudit",
       "enable",
       "disable",
@@ -7491,7 +7030,6 @@
     "description": "List the PipeWire playback targets that are available.",
     "command": "pw-cat --playback --list-targets",
     "keywords": [
-      "pw-cat",
       "list",
       "available",
       "pipewire",
@@ -7503,7 +7041,6 @@
     "description": "List the PipeWire recording targets that are available.",
     "command": "pw-cat --record --list-targets",
     "keywords": [
-      "pw-cat",
       "list",
       "available",
       "pipewire",
@@ -7516,7 +7053,6 @@
     "description": "Initialize a container with apx.",
     "command": "apx init",
     "keywords": [
-      "apx",
       "init",
       "initialize",
       "container",
@@ -7529,7 +7065,6 @@
     "description": "Install packages inside a container with apx.",
     "command": "apx install {{packages}}",
     "keywords": [
-      "apx",
       "install",
       "packages",
       "container",
@@ -7543,7 +7078,6 @@
     "description": "Refresh the package list in a container with apx.",
     "command": "apx update",
     "keywords": [
-      "apx",
       "update",
       "refresh",
       "package",
@@ -7558,7 +7092,6 @@
     "description": "Open a shell in a container with apx.",
     "command": "apx enter",
     "keywords": [
-      "apx",
       "enter",
       "open",
       "shell",
@@ -7572,7 +7105,6 @@
     "description": "In the future root partition, enter a transactional shell.",
     "command": "abroot shell",
     "keywords": [
-      "abroot",
       "shell",
       "enter",
       "transactional",
@@ -7586,7 +7118,6 @@
     "description": "Run one command in the future root partition, then switch to it on the next boot.",
     "command": "abroot exec '{{command}}'",
     "keywords": [
-      "abroot",
       "exec",
       "run",
       "command",
@@ -7610,7 +7141,6 @@
       "linux",
       "keeps",
       "output",
-      "script",
       "null"
     ]
   },
@@ -7624,7 +7154,6 @@
       "checksum",
       "md5",
       "file",
-      "md5sum",
       "path"
     ]
   },
@@ -7636,8 +7165,7 @@
       "wsl",
       "windows",
       "path",
-      "convert",
-      "wslpath"
+      "convert"
     ]
   },
   {
@@ -7652,7 +7180,6 @@
       "carriage",
       "strip",
       "returns",
-      "powershell.exe",
       "get-clipboard"
     ]
   },
@@ -7667,8 +7194,7 @@
       "stdin",
       "send",
       "standard",
-      "input",
-      "clip.exe"
+      "input"
     ]
   },
   {
@@ -7676,7 +7202,6 @@
     "description": "Show memory usage in MiB.",
     "command": "free -m",
     "keywords": [
-      "free",
       "show",
       "memory",
       "usage",
@@ -7688,7 +7213,6 @@
     "description": "Print an ISO 8601 date.",
     "command": "date --iso-8601",
     "keywords": [
-      "date",
       "print",
       "iso",
       "8601"
@@ -7699,7 +7223,6 @@
     "description": "Print an RFC 2822 date.",
     "command": "date --rfc-2822",
     "keywords": [
-      "date",
       "print",
       "rfc",
       "2822"
@@ -7710,7 +7233,6 @@
     "description": "Print an RFC 3339 timestamp.",
     "command": "date --rfc-3339=seconds",
     "keywords": [
-      "date",
       "rfc-3339",
       "seconds",
       "print",
@@ -7724,7 +7246,6 @@
     "description": "Parse a compound relative date.",
     "command": "date --date='3 months 1 day'",
     "keywords": [
-      "date",
       "months",
       "day",
       "parse",
@@ -7737,7 +7258,6 @@
     "description": "Print the weekday of a date.",
     "command": "date --date='25 Dec' +%A",
     "keywords": [
-      "date",
       "25",
       "dec",
       "print",
@@ -7749,7 +7269,6 @@
     "description": "Parse next Friday at 9pm in a specific zone.",
     "command": "date --date='TZ=\"America/Los_Angeles\" 09:00 PM next Friday'",
     "keywords": [
-      "date",
       "tz",
       "america",
       "los_angeles",
@@ -7770,7 +7289,6 @@
     "command": "sudo date --set='{{timestamp}}'",
     "keywords": [
       "sudo",
-      "date",
       "set",
       "timestamp",
       "system",
@@ -7783,7 +7301,6 @@
     "command": "sudo date --set='+2 minutes'",
     "keywords": [
       "sudo",
-      "date",
       "set",
       "minutes",
       "advance",
@@ -7796,7 +7313,6 @@
     "description": "List network interfaces.",
     "command": "ip link show",
     "keywords": [
-      "ip",
       "link",
       "show",
       "list",
@@ -7809,7 +7325,6 @@
     "description": "Bring a network interface down.",
     "command": "ip link set {{interface}} down",
     "keywords": [
-      "ip",
       "link",
       "set",
       "interface",
@@ -7823,7 +7338,6 @@
     "description": "Add an address to an interface.",
     "command": "ip addr add {{address}} dev {{interface}}",
     "keywords": [
-      "ip",
       "addr",
       "add",
       "address",
@@ -7836,7 +7350,6 @@
     "description": "Remove an address from an interface.",
     "command": "ip addr del {{address}} dev {{interface}}",
     "keywords": [
-      "ip",
       "addr",
       "del",
       "address",
@@ -7850,7 +7363,6 @@
     "description": "Add a route through an interface.",
     "command": "ip route add {{network}} dev {{interface}}",
     "keywords": [
-      "ip",
       "route",
       "add",
       "network",
@@ -7864,7 +7376,6 @@
     "description": "Add a route through a gateway.",
     "command": "ip route add {{network}} via {{gateway}}",
     "keywords": [
-      "ip",
       "route",
       "add",
       "network",
@@ -7878,7 +7389,6 @@
     "description": "Add a default route.",
     "command": "ip route add default via {{gateway}}",
     "keywords": [
-      "ip",
       "route",
       "add",
       "default",
@@ -7891,7 +7401,6 @@
     "description": "Delete a route.",
     "command": "ip route delete {{network}} dev {{interface}}",
     "keywords": [
-      "ip",
       "route",
       "delete",
       "network",
@@ -7904,7 +7413,6 @@
     "description": "Add a static neighbor entry.",
     "command": "ip neigh add {{address}} lladdr {{mac}} dev {{interface}} nud {{state}}",
     "keywords": [
-      "ip",
       "neigh",
       "add",
       "address",
@@ -7924,7 +7432,6 @@
     "description": "Delete a neighbor entry.",
     "command": "ip neigh del {{address}} dev {{interface}}",
     "keywords": [
-      "ip",
       "neigh",
       "del",
       "address",
@@ -7940,7 +7447,6 @@
     "description": "Show statistics while flushing a neighbor entry.",
     "command": "ip -s -s neigh flush {{address}}",
     "keywords": [
-      "ip",
       "neigh",
       "flush",
       "address",
@@ -7957,7 +7463,6 @@
     "description": "Print the MAC address shown by ifconfig.",
     "command": "ifconfig | grep ether",
     "keywords": [
-      "ifconfig",
       "grep",
       "ether",
       "print",
@@ -7972,7 +7477,6 @@
     "command": "sudo ifconfig {{interface}} ether {{mac}}",
     "keywords": [
       "sudo",
-      "ifconfig",
       "interface",
       "ether",
       "mac",
@@ -7985,7 +7489,6 @@
     "description": "Print non-loopback IPv4 addresses.",
     "command": "ifconfig | grep 'inet ' | grep -v '127.0.0.1' | cut -d' ' -f2",
     "keywords": [
-      "ifconfig",
       "grep",
       "inet",
       "127.0.0.1",
@@ -8001,7 +7504,6 @@
     "description": "Trace a command's system calls.",
     "command": "strace {{command}}",
     "keywords": [
-      "strace",
       "command",
       "trace",
       "system",
@@ -8013,7 +7515,6 @@
     "description": "Attach to a running process.",
     "command": "strace -p {{pid}}",
     "keywords": [
-      "strace",
       "pid",
       "attach",
       "running",
@@ -8025,7 +7526,6 @@
     "description": "Trace only accesses to a path.",
     "command": "strace -P {{path}} {{command}}",
     "keywords": [
-      "strace",
       "path",
       "command",
       "trace",
@@ -8038,7 +7538,6 @@
     "description": "Prefix each call with a timestamp.",
     "command": "strace -t {{command}}",
     "keywords": [
-      "strace",
       "command",
       "prefix",
       "call",
@@ -8050,7 +7549,6 @@
     "description": "Print only the syscall summary.",
     "command": "strace --summary-only {{command}}",
     "keywords": [
-      "strace",
       "command",
       "print",
       "only",
@@ -8063,7 +7561,6 @@
     "description": "Follow forks, show longer strings, and time each call.",
     "command": "strace -f -s 256 -p {{pid}} -T",
     "keywords": [
-      "strace",
       "256",
       "pid",
       "follow",
@@ -8081,7 +7578,6 @@
     "description": "List all bridges.",
     "command": "brctl show",
     "keywords": [
-      "brctl",
       "show",
       "list",
       "all",
@@ -8093,7 +7589,6 @@
     "description": "Create a bridge.",
     "command": "brctl addbr {{bridge}}",
     "keywords": [
-      "brctl",
       "addbr",
       "bridge",
       "create"
@@ -8104,7 +7599,6 @@
     "description": "Add an interface to a bridge.",
     "command": "brctl addif {{bridge}} {{interface}}",
     "keywords": [
-      "brctl",
       "addif",
       "bridge",
       "interface",
@@ -8116,7 +7610,6 @@
     "description": "Remove an interface from a bridge.",
     "command": "brctl delif {{bridge}} {{interface}}",
     "keywords": [
-      "brctl",
       "delif",
       "bridge",
       "interface",
@@ -8128,7 +7621,6 @@
     "description": "Delete a bridge.",
     "command": "brctl delbr {{bridge}}",
     "keywords": [
-      "brctl",
       "delbr",
       "bridge",
       "delete"
@@ -8139,7 +7631,6 @@
     "description": "Show learned MAC addresses and their ports.",
     "command": "brctl showmacs {{bridge}}",
     "keywords": [
-      "brctl",
       "showmacs",
       "bridge",
       "show",
@@ -8155,7 +7646,6 @@
     "description": "Enable spanning tree on a bridge.",
     "command": "brctl stp {{bridge}} on",
     "keywords": [
-      "brctl",
       "stp",
       "bridge",
       "enable",
@@ -8168,7 +7658,6 @@
     "description": "Disable MAC address learning by setting ageing to zero.",
     "command": "brctl setageing {{bridge}} 0",
     "keywords": [
-      "brctl",
       "setageing",
       "bridge",
       "disable",
@@ -8185,7 +7674,6 @@
     "description": "Show bridge spanning-tree details.",
     "command": "brctl showstp {{bridge}}",
     "keywords": [
-      "brctl",
       "showstp",
       "bridge",
       "show",
@@ -8198,7 +7686,6 @@
     "description": "Repeat w every second and watch who logs in and what they run.",
     "command": "watch -n 1 w",
     "keywords": [
-      "watch",
       "login",
       "users",
       "sessions",
@@ -8212,7 +7699,6 @@
     "description": "Print the calendar date that is a number of days before now.",
     "command": "date --date='now-{{count}}days'",
     "keywords": [
-      "date",
       "relative",
       "days",
       "ago",
@@ -8227,7 +7713,6 @@
     "description": "Print the date in the ISO YYYY-MM-DD form.",
     "command": "date +%F",
     "keywords": [
-      "date",
       "iso",
       "format",
       "year",
@@ -8241,7 +7726,6 @@
     "description": "Print the date as a compact YYYYMMDD string for use in filenames.",
     "command": "date +%Y%m%d",
     "keywords": [
-      "date",
       "compact",
       "format",
       "filename",
@@ -8254,7 +7738,6 @@
     "description": "Match whole port numbers in the /etc/services file.",
     "command": "grep -wE \"{{port1}}|{{port2}}\" /etc/services",
     "keywords": [
-      "grep",
       "services",
       "port",
       "whole",
@@ -8269,7 +7752,6 @@
     "description": "Find files that have any of the execute bits set.",
     "command": "find {{path}} -executable",
     "keywords": [
-      "find",
       "execute",
       "permission",
       "bit",
@@ -8281,7 +7763,6 @@
     "description": "Find files that both group and other users can write.",
     "command": "find {{path}} -perm -022",
     "keywords": [
-      "find",
       "permission",
       "writable",
       "group",
@@ -8295,7 +7776,6 @@
     "description": "Find files with the exact 777 permission mode.",
     "command": "find {{path}} -perm 777",
     "keywords": [
-      "find",
       "permission",
       "exact",
       "mode",
@@ -8309,7 +7789,6 @@
     "description": "Print the paths that chmod changes and suppress unchanged files.",
     "command": "chmod -c {{mode}} {{path}}",
     "keywords": [
-      "chmod",
       "change",
       "changed",
       "report",
@@ -8323,7 +7802,6 @@
     "description": "Print the paths that chgrp changes while suppressing unchanged files.",
     "command": "chgrp -c {{group}} {{path}}",
     "keywords": [
-      "chgrp",
       "change",
       "changed",
       "report",
@@ -8337,7 +7815,6 @@
     "description": "Print the paths that chown changes while suppressing unchanged files.",
     "command": "chown -c {{owner}} {{path}}",
     "keywords": [
-      "chown",
       "change",
       "changed",
       "report",
@@ -8351,7 +7828,6 @@
     "description": "Show the SELinux security context for every process.",
     "command": "ps axZ",
     "keywords": [
-      "ps",
       "selinux",
       "security",
       "context",
@@ -8365,7 +7841,6 @@
     "description": "Show every process in the full format, with an ASCII process tree.",
     "command": "ps -ef --forest",
     "keywords": [
-      "ps",
       "processes",
       "tree",
       "ascii",
@@ -8378,7 +7853,6 @@
     "description": "With pgrep, show a process's arguments and command line.",
     "command": "pgrep -a {{name}}",
     "keywords": [
-      "pgrep",
       "process",
       "command",
       "line",
@@ -8393,7 +7867,6 @@
     "description": "Kill every process using a mounted directory.",
     "command": "fuser -km {{path}}",
     "keywords": [
-      "fuser",
       "kill",
       "process",
       "mount",
@@ -8407,7 +7880,6 @@
     "description": "Print the exact command line a process was started with.",
     "command": "tr '\\0' ' ' < /proc/{{pid}}/cmdline",
     "keywords": [
-      "tr",
       "cmdline",
       "process",
       "command",
@@ -8422,7 +7894,6 @@
     "description": "Show the users logged in at a particular time.",
     "command": "last -p {{time}}",
     "keywords": [
-      "last",
       "login",
       "users",
       "present",
@@ -8436,7 +7907,6 @@
     "description": "Show the past logins up to a particular time.",
     "command": "last -u {{time}}",
     "keywords": [
-      "last",
       "login",
       "until",
       "time",
@@ -8450,7 +7920,6 @@
     "description": "In the login history, resolve host names instead of showing addresses.",
     "command": "last -d",
     "keywords": [
-      "last",
       "login",
       "hostname",
       "dns",
@@ -8466,7 +7935,6 @@
     "description": "Count a user's past logins with last, skipping summary lines.",
     "command": "last {{user}} | grep -c {{user}}",
     "keywords": [
-      "last",
       "count",
       "login",
       "user",
@@ -8480,7 +7948,6 @@
     "description": "So it must be changed at the next login, expire a user's password immediately.",
     "command": "passwd -e {{user}}",
     "keywords": [
-      "passwd",
       "expire",
       "password",
       "user",
@@ -8494,7 +7961,6 @@
     "description": "Show the password status for every account.",
     "command": "passwd -Sa",
     "keywords": [
-      "passwd",
       "status",
       "password",
       "accounts",
@@ -8508,7 +7974,6 @@
     "description": "Disable an account by setting the expiration date to the day after the epoch.",
     "command": "usermod --expiredate 1 {{user}}",
     "keywords": [
-      "usermod",
       "expire",
       "disable",
       "account",
@@ -8521,7 +7986,6 @@
     "description": "Disable an account automatically once its password has been expired for a number of days.",
     "command": "passwd -i {{days}} {{user}}",
     "keywords": [
-      "passwd",
       "inactive",
       "days",
       "disable",
@@ -8535,7 +7999,6 @@
     "description": "Move the password hashes out of the world-readable passwd file and into the shadow file.",
     "command": "pwconv",
     "keywords": [
-      "pwconv",
       "shadow",
       "password",
       "hash",
@@ -8549,7 +8012,6 @@
     "description": "Read keystrokes from another user's pseudo-terminal, when you have permission.",
     "command": "cat /dev/pts/{{n}}",
     "keywords": [
-      "cat",
       "keystrokes",
       "terminal",
       "pts",
@@ -8563,7 +8025,6 @@
     "description": "Reload every sysctl configuration file under /etc/sysctl.d plus the main configuration file.",
     "command": "sysctl --system",
     "keywords": [
-      "sysctl",
       "reload",
       "configuration",
       "kernel",
@@ -8576,7 +8037,6 @@
     "description": "Show memory statistics alongside a total row.",
     "command": "free -t",
     "keywords": [
-      "free",
       "memory",
       "total",
       "row",
@@ -8589,7 +8049,6 @@
     "description": "In mebibytes instead of kilobytes, report virtual-memory statistics.",
     "command": "vmstat -S M",
     "keywords": [
-      "vmstat",
       "memory",
       "statistics",
       "mebibytes",
@@ -8605,7 +8064,6 @@
     "description": "Show per-server DNS resolver state, including which of the servers are current.",
     "command": "resolvectl show-server-state",
     "keywords": [
-      "resolvectl",
       "dns",
       "resolver",
       "server",
@@ -8619,7 +8077,6 @@
     "description": "Stream the resolver's local queries and responses as they occur.",
     "command": "resolvectl monitor",
     "keywords": [
-      "resolvectl",
       "dns",
       "resolver",
       "monitor",
@@ -8633,7 +8090,6 @@
     "description": "Print the ext2, ext3 or ext4 superblock, with its configurable parameters.",
     "command": "tune2fs -l {{device}}",
     "keywords": [
-      "tune2fs",
       "ext4",
       "superblock",
       "filesystem",
@@ -8647,7 +8103,6 @@
     "description": "Ask the kernel to re-read a partition table after it has been rewritten.",
     "command": "blockdev --rereadpt {{device}}",
     "keywords": [
-      "blockdev",
       "partition",
       "table",
       "reread",
@@ -8661,7 +8116,6 @@
     "description": "Overwrite a device with random data and then zero it to hide the shredding.",
     "command": "shred -vz {{device}}",
     "keywords": [
-      "shred",
       "device",
       "overwrite",
       "random",
@@ -8676,7 +8130,6 @@
     "description": "Find the sockets ssh holds, including established SSH connections.",
     "command": "ss -a | grep -i ssh",
     "keywords": [
-      "ss",
       "sockets",
       "ssh",
       "connections",
@@ -8691,7 +8144,6 @@
     "description": "Stream netlink events as the network configuration changes.",
     "command": "ip monitor",
     "keywords": [
-      "ip",
       "monitor",
       "netlink",
       "events",
@@ -8706,7 +8158,6 @@
     "description": "Without disabling the firewall itself, reload the firewall rules.",
     "command": "ufw reload",
     "keywords": [
-      "ufw",
       "firewall",
       "reload",
       "rules",
@@ -8720,7 +8171,6 @@
     "description": "Reset the firewall to its default state, then disable it.",
     "command": "ufw reset",
     "keywords": [
-      "ufw",
       "firewall",
       "reset",
       "default",
@@ -8734,7 +8184,6 @@
     "description": "Deny all traffic coming from one source address.",
     "command": "ufw deny from {{ip}}",
     "keywords": [
-      "ufw",
       "firewall",
       "deny",
       "block",
@@ -8749,7 +8198,6 @@
     "description": "Connect through a reverse SSH tunnel and forward a remote port without a shell.",
     "command": "ssh -NR {{port}}:{{host}}:{{host_port}} {{remote}}",
     "keywords": [
-      "ssh",
       "tunnel",
       "reverse",
       "remote",
@@ -8765,7 +8213,6 @@
     "description": "Connect through a dynamic SOCKS proxy on a remote host, without a shell.",
     "command": "ssh -ND {{port}} {{remote}}",
     "keywords": [
-      "ssh",
       "dynamic",
       "socks",
       "proxy",
@@ -8781,7 +8228,6 @@
     "description": "On the remote side, connect through a dynamic reverse SOCKS proxy.",
     "command": "ssh -NR {{port}} {{remote}}",
     "keywords": [
-      "ssh",
       "reverse",
       "dynamic",
       "socks",
@@ -8796,7 +8242,6 @@
     "description": "Dump a file as bits rather than hexadecimal bytes.",
     "command": "xxd -b {{file}}",
     "keywords": [
-      "xxd",
       "bits",
       "binary",
       "dump",
@@ -8810,7 +8255,6 @@
     "description": "Turn an edited hexadecimal dump back into binary.",
     "command": "xxd -r {{file}}",
     "keywords": [
-      "xxd",
       "reverse",
       "hex",
       "dump",
@@ -8824,7 +8268,6 @@
     "description": "Attach to a running process to show the library calls it makes.",
     "command": "ltrace -p {{pid}}",
     "keywords": [
-      "ltrace",
       "attach",
       "process",
       "library",
@@ -8839,7 +8282,6 @@
     "description": "List a binary's shared-library dependencies without running ldd on the untrusted executable.",
     "command": "objdump -p {{binary}} | grep NEEDED",
     "keywords": [
-      "objdump",
       "shared",
       "library",
       "dependencies",
@@ -8854,7 +8296,6 @@
     "description": "Dump the symbol table, with the C++ names demangled.",
     "command": "readelf -s -C {{binary}}",
     "keywords": [
-      "readelf",
       "symbol",
       "table",
       "demangle",
@@ -8869,7 +8310,6 @@
     "description": "Show the version sections in an ELF binary.",
     "command": "readelf -V {{binary}}",
     "keywords": [
-      "readelf",
       "elf",
       "version",
       "sections",
@@ -8883,7 +8323,6 @@
     "description": "Show the ELF information specific to the architecture.",
     "command": "readelf -A {{binary}}",
     "keywords": [
-      "readelf",
       "architecture",
       "specific",
       "elf",
@@ -8897,7 +8336,6 @@
     "description": "Show the debugging information contained in an object file.",
     "command": "objdump -g {{binary}}",
     "keywords": [
-      "objdump",
       "debugging",
       "information",
       "object",
@@ -8911,7 +8349,6 @@
     "description": "Show the section headers together with their sizes.",
     "command": "objdump -h {{binary}}",
     "keywords": [
-      "objdump",
       "section",
       "headers",
       "sizes",
@@ -8925,7 +8362,6 @@
     "description": "Show the object-file headers, including the dynamic dependencies.",
     "command": "objdump -p {{binary}}",
     "keywords": [
-      "objdump",
       "object",
       "headers",
       "dynamic",
@@ -8939,7 +8375,6 @@
     "description": "Print the full hexadecimal contents of a single named section.",
     "command": "objdump -s -j .text {{binary}}",
     "keywords": [
-      "objdump",
       "hexadecimal",
       "contents",
       "section",
@@ -8953,7 +8388,6 @@
     "description": "Print a binary section after decoding it.",
     "command": "objdump -s -Z -j .text {{binary}}",
     "keywords": [
-      "objdump",
       "compressed",
       "section",
       "decompress",
@@ -8968,7 +8402,6 @@
     "description": "Disassemble only the instructions within an address range.",
     "command": "objdump --start-address=0x{{start}} --stop-address=0x{{stop}} -d {{binary}}",
     "keywords": [
-      "objdump",
       "disassemble",
       "address",
       "range",
@@ -8983,7 +8416,6 @@
     "description": "Repeat the ARP cache listing as fast as possible, without DNS lookups.",
     "command": "watch -n 0 arp -n",
     "keywords": [
-      "watch",
       "arp",
       "cache",
       "repeat",
@@ -8998,7 +8430,6 @@
     "description": "Show the TCP and UDP sockets, listening ports and owning process.",
     "command": "netstat -tupa",
     "keywords": [
-      "netstat",
       "tcp",
       "udp",
       "sockets",
@@ -9013,7 +8444,6 @@
     "description": "Find the sockets, programs and users associated with SSH.",
     "command": "netstat -pa | grep -i ssh",
     "keywords": [
-      "netstat",
       "ssh",
       "sockets",
       "programs",
@@ -9027,7 +8457,6 @@
     "description": "Show the statistics for each interface.",
     "command": "netstat -i",
     "keywords": [
-      "netstat",
       "interface",
       "statistics",
       "network",
@@ -9041,7 +8470,6 @@
     "description": "Show a short summary of every interface, down ones included, with extra error detail.",
     "command": "ifconfig -v -a -s",
     "keywords": [
-      "ifconfig",
       "summary",
       "every",
       "interface",
@@ -9056,7 +8484,6 @@
     "description": "Show the routing table in the netstat format.",
     "command": "route -e",
     "keywords": [
-      "route",
       "routing",
       "table",
       "netstat",
@@ -9070,7 +8497,6 @@
     "description": "List the rules held in the NAT table.",
     "command": "iptables -t nat -L",
     "keywords": [
-      "iptables",
       "nat",
       "table",
       "list",
@@ -9084,7 +8510,6 @@
     "description": "Delete the first rule in the NAT table's POSTROUTING chain.",
     "command": "iptables -t nat -D POSTROUTING 1",
     "keywords": [
-      "iptables",
       "nat",
       "delete",
       "rule",
@@ -9099,7 +8524,6 @@
     "description": "Start a hardware secure erase on a SATA device, using an empty password.",
     "command": "hdparm --security-enhanced-erase NULL {{device}}",
     "keywords": [
-      "hdparm",
       "hardware",
       "secure",
       "erase",
@@ -9114,7 +8538,6 @@
     "description": "Show the IPv4 address assigned to a network interface",
     "command": "ip -br addr show dev {{interface}} | awk '{print $3}' | cut -d/ -f1",
     "keywords": [
-      "ip",
       "address",
       "interface",
       "ipv4",
@@ -9128,7 +8551,6 @@
     "description": "Browse systemd services and start, stop, enable, or disable them",
     "command": "chkservice",
     "keywords": [
-      "chkservice",
       "systemd",
       "services",
       "start",
@@ -10078,7 +9500,6 @@
       "count",
       "installed",
       "packages",
-      "dnf",
       "fedora"
     ]
   },
@@ -10090,7 +9511,6 @@
       "count",
       "installed",
       "packages",
-      "apk",
       "alpine"
     ]
   },
@@ -10115,7 +9535,6 @@
       "count",
       "installed",
       "packages",
-      "qlist",
       "gentoo",
       "portage"
     ]
@@ -10125,7 +9544,6 @@
     "description": "Create an ext2 filesystem on a partition",
     "command": "mkfs.ext2 {{/dev/sdb1}}",
     "keywords": [
-      "mkfs.ext2",
       "ext2",
       "filesystem",
       "partition"
@@ -10136,7 +9554,6 @@
     "description": "Create an ext3 filesystem on a partition",
     "command": "mkfs.ext3 {{/dev/sdb1}}",
     "keywords": [
-      "mkfs.ext3",
       "ext3",
       "filesystem",
       "partition"
@@ -10147,7 +9564,6 @@
     "description": "Create a FAT filesystem with a volume label",
     "command": "mkfs.vfat -n {{volume_name}} {{/dev/sdb1}}",
     "keywords": [
-      "mkfs.vfat",
       "fat",
       "filesystem",
       "volume",
@@ -10159,7 +9575,6 @@
     "description": "Create a FAT filesystem with five file allocation tables",
     "command": "mkfs.vfat -f 5 {{/dev/sdb1}}",
     "keywords": [
-      "mkfs.vfat",
       "fat",
       "filesystem",
       "five",
@@ -10173,7 +9588,6 @@
     "description": "Toggle a filesystem mount option without rewriting the filesystem",
     "command": "tune2fs -o^{{nobarrier}} {{/dev/sdXN}}",
     "keywords": [
-      "tune2fs",
       "toggle",
       "filesystem",
       "mount",
@@ -10186,7 +9600,6 @@
     "description": "Load the keyboard map without printing output",
     "command": "loadkeys --quiet",
     "keywords": [
-      "loadkeys",
       "load",
       "keyboard",
       "map",
@@ -10199,7 +9612,6 @@
     "description": "Identify processes using a TCP socket",
     "command": "fuser --namespace tcp {{port}}",
     "keywords": [
-      "fuser",
       "identify",
       "processes",
       "tcp",
@@ -10211,7 +9623,6 @@
     "description": "Show errors from the current boot",
     "command": "journalctl -b --priority=3",
     "keywords": [
-      "journalctl",
       "errors",
       "current",
       "boot"
@@ -10222,7 +9633,6 @@
     "description": "Show firmware and bootloader information",
     "command": "bootctl status",
     "keywords": [
-      "bootctl",
       "firmware",
       "bootloader",
       "information"
@@ -10233,7 +9643,6 @@
     "description": "List peers on the D-Bus system bus",
     "command": "busctl list",
     "keywords": [
-      "busctl",
       "peers",
       "d-bus",
       "system",
@@ -10245,7 +9654,6 @@
     "description": "List network links and their status",
     "command": "networkctl list",
     "keywords": [
-      "networkctl",
       "network",
       "links",
       "status"
@@ -10256,7 +9664,6 @@
     "description": "Activate a NetworkManager connection by UUID",
     "command": "nmcli connection up uuid {{uuid}}",
     "keywords": [
-      "nmcli",
       "activate",
       "networkmanager",
       "connection",
@@ -10268,7 +9675,6 @@
     "description": "Deactivate a NetworkManager connection by UUID",
     "command": "nmcli connection down uuid {{uuid}}",
     "keywords": [
-      "nmcli",
       "deactivate",
       "networkmanager",
       "connection",
@@ -10280,7 +9686,6 @@
     "description": "List active inhibition locks and their reasons",
     "command": "systemd-inhibit --list",
     "keywords": [
-      "systemd-inhibit",
       "active",
       "inhibition",
       "locks",
@@ -10292,7 +9697,6 @@
     "description": "Show the cgroup and system state held by systemd-oomd",
     "command": "oomctl dump",
     "keywords": [
-      "oomctl",
       "cgroup",
       "system",
       "state",
@@ -10305,7 +9709,6 @@
     "description": "List OpenRC services and the runlevels they belong to",
     "command": "rc-update show",
     "keywords": [
-      "rc-update",
       "openrc",
       "services",
       "runlevels",
@@ -10317,7 +9720,6 @@
     "description": "Start the NTP query tool in interactive mode",
     "command": "ntpq --interactive",
     "keywords": [
-      "ntpq",
       "start",
       "ntp",
       "query",
@@ -10330,7 +9732,6 @@
     "description": "Add an APT repository",
     "command": "apt-add-repository {{repository_spec}}",
     "keywords": [
-      "apt-add-repository",
       "apt",
       "repository"
     ]
@@ -10340,7 +9741,6 @@
     "description": "Remove an APT repository",
     "command": "apt-add-repository --remove {{repository_spec}}",
     "keywords": [
-      "apt-add-repository",
       "apt",
       "repository"
     ]
@@ -10350,7 +9750,6 @@
     "description": "Add an APT repository and update the package cache",
     "command": "apt-add-repository --update {{repository_spec}}",
     "keywords": [
-      "apt-add-repository",
       "apt",
       "repository",
       "package",
@@ -10362,7 +9761,6 @@
     "description": "Enable source packages for an APT repository",
     "command": "apt-add-repository --enable-source {{repository_spec}}",
     "keywords": [
-      "apt-add-repository",
       "enable",
       "source",
       "packages",
@@ -10375,7 +9773,6 @@
     "description": "Upgrade installed Fedora packages",
     "command": "dnf5 upgrade",
     "keywords": [
-      "dnf5",
       "upgrade",
       "installed",
       "fedora",
@@ -10387,7 +9784,6 @@
     "description": "Search Fedora packages by keyword",
     "command": "dnf5 search {{keyword...}}",
     "keywords": [
-      "dnf5",
       "search",
       "fedora",
       "packages",
@@ -10399,7 +9795,6 @@
     "description": "Show details about a Fedora package",
     "command": "dnf5 info {{package}}",
     "keywords": [
-      "dnf5",
       "details",
       "about",
       "fedora",
@@ -10411,7 +9806,6 @@
     "description": "Install one or more Fedora packages",
     "command": "dnf5 install {{package...}}",
     "keywords": [
-      "dnf5",
       "install",
       "fedora",
       "packages"
@@ -10422,7 +9816,6 @@
     "description": "Remove one or more Fedora packages",
     "command": "dnf5 remove {{package...}}",
     "keywords": [
-      "dnf5",
       "fedora",
       "packages"
     ]
@@ -10432,7 +9825,6 @@
     "description": "List installed Fedora packages",
     "command": "dnf5 list --installed",
     "keywords": [
-      "dnf5",
       "fedora",
       "packages"
     ]
@@ -10442,7 +9834,6 @@
     "description": "Find the package that provides a command",
     "command": "dnf5 provides {{command}}",
     "keywords": [
-      "dnf5",
       "find",
       "package",
       "provides",
@@ -10454,7 +9845,6 @@
     "description": "Remove or expire all cached package data",
     "command": "dnf5 clean all",
     "keywords": [
-      "dnf5",
       "expire",
       "cached",
       "package",
@@ -10466,7 +9856,6 @@
     "description": "Install a package on an older RPM distribution without prompting",
     "command": "yum -y install {{package}}",
     "keywords": [
-      "yum",
       "install",
       "package",
       "older",
@@ -10480,7 +9869,6 @@
     "description": "Upgrade installed packages on an older RPM distribution",
     "command": "yum upgrade",
     "keywords": [
-      "yum",
       "upgrade",
       "installed",
       "packages",
@@ -10494,7 +9882,6 @@
     "description": "Generate a Manjaro mirrorlist using only local mirrors",
     "command": "pacman-mirrors --geoip",
     "keywords": [
-      "pacman-mirrors",
       "generate",
       "manjaro",
       "mirrorlist",
@@ -10508,7 +9895,6 @@
     "description": "View a file with the default mailcap viewer",
     "command": "see {{file}}",
     "keywords": [
-      "see",
       "view",
       "file",
       "default",
@@ -10521,7 +9907,6 @@
     "description": "Compose a file with the default mailcap editor",
     "command": "compose {{file}}",
     "keywords": [
-      "compose",
       "file",
       "default",
       "mailcap",
@@ -10533,7 +9918,6 @@
     "description": "Convert a disk image between formats",
     "command": "qemu-img convert -f {{vmdk}} -O {{qcow2}} {{input}} {{output}}",
     "keywords": [
-      "qemu-img",
       "convert",
       "disk",
       "image",
@@ -10546,7 +9930,6 @@
     "description": "Reset a VM's machine-id and prepare it for cloning",
     "command": "virt-sysprep --domain {{vm_name}} --enable {{customizations}} --hostname {{host_name}} --operation machine-id",
     "keywords": [
-      "virt-sysprep",
       "reset",
       "vm",
       "s",
@@ -10560,7 +9943,6 @@
     "description": "Select and display a running virtual machine",
     "command": "virt-viewer",
     "keywords": [
-      "virt-viewer",
       "select",
       "virtual",
       "machine"
@@ -10571,7 +9953,6 @@
     "description": "Open multiple SSH sessions in separate windows",
     "command": "mssh {{user@host1}} {{user@host2}}",
     "keywords": [
-      "mssh",
       "open",
       "multiple",
       "ssh",
@@ -10585,7 +9966,6 @@
     "description": "Read the boot log and colorize it with tspin",
     "command": "journalctl -b --follow | tspin",
     "keywords": [
-      "journalctl",
       "read",
       "boot",
       "log",
@@ -10598,7 +9978,6 @@
     "description": "Play a WAV file over the default PipeWire target",
     "command": "pw-play {{path_to_file.wav}}",
     "keywords": [
-      "pw-play",
       "play",
       "wav",
       "file",
@@ -10612,7 +9991,6 @@
     "description": "Play a WAV file at a specific volume",
     "command": "pw-play --volume={{0.1}} {{path_to_file.wav}}",
     "keywords": [
-      "pw-play",
       "play",
       "wav",
       "file",
@@ -10625,7 +10003,6 @@
     "description": "Record audio with PipeWire",
     "command": "pw-record {{path_to_file.wav}}",
     "keywords": [
-      "pw-record",
       "record",
       "audio",
       "pipewire"
@@ -10636,7 +10013,6 @@
     "description": "Record audio at a specific volume",
     "command": "pw-record --volume={{0.1}} {{path_to_file.wav}}",
     "keywords": [
-      "pw-record",
       "record",
       "audio",
       "specific",
@@ -10648,7 +10024,6 @@
     "description": "Record audio at a specific sample rate",
     "command": "pw-record --rate={{6000}} {{path_to_file.wav}}",
     "keywords": [
-      "pw-record",
       "record",
       "audio",
       "specific",
@@ -10661,7 +10036,6 @@
     "description": "Start Waydroid",
     "command": "waydroid",
     "keywords": [
-      "waydroid",
       "start"
     ]
   },
@@ -10670,7 +10044,6 @@
     "description": "Launch an Android app by package name",
     "command": "waydroid app launch {{com.example.app}}",
     "keywords": [
-      "waydroid",
       "launch",
       "android",
       "app",
@@ -10683,7 +10056,6 @@
     "description": "List disks and CD-ROM drives in short form",
     "command": "hwinfo --short --disk --cdrom",
     "keywords": [
-      "hwinfo",
       "disks",
       "cd-rom",
       "drives",
@@ -10695,7 +10067,6 @@
     "description": "Create a virtual KRFB monitor",
     "command": "krfb-virtualmonitor --resolution {{1920}}x{{1080}} --name {{monitor_name}} --password {{password}} --port {{5900}}",
     "keywords": [
-      "krfb-virtualmonitor",
       "virtual",
       "krfb",
       "monitor"
@@ -10706,7 +10077,6 @@
     "description": "Create an ISO with files larger than 2 GiB",
     "command": "genisoimage -o {{image.iso}} -allow-limited-size {{path_to_source_directory}}",
     "keywords": [
-      "genisoimage",
       "iso",
       "files",
       "larger",
@@ -10719,7 +10089,6 @@
     "description": "List optical drives available to wodim",
     "command": "wodim --devices",
     "keywords": [
-      "wodim",
       "optical",
       "drives",
       "available"
@@ -10730,7 +10099,6 @@
     "description": "Burn an audio-only disc",
     "command": "wodim dev={{dev_optical_drive}} -audio {{track.cdaudio}}",
     "keywords": [
-      "wodim",
       "burn",
       "audio-only",
       "disc"
@@ -10741,7 +10109,6 @@
     "description": "Burn a data disc and eject it when done",
     "command": "wodim -eject dev={{dev_optical_drive}} -data {{file.iso}}",
     "keywords": [
-      "wodim",
       "burn",
       "disc",
       "done"
@@ -10752,7 +10119,6 @@
     "description": "Burn a data disc track-at-once",
     "command": "wodim -tao dev={{dev_optical_drive}} -data {{file.iso}}",
     "keywords": [
-      "wodim",
       "burn",
       "disc",
       "track-at-once"
@@ -10763,7 +10129,6 @@
     "description": "Verify fingerprints for a specific user",
     "command": "fprint-verify {{username}}",
     "keywords": [
-      "fprint-verify",
       "verify",
       "fingerprints",
       "specific",
@@ -10775,7 +10140,6 @@
     "description": "Fail when a fingerprint does not match",
     "command": "fprint-verify --g-fatal-warnings",
     "keywords": [
-      "fprint-verify",
       "fail",
       "fingerprint",
       "does",
@@ -10788,7 +10152,6 @@
     "description": "Build an Arch package without checking source hashes",
     "command": "makepkg --skipchecksums",
     "keywords": [
-      "makepkg",
       "build",
       "arch",
       "package",
@@ -10802,7 +10165,6 @@
     "description": "Update only AUR packages with yay",
     "command": "yay -Sua",
     "keywords": [
-      "yay",
       "update",
       "only",
       "aur",
@@ -10814,7 +10176,6 @@
     "description": "Connect to ProtonVPN with a specific server and protocol",
     "command": "protonvpn connect {{server_name}} -p {{udp|tcp}}",
     "keywords": [
-      "protonvpn",
       "connect",
       "specific",
       "server",
@@ -10826,7 +10187,6 @@
     "description": "Connect to a random ProtonVPN server",
     "command": "protonvpn connect -r -p {{udp|tcp}}",
     "keywords": [
-      "protonvpn",
       "connect",
       "random",
       "server"
@@ -10837,7 +10197,6 @@
     "description": "Refresh ProtonVPN configuration and server data",
     "command": "protonvpn refresh",
     "keywords": [
-      "protonvpn",
       "refresh",
       "configuration",
       "server",
@@ -10849,7 +10208,6 @@
     "description": "Switch a SteamOS session to game mode",
     "command": "steamos-session-select gamescope",
     "keywords": [
-      "steamos-session-select",
       "switch",
       "steamos",
       "session",
@@ -10900,7 +10258,6 @@
     "description": "Find files modified after a calendar date",
     "command": "find {{path}} -type f -newermt {{date}}",
     "keywords": [
-      "find",
       "files",
       "modified",
       "after",
@@ -10914,7 +10271,6 @@
     "description": "Find files modified inside a date range",
     "command": "find {{path}} -type f -newermt {{from}} ! -newermt {{to}}",
     "keywords": [
-      "find",
       "files",
       "modified",
       "between",
@@ -10927,7 +10283,6 @@
     "description": "Find files accessed inside a date range",
     "command": "find {{path}} -type f -newerat {{from}} ! -newerat {{to}}",
     "keywords": [
-      "find",
       "files",
       "accessed",
       "between",
@@ -10941,7 +10296,6 @@
     "description": "Find setuid files with the symbolic permission test",
     "command": "find {{path}} -perm /u=s",
     "keywords": [
-      "find",
       "setuid",
       "suid",
       "symbolic",
@@ -10954,7 +10308,6 @@
     "description": "Find setgid files with the symbolic permission test",
     "command": "find {{path}} -perm /g=s",
     "keywords": [
-      "find",
       "setgid",
       "sgid",
       "symbolic",
@@ -10967,7 +10320,6 @@
     "description": "Find files writable by their owner, group, or others",
     "command": "find {{path}} -perm /222",
     "keywords": [
-      "find",
       "writable",
       "owner",
       "group",
@@ -10980,7 +10332,6 @@
     "description": "Find files writable by other users with a numeric permission test",
     "command": "find {{path}} -perm /002",
     "keywords": [
-      "find",
       "writable",
       "other",
       "users",
@@ -10993,7 +10344,6 @@
     "description": "Find symbolic links whose target is a directory",
     "command": "find {{path}} -type l -xtype d",
     "keywords": [
-      "find",
       "symbolic",
       "links",
       "symlinks",
@@ -11006,7 +10356,6 @@
     "description": "Fix files that still have a specified permission mode",
     "command": "find {{path}} -type f -perm {{old_permissions}} -print -exec chmod {{new_permissions}} {} \\;",
     "keywords": [
-      "find",
       "fix",
       "files",
       "old",
@@ -11021,7 +10370,6 @@
     "description": "Fix directories that still have a specified permission mode",
     "command": "find {{path}} -type d -perm {{old_permissions}} -print -exec chmod {{new_permissions}} {} \\;",
     "keywords": [
-      "find",
       "fix",
       "directories",
       "old",
@@ -11036,7 +10384,6 @@
     "description": "Show the largest files and directories under a path without crossing filesystems",
     "command": "du -ah --one-file-system {{path}} | sort --human-numeric-sort --reverse | head",
     "keywords": [
-      "du",
       "largest",
       "files",
       "directories",
@@ -11050,7 +10397,6 @@
     "description": "Show the total size of a directory and its last modification time",
     "command": "du -sh --time {{path}}",
     "keywords": [
-      "du",
       "total",
       "size",
       "directory",
@@ -11063,7 +10409,6 @@
     "description": "List only block devices with the given major device IDs",
     "command": "lsblk --nodeps --noheadings --include {{device_ids}} --output NAME",
     "keywords": [
-      "lsblk",
       "list",
       "block",
       "devices",
@@ -11078,7 +10423,6 @@
     "description": "Verify a tar file's contents while listing it",
     "command": "tar tvfW {{archive}}",
     "keywords": [
-      "tar",
       "verify",
       "check",
       "compare",
@@ -11093,7 +10437,6 @@
     "description": "Delete one member from an uncompressed tar archive in place",
     "command": "tar --delete -f {{archive}} {{entry}}",
     "keywords": [
-      "tar",
       "remove",
       "member",
       "entry",
@@ -11106,7 +10449,6 @@
     "description": "Follow new kernel messages with human-readable timestamps",
     "command": "dmesg -Tw",
     "keywords": [
-      "dmesg",
       "follow",
       "kernel",
       "messages",
@@ -11121,7 +10463,6 @@
     "description": "Show only kernel errors and warnings with human-readable timestamps",
     "command": "dmesg -T -l err,warn",
     "keywords": [
-      "dmesg",
       "kernel",
       "errors",
       "warnings",
@@ -11135,7 +10476,6 @@
     "description": "Show only errors from the kernel facility",
     "command": "sudo dmesg -T -f kern -l err",
     "keywords": [
-      "dmesg",
       "errors",
       "kernel",
       "facility",
@@ -11149,7 +10489,6 @@
     "description": "Follow the newest kernel lines on systems whose dmesg lacks follow mode",
     "command": "watch \"dmesg | tail -n {{count}}\"",
     "keywords": [
-      "dmesg",
       "follow",
       "newest",
       "kernel",
@@ -11163,7 +10502,6 @@
     "description": "Show facility and level names in each dmesg line",
     "command": "dmesg -x",
     "keywords": [
-      "dmesg",
       "show",
       "facility",
       "level",
@@ -11178,7 +10516,6 @@
     "description": "Show kernel messages only with userspace messages omitted",
     "command": "dmesg -k",
     "keywords": [
-      "dmesg",
       "kernel",
       "messages",
       "only",
@@ -11192,7 +10529,6 @@
     "description": "Clear the kernel ring buffer before reproducing an issue",
     "command": "sudo dmesg -C",
     "keywords": [
-      "dmesg",
       "clear",
       "kernel",
       "ring",
@@ -11206,7 +10542,6 @@
     "description": "Print and clear the kernel ring buffer in one step",
     "command": "sudo dmesg -c",
     "keywords": [
-      "dmesg",
       "print",
       "clear",
       "kernel",
@@ -11220,7 +10555,6 @@
     "description": "Set the kernel ring-buffer size for the current boot",
     "command": "sudo dmesg -s {{bytes}}",
     "keywords": [
-      "dmesg",
       "set",
       "kernel",
       "ring",
@@ -11235,7 +10569,6 @@
     "description": "Save a timestamped snapshot of the kernel log with the hostname and date",
     "command": "dmesg -T > /tmp/dmesg-$(hostname)-$(date +%F).txt",
     "keywords": [
-      "dmesg",
       "save",
       "snapshot",
       "kernel",
@@ -11250,7 +10583,6 @@
     "description": "Show kernel messages from the current boot",
     "command": "journalctl -k",
     "keywords": [
-      "journalctl",
       "show",
       "kernel",
       "messages",
@@ -11263,7 +10595,6 @@
     "description": "Show kernel messages from the previous boot",
     "command": "journalctl -k -b -1",
     "keywords": [
-      "journalctl",
       "kernel",
       "messages",
       "previous",
@@ -11276,7 +10607,6 @@
     "description": "Show kernel messages since a given time",
     "command": "journalctl -k --since \"{{time}}\"",
     "keywords": [
-      "journalctl",
       "kernel",
       "messages",
       "time",
@@ -11288,7 +10618,6 @@
     "description": "Show this boot's journal entries for one executable",
     "command": "journalctl -b 0 {{path/to/executable}}",
     "keywords": [
-      "journalctl",
       "boot",
       "entries",
       "executable",
@@ -11301,7 +10630,6 @@
     "description": "Print a service's current memory usage in bytes",
     "command": "systemctl show --property=MemoryCurrent {{service}} | awk -F= '{print $2}'",
     "keywords": [
-      "systemctl",
       "service",
       "memory",
       "usage",
@@ -11315,7 +10643,6 @@
     "description": "List running services without the legend at the bottom",
     "command": "systemctl --type=service --state=running --legend=false",
     "keywords": [
-      "systemctl",
       "list",
       "running",
       "services",
@@ -11329,7 +10656,6 @@
     "description": "List every masked unit",
     "command": "systemctl list-unit-files --state=masked",
     "keywords": [
-      "systemctl",
       "list",
       "masked",
       "units",
@@ -11342,7 +10668,6 @@
     "description": "Show the open file descriptors for one or more process IDs",
     "command": "lsfd --pid {{pids}}",
     "keywords": [
-      "lsfd",
       "open",
       "file",
       "descriptors",
@@ -11356,7 +10681,6 @@
     "description": "Show the cgroup membership of a process by name",
     "command": "cat /proc/$(pidof -s {{process}})/cgroup",
     "keywords": [
-      "cat",
       "cgroup",
       "membership",
       "process",
@@ -11370,7 +10694,6 @@
     "description": "Show every process with a wide cgroup column and its command line",
     "command": "ps -e -o pid,cgroup:64,args",
     "keywords": [
-      "ps",
       "processes",
       "cgroup",
       "wide",
@@ -11385,7 +10708,6 @@
     "description": "Run a command under the SCHED_BATCH scheduling policy",
     "command": "chrt --batch {{priority}} {{command}}",
     "keywords": [
-      "chrt",
       "run",
       "command",
       "scheduling",
@@ -11399,7 +10721,6 @@
     "description": "Find immutable files under a directory, suppressing unsupported filesystem errors",
     "command": "lsattr -R {{directory}} 2>/dev/null | grep -- '----i'",
     "keywords": [
-      "lsattr",
       "find",
       "immutable",
       "files",
@@ -11413,7 +10734,6 @@
     "description": "Set the immutable and no-atime-update attributes together",
     "command": "sudo chattr +iA {{file}}",
     "keywords": [
-      "chattr",
       "set",
       "immutable",
       "no-atime",
@@ -11427,7 +10747,6 @@
     "description": "Clear the immutable and no-atime-update attributes together",
     "command": "sudo chattr -iA {{file}}",
     "keywords": [
-      "chattr",
       "clear",
       "remove",
       "immutable",
@@ -11441,7 +10760,6 @@
     "description": "Set exactly the no-atime-update attribute and clear every other attribute",
     "command": "sudo chattr =A {{file}}",
     "keywords": [
-      "chattr",
       "set",
       "exactly",
       "no-atime",
@@ -11455,7 +10773,6 @@
     "description": "Remove the immutable attribute recursively from a directory tree",
     "command": "sudo chattr -R -i {{directory}}",
     "keywords": [
-      "chattr",
       "remove",
       "immutable",
       "recursive",
@@ -11468,7 +10785,6 @@
     "description": "Disable atime updates recursively for a cache directory",
     "command": "sudo chattr -R +A {{directory}}",
     "keywords": [
-      "chattr",
       "disable",
       "atime",
       "updates",
@@ -11482,7 +10798,6 @@
     "description": "Disable copy-on-write on a Btrfs file before it receives data",
     "command": "sudo chattr +C {{file}}",
     "keywords": [
-      "chattr",
       "disable",
       "copy-on-write",
       "cow",
@@ -11495,7 +10810,6 @@
     "description": "Apply an attribute while suppressing unsupported errors and branch on the exit status",
     "command": "if chattr -f +i {{file}}; then echo \"Immutable attribute applied\"; else echo \"Failed to set immutable attribute\"; fi",
     "keywords": [
-      "chattr",
       "apply",
       "attribute",
       "immutable",
@@ -11511,7 +10825,6 @@
     "description": "Set a file's version or generation number",
     "command": "sudo chattr -v {{version}} {{file}}",
     "keywords": [
-      "chattr",
       "set",
       "file",
       "version",
@@ -11524,7 +10837,6 @@
     "description": "Show the mount point and mount options for the filesystem that backs a path",
     "command": "findmnt -o TARGET,OPTIONS {{path}}",
     "keywords": [
-      "findmnt",
       "mount",
       "point",
       "options",
@@ -11538,7 +10850,6 @@
     "description": "Search the Linux audit log for events tagged with a key",
     "command": "ausearch -k {{key}}",
     "keywords": [
-      "ausearch",
       "search",
       "audit",
       "log",
@@ -11568,7 +10879,6 @@
     "description": "Print socket statistics with event counters",
     "command": "ss -n --events",
     "keywords": [
-      "ss",
       "socket",
       "statistics",
       "counters",
@@ -11581,7 +10891,6 @@
     "description": "Query several local TCP ports in one socket filter",
     "command": "ss -nt '( sport = :{{port1}} or sport = :{{port2}} )'",
     "keywords": [
-      "ss",
       "query",
       "multiple",
       "local",
@@ -11596,7 +10905,6 @@
     "description": "Print a summary of all sockets together with process names",
     "command": "ss -plants",
     "keywords": [
-      "ss",
       "summary",
       "sockets",
       "process",
@@ -11610,7 +10918,6 @@
     "description": "Show the addresses assigned to one network interface",
     "command": "ip address dev {{device}}",
     "keywords": [
-      "ip",
       "address",
       "addresses",
       "network",
@@ -11624,7 +10931,6 @@
     "description": "Limit the address listing to an interface type such as bridge or vlan",
     "command": "ip address show type {{type}}",
     "keywords": [
-      "ip",
       "address",
       "listing",
       "interface",
@@ -11639,7 +10945,6 @@
     "description": "List the system-profile generations that the NixOS bootloader can select",
     "command": "nix-env --list-generations --profile /nix/var/nix/profiles/system",
     "keywords": [
-      "nix-env",
       "list",
       "system",
       "generations",
@@ -11653,7 +10958,6 @@
     "description": "Switch the NixOS system profile to a specific generation",
     "command": "nix-env --profile /nix/var/nix/profiles/system --switch-generation {{generation}}",
     "keywords": [
-      "nix-env",
       "switch",
       "nixos",
       "system",
@@ -11666,7 +10970,6 @@
     "description": "Delete specific system-profile generations from the NixOS system profile",
     "command": "nix-env --profile /nix/var/nix/profiles/system --delete-generations {{generations}}",
     "keywords": [
-      "nix-env",
       "delete",
       "specific",
       "system",
@@ -11679,7 +10982,6 @@
     "description": "Make the currently booted NixOS generation the default boot entry",
     "command": "/run/current-system/bin/switch-to-configuration boot",
     "keywords": [
-      "switch-to-configuration",
       "make",
       "currently",
       "booted",
@@ -11695,7 +10997,6 @@
     "description": "Refresh the Arch Linux keyring from the configured keyservers",
     "command": "pacman-key --refresh-keys",
     "keywords": [
-      "pacman-key",
       "refresh",
       "arch",
       "linux",
@@ -11709,7 +11010,6 @@
     "description": "List available security patches, stripping trailing colons and duplicates",
     "command": "zypper lp | awk '{ if ($7==\"security\") { if ($11==\"update\") { print $13 } else { print $11 } } }' | sed 's/:$//' | grep -v \"^$\" | sort | uniq",
     "keywords": [
-      "zypper",
       "list",
       "security",
       "patches",
@@ -11723,7 +11023,6 @@
     "description": "Show hard-disk specifications and details",
     "command": "lshw -class disk",
     "keywords": [
-      "lshw",
       "show",
       "hard-disk",
       "disk",
@@ -11737,7 +11036,6 @@
     "description": "Collect current and previous Rancher logs from every Rancher pod into gzipped files",
     "command": "for pod in $(kubectl get pods -n cattle-system -l app=rancher --no-headers -o custom-columns=':metadata.name'); do kubectl logs -n cattle-system \"$pod\" -c rancher |& gzip > \"$pod.log.gz\"; kubectl logs -n cattle-system \"$pod\" -c rancher --previous |& gzip > \"$pod-previous.log.gz\"; done",
     "keywords": [
-      "kubectl",
       "collect",
       "current",
       "rancher",
@@ -11769,8 +11067,7 @@
       "disk",
       "uuid",
       "filesystem",
-      "type",
-      "blkid"
+      "type"
     ]
   },
   {
@@ -11780,8 +11077,7 @@
     "keywords": [
       "capabilities",
       "binary",
-      "permissions",
-      "getcap"
+      "permissions"
     ]
   },
   {
@@ -11789,7 +11085,6 @@
     "description": "Trace every process exec with arguments. Print PID, command name, and argv for new processes",
     "command": "bpftrace -e 'tracepoint:syscalls:sys_enter_exec* { printf(\"%d %s \", pid, comm); join(args->argv); }'",
     "keywords": [
-      "bpftrace",
       "trace",
       "every",
       "process",
@@ -11825,8 +11120,7 @@
       "list",
       "partition",
       "table",
-      "disks",
-      "fdisk"
+      "disks"
     ]
   }
 ]

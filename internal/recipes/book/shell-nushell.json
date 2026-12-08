@@ -68,7 +68,6 @@
     "description": "Explain how a nushell pipeline is evaluated",
     "command": "explain {|| {{command}} } | table --expand",
     "keywords": [
-      "explain",
       "pipeline",
       "evaluate",
       "debug",
@@ -124,7 +123,6 @@
       "type",
       "structure",
       "value",
-      "describe",
       "nushell"
     ]
   },
@@ -134,7 +132,6 @@
     "command": "{{value}} | metadata",
     "keywords": [
       "show",
-      "metadata",
       "pipeline",
       "value",
       "stream",
@@ -358,7 +355,6 @@
     "command": "'{{text}}' | parse '{{pattern}}'",
     "keywords": [
       "extract",
-      "parse",
       "fields",
       "text",
       "pattern",
@@ -372,7 +368,6 @@
     "command": "'{{text}}' | parse --regex '{{pattern}}'",
     "keywords": [
       "extract",
-      "parse",
       "regular",
       "expression",
       "fields",
@@ -515,7 +510,6 @@
     "command": "$'{{text}} ({{expression}})'",
     "keywords": [
       "interpolate",
-      "format",
       "string",
       "variable",
       "expression",
@@ -528,7 +522,6 @@
     "command": "[[{{columns}}]; [{{values}}]]",
     "keywords": [
       "create",
-      "table",
       "inline",
       "rows",
       "columns",
@@ -544,7 +537,6 @@
       "filter",
       "rows",
       "condition",
-      "where",
       "table",
       "query",
       "nushell"
@@ -569,7 +561,6 @@
     "description": "Select columns from a table in nushell",
     "command": "open {{path}} | select {{columns}}",
     "keywords": [
-      "select",
       "columns",
       "table",
       "project",
@@ -586,7 +577,6 @@
       "drop",
       "columns",
       "table",
-      "reject",
       "nushell"
     ]
   },
@@ -595,7 +585,6 @@
     "description": "Rename columns in a table in nushell",
     "command": "open {{path}} | rename {{columns}}",
     "keywords": [
-      "rename",
       "columns",
       "table",
       "headers",
@@ -608,7 +597,6 @@
     "command": "open {{path}} | insert {{name}} '{{value}}'",
     "keywords": [
       "add",
-      "insert",
       "column",
       "table",
       "field",
@@ -620,7 +608,6 @@
     "description": "Update a column in a table in nushell",
     "command": "open {{path}} | update {{column}} {{value}}",
     "keywords": [
-      "update",
       "change",
       "column",
       "table",
@@ -635,7 +622,6 @@
     "keywords": [
       "add",
       "update",
-      "upsert",
       "column",
       "table",
       "field",
@@ -647,7 +633,6 @@
     "description": "Move a column before another column in nushell",
     "command": "open {{path}} | move {{column}} --before {{other}}",
     "keywords": [
-      "move",
       "column",
       "reorder",
       "table",
@@ -659,7 +644,6 @@
     "description": "Merge two records in nushell",
     "command": "{ {{key}}: '{{value}}' } | merge { {{other_key}}: '{{other_value}}' }",
     "keywords": [
-      "merge",
       "combine",
       "records",
       "join",
@@ -671,7 +655,6 @@
     "description": "Append rows to a table in nushell",
     "command": "open {{path}} | append {{rows}}",
     "keywords": [
-      "append",
       "add",
       "rows",
       "table",
@@ -683,7 +666,6 @@
     "description": "Prepend rows to a table in nushell",
     "command": "open {{path}} | prepend {{rows}}",
     "keywords": [
-      "prepend",
       "add",
       "rows",
       "table",
@@ -783,7 +765,6 @@
     "description": "Show a histogram of a table column in nushell",
     "command": "open {{path}} | histogram {{column}}",
     "keywords": [
-      "histogram",
       "distribution",
       "frequency",
       "column",
@@ -798,7 +779,6 @@
     "keywords": [
       "loop",
       "iterate",
-      "each",
       "rows",
       "map",
       "table",
@@ -823,7 +803,6 @@
     "description": "Reduce a list to one value in nushell",
     "command": "[{{numbers}}] | reduce --fold 0 {|item, acc| $acc + $item }",
     "keywords": [
-      "reduce",
       "aggregate",
       "sum",
       "list",
@@ -840,7 +819,6 @@
       "index",
       "row",
       "number",
-      "enumerate",
       "list",
       "nushell"
     ]
@@ -851,7 +829,6 @@
     "command": "[{{items}}] | zip [{{other_items}}]",
     "keywords": [
       "combine",
-      "zip",
       "pair",
       "lists",
       "merge",
@@ -863,7 +840,6 @@
     "description": "Flatten nested lists in nushell",
     "command": "[{{items}}] | flatten",
     "keywords": [
-      "flatten",
       "nested",
       "lists",
       "unpack",
@@ -880,7 +856,6 @@
       "empty",
       "values",
       "list",
-      "compact",
       "nushell"
     ]
   },
@@ -891,7 +866,6 @@
     "keywords": [
       "fill",
       "missing",
-      "default",
       "null",
       "column",
       "table",
@@ -904,7 +878,6 @@
     "command": "open {{path}} | first {{count}}",
     "keywords": [
       "take",
-      "first",
       "rows",
       "head",
       "table",
@@ -917,7 +890,6 @@
     "command": "open {{path}} | last {{count}}",
     "keywords": [
       "take",
-      "last",
       "rows",
       "tail",
       "table",
@@ -929,7 +901,6 @@
     "description": "Skip the first rows of a table in nushell",
     "command": "open {{path}} | skip {{count}}",
     "keywords": [
-      "skip",
       "rows",
       "ignore",
       "table",
@@ -955,7 +926,6 @@
     "command": "open {{path}} | chunks {{size}}",
     "keywords": [
       "split",
-      "chunks",
       "batch",
       "rows",
       "table",
@@ -968,7 +938,6 @@
     "command": "[{{items}}] | window {{size}}",
     "keywords": [
       "sliding",
-      "window",
       "list",
       "pairs",
       "chunks",
@@ -981,7 +950,6 @@
     "command": "open {{path}} | every {{stride}}",
     "keywords": [
       "take",
-      "every",
       "nth",
       "stride",
       "rows",
@@ -1022,7 +990,6 @@
     "keywords": [
       "count",
       "rows",
-      "length",
       "table",
       "size",
       "nushell"
@@ -1046,7 +1013,6 @@
     "command": "open {{path}} | table --expand",
     "keywords": [
       "show",
-      "table",
       "columns",
       "untruncated",
       "nushell"
@@ -1057,7 +1023,6 @@
     "description": "Transpose table rows and columns in nushell",
     "command": "open {{path}} | transpose {{key}} {{value}}",
     "keywords": [
-      "transpose",
       "pivot",
       "rows",
       "columns",
@@ -1074,7 +1039,6 @@
       "table",
       "record",
       "header",
-      "transpose",
       "nushell"
     ]
   },
@@ -1161,7 +1125,6 @@
     "description": "Join two tables on a column in nushell",
     "command": "open {{path}} | join (open {{destination}}) {{column}}",
     "keywords": [
-      "join",
       "tables",
       "column",
       "merge",
@@ -1201,7 +1164,6 @@
     "command": "open {{path}} | get {{field}}",
     "keywords": [
       "read",
-      "get",
       "field",
       "json",
       "file",
@@ -1214,7 +1176,6 @@
     "command": "open {{path}} | get {{index}}",
     "keywords": [
       "read",
-      "get",
       "array",
       "element",
       "index",
@@ -1226,7 +1187,6 @@
     "description": "Flatten nested JSON records in nushell",
     "command": "open {{path}} | flatten",
     "keywords": [
-      "flatten",
       "nested",
       "json",
       "records",
@@ -1266,7 +1226,6 @@
     "keywords": [
       "read",
       "file",
-      "lines",
       "skip",
       "empty",
       "nushell"
@@ -1317,7 +1276,6 @@
     "description": "Save structured data as JSON in nushell",
     "command": "open {{path}} | to json | save {{destination}}",
     "keywords": [
-      "save",
       "write",
       "json",
       "file",
@@ -1330,7 +1288,6 @@
     "description": "Save structured data as CSV in nushell",
     "command": "open {{path}} | to csv | save {{destination}}",
     "keywords": [
-      "save",
       "write",
       "csv",
       "file",
@@ -1344,7 +1301,6 @@
     "command": "open --raw {{path}}",
     "keywords": [
       "read",
-      "open",
       "text",
       "file",
       "nushell"
@@ -1475,7 +1431,6 @@
       "files",
       "extension",
       "recursive",
-      "glob",
       "nushell"
     ]
   },
@@ -1489,7 +1444,6 @@
       "name",
       "pattern",
       "match",
-      "glob",
       "nushell"
     ]
   },
@@ -1502,7 +1456,6 @@
       "files",
       "recursive",
       "limit",
-      "glob",
       "nushell"
     ]
   },
@@ -1516,7 +1469,6 @@
       "only",
       "without",
       "directories",
-      "glob",
       "nushell"
     ]
   },
@@ -1527,7 +1479,6 @@
     "keywords": [
       "skip",
       "paths",
-      "glob",
       "pattern",
       "nushell"
     ]
@@ -1602,7 +1553,6 @@
     "description": "Show a histogram of file types in nushell",
     "command": "ls | histogram type",
     "keywords": [
-      "histogram",
       "file",
       "types",
       "distribution",
@@ -1644,7 +1594,6 @@
       "create",
       "temporary",
       "temp",
-      "mktemp",
       "nushell"
     ]
   },
@@ -1658,7 +1607,6 @@
       "file",
       "extension",
       "temp",
-      "mktemp",
       "nushell"
     ]
   },
@@ -1668,7 +1616,6 @@
     "command": "'{{text}}' | save {{path}}",
     "keywords": [
       "write",
-      "save",
       "text",
       "file",
       "nushell"
@@ -1680,7 +1627,6 @@
     "command": "'{{text}}' | save --append {{path}}",
     "keywords": [
       "write",
-      "save",
       "text",
       "file",
       "nushell"
@@ -1693,7 +1639,6 @@
     "keywords": [
       "overwrite",
       "write",
-      "save",
       "file",
       "pipeline",
       "nushell"
@@ -1704,7 +1649,6 @@
     "description": "Run a command when a file changes in nushell",
     "command": "watch {{path}} {|op, path, new_path| print $op $path }",
     "keywords": [
-      "watch",
       "file",
       "changes",
       "run",
@@ -1757,7 +1701,6 @@
     "command": "source ~/.config/nushell/config.nu",
     "keywords": [
       "reload",
-      "source",
       "nushell",
       "config",
       "configuration",
@@ -1773,7 +1716,6 @@
       "set",
       "immutable",
       "variable",
-      "let",
       "nushell"
     ]
   },
@@ -1799,7 +1741,6 @@
       "constant",
       "parse",
       "time",
-      "const",
       "nushell"
     ]
   },
@@ -1811,7 +1752,6 @@
       "set",
       "environment",
       "variable",
-      "env",
       "export",
       "nushell"
     ]
@@ -1825,7 +1765,6 @@
       "temporary",
       "environment",
       "variable",
-      "with-env",
       "nushell"
     ]
   },
@@ -1864,7 +1803,6 @@
       "environment",
       "variable",
       "names",
-      "env",
       "nushell"
     ]
   },
@@ -1914,7 +1852,6 @@
     "command": "alias {{name}} = {{command}}",
     "keywords": [
       "create",
-      "alias",
       "shortcut",
       "command",
       "nushell"
@@ -1930,7 +1867,6 @@
       "custom",
       "command",
       "function",
-      "def",
       "nushell"
     ]
   },
@@ -1968,7 +1904,6 @@
     "command": "source {{path}}",
     "keywords": [
       "load",
-      "source",
       "definitions",
       "script",
       "commands",
@@ -1994,7 +1929,6 @@
     "command": "module {{name}} { export def {{command}} [] { {{body}} } }",
     "keywords": [
       "create",
-      "module",
       "export",
       "command",
       "nushell"
@@ -2006,7 +1940,6 @@
     "command": "use {{module}} *",
     "keywords": [
       "import",
-      "use",
       "module",
       "definitions",
       "nushell"
@@ -2090,7 +2023,6 @@
       "path",
       "location",
       "command",
-      "which",
       "nushell"
     ]
   },
@@ -2100,7 +2032,6 @@
     "command": "input '{{prompt}} '",
     "keywords": [
       "prompt",
-      "input",
       "ask",
       "read",
       "variable",
@@ -2192,7 +2123,6 @@
     "command": "history | where command =~ '{{pattern}}' | get command",
     "keywords": [
       "search",
-      "history",
       "commands",
       "nushell",
       "shell"
@@ -2206,7 +2136,6 @@
       "show",
       "last",
       "commands",
-      "history",
       "nushell"
     ]
   },
@@ -2216,7 +2145,6 @@
     "command": "history --clear",
     "keywords": [
       "delete",
-      "history",
       "commands",
       "nushell"
     ]
@@ -2292,7 +2220,6 @@
     "keywords": [
       "replace",
       "process",
-      "exec",
       "command",
       "nushell"
     ]
@@ -2304,7 +2231,6 @@
     "keywords": [
       "run",
       "conditionally",
-      "if",
       "else",
       "branch",
       "nushell"
@@ -2315,7 +2241,6 @@
     "description": "Match a value against patterns in nushell",
     "command": "match {{value}} { '{{pattern}}' => {{result}}, _ => {{default}} }",
     "keywords": [
-      "match",
       "pattern",
       "switch",
       "branch",
@@ -2330,7 +2255,6 @@
     "keywords": [
       "catch",
       "error",
-      "try",
       "exception",
       "handle",
       "nushell"
@@ -2357,7 +2281,6 @@
       "loop",
       "iterate",
       "list",
-      "for",
       "each",
       "nushell"
     ]
@@ -2368,7 +2291,6 @@
     "command": "while {{condition}} { {{body}} }",
     "keywords": [
       "loop",
-      "while",
       "condition",
       "repeat",
       "nushell"
@@ -2383,7 +2305,6 @@
       "write",
       "same",
       "file",
-      "collect",
       "in-place",
       "nushell"
     ]
@@ -2393,7 +2314,6 @@
     "description": "Generate a sequence with a closure in nushell",
     "command": "generate {|i| if $i <= {{count}} { {out: $i, next: ($i + 1)} } } 0",
     "keywords": [
-      "generate",
       "sequence",
       "closure",
       "stream",
@@ -2411,7 +2331,6 @@
       "key",
       "value",
       "pairs",
-      "items",
       "nushell"
     ]
   },
@@ -2437,7 +2356,6 @@
       "pad",
       "string",
       "align",
-      "fill",
       "nushell"
     ]
   },
@@ -2594,7 +2512,6 @@
     "keywords": [
       "find",
       "free",
-      "port",
       "tcp",
       "network",
       "nushell"
@@ -2873,7 +2790,6 @@
     "description": "Shuffle a list in nushell",
     "command": "[{{items}}] | shuffle",
     "keywords": [
-      "shuffle",
       "randomize",
       "order",
       "list",

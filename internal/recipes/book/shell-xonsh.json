@@ -6,7 +6,6 @@
     "keywords": [
       "run",
       "execute",
-      "xonsh",
       "command",
       "one-liner",
       "shell"
@@ -91,7 +90,6 @@
     "command": "aliases |= {'g': 'git status -sb', 'gp': 'git pull'}",
     "keywords": [
       "create",
-      "aliases",
       "mapping",
       "git",
       "xonsh"
@@ -191,7 +189,6 @@
       "evaluate",
       "python",
       "code",
-      "print",
       "xonsh"
     ]
   },
@@ -308,7 +305,6 @@
     "description": "Import a Python module in xonsh",
     "command": "import json",
     "keywords": [
-      "import",
       "python",
       "module",
       "json",
@@ -440,7 +436,6 @@
     "command": "source ~/.xonshrc",
     "keywords": [
       "reload",
-      "source",
       "config",
       "rc",
       "xonsh"
@@ -452,7 +447,6 @@
     "command": "source ~/.config/xonsh/rc.xsh",
     "keywords": [
       "load",
-      "source",
       "config",
       "xdg",
       "rc",
@@ -466,7 +460,6 @@
     "keywords": [
       "show",
       "command",
-      "history",
       "xonsh"
     ]
   },
@@ -499,7 +492,6 @@
     "description": "Exit xonsh",
     "command": "exit",
     "keywords": [
-      "exit",
       "quit",
       "xonsh"
     ]

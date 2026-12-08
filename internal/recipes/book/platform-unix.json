@@ -26,7 +26,6 @@
     "description": "Find files modified today",
     "command": "find {{path}} -type f -mtime 0",
     "keywords": [
-      "find",
       "modified",
       "changed",
       "today",
@@ -236,7 +235,6 @@
     "description": "Find broken symbolic links",
     "command": "find {{path}} -xtype l",
     "keywords": [
-      "find",
       "broken",
       "dangling",
       "symlink",
@@ -272,7 +270,6 @@
       "change",
       "permissions",
       "mode",
-      "chmod",
       "access",
       "file"
     ]
@@ -283,8 +280,7 @@
     "command": "chmod +x {{path}}",
     "keywords": [
       "executable",
-      "permission",
-      "chmod"
+      "permission"
     ]
   },
   {
@@ -358,7 +354,6 @@
     "keywords": [
       "clear",
       "empty",
-      "truncate",
       "file"
     ]
   },
@@ -381,7 +376,6 @@
       "create",
       "archive",
       "compress",
-      "tar",
       "gzip",
       "folder",
       "directory",
@@ -417,8 +411,7 @@
     "keywords": [
       "list",
       "contents",
-      "archive",
-      "tar"
+      "archive"
     ]
   },
   {
@@ -428,8 +421,7 @@
     "keywords": [
       "create",
       "archive",
-      "package",
-      "zip"
+      "package"
     ]
   },
   {
@@ -439,7 +431,6 @@
     "keywords": [
       "extract",
       "unpack",
-      "unzip",
       "archive"
     ]
   },
@@ -450,7 +441,6 @@
     "keywords": [
       "extract",
       "unpack",
-      "unzip",
       "directory"
     ]
   },
@@ -460,7 +450,6 @@
     "command": "gzip {{path}}",
     "keywords": [
       "compress",
-      "gzip",
       "gz",
       "file",
       "archive"
@@ -486,8 +475,7 @@
       "string",
       "recursive",
       "folder",
-      "directory",
-      "grep"
+      "directory"
     ]
   },
   {
@@ -532,8 +520,7 @@
     "keywords": [
       "replace",
       "substitute",
-      "string",
-      "sed"
+      "string"
     ]
   },
   {
@@ -589,7 +576,6 @@
     "keywords": [
       "column",
       "field",
-      "awk",
       "text"
     ]
   },
@@ -598,7 +584,6 @@
     "description": "Sort the lines of a file",
     "command": "sort {{path}}",
     "keywords": [
-      "sort",
       "lines",
       "alphabetical",
       "file"
@@ -609,7 +594,6 @@
     "description": "Sort the lines of a file numerically",
     "command": "sort -n {{path}}",
     "keywords": [
-      "sort",
       "numeric",
       "numbers",
       "lines"
@@ -681,8 +665,7 @@
       "csv",
       "column",
       "field",
-      "first",
-      "cut"
+      "first"
     ]
   },
   {
@@ -690,7 +673,6 @@
     "description": "Base64 encode a string",
     "command": "printf '%s' '{{pattern}}' | base64",
     "keywords": [
-      "base64",
       "encode",
       "string",
       "text"
@@ -701,7 +683,6 @@
     "description": "Base64 encode a file",
     "command": "base64 {{path}}",
     "keywords": [
-      "base64",
       "encode",
       "file"
     ]
@@ -711,7 +692,6 @@
     "description": "Base64 decode a string",
     "command": "printf '%s' '{{pattern}}' | base64 -d",
     "keywords": [
-      "base64",
       "decode",
       "string",
       "text"
@@ -722,7 +702,6 @@
     "description": "Base64 decode a file",
     "command": "base64 -d {{path}}",
     "keywords": [
-      "base64",
       "decode",
       "file"
     ]
@@ -774,7 +753,6 @@
       "all",
       "running",
       "processes",
-      "ps",
       "tasks"
     ]
   },
@@ -835,8 +813,7 @@
       "using",
       "listening",
       "open",
-      "port",
-      "lsof"
+      "port"
     ]
   },
   {
@@ -844,7 +821,6 @@
     "description": "Show system uptime and load",
     "command": "uptime",
     "keywords": [
-      "uptime",
       "load",
       "system",
       "running"
@@ -855,7 +831,6 @@
     "description": "Show the top CPU processes once",
     "command": "top -b -n 1 | head -n 20",
     "keywords": [
-      "top",
       "cpu",
       "processes",
       "usage"
@@ -877,7 +852,6 @@
     "description": "Mount a device",
     "command": "sudo mount {{path}} {{destination}}",
     "keywords": [
-      "mount",
       "device",
       "disk",
       "filesystem"
@@ -889,7 +863,6 @@
     "command": "sudo umount {{path}}",
     "keywords": [
       "unmount",
-      "umount",
       "device",
       "disk"
     ]
@@ -901,8 +874,7 @@
     "keywords": [
       "users",
       "logged",
-      "sessions",
-      "who"
+      "sessions"
     ]
   },
   {
@@ -958,7 +930,6 @@
     "command": "date",
     "keywords": [
       "current",
-      "date",
       "time",
       "clock"
     ]
@@ -968,7 +939,6 @@
     "description": "Ping a host four times",
     "command": "ping -c 4 {{host}}",
     "keywords": [
-      "ping",
       "host",
       "network",
       "reachable",
@@ -995,8 +965,7 @@
       "dns",
       "lookup",
       "host",
-      "resolve",
-      "dig"
+      "resolve"
     ]
   },
   {
@@ -1031,8 +1000,7 @@
       "monitor",
       "network",
       "traffic",
-      "packets",
-      "tcpdump"
+      "packets"
     ]
   },
   {
@@ -1089,7 +1057,6 @@
     "command": "sleep {{seconds}}",
     "keywords": [
       "wait",
-      "sleep",
       "delay",
       "seconds",
       "timer"
@@ -1102,7 +1069,6 @@
     "keywords": [
       "current",
       "time",
-      "date",
       "iso",
       "timestamp"
     ]
@@ -1128,7 +1094,6 @@
     "description": "Find directories by name",
     "command": "find {{path}} -type d -name '{{pattern}}'",
     "keywords": [
-      "find",
       "directory",
       "folder",
       "glob",
@@ -1140,7 +1105,6 @@
     "description": "Find files by name ignoring case",
     "command": "find {{path}} -type f -iname '{{pattern}}'",
     "keywords": [
-      "find",
       "files",
       "name",
       "case",
@@ -1153,7 +1117,6 @@
     "description": "Find empty files",
     "command": "find {{path}} -type f -empty",
     "keywords": [
-      "find",
       "zero",
       "files"
     ]
@@ -1166,8 +1129,7 @@
       "count",
       "files",
       "directory",
-      "number",
-      "find"
+      "number"
     ]
   },
   {
@@ -1207,8 +1169,7 @@
       "kill",
       "stop",
       "process",
-      "port",
-      "fuser"
+      "port"
     ]
   },
   {
@@ -1219,8 +1180,7 @@
       "private",
       "permissions",
       "secret",
-      "key",
-      "chmod"
+      "key"
     ]
   },
   {
@@ -1232,8 +1192,7 @@
       "owner",
       "user",
       "directory",
-      "recursive",
-      "chown"
+      "recursive"
     ]
   },
   {
@@ -1241,7 +1200,6 @@
     "description": "Find world-writable files",
     "command": "find {{path}} -type f -perm -o+w",
     "keywords": [
-      "find",
       "world",
       "writable",
       "permissions",
@@ -1255,8 +1213,7 @@
     "keywords": [
       "size",
       "bytes",
-      "file",
-      "stat"
+      "file"
     ]
   },
   {
@@ -1267,8 +1224,7 @@
       "create",
       "archive",
       "compress",
-      "zst",
-      "tar"
+      "zst"
     ]
   },
   {
@@ -1279,7 +1235,6 @@
       "extract",
       "unpack",
       "zst",
-      "tar",
       "archive"
     ]
   },
@@ -1291,7 +1246,6 @@
       "password",
       "encrypt",
       "protected",
-      "zip",
       "archive"
     ]
   },
@@ -1300,7 +1254,6 @@
     "description": "Split a large file into 100 MB parts",
     "command": "split -b 100M {{path}} {{destination}}",
     "keywords": [
-      "split",
       "chunks",
       "parts",
       "large",
@@ -1325,7 +1278,6 @@
     "command": "zstd -T0 {{path}}",
     "keywords": [
       "compress",
-      "zstd",
       "file",
       "fast"
     ]
@@ -1339,7 +1291,6 @@
       "delete",
       "all",
       "containers",
-      "docker",
       "force",
       "bulk"
     ]
@@ -1353,7 +1304,6 @@
       "remove",
       "all",
       "images",
-      "docker",
       "bulk"
     ]
   },
@@ -1376,7 +1326,6 @@
     "command": "sudo -l",
     "keywords": [
       "list",
-      "sudo",
       "privileges",
       "permissions"
     ]
@@ -1389,7 +1338,6 @@
       "change",
       "shell",
       "login",
-      "chsh",
       "bash",
       "zsh",
       "fish"
@@ -1488,8 +1436,7 @@
       "add",
       "prefix",
       "lines",
-      "file",
-      "sed"
+      "file"
     ]
   },
   {
@@ -1500,8 +1447,7 @@
       "add",
       "suffix",
       "lines",
-      "file",
-      "sed"
+      "file"
     ]
   },
   {
@@ -1512,7 +1458,6 @@
       "trailing",
       "whitespace",
       "file",
-      "sed",
       "strip"
     ]
   },
@@ -1522,7 +1467,6 @@
     "command": "history | grep {{pattern}}",
     "keywords": [
       "search",
-      "history",
       "commands",
       "shell",
       "grep"
@@ -1534,7 +1478,6 @@
     "command": "time {{command}}",
     "keywords": [
       "measure",
-      "time",
       "how",
       "long",
       "takes",
@@ -1551,8 +1494,7 @@
       "convert",
       "unix",
       "timestamp",
-      "epoch",
-      "date"
+      "epoch"
     ]
   },
   {
@@ -1584,7 +1526,6 @@
     "command": "file {{path}}",
     "keywords": [
       "type",
-      "file",
       "format",
       "binary",
       "text",
@@ -1600,7 +1541,6 @@
       "mime",
       "type",
       "content",
-      "file",
       "identify"
     ]
   },
@@ -1611,7 +1551,6 @@
     "keywords": [
       "encoding",
       "charset",
-      "file",
       "text",
       "mime"
     ]
@@ -1634,7 +1573,6 @@
     "command": "basename {{path}}",
     "keywords": [
       "filename",
-      "basename",
       "strip",
       "directory",
       "base"
@@ -1647,8 +1585,7 @@
     "keywords": [
       "directory",
       "path",
-      "parent",
-      "dirname"
+      "parent"
     ]
   },
   {
@@ -1742,7 +1679,6 @@
     "description": "Find JPG and PNG images",
     "command": "find {{path}} -type f \\( -name '*.jpg' -o -name '*.png' \\)",
     "keywords": [
-      "find",
       "images",
       "photos",
       "pictures",
@@ -1757,8 +1693,7 @@
     "keywords": [
       "owned",
       "owner",
-      "files",
-      "find"
+      "files"
     ]
   },
   {
@@ -1767,8 +1702,7 @@
     "command": "find {{path}} -group {{group}}",
     "keywords": [
       "owned",
-      "files",
-      "find"
+      "files"
     ]
   },
   {
@@ -1791,8 +1725,7 @@
       "no",
       "extension",
       "suffix",
-      "files",
-      "find"
+      "files"
     ]
   },
   {
@@ -1803,8 +1736,7 @@
       "hard",
       "linked",
       "inode",
-      "files",
-      "find"
+      "files"
     ]
   },
   {
@@ -1827,8 +1759,7 @@
       "spaces",
       "whitespace",
       "filenames",
-      "files",
-      "find"
+      "files"
     ]
   },
   {
@@ -1876,7 +1807,6 @@
     "command": "locate {{pattern}}",
     "keywords": [
       "find",
-      "locate",
       "file",
       "name",
       "database",
@@ -1941,8 +1871,7 @@
       "search",
       "fixed",
       "literal",
-      "string",
-      "grep"
+      "string"
     ]
   },
   {
@@ -1954,8 +1883,7 @@
       "skip",
       "directory",
       "recursive",
-      "search",
-      "grep"
+      "search"
     ]
   },
   {
@@ -1967,8 +1895,7 @@
       "not",
       "matching",
       "exclude",
-      "lines",
-      "grep"
+      "lines"
     ]
   },
   {
@@ -1979,8 +1906,7 @@
       "whole",
       "word",
       "exact",
-      "match",
-      "grep"
+      "match"
     ]
   },
   {
@@ -1991,8 +1917,7 @@
       "search",
       "case",
       "insensitive",
-      "recursive",
-      "grep"
+      "recursive"
     ]
   },
   {
@@ -2000,7 +1925,6 @@
     "description": "Find text inside a binary file",
     "command": "strings {{path}} | grep {{pattern}}",
     "keywords": [
-      "strings",
       "binary",
       "text",
       "extract",
@@ -2050,8 +1974,7 @@
       "files",
       "process",
       "pid",
-      "handles",
-      "lsof"
+      "handles"
     ]
   },
   {
@@ -2063,8 +1986,7 @@
       "open",
       "files",
       "disk",
-      "space",
-      "lsof"
+      "space"
     ]
   },
   {
@@ -2451,7 +2373,6 @@
     "description": "Split a file into chunks of N lines",
     "command": "split -l {{count}} {{path}} {{destination}}",
     "keywords": [
-      "split",
       "chunks",
       "lines",
       "parts",
@@ -2468,8 +2389,7 @@
       "files",
       "side",
       "by",
-      "columns",
-      "paste"
+      "columns"
     ]
   },
   {
@@ -2481,8 +2401,7 @@
       "join",
       "files",
       "csv",
-      "columns",
-      "paste"
+      "columns"
     ]
   },
   {
@@ -2490,7 +2409,6 @@
     "description": "Sort a file by the second column",
     "command": "sort -k2 {{path}}",
     "keywords": [
-      "sort",
       "column",
       "field",
       "file"
@@ -2501,7 +2419,6 @@
     "description": "Sort a file by a numeric column in reverse",
     "command": "sort -k2 -nr {{path}}",
     "keywords": [
-      "sort",
       "numeric",
       "column",
       "reverse",
@@ -2513,7 +2430,6 @@
     "description": "Sort a file case-insensitively",
     "command": "sort -f {{path}}",
     "keywords": [
-      "sort",
       "case",
       "insensitive",
       "alphabetical",
@@ -2525,7 +2441,6 @@
     "description": "Sort version numbers naturally",
     "command": "sort -V {{path}}",
     "keywords": [
-      "sort",
       "version",
       "numbers",
       "natural"
@@ -2536,7 +2451,6 @@
     "description": "Sort human-readable sizes",
     "command": "sort -h {{path}}",
     "keywords": [
-      "sort",
       "sizes",
       "human",
       "readable",
@@ -2588,8 +2502,7 @@
       "first",
       "lines",
       "remove",
-      "header",
-      "tail"
+      "header"
     ]
   },
   {
@@ -2600,8 +2513,7 @@
       "print",
       "second",
       "column",
-      "field",
-      "awk"
+      "field"
     ]
   },
   {
@@ -2712,8 +2624,7 @@
       "field",
       "colon",
       "separated",
-      "passwd",
-      "cut"
+      "passwd"
     ]
   },
   {
@@ -2749,7 +2660,6 @@
       "create",
       "archive",
       "compress",
-      "tar",
       "bzip2",
       "bz2"
     ]
@@ -2761,7 +2671,6 @@
     "keywords": [
       "extract",
       "unpack",
-      "tar",
       "bzip2",
       "bz2"
     ]
@@ -2774,7 +2683,6 @@
       "create",
       "archive",
       "compress",
-      "tar",
       "xz"
     ]
   },
@@ -2785,7 +2693,6 @@
     "keywords": [
       "extract",
       "unpack",
-      "tar",
       "xz"
     ]
   },
@@ -2798,8 +2705,7 @@
       "archive",
       "exclude",
       "skip",
-      "pattern",
-      "tar"
+      "pattern"
     ]
   },
   {
@@ -2820,7 +2726,6 @@
     "command": "zip -r {{destination}} {{path}} -x '{{pattern}}'",
     "keywords": [
       "create",
-      "zip",
       "exclude",
       "skip",
       "pattern",
@@ -2833,7 +2738,6 @@
     "command": "bzip2 {{path}}",
     "keywords": [
       "compress",
-      "bzip2",
       "bz2",
       "file"
     ]
@@ -2855,7 +2759,6 @@
     "command": "xz -9 {{path}}",
     "keywords": [
       "compress",
-      "xz",
       "high",
       "ratio",
       "file"
@@ -2877,7 +2780,6 @@
     "command": "lz4 {{path}}",
     "keywords": [
       "compress",
-      "lz4",
       "fast",
       "file"
     ]
@@ -2900,7 +2802,6 @@
       "test",
       "verify",
       "check",
-      "gzip",
       "archive",
       "integrity"
     ]
@@ -2938,8 +2839,7 @@
       "archive",
       "stdout",
       "single",
-      "file",
-      "tar"
+      "file"
     ]
   },
   {
@@ -3047,8 +2947,7 @@
       "ocr",
       "extract",
       "text",
-      "image",
-      "tesseract"
+      "image"
     ]
   },
   {
@@ -3058,8 +2957,7 @@
     "keywords": [
       "extract",
       "images",
-      "pdf",
-      "pdfimages"
+      "pdf"
     ]
   },
   {
@@ -3094,8 +2992,7 @@
       "document",
       "pdf",
       "word",
-      "docx",
-      "libreoffice"
+      "docx"
     ]
   },
   {
@@ -3107,8 +3004,7 @@
       "dimensions",
       "width",
       "height",
-      "size",
-      "identify"
+      "size"
     ]
   },
   {
@@ -3119,8 +3015,7 @@
       "image",
       "metadata",
       "details",
-      "exif",
-      "identify"
+      "exif"
     ]
   },
   {
@@ -3169,8 +3064,7 @@
       "files",
       "repository",
       "repo",
-      "size",
-      "git"
+      "size"
     ]
   },
   {
@@ -3228,8 +3122,7 @@
     "keywords": [
       "zombie",
       "processes",
-      "defunct",
-      "ps"
+      "defunct"
     ]
   },
   {
@@ -3237,7 +3130,6 @@
     "description": "Kill a process by PID",
     "command": "kill {{pid}}",
     "keywords": [
-      "kill",
       "stop",
       "signal",
       "pid"
@@ -3249,7 +3141,6 @@
     "command": "kill -9 {{pid}}",
     "keywords": [
       "force",
-      "kill",
       "sigkill",
       "pid"
     ]
@@ -3261,7 +3152,6 @@
     "keywords": [
       "kernel",
       "version",
-      "uname",
       "release"
     ]
   },
@@ -3273,7 +3163,6 @@
       "show",
       "resource",
       "limits",
-      "ulimit",
       "system"
     ]
   },
@@ -3287,8 +3176,7 @@
       "backup",
       "disk",
       "image",
-      "drive",
-      "dd"
+      "drive"
     ]
   },
   {
@@ -3300,8 +3188,7 @@
       "copy",
       "duplicate",
       "disk",
-      "drive",
-      "dd"
+      "drive"
     ]
   },
   {
@@ -3309,7 +3196,6 @@
     "description": "Mount an ISO image",
     "command": "sudo mount -o loop {{path}} {{destination}}",
     "keywords": [
-      "mount",
       "iso",
       "image",
       "loop",
@@ -3321,7 +3207,6 @@
     "description": "Shut down the computer now",
     "command": "sudo shutdown -h now",
     "keywords": [
-      "shutdown",
       "power",
       "off",
       "computer",
@@ -3344,7 +3229,6 @@
     "description": "Shut down the computer in N minutes",
     "command": "sudo shutdown -h +{{count}}",
     "keywords": [
-      "shutdown",
       "schedule",
       "delay",
       "minutes",
@@ -3359,8 +3243,7 @@
     "keywords": [
       "cancel",
       "abort",
-      "scheduled",
-      "shutdown"
+      "scheduled"
     ]
   },
   {
@@ -3370,7 +3253,6 @@
     "keywords": [
       "symbols",
       "binary",
-      "nm",
       "list"
     ]
   },
@@ -3475,7 +3357,6 @@
     "description": "Find duplicate files by checksum",
     "command": "find {{path}} -type f -exec md5sum {} + | sort | uniq -w32 -d",
     "keywords": [
-      "find",
       "duplicate",
       "files",
       "checksum",
@@ -3573,8 +3454,7 @@
       "compare",
       "files",
       "byte",
-      "identical",
-      "cmp"
+      "identical"
     ]
   },
   {
@@ -3597,7 +3477,6 @@
       "encrypt",
       "directory",
       "archive",
-      "gpg",
       "password"
     ]
   },
@@ -3606,7 +3485,6 @@
     "description": "Watch disk space every two seconds",
     "command": "watch -n 2 df -h",
     "keywords": [
-      "watch",
       "monitor",
       "disk",
       "space",
@@ -3621,8 +3499,7 @@
       "show",
       "list",
       "environment",
-      "variables",
-      "env"
+      "variables"
     ]
   },
   {
@@ -3633,7 +3510,6 @@
       "current",
       "time",
       "utc",
-      "date",
       "clock"
     ]
   },
@@ -3643,7 +3519,6 @@
     "command": "date -d '{{pattern}}' +%s",
     "keywords": [
       "convert",
-      "date",
       "unix",
       "timestamp",
       "epoch"
@@ -3656,7 +3531,6 @@
     "keywords": [
       "add",
       "days",
-      "date",
       "future",
       "calculate"
     ]
@@ -3668,8 +3542,7 @@
     "keywords": [
       "current",
       "week",
-      "number",
-      "date"
+      "number"
     ]
   },
   {
@@ -3680,7 +3553,6 @@
       "day",
       "of",
       "year",
-      "date",
       "number"
     ]
   },
@@ -3693,8 +3565,7 @@
       "modified",
       "date",
       "time",
-      "mtime",
-      "stat"
+      "mtime"
     ]
   },
   {
@@ -3706,8 +3577,7 @@
       "file",
       "modification",
       "time",
-      "date",
-      "touch"
+      "date"
     ]
   },
   {
@@ -3718,7 +3588,6 @@
       "find",
       "files",
       "extension",
-      "fd",
       "search"
     ]
   },
@@ -3731,8 +3600,7 @@
       "context",
       "around",
       "matches",
-      "lines",
-      "grep"
+      "lines"
     ]
   },
   {
@@ -3744,8 +3612,7 @@
       "chain",
       "http",
       "location",
-      "url",
-      "curl"
+      "url"
     ]
   },
   {
@@ -3757,8 +3624,7 @@
       "type",
       "mime",
       "header",
-      "http",
-      "curl"
+      "http"
     ]
   },
   {
@@ -3770,8 +3636,7 @@
       "ip",
       "address",
       "lookup",
-      "short",
-      "dig"
+      "short"
     ]
   },
   {
@@ -3783,8 +3648,7 @@
       "mx",
       "mail",
       "server",
-      "lookup",
-      "dig"
+      "lookup"
     ]
   },
   {
@@ -3795,8 +3659,7 @@
       "dns",
       "txt",
       "record",
-      "lookup",
-      "dig"
+      "lookup"
     ]
   },
   {
@@ -3808,8 +3671,7 @@
       "ns",
       "name",
       "server",
-      "lookup",
-      "dig"
+      "lookup"
     ]
   },
   {
@@ -3843,7 +3705,6 @@
     "keywords": [
       "packet",
       "loss",
-      "ping",
       "network",
       "latency"
     ]
@@ -3857,7 +3718,6 @@
       "upload",
       "remote",
       "directory",
-      "rsync",
       "ssh"
     ]
   },
@@ -3870,7 +3730,6 @@
       "download",
       "remote",
       "directory",
-      "rsync",
       "ssh"
     ]
   },
@@ -3895,8 +3754,7 @@
       "command",
       "every",
       "file",
-      "find",
-      "xargs"
+      "find"
     ]
   },
   {
@@ -3908,8 +3766,7 @@
       "remove",
       "files",
       "find",
-      "safely",
-      "xargs"
+      "safely"
     ]
   },
   {
@@ -3918,7 +3775,6 @@
     "command": "find {{path}} -type f -print0 | xargs -0 -P {{count}} {{command}}",
     "keywords": [
       "parallel",
-      "xargs",
       "multiple",
       "files",
       "jobs"
@@ -3932,8 +3788,7 @@
       "write",
       "sudo",
       "root",
-      "file",
-      "tee"
+      "file"
     ]
   },
   {
@@ -3944,7 +3799,6 @@
       "bootable",
       "usb",
       "iso",
-      "dd",
       "write",
       "image"
     ]
@@ -3957,7 +3811,6 @@
       "clone",
       "disk",
       "drive",
-      "dd",
       "copy",
       "backup"
     ]
@@ -3970,7 +3823,6 @@
       "create",
       "random",
       "file",
-      "dd",
       "bytes"
     ]
   },
@@ -3982,8 +3834,7 @@
       "benchmark",
       "disk",
       "write",
-      "speed",
-      "dd"
+      "speed"
     ]
   },
   {
@@ -4003,7 +3854,6 @@
     "command": "yes | {{command}}",
     "keywords": [
       "answer",
-      "yes",
       "prompt",
       "automatic",
       "confirm"
@@ -4017,8 +3867,7 @@
       "view",
       "file",
       "line",
-      "numbers",
-      "less"
+      "numbers"
     ]
   },
   {
@@ -4030,8 +3879,7 @@
       "file",
       "grow",
       "log",
-      "tail",
-      "less"
+      "tail"
     ]
   },
   {
@@ -4064,8 +3912,7 @@
       "set",
       "default",
       "permissions",
-      "private",
-      "umask"
+      "private"
     ]
   },
   {
@@ -4076,7 +3923,6 @@
       "copy",
       "file",
       "permissions",
-      "install",
       "mode"
     ]
   },
@@ -4087,8 +3933,7 @@
     "keywords": [
       "list",
       "disk",
-      "partitions",
-      "parted"
+      "partitions"
     ]
   },
   {
@@ -4099,8 +3944,7 @@
       "create",
       "partition",
       "table",
-      "gpt",
-      "parted"
+      "gpt"
     ]
   },
   {
@@ -4111,8 +3955,7 @@
       "show",
       "listening",
       "tcp",
-      "ports",
-      "netstat"
+      "ports"
     ]
   },
   {
@@ -4134,8 +3977,7 @@
       "forward",
       "local",
       "port",
-      "remote",
-      "socat"
+      "remote"
     ]
   },
   {
@@ -4146,8 +3988,7 @@
       "listen",
       "tcp",
       "port",
-      "receive",
-      "socat"
+      "receive"
     ]
   },
   {
@@ -4159,8 +4000,7 @@
       "command",
       "specific",
       "time",
-      "schedule",
-      "at"
+      "schedule"
     ]
   },
   {
@@ -4171,8 +4011,7 @@
       "show",
       "virtual",
       "memory",
-      "statistics",
-      "vmstat"
+      "statistics"
     ]
   },
   {
@@ -4184,8 +4023,7 @@
       "item",
       "find",
       "search",
-      "secrets",
-      "op"
+      "secrets"
     ]
   },
   {
@@ -4197,8 +4035,7 @@
       "orf",
       "raw",
       "jpeg",
-      "photo",
-      "dcraw"
+      "photo"
     ]
   },
   {
@@ -4222,8 +4059,7 @@
       "encoding",
       "utf16",
       "utf8",
-      "file",
-      "iconv"
+      "file"
     ]
   },
   {
@@ -4235,8 +4071,7 @@
       "invalid",
       "utf8",
       "encoding",
-      "clean",
-      "iconv"
+      "clean"
     ]
   },
   {
@@ -4247,8 +4082,7 @@
       "list",
       "encodings",
       "search",
-      "charset",
-      "iconv"
+      "charset"
     ]
   },
   {
@@ -4257,7 +4091,6 @@
     "command": "hexdump -C {{path}}",
     "keywords": [
       "hex",
-      "hexdump",
       "ascii",
       "bytes",
       "inspect",
@@ -4273,8 +4106,7 @@
       "diff",
       "archive",
       "zip",
-      "tarball",
-      "pkgdiff"
+      "tarball"
     ]
   },
   {
@@ -4287,8 +4119,7 @@
       "standard",
       "input",
       "stdin",
-      "write",
-      "cat"
+      "write"
     ]
   },
   {
@@ -4301,7 +4132,6 @@
       "protected",
       "file",
       "sudo",
-      "tee",
       "root",
       "permission"
     ]
@@ -4318,7 +4148,6 @@
       "two",
       "seconds",
       "monitor",
-      "watch",
       "repeat"
     ]
   },
@@ -4329,7 +4158,6 @@
     "keywords": [
       "reload",
       "source",
-      "tmux",
       "configuration",
       "config",
       "conf",
@@ -4342,7 +4170,6 @@
     "command": "mv ~/.asdf/shims ~/.asdf/shims-bak && asdf reshim",
     "keywords": [
       "force",
-      "asdf",
       "rebuild",
       "shims",
       "reshim",
@@ -4359,8 +4186,7 @@
       "file",
       "printer",
       "command",
-      "line",
-      "lpr"
+      "line"
     ]
   },
   {
@@ -4373,7 +4199,6 @@
       "copies",
       "specific",
       "printer",
-      "lpr",
       "count"
     ]
   },
@@ -4388,8 +4213,7 @@
       "file",
       "manager",
       "explorer",
-      "autojump",
-      "jo"
+      "autojump"
     ]
   },
   {
@@ -4403,7 +4227,6 @@
       "errors",
       "lint",
       "validate",
-      "tidy",
       "find"
     ]
   },
@@ -4417,7 +4240,6 @@
       "biggest",
       "blobs",
       "files",
-      "git",
       "history",
       "size",
       "prune",
@@ -4436,8 +4258,7 @@
       "git",
       "directory",
       "history",
-      "repository",
-      "du"
+      "repository"
     ]
   },
   {
@@ -4445,7 +4266,6 @@
     "description": "Show processes with open internet connections",
     "command": "lsof -P -i -n",
     "keywords": [
-      "lsof",
       "network",
       "connections",
       "process",
@@ -4458,7 +4278,6 @@
     "description": "List every listening TCP and UDP port with its process",
     "command": "lsof -Pan -i tcp -i udp",
     "keywords": [
-      "lsof",
       "listening",
       "tcp",
       "udp",
@@ -4471,7 +4290,6 @@
     "description": "Show the working directory of a process",
     "command": "lsof -p {{pid}} | grep cwd",
     "keywords": [
-      "lsof",
       "process",
       "working",
       "directory",
@@ -4483,7 +4301,6 @@
     "description": "Show the largest open files under a path",
     "command": "lsof {{path}} | awk '{ if($7 > 1048576) print $7/1048576 \"MB\" \" \" $9 \" \" $1 }' | sort -n -u | tail | column -t",
     "keywords": [
-      "lsof",
       "largest",
       "open",
       "files",
@@ -4496,7 +4313,6 @@
     "description": "Show which processes use a file or directory",
     "command": "fuser -v {{path}}",
     "keywords": [
-      "fuser",
       "process",
       "file",
       "directory",
@@ -4509,7 +4325,6 @@
     "description": "Show the process listening on a UDP port",
     "command": "fuser -v {{port}}/udp",
     "keywords": [
-      "fuser",
       "process",
       "listening",
       "udp",
@@ -4521,7 +4336,6 @@
     "description": "Show a scrollable process tree with full details",
     "command": "ps awwfux | less -S",
     "keywords": [
-      "ps",
       "process",
       "tree",
       "details",
@@ -4533,7 +4347,6 @@
     "description": "Compare the file trees of two directories",
     "command": "diff <(cd {{path}} && find | sort) <(cd {{destination}} && find | sort)",
     "keywords": [
-      "diff",
       "compare",
       "directory",
       "trees",
@@ -4546,7 +4359,6 @@
     "description": "Compare the output of two commands",
     "command": "diff <({{command1}}) <({{command2}})",
     "keywords": [
-      "diff",
       "compare",
       "output",
       "commands"
@@ -4557,7 +4369,6 @@
     "description": "Compare two JSON files side by side",
     "command": "vimdiff <(jq -S . {{path}}) <(jq -S . {{destination}})",
     "keywords": [
-      "vimdiff",
       "compare",
       "json",
       "files",
@@ -4570,7 +4381,6 @@
     "description": "Show the top IP addresses in an access log",
     "command": "tail -n 10000 {{path}} | awk '{print $1}' | sort | uniq -c | sort -n | tail",
     "keywords": [
-      "tail",
       "access",
       "log",
       "top",
@@ -4585,7 +4395,6 @@
     "description": "Show only server errors from a live web log",
     "command": "tail -n 100 -f {{path}} | grep 'HTTP/[1-2].[0-1]\" [5]'",
     "keywords": [
-      "tail",
       "web",
       "log",
       "server",
@@ -4599,7 +4408,6 @@
     "description": "Show the system boot time from the who login records",
     "command": "who -b",
     "keywords": [
-      "who",
       "boot",
       "time",
       "login",
@@ -4612,7 +4420,6 @@
     "description": "Show the most recent reboots",
     "command": "last -x reboot | head -n 5",
     "keywords": [
-      "last",
       "reboot",
       "history",
       "recent",
@@ -4624,7 +4431,6 @@
     "description": "Start a detached screen session",
     "command": "screen -d -m {{command}}",
     "keywords": [
-      "screen",
       "detached",
       "session",
       "start",
@@ -4636,7 +4442,6 @@
     "description": "Attach to a detached screen session",
     "command": "screen -r -d {{pid}}",
     "keywords": [
-      "screen",
       "attach",
       "detached",
       "session",
@@ -4648,7 +4453,6 @@
     "description": "Show the twenty biggest directories with human-readable sizes",
     "command": "du {{path}} | sort -r -n | awk '{split(\"K M G\",v); s=1; while($1>1024){$1/=1024; s++} print int($1)\" \"v[s]\"\\t\"$2}' | head -n 20",
     "keywords": [
-      "du",
       "directories",
       "biggest",
       "size",
@@ -4661,7 +4465,6 @@
     "description": "Test a TLS connection and print the certificate chain",
     "command": "echo | openssl s_client -connect {{host}}:{{port}} -showcerts",
     "keywords": [
-      "openssl",
       "tls",
       "connection",
       "certificate",
@@ -4674,7 +4477,6 @@
     "description": "Test a TLS connection with SNI and certificate status",
     "command": "echo | openssl s_client -showcerts -servername {{host}} -connect {{host}}:{{port}}",
     "keywords": [
-      "openssl",
       "tls",
       "sni",
       "certificate",
@@ -4687,7 +4489,6 @@
     "description": "Test a TLS connection with a specific protocol version",
     "command": "openssl s_client -tls1_2 -connect {{host}}:{{port}}",
     "keywords": [
-      "openssl",
       "tls",
       "protocol",
       "version",
@@ -4699,7 +4500,6 @@
     "description": "Generate an RSA private key",
     "command": "openssl genrsa -out {{destination}} 4096",
     "keywords": [
-      "openssl",
       "generate",
       "rsa",
       "private",
@@ -4712,7 +4512,6 @@
     "description": "Generate a self-signed certificate",
     "command": "openssl req -x509 -newkey rsa:4096 -nodes -keyout {{key}} -out {{cert}} -days 365 -subj '/CN={{host}}'",
     "keywords": [
-      "openssl",
       "generate",
       "self-signed",
       "certificate",
@@ -4724,7 +4523,6 @@
     "description": "Generate a certificate signing request",
     "command": "openssl req -new -key {{key}} -out {{csr}}",
     "keywords": [
-      "openssl",
       "generate",
       "certificate",
       "signing",
@@ -4737,7 +4535,6 @@
     "description": "Extract certificates from a PKCS#12 file",
     "command": "openssl pkcs12 -in {{path}} -nodes -out {{destination}}",
     "keywords": [
-      "openssl",
       "extract",
       "certificates",
       "pkcs12",
@@ -4750,7 +4547,6 @@
     "description": "Show the contents of a certificate",
     "command": "openssl x509 -noout -text -in {{path}}",
     "keywords": [
-      "openssl",
       "show",
       "certificate",
       "contents",
@@ -4763,7 +4559,6 @@
     "description": "Check whether a private key and certificate match",
     "command": "(openssl rsa -noout -modulus -in {{key}} | openssl md5; openssl x509 -noout -modulus -in {{cert}} | openssl md5) | uniq",
     "keywords": [
-      "openssl",
       "check",
       "private",
       "key",
@@ -4776,7 +4571,6 @@
     "description": "Capture traffic for a host and port",
     "command": "tcpdump -ne -i {{interface}} -Q in host {{host}} and port {{port}}",
     "keywords": [
-      "tcpdump",
       "capture",
       "traffic",
       "host",
@@ -4789,7 +4583,6 @@
     "description": "Capture packets to a pcap file",
     "command": "tcpdump -ne -i {{interface}} -Q in host {{host}} and port {{port}} -c {{count}} -w {{destination}}",
     "keywords": [
-      "tcpdump",
       "capture",
       "packets",
       "pcap",
@@ -4802,7 +4595,6 @@
     "description": "Show HTTP payload as ASCII",
     "command": "tcpdump -i {{interface}} -A -s0 port {{port}}",
     "keywords": [
-      "tcpdump",
       "http",
       "payload",
       "ascii",
@@ -4815,7 +4607,6 @@
     "description": "Extract HTTP User-Agent headers from traffic",
     "command": "tcpdump -ei {{interface}} -nn -A -s1500 -l | grep 'User-Agent:'",
     "keywords": [
-      "tcpdump",
       "http",
       "user-agent",
       "headers",
@@ -4828,7 +4619,6 @@
     "description": "Rotate capture files hourly",
     "command": "tcpdump -ei {{interface}} -w {{destination}}-%H.pcap -G 3600 -C 200",
     "keywords": [
-      "tcpdump",
       "rotate",
       "capture",
       "files",
@@ -4841,7 +4631,6 @@
     "description": "Search packet payloads for a string",
     "command": "ngrep -d {{interface}} '{{pattern}}'",
     "keywords": [
-      "ngrep",
       "search",
       "packet",
       "payload",
@@ -4854,7 +4643,6 @@
     "description": "Send a TCP SYN to a port",
     "command": "hping3 -V -c 1 -S -p {{port}} {{host}}",
     "keywords": [
-      "hping3",
       "tcp",
       "syn",
       "port",
@@ -4867,7 +4655,6 @@
     "description": "Send an ICMP echo request",
     "command": "hping3 -V -c 1 -1 -C 8 {{host}}",
     "keywords": [
-      "hping3",
       "icmp",
       "echo",
       "ping",
@@ -4879,7 +4666,6 @@
     "description": "Send a directory over TCP with tar",
     "command": "tar czf - {{path}} | nc {{host}} {{port}}",
     "keywords": [
-      "nc",
       "netcat",
       "send",
       "directory",
@@ -4893,7 +4679,6 @@
     "description": "Receive a directory over TCP with tar",
     "command": "nc -l {{port}} | tar xzf -",
     "keywords": [
-      "nc",
       "netcat",
       "receive",
       "directory",
@@ -4907,7 +4692,6 @@
     "description": "Test a TLS connection with SNI",
     "command": "gnutls-cli -p {{port}} {{host}}",
     "keywords": [
-      "gnutls-cli",
       "tls",
       "sni",
       "test",
@@ -4920,7 +4704,6 @@
     "description": "Test a TLS connection without SNI using gnutls",
     "command": "gnutls-cli --disable-sni -p {{port}} {{host}}",
     "keywords": [
-      "gnutls-cli",
       "tls",
       "sni",
       "disable",
@@ -4933,7 +4716,6 @@
     "description": "Test a remote TCP port",
     "command": "socat - TCP4:{{host}}:{{port}}",
     "keywords": [
-      "socat",
       "test",
       "remote",
       "tcp",
@@ -4946,7 +4728,6 @@
     "description": "Forward TCP traffic to a Unix socket",
     "command": "socat TCP-LISTEN:{{port}},bind=127.0.0.1,reuseaddr,fork,su=nobody UNIX-CLIENT:{{path}}",
     "keywords": [
-      "socat",
       "forward",
       "tcp",
       "unix",
@@ -4959,7 +4740,6 @@
     "description": "Show the number of connections per remote host",
     "command": "netstat -an | awk '/ESTABLISHED/ { split($5,ip,\":\"); if (ip[1] !~ /^$/) print ip[1] }' | sort | uniq -c | sort -nr",
     "keywords": [
-      "netstat",
       "connections",
       "remote",
       "host",
@@ -4972,7 +4752,6 @@
     "description": "Sync remote data as root using sudo",
     "command": "rsync -avz --rsync-path='sudo rsync' {{path}}/ {{user}}@{{host}}:{{destination}}/",
     "keywords": [
-      "rsync",
       "sync",
       "remote",
       "root",
@@ -4985,7 +4764,6 @@
     "description": "Preview rsync changes without copying files",
     "command": "rsync -avn --progress {{path}}/ {{destination}}/",
     "keywords": [
-      "rsync",
       "preview",
       "dry-run",
       "changes",
@@ -4998,7 +4776,6 @@
     "description": "Exclude a pattern while syncing",
     "command": "rsync -av --exclude '{{pattern}}' {{path}}/ {{destination}}/",
     "keywords": [
-      "rsync",
       "pattern",
       "sync",
       "copy"
@@ -5009,7 +4786,6 @@
     "description": "Resolve a domain with an external DNS server",
     "command": "host {{host}} 1.1.1.1",
     "keywords": [
-      "host",
       "resolve",
       "domain",
       "dns",
@@ -5022,7 +4798,6 @@
     "description": "Show the SOA record for a domain",
     "command": "host -t SOA {{host}}",
     "keywords": [
-      "host",
       "soa",
       "record",
       "domain",
@@ -5035,7 +4810,6 @@
     "description": "Show only the answer section",
     "command": "dig +noall +answer {{host}}",
     "keywords": [
-      "dig",
       "answer",
       "section",
       "dns",
@@ -5047,7 +4821,6 @@
     "description": "Trace DNS resolution from the root",
     "command": "dig +trace {{host}}",
     "keywords": [
-      "dig",
       "trace",
       "dns",
       "resolution",
@@ -5060,7 +4833,6 @@
     "description": "Query a specific DNS server",
     "command": "dig @1.1.1.1 {{host}}",
     "keywords": [
-      "dig",
       "query",
       "specific",
       "dns",
@@ -5073,7 +4845,6 @@
     "description": "Generate a certificate with a 4096-bit key",
     "command": "certbot certonly --standalone --rsa-key-size 4096 -d {{host}}",
     "keywords": [
-      "certbot",
       "certificate",
       "generate",
       "4096",
@@ -5086,7 +4857,6 @@
     "description": "Renew all certificates as a dry run",
     "command": "certbot renew --dry-run",
     "keywords": [
-      "certbot",
       "renew",
       "certificates",
       "letsencrypt"
@@ -5097,7 +4867,6 @@
     "description": "Print lines matching a pattern",
     "command": "awk '/{{pattern}}/' {{path}}",
     "keywords": [
-      "awk",
       "print",
       "lines",
       "matching",
@@ -5110,7 +4879,6 @@
     "description": "Print lines not matching a pattern",
     "command": "awk '!/{{pattern}}/' {{path}}",
     "keywords": [
-      "awk",
       "print",
       "lines",
       "not",
@@ -5124,7 +4892,6 @@
     "description": "Print matching lines with line numbers",
     "command": "awk '/{{pattern}}/ {print NR \": \" $0}' {{path}}",
     "keywords": [
-      "awk",
       "print",
       "matching",
       "lines",
@@ -5137,7 +4904,6 @@
     "description": "Print the last column of a file",
     "command": "awk '{print $NF}' {{path}}",
     "keywords": [
-      "awk",
       "print",
       "last",
       "column",
@@ -5150,7 +4916,6 @@
     "description": "Print lines longer than 80 characters",
     "command": "awk 'length > 80' {{path}}",
     "keywords": [
-      "awk",
       "print",
       "lines",
       "longer",
@@ -5163,7 +4928,6 @@
     "description": "Print lines shorter than 80 characters",
     "command": "awk 'length < 80' {{path}}",
     "keywords": [
-      "awk",
       "print",
       "lines",
       "shorter",
@@ -5176,7 +4940,6 @@
     "description": "Double-space a file",
     "command": "awk '{print; print \"\"}' {{path}}",
     "keywords": [
-      "awk",
       "double",
       "space",
       "lines",
@@ -5189,7 +4952,6 @@
     "description": "Print the line after each match",
     "command": "awk '/{{pattern}}/ {print; getline; print}' {{path}}",
     "keywords": [
-      "awk",
       "print",
       "line",
       "after",
@@ -5202,7 +4964,6 @@
     "description": "Delete leading whitespace",
     "command": "awk '{sub(/^[ \\t]+/, \"\")}1' {{path}}",
     "keywords": [
-      "awk",
       "delete",
       "leading",
       "whitespace",
@@ -5215,7 +4976,6 @@
     "description": "Delete a matching line and the next N lines",
     "command": "sed '/{{pattern}}/,+{{count}}d' {{path}}",
     "keywords": [
-      "sed",
       "delete",
       "matching",
       "line",
@@ -5228,7 +4988,6 @@
     "description": "Delete lines between two patterns",
     "command": "sed '/{{start}}/,/{{end}}/d' {{path}}",
     "keywords": [
-      "sed",
       "delete",
       "lines",
       "between",
@@ -5251,7 +5010,6 @@
     "description": "Exclude multiple patterns",
     "command": "grep -v -e '{{pattern}}' -e '{{pattern2}}' {{path}}",
     "keywords": [
-      "grep",
       "exclude",
       "multiple",
       "patterns",
@@ -5263,7 +5021,6 @@
     "description": "Print only the matching part of each line",
     "command": "grep -o '{{pattern}}' {{path}}",
     "keywords": [
-      "grep",
       "print",
       "only",
       "matching",
@@ -5276,7 +5033,6 @@
     "description": "Remove executable permissions from files in the current directory",
     "command": "chmod -R -x+X *",
     "keywords": [
-      "chmod",
       "remove",
       "executable",
       "permissions",
@@ -5289,7 +5045,6 @@
     "description": "Remove non-printable characters",
     "command": "tr -cd '[:print:]\\n' < {{path}}",
     "keywords": [
-      "tr",
       "remove",
       "non-printable",
       "characters",
@@ -5302,7 +5057,6 @@
     "description": "Reset a garbled terminal",
     "command": "reset",
     "keywords": [
-      "reset",
       "terminal",
       "garbled",
       "stty",
@@ -5332,8 +5086,7 @@
       "contents",
       "download",
       "view",
-      "less",
-      "curl"
+      "less"
     ]
   },
   {
@@ -5345,7 +5098,6 @@
       "manual",
       "page",
       "section",
-      "man",
       "documentation",
       "file formats"
     ]
@@ -5359,8 +5111,7 @@
       "suspend",
       "process",
       "pid",
-      "signal",
-      "kill"
+      "signal"
     ]
   },
   {
@@ -5413,8 +5164,7 @@
       "string",
       "hex",
       "hexadecimal",
-      "encoding",
-      "hexdump"
+      "encoding"
     ]
   },
   {
@@ -5428,8 +5178,7 @@
       "utf16",
       "encoding",
       "bytes",
-      "hexdump",
-      "iconv"
+      "hexdump"
     ]
   },
   {
@@ -5443,7 +5192,6 @@
       "user",
       "login",
       "shell",
-      "sudo",
       "su"
     ]
   },
@@ -5458,7 +5206,6 @@
       "nix",
       "nix packages",
       "nixos",
-      "nix-env",
       "nix-env -q"
     ]
   },
@@ -5470,8 +5217,7 @@
       "install",
       "package",
       "attribute",
-      "nix",
-      "nix-env"
+      "nix"
     ]
   },
   {
@@ -5484,7 +5230,6 @@
       "available",
       "ruby",
       "versions",
-      "rbenv",
       "install"
     ]
   },
@@ -5495,8 +5240,7 @@
     "keywords": [
       "install",
       "ruby",
-      "version",
-      "rbenv"
+      "version"
     ]
   },
   {
@@ -5509,8 +5253,7 @@
       "default",
       "ruby",
       "version",
-      "switch",
-      "rbenv"
+      "switch"
     ]
   },
   {
@@ -5520,8 +5263,7 @@
     "keywords": [
       "install",
       "terraform",
-      "version",
-      "tfenv"
+      "version"
     ]
   },
   {
@@ -5531,8 +5273,7 @@
     "keywords": [
       "select",
       "terraform",
-      "version",
-      "tfenv"
+      "version"
     ]
   },
   {
@@ -5540,7 +5281,6 @@
     "description": "Render Markdown from standard input instead of a file.",
     "command": "cat {{path}} | rich - --markdown --force-terminal",
     "keywords": [
-      "rich",
       "render",
       "standard",
       "input",
@@ -5553,7 +5293,6 @@
     "description": "Apply a batch edit to every file in a tree without the interactive fzf preview.",
     "command": "find {{path}} -type f | sad '{{pattern}}' '{{replacement}}' --commit >/dev/null",
     "keywords": [
-      "sad",
       "batch-edit",
       "apply",
       "batch",
@@ -5568,7 +5307,6 @@
     "description": "Use sad's exact-string mode for a tree-wide edit.",
     "command": "find {{path}} -type f | sad -e '{{literal}}' '{{replacement}}' --commit >/dev/null",
     "keywords": [
-      "sad",
       "batch-edit",
       "exact-string",
       "mode",
@@ -5581,7 +5319,6 @@
     "description": "Query JSON with dasel's unified selector syntax.",
     "command": "cat {{path}} | dasel -i json '{{selector}}'",
     "keywords": [
-      "dasel",
       "query",
       "json",
       "unified",
@@ -5596,7 +5333,6 @@
     "description": "Convert JSON documents to YAML with dasel's output flag.",
     "command": "cat {{path}} | dasel -i json -o yaml",
     "keywords": [
-      "dasel",
       "json",
       "yaml",
       "convert",
@@ -5610,7 +5346,6 @@
     "description": "Recursively find every value for a key at any depth.",
     "command": "cat {{path}} | dasel -i json '..{{key}}'",
     "keywords": [
-      "dasel",
       "recursively",
       "find",
       "key",
@@ -5626,7 +5361,6 @@
     "description": "Find every record whose field matches a value.",
     "command": "cat {{path}} | dasel -i json 'search({{key}} == \"{{value}}\")'",
     "keywords": [
-      "dasel",
       "find",
       "record",
       "field",
@@ -5639,7 +5373,6 @@
     "description": "Render JSON as a table with the Go implementation of tv, then keep the header visible while scrolling.",
     "command": "cat {{path}} | tvgo | less --header 3",
     "keywords": [
-      "tvgo",
       "tidy-viewer",
       "go",
       "render",
@@ -5654,7 +5387,6 @@
     "description": "Extract link targets from an HTML file and make relative URLs absolute.",
     "command": "cat {{path}} | htmlq --base {{url}} --attribute href a",
     "keywords": [
-      "htmlq",
       "extract",
       "link",
       "targets",
@@ -5669,7 +5401,6 @@
     "description": "Print the text inside selected elements while dropping whitespace-only nodes.",
     "command": "cat {{path}} | htmlq -w --text {{selector}}",
     "keywords": [
-      "htmlq",
       "inside",
       "selected",
       "elements",
@@ -5687,7 +5418,6 @@
     "description": "Use named capture groups to build a command from each CSV line.",
     "command": "cat {{path}} | rargs -p '(?P<url>.*),(?P<filename>.*)' wget {url} -O {filename}",
     "keywords": [
-      "rargs",
       "xargs",
       "named",
       "capture",
@@ -5701,7 +5431,6 @@
     "description": "Split input on a custom delimiter before applying the pattern.",
     "command": "cat /etc/passwd | rargs -d: echo -e 'id: \"{1}\" name: \"{5}\"'",
     "keywords": [
-      "rargs",
       "xargs",
       "split",
       "input",
@@ -5716,7 +5445,6 @@
     "description": "Convert only the first 15 characters of each line to a Unix timestamp.",
     "command": "cat {{path}} | teip -c 1-15 -- date -f- +%s",
     "keywords": [
-      "teip",
       "fields",
       "csv",
       "only",
@@ -5731,7 +5459,6 @@
     "description": "Run a replacement only on lines that match a pattern.",
     "command": "cat {{path}} | teip -g {{pattern}} -- sed 's/{{from}}/{{to}}/'",
     "keywords": [
-      "teip",
       "fields",
       "csv",
       "replacement",
@@ -5749,7 +5476,6 @@
     "description": "Uppercase one field of a CSV while leaving the rest unchanged.",
     "command": "cat {{path}} | teip --csv -f {{field}} -- tr a-z A-Z",
     "keywords": [
-      "teip",
       "fields",
       "uppercase",
       "one",
@@ -5763,7 +5489,6 @@
     "description": "Uppercase a field range in TSV input.",
     "command": "cat {{path}} | teip -D '\\t' -f 2-4 -- tr a-z A-Z",
     "keywords": [
-      "teip",
       "fields",
       "csv",
       "uppercase",
@@ -5778,7 +5503,6 @@
     "description": "Mask the lines around each match, using grep to choose the target region.",
     "command": "cat {{path}} | teip -e 'grep -n -C 3 {{pattern}}' -- sed 's/./@/g'",
     "keywords": [
-      "teip",
       "fields",
       "csv",
       "mask",
@@ -5792,7 +5516,6 @@
     "description": "Extract the first colon-separated field from every line.",
     "command": "cat /etc/passwd | hawk -d: -m 'head'",
     "keywords": [
-      "hawk",
       "extract",
       "first",
       "colon-separated",
@@ -5807,7 +5530,6 @@
     "description": "Render a list of paths as a tree.",
     "command": "find {{path}} | forest",
     "keywords": [
-      "forest",
       "render",
       "list",
       "paths",
@@ -5824,7 +5546,6 @@
     "description": "Extract PDF text in content-stream order instead of the default reading order.",
     "command": "pdftotext -raw {{path}} -",
     "keywords": [
-      "pdftotext",
       "extract",
       "text",
       "content-stream",
@@ -5841,7 +5562,6 @@
     "description": "Extract PDF text without form-feed characters between pages.",
     "command": "pdftotext -nopgbrk {{path}} -",
     "keywords": [
-      "pdftotext",
       "extract",
       "text",
       "form-feed",
@@ -5855,7 +5575,6 @@
     "description": "Write an XHTML file with bounding boxes for every word in a PDF.",
     "command": "pdftotext -bbox {{path}} {{destination}}",
     "keywords": [
-      "pdftotext",
       "write",
       "xhtml",
       "bounding",
@@ -5872,7 +5591,6 @@
     "description": "Generate every date between two endpoints, inclusive.",
     "command": "dateseq {{start}} {{end}}",
     "keywords": [
-      "dateseq",
       "dateutils",
       "generate",
       "date",
@@ -5889,7 +5607,6 @@
     "description": "Generate weekdays only by skipping named days.",
     "command": "dateseq {{start}} {{end}} --skip sat,sun",
     "keywords": [
-      "dateseq",
       "dateutils",
       "generate",
       "weekdays",
@@ -5904,7 +5621,6 @@
     "description": "Generate dates at a fixed interval such as 5m or 1w.",
     "command": "dateseq {{start}} {{interval}} {{end}}",
     "keywords": [
-      "dateseq",
       "dateutils",
       "generate",
       "dates",
@@ -5918,7 +5634,6 @@
     "description": "Add a duration to a date or timestamp.",
     "command": "dateadd {{date}} +{{duration}}",
     "keywords": [
-      "dateadd",
       "dateutils",
       "add",
       "duration",
@@ -5931,7 +5646,6 @@
     "description": "Subtract a combined day-and-hour duration from a timestamp.",
     "command": "dateadd {{datetime}} -1d4h",
     "keywords": [
-      "dateadd",
       "dateutils",
       "subtract",
       "combined",
@@ -5945,7 +5659,6 @@
     "description": "Reformat a date with dateutils' own strftime-like format language.",
     "command": "dateconv {{date}} -f '{{format}}'",
     "keywords": [
-      "dateconv",
       "dateutils",
       "reformat",
       "date",
@@ -5960,7 +5673,6 @@
     "description": "Convert a timestamp between time zones.",
     "command": "dateconv --from-zone {{zone1}} --zone {{zone2}} {{datetime}}",
     "keywords": [
-      "dateconv",
       "dateutils",
       "timestamp",
       "time",
@@ -5972,7 +5684,6 @@
     "description": "Print the duration between two dates.",
     "command": "datediff {{date1}} {{date2}}",
     "keywords": [
-      "datediff",
       "dateutils",
       "duration",
       "two",
@@ -5984,7 +5695,6 @@
     "description": "Control the duration format, for example %m month and %d day.",
     "command": "datediff {{date1}} {{date2}} -f '{{format}}'",
     "keywords": [
-      "datediff",
       "dateutils",
       "control",
       "duration",
@@ -5999,7 +5709,6 @@
     "description": "Round a date backwards to the first of its month.",
     "command": "dateround {{date}} -1",
     "keywords": [
-      "dateround",
       "dateutils",
       "round",
       "date",
@@ -6013,7 +5722,6 @@
     "description": "Round to the named weekday.",
     "command": "dateround today {{weekday}}",
     "keywords": [
-      "dateround",
       "dateutils",
       "round",
       "named",
@@ -6025,7 +5733,6 @@
     "description": "Print lines containing a timestamp older than a bound.",
     "command": "dategrep '<{{date}}' {{path}}",
     "keywords": [
-      "dategrep",
       "dateutils",
       "lines",
       "containing",
@@ -6042,7 +5749,6 @@
     "description": "Sort lines chronologically by the date at the start of each line.",
     "command": "datesort {{path}}",
     "keywords": [
-      "datesort",
       "dateutils",
       "sort",
       "lines",
@@ -6057,7 +5763,6 @@
     "description": "Compare two dates and set the exit status.",
     "command": "datetest {{date1}} --gt {{date2}}",
     "keywords": [
-      "datetest",
       "dateutils",
       "compare",
       "two",
@@ -6073,7 +5778,6 @@
     "description": "Show the same instants in two time zones as a matrix.",
     "command": "datezone {{zone1}} {{zone2}} now {{datetime}}",
     "keywords": [
-      "datezone",
       "dateutils",
       "instants",
       "two",
@@ -6087,7 +5791,6 @@
     "description": "Show the next daylight-saving transition for each zone.",
     "command": "datezone --next {{zone1}} {{zone2}} {{date}}",
     "keywords": [
-      "datezone",
       "dateutils",
       "daylight-saving",
       "transition",
@@ -6099,7 +5802,6 @@
     "description": "Parse a date with an explicit input format and print the normalized result.",
     "command": "strptime -i '{{format}}' '{{date}}'",
     "keywords": [
-      "strptime",
       "dateutils",
       "parse",
       "date",
@@ -6115,7 +5817,6 @@
     "description": "Print the offset, byte offset, code point, encoding, glyph, and Unicode name for every character in a file.",
     "command": "uniname {{path}}",
     "keywords": [
-      "uniname",
       "uniutils",
       "unicode",
       "offset",
@@ -6132,7 +5833,6 @@
     "description": "Report the Unicode ranges that different parts of a file belong to.",
     "command": "unidesc {{path}}",
     "keywords": [
-      "unidesc",
       "uniutils",
       "unicode",
       "report",
@@ -6147,7 +5847,6 @@
     "description": "Build a character-frequency histogram.",
     "command": "unihist {{path}}",
     "keywords": [
-      "unihist",
       "uniutils",
       "unicode",
       "build",
@@ -6164,7 +5863,6 @@
     "description": "Reverse the order of characters in a file while keeping UTF-8 sequences intact.",
     "command": "unireverse {{path}}",
     "keywords": [
-      "unireverse",
       "uniutils",
       "unicode",
       "reverse",
@@ -6183,7 +5881,6 @@
     "keywords": [
       "sum",
       "numbers",
-      "seq",
       "paste",
       "bc",
       "arithmetic",
@@ -6200,7 +5897,6 @@
       "number",
       "power",
       "exponent",
-      "bc",
       "arithmetic",
       "math"
     ]
@@ -6215,7 +5911,6 @@
       "tab",
       "separated",
       "columns",
-      "awk",
       "arithmetic"
     ]
   },
@@ -6227,8 +5922,7 @@
       "count",
       "empty",
       "blank",
-      "lines",
-      "grep"
+      "lines"
     ]
   },
   {
@@ -6240,7 +5934,6 @@
       "matching",
       "lines",
       "pattern",
-      "grep",
       "matches"
     ]
   },
@@ -6253,8 +5946,7 @@
       "first",
       "matching",
       "line",
-      "max-count",
-      "grep"
+      "max-count"
     ]
   },
   {
@@ -6267,8 +5959,7 @@
       "omit",
       "filename",
       "prefix",
-      "no-filename",
-      "grep"
+      "no-filename"
     ]
   },
   {
@@ -6281,8 +5972,7 @@
       "addresses",
       "extended",
       "regular",
-      "expression",
-      "grep"
+      "expression"
     ]
   },
   {
@@ -6297,8 +5987,7 @@
       "basic",
       "regex",
       "alternation",
-      "vertical-bar",
-      "grep"
+      "vertical-bar"
     ]
   },
   {
@@ -6310,8 +5999,7 @@
       "numeric",
       "line",
       "range",
-      "lines",
-      "sed"
+      "lines"
     ]
   },
   {
@@ -6322,8 +6010,7 @@
       "delete",
       "last",
       "line",
-      "file",
-      "sed"
+      "file"
     ]
   },
   {
@@ -6335,8 +6022,7 @@
       "last",
       "character",
       "line",
-      "in-place",
-      "sed"
+      "in-place"
     ]
   },
   {
@@ -6348,8 +6034,7 @@
       "prefix",
       "first",
       "line",
-      "in-place",
-      "sed"
+      "in-place"
     ]
   },
   {
@@ -6360,8 +6045,7 @@
       "append",
       "suffix",
       "last",
-      "line",
-      "sed"
+      "line"
     ]
   },
   {
@@ -6373,8 +6057,7 @@
       "trailing",
       "commas",
       "each",
-      "line",
-      "sed"
+      "line"
     ]
   },
   {
@@ -6387,7 +6070,6 @@
       "replace",
       "slashes",
       "paths",
-      "sed",
       "substitute"
     ]
   },
@@ -6399,7 +6081,6 @@
       "pass",
       "shell",
       "variables",
-      "awk",
       "arguments",
       "fields",
       "match"
@@ -6415,8 +6096,7 @@
       "number",
       "character",
       "count",
-      "length",
-      "awk"
+      "length"
     ]
   },
   {
@@ -6429,7 +6109,6 @@
       "fields",
       "each",
       "line",
-      "awk",
       "field-count"
     ]
   },
@@ -6443,8 +6122,7 @@
       "two",
       "columns",
       "swap",
-      "fields",
-      "awk"
+      "fields"
     ]
   },
   {
@@ -6458,7 +6136,6 @@
       "field",
       "contains",
       "comma",
-      "awk",
       "match"
     ]
   },
@@ -6474,7 +6151,6 @@
       "row",
       "per",
       "value",
-      "awk",
       "split"
     ]
   },
@@ -6489,7 +6165,6 @@
       "seventh",
       "occurrence",
       "pattern",
-      "awk",
       "exit"
     ]
   },
@@ -6503,7 +6178,6 @@
       "column",
       "every",
       "line",
-      "awk",
       "field"
     ]
   },
@@ -6518,7 +6192,6 @@
       "first",
       "column",
       "lookup",
-      "awk",
       "merge"
     ]
   },
@@ -6532,7 +6205,6 @@
       "row",
       "value",
       "current",
-      "awk",
       "difference"
     ]
   },
@@ -6547,7 +6219,6 @@
       "keep",
       "tab-separated",
       "output",
-      "awk",
       "ofs"
     ]
   },
@@ -6562,7 +6233,6 @@
       "record",
       "number",
       "per-file",
-      "awk",
       "filename"
     ]
   },
@@ -6577,7 +6247,6 @@
       "per",
       "command",
       "invocation",
-      "xargs",
       "max-args"
     ]
   },
@@ -6591,8 +6260,7 @@
       "before",
       "running",
       "verbose",
-      "trace",
-      "xargs"
+      "trace"
     ]
   },
   {
@@ -6607,8 +6275,7 @@
       "once",
       "per",
       "input",
-      "line",
-      "xargs"
+      "line"
     ]
   },
   {
@@ -6620,7 +6287,6 @@
       "first",
       "files",
       "directory",
-      "xargs",
       "batch"
     ]
   },
@@ -6635,7 +6301,6 @@
       "file",
       "current",
       "directory",
-      "xargs",
       "wc"
     ]
   },
@@ -6649,7 +6314,6 @@
       "listing",
       "one",
       "line",
-      "xargs",
       "join"
     ]
   },
@@ -6663,8 +6327,7 @@
       "file",
       "separate",
       "grep",
-      "pattern",
-      "xargs"
+      "pattern"
     ]
   },
   {
@@ -6678,7 +6341,6 @@
       "matching",
       "file",
       "tree",
-      "find",
       "sed",
       "php"
     ]
@@ -6694,7 +6356,6 @@
       "names",
       "preserving",
       "metadata",
-      "find",
       "xargs",
       "null"
     ]
@@ -6712,7 +6373,6 @@
       "only",
       "file",
       "type",
-      "wget",
       "mirror"
     ]
   },
@@ -6725,8 +6385,7 @@
       "file",
       "http",
       "put",
-      "request",
-      "curl"
+      "request"
     ]
   },
   {
@@ -6740,7 +6399,6 @@
       "specific",
       "private-key",
       "identity",
-      "ssh-copy-id",
       "remote"
     ]
   },
@@ -6755,8 +6413,7 @@
       "several",
       "destinations",
       "single",
-      "pass",
-      "tee"
+      "pass"
     ]
   },
   {
@@ -6769,8 +6426,7 @@
       "lines",
       "single",
       "tab-separated",
-      "rows",
-      "paste"
+      "rows"
     ]
   },
   {
@@ -6783,8 +6439,7 @@
       "four",
       "lines",
       "single",
-      "rows",
-      "paste"
+      "rows"
     ]
   },
   {
@@ -6812,7 +6467,6 @@
       "sibling",
       "without",
       "suffix",
-      "zcat",
       "basename"
     ]
   },
@@ -6827,8 +6481,7 @@
       "component",
       "each",
       "line",
-      "basename",
-      "rev"
+      "basename"
     ]
   },
   {
@@ -6836,7 +6489,6 @@
     "description": "Sort by the third field while keeping equal keys stable",
     "command": "sort -k3,3 -s {{path}}",
     "keywords": [
-      "sort",
       "third",
       "field",
       "keep",
@@ -6851,7 +6503,6 @@
     "command": "cat {{path}} | rev | column -t | rev",
     "keywords": [
       "right-align",
-      "column",
       "reversing",
       "formatting",
       "alignment",
@@ -6869,8 +6520,7 @@
       "do",
       "not",
       "exist",
-      "destination",
-      "rsync"
+      "destination"
     ]
   },
   {
@@ -6883,7 +6533,6 @@
       "directory",
       "change",
       "into",
-      "cd",
       "mktemp"
     ]
   },
@@ -6892,7 +6541,6 @@
     "description": "Zip a directory's contents without storing directory entries",
     "command": "zip -r -D {{archive}}.zip .",
     "keywords": [
-      "zip",
       "directory",
       "contents",
       "without",
@@ -6910,8 +6558,7 @@
       "encode",
       "file",
       "md5",
-      "digest",
-      "openssl"
+      "digest"
     ]
   },
   {
@@ -6922,7 +6569,6 @@
       "create",
       "detached",
       "named",
-      "tmux",
       "session",
       "terminal",
       "multiplexer"
@@ -6938,7 +6584,6 @@
       "every",
       "pane",
       "current",
-      "tmux",
       "window",
       "synchronize"
     ]
@@ -6949,7 +6594,6 @@
     "command": "tmux select-layout even-vertical",
     "keywords": [
       "distribute",
-      "tmux",
       "panes",
       "evenly",
       "sized",
@@ -6964,7 +6608,6 @@
     "command": "tmux select-layout even-horizontal",
     "keywords": [
       "distribute",
-      "tmux",
       "panes",
       "evenly",
       "sized",
@@ -6984,7 +6627,6 @@
       "document",
       "man",
       "page",
-      "pandoc",
       "curl"
     ]
   },
@@ -6998,8 +6640,7 @@
       "fields",
       "labels",
       "separate",
-      "lines",
-      "awk"
+      "lines"
     ]
   },
   {
@@ -7010,8 +6651,7 @@
       "remove",
       "blank",
       "lines",
-      "empty",
-      "awk"
+      "empty"
     ]
   },
   {
@@ -7025,7 +6665,6 @@
       "apache",
       "access",
       "log",
-      "awk",
       "date"
     ]
   },
@@ -7038,8 +6677,7 @@
       "numeric",
       "line",
       "range",
-      "in-place",
-      "sed"
+      "in-place"
     ]
   },
   {
@@ -7053,7 +6691,6 @@
       "binary",
       "silent",
       "errors",
-      "grep",
       "files"
     ]
   },
@@ -7067,7 +6704,6 @@
       "double",
       "hyphen",
       "dash",
-      "grep",
       "literal-hyphen",
       "double-dash",
       "grep search"
@@ -7085,8 +6721,7 @@
       "new",
       "file",
       "output",
-      "destination",
-      "grep"
+      "destination"
     ]
   },
   {
@@ -7097,8 +6732,7 @@
       "change",
       "permissions",
       "files",
-      "chmod",
-      "find"
+      "chmod"
     ]
   },
   {
@@ -7109,8 +6743,7 @@
       "change",
       "permissions",
       "directories",
-      "chmod",
-      "find"
+      "chmod"
     ]
   },
   {
@@ -7118,7 +6751,6 @@
     "description": "Find a user's configuration files",
     "command": "find {{path}} -type f -user {{user}} -name '*.conf'",
     "keywords": [
-      "find",
       "configuration",
       "files",
       "conf"
@@ -7129,7 +6761,6 @@
     "description": "Find configuration files by group, ignoring case",
     "command": "find {{path}} -type f -group {{group}} -iname '*.conf'",
     "keywords": [
-      "find",
       "configuration",
       "files",
       "ignore",
@@ -7141,7 +6772,6 @@
     "description": "Find files not owned by a user",
     "command": "find {{path}} \\! -user {{user}} -print",
     "keywords": [
-      "find",
       "files",
       "not",
       "owned",
@@ -7153,7 +6783,6 @@
     "description": "Find files not owned by a group",
     "command": "find {{path}} \\! -group {{group}}",
     "keywords": [
-      "find",
       "files",
       "not",
       "owned",
@@ -7165,7 +6794,6 @@
     "description": "Find a user's files with owner read and write permission",
     "command": "find {{path}} -user {{user}} -perm -u+rw",
     "keywords": [
-      "find",
       "files",
       "owner",
       "read",
@@ -7178,7 +6806,6 @@
     "description": "Find hard links to a file on the same filesystem",
     "command": "find {{directory}} -xdev -samefile {{path}}",
     "keywords": [
-      "find",
       "hard",
       "links",
       "file",
@@ -7197,7 +6824,6 @@
       "modified",
       "files",
       "timestamps",
-      "find",
       "stat"
     ]
   },
@@ -7213,7 +6839,6 @@
       "git",
       "odd",
       "filenames",
-      "find",
       "xargs"
     ]
   },
@@ -7227,8 +6852,7 @@
       "files",
       "in-place",
       "walking",
-      "tree",
-      "find"
+      "tree"
     ]
   },
   {
@@ -7240,8 +6864,7 @@
       "suid",
       "sgid",
       "executables",
-      "permissions",
-      "find"
+      "permissions"
     ]
   },
   {
@@ -7255,7 +6878,6 @@
       "virtual",
       "filesystems",
       "mounts",
-      "tar",
       "backup"
     ]
   },
@@ -7268,7 +6890,6 @@
       "standard",
       "input",
       "file",
-      "dd",
       "pipe",
       "stdin"
     ]
@@ -7282,8 +6903,7 @@
       "kill",
       "processes",
       "using",
-      "file",
-      "fuser"
+      "file"
     ]
   },
   {
@@ -7296,7 +6916,6 @@
       "processes",
       "using",
       "file",
-      "fuser",
       "reload"
     ]
   },
@@ -7310,8 +6929,7 @@
       "using",
       "filesystem",
       "block",
-      "device",
-      "fuser"
+      "device"
     ]
   },
   {
@@ -7324,8 +6942,7 @@
       "listening",
       "sockets",
       "aligned",
-      "columns",
-      "lsof"
+      "columns"
     ]
   },
   {
@@ -7338,8 +6955,7 @@
       "open",
       "files",
       "under",
-      "directory",
-      "lsof"
+      "directory"
     ]
   },
   {
@@ -7351,8 +6967,7 @@
       "running",
       "processes",
       "per",
-      "user",
-      "ps"
+      "user"
     ]
   },
   {
@@ -7366,7 +6981,6 @@
       "answer",
       "record",
       "domain",
-      "dig",
       "any"
     ]
   },
@@ -7381,8 +6995,7 @@
       "certificate",
       "chain",
       "extensions",
-      "ocsp",
-      "openssl"
+      "ocsp"
     ]
   },
   {
@@ -7393,8 +7006,7 @@
       "test",
       "specific",
       "tls",
-      "host",
-      "openssl"
+      "host"
     ]
   },
   {
@@ -7406,7 +7018,6 @@
       "rsa",
       "private",
       "key",
-      "openssl",
       "encrypted"
     ]
   },
@@ -7419,8 +7030,7 @@
       "passphrase",
       "private",
       "key",
-      "decrypt",
-      "openssl"
+      "decrypt"
     ]
   },
   {
@@ -7432,8 +7042,7 @@
       "existing",
       "private",
       "key",
-      "passphrase",
-      "openssl"
+      "passphrase"
     ]
   },
   {
@@ -7444,8 +7053,7 @@
       "private",
       "key",
       "valid",
-      "validate",
-      "openssl"
+      "validate"
     ]
   },
   {
@@ -7456,8 +7064,7 @@
       "extract",
       "public",
       "key",
-      "private",
-      "openssl"
+      "private"
     ]
   },
   {
@@ -7470,8 +7077,7 @@
       "key",
       "csr",
       "one",
-      "command",
-      "openssl"
+      "command"
     ]
   },
   {
@@ -7482,8 +7088,7 @@
       "generate",
       "csr",
       "existing",
-      "certificate",
-      "openssl"
+      "certificate"
     ]
   },
   {
@@ -7495,8 +7100,7 @@
       "available",
       "elliptic",
       "curves",
-      "ecparam",
-      "openssl"
+      "ecparam"
     ]
   },
   {
@@ -7508,8 +7112,7 @@
       "ecdsa",
       "private",
       "key",
-      "parameters",
-      "openssl"
+      "parameters"
     ]
   },
   {
@@ -7521,8 +7124,7 @@
       "ecdsa",
       "public",
       "key",
-      "pkey",
-      "openssl"
+      "pkey"
     ]
   },
   {
@@ -7534,8 +7136,7 @@
       "ecdsa",
       "key",
       "prime256v1",
-      "curve",
-      "openssl"
+      "curve"
     ]
   },
   {
@@ -7547,8 +7148,7 @@
       "x25519",
       "private",
       "key",
-      "genpkey",
-      "openssl"
+      "genpkey"
     ]
   },
   {
@@ -7560,8 +7160,7 @@
       "ecc",
       "private",
       "csr",
-      "sequence",
-      "openssl"
+      "sequence"
     ]
   },
   {
@@ -7573,8 +7172,7 @@
       "self-signed",
       "certificate",
       "existing",
-      "private",
-      "openssl"
+      "private"
     ]
   },
   {
@@ -7586,8 +7184,7 @@
       "csr",
       "self-signed",
       "certificate",
-      "x509",
-      "openssl"
+      "x509"
     ]
   },
   {
@@ -7598,8 +7195,7 @@
       "generate",
       "diffie-hellman",
       "parameters",
-      "dhparam",
-      "openssl"
+      "dhparam"
     ]
   },
   {
@@ -7610,8 +7206,7 @@
       "display",
       "diffie-hellman",
       "parameters",
-      "pkeyparam",
-      "openssl"
+      "pkeyparam"
     ]
   },
   {
@@ -7624,8 +7219,7 @@
       "private",
       "key",
       "pfx",
-      "pkcs12",
-      "openssl"
+      "pkcs12"
     ]
   },
   {
@@ -7638,8 +7232,7 @@
       "p7b",
       "pkcs7",
       "der",
-      "pem",
-      "openssl"
+      "pem"
     ]
   },
   {
@@ -7652,8 +7245,7 @@
       "pem",
       "certificate",
       "encoding",
-      "x509",
-      "openssl"
+      "x509"
     ]
   },
   {
@@ -7666,8 +7258,7 @@
       "der",
       "certificate",
       "encoding",
-      "x509",
-      "openssl"
+      "x509"
     ]
   },
   {
@@ -7678,8 +7269,7 @@
       "print",
       "rsa",
       "private",
-      "key",
-      "openssl"
+      "key"
     ]
   },
   {
@@ -7689,8 +7279,7 @@
     "keywords": [
       "print",
       "public",
-      "key",
-      "openssl"
+      "key"
     ]
   },
   {
@@ -7703,8 +7292,7 @@
       "key",
       "parses",
       "print",
-      "ok",
-      "openssl"
+      "ok"
     ]
   },
   {
@@ -7716,8 +7304,7 @@
       "certificate",
       "signing",
       "request",
-      "csr",
-      "openssl"
+      "csr"
     ]
   },
   {
@@ -7729,8 +7316,7 @@
       "private",
       "key",
       "csr",
-      "match",
-      "openssl"
+      "match"
     ]
   },
   {
@@ -7743,8 +7329,7 @@
       "session",
       "later",
       "connection",
-      "resume",
-      "openssl"
+      "resume"
     ]
   },
   {
@@ -7757,8 +7342,7 @@
       "early",
       "data",
       "saved",
-      "session",
-      "openssl"
+      "session"
     ]
   },
   {
@@ -7770,7 +7354,6 @@
       "binaries",
       "hex",
       "dumps",
-      "vimdiff",
       "hexdump"
     ]
   },
@@ -7782,8 +7365,7 @@
       "capture",
       "only",
       "icmp",
-      "packets",
-      "tcpdump"
+      "packets"
     ]
   },
   {
@@ -7798,8 +7380,7 @@
       "service",
       "uses",
       "tcp",
-      "udp",
-      "tcpdump"
+      "udp"
     ]
   },
   {
@@ -7813,7 +7394,6 @@
       "between",
       "two",
       "keywords",
-      "tcpdump",
       "sed"
     ]
   },
@@ -7827,7 +7407,6 @@
       "http",
       "credentials",
       "passwords",
-      "tcpdump",
       "egrep"
     ]
   },
@@ -7843,8 +7422,7 @@
       "post",
       "requests",
       "matching",
-      "payload",
-      "tcpdump"
+      "payload"
     ]
   },
   {
@@ -7857,8 +7435,7 @@
       "http",
       "requests",
       "host",
-      "headers",
-      "tcpdump"
+      "headers"
     ]
   },
   {
@@ -7870,7 +7447,6 @@
       "hosts",
       "packet",
       "count",
-      "tcpdump",
       "traffic"
     ]
   },
@@ -7886,8 +7462,7 @@
       "ends",
       "rfc1918",
       "private",
-      "networks",
-      "tcpdump"
+      "networks"
     ]
   },
   {
@@ -7899,8 +7474,7 @@
       "packet",
       "capture",
       "continuously",
-      "terminal",
-      "tcpick"
+      "terminal"
     ]
   },
   {
@@ -7912,8 +7486,7 @@
       "pattern",
       "traffic",
       "port",
-      "443",
-      "ngrep"
+      "443"
     ]
   },
   {
@@ -7925,8 +7498,7 @@
       "pattern",
       "source",
       "host",
-      "port",
-      "ngrep"
+      "port"
     ]
   },
   {
@@ -7937,8 +7509,7 @@
       "save",
       "matching",
       "packets",
-      "file",
-      "ngrep"
+      "file"
     ]
   },
   {
@@ -7949,8 +7520,7 @@
       "show",
       "http",
       "traffic",
-      "tcp",
-      "ngrep"
+      "tcp"
     ]
   },
   {
@@ -7962,7 +7532,6 @@
       "http",
       "user-agent",
       "strings",
-      "ngrep",
       "curl"
     ]
   },
@@ -7975,8 +7544,7 @@
       "syn",
       "authorized",
       "test",
-      "host",
-      "hping3"
+      "host"
     ]
   },
   {
@@ -7990,7 +7558,6 @@
       "ipv4",
       "listening",
       "ports",
-      "netstat",
       "nc"
     ]
   },
@@ -8006,7 +7573,6 @@
       "after",
       "each",
       "one",
-      "nc",
       "netcat"
     ]
   },
@@ -8019,7 +7585,6 @@
       "host",
       "udp",
       "ports",
-      "nc",
       "netcat"
     ]
   },
@@ -8032,7 +7597,6 @@
       "shell",
       "listening",
       "port",
-      "nc",
       "netcat"
     ]
   },
@@ -8045,7 +7609,6 @@
       "shell",
       "fifo",
       "backed",
-      "nc",
       "netcat",
       "mkfifo"
     ]
@@ -8063,7 +7626,6 @@
       "tar",
       "archives",
       "repeatedly",
-      "nc",
       "netcat"
     ]
   },
@@ -8078,7 +7640,6 @@
       "server",
       "returns",
       "date",
-      "nc",
       "netcat"
     ]
   },
@@ -8091,7 +7652,6 @@
       "index.html",
       "repeatedly",
       "netcat",
-      "nc",
       "http",
       "server"
     ]
@@ -8105,7 +7665,6 @@
       "single-use",
       "tcp",
       "proxy",
-      "nc",
       "netcat"
     ]
   },
@@ -8118,7 +7677,6 @@
       "single-use",
       "udp",
       "proxy",
-      "nc",
       "netcat"
     ]
   },
@@ -8131,7 +7689,6 @@
       "static",
       "http",
       "server",
-      "busybox",
       "httpd"
     ]
   },
@@ -8144,7 +7701,6 @@
       "chmod",
       "execute",
       "permission",
-      "busybox",
       "recovery"
     ]
   },
@@ -8158,7 +7714,6 @@
       "certificate",
       "domain",
       "www",
-      "certbot",
       "letsencrypt"
     ]
   },
@@ -8172,7 +7727,6 @@
       "certificate",
       "dns",
       "challenge",
-      "certbot",
       "letsencrypt"
     ]
   },
@@ -8187,7 +7741,6 @@
       "autonomous",
       "system",
       "asn",
-      "whois",
       "routing"
     ]
   },
@@ -8201,7 +7754,6 @@
       "output",
       "file",
       "log",
-      "tee",
       "stdin"
     ]
   },
@@ -8216,7 +7768,6 @@
       "charset",
       "encoding",
       "brief",
-      "file",
       "mime encoding"
     ]
   },
@@ -8238,7 +7789,6 @@
     "description": "Zip a directory quietly and recursively",
     "command": "zip -qr {{archive}} {{path}}",
     "keywords": [
-      "zip",
       "compress",
       "archive",
       "directory",
@@ -8257,7 +7807,6 @@
       "quit",
       "colors",
       "chop",
-      "less",
       "raw colors",
       "long lines",
       "no clear"
@@ -8268,7 +7817,6 @@
     "description": "Sort human-readable sizes descending",
     "command": "sort -r -h {{path}}",
     "keywords": [
-      "sort",
       "human-readable",
       "sizes",
       "descending",
@@ -8281,7 +7829,6 @@
     "description": "Sort and deduplicate case-insensitively",
     "command": "sort --unique --ignore-case {{path}}",
     "keywords": [
-      "sort",
       "deduplicate",
       "case-insensitive",
       "lines",
@@ -8296,7 +7843,6 @@
       "copy",
       "overall",
       "progress",
-      "rsync",
       "update",
       "incremental"
     ]
@@ -8325,7 +7871,6 @@
     "keywords": [
       "move",
       "files",
-      "rsync",
       "progress",
       "remove",
       "source",
@@ -8341,7 +7886,6 @@
       "interrupted",
       "copy",
       "partial",
-      "rsync",
       "continue"
     ]
   },
@@ -8368,8 +7912,7 @@
       "listening",
       "port",
       "socket",
-      "command",
-      "lsof"
+      "command"
     ]
   },
   {
@@ -8383,8 +7926,7 @@
       "ids",
       "using",
       "open",
-      "file",
-      "lsof"
+      "file"
     ]
   },
   {
@@ -8395,7 +7937,6 @@
       "extract",
       "one",
       "file",
-      "tar",
       "archive",
       "stdout",
       "member"
@@ -8409,7 +7950,6 @@
       "compress",
       "stdin",
       "maximum",
-      "xz",
       "preset",
       "extreme",
       "archive"
@@ -8424,7 +7964,6 @@
       "sudo",
       "remote",
       "host",
-      "rsync",
       "root",
       "progress"
     ]
@@ -8437,7 +7976,6 @@
       "move",
       "files",
       "list",
-      "rsync",
       "files-from",
       "remove",
       "source"
@@ -8453,8 +7991,7 @@
       "key",
       "ed25519",
       "passphrase",
-      "quiet",
-      "ssh-keygen"
+      "quiet"
     ]
   },
   {
@@ -8463,7 +8000,6 @@
     "command": "ssh -o BatchMode=yes -o ConnectTimeout=5 {{host}} exit",
     "keywords": [
       "test",
-      "ssh",
       "host",
       "reachable",
       "batch",
@@ -8477,7 +8013,6 @@
     "command": "ssh -X {{host}}",
     "keywords": [
       "run",
-      "ssh",
       "session",
       "x11",
       "forwarding",
@@ -8497,8 +8032,7 @@
       "ipv4",
       "address",
       "opendns",
-      "resolver",
-      "dig"
+      "resolver"
     ]
   },
   {
@@ -8507,7 +8041,6 @@
     "command": "ssh -O exit {{host}}",
     "keywords": [
       "close",
-      "ssh",
       "connection",
       "multiplexing",
       "master",
@@ -8524,8 +8057,7 @@
       "set",
       "terminal",
       "tab",
-      "stops",
-      "tabs"
+      "stops"
     ]
   },
   {
@@ -8537,8 +8069,7 @@
       "device",
       "file",
       "progress",
-      "image",
-      "dd"
+      "image"
     ]
   },
   {
@@ -8551,7 +8082,6 @@
       "search",
       "database",
       "case-insensitive",
-      "locate",
       "mtimes",
       "file database",
       "no update"
@@ -8580,8 +8110,7 @@
       "error",
       "recovery",
       "timeouts",
-      "drive",
-      "smartctl"
+      "drive"
     ]
   },
   {
@@ -8594,8 +8123,7 @@
       "attributes",
       "drive",
       "health",
-      "counters",
-      "smartctl"
+      "counters"
     ]
   },
   {
@@ -8604,7 +8132,6 @@
     "command": "git commit && git push",
     "keywords": [
       "chain",
-      "git",
       "commit",
       "push",
       "so",
@@ -8621,7 +8148,6 @@
     "keywords": [
       "error",
       "message",
-      "git",
       "commit",
       "exits",
       "non",
@@ -8658,7 +8184,6 @@
     "description": "Print the first field of each colon-separated line.",
     "command": "awk -F: '{print $1}' /etc/passwd",
     "keywords": [
-      "awk",
       "first",
       "colon",
       "separated",
@@ -8670,7 +8195,6 @@
     "description": "Edit files in place, applying an extended regular expression.",
     "command": "sed -E 's/(foo|bar)/baz/g' file.txt",
     "keywords": [
-      "sed",
       "edit",
       "files",
       "place",
@@ -8684,7 +8208,6 @@
     "description": "Edit the files in place while keeping a backup.",
     "command": "sed -i.bak 's/foo/bar/g' file.txt",
     "keywords": [
-      "sed",
       "edit",
       "files",
       "place",
@@ -8697,7 +8220,6 @@
     "description": "Search a tree with line numbers, ignoring binary matches.",
     "command": "grep -RIn --exclude-dir=.git 'pattern' .",
     "keywords": [
-      "grep",
       "search",
       "tree",
       "numbers",
@@ -8714,7 +8236,6 @@
       "two",
       "alternatives",
       "extended",
-      "grep",
       "regex",
       "regexp"
     ]
@@ -8724,7 +8245,6 @@
     "description": "Sort a CSV numerically by its second field.",
     "command": "sort -t, -k2 -n file.csv",
     "keywords": [
-      "sort",
       "csv",
       "second",
       "field",
@@ -8736,7 +8256,6 @@
     "description": "Print the second field of each comma-separated line.",
     "command": "cut -d, -f2 file.csv",
     "keywords": [
-      "cut",
       "second",
       "comma",
       "separated",
@@ -8748,7 +8267,6 @@
     "description": "Split repeated spaces so there is one word per line.",
     "command": "tr -s ' ' '\\n'",
     "keywords": [
-      "tr",
       "split",
       "repeated",
       "spaces",
@@ -8762,7 +8280,6 @@
     "description": "Follow the log file through bat.",
     "command": "tail -f app.log | bat --paging=never -l log",
     "keywords": [
-      "tail",
       "follow",
       "log",
       "file",
@@ -8775,7 +8292,6 @@
     "description": "Follow a log file while showing context around the matches.",
     "command": "tail -f server.log | grep -iC 5 error",
     "keywords": [
-      "tail",
       "follow",
       "log",
       "file",
@@ -8789,8 +8305,7 @@
     "command": "xargs -I{} echo {}",
     "keywords": [
       "substitute",
-      "input",
-      "xargs"
+      "input"
     ]
   },
   {
@@ -8798,7 +8313,6 @@
     "description": "Find TODO comments in Rust source using ripgrep and xargs.",
     "command": "find src tests -name '*.rs' -print0 | xargs -0 rg -H -n TODO",
     "keywords": [
-      "find",
       "todo",
       "comments",
       "rust",
@@ -8812,7 +8326,6 @@
     "description": "Find TODO comments in Rust source using ripgrep and find -exec.",
     "command": "find src tests -name '*.rs' -exec rg -H -n TODO {} +",
     "keywords": [
-      "find",
       "todo",
       "comments",
       "rust",
@@ -8825,7 +8338,6 @@
     "description": "Find TypeScript files while excluding anything in node_modules.",
     "command": "find . -name '*.ts' -not -path '*/node_modules/*'",
     "keywords": [
-      "find",
       "typescript",
       "files",
       "while",
@@ -8841,7 +8353,6 @@
     "keywords": [
       "open",
       "file",
-      "less",
       "wrapping",
       "long"
     ]
@@ -8851,7 +8362,6 @@
     "description": "Move a file, prompting before overwriting it.",
     "command": "mv -i old new",
     "keywords": [
-      "mv",
       "move",
       "file",
       "prompt",
@@ -8863,7 +8373,6 @@
     "description": "Force remove a directory along with all its contents.",
     "command": "rm -rf {{path}}",
     "keywords": [
-      "rm",
       "force",
       "directory",
       "contents"
@@ -8878,7 +8387,6 @@
       "files",
       "matching",
       "pattern",
-      "tar",
       "archive"
     ]
   },
@@ -8890,7 +8398,6 @@
       "add",
       "file",
       "existing",
-      "tar",
       "archive",
       "another",
       "directory"
@@ -8901,7 +8408,6 @@
     "description": "Set write for the owner, and read and execute for everyone.",
     "command": "chmod 755 {{path}}",
     "keywords": [
-      "chmod",
       "execute",
       "everyone",
       "write",
@@ -8913,7 +8419,6 @@
     "description": "Ask the process to terminate cleanly.",
     "command": "kill -TERM {{pid}}",
     "keywords": [
-      "kill",
       "ask",
       "process",
       "terminate",
@@ -8927,8 +8432,7 @@
     "keywords": [
       "wait",
       "android",
-      "device",
-      "timeout"
+      "device"
     ]
   },
   {
@@ -8936,7 +8440,6 @@
     "description": "Mirror a directory to a remote host, deleting extraneous files.",
     "command": "rsync -avz --delete src/ host:/dest/",
     "keywords": [
-      "rsync",
       "mirror",
       "directory",
       "remote",
@@ -8951,7 +8454,6 @@
     "command": "rsync -avn --delete src/ dest/",
     "keywords": [
       "preview",
-      "rsync",
       "deletion",
       "dry",
       "run"
@@ -8965,7 +8467,6 @@
       "prune",
       "extraneous",
       "files",
-      "rsync",
       "source",
       "ends",
       "slash"
@@ -8979,7 +8480,6 @@
       "prune",
       "extraneous",
       "files",
-      "rsync",
       "source",
       "has",
       "no",
@@ -8992,7 +8492,6 @@
     "description": "Browse the status of Git in tig.",
     "command": "tig status",
     "keywords": [
-      "tig",
       "browse",
       "git",
       "status"
@@ -9003,7 +8502,6 @@
     "description": "Browse git blame with tig.",
     "command": "tig blame {{path}}",
     "keywords": [
-      "tig",
       "browse",
       "git",
       "blame"
@@ -9014,7 +8512,6 @@
     "description": "Start a tmux session with a name.",
     "command": "tmux new -s {{name}}",
     "keywords": [
-      "tmux",
       "start",
       "named",
       "session"
@@ -9025,7 +8522,6 @@
     "description": "Attach to a session with the given name.",
     "command": "tmux a -t {{name}}",
     "keywords": [
-      "tmux",
       "attach",
       "named",
       "session"
@@ -9036,7 +8532,6 @@
     "description": "Start a detached session that runs a command.",
     "command": "tmux new -d -s {{name}} '{{command}}'",
     "keywords": [
-      "tmux",
       "start",
       "detached",
       "session",
@@ -9049,7 +8544,6 @@
     "description": "Kill the session with the given name.",
     "command": "tmux kill-session -t {{name}}",
     "keywords": [
-      "tmux",
       "kill",
       "named",
       "session"
@@ -9060,7 +8554,6 @@
     "description": "Send the command to a pane.",
     "command": "tmux send-keys -t {{name}}:0 '{{command}}' Enter",
     "keywords": [
-      "tmux",
       "send",
       "command",
       "pane"
@@ -9071,7 +8564,6 @@
     "description": "Print the contents that are visible in a pane.",
     "command": "tmux capture-pane -p -t {{name}}:0",
     "keywords": [
-      "tmux",
       "print",
       "visible",
       "contents",
@@ -9083,7 +8575,6 @@
     "description": "Read the last hundred lines from the tmux pane.",
     "command": "tmux capture-pane -p -S -100 -t {{name}}:0",
     "keywords": [
-      "tmux",
       "read",
       "last",
       "hundred",
@@ -9096,7 +8587,6 @@
     "description": "Start a detached tmux session only if it does not exist yet.",
     "command": "tmux has-session -t work 2>/dev/null || tmux new -d -s work",
     "keywords": [
-      "tmux",
       "start",
       "detached",
       "session",
@@ -9111,7 +8601,6 @@
     "description": "Initialize the password store using a GPG key.",
     "command": "pass init {{key_id}}",
     "keywords": [
-      "pass",
       "initialize",
       "password",
       "store",
@@ -9124,7 +8613,6 @@
     "description": "Add an entry to the password store.",
     "command": "pass insert {{path}}",
     "keywords": [
-      "pass",
       "add",
       "password",
       "entry"
@@ -9135,7 +8623,6 @@
     "description": "Print an entry from the password store.",
     "command": "pass show {{path}}",
     "keywords": [
-      "pass",
       "print",
       "password",
       "entry"
@@ -9146,7 +8633,6 @@
     "description": "Generate a password 32 characters long.",
     "command": "pass generate {{path}} 32",
     "keywords": [
-      "pass",
       "generate",
       "32-character",
       "password"
@@ -9157,7 +8643,6 @@
     "description": "Generate a password without symbols, then copy it to the clipboard.",
     "command": "pass generate -n -c {{path}} 20",
     "keywords": [
-      "pass",
       "generate",
       "password",
       "without",
@@ -9171,7 +8656,6 @@
     "description": "Push changes in the password store to its Git remote.",
     "command": "pass git push -u --all",
     "keywords": [
-      "pass",
       "push",
       "password",
       "store",
@@ -9185,7 +8669,6 @@
     "description": "Initialize a subdirectory of the password store for a team.",
     "command": "pass init -p work {{email}}",
     "keywords": [
-      "pass",
       "initialize",
       "password",
       "store",
@@ -9198,7 +8681,6 @@
     "description": "Override an input of a Nix flake using a local path.",
     "command": "nix build .#hello --override-input nixpkgs path:/path/to/nixpkgs",
     "keywords": [
-      "nix",
       "override",
       "flake",
       "input",
@@ -9211,7 +8693,6 @@
     "description": "Run a package from Nix with the given arguments.",
     "command": "nix run nixpkgs#hello -- --greeting Hi",
     "keywords": [
-      "nix",
       "run",
       "package",
       "arguments"
@@ -9222,7 +8703,6 @@
     "description": "Run make test from within a Nix development shell.",
     "command": "nix develop --command make test",
     "keywords": [
-      "nix",
       "run",
       "make",
       "test",
@@ -9236,7 +8716,6 @@
     "description": "Use a custom hotkey file for superfile.",
     "command": "spf --hotkey-file ./keys.toml",
     "keywords": [
-      "spf",
       "custom",
       "superfile",
       "hotkey",
@@ -9248,7 +8727,6 @@
     "description": "Inspect a path in the store.",
     "command": "nix path-info -Sh ./result",
     "keywords": [
-      "nix",
       "inspect",
       "store",
       "path"
@@ -9259,7 +8737,6 @@
     "description": "Rewrite the superfile configuration file using the defaults.",
     "command": "spf --fix-config-file",
     "keywords": [
-      "spf",
       "rewrite",
       "superfile",
       "configuration",
@@ -9272,7 +8749,6 @@
     "description": "Load an alternate configuration file for superfile.",
     "command": "spf -c ./config.toml",
     "keywords": [
-      "spf",
       "load",
       "alternate",
       "superfile",
@@ -9285,7 +8761,6 @@
     "description": "Reset the hotkeys of superfile to the defaults.",
     "command": "spf --fix-hotkeys",
     "keywords": [
-      "spf",
       "reset",
       "superfile",
       "hotkeys",
@@ -9297,7 +8772,6 @@
     "description": "Build a local Nix flake's default package.",
     "command": "nix build .#packages.x86_64-linux.default",
     "keywords": [
-      "nix",
       "build",
       "default",
       "package",
@@ -9310,7 +8784,6 @@
     "description": "Show why a Nix package depends on another one.",
     "command": "nix why-depends nixpkgs#git nixpkgs#zlib",
     "keywords": [
-      "nix",
       "show",
       "why",
       "one",
@@ -9323,7 +8796,6 @@
     "description": "Build an output of a Nix flake.",
     "command": "nix build .#package",
     "keywords": [
-      "nix",
       "build",
       "flake",
       "output"
@@ -9334,7 +8806,6 @@
     "description": "Run a Nix package without installing it.",
     "command": "nix shell nixpkgs#package",
     "keywords": [
-      "nix",
       "run",
       "package",
       "without",
@@ -9346,7 +8817,6 @@
     "description": "Install a package from Nix into your profile.",
     "command": "nix profile install nixpkgs#package",
     "keywords": [
-      "nix",
       "install",
       "package",
       "profile"
@@ -9357,7 +8827,6 @@
     "description": "Delete the old Nix generations.",
     "command": "nix-collect-garbage -d",
     "keywords": [
-      "nix-collect-garbage",
       "delete",
       "old",
       "nix",
@@ -9369,7 +8838,6 @@
     "description": "Preview the dead paths in the Nix store.",
     "command": "nix-store --gc --print-dead",
     "keywords": [
-      "nix-store",
       "preview",
       "dead",
       "nix",
@@ -9382,7 +8850,6 @@
     "description": "Delete the Nix generations that are older than two weeks.",
     "command": "nix-collect-garbage --delete-older-than 14d",
     "keywords": [
-      "nix-collect-garbage",
       "delete",
       "nix",
       "generations",
@@ -9401,7 +8868,6 @@
       "directories",
       "roots",
       "two",
-      "find",
       "pattern"
     ]
   },
@@ -9415,8 +8881,7 @@
       "login",
       "shell",
       "environment",
-      "home",
-      "sudo"
+      "home"
     ]
   },
   {
@@ -9430,8 +8895,7 @@
       "external",
       "opendns",
       "resolver",
-      "dns",
-      "dig"
+      "dns"
     ]
   },
   {
@@ -9445,8 +8909,7 @@
       "external",
       "opendns",
       "sandbox",
-      "dns",
-      "dig"
+      "dns"
     ]
   },
   {
@@ -9461,8 +8924,7 @@
       "nixpkgs",
       "checkout",
       "result",
-      "nix",
-      "nix-build"
+      "nix"
     ]
   },
   {
@@ -9476,8 +8938,7 @@
       "user",
       "profile",
       "local",
-      "nix",
-      "nix-env"
+      "nix"
     ]
   },
   {
@@ -9491,8 +8952,7 @@
       "local",
       "checkout",
       "new",
-      "cli",
-      "nix"
+      "cli"
     ]
   },
   {
@@ -9506,8 +8966,7 @@
       "hash",
       "sha256",
       "fetch",
-      "nix",
-      "nix-prefetch-url"
+      "nix"
     ]
   },
   {
@@ -9520,8 +8979,7 @@
       "job",
       "name",
       "title",
-      "cups",
-      "lpr"
+      "cups"
     ]
   },
   {
@@ -9547,7 +9005,6 @@
     "description": "Move files to the trash instead of deleting them. Send one or more paths to the freedesktop trash so they can be restored",
     "command": "trash-put {{path}}",
     "keywords": [
-      "trash-put",
       "move",
       "files",
       "trash",
@@ -9569,7 +9026,6 @@
     "description": "Show every metadata field in a file. Group fields and include unknown and duplicate tags",
     "command": "exiftool -g -a -u {{path}}",
     "keywords": [
-      "exiftool",
       "show",
       "every",
       "metadata",
@@ -9588,7 +9044,6 @@
     "description": "Watch a process's file descriptor throughput. Show the transfer rate of an already-running process",
     "command": "pv -d {{pid}}",
     "keywords": [
-      "pv",
       "watch",
       "process",
       "file",
@@ -9605,7 +9060,6 @@
     "description": "Remove all exited Docker containers. Delete every container in the exited state",
     "command": "docker rm $(docker ps -a -q -f status=exited)",
     "keywords": [
-      "docker",
       "remove",
       "all",
       "exited",
@@ -9623,7 +9077,6 @@
     "description": "Remove dangling Docker images. Delete untagged image layers left by rebuilds",
     "command": "docker rmi $(docker images -q -f dangling=true)",
     "keywords": [
-      "docker",
       "remove",
       "dangling",
       "images",
@@ -9641,7 +9094,6 @@
     "description": "Remove a Compose project's images. Delete all images referenced by the current compose file",
     "command": "podman rmi $(podman compose images -q)",
     "keywords": [
-      "podman",
       "remove",
       "compose",
       "project",
@@ -9659,7 +9111,6 @@
     "description": "Mount a remote directory over SSH. Use reconnect and keepalive options for an unreliable link",
     "command": "sshfs -o follow_symlinks,reconnect,no_readahead,noatime,_netdev,ConnectTimeout=10,ServerAliveInterval=8 {{host}}: {{mountpoint}}",
     "keywords": [
-      "sshfs",
       "mount",
       "remote",
       "directory",
@@ -9678,7 +9129,6 @@
     "description": "Connect to an IPv6 TCP service. Relay stdin and stdout to a remote socket",
     "command": "socat - TCP6-CONNECT:[{{address}}]:{{port}}",
     "keywords": [
-      "socat",
       "connect",
       "ipv6",
       "tcp",
@@ -9695,7 +9145,6 @@
     "description": "Listen on an IPv6 TCP port. Relay the socket to stdin and stdout",
     "command": "socat - TCP6-LISTEN:{{port}}",
     "keywords": [
-      "socat",
       "listen",
       "ipv6",
       "tcp",
@@ -9711,7 +9160,6 @@
     "description": "Tunnel all IPv4 traffic over SSH and resolve DNS remotely",
     "command": "sshuttle --dns -r {{host}} -x {{exclude}} 0/0 --disable-ipv6",
     "keywords": [
-      "sshuttle",
       "tunnel",
       "traffic",
       "ipv4",
@@ -9726,7 +9174,6 @@
     "description": "Flash firmware over USB DFU. Write a firmware image to a microcontroller",
     "command": "dfu-programmer {{mcu}} flash {{firmware}}",
     "keywords": [
-      "dfu-programmer",
       "flash",
       "firmware",
       "over",
@@ -9750,8 +9197,7 @@
       "github",
       "user",
       "events",
-      "profile",
-      "curl"
+      "profile"
     ]
   },
   {
@@ -9767,7 +9213,6 @@
       "symlink",
       "stable",
       "scala",
-      "wget",
       "tar"
     ]
   },
@@ -9776,7 +9221,6 @@
     "description": "Search only the current directory for names that match a pattern.",
     "command": "find . -maxdepth 1 -name '{{pattern}}'",
     "keywords": [
-      "find",
       "current",
       "directory",
       "top-level",
@@ -9791,7 +9235,6 @@
     "description": "List regular files, following symbolic links.",
     "command": "find -L {{path}} -type f",
     "keywords": [
-      "find",
       "follow",
       "symlink",
       "symbolic",
@@ -9807,7 +9250,6 @@
     "description": "Zip every file under a tree, keeping its relative path.",
     "command": "find -L {{path}} -type f | zip {{archive}} -@",
     "keywords": [
-      "find",
       "zip",
       "archive",
       "tree",
@@ -9824,7 +9266,6 @@
     "description": "Zip every file under a tree, flattening its path.",
     "command": "find -L {{path}} -type f | zip -j {{archive}} -@",
     "keywords": [
-      "find",
       "zip",
       "archive",
       "tree",
@@ -9840,7 +9281,6 @@
     "description": "Zip only the files whose names match a pattern, keeping their paths.",
     "command": "find -L {{path}} -type f -name '{{pattern}}' | zip {{archive}} -@",
     "keywords": [
-      "find",
       "zip",
       "archive",
       "matching",
@@ -9856,7 +9296,6 @@
     "description": "Zip only the matching files, flattening their paths.",
     "command": "find -L {{path}} -type f -name '{{pattern}}' | zip -j {{archive}} -@",
     "keywords": [
-      "find",
       "zip",
       "archive",
       "matching",
@@ -9871,7 +9310,6 @@
     "description": "Count the distinct lines that occur more than once.",
     "command": "sort {{path}} | uniq -d | wc -l",
     "keywords": [
-      "sort",
       "uniq",
       "wc",
       "count",
@@ -9886,7 +9324,6 @@
     "description": "Capture only the TCP packets carrying a payload between two hosts.",
     "command": "tcpdump -i {{interface}} -s 0 'tcp and (ip[2:2] - ((ip[0]&0xf)<<2) - ((tcp[12]&0xf0)>>2)) != 0 and (host {{host1}} or host {{host2}})' -w {{capture.pcap}}",
     "keywords": [
-      "tcpdump",
       "capture",
       "tcp",
       "payload",
@@ -9904,7 +9341,6 @@
     "description": "Convert a hex string into Base64 text.",
     "command": "printf '%s' '{{hex}}' | xxd -r -p | base64",
     "keywords": [
-      "xxd",
       "hex",
       "base64",
       "convert",
@@ -10033,7 +9469,6 @@
     "description": "Bundle a certificate and private key as PKCS#12. Create a .p12 file from a PEM key and certificate.",
     "command": "openssl pkcs12 -export -out {{keystore}}.p12 -inkey {{key}} -in {{cert}} -certfile {{cert}}",
     "keywords": [
-      "openssl",
       "certificate",
       "pki",
       "tls"
@@ -10044,7 +9479,6 @@
     "description": "Extract only the certificate from PKCS#12. Leave the private key out and write an unencrypted PEM certificate.",
     "command": "openssl pkcs12 -in {{keystore}}.p12 -nodes -nokeys -out {{cert}}.pem",
     "keywords": [
-      "openssl",
       "certificate",
       "pki",
       "tls"
@@ -10055,7 +9489,6 @@
     "description": "Inspect a PKCS#12 file. Print its certificates, key, and metadata.",
     "command": "openssl pkcs12 -info -in {{keystore}}.p12",
     "keywords": [
-      "openssl",
       "certificate",
       "pki",
       "tls"
@@ -10066,7 +9499,6 @@
     "description": "Verify and inspect a certificate signing request. Check the signature and print the request fields.",
     "command": "openssl req -text -noout -verify -in {{csr}}",
     "keywords": [
-      "openssl",
       "certificate",
       "pki",
       "tls"
@@ -10077,7 +9509,6 @@
     "description": "Encrypt a file for one recipient. Write the ciphertext to a named output file.",
     "command": "gpg --output {{file}}.gpg --encrypt --recipient {{recipient}} {{file}}",
     "keywords": [
-      "gpg",
       "gnupg",
       "signature"
     ]
@@ -10087,7 +9518,6 @@
     "description": "Create a signed copy of a file. Sign the document and write the signed message to a named output file.",
     "command": "gpg --output {{file}}.sig --sign {{file}}",
     "keywords": [
-      "gpg",
       "gnupg",
       "encrypt",
       "signature"
@@ -10123,7 +9553,6 @@
     "description": "Upgrade the installation of Nix to the latest stable release.",
     "command": "nix upgrade-nix",
     "keywords": [
-      "nix",
       "upgrade-nix",
       "upgrade",
       "installation",
@@ -10137,7 +9566,6 @@
     "description": "Queue a script to run when the system load permits.",
     "command": "batch -f {{script}}",
     "keywords": [
-      "batch",
       "queue",
       "script",
       "run",
@@ -10151,7 +9579,6 @@
     "description": "Extract a .tar.lrz archive in the current directory.",
     "command": "lrzuntar {{archive}}",
     "keywords": [
-      "lrzuntar",
       "extract",
       "tar",
       "lrz",
@@ -10165,7 +9592,6 @@
     "description": "Extract a .tar.lrz archive using a specific number of processor threads.",
     "command": "lrzuntar -p {{threads}} {{archive}}",
     "keywords": [
-      "lrzuntar",
       "extract",
       "tar",
       "lrz",
@@ -10179,7 +9605,6 @@
     "description": "Decompress lrzip files in place without renaming them.",
     "command": "lrunzip {{archive}}",
     "keywords": [
-      "lrunzip",
       "decompress",
       "lrzip",
       "file",
@@ -10192,7 +9617,6 @@
     "description": "Decompress an lrzip archive to a chosen name or path.",
     "command": "lrunzip -o {{output}} {{archive}}",
     "keywords": [
-      "lrunzip",
       "decompress",
       "lrzip",
       "file",
@@ -10208,8 +9632,7 @@
       "listening",
       "port",
       "ipv4",
-      "tcp",
-      "lsof"
+      "tcp"
     ]
   },
   {
@@ -10222,8 +9645,7 @@
       "item",
       "command",
       "input",
-      "eight",
-      "xargs"
+      "eight"
     ]
   },
   {
@@ -10237,8 +9659,7 @@
       "command",
       "null-delimited",
       "input",
-      "time",
-      "xargs"
+      "time"
     ]
   },
   {
@@ -10256,8 +9677,7 @@
       "command",
       "accepts",
       "null-delimited",
-      "input",
-      "xargs"
+      "input"
     ]
   },
   {
@@ -10271,7 +9691,6 @@
       "dirname",
       "turn",
       "paths",
-      "xargs",
       "sort"
     ]
   },
@@ -10299,7 +9718,6 @@
       "section",
       "body",
       "header",
-      "grep",
       "tail"
     ]
   },
@@ -10336,8 +9754,7 @@
       "day",
       "compact",
       "month-day",
-      "messages",
-      "date"
+      "messages"
     ]
   },
   {
@@ -10351,8 +9768,7 @@
       "separator",
       "turn",
       "unused",
-      "pipe",
-      "column"
+      "pipe"
     ]
   },
   {
@@ -10368,8 +9784,7 @@
       "input",
       "aes-256",
       "base64-encode",
-      "result",
-      "openssl"
+      "result"
     ]
   },
   {
@@ -10381,8 +9796,7 @@
       "base64",
       "password",
       "aes-256",
-      "input",
-      "openssl"
+      "input"
     ]
   },
   {
@@ -10396,8 +9810,7 @@
       "xz",
       "pipeline",
       "tar.xz",
-      "archive",
-      "wget"
+      "archive"
     ]
   },
   {
@@ -10412,7 +9825,6 @@
       "directory",
       "full",
       "path",
-      "find",
       "xargs",
       "echo",
       "each"
@@ -10427,8 +9839,7 @@
       "two levels",
       "levels",
       "dot-slash",
-      "prefix",
-      "find"
+      "prefix"
     ]
   },
   {
@@ -10442,7 +9853,6 @@
       "below",
       "current",
       "directory",
-      "find",
       "exclude"
     ]
   },
@@ -10455,8 +9865,7 @@
       "word",
       "line",
       "space",
-      "space-separated",
-      "grep"
+      "space-separated"
     ]
   },
   {
@@ -10477,7 +9886,6 @@
       "fixed",
       "width",
       "repeat",
-      "printf",
       "char"
     ]
   },
@@ -10521,8 +9929,7 @@
       "label",
       "value",
       "left-aligned",
-      "followed",
-      "printf"
+      "followed"
     ]
   },
   {
@@ -10538,7 +9945,6 @@
       "deterministically",
       "password-derived",
       "key",
-      "openssl",
       "sha512"
     ]
   },
@@ -10555,8 +9961,7 @@
       "green",
       "blue",
       "values",
-      "hexadecimal",
-      "printf"
+      "hexadecimal"
     ]
   },
   {
@@ -10569,7 +9974,6 @@
       "convert",
       "number",
       "hexadecimal",
-      "bc",
       "echo",
       "ibase"
     ]
@@ -10584,8 +9988,7 @@
       "ansi",
       "terminal",
       "text",
-      "24-bit",
-      "printf"
+      "24-bit"
     ]
   },
   {
@@ -10598,7 +10001,6 @@
       "hide",
       "cursor",
       "enter",
-      "tput",
       "smcup",
       "civis"
     ]
@@ -10613,7 +10015,6 @@
       "restore",
       "cursor",
       "leave",
-      "tput",
       "rmcup",
       "cnorm"
     ]
@@ -10627,8 +10028,7 @@
       "terminal",
       "sensitive",
       "input",
-      "reading",
-      "stty"
+      "reading"
     ]
   },
   {
@@ -10641,8 +10041,7 @@
       "carriage",
       "return",
       "start",
-      "current",
-      "printf"
+      "current"
     ]
   },
   {
@@ -10655,8 +10054,7 @@
       "name",
       "current",
       "echo",
-      "xargs",
-      "basename"
+      "xargs"
     ]
   },
   {
@@ -10671,7 +10069,6 @@
       "directory",
       "below",
       "current",
-      "find",
       "head"
     ]
   },
@@ -10687,7 +10084,6 @@
       "retrying",
       "bottom",
       "up",
-      "find",
       "path",
       "null",
       "done"
@@ -10703,7 +10099,6 @@
       "width",
       "character",
       "draw",
-      "printf",
       "char"
     ]
   },
@@ -10730,8 +10125,7 @@
       "block",
       "script",
       "extract",
-      "shell",
-      "grep"
+      "shell"
     ]
   },
   {
@@ -10746,7 +10140,6 @@
       "leaving",
       "file",
       "behind",
-      "mkdir",
       "path",
       "useless"
     ]
@@ -10759,8 +10152,7 @@
       "stderr",
       "standard error",
       "copy",
-      "passthrough",
-      "tee"
+      "passthrough"
     ]
   },
   {
@@ -10803,7 +10195,6 @@
       "picker",
       "open",
       "fzf",
-      "fzf-tmux",
       "prompt"
     ]
   },
@@ -10823,7 +10214,6 @@
       "operating",
       "system",
       "sudo",
-      "nmap",
       "target"
     ]
   },
@@ -10836,7 +10226,6 @@
       "window",
       "id",
       "terminal",
-      "kitty",
       "focus-window",
       "window_id"
     ]
@@ -10849,7 +10238,6 @@
       "cpu",
       "process",
       "children",
-      "cpulimit",
       "percent"
     ]
   },
@@ -10863,7 +10251,6 @@
       "window",
       "apply",
       "color",
-      "kitty",
       "set-colors",
       "theme_file"
     ]
@@ -10878,7 +10265,6 @@
       "files",
       "kitten",
       "inside",
-      "kitty",
       "file1",
       "file2"
     ]
@@ -10892,7 +10278,6 @@
       "zsh",
       "startup",
       "interactive",
-      "hyperfine",
       "time",
       "exit"
     ]
@@ -10902,7 +10287,6 @@
     "description": "Print the current working directory.",
     "command": "pwd",
     "keywords": [
-      "pwd",
       "print",
       "current",
       "working",
@@ -10914,7 +10298,6 @@
     "description": "Print the physical path with symbolic links resolved.",
     "command": "pwd -P",
     "keywords": [
-      "pwd",
       "print",
       "physical",
       "path",
@@ -10928,7 +10311,6 @@
     "description": "Grant read, write, and execute permission to everyone.",
     "command": "chmod a+rwx {{path}}",
     "keywords": [
-      "chmod",
       "a+rwx",
       "path",
       "grant",
@@ -10944,7 +10326,6 @@
     "description": "Remove group write and execute permission.",
     "command": "chmod g-wx {{path}}",
     "keywords": [
-      "chmod",
       "g-wx",
       "path",
       "remove",
@@ -10959,7 +10340,6 @@
     "description": "Remove every permission from others.",
     "command": "chmod o-rwx {{path}}",
     "keywords": [
-      "chmod",
       "o-rwx",
       "path",
       "remove",
@@ -10972,7 +10352,6 @@
     "description": "Remove read permission from everyone.",
     "command": "chmod a-r {{path}}",
     "keywords": [
-      "chmod",
       "a-r",
       "path",
       "remove",
@@ -10987,7 +10366,6 @@
     "command": "sudo chown {{user}} {{path}}",
     "keywords": [
       "sudo",
-      "chown",
       "user",
       "path",
       "change",
@@ -11001,7 +10379,6 @@
     "command": "sudo chown {{user}}:{{group}} {{path}}",
     "keywords": [
       "sudo",
-      "chown",
       "user",
       "group",
       "path",
@@ -11016,7 +10393,6 @@
     "command": "sudo chown :{{group}} {{path}}",
     "keywords": [
       "sudo",
-      "chown",
       "group",
       "path",
       "change",
@@ -11029,7 +10405,6 @@
     "description": "Copy a directory tree recursively without preserving metadata.",
     "command": "cp -R {{source}} {{destination}}",
     "keywords": [
-      "cp",
       "source",
       "destination",
       "copy",
@@ -11046,7 +10421,6 @@
     "description": "Prompt before overwriting an existing file.",
     "command": "cp -i {{source}} {{destination}}",
     "keywords": [
-      "cp",
       "source",
       "destination",
       "prompt",
@@ -11061,7 +10435,6 @@
     "description": "Create a hard link to a file.",
     "command": "ln {{target}} {{link}}",
     "keywords": [
-      "ln",
       "target",
       "link",
       "create",
@@ -11074,7 +10447,6 @@
     "description": "Create a directory with an explicit permission mode.",
     "command": "mkdir -m 777 {{path}}",
     "keywords": [
-      "mkdir",
       "777",
       "path",
       "create",
@@ -11089,7 +10461,6 @@
     "description": "Set a file's timestamp from a YYMMDDhhmm value.",
     "command": "touch -t {{timestamp}} {{path}}",
     "keywords": [
-      "touch",
       "timestamp",
       "path",
       "set",
@@ -11103,7 +10474,6 @@
     "description": "Update only the modification time.",
     "command": "touch -m {{path}}",
     "keywords": [
-      "touch",
       "path",
       "update",
       "only",
@@ -11116,7 +10486,6 @@
     "description": "Update only the access time.",
     "command": "touch -a {{path}}",
     "keywords": [
-      "touch",
       "path",
       "update",
       "only",
@@ -11129,7 +10498,6 @@
     "description": "Append a type indicator to each entry.",
     "command": "ls -F {{path}}",
     "keywords": [
-      "ls",
       "path",
       "append",
       "type",
@@ -11142,7 +10510,6 @@
     "description": "Page a file with the basic pager.",
     "command": "more {{path}}",
     "keywords": [
-      "more",
       "path",
       "page",
       "file",
@@ -11155,7 +10522,6 @@
     "description": "Start paging at a line number.",
     "command": "more +{{line}} {{path}}",
     "keywords": [
-      "more",
       "line",
       "path",
       "start",
@@ -11168,7 +10534,6 @@
     "description": "Start paging at the first matching line.",
     "command": "more +/{{pattern}} {{path}}",
     "keywords": [
-      "more",
       "pattern",
       "path",
       "start",
@@ -11183,7 +10548,6 @@
     "description": "Open less at a line number.",
     "command": "less +{{line}} {{path}}",
     "keywords": [
-      "less",
       "line",
       "path",
       "open",
@@ -11195,7 +10559,6 @@
     "description": "Open less at the first matching line.",
     "command": "less +/{{pattern}} {{path}}",
     "keywords": [
-      "less",
       "pattern",
       "path",
       "open",
@@ -11209,7 +10572,6 @@
     "description": "Print the first field of matching lines.",
     "command": "awk '/{{pattern}}/ { print $1 }' {{path}}",
     "keywords": [
-      "awk",
       "pattern",
       "print",
       "path",
@@ -11224,7 +10586,6 @@
     "description": "Print each field except the last, one per record.",
     "command": "awk '{ for (i = 1; i < NF; i++) print $i }' {{path}}",
     "keywords": [
-      "awk",
       "nf",
       "print",
       "path",
@@ -11239,7 +10600,6 @@
     "description": "Extract a range of tab-delimited fields.",
     "command": "cut -f 2-8 {{path}}",
     "keywords": [
-      "cut",
       "2-8",
       "path",
       "extract",
@@ -11253,7 +10613,6 @@
     "description": "Extract the second character of each line.",
     "command": "cut -c 2 {{path}}",
     "keywords": [
-      "cut",
       "path",
       "extract",
       "second",
@@ -11266,7 +10625,6 @@
     "description": "Extract the first ten characters of each line.",
     "command": "cut -c 1-10 {{path}}",
     "keywords": [
-      "cut",
       "1-10",
       "path",
       "extract",
@@ -11281,7 +10639,6 @@
     "description": "Extract from the second field through the end of the line.",
     "command": "cut -d ' ' -f 2- {{path}}",
     "keywords": [
-      "cut",
       "path",
       "extract",
       "second",
@@ -11296,7 +10653,6 @@
     "description": "Extract two noncontiguous fields.",
     "command": "cut -d ':' -f 1,3 {{path}}",
     "keywords": [
-      "cut",
       "path",
       "extract",
       "two",
@@ -11309,7 +10665,6 @@
     "description": "Print text without a trailing newline.",
     "command": "echo -n {{text}}",
     "keywords": [
-      "echo",
       "text",
       "print",
       "without",
@@ -11323,7 +10678,6 @@
     "description": "Convert tabs to four spaces.",
     "command": "expand -t 4 {{path}}",
     "keywords": [
-      "expand",
       "path",
       "convert",
       "tabs",
@@ -11336,7 +10690,6 @@
     "description": "Print the first ten bytes of a file.",
     "command": "head -c 10 {{path}}",
     "keywords": [
-      "head",
       "10",
       "path",
       "print",
@@ -11351,7 +10704,6 @@
     "description": "Print the first twenty lines of each file with headers.",
     "command": "head -n 20 {{file1}} {{file2}}",
     "keywords": [
-      "head",
       "20",
       "file1",
       "file2",
@@ -11368,7 +10720,6 @@
     "description": "Print the last ten bytes of a file.",
     "command": "tail -c 10 {{path}}",
     "keywords": [
-      "tail",
       "10",
       "path",
       "print",
@@ -11383,7 +10734,6 @@
     "description": "Format seven bytes per line with offsets and characters.",
     "command": "hexdump -e '7/ \"%5_ad:%-5_c\" \"\\n\"' {{path}}",
     "keywords": [
-      "hexdump",
       "5_ad",
       "5_c",
       "path",
@@ -11401,7 +10751,6 @@
     "description": "Ignore leading blanks while sorting.",
     "command": "sort -b {{path}}",
     "keywords": [
-      "sort",
       "path",
       "ignore",
       "leading",
@@ -11415,7 +10764,6 @@
     "description": "Sort in reverse order.",
     "command": "sort -r {{path}}",
     "keywords": [
-      "sort",
       "path",
       "reverse",
       "order"
@@ -11426,7 +10774,6 @@
     "description": "Check whether a file is already sorted; report the first disorder.",
     "command": "sort -c {{path}}",
     "keywords": [
-      "sort",
       "path",
       "check",
       "whether",
@@ -11443,7 +10790,6 @@
     "description": "Prefix each unique line with its count.",
     "command": "uniq -c {{path}}",
     "keywords": [
-      "uniq",
       "path",
       "prefix",
       "unique",
@@ -11456,7 +10802,6 @@
     "description": "Print only lines that occur more than once.",
     "command": "uniq -d {{path}}",
     "keywords": [
-      "uniq",
       "path",
       "print",
       "only",
@@ -11472,7 +10817,6 @@
     "description": "Print only lines that occur once.",
     "command": "uniq -u {{path}}",
     "keywords": [
-      "uniq",
       "path",
       "print",
       "only",
@@ -11486,7 +10830,6 @@
     "description": "Compare lines case-insensitively.",
     "command": "uniq -i {{path}}",
     "keywords": [
-      "uniq",
       "path",
       "compare",
       "lines",
@@ -11499,7 +10842,6 @@
     "description": "Count lines, words, and bytes.",
     "command": "wc {{path}}",
     "keywords": [
-      "wc",
       "path",
       "count",
       "lines",
@@ -11512,7 +10854,6 @@
     "description": "Squeeze repeated characters from a set.",
     "command": "tr -s '{{chars}}'",
     "keywords": [
-      "tr",
       "chars",
       "squeeze",
       "repeated",
@@ -11525,7 +10866,6 @@
     "description": "Delete every digit from the input.",
     "command": "tr -d '[:digit:]'",
     "keywords": [
-      "tr",
       "digit",
       "delete",
       "input"
@@ -11536,7 +10876,6 @@
     "description": "Pad a translation set by repeating a character.",
     "command": "tr {{chars}} '[{{char}}*{{count}}]{{suffix}}'",
     "keywords": [
-      "tr",
       "chars",
       "char",
       "count",
@@ -11553,7 +10892,6 @@
     "description": "Save a unified diff as a patch file.",
     "command": "diff -u {{original}} {{modified}} > {{patch}}",
     "keywords": [
-      "diff",
       "original",
       "modified",
       "patch",
@@ -11567,7 +10905,6 @@
     "description": "Decompress a gzip file.",
     "command": "gzip -d {{path}}",
     "keywords": [
-      "gzip",
       "path",
       "decompress",
       "file",
@@ -11579,7 +10916,6 @@
     "description": "Compress a file and keep the original.",
     "command": "gzip --keep {{path}}",
     "keywords": [
-      "gzip",
       "path",
       "compress",
       "file",
@@ -11591,7 +10927,6 @@
     "description": "Decompress a file and keep the archive.",
     "command": "gzip --keep -d {{path}}",
     "keywords": [
-      "gzip",
       "path",
       "decompress",
       "file",
@@ -11603,7 +10938,6 @@
     "description": "Extract one member from an archive to disk.",
     "command": "tar -xf {{archive}} {{entry}}",
     "keywords": [
-      "tar",
       "archive",
       "entry",
       "extract",
@@ -11617,7 +10951,6 @@
     "description": "List directories under a path.",
     "command": "find {{path}} -type d",
     "keywords": [
-      "find",
       "path",
       "list",
       "directories",
@@ -11629,7 +10962,6 @@
     "description": "Print a long listing for matching entries.",
     "command": "find {{path}} -name '{{pattern}}' -ls",
     "keywords": [
-      "find",
       "path",
       "pattern",
       "print",
@@ -11644,7 +10976,6 @@
     "description": "Match files of an exact size.",
     "command": "find {{path}} -size {{size}}",
     "keywords": [
-      "find",
       "path",
       "match",
       "files",
@@ -11656,7 +10987,6 @@
     "description": "Require both a size and a name match.",
     "command": "find {{path}} -size +500k -and -name '{{pattern}}'",
     "keywords": [
-      "find",
       "path",
       "500k",
       "pattern",
@@ -11670,7 +11000,6 @@
     "description": "Match either a size or a name condition.",
     "command": "find {{path}} -size +500k -or -name '{{pattern}}'",
     "keywords": [
-      "find",
       "path",
       "500k",
       "pattern",
@@ -11684,7 +11013,6 @@
     "description": "Match only the basename of stored paths.",
     "command": "locate -b {{pattern}}",
     "keywords": [
-      "locate",
       "pattern",
       "match",
       "only",
@@ -11698,7 +11026,6 @@
     "description": "Count matching paths.",
     "command": "locate -c {{pattern}}",
     "keywords": [
-      "locate",
       "pattern",
       "count",
       "matching",
@@ -11711,7 +11038,6 @@
     "command": "sudo updatedb",
     "keywords": [
       "sudo",
-      "updatedb",
       "refresh",
       "locate",
       "database"
@@ -11722,7 +11048,6 @@
     "description": "Keep testing after the first match.",
     "command": "file -k {{path}}",
     "keywords": [
-      "file",
       "path",
       "keep",
       "testing",
@@ -11736,7 +11061,6 @@
     "description": "Look inside a compressed file.",
     "command": "file -z {{path}}",
     "keywords": [
-      "file",
       "path",
       "look",
       "inside",
@@ -11748,7 +11072,6 @@
     "description": "Identify a special file such as a block device.",
     "command": "file -s {{path}}",
     "keywords": [
-      "file",
       "path",
       "identify",
       "special",
@@ -11762,7 +11085,6 @@
     "description": "List every matching executable in PATH.",
     "command": "which -a {{command}}",
     "keywords": [
-      "which",
       "command",
       "list",
       "matching",
@@ -11775,7 +11097,6 @@
     "description": "Look up the one-line manual description.",
     "command": "whatis {{command}}",
     "keywords": [
-      "whatis",
       "command",
       "look",
       "up",
@@ -11789,7 +11110,6 @@
     "description": "Locate a command's binary, source, and manual paths.",
     "command": "whereis {{command}}",
     "keywords": [
-      "whereis",
       "command",
       "locate",
       "binary",
@@ -11803,7 +11123,6 @@
     "description": "List processes owned by a user.",
     "command": "ps -u {{user}}",
     "keywords": [
-      "ps",
       "user",
       "list",
       "processes",
@@ -11815,7 +11134,6 @@
     "description": "Show all processes with verbose and extended details.",
     "command": "ps -evf",
     "keywords": [
-      "ps",
       "show",
       "all",
       "processes",
@@ -11829,7 +11147,6 @@
     "description": "Raise the priority of a running process; requires privilege.",
     "command": "renice -n -15 -p {{pid}}",
     "keywords": [
-      "renice",
       "pid",
       "raise",
       "priority",
@@ -11844,7 +11161,6 @@
     "description": "Change the priority of every process owned by a user.",
     "command": "renice -n 5 -u {{user}}",
     "keywords": [
-      "renice",
       "user",
       "change",
       "priority",
@@ -11857,7 +11173,6 @@
     "description": "Change one process's nice value.",
     "command": "renice -n {{priority}} -p {{pid}}",
     "keywords": [
-      "renice",
       "priority",
       "pid",
       "change",
@@ -11872,7 +11187,6 @@
     "description": "List signal names and numbers.",
     "command": "kill -l",
     "keywords": [
-      "kill",
       "list",
       "signal",
       "names",
@@ -11884,7 +11198,6 @@
     "description": "Map a signal name to its number.",
     "command": "kill -l INT",
     "keywords": [
-      "kill",
       "int",
       "map",
       "signal",
@@ -11897,7 +11210,6 @@
     "description": "Send TERM to a background job by job number.",
     "command": "kill %{{job}}",
     "keywords": [
-      "kill",
       "job",
       "send",
       "term",
@@ -11910,7 +11222,6 @@
     "description": "Send TERM to the most recent background job.",
     "command": "kill %%",
     "keywords": [
-      "kill",
       "send",
       "term",
       "most",
@@ -11924,7 +11235,6 @@
     "description": "Send a signal by name.",
     "command": "kill -s INT {{pid}}",
     "keywords": [
-      "kill",
       "int",
       "pid",
       "send",
@@ -11937,7 +11247,6 @@
     "description": "Send a signal by number.",
     "command": "kill -{{number}} {{pid}}",
     "keywords": [
-      "kill",
       "number",
       "pid",
       "send",
@@ -11949,7 +11258,6 @@
     "description": "Run a command as another user.",
     "command": "sudo -u {{user}} {{command}}",
     "keywords": [
-      "sudo",
       "user",
       "command",
       "run",
@@ -11961,7 +11269,6 @@
     "description": "Switch to another user account.",
     "command": "su {{user}}",
     "keywords": [
-      "su",
       "user",
       "switch",
       "another",
@@ -11974,7 +11281,6 @@
     "command": "sudo su",
     "keywords": [
       "sudo",
-      "su",
       "open",
       "root",
       "shell",
@@ -11991,7 +11297,6 @@
       "tz",
       "europe",
       "paris",
-      "date",
       "show",
       "current",
       "time",
@@ -12004,7 +11309,6 @@
     "description": "Show the filesystem that holds a path.",
     "command": "df -h {{path}}",
     "keywords": [
-      "df",
       "path",
       "show",
       "filesystem",
@@ -12016,7 +11320,6 @@
     "description": "Include pseudo filesystems in the report.",
     "command": "df -a",
     "keywords": [
-      "df",
       "include",
       "pseudo",
       "filesystems",
@@ -12028,7 +11331,6 @@
     "description": "Show only local filesystems.",
     "command": "df -l",
     "keywords": [
-      "df",
       "show",
       "only",
       "local",
@@ -12040,7 +11342,6 @@
     "description": "Show filesystems of a specific type.",
     "command": "df -hT nfs",
     "keywords": [
-      "df",
       "nfs",
       "show",
       "filesystems",
@@ -12053,7 +11354,6 @@
     "description": "Skip bytes from the start of a file.",
     "command": "dd if={{source}} bs=1 skip={{count}}",
     "keywords": [
-      "dd",
       "if",
       "source",
       "bs",
@@ -12069,7 +11369,6 @@
     "description": "Skip whole blocks from the start of a file.",
     "command": "dd if={{source}} bs={{block_size}} skip={{count}}",
     "keywords": [
-      "dd",
       "if",
       "source",
       "bs",
@@ -12087,7 +11386,6 @@
     "description": "Look up IPv6 addresses only.",
     "command": "dig {{domain}} AAAA +short",
     "keywords": [
-      "dig",
       "domain",
       "aaaa",
       "short",
@@ -12103,7 +11401,6 @@
     "description": "Stop pinging when a deadline elapses.",
     "command": "ping -w {{seconds}} {{host}}",
     "keywords": [
-      "ping",
       "deadline",
       "elapsed",
       "stop"
@@ -12114,7 +11411,6 @@
     "description": "Set the interval between packets.",
     "command": "ping -i {{seconds}} {{host}}",
     "keywords": [
-      "ping",
       "seconds",
       "host",
       "set",
@@ -12128,7 +11424,6 @@
     "description": "Set the packet payload size.",
     "command": "ping -s {{size}} {{host}}",
     "keywords": [
-      "ping",
       "size",
       "host",
       "set",
@@ -12141,7 +11436,6 @@
     "description": "Copy while following symbolic links.",
     "command": "rsync -avL {{source}} {{destination}}",
     "keywords": [
-      "rsync",
       "source",
       "destination",
       "copy",
@@ -12156,7 +11450,6 @@
     "description": "Copy several sources into one destination.",
     "command": "rsync -av {{source1}} {{source2}} {{destination}}",
     "keywords": [
-      "rsync",
       "source1",
       "source2",
       "destination",
@@ -12171,7 +11464,6 @@
     "description": "Use a custom SSH port for the transfer.",
     "command": "rsync -av -e 'ssh -p {{port}}' {{source}} {{user}}@{{host}}:{{destination}}",
     "keywords": [
-      "rsync",
       "ssh",
       "port",
       "source",
@@ -12188,7 +11480,6 @@
     "description": "Download only when the server file is newer.",
     "command": "wget -N {{url}}",
     "keywords": [
-      "wget",
       "url",
       "download",
       "only",
@@ -12203,7 +11494,6 @@
     "description": "Recurse two levels and accept or reject by pattern.",
     "command": "wget -r -l 2 -A png -R '{{pattern}}' {{url}}",
     "keywords": [
-      "wget",
       "png",
       "pattern",
       "url",
@@ -12219,7 +11509,6 @@
     "description": "Mirror slowly while ignoring robots.txt.",
     "command": "wget -e robots=off --wait={{seconds}} --limit-rate={{rate}} -m -k -p {{url}}",
     "keywords": [
-      "wget",
       "robots",
       "off",
       "wait",
@@ -12239,7 +11528,6 @@
     "description": "Save cookies, including session cookies.",
     "command": "wget --save-cookies {{path}} --keep-session-cookies {{url}}",
     "keywords": [
-      "wget",
       "path",
       "url",
       "save",
@@ -12253,7 +11541,6 @@
     "description": "Check links recursively without downloading files.",
     "command": "wget -r --spider {{url}}",
     "keywords": [
-      "wget",
       "url",
       "check",
       "links",
@@ -12269,7 +11556,6 @@
     "description": "Run commands in parallel.",
     "command": "xargs -P {{count}} {{command}}",
     "keywords": [
-      "xargs",
       "count",
       "command",
       "run",
@@ -12284,7 +11570,6 @@
     "description": "Apply a unified patch.",
     "command": "patch < {{patch}}",
     "keywords": [
-      "patch",
       "apply",
       "unified"
     ]
@@ -12294,7 +11579,6 @@
     "description": "Apply a patch without unified context to a file.",
     "command": "patch {{path}} < {{patch}}",
     "keywords": [
-      "patch",
       "path",
       "apply",
       "without",
@@ -12310,7 +11594,6 @@
     "description": "Use the full path recorded in the patch.",
     "command": "patch -p0 < {{patch}}",
     "keywords": [
-      "patch",
       "use",
       "full",
       "path",
@@ -12322,7 +11605,6 @@
     "description": "Strip a number of leading path components.",
     "command": "patch -p{{count}} < {{patch}}",
     "keywords": [
-      "patch",
       "count",
       "strip",
       "number",
@@ -12336,7 +11618,6 @@
     "description": "Display every matching intro man page, not just the first.",
     "command": "man -a intro",
     "keywords": [
-      "man",
       "manual",
       "intro",
       "all",
@@ -12350,7 +11631,6 @@
     "description": "Create a symbolic link verbosely, prompting before replacing an existing link.",
     "command": "ln -svi {{target}} {{link}}",
     "keywords": [
-      "ln",
       "symbolic",
       "link",
       "verbose",
@@ -12364,7 +11644,6 @@
     "description": "Mount every filesystem that fstab lists.",
     "command": "mount -a",
     "keywords": [
-      "mount",
       "fstab",
       "filesystems",
       "all",
@@ -12377,7 +11656,6 @@
     "description": "Write a buffer that was opened without sudo, piping it to sudo tee.",
     "command": ":w !sudo tee % > /dev/null",
     "keywords": [
-      "vim",
       "write",
       "save",
       "readonly",
@@ -12392,7 +11670,6 @@
     "description": "Load a core dump in batch mode and print a backtrace, with no interactive session.",
     "command": "gdb -q -batch -ex 'bt' {{program}} {{core}}",
     "keywords": [
-      "gdb",
       "core",
       "dump",
       "backtrace",
@@ -12406,7 +11683,6 @@
     "description": "In batch mode, disassemble a single symbol.",
     "command": "gdb -q -batch -ex 'disas {{symbol}}' {{program}}",
     "keywords": [
-      "gdb",
       "disassemble",
       "symbol",
       "disas",
@@ -12420,7 +11696,6 @@
     "description": "Disable promiscuous mode, capturing only traffic to or from the local host.",
     "command": "tcpdump -p",
     "keywords": [
-      "tcpdump",
       "promiscuous",
       "disable",
       "local",
@@ -12435,7 +11710,6 @@
     "description": "Stop the capture after a fixed number of packets.",
     "command": "tcpdump -c {{count}}",
     "keywords": [
-      "tcpdump",
       "stop",
       "capture",
       "fixed",
@@ -12450,7 +11724,6 @@
     "description": "Capture traffic that does not involve a single host.",
     "command": "tcpdump not host {{host}}",
     "keywords": [
-      "tcpdump",
       "host",
       "traffic",
       "capture",
@@ -12463,7 +11736,6 @@
     "description": "Print matching traffic as a full hex dump.",
     "command": "tshark --hexdump all host {{host}} and port {{port}}",
     "keywords": [
-      "tshark",
       "full",
       "hex",
       "dump",
@@ -12478,7 +11750,6 @@
     "description": "Renew the DHCP lease currently held.",
     "command": "dhcpcd --renew",
     "keywords": [
-      "dhcpcd",
       "dhcp",
       "lease",
       "address",
@@ -12491,7 +11762,6 @@
     "description": "Start an ARP spoofing session in text mode with the DNS spoof plugin.",
     "command": "ettercap -T -M arp:local -P dns_spoof {{targets}}",
     "keywords": [
-      "ettercap",
       "text",
       "arp",
       "spoof",
@@ -12506,7 +11776,6 @@
     "description": "Tunnel an Nmap scan through the proxies listed in the proxychains configuration.",
     "command": "proxychains nmap -vv {{subnet}}",
     "keywords": [
-      "proxychains",
       "tunnel",
       "nmap",
       "scan",
@@ -12520,7 +11789,6 @@
     "description": "Listen in verbose mode on a TCP port.",
     "command": "nc -vlp {{port}}",
     "keywords": [
-      "nc",
       "netcat",
       "listen",
       "verbose",
@@ -12534,7 +11802,6 @@
     "description": "Send a file, closing the connection on EOF.",
     "command": "nc -N {{host}} {{port}} < {{file}}",
     "keywords": [
-      "nc",
       "netcat",
       "send",
       "file",
@@ -12549,7 +11816,6 @@
     "description": "Serve a file's last line to the next client that connects.",
     "command": "nc -l -p {{port}} < <(tail -n 1 {{file}})",
     "keywords": [
-      "nc",
       "netcat",
       "serve",
       "last",
@@ -12564,7 +11830,6 @@
     "description": "Install a symlink for every BusyBox applet in a directory.",
     "command": "busybox --install -s {{directory}}",
     "keywords": [
-      "busybox",
       "applet",
       "symlink",
       "directory",
@@ -12581,7 +11846,6 @@
       "shell",
       "fifo",
       "netcat",
-      "nc",
       "mkfifo",
       "connect",
       "back",
@@ -12594,7 +11858,6 @@
     "description": "Brute-force web paths with 15 threads and save the transcript under a directory-specific filename",
     "command": "gobuster dir -u {{url}} -w {{wordlist}} -t 15 | tee \"{{host}}.$(basename \"$PWD\").gobuster.txt\"",
     "keywords": [
-      "gobuster",
       "dir",
       "brute",
       "force",
@@ -12614,7 +11877,6 @@
     "description": "Brute-force web paths with a comma-separated extension list and save an extension-specific transcript",
     "command": "gobuster dir -u {{url}} -w {{wordlist}} -t 15 -x {{extensions}} | tee \"{{host}}.$(basename \"$PWD\").gobuster-extended.txt\"",
     "keywords": [
-      "gobuster",
       "dir",
       "brute",
       "force",
@@ -12634,7 +11896,6 @@
     "description": "Run a recursive scan that backs off on errors and collects backups, extensions, and response words",
     "command": "feroxbuster --auto-tune --collect-backups --collect-extensions --collect-words --scan-limit 3 -u {{url}} -w {{wordlist}}",
     "keywords": [
-      "feroxbuster",
       "recursive",
       "scan",
       "backups",
@@ -12650,7 +11911,6 @@
     "description": "Fuzz a numeric POST parameter range with colored output",
     "command": "wfuzz -c -z range,{{min}}-{{max}} -d \"{{params}}\" -X POST -u {{target}}",
     "keywords": [
-      "wfuzz",
       "fuzz",
       "numeric",
       "range",
@@ -12666,7 +11926,6 @@
     "description": "Try one password against a user list over SSH with 16 tasks",
     "command": "hydra -L {{users_file}} -p {{password}} -t 16 {{host}} ssh",
     "keywords": [
-      "hydra",
       "password",
       "spray",
       "user",
@@ -12683,7 +11942,6 @@
     "description": "Run a verbose SYN, service, and default-script scan and save normal output under a target and directory filename",
     "command": "sudo nmap -p {{ports}} -sS -sV -sC -v -oN \"{{host}}.$(basename \"$PWD\").nmap.txt\" {{host}}",
     "keywords": [
-      "nmap",
       "syn",
       "service",
       "version",
@@ -12702,7 +11960,6 @@
     "description": "Add the vulnerability script category to a verbose SYN, service, and default-script scan",
     "command": "sudo nmap -p {{ports}} -sS -sV -sC -v --script=vuln -oN \"{{host}}.$(basename \"$PWD\").nmap.txt\" {{host}}",
     "keywords": [
-      "nmap",
       "vuln",
       "vulnerability",
       "script",
@@ -12720,7 +11977,6 @@
     "description": "Scan all ports with rustscan and hand the open ports to nmap for SYN, version, and default-script detection",
     "command": "sudo rustscan -b 8192 -u 16384 -a {{host}} -- -sS -sV -sC -oN \"{{host}}.$(basename \"$PWD\").nmap.txt\"",
     "keywords": [
-      "rustscan",
       "scan",
       "ports",
       "nmap",
@@ -12738,7 +11994,6 @@
     "description": "Retry a rustscan pass with a longer timeout and two tries before the nmap handoff",
     "command": "sudo rustscan -t 3000 --tries 2 -b 8192 -u 16384 -a {{host}} -- -sS -sV -sC -oN \"{{host}}.$(basename \"$PWD\").nmap.txt\"",
     "keywords": [
-      "rustscan",
       "retry",
       "timeout",
       "nmap",
@@ -12753,7 +12008,6 @@
     "description": "Query LDAP with simple bind, unwrapped LDIF output, and an explicit base DN",
     "command": "ldapsearch -o ldif_wrap=no -xLLLH ldap://{{host}} -D '{{domain}}\\{{username}}' -w '{{password}}' -b \"{{base_dn}}\" '(samaccountname={{username}})'",
     "keywords": [
-      "ldapsearch",
       "ldap",
       "query",
       "simple",
@@ -12772,7 +12026,6 @@
     "keywords": [
       "reverse",
       "shell",
-      "python",
       "pty",
       "socket",
       "connect",
@@ -12786,7 +12039,6 @@
     "keywords": [
       "reverse",
       "shell",
-      "php",
       "fsockopen",
       "socket",
       "connect",
@@ -12800,7 +12052,6 @@
     "keywords": [
       "reverse",
       "shell",
-      "perl",
       "socket",
       "connect",
       "bash"
@@ -12813,7 +12064,6 @@
     "keywords": [
       "reverse",
       "shell",
-      "ruby",
       "socket",
       "exec",
       "output",
@@ -12827,7 +12077,6 @@
     "keywords": [
       "reverse",
       "shell",
-      "telnet",
       "fifo",
       "mktemp",
       "temporary",
@@ -12839,7 +12088,6 @@
     "description": "Open the sc ncurses spreadsheet in the terminal",
     "command": "sc",
     "keywords": [
-      "sc",
       "spreadsheet",
       "calculator",
       "terminal",
@@ -12854,7 +12102,6 @@
     "description": "Show live system statistics in a terminal",
     "command": "saidar",
     "keywords": [
-      "saidar",
       "system",
       "statistics",
       "stats",
@@ -13312,7 +12559,6 @@
       "count",
       "installed",
       "packages",
-      "pkg",
       "freebsd"
     ]
   },
@@ -13325,7 +12571,6 @@
       "remote",
       "glob",
       "wildcard",
-      "rsync",
       "progress",
       "partial",
       "protect-args",
@@ -13344,7 +12589,6 @@
       "remote",
       "glob",
       "wildcard",
-      "rsync",
       "ssh",
       "port",
       "identity",
@@ -13364,7 +12608,6 @@
       "identity",
       "key",
       "files",
-      "ssh",
       "directory",
       "known_hosts",
       "config",
@@ -13383,7 +12626,6 @@
       "etc",
       "print",
       "column",
-      "awk",
       "server",
       "skip",
       "comments",
@@ -13412,7 +12654,6 @@
     "description": "Start a Nix shell from a local expression, with no binary substitutes.",
     "command": "nix-shell {{nixfile}} --option substitute false",
     "keywords": [
-      "nix-shell",
       "nix",
       "shell",
       "local",
@@ -13430,7 +12671,6 @@
     "description": "Build the package a local .nix file describes, using callPackage.",
     "command": "nix-build -E 'with import <nixpkgs> {} ; callPackage ./{{nixfile}} {}'",
     "keywords": [
-      "nix-build",
       "nix",
       "build",
       "package",
@@ -13446,7 +12686,6 @@
     "description": "Print each line's fields in reverse order",
     "command": "awk '{ for (i=NF; i>1; i--) printf(\"%s \", $i); print $1 }'",
     "keywords": [
-      "awk",
       "line",
       "s",
       "fields",
@@ -13460,7 +12699,6 @@
     "description": "Reverse files and print the separator before each file",
     "command": "tac -b {{path...}}",
     "keywords": [
-      "tac",
       "reverse",
       "files",
       "separator",
@@ -13472,7 +12710,6 @@
     "description": "Create a new partition table with a specified label type",
     "command": "parted --script {{/dev/sdX}} mklabel {{gpt|msdos}}",
     "keywords": [
-      "parted",
       "new",
       "partition",
       "table",
@@ -13486,7 +12723,6 @@
     "description": "Remove the options of a specific printer",
     "command": "lpoptions -d {{printer}} -x",
     "keywords": [
-      "lpoptions",
       "options",
       "specific",
       "printer"
@@ -13497,7 +12733,6 @@
     "description": "Change a private key's format in place",
     "command": "ssh-keygen -p -N \"\" -m PEM -f {{~/.ssh/key}}",
     "keywords": [
-      "ssh-keygen",
       "change",
       "private",
       "key",
@@ -13511,7 +12746,6 @@
     "description": "Read Perl's inline and module documentation",
     "command": "perldoc perlrun ; perldoc {{module}} ; perldoc -f {{function}} ; perldoc -q {{faq}}",
     "keywords": [
-      "perldoc",
       "read",
       "perl",
       "s",
@@ -13525,7 +12759,6 @@
     "description": "List the files open on a particular mount point",
     "command": "lsof +f -- {{mountpoint}}",
     "keywords": [
-      "lsof",
       "list",
       "files",
       "open",
@@ -13539,7 +12772,6 @@
     "description": "List open files on NFS mounts",
     "command": "lsof -N",
     "keywords": [
-      "lsof",
       "list",
       "open",
       "files",
@@ -13553,7 +12785,6 @@
     "description": "List open files for every user except the named one",
     "command": "lsof -u ^{{user}}",
     "keywords": [
-      "lsof",
       "list",
       "open",
       "files",
@@ -13568,7 +12799,6 @@
     "description": "Show connections to one remote address and port without resolving names",
     "command": "lsof -n -P -i @{{ip}}:{{port}}",
     "keywords": [
-      "lsof",
       "connections",
       "remote",
       "address",
@@ -13583,7 +12813,6 @@
     "description": "Sum the block counts of deleted files that are still held open",
     "command": "lsof -Fn -Fs | grep -B1 -i deleted | grep ^s | cut -c 2- | awk '{s+=$1} END {print s}'",
     "keywords": [
-      "lsof",
       "sum",
       "block",
       "counts",
@@ -13599,7 +12828,6 @@
     "description": "Delete every old Nix user-environment generation and garbage-collect the store",
     "command": "nix-env --delete-generations old && nix-store --gc",
     "keywords": [
-      "nix-env",
       "delete",
       "old",
       "nix",
@@ -13613,7 +12841,6 @@
     "description": "Delete Nix generations older than a number of days and garbage-collect the store",
     "command": "nix-env --delete-generations {{days}}d && nix-store --gc",
     "keywords": [
-      "nix-env",
       "delete",
       "generations",
       "older",
@@ -13628,7 +12855,6 @@
     "description": "Roll the current Nix user environment back to its previous generation",
     "command": "nix-env --rollback",
     "keywords": [
-      "nix-env",
       "roll",
       "nix",
       "user",
@@ -13643,7 +12869,6 @@
     "description": "Copy a flake and all of its inputs into the Nix store",
     "command": "nix flake archive",
     "keywords": [
-      "nix",
       "flake",
       "copy",
       "inputs",
@@ -13656,7 +12881,6 @@
     "description": "Check whether a flake evaluates and run its tests",
     "command": "nix flake check",
     "keywords": [
-      "nix",
       "flake",
       "check",
       "evaluates",
@@ -13670,7 +12894,6 @@
     "description": "Download the source tree denoted by a flake reference into the Nix store",
     "command": "nix flake prefetch",
     "keywords": [
-      "nix",
       "flake",
       "download",
       "source",
@@ -13685,7 +12908,6 @@
     "description": "List the file-change monitors available on the current platform",
     "command": "fswatch --list-monitors",
     "keywords": [
-      "fswatch",
       "list",
       "file-change",
       "monitors",
@@ -13699,7 +12921,6 @@
     "description": "Watch a file with a custom event latency in seconds",
     "command": "fswatch -l {{latency}} {{file}}",
     "keywords": [
-      "fswatch",
       "watch",
       "file",
       "custom",
@@ -13714,7 +12935,6 @@
     "description": "Print a timestamp for every file-change event",
     "command": "fswatch --timestamp {{file}}",
     "keywords": [
-      "fswatch",
       "print",
       "every",
       "file-change",
@@ -13727,7 +12947,6 @@
     "description": "Print the event flags next to each changed path",
     "command": "fswatch --event-flags {{file}}",
     "keywords": [
-      "fswatch",
       "print",
       "event",
       "flags",
@@ -13741,7 +12960,6 @@
     "description": "Print the numeric event value instead of a symbolic flag",
     "command": "fswatch --numeric {{file}}",
     "keywords": [
-      "fswatch",
       "print",
       "event",
       "value",

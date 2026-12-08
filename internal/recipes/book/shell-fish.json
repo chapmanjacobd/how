@@ -18,7 +18,6 @@
     "keywords": [
       "create",
       "abbreviation",
-      "abbr",
       "alias",
       "shortcut",
       "fish"
@@ -29,7 +28,6 @@
     "description": "Set a universal fish environment variable",
     "command": "set -Ux {{name}} '{{pattern}}'",
     "keywords": [
-      "set",
       "environment",
       "variable",
       "universal",
@@ -65,7 +63,6 @@
     "command": "history search --contains {{pattern}}",
     "keywords": [
       "search",
-      "history",
       "fish",
       "shell",
       "commands"
@@ -206,7 +203,6 @@
     "command": "string split '{{delimiter}}' '{{text}}'",
     "keywords": [
       "split",
-      "string",
       "list",
       "delimiter",
       "fish"
@@ -219,7 +215,6 @@
     "keywords": [
       "join",
       "list",
-      "string",
       "delimiter",
       "fish"
     ]
@@ -232,7 +227,6 @@
       "replace",
       "all",
       "text",
-      "string",
       "fish"
     ]
   },
@@ -246,7 +240,6 @@
       "regular",
       "expression",
       "substitution",
-      "string",
       "fish"
     ]
   },
@@ -260,7 +253,6 @@
       "capture",
       "group",
       "match",
-      "string",
       "fish"
     ]
   },
@@ -273,7 +265,6 @@
       "match",
       "regex",
       "pattern",
-      "string",
       "fish"
     ]
   },
@@ -286,7 +277,6 @@
       "substring",
       "slice",
       "characters",
-      "string",
       "fish"
     ]
   },
@@ -299,7 +289,6 @@
       "last",
       "characters",
       "suffix",
-      "string",
       "fish"
     ]
   },
@@ -310,7 +299,6 @@
     "keywords": [
       "escape",
       "quote",
-      "string",
       "shell",
       "fish"
     ]
@@ -322,7 +310,6 @@
     "keywords": [
       "unescape",
       "decode",
-      "string",
       "shell",
       "fish"
     ]
@@ -335,7 +322,6 @@
       "url",
       "encode",
       "percent",
-      "string",
       "fish"
     ]
   },
@@ -347,7 +333,6 @@
       "url",
       "decode",
       "percent",
-      "string",
       "fish"
     ]
   },
@@ -361,7 +346,6 @@
       "regular",
       "expression",
       "pattern",
-      "string",
       "fish"
     ]
   },
@@ -373,7 +357,6 @@
       "escape",
       "variable",
       "name",
-      "string",
       "fish"
     ]
   },
@@ -384,7 +367,6 @@
     "keywords": [
       "uppercase",
       "upper",
-      "string",
       "case",
       "fish"
     ]
@@ -396,7 +378,6 @@
     "keywords": [
       "lowercase",
       "lower",
-      "string",
       "case",
       "fish"
     ]
@@ -408,7 +389,6 @@
     "keywords": [
       "trim",
       "whitespace",
-      "string",
       "fish"
     ]
   },
@@ -420,7 +400,6 @@
       "count",
       "length",
       "characters",
-      "string",
       "fish"
     ]
   },
@@ -430,7 +409,6 @@
     "command": "string repeat -n {{count}} '{{text}}'",
     "keywords": [
       "repeat",
-      "string",
       "fish"
     ]
   },
@@ -442,7 +420,6 @@
       "pad",
       "align",
       "width",
-      "string",
       "fish"
     ]
   },
@@ -454,7 +431,6 @@
       "shorten",
       "truncate",
       "width",
-      "string",
       "fish"
     ]
   },
@@ -467,7 +443,6 @@
       "multiline",
       "output",
       "variable",
-      "string",
       "fish"
     ]
   },
@@ -481,7 +456,6 @@
       "null",
       "list",
       "filenames",
-      "string",
       "fish"
     ]
   },
@@ -495,7 +469,6 @@
       "null",
       "list",
       "xargs",
-      "string",
       "fish"
     ]
   },
@@ -506,7 +479,6 @@
     "keywords": [
       "filename",
       "basename",
-      "path",
       "fish"
     ]
   },
@@ -518,7 +490,6 @@
       "filename",
       "basename",
       "extension",
-      "path",
       "fish"
     ]
   },
@@ -529,7 +500,6 @@
     "keywords": [
       "directory",
       "dirname",
-      "path",
       "fish"
     ]
   },
@@ -540,7 +510,6 @@
     "keywords": [
       "extension",
       "suffix",
-      "path",
       "fish"
     ]
   },
@@ -551,7 +520,6 @@
     "keywords": [
       "change",
       "extension",
-      "path",
       "rename",
       "fish"
     ]
@@ -564,7 +532,6 @@
       "normalize",
       "resolve",
       "clean",
-      "path",
       "fish"
     ]
   },
@@ -576,7 +543,6 @@
       "resolve",
       "absolute",
       "symlink",
-      "path",
       "fish"
     ]
   },
@@ -586,7 +552,6 @@
     "command": "path is -f {{path}}; and echo file",
     "keywords": [
       "check",
-      "path",
       "file",
       "regular",
       "fish"
@@ -598,7 +563,6 @@
     "command": "path is -d {{path}}; and echo directory",
     "keywords": [
       "check",
-      "path",
       "directory",
       "folder",
       "fish"
@@ -610,7 +574,6 @@
     "command": "path is -l {{path}}; and echo symlink",
     "keywords": [
       "check",
-      "path",
       "symlink",
       "link",
       "fish"
@@ -622,7 +585,6 @@
     "command": "path is -x {{path}}; and echo executable",
     "keywords": [
       "check",
-      "path",
       "executable",
       "permission",
       "fish"
@@ -636,7 +598,6 @@
       "filter",
       "list",
       "files",
-      "path",
       "fish"
     ]
   },
@@ -649,7 +610,6 @@
       "list",
       "directories",
       "folders",
-      "path",
       "fish"
     ]
   },
@@ -661,7 +621,6 @@
       "list",
       "executable",
       "commands",
-      "path",
       "fish"
     ]
   },
@@ -672,7 +631,6 @@
     "keywords": [
       "evaluate",
       "calculate",
-      "math",
       "arithmetic",
       "expression",
       "fish"
@@ -685,7 +643,6 @@
     "keywords": [
       "integer",
       "scale",
-      "math",
       "decimal",
       "fish"
     ]
@@ -699,7 +656,6 @@
       "nearest",
       "integer",
       "number",
-      "math",
       "fish"
     ]
   },
@@ -713,7 +669,6 @@
       "ceil",
       "ceiling",
       "number",
-      "math",
       "fish"
     ]
   },
@@ -726,7 +681,6 @@
       "down",
       "floor",
       "number",
-      "math",
       "fish"
     ]
   },
@@ -740,7 +694,6 @@
       "minimum",
       "min",
       "number",
-      "math",
       "fish"
     ]
   },
@@ -754,7 +707,6 @@
       "maximum",
       "max",
       "number",
-      "math",
       "fish"
     ]
   },
@@ -768,7 +720,6 @@
       "root",
       "sqrt",
       "number",
-      "math",
       "fish"
     ]
   },
@@ -782,7 +733,6 @@
       "value",
       "abs",
       "number",
-      "math",
       "fish"
     ]
   },
@@ -796,7 +746,6 @@
       "hex",
       "decimal",
       "number",
-      "math",
       "fish"
     ]
   },
@@ -806,7 +755,6 @@
     "command": "random {{start}} {{end}}",
     "keywords": [
       "generate",
-      "random",
       "number",
       "range",
       "fish"
@@ -818,7 +766,6 @@
     "command": "random choice $list",
     "keywords": [
       "pick",
-      "random",
       "item",
       "list",
       "choice",
@@ -854,7 +801,6 @@
     "description": "Count the items in a list",
     "command": "count $list",
     "keywords": [
-      "count",
       "items",
       "list",
       "elements",
@@ -866,7 +812,6 @@
     "description": "Count the lines in a file",
     "command": "count < {{path}}",
     "keywords": [
-      "count",
       "lines",
       "file",
       "fish"
@@ -877,7 +822,6 @@
     "description": "Count the files matching an extension",
     "command": "count *.{{ext}}",
     "keywords": [
-      "count",
       "files",
       "extension",
       "glob",
@@ -891,7 +835,6 @@
     "keywords": [
       "check",
       "list",
-      "contains",
       "item",
       "value",
       "fish"
@@ -907,7 +850,6 @@
       "index",
       "item",
       "list",
-      "contains",
       "fish"
     ]
   },
@@ -969,7 +911,6 @@
     "keywords": [
       "check",
       "variable",
-      "set",
       "defined",
       "exists",
       "fish"
@@ -1004,7 +945,6 @@
     "description": "Set an environment variable for one command",
     "command": "{{name}}='{{value}}' {{command}}",
     "keywords": [
-      "set",
       "environment",
       "variable",
       "command",
@@ -1042,7 +982,6 @@
     "command": "command -sq {{command}}; and echo found",
     "keywords": [
       "check",
-      "command",
       "exists",
       "found",
       "fish"
@@ -1054,7 +993,6 @@
     "command": "functions --names",
     "keywords": [
       "list",
-      "functions",
       "fish"
     ]
   },
@@ -1112,7 +1050,6 @@
     "keywords": [
       "list",
       "event",
-      "functions",
       "fish"
     ]
   },
@@ -1133,7 +1070,6 @@
     "command": "alias --save {{name}}='{{command}}'",
     "keywords": [
       "create",
-      "alias",
       "persist",
       "fish"
     ]
@@ -1293,7 +1229,6 @@
       "loop",
       "iterate",
       "list",
-      "for",
       "fish"
     ]
   },
@@ -1307,7 +1242,6 @@
       "lines",
       "command",
       "output",
-      "for",
       "fish"
     ]
   },
@@ -1320,7 +1254,6 @@
       "file",
       "line",
       "loop",
-      "while",
       "fish"
     ]
   },
@@ -1334,7 +1267,6 @@
       "number",
       "times",
       "seq",
-      "for",
       "fish"
     ]
   },
@@ -1348,7 +1280,6 @@
       "recursive",
       "glob",
       "extension",
-      "for",
       "fish"
     ]
   },
@@ -1358,7 +1289,6 @@
     "command": "switch $var; case '{{pattern}}'; echo match; end",
     "keywords": [
       "match",
-      "switch",
       "case",
       "pattern",
       "value",
@@ -1375,7 +1305,6 @@
       "command",
       "success",
       "succeeds",
-      "and",
       "fish"
     ]
   },
@@ -1389,7 +1318,6 @@
       "command",
       "failure",
       "fails",
-      "or",
       "fish"
     ]
   },
@@ -1402,7 +1330,6 @@
       "invert",
       "exit",
       "status",
-      "not",
       "fish"
     ]
   },
@@ -1415,7 +1342,6 @@
       "repeat",
       "until",
       "success",
-      "while",
       "fish"
     ]
   },
@@ -1428,7 +1354,6 @@
       "command",
       "directory",
       "temporary",
-      "pushd",
       "popd",
       "fish"
     ]
@@ -1438,7 +1363,6 @@
     "description": "Read NUL-separated input into a variable",
     "command": "read -z {{name}}",
     "keywords": [
-      "read",
       "nul",
       "null",
       "input",
@@ -1451,7 +1375,6 @@
     "description": "Read input using the shell's quoting rules",
     "command": "read -t {{name}}",
     "keywords": [
-      "read",
       "tokenize",
       "quotes",
       "escaping",
@@ -1464,7 +1387,6 @@
     "description": "Read input until a delimiter",
     "command": "read -d '{{delimiter}}' {{name}}",
     "keywords": [
-      "read",
       "delimiter",
       "input",
       "variable",
@@ -1476,7 +1398,6 @@
     "description": "Read whitespace-separated words into a list",
     "command": "read -l -a {{name}}",
     "keywords": [
-      "read",
       "words",
       "list",
       "input",
@@ -1489,7 +1410,6 @@
     "command": "history search --prefix '{{prefix}}'",
     "keywords": [
       "search",
-      "history",
       "commands",
       "fish"
     ]
@@ -1501,7 +1421,6 @@
     "keywords": [
       "delete",
       "remove",
-      "history",
       "command",
       "fish"
     ]
@@ -1512,7 +1431,6 @@
     "command": "history merge",
     "keywords": [
       "merge",
-      "history",
       "sessions",
       "sync",
       "fish"
@@ -1525,7 +1443,6 @@
     "keywords": [
       "add",
       "append",
-      "history",
       "command",
       "without",
       "running",
@@ -1539,7 +1456,6 @@
     "keywords": [
       "clear",
       "delete",
-      "history",
       "session",
       "privacy",
       "fish"
@@ -1552,7 +1468,6 @@
     "keywords": [
       "create",
       "abbreviation",
-      "abbr",
       "anywhere",
       "expansion",
       "fish"
@@ -1565,7 +1480,6 @@
     "keywords": [
       "create",
       "abbreviation",
-      "abbr",
       "cursor",
       "template",
       "fish"
@@ -1578,7 +1492,6 @@
     "keywords": [
       "create",
       "abbreviation",
-      "abbr",
       "pattern",
       "fish"
     ]
@@ -1588,7 +1501,6 @@
     "description": "Bind a key to a command",
     "command": "bind {{key}} '{{command}}'",
     "keywords": [
-      "bind",
       "key",
       "keybinding",
       "command",
@@ -1601,7 +1513,6 @@
     "description": "Bind a key to a fish input function",
     "command": "bind {{key}} {{function}}",
     "keywords": [
-      "bind",
       "key",
       "input",
       "function",
@@ -1629,7 +1540,6 @@
       "list",
       "input",
       "functions",
-      "bind",
       "fish"
     ]
   },
@@ -1831,8 +1741,7 @@
       "command",
       "without",
       "config",
-      "clean",
-      "fish"
+      "clean"
     ]
   },
   {
@@ -1844,7 +1753,6 @@
       "profile",
       "startup",
       "slow",
-      "fish",
       "performance"
     ]
   },
@@ -1875,7 +1783,6 @@
     "command": "function {{name}} --on-variable {{variable}}; {{command}}; end",
     "keywords": [
       "run",
-      "function",
       "variable",
       "change",
       "handler",
@@ -1888,7 +1795,6 @@
     "command": "function {{name}} --on-event {{event}}; {{command}}; end",
     "keywords": [
       "run",
-      "function",
       "custom",
       "event",
       "handler",
@@ -1901,7 +1807,6 @@
     "command": "function {{name}} --on-job-exit {{pid}}; {{command}}; end",
     "keywords": [
       "run",
-      "function",
       "job",
       "exit",
       "pid",
@@ -1915,7 +1820,6 @@
     "command": "function {{name}} --on-process-exit {{pid}}; {{command}}; end",
     "keywords": [
       "run",
-      "function",
       "process",
       "exit",
       "handler",
@@ -1927,7 +1831,6 @@
     "description": "Emit a custom fish event",
     "command": "emit {{event}} {{args}}",
     "keywords": [
-      "emit",
       "fire",
       "send",
       "custom",
@@ -2056,8 +1959,7 @@
     "keywords": [
       "install",
       "fish",
-      "plugin",
-      "fisher"
+      "plugin"
     ]
   },
   {
@@ -2068,8 +1970,7 @@
       "update",
       "upgrade",
       "fish",
-      "plugins",
-      "fisher"
+      "plugins"
     ]
   },
   {
@@ -2080,8 +1981,7 @@
       "list",
       "installed",
       "fish",
-      "plugins",
-      "fisher"
+      "plugins"
     ]
   },
   {
@@ -2092,8 +1992,7 @@
       "remove",
       "uninstall",
       "fish",
-      "plugin",
-      "fisher"
+      "plugin"
     ]
   },
   {
@@ -2102,7 +2001,6 @@
     "command": "zoxide init fish | source",
     "keywords": [
       "enable",
-      "zoxide",
       "directory",
       "navigation",
       "init",
@@ -2115,7 +2013,6 @@
     "command": "starship init fish | source",
     "keywords": [
       "enable",
-      "starship",
       "prompt",
       "init",
       "fish"
@@ -2127,7 +2024,6 @@
     "command": "direnv hook fish | source",
     "keywords": [
       "enable",
-      "direnv",
       "hook",
       "environment",
       "fish"
@@ -2139,7 +2035,6 @@
     "command": "atuin init fish | source",
     "keywords": [
       "enable",
-      "atuin",
       "history",
       "search",
       "init",
@@ -2152,7 +2047,6 @@
     "command": "how init fish | source",
     "keywords": [
       "install",
-      "how",
       "shell",
       "widget",
       "hook",
@@ -2168,7 +2062,6 @@
     "command": "how init fish --pick | source",
     "keywords": [
       "install",
-      "how",
       "shell",
       "widget",
       "hook",
@@ -2185,7 +2078,6 @@
     "command": "how completions fish | source",
     "keywords": [
       "install",
-      "how",
       "completions",
       "completion",
       "fish"
@@ -2197,7 +2089,6 @@
     "command": "atuin init fish --disable-up-arrow | source",
     "keywords": [
       "enable",
-      "atuin",
       "fish",
       "keep",
       "disable",

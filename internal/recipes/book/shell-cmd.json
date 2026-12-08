@@ -79,7 +79,6 @@
     "description": "Move or rename a file or directory with cmd",
     "command": "move {{path}} {{destination}}",
     "keywords": [
-      "move",
       "rename",
       "file",
       "folder",
@@ -116,7 +115,6 @@
     "description": "Set an environment variable for this session with cmd",
     "command": "set {{name}}={{pattern}}",
     "keywords": [
-      "set",
       "environment",
       "variable",
       "export",
@@ -235,7 +233,6 @@
     "keywords": [
       "show",
       "directory",
-      "tree",
       "files",
       "recursive",
       "cmd"
@@ -292,7 +289,6 @@
       "discard",
       "output",
       "error",
-      "nul",
       "cmd"
     ]
   },
@@ -305,7 +301,6 @@
       "exit",
       "code",
       "status",
-      "errorlevel",
       "cmd"
     ]
   },
@@ -332,7 +327,6 @@
       "another",
       "batch",
       "script",
-      "call",
       "return",
       "cmd"
     ]
@@ -349,7 +343,6 @@
       "pattern",
       "invert",
       "exclude",
-      "findstr",
       "cmd"
     ]
   },
@@ -365,7 +358,6 @@
       "user",
       "cpu",
       "window",
-      "tasklist",
       "cmd"
     ]
   },
@@ -379,7 +371,6 @@
       "list",
       "image",
       "name",
-      "tasklist",
       "cmd"
     ]
   },
@@ -395,7 +386,6 @@
       "image",
       "name",
       "filter",
-      "taskkill",
       "cmd"
     ]
   },
@@ -408,7 +398,6 @@
       "local",
       "user",
       "accounts",
-      "net",
       "cmd"
     ]
   },
@@ -424,7 +413,6 @@
       "local",
       "account",
       "user",
-      "net",
       "cmd"
     ]
   },
@@ -439,7 +427,6 @@
       "register",
       "dns",
       "names",
-      "ipconfig",
       "cmd"
     ]
   },
@@ -455,7 +442,6 @@
       "endpoint",
       "executable",
       "pid",
-      "netstat",
       "cmd"
     ]
   },
@@ -471,7 +457,6 @@
       "second",
       "continuous",
       "interval",
-      "netstat",
       "cmd"
     ]
   },
@@ -489,7 +474,6 @@
       "key",
       "password",
       "plaintext",
-      "netsh",
       "cmd"
     ]
   },
@@ -503,7 +487,6 @@
       "wireless",
       "wifi",
       "profiles",
-      "netsh",
       "cmd"
     ]
   },
@@ -520,7 +503,6 @@
       "profile",
       "visible",
       "network",
-      "netsh",
       "cmd"
     ]
   },
@@ -537,7 +519,6 @@
       "wifi",
       "profile",
       "all",
-      "netsh",
       "cmd"
     ]
   },
@@ -552,7 +533,6 @@
       "public",
       "firewall",
       "profiles",
-      "netsh",
       "cmd"
     ]
   },
@@ -567,7 +547,6 @@
       "rule",
       "rules",
       "all",
-      "netsh",
       "cmd"
     ]
   },
@@ -585,7 +564,6 @@
       "firewall",
       "rule",
       "add",
-      "netsh",
       "cmd"
     ]
   },
@@ -599,7 +577,6 @@
       "firewall",
       "rule",
       "name",
-      "netsh",
       "cmd"
     ]
   },
@@ -614,7 +591,6 @@
       "firewall",
       "rule",
       "name",
-      "netsh",
       "cmd"
     ]
   },
@@ -631,7 +607,6 @@
       "firewall",
       "rule",
       "add",
-      "netsh",
       "cmd"
     ]
   },
@@ -649,7 +624,6 @@
       "firewall",
       "rule",
       "add",
-      "netsh",
       "cmd"
     ]
   },
@@ -663,7 +637,6 @@
       "configuration",
       "every",
       "interface",
-      "netsh",
       "cmd"
     ]
   },
@@ -676,7 +649,6 @@
       "network",
       "interfaces",
       "states",
-      "netsh",
       "cmd"
     ]
   },
@@ -689,7 +661,6 @@
       "network",
       "interface",
       "admin",
-      "netsh",
       "cmd"
     ]
   },
@@ -703,7 +674,6 @@
       "obtain",
       "address",
       "dhcp",
-      "netsh",
       "cmd"
     ]
   },
@@ -721,7 +691,6 @@
       "default",
       "gateway",
       "interface",
-      "netsh",
       "cmd",
       "fixed"
     ]
@@ -740,7 +709,6 @@
       "trim",
       "retrim",
       "drive",
-      "defrag",
       "cmd"
     ]
   },
@@ -756,7 +724,6 @@
       "verbose",
       "read",
       "drive",
-      "defrag",
       "cmd"
     ]
   },
@@ -770,7 +737,6 @@
       "point",
       "data",
       "path",
-      "fsutil",
       "cmd"
     ]
   },
@@ -784,7 +750,6 @@
       "marked",
       "sparse",
       "flag",
-      "fsutil",
       "cmd"
     ]
   },
@@ -797,7 +762,6 @@
       "volume",
       "serviced",
       "drive",
-      "fsutil",
       "cmd"
     ]
   },
@@ -811,7 +775,6 @@
       "minifilter",
       "drivers",
       "filter",
-      "fltmc",
       "cmd"
     ]
   }

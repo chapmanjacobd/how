@@ -73,6 +73,14 @@ func TestCleanKeywords(t *testing.T) {
 			removed: []string{"jq's"},
 		},
 		{
+			name:    "a keyword that repeats the title is removed",
+			title:   "docker",
+			command: "docker ps",
+			in:      []string{"DOCKER", "container"},
+			want:    []string{"container"},
+			removed: []string{"DOCKER"},
+		},
+		{
 			name:    "a possessive of the title is removed",
 			title:   "ugrep",
 			command: "ugrep -e {{pattern}}",
@@ -102,9 +110,9 @@ func TestCleanKeywords(t *testing.T) {
 
 func TestCleanRemovesExactDuplicateEntries(t *testing.T) {
 	entries := []entry{
-		{Title: "find", Description: "Find files", Command: "find {{path}}", Keywords: []string{"find", "find"}},
-		{Title: "find", Description: "Find files", Command: "find {{path}}", Keywords: []string{"find"}},
-		{Title: "find", Description: "Find directories", Command: "find {{path}}", Keywords: []string{"find"}},
+		{Title: "find", Description: "Find files", Command: "find {{path}}", Keywords: []string{"files", "files"}},
+		{Title: "find", Description: "Find files", Command: "find {{path}}", Keywords: []string{"files"}},
+		{Title: "find", Description: "Find directories", Command: "find {{path}}", Keywords: []string{"files"}},
 	}
 	result := clean("test.json", entries)
 
@@ -114,7 +122,7 @@ func TestCleanRemovesExactDuplicateEntries(t *testing.T) {
 	if got, want := result.duplicateEntries, 1; got != want {
 		t.Errorf("duplicateEntries = %d, want %d", got, want)
 	}
-	if got, want := result.entries[0].Keywords, []string{"find"}; !reflect.DeepEqual(got, want) {
+	if got, want := result.entries[0].Keywords, []string{"files"}; !reflect.DeepEqual(got, want) {
 		t.Errorf("keywords = %q, want %q", got, want)
 	}
 	if got, want := result.duplicateCommands, []string{"find {{path}}"}; !reflect.DeepEqual(got, want) {

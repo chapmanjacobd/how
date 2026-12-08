@@ -31,7 +31,6 @@
     "keywords": [
       "delete",
       "remove",
-      "history",
       "bash",
       "command",
       "number"
@@ -45,7 +44,6 @@
       "list",
       "commands",
       "bash",
-      "compgen",
       "search"
     ]
   },
@@ -58,8 +56,7 @@
       "variable",
       "value",
       "attributes",
-      "bash",
-      "declare"
+      "bash"
     ]
   },
   {
@@ -71,7 +68,6 @@
       "key",
       "bindings",
       "bash",
-      "bind",
       "search"
     ]
   },
@@ -97,8 +93,7 @@
       "all",
       "variable",
       "substring",
-      "string",
-      "bash"
+      "string"
     ]
   },
   {
@@ -110,8 +105,7 @@
       "first",
       "variable",
       "substring",
-      "string",
-      "bash"
+      "string"
     ]
   },
   {
@@ -123,8 +117,7 @@
       "start",
       "beginning",
       "parameter",
-      "expansion",
-      "bash"
+      "expansion"
     ]
   },
   {
@@ -135,8 +128,7 @@
       "substitute",
       "end",
       "parameter",
-      "expansion",
-      "bash"
+      "expansion"
     ]
   },
   {
@@ -147,8 +139,7 @@
       "uppercase",
       "variable",
       "string",
-      "case",
-      "bash"
+      "case"
     ]
   },
   {
@@ -159,8 +150,7 @@
       "lowercase",
       "variable",
       "string",
-      "case",
-      "bash"
+      "case"
     ]
   },
   {
@@ -172,8 +162,7 @@
       "first",
       "letter",
       "variable",
-      "string",
-      "bash"
+      "string"
     ]
   },
   {
@@ -186,8 +175,7 @@
       "character",
       "variable",
       "string",
-      "case",
-      "bash"
+      "case"
     ]
   },
   {
@@ -200,8 +188,7 @@
       "first",
       "character",
       "variable",
-      "string",
-      "bash"
+      "string"
     ]
   },
   {
@@ -217,8 +204,7 @@
       "variable",
       "string",
       "parameter",
-      "expansion",
-      "bash"
+      "expansion"
     ]
   },
   {
@@ -229,8 +215,7 @@
       "remove",
       "prefix",
       "variable",
-      "string",
-      "bash"
+      "string"
     ]
   },
   {
@@ -241,8 +226,7 @@
       "remove",
       "suffix",
       "variable",
-      "string",
-      "bash"
+      "string"
     ]
   },
   {
@@ -253,8 +237,7 @@
       "filename",
       "basename",
       "path",
-      "variable",
-      "bash"
+      "variable"
     ]
   },
   {
@@ -265,8 +248,7 @@
       "directory",
       "dirname",
       "path",
-      "variable",
-      "bash"
+      "variable"
     ]
   },
   {
@@ -277,8 +259,7 @@
       "remove",
       "extension",
       "filename",
-      "variable",
-      "bash"
+      "variable"
     ]
   },
   {
@@ -288,8 +269,7 @@
     "keywords": [
       "extension",
       "filename",
-      "variable",
-      "bash"
+      "variable"
     ]
   },
   {
@@ -304,8 +284,7 @@
       "index",
       "backward",
       "end",
-      "variable",
-      "bash"
+      "variable"
     ]
   },
   {
@@ -317,8 +296,7 @@
       "error",
       "unset",
       "empty",
-      "variable",
-      "bash"
+      "variable"
     ]
   },
   {
@@ -329,8 +307,7 @@
       "default",
       "assign",
       "unset",
-      "variable",
-      "bash"
+      "variable"
     ]
   },
   {
@@ -342,8 +319,7 @@
       "escape",
       "string",
       "shell",
-      "bash",
-      "printf"
+      "bash"
     ]
   },
   {
@@ -355,8 +331,7 @@
       "escape",
       "backslash",
       "variable",
-      "bash",
-      "printf"
+      "bash"
     ]
   },
   {
@@ -368,7 +343,6 @@
       "contains",
       "substring",
       "string",
-      "bash",
       "condition"
     ]
   },
@@ -381,8 +355,7 @@
       "regex",
       "capture",
       "group",
-      "string",
-      "bash"
+      "string"
     ]
   },
   {
@@ -394,8 +367,7 @@
       "string",
       "array",
       "delimiter",
-      "comma",
-      "bash"
+      "comma"
     ]
   },
   {
@@ -407,8 +379,7 @@
       "array",
       "comma",
       "string",
-      "delimiter",
-      "bash"
+      "delimiter"
     ]
   },
   {
@@ -419,8 +390,7 @@
       "replace",
       "newline",
       "space",
-      "variable",
-      "bash"
+      "variable"
     ]
   },
   {
@@ -431,8 +401,7 @@
       "append",
       "add",
       "item",
-      "array",
-      "bash"
+      "array"
     ]
   },
   {
@@ -443,8 +412,7 @@
       "copy",
       "duplicate",
       "clone",
-      "array",
-      "bash"
+      "array"
     ]
   },
   {
@@ -458,8 +426,7 @@
       "join",
       "two",
       "arrays",
-      "array",
-      "bash"
+      "array"
     ]
   },
   {
@@ -470,8 +437,7 @@
       "print",
       "elements",
       "array",
-      "lines",
-      "bash"
+      "lines"
     ]
   },
   {
@@ -482,8 +448,7 @@
       "count",
       "length",
       "elements",
-      "array",
-      "bash"
+      "array"
     ]
   },
   {
@@ -494,8 +459,7 @@
       "size",
       "one",
       "element",
-      "array",
-      "bash"
+      "array"
     ]
   },
   {
@@ -506,8 +470,7 @@
       "list",
       "indexes",
       "indices",
-      "array",
-      "bash"
+      "array"
     ]
   },
   {
@@ -518,8 +481,7 @@
       "slice",
       "subset",
       "array",
-      "elements",
-      "bash"
+      "elements"
     ]
   },
   {
@@ -531,8 +493,7 @@
       "delete",
       "element",
       "index",
-      "array",
-      "bash"
+      "array"
     ]
   },
   {
@@ -546,8 +507,7 @@
       "elements",
       "matching",
       "glob",
-      "pattern",
-      "bash"
+      "pattern"
     ]
   },
   {
@@ -558,8 +518,7 @@
       "loop",
       "iterate",
       "array",
-      "spaces",
-      "bash"
+      "spaces"
     ]
   },
   {
@@ -572,8 +531,7 @@
       "keys",
       "values",
       "associative",
-      "array",
-      "bash"
+      "array"
     ]
   },
   {
@@ -597,8 +555,7 @@
       "print",
       "nul",
       "array",
-      "xargs",
-      "bash"
+      "xargs"
     ]
   },
   {
@@ -606,7 +563,6 @@
     "description": "Read a file into a variable",
     "command": "var=$(<{{path}})",
     "keywords": [
-      "read",
       "file",
       "variable",
       "contents",
@@ -621,7 +577,6 @@
       "prompt",
       "input",
       "timeout",
-      "read",
       "bash"
     ]
   },
@@ -634,7 +589,6 @@
       "command",
       "output",
       "errors",
-      "tee",
       "save",
       "bash"
     ]
@@ -662,8 +616,7 @@
       "output",
       "error",
       "files",
-      "redirect",
-      "bash"
+      "redirect"
     ]
   },
   {
@@ -688,8 +641,7 @@
       "tcp",
       "port",
       "open",
-      "network",
-      "bash"
+      "network"
     ]
   },
   {
@@ -700,7 +652,6 @@
       "check",
       "syntax",
       "script",
-      "bash",
       "validate"
     ]
   },
@@ -713,8 +664,7 @@
       "command",
       "login",
       "shell",
-      "profile",
-      "bash"
+      "profile"
     ]
   },
   {
@@ -727,8 +677,7 @@
       "directory",
       "subshell",
       "without",
-      "changing",
-      "bash"
+      "changing"
     ]
   },
   {
@@ -803,7 +752,6 @@
       "command",
       "error",
       "fail",
-      "trap",
       "bash"
     ]
   },
@@ -819,7 +767,6 @@
       "command",
       "fails",
       "error",
-      "trap",
       "bash"
     ]
   },
@@ -950,7 +897,6 @@
     "description": "Skip filenames during shell wildcard expansion with GLOBIGNORE",
     "command": "GLOBIGNORE='{{pattern}}:{{pattern}}'",
     "keywords": [
-      "globignore",
       "wildcard",
       "filename",
       "expansion",
@@ -964,7 +910,6 @@
     "command": "unset HISTFILE",
     "keywords": [
       "disable",
-      "history",
       "file",
       "session",
       "bash"
@@ -978,7 +923,6 @@
       "ignore",
       "duplicate",
       "space",
-      "history",
       "bash"
     ]
   },
@@ -989,7 +933,6 @@
     "keywords": [
       "ignore",
       "commands",
-      "history",
       "bash"
     ]
   },
@@ -1000,7 +943,6 @@
     "keywords": [
       "add",
       "timestamp",
-      "history",
       "bash"
     ]
   },
@@ -1010,7 +952,6 @@
     "command": "PROMPT_COMMAND='history -a'",
     "keywords": [
       "append",
-      "history",
       "every",
       "command",
       "bash"
@@ -1022,7 +963,6 @@
     "command": "history | cut -c 8-",
     "keywords": [
       "show",
-      "history",
       "without",
       "line",
       "numbers",
@@ -1103,8 +1043,7 @@
       "commands",
       "parallel",
       "background",
-      "wait",
-      "bash"
+      "wait"
     ]
   },
   {
@@ -1117,8 +1056,7 @@
       "not",
       "already",
       "running",
-      "pgrep",
-      "bash"
+      "pgrep"
     ]
   },
   {
@@ -1129,8 +1067,7 @@
       "retry",
       "repeat",
       "command",
-      "attempts",
-      "bash"
+      "attempts"
     ]
   },
   {
@@ -1138,7 +1075,6 @@
     "description": "Time a group of commands",
     "command": "time { {{command}}; }",
     "keywords": [
-      "time",
       "measure",
       "group",
       "commands",
@@ -1155,7 +1091,6 @@
       "unix",
       "time",
       "epoch",
-      "printf",
       "bash"
     ]
   },
@@ -1168,7 +1103,6 @@
       "current",
       "date",
       "time",
-      "printf",
       "bash"
     ]
   },
@@ -1180,8 +1114,7 @@
       "wait",
       "file",
       "created",
-      "exist",
-      "bash"
+      "exist"
     ]
   },
   {
@@ -1193,8 +1126,7 @@
       "command",
       "temporary",
       "directory",
-      "mktemp",
-      "bash"
+      "mktemp"
     ]
   },
   {
@@ -1206,8 +1138,7 @@
       "temporary",
       "directory",
       "change",
-      "cd",
-      "bash"
+      "cd"
     ]
   },
   {
@@ -1219,8 +1150,7 @@
       "directory",
       "script",
       "location",
-      "path",
-      "bash"
+      "path"
     ]
   },
   {
@@ -1231,8 +1161,7 @@
       "generate",
       "random",
       "number",
-      "range",
-      "bash"
+      "range"
     ]
   },
   {
@@ -1244,8 +1173,7 @@
       "random",
       "alphanumeric",
       "string",
-      "password",
-      "bash"
+      "password"
     ]
   },
   {
@@ -1256,8 +1184,7 @@
       "check",
       "variable",
       "set",
-      "defined",
-      "bash"
+      "defined"
     ]
   },
   {
@@ -1268,7 +1195,6 @@
       "list",
       "functions",
       "names",
-      "declare",
       "bash"
     ]
   },
@@ -1294,7 +1220,6 @@
       "variable",
       "names",
       "prefix",
-      "compgen",
       "bash"
     ]
   },
@@ -1304,7 +1229,6 @@
     "command": "command -v {{command}} >/dev/null && echo found",
     "keywords": [
       "check",
-      "command",
       "exists",
       "found",
       "bash"
@@ -1316,7 +1240,6 @@
     "command": "echo \"$BASH_VERSION\"",
     "keywords": [
       "show",
-      "bash",
       "version",
       "shell"
     ]
@@ -1431,7 +1354,6 @@
       "directory",
       "change",
       "cd",
-      "mkdir",
       "bash"
     ]
   },
@@ -1458,7 +1380,6 @@
       "lines",
       "between",
       "patterns",
-      "sed",
       "bash"
     ]
   },
@@ -1471,7 +1392,6 @@
       "urls",
       "links",
       "file",
-      "grep",
       "bash"
     ]
   },
@@ -1484,7 +1404,6 @@
       "email",
       "addresses",
       "file",
-      "grep",
       "bash"
     ]
   },
@@ -1496,7 +1415,6 @@
       "url",
       "encode",
       "string",
-      "jq",
       "bash"
     ]
   },
@@ -1509,7 +1427,6 @@
       "json",
       "array",
       "csv",
-      "jq",
       "bash",
       "spreadsheet"
     ]
@@ -1553,7 +1470,6 @@
       "output",
       "multiple",
       "files",
-      "tee",
       "show",
       "bash"
     ]
@@ -1564,7 +1480,6 @@
     "command": "eval \"$(zoxide init bash)\"",
     "keywords": [
       "enable",
-      "zoxide",
       "directory",
       "navigation",
       "init",
@@ -1577,7 +1492,6 @@
     "command": "eval \"$(starship init bash)\"",
     "keywords": [
       "enable",
-      "starship",
       "prompt",
       "init",
       "bash"
@@ -1589,7 +1503,6 @@
     "command": "eval \"$(direnv hook bash)\"",
     "keywords": [
       "enable",
-      "direnv",
       "hook",
       "environment",
       "bash"
@@ -1612,7 +1525,6 @@
     "command": "eval \"$(how init bash)\"",
     "keywords": [
       "install",
-      "how",
       "shell",
       "widget",
       "hook",
@@ -1628,7 +1540,6 @@
     "command": "eval \"$(how init bash --pick)\"",
     "keywords": [
       "install",
-      "how",
       "shell",
       "widget",
       "hook",
@@ -1646,7 +1557,6 @@
     "command": "eval \"$(how completions bash)\"",
     "keywords": [
       "install",
-      "how",
       "completions",
       "completion",
       "bash"
@@ -1662,8 +1572,7 @@
       "interactive",
       "shell",
       "bashrc",
-      "aliases",
-      "bash"
+      "aliases"
     ]
   },
   {
@@ -1672,7 +1581,6 @@
     "command": "history | awk '{CMD[$2]++;count++;}END { for (a in CMD)print CMD[a] \" \" CMD[a]/count*100 \"% \" a;}' | grep -v \"./\" | column -c3 -s \" \" -t | sort -nr | nl | head -n 20",
     "keywords": [
       "bash",
-      "history",
       "count",
       "frequency",
       "command"
@@ -1688,8 +1596,7 @@
       "tcp",
       "port",
       "open",
-      "dev/tcp",
-      "bash"
+      "dev/tcp"
     ]
   },
   {
@@ -1700,7 +1607,6 @@
       "open",
       "tcp",
       "socket",
-      "bash",
       "dev/tcp",
       "read",
       "write"
@@ -1717,7 +1623,6 @@
       "idle",
       "shell",
       "bash",
-      "tmout",
       "session"
     ]
   },
@@ -1732,7 +1637,6 @@
       "key",
       "prompt",
       "silent",
-      "read",
       "pause",
       "no-echo"
     ]
@@ -1744,7 +1648,6 @@
     "keywords": [
       "reread",
       "reload",
-      "history",
       "file",
       "edited",
       "bash"
@@ -1775,7 +1678,6 @@
       "tab",
       "words",
       "list",
-      "complete",
       "command",
       "bash"
     ]
@@ -1790,8 +1692,7 @@
       "character",
       "variable",
       "parameter",
-      "expansion",
-      "bash"
+      "expansion"
     ]
   },
   {
@@ -1805,8 +1706,7 @@
       "array",
       "element",
       "positional",
-      "parameter",
-      "bash"
+      "parameter"
     ]
   },
   {
@@ -1821,7 +1721,6 @@
       "alternation",
       "pattern",
       "regex",
-      "grep",
       "bash"
     ]
   },
@@ -1835,8 +1734,7 @@
       "variable",
       "command",
       "substitution",
-      "redirect",
-      "bash"
+      "redirect"
     ]
   },
   {
@@ -1848,8 +1746,7 @@
       "numeric",
       "variable",
       "arithmetic",
-      "counter",
-      "bash"
+      "counter"
     ]
   },
   {
@@ -1860,7 +1757,6 @@
       "repeat",
       "line",
       "text",
-      "printf",
       "brace",
       "expansion",
       "five",
@@ -1877,8 +1773,7 @@
       "brace",
       "expansion",
       "combinations",
-      "pairs",
-      "bash"
+      "pairs"
     ]
   },
   {
@@ -1890,8 +1785,7 @@
       "literal",
       "tab",
       "ansi-c",
-      "quoting",
-      "grep"
+      "quoting"
     ]
   },
   {
@@ -1904,8 +1798,7 @@
       "condition",
       "if",
       "numeric",
-      "comparison",
-      "bash"
+      "comparison"
     ]
   },
   {
@@ -1919,7 +1812,6 @@
       "greater",
       "than",
       "condition",
-      "bash",
       "double-bracket"
     ]
   },
@@ -1935,8 +1827,7 @@
       "line",
       "file",
       "loop",
-      "mkdir",
-      "bash"
+      "mkdir"
     ]
   },
   {
@@ -1951,8 +1842,7 @@
       "pause",
       "key",
       "between",
-      "loop",
-      "bash"
+      "loop"
     ]
   },
   {
@@ -1967,8 +1857,7 @@
       "substitution",
       "subtract",
       "arithmetic",
-      "loop",
-      "bash"
+      "loop"
     ]
   },
   {
@@ -1984,8 +1873,7 @@
       "another",
       "command",
       "loop",
-      "pidof",
-      "bash"
+      "pidof"
     ]
   },
   {
@@ -1999,8 +1887,7 @@
       "between",
       "one",
       "five",
-      "seconds",
-      "bash"
+      "seconds"
     ]
   },
   {
@@ -2029,7 +1916,6 @@
       "names",
       "known",
       "shell",
-      "compgen",
       "groups"
     ]
   },
@@ -2043,7 +1929,6 @@
       "without",
       "trailing",
       "newline",
-      "echo",
       "no-newline"
     ]
   },
@@ -2060,8 +1945,7 @@
       "brace",
       "expansion",
       "lookup",
-      "table",
-      "bash"
+      "table"
     ]
   },
   {
@@ -2076,8 +1960,7 @@
       "stderr",
       "one",
       "file",
-      "redirect",
-      "bash"
+      "redirect"
     ]
   },
   {
@@ -2091,8 +1974,7 @@
       "shorthand",
       "tee",
       "log",
-      "redirect",
-      "bash"
+      "redirect"
     ]
   },
   {
@@ -2106,8 +1988,7 @@
       "sequentially",
       "background",
       "subshell",
-      "group",
-      "bash"
+      "group"
     ]
   },
   {
@@ -2119,8 +2000,7 @@
       "current",
       "shell",
       "process",
-      "signal",
-      "bash"
+      "signal"
     ]
   },
   {
@@ -2133,8 +2013,7 @@
       "stderr",
       "separate",
       "process",
-      "substitution",
-      "bash"
+      "substitution"
     ]
   },
   {
@@ -2147,8 +2026,7 @@
       "stderr",
       "separate",
       "logs",
-      "tee",
-      "bash"
+      "tee"
     ]
   },
   {
@@ -2160,8 +2038,7 @@
       "files",
       "names",
       "extensions",
-      "extglob",
-      "rm"
+      "extglob"
     ]
   },
   {
@@ -2173,8 +2050,7 @@
       "numeric",
       "range",
       "step",
-      "for",
-      "bash"
+      "for"
     ]
   },
   {
@@ -2187,7 +2063,6 @@
       "shell",
       "started",
       "su",
-      "who",
       "whoami",
       "bash"
     ]
@@ -2202,7 +2077,6 @@
       "foreground",
       "raw",
       "input",
-      "stty",
       "fg"
     ]
   },
@@ -2214,7 +2088,6 @@
       "terminal",
       "type",
       "limited",
-      "export",
       "term",
       "login",
       "environment"
@@ -2230,8 +2103,7 @@
       "watch",
       "file",
       "changes",
-      "mailpath",
-      "bash"
+      "mailpath"
     ]
   },
   {
@@ -2302,7 +2174,6 @@
       "echo",
       "one",
       "element",
-      "bash",
       "array"
     ]
   },
@@ -2312,7 +2183,6 @@
     "command": "declare -A map=([host]=localhost [port]=8080)",
     "keywords": [
       "declare",
-      "bash",
       "associative",
       "array",
       "map",
@@ -2371,7 +2241,6 @@
     "description": "Run a command within a restricted Bash shell.",
     "command": "rbash -c '{{command}}'",
     "keywords": [
-      "rbash",
       "run",
       "command",
       "restricted",
@@ -2384,7 +2253,6 @@
     "description": "Trace a Bash script that runs in restricted mode.",
     "command": "rbash -x {{script}}",
     "keywords": [
-      "rbash",
       "trace",
       "restricted",
       "bash",
@@ -2396,7 +2264,6 @@
     "description": "Stop a restricted Bash script at its first error.",
     "command": "rbash -e {{script}}",
     "keywords": [
-      "rbash",
       "stop",
       "restricted",
       "bash",
@@ -2413,8 +2280,7 @@
       "string",
       "array",
       "delimiter",
-      "chosen",
-      "read"
+      "chosen"
     ]
   },
   {
@@ -2429,8 +2295,7 @@
       "script",
       "through",
       "process",
-      "substitution",
-      "bash"
+      "substitution"
     ]
   },
   {
@@ -2442,7 +2307,6 @@
       "variable",
       "newlines",
       "preserve",
-      "read",
       "preserving",
       "embedded",
       "text"
@@ -2458,8 +2322,7 @@
       "wget",
       "process substitution",
       "script",
-      "downloaded",
-      "bash"
+      "downloaded"
     ]
   },
   {
@@ -2472,8 +2335,7 @@
       "non-blocking",
       "pending",
       "buffered",
-      "terminal",
-      "read"
+      "terminal"
     ]
   },
   {
@@ -2489,8 +2351,7 @@
       "out",
       "two",
       "user",
-      "presses",
-      "trap"
+      "presses"
     ]
   },
   {
@@ -2547,8 +2408,7 @@
       "invert",
       "uppercase",
       "lowercase",
-      "variable",
-      "bash"
+      "variable"
     ]
   },
   {
@@ -2605,8 +2465,7 @@
       "array",
       "choose",
       "pick",
-      "select",
-      "bash"
+      "select"
     ]
   },
   {
@@ -2619,8 +2478,7 @@
       "range",
       "fixed",
       "numbers",
-      "iterate",
-      "for"
+      "iterate"
     ]
   },
   {
@@ -2646,7 +2504,6 @@
       "count",
       "files",
       "glob",
-      "compgen",
       "without",
       "expansion",
       "match",
@@ -2664,8 +2521,7 @@
       "indirection",
       "name",
       "without",
-      "eval",
-      "bash"
+      "eval"
     ]
   },
   {
@@ -2704,7 +2560,6 @@
       "sleep",
       "without",
       "external",
-      "read",
       "timeout",
       "process",
       "substitution",
@@ -2720,7 +2575,6 @@
     "description": "Open a reusable file descriptor for sub-second sleeps using read -t.",
     "command": "exec {fd}<> <(:)",
     "keywords": [
-      "exec",
       "file",
       "descriptor",
       "reusable",
@@ -2741,8 +2595,7 @@
       "function",
       "listing",
       "array",
-      "names",
-      "bash"
+      "names"
     ]
   },
   {
@@ -2755,8 +2608,7 @@
       "length",
       "separator",
       "rule",
-      "dashes",
-      "bash"
+      "dashes"
     ]
   },
   {
@@ -2814,7 +2666,6 @@
       "vi",
       "editing",
       "mode",
-      "readline",
       "inputrc",
       "bash",
       "shell",
@@ -2827,7 +2678,6 @@
     "description": "Start a restricted Bash shell that reads commands from stdin",
     "command": "rbash -s",
     "keywords": [
-      "rbash",
       "start",
       "restricted",
       "bash",

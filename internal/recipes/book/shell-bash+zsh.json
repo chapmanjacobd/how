@@ -55,7 +55,6 @@
     "command": "alias {{name}}='{{command}}'",
     "keywords": [
       "create",
-      "alias",
       "shortcut",
       "command"
     ]
@@ -70,7 +69,6 @@
       "previous",
       "last",
       "command",
-      "history",
       "bang"
     ]
   },
@@ -82,7 +80,6 @@
       "rerun",
       "repeat",
       "command",
-      "history",
       "number",
       "bang"
     ]
@@ -99,7 +96,6 @@
       "starts",
       "started",
       "prefix",
-      "history",
       "bang",
       "git"
     ]
@@ -113,7 +109,6 @@
       "shell",
       "background",
       "jobs",
-      "disown",
       "exit"
     ]
   },
@@ -122,7 +117,6 @@
     "description": "Convert ANSI-colored text to a PNG.",
     "command": "textimg $'\\x1b[31mRED\\x1b[0m' -o {{destination}}",
     "keywords": [
-      "textimg",
       "convert",
       "ansi-colored",
       "text",
@@ -137,7 +131,6 @@
     "description": "Translate a literal string with an explicit source and target language.",
     "command": "deepl -F {{source_lang}} -T {{target_lang}} -s <<< '{{text}}'",
     "keywords": [
-      "deepl",
       "deepl-cli",
       "translate",
       "literal",
@@ -151,7 +144,6 @@
     "description": "Translate a literal string and let DeepL detect the source language.",
     "command": "deepl -T {{target_lang}} -s <<< '{{text}}'",
     "keywords": [
-      "deepl",
       "deepl-cli",
       "translate",
       "literal",
@@ -170,8 +162,7 @@
       "columns",
       "tsv",
       "padded",
-      "fields",
-      "column"
+      "fields"
     ]
   },
   {
@@ -183,7 +174,6 @@
       "follow",
       "symlinks",
       "directory",
-      "mkdir",
       "path"
     ]
   },
@@ -196,7 +186,6 @@
       "quiet",
       "lookup",
       "program",
-      "type",
       "null"
     ]
   },
@@ -212,7 +201,6 @@
       "file",
       "shell",
       "running",
-      "source",
       "home",
       "basename"
     ]
@@ -225,8 +213,7 @@
       "quote",
       "arguments",
       "shell",
-      "escape",
-      "printf"
+      "escape"
     ]
   },
   {
@@ -241,8 +228,7 @@
       "red",
       "green",
       "blue",
-      "values",
-      "printf"
+      "values"
     ]
   },
   {
@@ -253,8 +239,7 @@
       "resize",
       "sigwinch",
       "terminal",
-      "dimensions",
-      "trap"
+      "dimensions"
     ]
   },
   {
@@ -270,7 +255,6 @@
       "escape",
       "codepoint",
       "hex",
-      "bash",
       "zsh",
       "string"
     ]
@@ -280,7 +264,6 @@
     "description": "Recall a command from history by searching for a substring",
     "command": "!?{{string}}?",
     "keywords": [
-      "history",
       "recall",
       "command",
       "searching",
@@ -292,7 +275,6 @@
     "description": "Run the previous command with one string replaced by another",
     "command": "^{{string1}}^{{string2}}^",
     "keywords": [
-      "history",
       "previous",
       "command",
       "string",
@@ -305,7 +287,6 @@
     "description": "Show the command at a negative history position and skip execution",
     "command": "!-{{n}}:p",
     "keywords": [
-      "history",
       "command",
       "negative",
       "position",
@@ -318,7 +299,6 @@
     "description": "Use the conditional operator in a shell arithmetic expression",
     "command": "let \"{{result}} = ({{x}} > 10) ? {{x}} : 0\"",
     "keywords": [
-      "let",
       "conditional",
       "operator",
       "shell",
@@ -331,7 +311,6 @@
     "description": "Launch the Node.js REPL for a specific version",
     "command": "nvm run {{node_version}} --version",
     "keywords": [
-      "nvm",
       "launch",
       "node.js",
       "repl",
@@ -343,7 +322,6 @@
     "description": "Create an X.509 key with a subject alternative name and an in-memory config",
     "command": "openssl req -x509 -out {{domain}}.crt -keyout {{domain}}.key -newkey rsa:2048 -nodes -sha256 -subj \"/CN={{domain}}\" -extensions EXT -config <(printf \"[dn]\\nCN={{domain}}\\n[req]\\ndistinguished_name = dn\\n[EXT]\\nsubjectAltName=DNS:{{domain}}\\nkeyUsage=digitalSignature\\nextendedKeyUsage=serverAuth\")",
     "keywords": [
-      "openssl",
       "create",
       "key",
       "subject",

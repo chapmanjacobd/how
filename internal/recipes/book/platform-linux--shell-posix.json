@@ -17,7 +17,6 @@
     "description": "Find the last commit before a date. Resolve a date to the newest commit that predates it",
     "command": "git rev-list --max-count=1 --before=\"$(date -d '{{date}}' +%Y-%m-%d)\" HEAD",
     "keywords": [
-      "git",
       "find",
       "last",
       "commit",
@@ -35,7 +34,6 @@
     "description": "Stash changes without unstaging the index. Save work in progress and keep staged changes for a commit",
     "command": "git stash push --keep-index -m \"checkpoint: $(date -Iseconds)\"",
     "keywords": [
-      "git",
       "stash",
       "changes",
       "without",

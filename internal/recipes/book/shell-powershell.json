@@ -2812,7 +2812,6 @@
     "description": "Base64 encode a string with PowerShell",
     "command": "[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes('{{pattern}}'))",
     "keywords": [
-      "base64",
       "encode",
       "string",
       "text",
@@ -2824,7 +2823,6 @@
     "description": "Base64 decode a string with PowerShell",
     "command": "[Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('{{pattern}}'))",
     "keywords": [
-      "base64",
       "decode",
       "string",
       "text",
@@ -2836,7 +2834,6 @@
     "description": "URL encode a string with PowerShell",
     "command": "[uri]::EscapeDataString('{{pattern}}')",
     "keywords": [
-      "url",
       "encode",
       "escape",
       "string",
@@ -2849,7 +2846,6 @@
     "description": "URL decode a string with PowerShell",
     "command": "[uri]::UnescapeDataString('{{pattern}}')",
     "keywords": [
-      "url",
       "decode",
       "unescape",
       "string",
@@ -2862,7 +2858,6 @@
     "description": "HTML encode a string with PowerShell",
     "command": "[Net.WebUtility]::HtmlEncode('{{pattern}}')",
     "keywords": [
-      "html",
       "encode",
       "escape",
       "string",
@@ -2875,7 +2870,6 @@
     "description": "HTML decode a string with PowerShell",
     "command": "[Net.WebUtility]::HtmlDecode('{{pattern}}')",
     "keywords": [
-      "html",
       "decode",
       "unescape",
       "string",
@@ -2889,7 +2883,6 @@
     "command": "how init powershell | Out-String | Invoke-Expression",
     "keywords": [
       "install",
-      "how",
       "shell",
       "widget",
       "hook",
@@ -2905,7 +2898,6 @@
     "command": "how init powershell --pick | Out-String | Invoke-Expression",
     "keywords": [
       "install",
-      "how",
       "shell",
       "widget",
       "hook",
@@ -2922,7 +2914,6 @@
     "command": "how completions powershell | Out-String | Invoke-Expression",
     "keywords": [
       "install",
-      "how",
       "completions",
       "completion",
       "powershell"
@@ -2933,7 +2924,6 @@
     "description": "Set the execution policy for the current PowerShell session.",
     "command": "pwsh -ExecutionPolicy {{policy}}",
     "keywords": [
-      "pwsh",
       "set",
       "powershell",
       "execution",
@@ -2950,8 +2940,7 @@
       "short",
       "help",
       "inline",
-      "command",
-      "powershell"
+      "command"
     ]
   },
   {
@@ -3056,7 +3045,6 @@
     "keywords": [
       "reverse",
       "shell",
-      "powershell",
       "tcp",
       "profile",
       "sockets",

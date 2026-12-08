@@ -71,7 +71,6 @@
     "description": "Copy a file to the Wayland clipboard with a MIME type. Put text or image data on the clipboard",
     "command": "wl-copy --type {{mime}} < {{path}}",
     "keywords": [
-      "wl-copy",
       "copy",
       "file",
       "wayland",
@@ -88,7 +87,6 @@
     "description": "Read the Wayland clipboard without a trailing newline. Print clipboard data of a specific type",
     "command": "wl-paste --no-newline --type {{mime}}",
     "keywords": [
-      "wl-paste",
       "read",
       "wayland",
       "clipboard",
@@ -105,7 +103,6 @@
     "description": "Screenshot a specific region under Wayland",
     "command": "grim -g \"{{x_position}},{{y_position}} {{width}}x{{height}}\"",
     "keywords": [
-      "grim",
       "screenshot",
       "specific",
       "region",
@@ -117,7 +114,6 @@
     "description": "Set a Wayland wallpaper with swww",
     "command": "swww img {{path_to_image}}",
     "keywords": [
-      "swww",
       "wayland",
       "wallpaper"
     ]
@@ -127,7 +123,6 @@
     "description": "Set the wallpaper on specific outputs",
     "command": "swww img -o {{output1,output2}} {{path_to_image}}",
     "keywords": [
-      "swww",
       "wallpaper",
       "specific",
       "outputs"
@@ -138,7 +133,6 @@
     "description": "Restore the last wallpaper",
     "command": "swww restore",
     "keywords": [
-      "swww",
       "restore",
       "last",
       "wallpaper"
@@ -149,7 +143,6 @@
     "description": "Kill the swww daemon",
     "command": "swww kill",
     "keywords": [
-      "swww",
       "kill",
       "daemon"
     ]
@@ -159,7 +152,6 @@
     "description": "Display output information from swww",
     "command": "swww query",
     "keywords": [
-      "swww",
       "output",
       "information"
     ]

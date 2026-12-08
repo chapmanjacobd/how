@@ -6,7 +6,6 @@
     "keywords": [
       "run",
       "execute",
-      "murex",
       "command",
       "one-liner",
       "shell"
@@ -51,7 +50,6 @@
     "description": "Export an environment variable in murex",
     "command": "export foo = \"bar\"",
     "keywords": [
-      "export",
       "environment",
       "variable",
       "murex"
@@ -147,7 +145,6 @@
       "loop",
       "iterate",
       "array",
-      "foreach",
       "murex"
     ]
   },
@@ -160,7 +157,6 @@
       "iterate",
       "map",
       "object",
-      "formap",
       "murex"
     ]
   },
@@ -173,7 +169,6 @@
       "repeat",
       "number",
       "times",
-      "for",
       "murex"
     ]
   },
@@ -183,7 +178,6 @@
     "command": "while { true } { break while }",
     "keywords": [
       "loop",
-      "while",
       "condition",
       "murex"
     ]
@@ -194,7 +188,6 @@
     "command": "if { true } then { out yes } else { out no }",
     "keywords": [
       "conditional",
-      "if",
       "then",
       "else",
       "murex"
@@ -205,7 +198,6 @@
     "description": "Use a switch statement in murex",
     "command": "switch $foo { case bar { out yes } default { out no } }",
     "keywords": [
-      "switch",
       "case",
       "conditional",
       "murex"
@@ -218,7 +210,6 @@
     "keywords": [
       "catch",
       "error",
-      "try",
       "exception",
       "murex"
     ]
@@ -230,7 +221,6 @@
     "keywords": [
       "pipeline",
       "error",
-      "trypipe",
       "fail",
       "murex"
     ]
@@ -243,7 +233,6 @@
       "run",
       "background",
       "process",
-      "bg",
       "murex"
     ]
   },
@@ -278,7 +267,6 @@
     "keywords": [
       "list",
       "background",
-      "jobs",
       "murex"
     ]
   },
@@ -371,7 +359,6 @@
     "description": "Format data as JSON in murex",
     "command": "format json",
     "keywords": [
-      "format",
       "data",
       "json",
       "murex"
@@ -382,7 +369,6 @@
     "description": "Format data as YAML in murex",
     "command": "format yaml",
     "keywords": [
-      "format",
       "data",
       "yaml",
       "murex"
@@ -393,7 +379,6 @@
     "description": "Treat input as JSON in murex",
     "command": "cast json",
     "keywords": [
-      "cast",
       "input",
       "json",
       "data type",
@@ -405,7 +390,6 @@
     "description": "Pretty print structured data in murex",
     "command": "pretty",
     "keywords": [
-      "pretty",
       "print",
       "structured",
       "data",
@@ -454,7 +438,6 @@
     "description": "Count items in a list in murex",
     "command": "count",
     "keywords": [
-      "count",
       "items",
       "list",
       "length",
@@ -489,7 +472,6 @@
     "command": "prefix {{prefix}}",
     "keywords": [
       "add",
-      "prefix",
       "list",
       "items",
       "murex"
@@ -501,7 +483,6 @@
     "command": "suffix {{suffix}}",
     "keywords": [
       "add",
-      "suffix",
       "list",
       "items",
       "murex"
@@ -512,7 +493,6 @@
     "description": "Append an item to an array in murex",
     "command": "append {{value}}",
     "keywords": [
-      "append",
       "add",
       "item",
       "array",
@@ -524,7 +504,6 @@
     "description": "Prepend an item to an array in murex",
     "command": "prepend {{value}}",
     "keywords": [
-      "prepend",
       "add",
       "item",
       "array",
@@ -551,7 +530,6 @@
       "filter",
       "list",
       "items",
-      "match",
       "murex"
     ]
   },
@@ -575,7 +553,6 @@
     "command": "left {{count}}",
     "keywords": [
       "take",
-      "left",
       "characters",
       "strings",
       "murex"
@@ -587,7 +564,6 @@
     "command": "right {{count}}",
     "keywords": [
       "take",
-      "right",
       "characters",
       "strings",
       "murex"
@@ -634,7 +610,6 @@
     "description": "Round a number in murex",
     "command": "round {{precision}}",
     "keywords": [
-      "round",
       "number",
       "precision",
       "math",
@@ -658,7 +633,6 @@
     "command": "alias gc=git commit",
     "keywords": [
       "create",
-      "alias",
       "shortcut",
       "murex"
     ]
@@ -669,7 +643,6 @@
     "command": "function greet { out \"Hello\" }",
     "keywords": [
       "define",
-      "function",
       "murex"
     ]
   },
@@ -679,7 +652,6 @@
     "command": "function greet (name: str) { out \"Hello $name\" }",
     "keywords": [
       "define",
-      "function",
       "arguments",
       "parameters",
       "murex"
@@ -703,7 +675,6 @@
     "command": "source ~/.murex_profile",
     "keywords": [
       "reload",
-      "source",
       "config",
       "profile",
       "murex"
@@ -716,7 +687,6 @@
     "keywords": [
       "show",
       "command",
-      "history",
       "murex"
     ]
   },
@@ -728,7 +698,6 @@
       "define",
       "tab",
       "completion",
-      "autocomplete",
       "murex"
     ]
   },
@@ -740,7 +709,6 @@
       "show",
       "configuration",
       "value",
-      "config",
       "murex"
     ]
   },
@@ -752,7 +720,6 @@
       "set",
       "configuration",
       "value",
-      "config",
       "murex"
     ]
   },
@@ -774,7 +741,6 @@
     "command": "runtime --builtins",
     "keywords": [
       "list",
-      "runtime",
       "murex"
     ]
   },
@@ -786,7 +752,6 @@
       "show",
       "path",
       "command",
-      "which",
       "murex"
     ]
   },
@@ -796,7 +761,6 @@
     "command": "type {{command}}",
     "keywords": [
       "show",
-      "type",
       "command",
       "murex"
     ]
@@ -807,7 +771,6 @@
     "command": "time { {{command}} }",
     "keywords": [
       "measure",
-      "time",
       "duration",
       "benchmark",
       "murex"
@@ -819,7 +782,6 @@
     "command": "version",
     "keywords": [
       "show",
-      "version",
       "murex"
     ]
   },
@@ -898,7 +860,6 @@
     "command": "escape {{value}}",
     "keywords": [
       "quote",
-      "escape",
       "string",
       "murex"
     ]
@@ -930,7 +891,6 @@
     "description": "Base64 encode or decode in murex",
     "command": "base64",
     "keywords": [
-      "base64",
       "encode",
       "decode",
       "murex"
@@ -953,7 +913,6 @@
     "command": "qr",
     "keywords": [
       "create",
-      "qr",
       "code",
       "murex"
     ]
@@ -965,7 +924,6 @@
     "keywords": [
       "wait",
       "pause",
-      "sleep",
       "delay",
       "murex"
     ]

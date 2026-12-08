@@ -273,7 +273,7 @@ func cleanKeywords(title, command string, keywords []string) ([]string, []string
 			removed = append(removed, keyword)
 			continue
 		}
-		if redundantKeyword(keyword, flagBodies) {
+		if redundantKeyword(keyword, title, flagBodies) {
 			removed = append(removed, keyword)
 			continue
 		}
@@ -283,7 +283,7 @@ func cleanKeywords(title, command string, keywords []string) ([]string, []string
 			continue
 		}
 		keyword = base
-		if keyword == "" || redundantKeyword(keyword, flagBodies) {
+		if keyword == "" || redundantKeyword(keyword, title, flagBodies) {
 			removed = append(removed, keyword)
 			continue
 		}
@@ -298,16 +298,21 @@ func cleanKeywords(title, command string, keywords []string) ([]string, []string
 	return out, removed
 }
 
-// redundantKeyword reports whether a keyword only restates an option name or
-// option punctuation from the command.
-func redundantKeyword(keyword string, flagBodies map[string]bool) bool {
+// redundantKeyword reports whether a keyword only restates the title, an
+// option name, or option punctuation from the command. The title already
+// carries the tool or category name at a higher index weight.
+func redundantKeyword(keyword, title string, flagBodies map[string]bool) bool {
+	lower := strings.ToLower(keyword)
+	if lower == title {
+		return true
+	}
 	if strings.HasPrefix(keyword, "-") || strings.HasSuffix(keyword, "=") {
 		return true
 	}
 	if !strings.ContainsAny(keyword, "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789") {
 		return true
 	}
-	return flagBodies[strings.ToLower(keyword)]
+	return flagBodies[lower]
 }
 
 // optionBodies collects the text after the leading dashes of every option in

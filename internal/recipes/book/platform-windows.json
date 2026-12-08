@@ -6,7 +6,6 @@
     "keywords": [
       "install",
       "package",
-      "scoop",
       "windows"
     ]
   },
@@ -18,7 +17,6 @@
       "update",
       "upgrade",
       "packages",
-      "scoop",
       "windows"
     ]
   },
@@ -30,7 +28,6 @@
       "update",
       "refresh",
       "buckets",
-      "scoop",
       "windows"
     ]
   },
@@ -43,7 +40,6 @@
       "bucket",
       "extras",
       "repository",
-      "scoop",
       "windows"
     ]
   },
@@ -55,7 +51,6 @@
       "list",
       "installed",
       "packages",
-      "scoop",
       "windows"
     ]
   },
@@ -69,7 +64,6 @@
       "old",
       "versions",
       "disk",
-      "scoop",
       "windows"
     ]
   },
@@ -82,7 +76,6 @@
       "uninstall",
       "delete",
       "package",
-      "scoop",
       "windows"
     ]
   },
@@ -93,7 +86,6 @@
     "keywords": [
       "install",
       "package",
-      "winget",
       "windows"
     ]
   },
@@ -105,7 +97,6 @@
       "update",
       "upgrade",
       "packages",
-      "winget",
       "windows"
     ]
   },
@@ -117,7 +108,6 @@
       "list",
       "installed",
       "packages",
-      "winget",
       "windows"
     ]
   },
@@ -129,7 +119,6 @@
       "search",
       "find",
       "package",
-      "winget",
       "windows"
     ]
   },
@@ -143,7 +132,6 @@
       "files",
       "instant",
       "everything",
-      "es",
       "windows"
     ]
   },
@@ -182,7 +170,6 @@
       "install",
       "package",
       "chocolatey",
-      "choco",
       "windows"
     ]
   },
@@ -196,7 +183,6 @@
       "all",
       "packages",
       "chocolatey",
-      "choco",
       "windows"
     ]
   },
@@ -210,7 +196,6 @@
       "local",
       "packages",
       "chocolatey",
-      "choco",
       "windows"
     ]
   },
@@ -220,7 +205,6 @@
     "command": "control",
     "keywords": [
       "open",
-      "control",
       "panel",
       "windows"
     ]
@@ -320,7 +304,6 @@
     "keywords": [
       "install",
       "package",
-      "winget",
       "non-interactive",
       "accept",
       "license",
@@ -339,7 +322,6 @@
       "signature",
       "metadata",
       "file",
-      "sigcheck",
       "sysinternals"
     ]
   },
@@ -354,7 +336,6 @@
       "virustotal",
       "scan",
       "result",
-      "sigcheck",
       "sysinternals"
     ]
   },
@@ -369,7 +350,6 @@
       "entry",
       "command",
       "line",
-      "autorunsc",
       "sysinternals"
     ]
   },
@@ -382,7 +362,6 @@
       "dlls",
       "loaded",
       "process",
-      "listdlls",
       "sysinternals"
     ]
   },
@@ -398,7 +377,6 @@
       "endpoint",
       "resolve",
       "addresses",
-      "tcpvcon",
       "sysinternals"
     ]
   },
@@ -410,7 +388,6 @@
       "defragment",
       "single",
       "file",
-      "contig",
       "sysinternals"
     ]
   },
@@ -425,7 +402,6 @@
       "application",
       "system",
       "security",
-      "psloglist",
       "sysinternals"
     ]
   },
@@ -437,7 +413,6 @@
       "launch",
       "process",
       "explorer",
-      "procexp",
       "sysinternals"
     ]
   },
@@ -449,7 +424,6 @@
       "launch",
       "process",
       "monitor",
-      "procmon",
       "sysinternals"
     ]
   },
@@ -459,7 +433,6 @@
     "command": "autoruns",
     "keywords": [
       "launch",
-      "autoruns",
       "startup",
       "autostart",
       "sysinternals"
@@ -471,7 +444,6 @@
     "command": "tcpview",
     "keywords": [
       "launch",
-      "tcpview",
       "tcp",
       "connections",
       "sysinternals"
@@ -483,7 +455,6 @@
     "command": "diskview",
     "keywords": [
       "launch",
-      "diskview",
       "disk",
       "sysinternals"
     ]
@@ -497,7 +468,6 @@
       "summary",
       "sections",
       "sizes",
-      "dumpbin",
       "visual",
       "studio"
     ]
@@ -511,7 +481,6 @@
       "every",
       "available",
       "view",
-      "dumpbin",
       "visual",
       "studio"
     ]
@@ -525,7 +494,6 @@
       "coff",
       "optional",
       "headers",
-      "dumpbin",
       "visual",
       "studio"
     ]
@@ -540,7 +508,6 @@
       "symbols",
       "dll",
       "executable",
-      "dumpbin",
       "visual",
       "studio"
     ]
@@ -554,7 +521,6 @@
       "coff",
       "symbol",
       "table",
-      "dumpbin",
       "visual",
       "studio"
     ]
@@ -567,7 +533,6 @@
       "disassemble",
       "code",
       "section",
-      "dumpbin",
       "visual",
       "studio"
     ]
@@ -582,7 +547,6 @@
       "raw",
       "data",
       "dump",
-      "dumpbin",
       "visual",
       "studio"
     ]
@@ -592,7 +556,6 @@
     "description": "Show the status of a Windows service",
     "command": "sc.exe query {{service_name}}",
     "keywords": [
-      "sc.exe",
       "status",
       "windows",
       "service"
@@ -603,7 +566,6 @@
     "description": "Create a Windows service",
     "command": "sc.exe create {{service_name}} binpath= {{path\\to\\service_binary}}",
     "keywords": [
-      "sc.exe",
       "windows",
       "service"
     ]
@@ -613,7 +575,6 @@
     "description": "Delete a Windows service",
     "command": "sc.exe delete {{service_name}}",
     "keywords": [
-      "sc.exe",
       "delete",
       "windows",
       "service"
@@ -624,7 +585,6 @@
     "description": "Set the type of a Windows service",
     "command": "sc.exe config {{service_name}} type= {{service_type}}",
     "keywords": [
-      "sc.exe",
       "type",
       "windows",
       "service"
@@ -635,7 +595,6 @@
     "description": "Display current Windows license information",
     "command": "slmgr.vbs /dli",
     "keywords": [
-      "slmgr.vbs",
       "current",
       "windows",
       "license",
@@ -647,7 +606,6 @@
     "description": "Display the installation ID for the current device",
     "command": "slmgr.vbs /dti",
     "keywords": [
-      "slmgr.vbs",
       "installation",
       "id",
       "current",
@@ -659,7 +617,6 @@
     "description": "Display the license expiration date and time",
     "command": "slmgr.vbs /xpr",
     "keywords": [
-      "slmgr.vbs",
       "license",
       "expiration",
       "date",
@@ -671,7 +628,6 @@
     "description": "Install a new Windows product key",
     "command": "slmgr.vbs /ipk {{product_key}}",
     "keywords": [
-      "slmgr.vbs",
       "install",
       "new",
       "windows",
@@ -684,7 +640,6 @@
     "description": "Activate the Windows license online",
     "command": "slmgr.vbs /ato",
     "keywords": [
-      "slmgr.vbs",
       "activate",
       "windows",
       "license",
@@ -696,7 +651,6 @@
     "description": "Uninstall the current Windows product key",
     "command": "slmgr.vbs /upk",
     "keywords": [
-      "slmgr.vbs",
       "uninstall",
       "current",
       "windows",

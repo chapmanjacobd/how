@@ -18,7 +18,6 @@
     "keywords": [
       "change",
       "update",
-      "set",
       "variable",
       "elvish"
     ]
@@ -40,7 +39,6 @@
     "command": "source ~/.config/elvish/rc.elv",
     "keywords": [
       "reload",
-      "source",
       "config",
       "rc",
       "elvish"
@@ -53,7 +51,6 @@
     "keywords": [
       "import",
       "module",
-      "use",
       "elvish"
     ]
   },
@@ -65,7 +62,6 @@
       "print",
       "text",
       "output",
-      "echo",
       "elvish"
     ]
   },
@@ -74,7 +70,6 @@
     "description": "Print text without a trailing newline in elvish",
     "command": "print hello",
     "keywords": [
-      "print",
       "text",
       "newline",
       "output",
@@ -87,7 +82,6 @@
     "command": "printf '%s\\n' {{value}}",
     "keywords": [
       "format",
-      "printf",
       "print",
       "template",
       "elvish"
@@ -171,7 +165,6 @@
     "command": "resolve {{command}}",
     "keywords": [
       "show",
-      "resolve",
       "command",
       "which",
       "elvish"
@@ -185,7 +178,6 @@
       "generate",
       "sequence",
       "numbers",
-      "range",
       "elvish"
     ]
   },
@@ -197,7 +189,6 @@
       "loop",
       "iterate",
       "list",
-      "each",
       "elvish"
     ]
   },
@@ -209,7 +200,6 @@
       "loop",
       "parallel",
       "list",
-      "peach",
       "elvish"
     ]
   },
@@ -221,7 +211,6 @@
       "sort",
       "list",
       "alphabetically",
-      "order",
       "elvish"
     ]
   },
@@ -233,7 +222,6 @@
       "sort",
       "reverse",
       "list",
-      "order",
       "elvish"
     ]
   },
@@ -246,7 +234,6 @@
       "duplicate",
       "unique",
       "list",
-      "compact",
       "elvish"
     ]
   },
@@ -255,7 +242,6 @@
     "description": "Count the elements in an elvish list",
     "command": "count [lorem ipsum]",
     "keywords": [
-      "count",
       "length",
       "list",
       "elements",
@@ -267,7 +253,6 @@
     "description": "Take the first items from an elvish list",
     "command": "put a b c | take 2",
     "keywords": [
-      "take",
       "first",
       "items",
       "list",
@@ -279,7 +264,6 @@
     "description": "Drop the first items from an elvish list",
     "command": "put a b c | drop 1",
     "keywords": [
-      "drop",
       "skip",
       "first",
       "items",
@@ -296,7 +280,6 @@
       "repeat",
       "number",
       "times",
-      "range",
       "elvish"
     ]
   },
@@ -308,7 +291,6 @@
       "read",
       "input",
       "string",
-      "slurp",
       "elvish"
     ]
   },
@@ -320,7 +302,6 @@
       "split",
       "input",
       "lines",
-      "from-lines",
       "elvish"
     ]
   },
@@ -331,7 +312,6 @@
     "keywords": [
       "parse",
       "json",
-      "from-json",
       "elvish"
     ]
   },
@@ -342,7 +322,6 @@
     "keywords": [
       "convert",
       "json",
-      "to-json",
       "elvish"
     ]
   },
@@ -354,7 +333,6 @@
       "join",
       "values",
       "lines",
-      "to-lines",
       "elvish"
     ]
   },
@@ -651,7 +629,6 @@
     "keywords": [
       "change",
       "directory",
-      "cd",
       "elvish"
     ]
   },
@@ -660,7 +637,6 @@
     "description": "Exit elvish with a status code",
     "command": "exit 0",
     "keywords": [
-      "exit",
       "quit",
       "status",
       "elvish"
@@ -735,7 +711,6 @@
     "keywords": [
       "wait",
       "pause",
-      "sleep",
       "delay",
       "elvish"
     ]
@@ -748,7 +723,6 @@
       "measure",
       "time",
       "duration",
-      "benchmark",
       "elvish"
     ]
   },
@@ -760,7 +734,6 @@
       "random",
       "integer",
       "number",
-      "randint",
       "elvish"
     ]
   },
@@ -772,7 +745,6 @@
       "convert",
       "number",
       "hexadecimal",
-      "base",
       "elvish"
     ]
   },
@@ -784,7 +756,6 @@
       "convert",
       "string",
       "number",
-      "num",
       "elvish"
     ]
   },
@@ -796,7 +767,6 @@
       "show",
       "representation",
       "value",
-      "repr",
       "elvish"
     ]
   },
@@ -808,7 +778,6 @@
       "pretty",
       "print",
       "value",
-      "pprint",
       "elvish"
     ]
   },
@@ -820,7 +789,6 @@
       "check",
       "type",
       "value",
-      "is",
       "elvish"
     ]
   },
@@ -844,7 +812,6 @@
       "create",
       "namespace",
       "map",
-      "ns",
       "elvish"
     ]
   },
@@ -857,7 +824,6 @@
       "run",
       "code",
       "string",
-      "eval",
       "elvish"
     ]
   },
@@ -868,7 +834,6 @@
     "keywords": [
       "raise",
       "error",
-      "fail",
       "exception",
       "elvish"
     ]
@@ -880,7 +845,6 @@
     "keywords": [
       "catch",
       "error",
-      "try",
       "exception",
       "elvish"
     ]
@@ -891,7 +855,6 @@
     "command": "defer { echo done }",
     "keywords": [
       "run",
-      "defer",
       "cleanup",
       "exit",
       "elvish"

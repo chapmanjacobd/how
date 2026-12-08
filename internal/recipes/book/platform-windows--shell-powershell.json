@@ -5,7 +5,6 @@
     "command": "Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression",
     "keywords": [
       "install",
-      "scoop",
       "package",
       "manager",
       "powershell",
@@ -97,7 +96,6 @@
     "command": "Invoke-Expression (& { (zoxide init powershell | Out-String) })",
     "keywords": [
       "enable",
-      "zoxide",
       "directory",
       "navigation",
       "init",
@@ -110,7 +108,6 @@
     "command": "Invoke-Expression (&starship init powershell)",
     "keywords": [
       "enable",
-      "starship",
       "prompt",
       "init",
       "powershell"
@@ -122,7 +119,6 @@
     "command": "Invoke-Expression \"$(direnv hook pwsh)\"",
     "keywords": [
       "enable",
-      "direnv",
       "hook",
       "environment",
       "powershell"
@@ -134,7 +130,6 @@
     "command": "Invoke-Expression (& { (atuin init powershell | Out-String) })",
     "keywords": [
       "enable",
-      "atuin",
       "history",
       "search",
       "init",
@@ -150,7 +145,6 @@
       "gnu",
       "rust",
       "toolchain",
-      "rustup",
       "windows",
       "powershell"
     ]
@@ -186,7 +180,6 @@
     "description": "List the Windows features whose names match a substring",
     "command": "Get-WindowsFeature | Where-Object Name -like '*{{search}}*' | Select-Object Name",
     "keywords": [
-      "get-windowsfeature",
       "list",
       "windows",
       "features",
@@ -201,7 +194,6 @@
     "description": "Remove a Windows feature",
     "command": "Remove-WindowsFeature {{feature}}",
     "keywords": [
-      "remove-windowsfeature",
       "remove",
       "uninstall",
       "windows",
@@ -213,7 +205,6 @@
     "description": "Set a PowerShell process proxy that is not configured in Internet Options",
     "command": "[net.webrequest]::defaultwebproxy = new-object net.webproxy \"http://{{proxy_host}}:{{port}}\"",
     "keywords": [
-      "net.webrequest",
       "set",
       "powershell",
       "process",
@@ -228,7 +219,6 @@
     "description": "Authenticate a PowerShell proxy with the logged-in Windows credentials",
     "command": "[net.webrequest]::defaultwebproxy.credentials = [net.credentialcache]::defaultcredentials",
     "keywords": [
-      "net.webrequest",
       "authenticate",
       "powershell",
       "proxy",
@@ -242,7 +232,6 @@
     "description": "Authenticate a PowerShell proxy with explicit credentials",
     "command": "[net.webrequest]::defaultwebproxy.credentials = new-object net.networkcredential '{{username}}', '{{password}}'",
     "keywords": [
-      "net.webrequest",
       "authenticate",
       "powershell",
       "proxy",

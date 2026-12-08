@@ -73,7 +73,6 @@
     "description": "Set the X11 DPI. Change the reported screen density for all outputs",
     "command": "xrandr --dpi 120",
     "keywords": [
-      "xrandr",
       "set",
       "x11",
       "change",
@@ -89,7 +88,6 @@
     "description": "Enable two-finger scrolling on a device. Turn on the libinput scroll method for a pointer",
     "command": "xinput --set-prop {{device}} 'libinput Scroll Method Enabled' 0 0 1",
     "keywords": [
-      "xinput",
       "enable",
       "two-finger",
       "scrolling",
@@ -107,7 +105,6 @@
     "description": "List windows with geometry. Show window IDs, desktops, positions, sizes, and titles",
     "command": "wmctrl -G -l",
     "keywords": [
-      "wmctrl",
       "list",
       "windows",
       "geometry",
@@ -125,7 +122,6 @@
     "description": "Set a keyboard layout for one device. Apply an XKB layout to a specific input device",
     "command": "setxkbmap -device {{device}} -layout {{layout}}",
     "keywords": [
-      "setxkbmap",
       "set",
       "keyboard",
       "one",
@@ -140,7 +136,6 @@
     "description": "Copy a file to the X11 clipboard with a MIME type. Set clipboard data of a specific type",
     "command": "xclip -selection clipboard -t {{mime}} < {{path}}",
     "keywords": [
-      "xclip",
       "copy",
       "file",
       "x11",
@@ -157,7 +152,6 @@
     "description": "Close a window by title. Ask the window manager to close a matching window",
     "command": "wmctrl -c '{{title}}'",
     "keywords": [
-      "wmctrl",
       "close",
       "window",
       "title",
@@ -171,7 +165,6 @@
     "description": "Toggle maximize for a window. Maximize or restore a window by ID",
     "command": "wmctrl -i -r {{window}} -b toggle,maximized_horz,maximized_vert",
     "keywords": [
-      "wmctrl",
       "toggle",
       "maximize",
       "window",
@@ -184,7 +177,6 @@
     "description": "Save an image from the X11 clipboard. Write clipboard image data to a PNG file",
     "command": "xclip -selection clipboard -target image/png -out > {{path}}",
     "keywords": [
-      "xclip",
       "save",
       "image",
       "x11",
@@ -200,7 +192,6 @@
     "description": "Swap the middle and right mouse buttons. Remap a pointer's button numbers",
     "command": "xinput --set-button-map {{device}} 1 8 3 4 5 6 7 2 9",
     "keywords": [
-      "xinput",
       "swap",
       "middle",
       "right",
@@ -217,7 +208,6 @@
     "description": "Reset a pointer's coordinate transform. Restore the identity matrix after rotation or calibration",
     "command": "xinput set-prop {{device}} 'Coordinate Transformation Matrix' 1 0 0 0 1 0 0 0 1",
     "keywords": [
-      "xinput",
       "reset",
       "pointer",
       "coordinate",
@@ -237,7 +227,6 @@
     "description": "Disable the Caps Lock modifier. Remove the Lock modifier from the Caps Lock key",
     "command": "xmodmap -e 'clear Lock'",
     "keywords": [
-      "xmodmap",
       "disable",
       "caps",
       "lock",
@@ -252,7 +241,6 @@
     "description": "Copy a file to the X11 clipboard. Read stdin into the clipboard selection",
     "command": "xsel --clipboard --input < {{path}}",
     "keywords": [
-      "xsel",
       "copy",
       "file",
       "x11",
@@ -266,7 +254,6 @@
     "description": "Print the X11 clipboard. Write clipboard contents to stdout",
     "command": "xsel --clipboard --output",
     "keywords": [
-      "xsel",
       "print",
       "x11",
       "write",
@@ -279,7 +266,6 @@
     "description": "Apply a warm screen tint with xcalib. Reduce blue light through per-channel gamma ramps on X11",
     "command": "xcalib -red 1 1 99 -green 1 1 95 -blue 1 1 90 -contrast 99 -alter",
     "keywords": [
-      "xcalib",
       "apply",
       "warm",
       "screen",
@@ -298,7 +284,6 @@
     "description": "Show an image slideshow one time, then exit.",
     "command": "feh --cycle-once {{images}}",
     "keywords": [
-      "feh",
       "show",
       "image",
       "slideshow",
@@ -312,7 +297,6 @@
     "description": "Capture the focused window after a delay",
     "command": "scrot -u -d {{seconds}}",
     "keywords": [
-      "scrot",
       "screenshot",
       "capture",
       "focused",
@@ -328,7 +312,6 @@
     "description": "Select a screen region, then capture it after a delay",
     "command": "scrot -s -d {{seconds}}",
     "keywords": [
-      "scrot",
       "screenshot",
       "capture",
       "select",
@@ -344,7 +327,6 @@
     "description": "Open the graphical display-layout editor",
     "command": "arandr",
     "keywords": [
-      "arandr",
       "display",
       "layout",
       "monitor",
@@ -361,7 +343,6 @@
     "command": "i3-msg -t get_tree | jq",
     "keywords": [
       "i3",
-      "i3-msg",
       "window",
       "tree",
       "json",

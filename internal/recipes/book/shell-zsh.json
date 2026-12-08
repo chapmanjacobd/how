@@ -7,8 +7,7 @@
       "enable",
       "option",
       "zsh",
-      "shell",
-      "setopt"
+      "shell"
     ]
   },
   {
@@ -19,8 +18,7 @@
       "put",
       "command",
       "zsh",
-      "buffer",
-      "print"
+      "buffer"
     ]
   },
   {
@@ -29,7 +27,6 @@
     "command": "autoload -Uz {{name}}",
     "keywords": [
       "load",
-      "autoload",
       "function",
       "zsh"
     ]
@@ -56,8 +53,7 @@
       "string",
       "variable",
       "expansion",
-      "flag",
-      "zsh"
+      "flag"
     ]
   },
   {
@@ -70,8 +66,7 @@
       "shell",
       "string",
       "safe",
-      "reuse",
-      "zsh"
+      "reuse"
     ]
   },
   {
@@ -83,8 +78,7 @@
       "string",
       "lines",
       "newline",
-      "array",
-      "zsh"
+      "array"
     ]
   },
   {
@@ -98,8 +92,7 @@
       "words",
       "shell",
       "parsing",
-      "quotes",
-      "zsh"
+      "quotes"
     ]
   },
   {
@@ -111,8 +104,7 @@
       "print",
       "keys",
       "associative",
-      "array",
-      "zsh"
+      "array"
     ]
   },
   {
@@ -125,8 +117,7 @@
       "keys",
       "values",
       "associative",
-      "array",
-      "zsh"
+      "array"
     ]
   },
   {
@@ -137,8 +128,7 @@
       "sort",
       "array",
       "alphabetically",
-      "lexical",
-      "zsh"
+      "lexical"
     ]
   },
   {
@@ -151,8 +141,7 @@
       "array",
       "elements",
       "matching",
-      "pattern",
-      "zsh"
+      "pattern"
     ]
   },
   {
@@ -164,8 +153,7 @@
       "text",
       "every",
       "array",
-      "element",
-      "zsh"
+      "element"
     ]
   },
   {
@@ -176,8 +164,7 @@
       "convert",
       "absolute",
       "path",
-      "variable",
-      "zsh"
+      "variable"
     ]
   },
   {
@@ -188,8 +175,7 @@
       "count",
       "elements",
       "length",
-      "array",
-      "zsh"
+      "array"
     ]
   },
   {
@@ -200,8 +186,7 @@
       "get",
       "last",
       "element",
-      "array",
-      "zsh"
+      "array"
     ]
   },
   {
@@ -213,8 +198,7 @@
       "slice",
       "subset",
       "range",
-      "array",
-      "zsh"
+      "array"
     ]
   },
   {
@@ -225,8 +209,7 @@
       "append",
       "add",
       "item",
-      "array",
-      "zsh"
+      "array"
     ]
   },
   {
@@ -238,8 +221,7 @@
       "delete",
       "element",
       "index",
-      "array",
-      "zsh"
+      "array"
     ]
   },
   {
@@ -250,8 +232,7 @@
       "check",
       "contains",
       "element",
-      "array",
-      "zsh"
+      "array"
     ]
   },
   {
@@ -262,8 +243,7 @@
       "check",
       "variable",
       "set",
-      "defined",
-      "zsh"
+      "defined"
     ]
   },
   {
@@ -274,8 +254,7 @@
       "check",
       "command",
       "exists",
-      "found",
-      "zsh"
+      "found"
     ]
   },
   {
@@ -287,8 +266,7 @@
       "all",
       "shell",
       "functions",
-      "names",
-      "zsh"
+      "names"
     ]
   },
   {
@@ -312,8 +290,7 @@
       "function",
       "call",
       "stack",
-      "trace",
-      "zsh"
+      "trace"
     ]
   },
   {
@@ -340,8 +317,7 @@
       "status",
       "each",
       "command",
-      "pipeline",
-      "zsh"
+      "pipeline"
     ]
   },
   {
@@ -353,8 +329,7 @@
       "regex",
       "capture",
       "group",
-      "match",
-      "zsh"
+      "match"
     ]
   },
   {
@@ -366,8 +341,7 @@
       "pcre",
       "perl",
       "regex",
-      "match",
-      "zsh"
+      "match"
     ]
   },
   {
@@ -377,7 +351,6 @@
     "keywords": [
       "prompt",
       "input",
-      "read",
       "variable",
       "zsh"
     ]
@@ -392,7 +365,6 @@
       "no",
       "confirmation",
       "prompt",
-      "read",
       "zsh"
     ]
   },
@@ -401,7 +373,6 @@
     "description": "Read a single keypress",
     "command": "read -k 1 \"{{name}}?{{prompt}} \"",
     "keywords": [
-      "read",
       "single",
       "keypress",
       "key",
@@ -415,7 +386,6 @@
     "description": "Read a password without echoing it",
     "command": "read -s \"{{name}}?{{prompt}} \"",
     "keywords": [
-      "read",
       "password",
       "silent",
       "hidden",
@@ -429,7 +399,6 @@
     "description": "Read words into an array",
     "command": "read -A {{name}}",
     "keywords": [
-      "read",
       "words",
       "array",
       "input",
@@ -441,7 +410,6 @@
     "description": "Read input with a timeout",
     "command": "read -t {{seconds}} \"{{name}}?{{prompt}} \"",
     "keywords": [
-      "read",
       "input",
       "timeout",
       "prompt",
@@ -453,7 +421,6 @@
     "description": "Read input until a delimiter",
     "command": "read -d '{{delimiter}}' \"{{name}}?{{prompt}} \"",
     "keywords": [
-      "read",
       "input",
       "until",
       "delimiter",
@@ -478,7 +445,6 @@
     "description": "Print text without interpreting backslashes",
     "command": "print -r -- '{{text}}'",
     "keywords": [
-      "print",
       "raw",
       "text",
       "backslash",
@@ -492,7 +458,6 @@
     "description": "Print colored text with prompt escapes",
     "command": "print -P '%F{red}{{text}}%f'",
     "keywords": [
-      "print",
       "colored",
       "color",
       "text",
@@ -523,7 +488,6 @@
       "formatted",
       "output",
       "variable",
-      "print",
       "zsh"
     ]
   },
@@ -602,8 +566,7 @@
       "links",
       "symlinks",
       "glob",
-      "qualifier",
-      "zsh"
+      "qualifier"
     ]
   },
   {
@@ -615,8 +578,7 @@
       "executable",
       "files",
       "glob",
-      "qualifier",
-      "zsh"
+      "qualifier"
     ]
   },
   {
@@ -630,8 +592,7 @@
       "dotfiles",
       "hidden",
       "glob",
-      "qualifier",
-      "zsh"
+      "qualifier"
     ]
   },
   {
@@ -645,8 +606,7 @@
       "files",
       "size",
       "glob",
-      "qualifier",
-      "zsh"
+      "qualifier"
     ]
   },
   {
@@ -660,8 +620,7 @@
       "ending",
       "extension",
       "exclude",
-      "glob",
-      "zsh"
+      "glob"
     ]
   },
   {
@@ -814,7 +773,6 @@
     "keywords": [
       "add",
       "directory",
-      "path",
       "environment",
       "zsh"
     ]
@@ -827,7 +785,6 @@
       "remove",
       "duplicate",
       "entries",
-      "path",
       "unique",
       "zsh"
     ]
@@ -841,7 +798,6 @@
       "named",
       "directory",
       "shortcut",
-      "hash",
       "zsh"
     ]
   },
@@ -854,7 +810,6 @@
       "named",
       "directory",
       "shortcut",
-      "cd",
       "zsh"
     ]
   },
@@ -866,7 +821,6 @@
       "initialize",
       "completion",
       "completions",
-      "compinit",
       "fast",
       "speed",
       "zsh"
@@ -881,7 +835,6 @@
       "completion",
       "function",
       "command",
-      "compdef",
       "zsh"
     ]
   },
@@ -895,7 +848,6 @@
       "gnu",
       "completion",
       "command",
-      "compdef",
       "zsh"
     ]
   },
@@ -909,7 +861,6 @@
       "insensitive",
       "case-insensitive",
       "matcher",
-      "zstyle",
       "zsh"
     ]
   },
@@ -922,7 +873,6 @@
       "menu",
       "select",
       "choose",
-      "zstyle",
       "zsh"
     ]
   },
@@ -936,7 +886,6 @@
       "list",
       "ls",
       "colors",
-      "zstyle",
       "zsh"
     ]
   },
@@ -950,7 +899,6 @@
       "correction",
       "correct",
       "approximate",
-      "zstyle",
       "zsh"
     ]
   },
@@ -963,7 +911,6 @@
       "delete",
       "key",
       "binding",
-      "bindkey",
       "zsh"
     ]
   },
@@ -976,7 +923,6 @@
       "key",
       "keymap",
       "widget",
-      "bindkey",
       "zsh"
     ]
   },
@@ -990,7 +936,6 @@
       "below",
       "command",
       "line",
-      "zle",
       "zsh"
     ]
   },
@@ -1060,7 +1005,6 @@
       "time",
       "epoch",
       "seconds",
-      "zmodload",
       "zsh"
     ]
   },
@@ -1074,7 +1018,6 @@
       "duration",
       "command",
       "benchmark",
-      "zmodload",
       "zsh"
     ]
   },
@@ -1087,7 +1030,6 @@
       "date",
       "time",
       "strftime",
-      "zmodload",
       "zsh"
     ]
   },
@@ -1102,7 +1044,6 @@
       "mapfile",
       "without",
       "subshell",
-      "zmodload",
       "zsh"
     ]
   },
@@ -1117,7 +1058,6 @@
       "sqrt",
       "number",
       "math",
-      "zmodload",
       "zsh"
     ]
   },
@@ -1132,7 +1072,6 @@
       "glob",
       "match",
       "files",
-      "zargs",
       "zsh"
     ]
   },
@@ -1146,7 +1085,6 @@
       "files",
       "parallel",
       "jobs",
-      "zargs",
       "zsh"
     ]
   },
@@ -1160,7 +1098,6 @@
       "wildcard",
       "pattern",
       "extension",
-      "zmv",
       "zsh"
     ]
   },
@@ -1173,7 +1110,6 @@
       "math",
       "expression",
       "calculator",
-      "zcalc",
       "zsh"
     ]
   },
@@ -1185,7 +1121,6 @@
       "show",
       "current",
       "directory",
-      "prompt",
       "path",
       "zsh"
     ]
@@ -1198,7 +1133,6 @@
       "color",
       "current",
       "directory",
-      "prompt",
       "green",
       "zsh"
     ]
@@ -1213,7 +1147,6 @@
       "command",
       "exit",
       "status",
-      "prompt",
       "zsh"
     ]
   },
@@ -1226,7 +1159,6 @@
       "current",
       "git",
       "branch",
-      "prompt",
       "zsh"
     ]
   },
@@ -1237,7 +1169,6 @@
     "keywords": [
       "create",
       "global",
-      "alias",
       "expansion",
       "anywhere",
       "zsh"
@@ -1250,7 +1181,6 @@
     "keywords": [
       "create",
       "suffix",
-      "alias",
       "open",
       "files",
       "extension",
@@ -1268,8 +1198,7 @@
       "multiple",
       "files",
       "multios",
-      "redirection",
-      "zsh"
+      "redirection"
     ]
   },
   {
@@ -1282,8 +1211,7 @@
       "name",
       "full",
       "path",
-      "equals",
-      "zsh"
+      "equals"
     ]
   },
   {
@@ -1295,8 +1223,7 @@
       "number",
       "hexadecimal",
       "hex",
-      "format",
-      "zsh"
+      "format"
     ]
   },
   {
@@ -1309,8 +1236,7 @@
       "leading",
       "zeros",
       "width",
-      "format",
-      "zsh"
+      "format"
     ]
   },
   {
@@ -1319,7 +1245,6 @@
     "command": "eval \"$(zoxide init zsh)\"",
     "keywords": [
       "enable",
-      "zoxide",
       "directory",
       "navigation",
       "init",
@@ -1332,7 +1257,6 @@
     "command": "eval \"$(starship init zsh)\"",
     "keywords": [
       "enable",
-      "starship",
       "prompt",
       "init",
       "zsh"
@@ -1344,7 +1268,6 @@
     "command": "eval \"$(direnv hook zsh)\"",
     "keywords": [
       "enable",
-      "direnv",
       "hook",
       "environment",
       "zsh"
@@ -1356,7 +1279,6 @@
     "command": "eval \"$(atuin init zsh)\"",
     "keywords": [
       "enable",
-      "atuin",
       "history",
       "search",
       "init",
@@ -1369,7 +1291,6 @@
     "command": "eval \"$(how init zsh)\"",
     "keywords": [
       "install",
-      "how",
       "shell",
       "widget",
       "hook",
@@ -1385,7 +1306,6 @@
     "command": "eval \"$(how init zsh --pick)\"",
     "keywords": [
       "install",
-      "how",
       "shell",
       "widget",
       "hook",
@@ -1403,7 +1323,6 @@
     "command": "eval \"$(how completions zsh)\"",
     "keywords": [
       "install",
-      "how",
       "completions",
       "completion",
       "zsh"
@@ -1434,7 +1353,6 @@
       "command",
       "defined",
       "resolve",
-      "whence",
       "zsh"
     ]
   },
@@ -1448,7 +1366,6 @@
       "alt",
       "key",
       "sequence",
-      "bindkey",
       "zsh"
     ]
   },
@@ -1461,7 +1378,6 @@
       "key",
       "binding",
       "bound",
-      "bindkey",
       "zsh"
     ]
   },
@@ -1474,7 +1390,6 @@
       "all",
       "key",
       "bindings",
-      "bindkey",
       "zsh"
     ]
   },
@@ -1485,7 +1400,6 @@
     "keywords": [
       "start",
       "run",
-      "zsh",
       "without",
       "config",
       "rc",
@@ -1500,8 +1414,7 @@
       "trace",
       "commands",
       "startup",
-      "debug",
-      "zsh"
+      "debug"
     ]
   },
   {
@@ -1526,7 +1439,6 @@
       "all",
       "commands",
       "aliases",
-      "whence",
       "zsh"
     ]
   },
@@ -1539,8 +1451,7 @@
       "builtins",
       "functions",
       "commands",
-      "zsh",
-      "print"
+      "zsh"
     ]
   },
   {
@@ -1548,7 +1459,6 @@
     "description": "Match files recursively in the zsh shell.",
     "command": "ls **/*.js",
     "keywords": [
-      "ls",
       "recursively",
       "files",
       "zsh"
@@ -1559,7 +1469,6 @@
     "description": "In zsh, list the three files that were modified most recently.",
     "command": "ls *(om[1,3])",
     "keywords": [
-      "ls",
       "three",
       "most",
       "recently",
@@ -1579,8 +1488,7 @@
       "definition",
       "source",
       "function",
-      "zsh",
-      "whence"
+      "zsh"
     ]
   },
   {
@@ -1592,8 +1500,7 @@
       "zsh",
       "modules",
       "zimrc",
-      "listed",
-      "zimfw"
+      "listed"
     ]
   },
   {
@@ -1603,7 +1510,6 @@
     "keywords": [
       "reverse",
       "shell",
-      "zsh",
       "zmodload",
       "ztcp",
       "tcp",
@@ -1646,7 +1552,6 @@
     "description": "Run a command in zsh with glob expansion disabled",
     "command": "noglob {{command}}",
     "keywords": [
-      "noglob",
       "command",
       "zsh",
       "glob",
@@ -1659,7 +1564,6 @@
     "description": "Bundle zsh plugins for static loading",
     "command": "antibody bundle < {{~/.zsh_plugins.txt}} > {{~/.zsh_plugins.sh}}",
     "keywords": [
-      "antibody",
       "bundle",
       "zsh",
       "plugins",
