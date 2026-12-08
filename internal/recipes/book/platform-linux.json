@@ -4879,7 +4879,7 @@
   {
     "title": "mount",
     "description": "Mount a device as read-only.",
-    "command": "mount -o ro /dev/sdb1 /mnt",
+    "command": "mount -o ro {{device}} {{mountpoint}}",
     "keywords": [
       "mount",
       "device",
@@ -4935,7 +4935,7 @@
   {
     "title": "systemctl",
     "description": "Restart a unit in systemd.",
-    "command": "systemctl restart unit",
+    "command": "systemctl restart {{unit}}",
     "keywords": [
       "systemctl",
       "restart",
@@ -4946,7 +4946,7 @@
   {
     "title": "systemctl",
     "description": "With systemctl --now, enable a unit at boot.",
-    "command": "systemctl enable --now unit",
+    "command": "systemctl enable --now {{unit}}",
     "keywords": [
       "enable",
       "unit",
@@ -4957,7 +4957,7 @@
   {
     "title": "systemctl",
     "description": "Check the state of a user systemd service without a pager.",
-    "command": "systemctl --user status hello.service --no-pager",
+    "command": "systemctl --user status {{service}} --no-pager",
     "keywords": [
       "systemctl",
       "check",
@@ -4970,7 +4970,7 @@
   {
     "title": "systemctl",
     "description": "Using --now, enable a systemd user service immediately.",
-    "command": "systemctl --user enable --now hello.service",
+    "command": "systemctl --user enable --now {{service}}",
     "keywords": [
       "systemctl",
       "enable",
@@ -4991,7 +4991,7 @@
   {
     "title": "journalctl",
     "description": "Show a systemd unit's recent journalctl logs without a pager.",
-    "command": "journalctl -u hello.service -n 20 --no-pager",
+    "command": "journalctl -u {{service}} -n 20 --no-pager",
     "keywords": [
       "recent",
       "journalctl",
@@ -5004,7 +5004,7 @@
   {
     "title": "journalctl",
     "description": "Read the recent logs of a systemd user unit.",
-    "command": "journalctl --user -u hello.service -n 20",
+    "command": "journalctl --user -u {{service}} -n 20",
     "keywords": [
       "journalctl",
       "recent",
@@ -5028,7 +5028,7 @@
   {
     "title": "dnf",
     "description": "Undo a package transaction in dnf.",
-    "command": "sudo dnf history undo id",
+    "command": "sudo dnf history undo {{id}}",
     "keywords": [
       "sudo",
       "undo",
@@ -5050,7 +5050,7 @@
   {
     "title": "dnf",
     "description": "Disable a repository in dnf.",
-    "command": "dnf config-manager --set-disabled crb",
+    "command": "dnf config-manager --set-disabled {{repo}}",
     "keywords": [
       "disable",
       "dnf",
@@ -5060,7 +5060,7 @@
   {
     "title": "dnf",
     "description": "Show a dnf package's dependencies.",
-    "command": "sudo dnf repoquery --requires vim-enhanced",
+    "command": "sudo dnf repoquery --requires {{package}}",
     "keywords": [
       "sudo",
       "dependencies",
@@ -5071,7 +5071,7 @@
   {
     "title": "dnf",
     "description": "Enable a repository in dnf.",
-    "command": "dnf config-manager --set-enabled crb",
+    "command": "dnf config-manager --set-enabled {{repo}}",
     "keywords": [
       "enable",
       "dnf",
@@ -5081,7 +5081,7 @@
   {
     "title": "yum",
     "description": "On older RHEL systems, install a package.",
-    "command": "yum install package",
+    "command": "yum install {{package}}",
     "keywords": [
       "yum",
       "install",
@@ -5094,7 +5094,7 @@
   {
     "title": "yum",
     "description": "On older RHEL systems, remove a package.",
-    "command": "yum remove package",
+    "command": "yum remove {{package}}",
     "keywords": [
       "yum",
       "package",
@@ -5119,7 +5119,7 @@
   {
     "title": "yum",
     "description": "Download a yum package but do not install it.",
-    "command": "yum install --downloadonly --downloaddir=/tmp vsftpd",
+    "command": "yum install --downloadonly --downloaddir={{directory}} {{package}}",
     "keywords": [
       "download",
       "yum",
@@ -5153,7 +5153,7 @@
   {
     "title": "apt",
     "description": "Remove an APT package while keeping its configuration.",
-    "command": "apt remove package",
+    "command": "apt remove {{package}}",
     "keywords": [
       "apt",
       "package",
@@ -5165,7 +5165,7 @@
   {
     "title": "apt",
     "description": "Show the metadata of an APT package.",
-    "command": "apt show package",
+    "command": "apt show {{package}}",
     "keywords": [
       "apt",
       "package",
@@ -5188,7 +5188,7 @@
   {
     "title": "apt",
     "description": "Install a package from a preferred release in APT.",
-    "command": "sudo apt -t trixie install htop",
+    "command": "sudo apt -t {{suite}} install {{package}}",
     "keywords": [
       "sudo",
       "install",
@@ -5223,7 +5223,7 @@
   {
     "title": "apt-cache",
     "description": "Show the reverse dependencies of an APT package.",
-    "command": "apt-cache rdepends htop",
+    "command": "apt-cache rdepends {{package}}",
     "keywords": [
       "apt-cache",
       "reverse",
@@ -5235,7 +5235,7 @@
   {
     "title": "apt-cache",
     "description": "List the versions of an APT package that are available.",
-    "command": "apt-cache madison htop",
+    "command": "apt-cache madison {{package}}",
     "keywords": [
       "apt-cache",
       "available",
@@ -5247,7 +5247,7 @@
   {
     "title": "apt-cache",
     "description": "With apt-cache, show what an APT package depends on.",
-    "command": "apt-cache depends htop",
+    "command": "apt-cache depends {{package}}",
     "keywords": [
       "apt-cache",
       "what",
@@ -5260,7 +5260,7 @@
   {
     "title": "apt-mark",
     "description": "Mark an APT package as installed manually.",
-    "command": "sudo apt-mark manual htop",
+    "command": "sudo apt-mark manual {{package}}",
     "keywords": [
       "sudo",
       "mark",
@@ -5273,7 +5273,7 @@
   {
     "title": "dpkg",
     "description": "With dpkg, install a local .deb file.",
-    "command": "dpkg -i package.deb",
+    "command": "dpkg -i {{package_file}}",
     "keywords": [
       "install",
       "local",
@@ -5285,7 +5285,7 @@
   {
     "title": "dpkg",
     "description": "List the files that a Debian package installed.",
-    "command": "dpkg -L package",
+    "command": "dpkg -L {{package}}",
     "keywords": [
       "dpkg",
       "files",
@@ -5297,7 +5297,7 @@
   {
     "title": "dpkg",
     "description": "Find the Debian package owning a file.",
-    "command": "dpkg -S path",
+    "command": "dpkg -S {{path}}",
     "keywords": [
       "dpkg",
       "find",
@@ -5322,7 +5322,7 @@
   {
     "title": "dpkg-query",
     "description": "With dpkg-query, show the version of a package that is installed.",
-    "command": "dpkg-query -W package",
+    "command": "dpkg-query -W {{package}}",
     "keywords": [
       "dpkg-query",
       "installed",
@@ -5335,7 +5335,7 @@
   {
     "title": "dpkg-query",
     "description": "Print only the version field for a package that is installed.",
-    "command": "dpkg-query --showformat='${Version}\\n' --show htop",
+    "command": "dpkg-query --showformat='${Version}\\n' --show {{package}}",
     "keywords": [
       "dpkg-query",
       "only",
@@ -5348,7 +5348,7 @@
   {
     "title": "pacman",
     "description": "Install a package on Arch.",
-    "command": "pacman -S package",
+    "command": "pacman -S {{package}}",
     "keywords": [
       "pacman",
       "install",
@@ -5359,7 +5359,7 @@
   {
     "title": "pacman",
     "description": "Remove an Arch package along with its unneeded dependencies.",
-    "command": "pacman -Rns package",
+    "command": "pacman -Rns {{package}}",
     "keywords": [
       "pacman",
       "arch",
@@ -5371,7 +5371,7 @@
   {
     "title": "pacman",
     "description": "Search the installed packages on Arch.",
-    "command": "pacman -Qs pattern",
+    "command": "pacman -Qs {{pattern}}",
     "keywords": [
       "pacman",
       "search",
@@ -5383,7 +5383,7 @@
   {
     "title": "pacman",
     "description": "List the files that an Arch package owns.",
-    "command": "pacman -Ql package",
+    "command": "pacman -Ql {{package}}",
     "keywords": [
       "pacman",
       "files",
@@ -5395,7 +5395,7 @@
   {
     "title": "dnf5",
     "description": "Install a package with dnf5 while a repository is disabled.",
-    "command": "dnf5 --disable-repo=updates install vim-enhanced",
+    "command": "dnf5 --disable-repo={{repo}} install {{package}}",
     "keywords": [
       "install",
       "dnf5",
@@ -5407,7 +5407,7 @@
   {
     "title": "dnf5",
     "description": "Using dnf5, download a package without installing it.",
-    "command": "dnf5 install --downloadonly vim-enhanced",
+    "command": "dnf5 install --downloadonly {{package}}",
     "keywords": [
       "download",
       "dnf5",
@@ -5418,7 +5418,7 @@
   {
     "title": "apt-get",
     "description": "With -y, install an APT package non-interactively.",
-    "command": "sudo apt-get install -y htop",
+    "command": "sudo apt-get install -y {{package}}",
     "keywords": [
       "sudo",
       "install",

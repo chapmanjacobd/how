@@ -9467,7 +9467,7 @@
   {
     "title": "kubectl",
     "description": "Forward a local port to a port on a Kubernetes pod",
-    "command": "kubectl port-forward {{pod}} 5300:5432",
+    "command": "kubectl port-forward {{pod}} {{local_port}}:{{remote_port}}",
     "keywords": [
       "forward",
       "port",
@@ -12419,7 +12419,7 @@
   {
     "title": "curl",
     "description": "Download a URL quietly, saving it to a file, and fail on HTTP errors.",
-    "command": "curl -fsSL url -o file",
+    "command": "curl -fsSL {{url}} -o {{path}}",
     "keywords": [
       "curl",
       "download",
@@ -12433,7 +12433,7 @@
   {
     "title": "curl",
     "description": "Send HTTP basic authentication using a username and password.",
-    "command": "curl -u user:pass url",
+    "command": "curl -u {{user}}:{{password}} {{url}}",
     "keywords": [
       "curl",
       "send",
@@ -12447,7 +12447,7 @@
   {
     "title": "curl",
     "description": "Send an HTTP request through a proxy.",
-    "command": "curl -x proxy url",
+    "command": "curl -x {{proxy}} {{url}}",
     "keywords": [
       "curl",
       "send",
@@ -12606,7 +12606,7 @@
   {
     "title": "ssh-add",
     "description": "Add a private key file to the SSH agent.",
-    "command": "ssh-add key",
+    "command": "ssh-add {{path}}",
     "keywords": [
       "ssh-add",
       "add",

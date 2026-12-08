@@ -3244,7 +3244,7 @@
   {
     "title": "kill",
     "description": "Kill a process by PID",
-    "command": "kill {{count}}",
+    "command": "kill {{pid}}",
     "keywords": [
       "kill",
       "stop",
@@ -3255,7 +3255,7 @@
   {
     "title": "kill",
     "description": "Force kill a process by PID",
-    "command": "kill -9 {{count}}",
+    "command": "kill -9 {{pid}}",
     "keywords": [
       "force",
       "kill",
@@ -8846,7 +8846,7 @@
   {
     "title": "less",
     "description": "Open a file in less without wrapping the long lines.",
-    "command": "less -S file",
+    "command": "less -S {{path}}",
     "keywords": [
       "open",
       "file",
@@ -8870,7 +8870,7 @@
   {
     "title": "rm",
     "description": "Force remove a directory along with all its contents.",
-    "command": "rm -rf dir",
+    "command": "rm -rf {{path}}",
     "keywords": [
       "rm",
       "force",
@@ -8908,7 +8908,7 @@
   {
     "title": "chmod",
     "description": "Set write for the owner, and read and execute for everyone.",
-    "command": "chmod 755 file",
+    "command": "chmod 755 {{path}}",
     "keywords": [
       "chmod",
       "execute",
@@ -8920,7 +8920,7 @@
   {
     "title": "kill",
     "description": "Ask the process to terminate cleanly.",
-    "command": "kill -TERM pid",
+    "command": "kill -TERM {{pid}}",
     "keywords": [
       "kill",
       "ask",
