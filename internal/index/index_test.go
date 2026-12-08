@@ -260,6 +260,32 @@ func TestDedupeKeepsFirstCommandAndOrder(t *testing.T) {
 			},
 		},
 		{
+			name: "go template actions are part of the command",
+			entries: []Entry{
+				{Title: "gh", Command: `gh pr list --template '{{range .}}{{.number}}{{end}}'`},
+				{Title: "gh", Command: `gh pr list --template '{{range .}}{{.title}}{{end}}'`},
+				{Title: "gh", Command: `gh pr list --template '{{if .draft}}draft{{else}}ready{{end}}'`},
+				{Title: "gh", Command: `gh pr list --template '{{if .published}}draft{{else}}ready{{end}}'`},
+			},
+			want: []string{
+				`gh pr list --template '{{range .}}{{.number}}{{end}}'`,
+				`gh pr list --template '{{range .}}{{.title}}{{end}}'`,
+				`gh pr list --template '{{if .draft}}draft{{else}}ready{{end}}'`,
+				`gh pr list --template '{{if .published}}draft{{else}}ready{{end}}'`,
+			},
+		},
+		{
+			name: "go template trim markers are part of the command",
+			entries: []Entry{
+				{Title: "docker", Command: `docker ps --format '{{- .Names -}}'`},
+				{Title: "docker", Command: `docker ps --format '{{- .Ports -}}'`},
+			},
+			want: []string{
+				`docker ps --format '{{- .Names -}}'`,
+				`docker ps --format '{{- .Ports -}}'`,
+			},
+		},
+		{
 			name: "empty commands are skipped",
 			entries: []Entry{
 				{Title: "empty", Command: "   "},

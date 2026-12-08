@@ -146,16 +146,43 @@ func Dedupe(entries []Entry) []Entry {
 func commandKey(command string) string {
 	command = inlineCommentRE.ReplaceAllString(command, "")
 	command = placeholderRE.ReplaceAllStringFunc(command, func(match string) string {
-		key := strings.TrimSpace(strings.TrimSuffix(strings.TrimPrefix(match, "{{"), "}}"))
-		if strings.HasPrefix(key, ".") {
-			// A Go template field such as {{.Names}} is part of the command,
-			// not a how placeholder. Keep it so different docker --format
-			// columns remain distinct commands.
+		if isGoTemplate(match) {
+			// A Go template action such as {{.Names}} or {{range .}} is part of
+			// the command, not a how placeholder. Keep it so different columns
+			// and template bodies remain distinct commands.
 			return match
 		}
 		return "_"
 	})
 	return strings.Join(strings.Fields(command), " ")
+}
+
+// isGoTemplate reports whether a {{...}} match is a Go template action rather
+// than a how placeholder. Go template actions start with a field, variable,
+// string, comment, parenthesized pipeline, or keyword. how placeholders are
+// lowercase names and alternatives.
+func isGoTemplate(match string) bool {
+	key := strings.TrimSpace(strings.TrimSuffix(strings.TrimPrefix(match, "{{"), "}}"))
+	key = strings.TrimSpace(strings.TrimPrefix(key, "-"))
+	key = strings.TrimSpace(strings.TrimSuffix(key, "-"))
+	if key == "" {
+		return false
+	}
+	switch key[0] {
+	case '.', '$', '"', '`', '(':
+		return true
+	case '/':
+		return strings.HasPrefix(key, "/*")
+	}
+	for _, keyword := range []string{
+		"range", "if", "with", "define", "template", "block",
+		"end", "else", "break", "continue",
+	} {
+		if key == keyword || strings.HasPrefix(key, keyword+" ") {
+			return true
+		}
+	}
+	return false
 }
 
 // Embedder is the subset of a static model needed to compile an index.
