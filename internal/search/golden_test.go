@@ -65,6 +65,51 @@ func TestRecipesHandleCommonRequests(t *testing.T) {
 	}
 }
 
+// TestRecipesHandleShortRequests pins the recipes that answer short,
+// keyword-style requests. These labels are terser than the full test queries,
+// so they catch descriptions that only match a long paraphrase.
+func TestRecipesHandleShortRequests(t *testing.T) {
+	entries, err := recipes.Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	tests := []struct {
+		platform string
+		shell    string
+		query    string
+		want     string
+	}{
+		{"osx", "bash", "admin shell command", `osascript -e 'do shell script "{{command}}" with administrator privileges'`},
+		{"linux", "bash", "android screenshot pull", `adb -s {{device}} shell screencap -p /sdcard/{{name}}.png && adb -s {{device}} pull /sdcard/{{name}}.png {{destination}} && adb -s {{device}} shell rm /sdcard/{{name}}.png`},
+		{"linux", "bash", "count duplicate lines", `sort {{path}} | uniq -d | wc -l`},
+		{"linux", "bash", "find zip flatten paths", `find -L {{path}} -type f | zip -j {{archive}} -@`},
+		{"linux", "bash", "git commit tree make commit object", `git commit-tree {{tree}} -p {{parent}} -m '{{message}}'`},
+		{"linux", "bash", "git expire reflogs and gc", `git reflog expire --expire=now --all && git gc --prune=now --aggressive`},
+		{"linux", "bash", "git reverse apply one file", `git show {{commit}} {{path}} | git apply -R`},
+		{"linux", "bash", "glob ignore patterns", `GLOBIGNORE='{{pattern}}:{{pattern}}'`},
+		{"osx", "bash", "kext unload keyboard", `sudo kextunload /System/Library/Extensions/AppleUSBTopCase.kext/Contents/PlugIns/AppleUSBTCKeyboard.kext/`},
+		{"linux", "bash", "network policy destination apps", `cf network-policies | grep '^{{source}}' | awk '{print $2}' | uniq`},
+		{"linux", "bash", "public IP create", `az network public-ip create -g {{resource_group}} -n {{public_ip}}`},
+		{"linux", "bash", "regional size list", `az vm list-sizes -l {{location}} -o tsv`},
+		{"linux", "bash", "s3 enable public access", `aws s3api put-public-access-block --bucket {{bucket}} --public-access-block-configuration BlockPublicAcls=false,IgnorePublicAcls=false,BlockPublicPolicy=false,RestrictPublicBuckets=false`},
+		{"linux", "bash", "s3 static website hosting", `aws s3api put-bucket-website --bucket {{bucket}} --website-configuration '{"IndexDocument":{"Suffix":"index.html"},"ErrorDocument":{"Key":"error.html"}}'`},
+		{"linux", "bash", "unicode by code point", "{{name}}=$'\\U{{codepoint}}'"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.query, func(t *testing.T) {
+			s := New(&index.Index{Entries: entries}, nil, tt.platform, tt.shell)
+			results := s.Search(tt.query, 1)
+			if len(results) == 0 {
+				t.Fatalf("Search(%q) returned no results", tt.query)
+			}
+			if got := results[0].Entry.Command; got != tt.want {
+				t.Errorf("Search(%q) = %q, want %q", tt.query, got, tt.want)
+			}
+		})
+	}
+}
+
 func TestPrintRequestsPreferPrinterCommands(t *testing.T) {
 	entries, err := recipes.Load()
 	if err != nil {

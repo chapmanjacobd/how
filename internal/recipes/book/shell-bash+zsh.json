@@ -244,18 +244,16 @@
   },
   {
     "title": "bash",
-    "description": "Assign a Unicode character to a variable with ANSI-C quoting",
+    "description": "Assign a Unicode code point to a variable with ANSI-C quoting.",
     "command": "{{name}}=$'\\U{{codepoint}}'",
     "keywords": [
-      "assign",
+      "code point",
       "unicode",
       "character",
       "variable",
       "ansi-c",
       "escape",
       "codepoint",
-      "hex",
-      "zsh",
       "string"
     ]
   },

@@ -3433,13 +3433,14 @@
   },
   {
     "title": "osascript",
-    "description": "Run a shell command with administrator privileges",
+    "description": "Run a shell command with administrator (admin) privileges.",
     "command": "osascript -e 'do shell script \"{{command}}\" with administrator privileges'",
     "keywords": [
       "run",
       "shell",
       "command",
       "administrator",
+      "admin",
       "privileges",
       "root",
       "sudo",
@@ -3685,13 +3686,12 @@
   },
   {
     "title": "osascript",
-    "description": "Activate an application with JavaScript for Automation",
+    "description": "Activate Safari with JavaScript for Automation (JXA).",
     "command": "osascript -l JavaScript -e 'Application(\"Safari\").activate()'",
     "keywords": [
       "activate",
       "bring",
       "front",
-      "application",
       "safari",
       "jxa",
       "javascript",
@@ -3826,16 +3826,16 @@
   },
   {
     "title": "kextunload",
-    "description": "Unload the internal keyboard driver to disable the built-in keyboard",
+    "description": "Unload the kext driver for the internal keyboard.",
     "command": "sudo kextunload /System/Library/Extensions/AppleUSBTopCase.kext/Contents/PlugIns/AppleUSBTCKeyboard.kext/",
     "keywords": [
-      "unload",
-      "internal",
-      "keyboard",
-      "driver",
-      "disable",
-      "built-in",
       "kext",
+      "unload",
+      "keyboard",
+      "disable",
+      "driver",
+      "internal",
+      "built-in",
       "macos"
     ]
   },

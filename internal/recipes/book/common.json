@@ -8176,14 +8176,14 @@
   },
   {
     "title": "git",
-    "description": "Undo the last git operation with the reflog",
+    "description": "Reset to the last git operation shown in the reflog.",
     "command": "git reset --hard HEAD@{1}",
     "keywords": [
+      "reset",
       "undo",
       "last",
       "operation",
       "reflog",
-      "reset",
       "recover",
       "mistake",
       "head"
@@ -8408,14 +8408,15 @@
   },
   {
     "title": "git",
-    "description": "Expire old reflog entries, then prune unreachable objects from git history.",
+    "description": "Expire reflogs and run garbage collection to prune unreachable objects.",
     "command": "git reflog expire --expire=now --all && git gc --prune=now --aggressive",
     "keywords": [
       "expire",
       "reflog",
-      "prune",
+      "gc",
       "garbage",
-      "collect",
+      "collection",
+      "prune",
       "unreachable",
       "objects",
       "shrink",
@@ -8481,10 +8482,12 @@
   },
   {
     "title": "aws s3api",
-    "description": "Disable the public access block for an S3 bucket.",
+    "description": "Enable public access to an S3 bucket by disabling its public access block.",
     "command": "aws s3api put-public-access-block --bucket {{bucket}} --public-access-block-configuration BlockPublicAcls=false,IgnorePublicAcls=false,BlockPublicPolicy=false,RestrictPublicBuckets=false",
     "keywords": [
+      "enable",
       "disable",
+      "allow",
       "public",
       "access",
       "block",
@@ -8513,16 +8516,14 @@
   },
   {
     "title": "aws s3api",
-    "description": "Enable static website hosting for an S3 bucket, with index and error documents.",
+    "description": "Enable static website hosting for an S3 bucket.",
     "command": "aws s3api put-bucket-website --bucket {{bucket}} --website-configuration '{\"IndexDocument\":{\"Suffix\":\"index.html\"},\"ErrorDocument\":{\"Key\":\"error.html\"}}'",
     "keywords": [
       "enable",
+      "hosting",
       "static",
       "website",
-      "hosting",
       "s3",
-      "index",
-      "error",
       "aws",
       "s3api"
     ]
@@ -17290,19 +17291,13 @@
   },
   {
     "title": "git",
-    "description": "Create a commit object from a tree. Build a commit without touching the index or working tree",
+    "description": "Create a commit object from a tree.",
     "command": "git commit-tree {{tree}} -p {{parent}} -m '{{message}}'",
     "keywords": [
-      "create",
       "commit",
-      "object",
       "tree",
-      "build",
-      "without",
-      "touching",
-      "index",
-      "working",
-      "commit-tree"
+      "object",
+      "make"
     ]
   },
   {
@@ -19669,7 +19664,7 @@
   },
   {
     "title": "adb",
-    "description": "Without CRLF corruption, save a screenshot from a device to the host.",
+    "description": "Pull an Android screenshot from a device to the host without CRLF corruption.",
     "command": "adb -s {{device}} shell screencap -p /sdcard/{{name}}.png && adb -s {{device}} pull /sdcard/{{name}}.png {{destination}} && adb -s {{device}} shell rm /sdcard/{{name}}.png",
     "keywords": [
       "screencap",
@@ -19681,7 +19676,8 @@
       "capture",
       "crlf",
       "rm",
-      "sdcard"
+      "sdcard",
+      "transfer"
     ]
   },
   {
@@ -20469,7 +20465,7 @@
   },
   {
     "title": "cf",
-    "description": "List the destination apps for one source app, matching the source at the start of each row and collapsing repeated destinations.",
+    "description": "List the destination apps of network policies for one source app, collapsing repeated destinations.",
     "command": "cf network-policies | grep '^{{source}}' | awk '{print $2}' | uniq",
     "keywords": [
       "network",
@@ -28353,16 +28349,17 @@
   },
   {
     "title": "az",
-    "description": "List, as tab-separated values, the virtual machine sizes available in an Azure region.",
+    "description": "List the virtual machine sizes available in an Azure region.",
     "command": "az vm list-sizes -l {{location}} -o tsv",
     "keywords": [
       "azure",
       "list",
+      "regional",
+      "region",
+      "location",
       "virtual",
       "machine",
       "sizes",
-      "region",
-      "location",
       "tsv",
       "catalog"
     ]
@@ -28440,7 +28437,7 @@
   },
   {
     "title": "az",
-    "description": "Create a public IP address for use by an Azure virtual machine or load balancer.",
+    "description": "Create a public IP address in Azure for a virtual machine or load balancer.",
     "command": "az network public-ip create -g {{resource_group}} -n {{public_ip}}",
     "keywords": [
       "azure",
@@ -28487,11 +28484,11 @@
   },
   {
     "title": "az",
-    "description": "Add an inbound network security group rule in Azure with a destination port range, protocol, and priority.",
+    "description": "Create an inbound network security group rule in Azure.",
     "command": "az network nsg rule create -g {{resource_group}} --nsg-name {{nsg}} -n {{rule}} --priority {{priority}} --protocol {{protocol}} --destination-port-range {{port}}",
     "keywords": [
       "azure",
-      "add",
+      "create",
       "inbound",
       "network",
       "security",

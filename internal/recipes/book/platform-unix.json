@@ -194,18 +194,22 @@
   },
   {
     "title": "find",
-    "description": "Remove all files and directories inside a directory",
+    "description": "Remove all files and directories inside a folder, keeping the folder itself.",
     "command": "find {{path}} -mindepth 1 -delete",
     "keywords": [
       "remove",
+      "deleting",
+      "deletion",
       "all",
       "files",
       "everything",
       "contents",
       "empty",
+      "clean",
       "directory",
       "folder",
-      "bulk"
+      "inside",
+      "keep"
     ]
   },
   {
@@ -384,13 +388,17 @@
   },
   {
     "title": "tar",
-    "description": "Extract a tar archive",
+    "description": "Extract a tar.gz file or any tar archive.",
     "command": "tar xf {{path}}",
     "keywords": [
       "extract",
       "unpack",
       "untar",
-      "archive"
+      "archive",
+      "tar.gz",
+      "gzip",
+      "compressed",
+      "file"
     ]
   },
   {
@@ -515,7 +523,7 @@
   },
   {
     "title": "sed",
-    "description": "Replace a string in a file",
+    "description": "Search and replace a string in a file.",
     "command": "sed -i 's/{{old}}/{{new}}/g' {{path}}",
     "keywords": [
       "replace",
@@ -4714,14 +4722,15 @@
   },
   {
     "title": "socat",
-    "description": "Test a remote TCP port",
+    "description": "Test whether a remote TCP port is reachable with socat.",
     "command": "socat - TCP4:{{host}}:{{port}}",
     "keywords": [
       "test",
       "remote",
       "tcp",
       "port",
-      "connection"
+      "connection",
+      "reachable"
     ]
   },
   {
@@ -8861,7 +8870,7 @@
   },
   {
     "title": "find",
-    "description": "Search multiple directory roots in one find call",
+    "description": "Search two directory roots in one find command.",
     "command": "find {{path}} {{path2}} -name '{{pattern}}'",
     "keywords": [
       "search",
@@ -8869,7 +8878,8 @@
       "directories",
       "roots",
       "two",
-      "pattern"
+      "pattern",
+      "command"
     ]
   },
   {
@@ -9308,16 +9318,16 @@
   },
   {
     "title": "sort",
-    "description": "Count the distinct lines that occur more than once.",
+    "description": "Count duplicate lines that occur more than once.",
     "command": "sort {{path}} | uniq -d | wc -l",
     "keywords": [
-      "uniq",
-      "wc",
-      "count",
       "duplicate",
-      "lines",
+      "count",
       "distinct",
-      "repeated"
+      "lines",
+      "repeated",
+      "uniq",
+      "wc"
     ]
   },
   {
@@ -10925,10 +10935,9 @@
   },
   {
     "title": "gzip",
-    "description": "Decompress a file and keep the archive.",
+    "description": "Decompress a gzip file and keep the original file.",
     "command": "gzip --keep -d {{path}}",
     "keywords": [
-      "path",
       "decompress",
       "file",
       "archive"
@@ -12158,9 +12167,14 @@
   },
   {
     "title": "sed",
-    "description": "Replace a numbered line with new text.",
+    "description": "Replace a numbered line with new text using sed.",
     "command": "sed '{{line}}c{{text}}' {{file}}",
-    "keywords": []
+    "keywords": [
+      "numbered",
+      "line",
+      "text",
+      "replace"
+    ]
   },
   {
     "title": "sed",

@@ -7773,11 +7773,13 @@
   },
   {
     "title": "find",
-    "description": "Find files with the exact 777 permission mode.",
+    "description": "Find files whose permissions are exactly 777.",
     "command": "find {{path}} -perm 777",
     "keywords": [
       "permission",
+      "permissions",
       "exact",
+      "exactly",
       "mode",
       "777",
       "world-writable",

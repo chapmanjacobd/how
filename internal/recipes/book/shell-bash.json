@@ -459,7 +459,8 @@
       "size",
       "one",
       "element",
-      "array"
+      "array",
+      "length"
     ]
   },
   {
@@ -894,14 +895,18 @@
   },
   {
     "title": "GLOBIGNORE",
-    "description": "Skip filenames during shell wildcard expansion with GLOBIGNORE",
+    "description": "Ignore glob patterns during shell wildcard expansion with GLOBIGNORE.",
     "command": "GLOBIGNORE='{{pattern}}:{{pattern}}'",
     "keywords": [
+      "ignore",
+      "glob",
+      "patterns",
       "wildcard",
       "filename",
       "expansion",
       "shell",
-      "bash"
+      "bash",
+      "skip"
     ]
   },
   {
