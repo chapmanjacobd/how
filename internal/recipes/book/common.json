@@ -8693,7 +8693,8 @@
       "certificate",
       "dns",
       "cloudfront",
-      "aws"
+      "aws",
+      "validation"
     ]
   },
   {
@@ -9871,7 +9872,7 @@
   },
   {
     "title": "rg",
-    "description": "Search for every pattern listed on its own line in a file.",
+    "description": "Search every pattern listed in a file with ripgrep.",
     "command": "rg -f {{patterns_file}} {{path}}",
     "keywords": [
       "ripgrep",
@@ -9929,7 +9930,7 @@
   },
   {
     "title": "bat",
-    "description": "Show only the lines that changed in a file, with Git-style markers.",
+    "description": "Show a file's diff with Git-style markers.",
     "command": "bat --diff {{path}}",
     "keywords": [
       "batcat",
@@ -9944,7 +9945,7 @@
   },
   {
     "title": "bat",
-    "description": "Treat files matching a glob as a known language.",
+    "description": "Map a glob to a known syntax when highlighting a file.",
     "command": "bat --map-syntax '{{glob}}:{{syntax}}' {{path}}",
     "keywords": [
       "batcat",
@@ -10114,7 +10115,7 @@
   },
   {
     "title": "jq",
-    "description": "Lowercase every string value in a nested document while leaving numbers, booleans, keys, and structure alone.",
+    "description": "Walk a document and lowercase every string value.",
     "command": "jq 'walk(if type == \"string\" then ascii_downcase else . end)' {{path}}",
     "keywords": [
       "lowercase",
@@ -10451,7 +10452,7 @@
   },
   {
     "title": "csvq",
-    "description": "Query tab-separated input.",
+    "description": "Query tab-separated (TSV) input.",
     "command": "csvq -d '\\t' 'select count(*) from stdin' < {{path}}",
     "keywords": [
       "query",
@@ -10459,7 +10460,8 @@
       "input",
       "any",
       "single-character",
-      "delimiter"
+      "delimiter",
+      "tsv"
     ]
   },
   {
@@ -10986,7 +10988,7 @@
   },
   {
     "title": "cpdf",
-    "description": "Shrink a PDF without changing its visible content.",
+    "description": "Compress a PDF file without changing its visible content, text, or images.",
     "command": "cpdf -compress {{path}} -o {{destination}}",
     "keywords": [
       "shrink",
@@ -28038,7 +28040,7 @@
   },
   {
     "title": "az",
-    "description": "List the private DNS zones in an Azure resource group",
+    "description": "List the private DNS zones in Azure.",
     "command": "az network private-dns zone list -g {{resource_group}}",
     "keywords": [
       "azure",
@@ -28046,8 +28048,6 @@
       "private",
       "dns",
       "zones",
-      "resource",
-      "group",
       "network"
     ]
   },
@@ -28272,7 +28272,7 @@
   },
   {
     "title": "az",
-    "description": "List the resource groups in the current Azure subscription.",
+    "description": "List Azure resource groups.",
     "command": "az group list",
     "keywords": [
       "azure",
@@ -28468,7 +28468,7 @@
   },
   {
     "title": "az",
-    "description": "Before adding rules, create an empty Azure network security group.",
+    "description": "Create an empty Azure network security group.",
     "command": "az network nsg create -g {{resource_group}} -n {{nsg}}",
     "keywords": [
       "azure",
@@ -28477,14 +28477,12 @@
       "network",
       "security",
       "group",
-      "nsg",
-      "without",
-      "rules"
+      "nsg"
     ]
   },
   {
     "title": "az",
-    "description": "Create an inbound network security group rule in Azure.",
+    "description": "Create a network security group rule in Azure.",
     "command": "az network nsg rule create -g {{resource_group}} --nsg-name {{nsg}} -n {{rule}} --priority {{priority}} --protocol {{protocol}} --destination-port-range {{port}}",
     "keywords": [
       "azure",
@@ -28555,7 +28553,7 @@
   },
   {
     "title": "az",
-    "description": "Add an Azure load balancing rule that links a backend pool to a frontend IP and port through a health probe.",
+    "description": "Create an Azure load balancer rule.",
     "command": "az network lb rule create -g {{resource_group}} --lb-name {{lb}} -n {{rule}} --protocol {{protocol}} --frontend-port {{frontend_port}} --backend-port {{backend_port}} --frontend-ip-name {{frontend_ip}} --backend-pool-name {{backend_pool}} --probe-name {{probe}}",
     "keywords": [
       "azure",

@@ -80,21 +80,35 @@ func TestRecipesHandleShortRequests(t *testing.T) {
 		query    string
 		want     string
 	}{
+		{"linux", "bash", "acm wait for validation", `aws acm wait certificate-validated --region us-east-1 --certificate-arn {{arn}}`},
 		{"osx", "bash", "admin shell command", `osascript -e 'do shell script "{{command}}" with administrator privileges'`},
 		{"linux", "bash", "android screenshot pull", `adb -s {{device}} shell screencap -p /sdcard/{{name}}.png && adb -s {{device}} pull /sdcard/{{name}}.png {{destination}} && adb -s {{device}} shell rm /sdcard/{{name}}.png`},
+		{"linux", "bash", "bat diff", `bat --diff {{path}}`},
+		{"linux", "bash", "bat map syntax", `bat --map-syntax '{{glob}}:{{syntax}}' {{path}}`},
 		{"linux", "bash", "count duplicate lines", `sort {{path}} | uniq -d | wc -l`},
+		{"linux", "bash", "cpdf compress", `cpdf -compress {{path}} -o {{destination}}`},
+		{"linux", "bash", "csvq tsv", `csvq -d '\t' 'select count(*) from stdin' < {{path}}`},
 		{"linux", "bash", "find zip flatten paths", `find -L {{path}} -type f | zip -j {{archive}} -@`},
 		{"linux", "bash", "git commit tree make commit object", `git commit-tree {{tree}} -p {{parent}} -m '{{message}}'`},
+		{"linux", "bash", "git directory size", `du -sh .git`},
 		{"linux", "bash", "git expire reflogs and gc", `git reflog expire --expire=now --all && git gc --prune=now --aggressive`},
 		{"linux", "bash", "git reverse apply one file", `git show {{commit}} {{path}} | git apply -R`},
 		{"linux", "bash", "glob ignore patterns", `GLOBIGNORE='{{pattern}}:{{pattern}}'`},
+		{"linux", "bash", "jq walk", `jq 'walk(if type == "string" then ascii_downcase else . end)' {{path}}`},
 		{"osx", "bash", "kext unload keyboard", `sudo kextunload /System/Library/Extensions/AppleUSBTopCase.kext/Contents/PlugIns/AppleUSBTCKeyboard.kext/`},
+		{"linux", "bash", "load balancer rule", `az network lb rule create -g {{resource_group}} --lb-name {{lb}} -n {{rule}} --protocol {{protocol}} --frontend-port {{frontend_port}} --backend-port {{backend_port}} --frontend-ip-name {{frontend_ip}} --backend-pool-name {{backend_pool}} --probe-name {{probe}}`},
 		{"linux", "bash", "network policy destination apps", `cf network-policies | grep '^{{source}}' | awk '{print $2}' | uniq`},
+		{"linux", "bash", "network security group rule create", `az network nsg rule create -g {{resource_group}} --nsg-name {{nsg}} -n {{rule}} --priority {{priority}} --protocol {{protocol}} --destination-port-range {{port}}`},
 		{"linux", "bash", "public IP create", `az network public-ip create -g {{resource_group}} -n {{public_ip}}`},
 		{"linux", "bash", "regional size list", `az vm list-sizes -l {{location}} -o tsv`},
+		{"linux", "bash", "resource group list", `az group list`},
+		{"linux", "bash", "rg pattern file", `rg -f {{patterns_file}} {{path}}`},
 		{"linux", "bash", "s3 enable public access", `aws s3api put-public-access-block --bucket {{bucket}} --public-access-block-configuration BlockPublicAcls=false,IgnorePublicAcls=false,BlockPublicPolicy=false,RestrictPublicBuckets=false`},
 		{"linux", "bash", "s3 static website hosting", `aws s3api put-bucket-website --bucket {{bucket}} --website-configuration '{"IndexDocument":{"Suffix":"index.html"},"ErrorDocument":{"Key":"error.html"}}'`},
+		{"linux", "bash", "tfenv switch version", `tfenv use {{version}}`},
+		{"linux", "bash", "transaction details", `sudo dnf history info {{id}}`},
 		{"linux", "bash", "unicode by code point", "{{name}}=$'\\U{{codepoint}}'"},
+		{"linux", "bash", "unique ignoring case", `sort --unique --ignore-case {{path}}`},
 	}
 	for _, tt := range tests {
 		t.Run(tt.query, func(t *testing.T) {

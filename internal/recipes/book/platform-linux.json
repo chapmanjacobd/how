@@ -4105,14 +4105,15 @@
   },
   {
     "title": "dnf",
-    "description": "Show the packages in a dnf transaction",
+    "description": "Show the packages in a dnf transaction with details.",
     "command": "sudo dnf history info {{id}}",
     "keywords": [
       "show",
       "transaction",
       "history",
       "id",
-      "packages"
+      "packages",
+      "details"
     ]
   },
   {

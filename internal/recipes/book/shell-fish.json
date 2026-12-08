@@ -1285,7 +1285,7 @@
   },
   {
     "title": "switch",
-    "description": "Match a value against several patterns",
+    "description": "Use a switch statement to match a value against several patterns.",
     "command": "switch $var; case '{{pattern}}'; echo match; end",
     "keywords": [
       "match",

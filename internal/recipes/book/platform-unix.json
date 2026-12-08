@@ -4257,7 +4257,7 @@
   },
   {
     "title": "du",
-    "description": "Show the disk space consumed by the git directory of the repository.",
+    "description": "Show the size of the git directory.",
     "command": "du -sh .git",
     "keywords": [
       "show",
@@ -5278,7 +5278,7 @@
   },
   {
     "title": "tfenv",
-    "description": "Select the Terraform version to use with tfenv.",
+    "description": "Switch the Terraform version with tfenv.",
     "command": "tfenv use {{version}}",
     "keywords": [
       "select",
@@ -7836,7 +7836,7 @@
   },
   {
     "title": "sort",
-    "description": "Sort and deduplicate case-insensitively",
+    "description": "Sort unique lines ignoring case.",
     "command": "sort --unique --ignore-case {{path}}",
     "keywords": [
       "deduplicate",
