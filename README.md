@@ -613,10 +613,11 @@ go build -o how .
 ```
 
 The CI workflow in `.github/workflows/ci.yml` tests Linux, macOS, and Windows,
-and runs separate formatting and race-detector jobs. On Windows, use the `go`
-commands directly. The `make` targets assume a POSIX shell. Tagged releases
-build Linux, macOS, and Windows archives for amd64 and arm64 in
-`.github/workflows/release.yml`.
+and runs separate formatting, race-detector, and cross-build jobs. On Windows,
+use the `go` commands directly. The `make` targets assume a POSIX shell.
+Tagged releases verify the tree, then build Linux, macOS, and Windows archives
+for amd64 and arm64 in `.github/workflows/release.yml`. See
+[RELEASING.md](RELEASING.md) for the release checklist.
 
 `make bump-snapshots` resolves the latest tldr and cheat commits, recomputes
 their checksums, and rewrites `internal/manifest/manifest.go`. Review the diff
