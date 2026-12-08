@@ -290,6 +290,8 @@ func isArchiveExtractor(command string) bool {
 			return false
 		}
 		return false
+	case "gzip":
+		return strings.Contains(lower, " -d ") || strings.Contains(lower, " --decompress ")
 	case "unzip", "gunzip", "unxz", "unzstd", "unrar":
 		return true
 	case "7z":
