@@ -1,10 +1,11 @@
 // Command cleanrecipes normalizes the embedded recipe book.
 //
-// It trims whitespace, removes empty and duplicate keywords while preserving
-// order, drops byte-for-byte duplicate entries, and rewrites each recipe file
-// in the project's formatting style. A recipe file's name declares its
-// platform, shell, and display-server constraints. Use -check in CI to fail
-// when cleanup is needed without modifying files.
+// It trims whitespace, removes empty, duplicate, option-derived, possessive,
+// and title-repeating keywords while preserving order, drops byte-for-byte
+// duplicate entries, and rewrites each recipe file in the project's formatting
+// style. A recipe file's name declares its platform, shell, and display-server
+// constraints. Use -check in CI to fail when cleanup is needed without
+// modifying files.
 package main
 
 import (
