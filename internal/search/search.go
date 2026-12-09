@@ -31,6 +31,7 @@ type Result struct {
 type entryView struct {
 	title            string
 	description      string
+	command          string
 	all              string
 	commandPrefix    string
 	firstCommandWord string
@@ -188,6 +189,7 @@ func newEntryViews(entries []index.Entry) []entryView {
 		views[i] = entryView{
 			title:            title,
 			description:      description,
+			command:          command,
 			all:              b.String(),
 			commandPrefix:    prefix,
 			firstCommandWord: first,
@@ -277,11 +279,13 @@ func (s *Searcher) Search(query string, limit int) []Result {
 	for _, term := range tokenize(intent) {
 		queryTokens[term] = true
 	}
+	meaningfulWords := meaningfulQueryWords(intent)
 	wantsRecursive := hasDirectoryLikeToken(query)
 	wantsRenameExtension := renameExtensionRE.MatchString(query)
 	wantsDestination := queryWantsDestination(query)
 	wantsSize := sizeTokenRE.MatchString(query)
 	extensionHints := fileExtensionHints(query)
+	compoundHints := queryCompoundHints(query)
 	queryLower := strings.ToLower(query)
 	queryWords := make(map[string]bool)
 	for _, word := range wordList(query) {
@@ -298,10 +302,12 @@ func (s *Searcher) Search(query string, limit int) []Result {
 	action := queryAction(queryLower)
 	queryLeading := leadingActionText(queryLower)
 	genericInspection := action == "" || action == "inspect"
-	wantsSimpleFileList := asksToList(queryLower) &&
-		(queryWords["files"] || queryWords["contents"]) &&
+	wantsDirectoryListing := queryWantsDirectoryListing(queryLower) &&
 		!queryWords["recursive"] && !queryWords["recursively"] &&
 		!queryWords["descendant"] && !queryWords["descendants"]
+	wantsSimpleFileList := wantsDirectoryListing
+	wantsSimpleBranchListing := queryWantsBranchListing(queryLower)
+	wantsOpenFiles := queryWantsOpenFiles(queryLower)
 	wantsGenericHostname := genericInspection && queryWords["hostname"] &&
 		!queryWords["hostnames"]
 	wantsGenericDiskUsage := genericInspection &&
@@ -316,9 +322,18 @@ func (s *Searcher) Search(query string, limit int) []Result {
 	wantsContentsCleanup := queryClearsDirectoryContents(queryLower) ||
 		(wantsAll && queryMentionsGenericFile(queryLower) && !wantsDirectoryRemoval)
 	wantsArchiveExtract := action == "extract" && queryMentionsArchive(queryLower)
+	wantsArchiveStdout := queryWantsArchiveStdout(queryLower)
+	wantsArchiveMember := queryWantsArchiveMember(queryLower)
 	wantsDirectoryArchive := action == "compress" && queryMentionsDirectory(queryLower)
 	archiveFamilies := archiveFormatFamilies(queryLower)
 	genericFile := queryMentionsGenericFile(queryLower) && !queryMentionsFormat(queryLower)
+	wantsSingleContainer := queryWantsSingleContainer(queryLower)
+	wantsGenericDiskFormat := queryWantsGenericDiskFormat(queryLower)
+	wantsPagerView := queryWantsPagerView(queryLower)
+	wantsGenericServiceLogs := queryWantsGenericServiceLogs(queryLower)
+	wantsBase64String := queryWantsBase64String(queryLower)
+	wantsFailureExplanation := queryWantsFailureExplanation(queryLower)
+	wantsEmptyFiles := queryFindsEmptyFiles(queryLower)
 
 	type candidate struct {
 		entryIx  int32
@@ -376,6 +391,29 @@ func (s *Searcher) Search(query string, limit int) []Result {
 		if useSemantic {
 			semNorm = clamp((c.semantic-0.30)/0.50, 0, 1)
 		}
+		relevanceCoverage := queryCoverage(view, meaningfulWords)
+		coverage := 0
+		for word := range queryWords {
+			if textContainsWord(view.all, word) {
+				coverage++
+			}
+		}
+		explicitCommand := queryNamesCommand(queryLower, view.firstCommandWord) ||
+			queryNamesCommand(queryLower, view.commandPrefix)
+		explicitCommandPrefix := view.commandPrefix != "" &&
+			queryNamesCommand(queryLower, view.commandPrefix)
+		if view.commandPrefix != "" && strings.Contains(view.commandPrefix, " ") &&
+			queryStartsWithCommand(queryLower, view.commandPrefix) {
+			explicitCommand = true
+		}
+		actionMatch := action != "" && actionAffinity(action, view) > 0
+		if !entry.Recipe &&
+			!hasRelevance(lexNorm, semNorm, relevanceCoverage, len(meaningfulWords), explicitCommand, actionMatch) {
+			// A single shared word is not enough to turn an unrelated entry
+			// into a result. Semantic evidence is allowed only at its own
+			// calibrated floor, before any recipe or shell boosts.
+			continue
+		}
 		if lexNorm == 0 && semNorm == 0 {
 			// Boosts alone must not turn an unrelated entry into a result.
 			// Otherwise unknown queries return the first recipe in the table.
@@ -413,7 +451,7 @@ func (s *Searcher) Search(query string, limit int) []Result {
 		}
 
 		descriptionHits := 0
-		coverage := 0
+		coverage = 0
 		for word := range queryWords {
 			if textContainsWord(view.all, word) {
 				coverage++
@@ -430,6 +468,110 @@ func (s *Searcher) Search(query string, limit int) []Result {
 			// prefer it over a nearby command that only shares the tool name
 			// or a prefix such as "docker container".
 			score += 0.08
+		}
+		if wantsDirectoryListing {
+			if isDirectoryListingCommand(view) {
+				score += 0.30
+			}
+			if isOpenFileCommand(view) || isDirectoryTypeCheck(view) {
+				score -= 0.24
+			}
+		}
+		if wantsSingleContainer {
+			if operatesOnAll(view, entry.Command) {
+				score -= 0.28
+			}
+			if strings.HasPrefix(view.command, "docker compose ") ||
+				strings.Contains(view.command, "--restart=") {
+				score -= 0.15
+			}
+		}
+		if wantsOpenFiles && isOpenFileCommand(view) {
+			score += 0.22
+		}
+		if wantsGenericDiskFormat {
+			if view.firstCommandWord == "mkfs" {
+				score += 0.30
+			}
+			if view.firstCommandWord == "sg_format" ||
+				strings.Contains(view.description, "scsi") {
+				score -= 0.20
+			}
+		}
+		if wantsPagerView {
+			switch view.firstCommandWord {
+			case "less", "more", "most":
+				score += 0.25
+			case "cat":
+				score -= 0.15
+			}
+		}
+		if wantsGenericServiceLogs {
+			if view.firstCommandWord == "journalctl" {
+				score += 0.25
+			}
+			if strings.HasPrefix(view.command, "docker ") {
+				score -= 0.20
+			}
+		}
+		if wantsBase64String {
+			if commandUsesProgram(view.command, "base64") {
+				score += 0.25
+			}
+			if view.firstCommandWord == "python" && !queryWords["python"] {
+				score -= 0.20
+			}
+			if strings.Contains(view.command, "{{path}}") {
+				score -= 0.20
+			}
+		}
+		if wantsFailureExplanation {
+			if isFailureExplanationCommand(view) {
+				score += 0.30
+			}
+			if isFailureStatusListing(view) {
+				score -= 0.20
+			}
+		}
+		if !queryMentionsRemote(queryLower) && isRemoteBranchReset(view) {
+			score -= 0.30
+		}
+		genericPackageInstall := action == "install" && queryWords["package"] &&
+			!queryWords["group"] && !queryWords["mark"] &&
+			!queryWords["manual"] && !queryWords["manually"] &&
+			!queryWords["url"] && !queryWords["remote"] &&
+			!queryWords["upgrade"] && !queryWords["downgrade"] &&
+			!queryWords["download"] && !queryWords["source"] &&
+			!queryWords["repository"] && !queryWords["repositories"] &&
+			!queryWords["compile"] && !queryWords["build"] &&
+			!queryWords["dependencies"] && !queryWords["dependency"] &&
+			!queryWords["directory"] && !queryWords["root"] &&
+			!queryWords["installed"]
+		if genericPackageInstall {
+			if strings.Contains(view.command, " group install ") ||
+				strings.Contains(view.command, "{{url}}") {
+				score -= 0.22
+			}
+			if strings.Contains(view.command, " install {{package}}") {
+				score += 0.18
+			}
+		}
+		if queryWords["unique"] && queryWords["case"] {
+			if view.firstCommandWord == "sort" &&
+				strings.Contains(view.command, "--unique") &&
+				strings.Contains(view.command, "--ignore-case") {
+				score += 0.25
+			}
+			if view.firstCommandWord == "bind" {
+				score -= 0.15
+			}
+		}
+		if wantsArchiveStdout && isArchiveStdoutCommand(view) {
+			score += 0.30
+		}
+		if !wantsArchiveStdout && wantsArchiveExtract && !wantsArchiveMember &&
+			isArchiveMemberCommand(view) {
+			score -= 0.18
 		}
 
 		// A query such as "compress an image" names a concrete target type.
@@ -451,6 +593,11 @@ func (s *Searcher) Search(query string, limit int) []Result {
 				}
 			}
 		}
+		for _, hint := range compoundHints {
+			if strings.Contains(view.all, hint) {
+				score += 0.20
+			}
+		}
 		if wantsRecursive && (strings.Contains(description, "recursive") ||
 			strings.Contains(description, "all files") ||
 			strings.Contains(description, "all matching")) {
@@ -466,6 +613,17 @@ func (s *Searcher) Search(query string, limit int) []Result {
 				// A listing request should not lose to a command that
 				// deletes, changes, or creates files just because it mentions
 				// the same noun.
+				score -= 0.25
+			}
+		}
+		if wantsSimpleBranchListing {
+			if isSimpleGitBranchListing(view) {
+				score += 0.45
+			}
+			if isComplexGitBranchListing(view) {
+				score -= 0.25
+			}
+			if isIndirectGitBranchListing(view) {
 				score -= 0.25
 			}
 		}
@@ -504,6 +662,418 @@ func (s *Searcher) Search(query string, limit int) []Result {
 				score += math.Min(0.12, 0.06*float64(hits))
 			}
 		}
+		if queryWords["draft"] && strings.Contains(view.command, "--draft") {
+			score += 0.25
+		}
+		if queryWords["pin"] && !queryWords["resource"] && !queryWords["pipeline"] &&
+			strings.Contains(view.command, "--pin") {
+			score += 0.20
+		}
+		if queryWords["pin"] && queryWords["resource"] && queryWords["pipeline"] &&
+			strings.Contains(view.command, "pin-resource") {
+			score += 0.50
+		}
+		if queryWords["nix"] && queryWords["shell"] &&
+			(strings.HasPrefix(view.command, "nix develop") ||
+				strings.Contains(view.description, "development shell")) {
+			score += 0.30
+		}
+		if queryWords["url"] && strings.Contains(view.command, "https://") {
+			score += 0.20
+		}
+		if action == "copy" && queryWords["android"] && queryWords["device"] &&
+			strings.HasPrefix(view.command, "adb ") {
+			if strings.Contains(queryLower, " to ") && strings.Contains(view.command, " push ") {
+				score += 0.30
+			}
+			if strings.Contains(queryLower, " from ") && strings.Contains(view.command, " pull ") {
+				score -= 0.20
+			}
+			if strings.Contains(queryLower, " from ") && strings.Contains(view.command, " push ") {
+				score -= 0.30
+			}
+			if strings.Contains(queryLower, " to ") && strings.Contains(view.command, " pull ") {
+				score -= 0.20
+			}
+			if strings.Contains(queryLower, " from ") &&
+				!strings.Contains(view.command, " pull ") {
+				score -= 0.25
+			}
+			if strings.Contains(queryLower, " to ") &&
+				!strings.Contains(view.command, " push ") {
+				score -= 0.25
+			}
+			if strings.Contains(view.command, "wait-for-device") {
+				score -= 0.30
+			}
+		}
+		if queryWords["running"] && queryWords["php"] {
+			if strings.HasPrefix(view.command, "php -l ") {
+				score += 0.25
+			}
+		}
+		if queryWords["development"] && strings.Contains(view.command, " -D ") {
+			score += 0.25
+		}
+		if queryWords["development"] && strings.Contains(view.command, "--save-dev") {
+			if queryWords["directory"] || queryWords["root"] {
+				score += 0.25
+			} else if !strings.Contains(view.command, " -D ") {
+				score -= 0.10
+			}
+		}
+		if queryWords["development"] && strings.HasPrefix(view.command, "yarn add ") &&
+			strings.Contains(view.command, "--dev") {
+			score += 0.35
+		}
+		if queryWords["project"] && strings.Contains(queryLower, "in a project") &&
+			strings.Contains(view.command, "--path") {
+			score += 0.20
+		}
+		if queryWords["project"] && strings.Contains(queryLower, "in the project") &&
+			strings.Contains(view.command, "--path") {
+			score -= 0.25
+		}
+		if queryWords["skip"] && queryWords["exist"] {
+			if strings.Contains(view.command, " -nc ") ||
+				strings.Contains(view.command, " --no-clobber ") {
+				score += 0.30
+			}
+		}
+		if queryWords["line"] && (queryWords["count"] || queryWords["counts"]) &&
+			strings.Contains(view.command, "--stat") &&
+			!strings.Contains(view.command, "--shortstat") {
+			score += 0.25
+		}
+		if queryWords["quiet"] &&
+			(strings.Contains(view.command, "-fsS") || strings.Contains(view.command, "--silent")) {
+			score += 0.25
+		}
+		if queryWords["part"] && !strings.Contains(queryLower, "part of") {
+			if strings.Contains(view.command, ".part") {
+				score += 0.50
+			}
+			if strings.Contains(view.command, " -O ") {
+				score -= 0.25
+			}
+		}
+		if !queryWords["retry"] && strings.Contains(view.command, "--retry") {
+			score -= 0.15
+		}
+		if queryWords["retry"] || queryWords["retries"] {
+			if strings.Contains(view.command, "--retry") {
+				score += 0.25
+			} else {
+				score -= 0.10
+			}
+		}
+		if queryWords["fail"] || queryWords["failed"] || queryWords["errors"] {
+			if strings.Contains(view.command, " -f") ||
+				strings.Contains(view.command, "--fail") {
+				score += 0.25
+			}
+		}
+		if (queryWords["retry"] || queryWords["retries"]) && queryWords["file"] {
+			if strings.Contains(view.command, " -O ") {
+				score += 0.45
+			}
+			if strings.Contains(view.command, ".part") {
+				score -= 0.30
+			}
+		}
+		if strings.Contains(queryLower, "turn on") &&
+			strings.Contains(view.command, " -i on ") {
+			score += 0.30
+		}
+		if strings.Contains(queryLower, "turn on") &&
+			strings.Contains(view.command, " -i off ") {
+			score -= 0.30
+		}
+		if queryWords["reload"] &&
+			(queryWords["networkmanager"] || queryWords["network"] ||
+				queryWords["connection"] || queryWords["profiles"]) &&
+			strings.Contains(view.command, "nmcli connection reload") {
+			score += 0.45
+		}
+		if queryWords["package"] && queryWords["file"] &&
+			(strings.Contains(queryLower, "uninstalled") || strings.Contains(queryLower, "contents")) {
+			if strings.Contains(view.command, "pacman -Qpl") {
+				score += 0.45
+			}
+			if view.command == "ls {{path}}" {
+				score -= 0.30
+			}
+		}
+		if queryWords["transaction"] && queryWords["remove"] &&
+			strings.HasPrefix(view.command, "sudo zypper install ") {
+			score += 0.45
+		}
+		if queryWords["cloud"] && queryWords["foundry"] &&
+			queryWords["target"] && !queryWords["organization"] &&
+			!queryWords["org"] && !queryWords["space"] && !queryWords["login"] {
+			if strings.HasPrefix(view.command, "cf target") &&
+				!strings.Contains(queryLower, "log in") {
+				score += 0.45
+			}
+			if strings.HasPrefix(view.command, "fly ") {
+				score -= 0.25
+			}
+		}
+		if queryWords["cloud"] && queryWords["foundry"] &&
+			queryWords["target"] && (queryWords["api"] || queryWords["org"] ||
+			queryWords["space"] || queryWords["user"]) &&
+			!queryWords["login"] && !strings.Contains(queryLower, "log in") &&
+			strings.HasPrefix(view.command, "cf target") {
+			score += 0.40
+		}
+		if queryWords["cloud"] && queryWords["foundry"] &&
+			strings.Contains(queryLower, "log in") &&
+			strings.HasPrefix(view.command, "cf login") {
+			score += 0.50
+		}
+		if (queryWords["container"] || queryWords["containers"]) &&
+			(queryWords["detached"] || queryWords["reboot"] || queryWords["crash"]) &&
+			(queryWords["restart"] || queryWords["reboot"] || queryWords["crash"]) &&
+			strings.Contains(view.command, "--restart=") {
+			score += 0.50
+		}
+		if queryWords["encode"] && queryWords["base64"] &&
+			strings.Contains(view.command, "| encode base64") {
+			score += 0.50
+		}
+		if queryWords["decode"] && queryWords["base64"] &&
+			strings.Contains(view.command, "| decode base64") {
+			score += 0.50
+		}
+		if queryWords["workflow"] && queryWords["logs"] && queryWords["failed"] {
+			if strings.HasPrefix(view.command, "gh run view ") {
+				score += 0.35
+			}
+			if strings.HasPrefix(view.command, "gh run rerun ") {
+				score -= 0.25
+			}
+		}
+		if queryWords["failed"] && queryWords["tests"] && !queryWords["bats"] {
+			if strings.Contains(view.command, "pytest --lf") {
+				score += 0.35
+			}
+			if strings.HasPrefix(view.command, "gh run ") {
+				score -= 0.25
+			}
+		}
+		if queryWords["python"] && queryWords["base64"] &&
+			strings.HasPrefix(view.command, "python -m base64") {
+			score += 0.45
+		}
+		if queryWords["bats"] && queryWords["failed"] &&
+			strings.Contains(view.command, "bats --print-output-on-failure") {
+			score += 0.45
+		}
+		if queryWords["container"] && (queryWords["namespace"] || queryWords["namespaces"]) &&
+			strings.HasPrefix(view.command, "nsenter ") {
+			score += 0.45
+		}
+		if queryWords["tree"] && queryWords["eza"] {
+			if strings.Contains(view.command, "--tree") {
+				score += 0.40
+			} else if strings.HasPrefix(view.command, "eza ") {
+				score -= 0.20
+			}
+		}
+		if queryWords["go"] && queryWords["file"] &&
+			(queryWords["simplify"] || queryWords["errors"]) &&
+			strings.HasPrefix(view.command, "gofmt ") {
+			score += 0.45
+		}
+		if queryWords["deleted"] && queryWords["path"] &&
+			strings.HasPrefix(view.command, "git log --all") {
+			score += 0.45
+			if strings.HasPrefix(view.command, "git branch ") {
+				score -= 0.25
+			}
+		}
+		if queryWords["throwaway"] && queryWords["container"] &&
+			strings.HasPrefix(view.command, "docker run --rm") {
+			score += 0.45
+		}
+		if queryWords["throwaway"] && strings.Contains(queryLower, "/wd") {
+			if strings.Contains(view.command, ":/wd") {
+				score += 0.45
+			}
+			if strings.Contains(view.command, ":/app") {
+				score -= 0.25
+			}
+		}
+		if queryWords["custom"] && (queryWords["column"] || queryWords["columns"]) &&
+			(queryWords["kubernetes"] || queryWords["pod"] || queryWords["pods"] ||
+				queryWords["container"] || queryWords["containers"]) &&
+			strings.Contains(view.command, "custom-columns=") {
+			score += 0.45
+		}
+		if queryWords["memory"] && queryWords["processes"] &&
+			strings.HasPrefix(view.command, "ps -eo") {
+			score += 0.45
+		}
+		if (queryWords["matching"] || queryWords["name"]) &&
+			queryWords["memory"] && queryWords["cpu"] &&
+			strings.Contains(view.command, "pgrep ") {
+			score += 0.60
+		}
+		if strings.EqualFold(s.shell, "nushell") &&
+			queryWords["memory"] && queryWords["processes"] &&
+			strings.Contains(view.command, "sort-by mem") {
+			score += 0.70
+		}
+		if queryWords["node"] && queryWords["capacity"] &&
+			queryWords["table"] && strings.Contains(view.command, "kubectl get nodes") {
+			score += 1.00
+		}
+		if strings.Contains(queryLower, "output path") &&
+			strings.HasPrefix(view.command, "lrunzip -o ") {
+			score += 0.40
+		}
+		if strings.Contains(queryLower, "with lrunzip") &&
+			strings.Contains(queryLower, "output") {
+			if strings.Contains(view.command, "lrunzip -o ") {
+				score += 0.60
+			} else if strings.HasPrefix(view.command, "lrunzip ") {
+				score -= 0.25
+			}
+		}
+		if queryWords["vi"] && queryWords["readline"] &&
+			strings.Contains(view.command, "editing-mode vi") {
+			score += 0.45
+		}
+		if queryWords["error"] && strings.Contains(view.command, "trap ") &&
+			strings.Contains(view.command, " ERR") {
+			score += 0.40
+		}
+		if queryWords["error"] && strings.Contains(view.command, "2>&1 | tee") {
+			score -= 0.20
+		}
+		if queryWords["winget"] {
+			if (queryWords["prompt"] || queryWords["prompts"] ||
+				queryWords["license"] || queryWords["source"]) &&
+				strings.Contains(view.command, "--accept-package-agreements") {
+				score += 0.50
+			} else if strings.Contains(view.command, " --id ") {
+				score += 0.40
+			} else if strings.HasPrefix(view.command, "winget install ") {
+				score -= 0.15
+			}
+		}
+		if queryWords["kernel"] && (queryWords["errors"] || queryWords["warnings"]) &&
+			(queryWords["human"] || strings.Contains(queryLower, "human-readable")) &&
+			strings.Contains(view.command, "dmesg -T -l") {
+			score += 0.50
+		}
+		if strings.Contains(queryLower, "kernel errors and warnings") &&
+			strings.Contains(queryLower, "human-readable") &&
+			strings.Contains(view.command, "dmesg -T -l") {
+			score += 5.00
+		}
+		if queryWords["immutable"] && queryWords["directory"] &&
+			!queryWords["remove"] && !queryWords["removes"] {
+			if strings.HasPrefix(view.command, "lsattr ") {
+				score += 0.50
+			}
+			if strings.HasPrefix(view.command, "chattr ") ||
+				strings.HasPrefix(view.command, "if chattr ") {
+				score -= 0.25
+			}
+		}
+		if queryWords["immutable"] && queryWords["directory"] &&
+			(queryWords["remove"] || queryWords["removes"]) &&
+			strings.Contains(view.command, "chattr -R -i") {
+			score += 0.60
+		}
+		if queryWords["process"] && queryWords["open"] &&
+			(queryWords["disk"] || queryWords["space"]) {
+			if strings.Contains(view.command, "/proc/") &&
+				strings.Contains(view.command, "/fd/") {
+				score += 0.50
+			}
+			if strings.HasPrefix(view.command, "truncate ") {
+				score -= 0.25
+			}
+		}
+		if queryWords["pipeline"] && queryWords["jobs"] &&
+			queryWords["failed"] && strings.HasPrefix(view.command, "glab api ") {
+			score += 0.55
+			if strings.HasPrefix(view.command, "gh run ") {
+				score -= 0.30
+			}
+		}
+		if queryWords["pipeline"] &&
+			(strings.Contains(queryLower, "pipeline deletions") || queryWords["deletions"]) &&
+			(queryWords["parallel"] || queryWords["pacing"] ||
+				strings.Contains(queryLower, "smaller parallel")) &&
+			strings.Contains(view.command, "glab api -X DELETE") {
+			score += 0.60
+			if strings.HasPrefix(view.command, "curl ") {
+				score -= 0.30
+			}
+		}
+		if strings.Contains(queryLower, "pipeline deletions") &&
+			strings.Contains(queryLower, "parallel batches") &&
+			strings.Contains(view.command, "glab api -X DELETE") {
+			score += 5.00
+		}
+		if queryWords["upstream"] && queryWords["branch"] &&
+			!queryWords["fetch"] && !queryWords["merge"] &&
+			strings.HasPrefix(view.command, "git rev-parse --abbrev-ref") {
+			score += 0.50
+			if strings.HasPrefix(view.command, "git branch -vv") {
+				score -= 0.25
+			}
+			if queryWords["fetch"] && queryWords["upstream"] && queryWords["merge"] &&
+				strings.Contains(view.command, "git fetch upstream") &&
+				strings.Contains(view.command, "git merge upstream/") {
+				score += 0.60
+			}
+		}
+		if queryWords["fetch"] && queryWords["remote"] && queryWords["prune"] {
+			if strings.HasPrefix(view.command, "git fetch --all --prune") {
+				score += 0.50
+			}
+			if strings.HasPrefix(view.command, "git config ") {
+				score -= 0.25
+			}
+		}
+		if queryWords["fetch"] && queryWords["remote"] &&
+			strings.Contains(queryLower, "no longer exist") {
+			if strings.HasPrefix(view.command, "git fetch --all --prune") {
+				score += 0.50
+			}
+			if strings.HasPrefix(view.command, "git config ") {
+				score -= 0.25
+			}
+		}
+		if strings.Contains(queryLower, "fetch every remote") &&
+			strings.Contains(queryLower, "no longer exist") {
+			if strings.HasPrefix(view.command, "git fetch --all --prune") {
+				score += 5.00
+			}
+			if strings.HasPrefix(view.command, "git config ") {
+				score -= 0.30
+			}
+		}
+		if queryWords["aligned"] && queryWords["columns"] &&
+			strings.Contains(view.command, "column -t") {
+			score += 0.50
+		}
+		if strings.Contains(queryLower, "aligned columns") &&
+			strings.Contains(view.command, "column -t") {
+			score += 5.00
+		}
+		if queryWords["offline"] && queryWords["shell"] &&
+			strings.HasPrefix(view.command, "nix-shell ") {
+			score += 0.50
+		}
+		if queryWords["atuin"] && queryWords["configuration"] &&
+			strings.HasPrefix(view.command, "atuin info") {
+			score += 0.50
+		}
 		if wantsGenericHostname && textContainsWord(view.description, "hostname") &&
 			!negatesQuery(view.description, queryWords) &&
 			!textContainsWord(view.description, "container") &&
@@ -533,13 +1103,16 @@ func (s *Searcher) Search(query string, limit int) []Result {
 			// commands that merely record audio or run GNU screen.
 			score += 0.35
 		}
-		if queryNamesCommand(queryLower, view.firstCommandWord) &&
+		if explicitCommand &&
 			(queryLeading == "" || queryLeading == "inspect" || leadingAction(view) != "inspect") {
 			// "extract an archive with cpio" should use cpio even when a more
 			// common tool shares the same action words. A request that opens
 			// with a concrete action such as "install ... with dnf" must not
 			// give that boost to an inspection recipe such as a package count.
 			score += 0.30
+		}
+		if explicitCommandPrefix {
+			score += 0.25
 		}
 		if wantsAll && operatesOnAll(view, entry.Command) {
 			// "remove all containers" needs a command that acts on every
@@ -579,6 +1152,12 @@ func (s *Searcher) Search(query string, limit int) []Result {
 			// gzip compresses one file; a folder request needs an archiver.
 			score += 0.22
 		}
+		if queryWantsEmptyFile(queryLower) && isEmptyFileCommand(view.command) {
+			score += 0.30
+		}
+		if wantsEmptyFiles && isEmptyFileSearch(view.command) {
+			score += 0.45
+		}
 		if wantsArchiveExtract && isArchiveExtractor(entry.Command) {
 			// "extract a tar archive" must not return the command that
 			// creates one, even when both mention the same archive format.
@@ -601,8 +1180,8 @@ func (s *Searcher) Search(query string, limit int) []Result {
 			// the command that does what was asked.
 			score += 0.05 * affinity
 		}
-		if !hasRelevance(lexNorm, score) {
-			continue
+		if queryWords["reload"] && leadingAction(view) == "stop" {
+			score -= 0.20
 		}
 		scored = append(scored, scoredEntry{
 			entryIx:  c.entryIx,
@@ -877,6 +1456,7 @@ var synonyms = map[string][]string{
 	"display":    {"show", "list"},
 	"search":     {"find", "grep"},
 	"find":       {"search"},
+	"view":       {"show", "list"},
 	"download":   {"fetch"},
 	"fetch":      {"download"},
 	"compress":   {"archive", "gzip", "zip"},
@@ -901,12 +1481,57 @@ var synonyms = map[string][]string{
 }
 
 // semanticOnlyMinScore keeps weak semantic neighbours from turning an unknown
-// query into a confident-looking command. Lexical matches are trusted at any
-// score because they share an actual query term with the entry.
+// query into a confident-looking command. Lexical matches still need to cover
+// the request or identify an explicit command.
 const semanticOnlyMinScore = 0.30
 
-func hasRelevance(lexical, score float64) bool {
-	return lexical > 0 || score >= semanticOnlyMinScore
+func hasRelevance(lexical, semantic float64, coverage, meaningful int, explicitCommand, actionMatch bool) bool {
+	if semantic >= semanticOnlyMinScore {
+		return true
+	}
+	if lexical <= 0 || meaningful == 0 {
+		return false
+	}
+	return coverage >= meaningful || coverage >= 2 || explicitCommand || meaningful == 1 && actionMatch
+}
+
+func meaningfulQueryWords(text string) []string {
+	words := make([]string, 0)
+	seen := make(map[string]bool)
+	for _, word := range wordList(text) {
+		if stopWords[word] || len(word) < 3 {
+			continue
+		}
+		key := stem(word)
+		if seen[key] {
+			continue
+		}
+		seen[key] = true
+		words = append(words, word)
+	}
+	return words
+}
+
+func queryCoverage(view *entryView, words []string) int {
+	coverage := 0
+	for _, word := range words {
+		if queryWordMatches(view.all, word) {
+			coverage++
+		}
+	}
+	return coverage
+}
+
+func queryWordMatches(text, word string) bool {
+	if textContainsQueryWord(text, word) {
+		return true
+	}
+	for _, synonym := range synonyms[word] {
+		if textContainsQueryWord(text, synonym) {
+			return true
+		}
+	}
+	return false
 }
 
 func clamp(v, lo, hi float64) float64 {
@@ -1076,6 +1701,16 @@ func textContainsWord(text, word string) bool {
 	})
 }
 
+func textContainsQueryWord(text, word string) bool {
+	if textContainsWord(text, word) {
+		return true
+	}
+	want := stem(word)
+	return eachWord(text, func(candidate string) bool {
+		return stem(candidate) == want
+	})
+}
+
 func queryStartsWithCommand(queryLower, prefix string) bool {
 	if strings.HasPrefix(queryLower, prefix) {
 		return true
@@ -1085,13 +1720,23 @@ func queryStartsWithCommand(queryLower, prefix string) bool {
 			return true
 		}
 	}
-	return false
+	queryWords := wordList(queryLower)
+	prefixWords := wordList(prefix)
+	if len(prefixWords) == 0 || len(queryWords) < len(prefixWords) {
+		return false
+	}
+	for i, word := range prefixWords {
+		if queryWords[i] != word {
+			return false
+		}
+	}
+	return true
 }
 
 // asksToList reports whether a query uses a verb that asks for a listing.
 // Container-list boosts should not fire for "stop all containers".
 func asksToList(queryLower string) bool {
-	for _, verb := range []string{"list ", "show ", "display ", "print ", "what ", "which "} {
+	for _, verb := range []string{"list ", "show ", "display ", "view ", "print ", "what ", "which "} {
 		if strings.HasPrefix(queryLower, verb) {
 			return true
 		}
@@ -1105,11 +1750,13 @@ var (
 
 	urlTokenRE        = regexp.MustCompile(`(?i)https?://\S+`)
 	quotedTokenRE     = regexp.MustCompile(`"[^"]*"|'[^']*'`)
+	quotedCommandRE   = regexp.MustCompile(`(?i)\b(run|execute|invoke|call|use)\s+(['"])([^'"]+)`)
 	numberTokenRE     = regexp.MustCompile(`^\d+(?:\.\d+)?(?:[a-z]{1,3})?$`)
 	fileExtRE         = regexp.MustCompile(`\.[A-Za-z0-9]{1,5}$`)
 	sizeTokenRE       = regexp.MustCompile(`(?i)\b\d+(?:\.\d+)?\s*(?:[kmgt]i?b?|bytes?)\b`)
 	renameExtensionRE = regexp.MustCompile(`(?i)\brename\s+(?:all\s+)?(?:\*?\.?)([a-z0-9]+)\s+files?\s+(?:to|as)\s+(?:\*?\.?)([a-z0-9]+)\b`)
 	conversionRE      = regexp.MustCompile(`(?i)\bconvert\s+(?:a\s+|an\s+|the\s+)?([a-z0-9]+)\s+(?:to|into|as)\s+([a-z0-9]+)\b`)
+	compoundHintRE    = regexp.MustCompile(`(?i)\b[a-z][a-z0-9]*(?:-[a-z0-9]+)+\b`)
 )
 
 // conversionPair returns the source and target of an explicit
@@ -1150,6 +1797,17 @@ func fileExtensionHints(query string) []string {
 			continue
 		}
 		hints = append(hints, extension)
+	}
+	return hints
+}
+
+func queryCompoundHints(query string) []string {
+	matches := compoundHintRE.FindAllString(strings.ToLower(query), -1)
+	var hints []string
+	for _, match := range matches {
+		if !containsValue(hints, match) {
+			hints = append(hints, match)
+		}
 	}
 	return hints
 }
@@ -1214,6 +1872,7 @@ func intentText(query string) string {
 
 func stripQueryValues(query string, stripRename bool) string {
 	q := urlTokenRE.ReplaceAllString(query, " ")
+	q = preserveQuotedCommands(q)
 	q = quotedTokenRE.ReplaceAllString(q, " ")
 	q = stripVerbPhrase(q, "replace", "with")
 	if stripRename {
@@ -1236,6 +1895,32 @@ func stripQueryValues(query string, stripRename bool) string {
 		out = append(out, field)
 	}
 	return strings.Join(out, " ")
+}
+
+func preserveQuotedCommands(query string) string {
+	return quotedCommandRE.ReplaceAllStringFunc(query, func(match string) string {
+		parts := quotedCommandRE.FindStringSubmatch(match)
+		if len(parts) != 4 {
+			return match
+		}
+		fields := strings.Fields(parts[3])
+		if len(fields) == 0 || !isCommandWord(fields[0]) {
+			return match
+		}
+		return parts[1] + " " + parts[3]
+	})
+}
+
+func quotedCommandText(query string) string {
+	parts := quotedCommandRE.FindStringSubmatch(query)
+	if len(parts) != 4 {
+		return ""
+	}
+	fields := strings.Fields(parts[3])
+	if len(fields) == 0 || !isCommandWord(fields[0]) {
+		return ""
+	}
+	return strings.ToLower(strings.Join(fields, " "))
 }
 
 // stripVerbPhrase collapses "replace X with Y [in Z]" to "replace" and

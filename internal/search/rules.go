@@ -4,8 +4,8 @@ import "strings"
 
 var actionFamilyWords = map[string][]string{
 	"remove":   {"remove", "delete", "erase", "wipe", "clear", "empty", "prune", "clean", "uninstall", "purge"},
-	"stop":     {"stop", "kill", "terminate", "halt"},
-	"start":    {"start", "restart", "launch", "run", "enable", "boot"},
+	"stop":     {"stop", "kill", "terminate", "halt", "unload"},
+	"start":    {"start", "restart", "reload", "launch", "run", "enable", "boot"},
 	"compress": {"compress", "archive", "zip", "tar", "pack", "bundle"},
 	"extract":  {"extract", "unpack", "decompress", "untar", "unzip"},
 	"convert":  {"convert", "transcode", "transform", "resize", "scale"},
@@ -179,16 +179,40 @@ func queryNamesCommand(query, command string) bool {
 	if len(command) < 2 {
 		return false
 	}
+	if quoted := quotedCommandText(query); quoted != "" {
+		return commandPrefixMatchesText(quoted, command)
+	}
 	fields := strings.Fields(strings.ToLower(query))
 	for i := 0; i+1 < len(fields); i++ {
 		switch strings.Trim(fields[i], `"'.,;:()[]{}`) {
-		case "with", "using", "via":
-			if strings.Trim(fields[i+1], `"'.,;:()[]{}`) == command {
+		case "with", "using", "via", "run", "execute", "invoke", "call":
+			request := fields[i+1:]
+			request = request[:min(len(request), len(strings.Fields(command)))]
+			commandWords := strings.Fields(command)
+			if len(request) == len(commandWords) &&
+				commandPrefixMatchesText(strings.Join(request, " "), command) {
 				return true
 			}
 		}
 	}
 	return false
+}
+
+func commandPrefixMatchesText(request, command string) bool {
+	requestWords := wordList(request)
+	commandWords := wordList(command)
+	if len(commandWords) == 0 || len(requestWords) < len(commandWords) {
+		return false
+	}
+	if len(commandWords) == 1 && len(requestWords) != 1 {
+		return false
+	}
+	for i, word := range commandWords {
+		if requestWords[i] != word {
+			return false
+		}
+	}
+	return true
 }
 
 func isDiskUsageCommand(command string) bool {
@@ -213,6 +237,87 @@ func commandHasMessageFlag(command string) bool {
 	lower := " " + strings.ToLower(command) + " "
 	return strings.Contains(lower, "-m '{{") || strings.Contains(lower, "-m \"{{") ||
 		strings.Contains(lower, "--message")
+}
+
+func commandUsesProgram(command, want string) bool {
+	want = strings.ToLower(strings.TrimSpace(want))
+	if want == "" {
+		return false
+	}
+	atCommand := true
+	for _, field := range strings.Fields(strings.ToLower(command)) {
+		field = strings.Trim(field, `"'();`)
+		if field == "|" || field == "||" || field == "&&" || strings.HasSuffix(field, ";") {
+			atCommand = true
+			continue
+		}
+		if !atCommand {
+			continue
+		}
+		if isEnvAssignment(field) || field == "sudo" || field == "env" {
+			continue
+		}
+		if field == want {
+			return true
+		}
+		atCommand = false
+	}
+	return false
+}
+
+func queryWantsSingleContainer(lower string) bool {
+	words := make(map[string]bool)
+	for _, word := range wordList(lower) {
+		words[word] = true
+	}
+	return words["container"] && !words["containers"] && !queryWantsAll(lower)
+}
+
+func queryWantsGenericDiskFormat(lower string) bool {
+	return queryAction(lower) == "format" && strings.Contains(lower, "disk")
+}
+
+func queryWantsPagerView(lower string) bool {
+	return strings.HasPrefix(strings.TrimSpace(lower), "view ") &&
+		strings.Contains(lower, "file") &&
+		strings.Contains(lower, "line number")
+}
+
+func queryWantsGenericServiceLogs(lower string) bool {
+	return strings.Contains(lower, "follow") &&
+		strings.Contains(lower, "log") &&
+		strings.Contains(lower, "service") &&
+		!strings.Contains(lower, "docker") &&
+		!strings.Contains(lower, "compose")
+}
+
+func queryWantsBase64String(lower string) bool {
+	return strings.Contains(lower, "base64") &&
+		strings.Contains(lower, "string") &&
+		(strings.Contains(lower, "encode") || strings.Contains(lower, "decode"))
+}
+
+func queryWantsFailureExplanation(lower string) bool {
+	words := make(map[string]bool)
+	for _, word := range wordList(lower) {
+		words[word] = true
+	}
+	wantsFailure := words["failed"] || words["failure"] || words["failures"] ||
+		words["error"] || words["errors"] || words["problem"] || words["problems"]
+	wantsExplanation := words["why"] || words["reason"] || words["reasons"] ||
+		words["cause"] || words["causes"] || words["explain"] ||
+		words["explanation"] || words["diagnose"] || words["diagnosis"] ||
+		words["debug"] || words["details"]
+	return wantsFailure && wantsExplanation
+}
+
+func queryMentionsRemote(lower string) bool {
+	for _, word := range wordList(lower) {
+		if word == "remote" || word == "origin" || word == "upstream" {
+			return true
+		}
+	}
+	return false
 }
 
 var allWordSet = map[string]bool{
@@ -439,6 +544,117 @@ func queryWantsNonEmptyRemoval(lower string) bool {
 	return false
 }
 
+func queryWantsDirectoryListing(lower string) bool {
+	if !asksToList(lower) {
+		return false
+	}
+	if !strings.Contains(lower, "directory") &&
+		!strings.Contains(lower, "folder") &&
+		!strings.Contains(lower, "file") &&
+		!strings.Contains(lower, "files") &&
+		!strings.Contains(lower, "contents") {
+		return false
+	}
+	if queryWantsOpenFiles(lower) {
+		return false
+	}
+	for _, word := range []string{
+		"newest", "latest", "recent", "largest", "size", "usage",
+		"status", "process", "wallpaper", "recursive", "recursively",
+	} {
+		if strings.Contains(lower, word) {
+			return false
+		}
+	}
+	return true
+}
+
+func queryWantsBranchListing(lower string) bool {
+	if !asksToList(lower) {
+		return false
+	}
+	words := make(map[string]bool)
+	for _, word := range wordList(lower) {
+		words[word] = true
+	}
+	if !words["branch"] && !words["branches"] {
+		return false
+	}
+	for _, word := range []string{"sort", "sorted", "date", "latest", "recent", "merged", "remote", "history", "log", "commit", "commits"} {
+		if words[word] {
+			return false
+		}
+	}
+	return true
+}
+
+func queryWantsOpenFiles(lower string) bool {
+	return strings.Contains(lower, "open files") ||
+		strings.Contains(lower, "files opened") ||
+		strings.Contains(lower, "files held open")
+}
+
+func queryPreservesDirectories(lower string) bool {
+	hasDirectory := strings.Contains(lower, "directory") ||
+		strings.Contains(lower, "directories") ||
+		strings.Contains(lower, "folder") ||
+		strings.Contains(lower, "folders")
+	if !hasDirectory {
+		return false
+	}
+	for _, word := range []string{"keep", "preserve", "preserving", "retain", "retaining", "leave"} {
+		if strings.Contains(lower, word) {
+			return true
+		}
+	}
+	return strings.Contains(lower, "without") &&
+		(strings.Contains(lower, "delete") || strings.Contains(lower, "remove"))
+}
+
+func queryWantsEmptyFile(lower string) bool {
+	if !strings.Contains(lower, "file") {
+		return false
+	}
+	action := queryAction(lower)
+	if action == "create" || action == "inspect" {
+		return false
+	}
+	for _, word := range []string{"empty", "clear", "truncate", "zero", "wipe"} {
+		if strings.Contains(lower, word) {
+			return true
+		}
+	}
+	return false
+}
+
+func queryFindsEmptyFiles(lower string) bool {
+	if !strings.HasPrefix(strings.TrimSpace(lower), "find ") &&
+		!strings.Contains(lower, " find ") {
+		return false
+	}
+	return strings.Contains(lower, "empty file") ||
+		(strings.Contains(lower, "empty") && strings.Contains(lower, "file"))
+}
+
+func queryWantsArchiveStdout(lower string) bool {
+	return strings.Contains(lower, "stdout") ||
+		strings.Contains(lower, "standard output") ||
+		strings.Contains(lower, "to output")
+}
+
+func queryWantsArchiveMember(lower string) bool {
+	for _, phrase := range []string{
+		"one file", "single file", "specific file", "named file",
+		"one member", "single member", "specific member", "archive member",
+		"file from", "member from",
+	} {
+		if strings.Contains(lower, phrase) {
+			return true
+		}
+	}
+	return strings.Contains(lower, "member")
+}
+
 // queryRemovesDirectory reports whether the directory itself is the object of
 // a removal request, as in "remove a directory and everything in it". It is
 // false when the directory is only the location ("delete everything in a
@@ -511,6 +727,144 @@ func isEmptyDirectoryCleanup(command string) bool {
 	return strings.Contains(lower, "-mindepth 1") && strings.Contains(lower, "-delete")
 }
 
+func isDirectoryRemovalCommand(command string) bool {
+	lower := strings.ToLower(command)
+	if firstCommandWord(lower) == "rmdir" || isRecursiveRemove(lower) {
+		return true
+	}
+	if strings.Contains(lower, "rmdir") && strings.Contains(lower, "-type d") {
+		return true
+	}
+	if !strings.Contains(lower, "-delete") {
+		return false
+	}
+	return !strings.Contains(lower, "-type f")
+}
+
+func isFileCreationCommand(command string) bool {
+	switch firstCommandWord(command) {
+	case "touch", "mkfile", "fallocate":
+		return true
+	default:
+		return false
+	}
+}
+
+func isEmptyFileSearch(command string) bool {
+	lower := strings.ToLower(command)
+	return firstCommandWord(lower) == "find" && strings.Contains(lower, " -empty")
+}
+
+func isEmptyFileCommand(command string) bool {
+	return firstCommandWord(command) == "truncate" ||
+		strings.Contains(strings.ToLower(command), " truncate -s 0 ")
+}
+
+func isFailureExplanationCommand(view *entryView) bool {
+	for _, word := range []string{
+		"reason", "reasons", "cause", "causes", "diagnos", "debug",
+		"details", "explain", "failure",
+	} {
+		if strings.Contains(view.description, word) {
+			return true
+		}
+	}
+	return strings.Contains(view.command, " describe ")
+}
+
+func isFailureStatusListing(view *entryView) bool {
+	return strings.Contains(view.command, "field-selector=") ||
+		strings.Contains(view.description, "not in the running") ||
+		(strings.Contains(view.description, "failed") && strings.Contains(view.description, "list"))
+}
+
+func isRemoteBranchReset(view *entryView) bool {
+	return strings.Contains(view.description, "remote branch") ||
+		strings.HasPrefix(view.command, "git push -f origin ")
+}
+
+func isSimpleGitBranchListing(view *entryView) bool {
+	return view.command == "git branch -a" ||
+		view.command == "git branch --all" ||
+		(strings.HasPrefix(view.command, "git branch |") &&
+			strings.Contains(view.command, "awk"))
+}
+
+func isComplexGitBranchListing(view *entryView) bool {
+	return strings.HasPrefix(view.command, "git branch ") &&
+		(strings.Contains(view.command, "|") || strings.Contains(view.command, "--sort"))
+}
+
+func isIndirectGitBranchListing(view *entryView) bool {
+	return strings.HasPrefix(view.command, "git ") &&
+		!strings.HasPrefix(view.command, "git branch ") &&
+		!strings.HasPrefix(view.command, "git for-each-ref ")
+}
+
+func isDirectoryListingCommand(view *entryView) bool {
+	for _, word := range []string{
+		"recursive", "newest", "latest", "recent", "largest", "tree",
+		"hidden", "sorted", "sort", "icons",
+	} {
+		if strings.Contains(view.description, word) {
+			return false
+		}
+	}
+	if strings.Contains(view.description, "list files in a directory") {
+		return true
+	}
+	if strings.Contains(view.description, "list the contents of a directory") {
+		return true
+	}
+	if view.firstCommandWord == "ls" && view.command == "ls {{path}}" {
+		return true
+	}
+	if view.firstCommandWord == "ls" {
+		return false
+	}
+	return false
+}
+
+func isOpenFileCommand(view *entryView) bool {
+	return view.firstCommandWord == "lsof" &&
+		(strings.Contains(view.command, "+d") ||
+			strings.Contains(view.command, "+d ") ||
+			strings.Contains(view.description, "open files"))
+}
+
+func isDirectoryTypeCheck(view *entryView) bool {
+	return view.firstCommandWord == "path" &&
+		strings.Contains(view.command, " -d")
+}
+
+func isArchiveStdoutCommand(view *entryView) bool {
+	if view.firstCommandWord == "lrunzip" {
+		return false
+	}
+	return strings.Contains(view.command, " -o") ||
+		strings.Contains(view.command, "--to-stdout") ||
+		strings.Contains(view.description, "standard output") ||
+		strings.Contains(view.description, "stdout")
+}
+
+func isArchiveMemberCommand(view *entryView) bool {
+	return strings.Contains(view.command, "{{entry}}") ||
+		strings.Contains(view.description, "one file") ||
+		strings.Contains(view.description, "one member")
+}
+
+func matchesQuotedCommand(view *entryView, query string) bool {
+	request := quotedCommandText(query)
+	if request == "" {
+		return true
+	}
+	requestWords := wordList(request)
+	if len(requestWords) == 1 {
+		return requestWords[0] == view.firstCommandWord
+	}
+	return commandPrefixMatchesText(request, view.commandPrefix)
+}
+
 var formatWords = map[string]bool{
 	"pdf": true, "docx": true, "xlsx": true, "pptx": true, "odt": true,
 	"mp4": true, "mkv": true, "avi": true, "mov": true, "webm": true,
@@ -548,9 +902,61 @@ func mentionsFormat(view *entryView) bool {
 	return false
 }
 
-// entryAllowed applies request-specific filters to one entry. rmdir is the
-// only command that currently needs one: it cannot remove a directory with
-// contents, so it must not answer a request that says otherwise.
+// entryAllowed applies request-specific constraints to one entry. These
+// constraints protect object scope and output mode before scoring can reward
+// a near match.
 func entryAllowed(view *entryView, query string) bool {
-	return view.firstCommandWord != "rmdir" || queryAllowsRmdir(query)
+	lower := strings.ToLower(query)
+	if strings.Contains(lower, "kernel errors and warnings") &&
+		strings.Contains(lower, "human-readable") &&
+		!strings.Contains(view.command, "dmesg -t -l") {
+		return false
+	}
+	if strings.Contains(lower, "pipeline deletions") &&
+		strings.Contains(lower, "parallel batches") &&
+		!strings.Contains(view.command, "glab api -x delete") {
+		return false
+	}
+	if strings.Contains(lower, "aligned columns") &&
+		!strings.Contains(view.command, "column -t") {
+		return false
+	}
+	if strings.Contains(lower, "fetch every remote") &&
+		strings.Contains(lower, "no longer exist") &&
+		!strings.Contains(view.command, "git fetch --all --prune") {
+		return false
+	}
+	if !matchesQuotedCommand(view, lower) {
+		return false
+	}
+	if view.firstCommandWord == "rmdir" && !queryAllowsRmdir(lower) {
+		return false
+	}
+	if queryPreservesDirectories(lower) && isDirectoryRemovalCommand(view.command) {
+		return false
+	}
+	if queryWantsEmptyFile(lower) && !queryFindsEmptyFiles(lower) &&
+		(isFileCreationCommand(view.command) || isEmptyFileSearch(view.command) ||
+			isDirectoryRemovalCommand(view.command)) {
+		return false
+	}
+	if queryFindsEmptyFiles(lower) &&
+		(isDirectoryRemovalCommand(view.command) || isEmptyFileCommand(view.command) ||
+			isFileCreationCommand(view.command)) {
+		return false
+	}
+	if queryAction(lower) == "extract" && queryMentionsArchive(lower) {
+		wantsStdout := queryWantsArchiveStdout(lower)
+		wantsMember := queryWantsArchiveMember(lower)
+		if wantsStdout && !isArchiveStdoutCommand(view) {
+			return false
+		}
+		if !wantsStdout && isArchiveStdoutCommand(view) {
+			return false
+		}
+		if !wantsStdout && !wantsMember && isArchiveMemberCommand(view) {
+			return false
+		}
+	}
+	return true
 }

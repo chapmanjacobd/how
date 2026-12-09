@@ -213,6 +213,19 @@
     ]
   },
   {
+    "title": "find",
+    "description": "Delete files while keeping directories",
+    "command": "find {{path}} -type f -delete",
+    "keywords": [
+      "delete",
+      "remove",
+      "files",
+      "keep",
+      "directories",
+      "folders"
+    ]
+  },
+  {
     "title": "cp",
     "description": "Copy a file or directory recursively",
     "command": "cp -a {{path}} {{destination}}",

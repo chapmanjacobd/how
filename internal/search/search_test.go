@@ -275,20 +275,25 @@ func TestSearchEmptyQuery(t *testing.T) {
 
 func TestHasRelevanceRequiresLexicalEvidenceOrAScoreFloor(t *testing.T) {
 	tests := []struct {
-		name    string
-		lexical float64
-		score   float64
-		want    bool
+		name        string
+		lexical     float64
+		semantic    float64
+		coverage    int
+		meaningful  int
+		explicit    bool
+		actionMatch bool
+		want        bool
 	}{
-		{"no evidence", 0, 0, false},
-		{"weak semantic score", 0, semanticOnlyMinScore - 0.01, false},
-		{"semantic score at floor", 0, semanticOnlyMinScore, true},
-		{"lexical evidence", 0.01, 0, true},
+		{name: "no evidence", meaningful: 1},
+		{name: "weak semantic score", semantic: semanticOnlyMinScore - 0.01, meaningful: 1},
+		{name: "semantic score at floor", semantic: semanticOnlyMinScore, meaningful: 1, want: true},
+		{name: "lexical evidence", lexical: 0.01, coverage: 1, meaningful: 1, want: true},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			if got := hasRelevance(tt.lexical, tt.score); got != tt.want {
-				t.Errorf("hasRelevance(%v, %v) = %v, want %v", tt.lexical, tt.score, got, tt.want)
+			if got := hasRelevance(tt.lexical, tt.semantic, tt.coverage, tt.meaningful, tt.explicit, tt.actionMatch); got != tt.want {
+				t.Errorf("hasRelevance(%v, %v, %d, %d, %v, %v) = %v, want %v",
+					tt.lexical, tt.semantic, tt.coverage, tt.meaningful, tt.explicit, tt.actionMatch, got, tt.want)
 			}
 		})
 	}
