@@ -13,6 +13,7 @@ import (
 	"github.com/chapmanjacobd/how/internal/index"
 	"github.com/chapmanjacobd/how/internal/manifest"
 	"github.com/chapmanjacobd/how/internal/recipes"
+	"github.com/chapmanjacobd/how/internal/search"
 	"github.com/chapmanjacobd/how/internal/xdg"
 )
 
@@ -123,6 +124,128 @@ func TestQueryTable(t *testing.T) {
 	}
 	if got := stderr.String(); got != "" {
 		t.Errorf("stderr = %q, want no descriptions in table mode", got)
+	}
+}
+
+func TestQueryTableUsesComposedCommand(t *testing.T) {
+	c, stdout, stderr := testCLI(t)
+	code := c.Run(context.Background(), []string{
+		"--lexical", "--table", "list", "containers", "with", "labels",
+	})
+	if code != 0 {
+		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
+	}
+	out := stdout.String()
+	if !strings.Contains(out, `docker ps --format '{{.Names}}\t{{.Labels}}'`) {
+		t.Errorf("table output = %q, want the composed command", out)
+	}
+	if strings.Contains(out, "docker ps --format '{{.Names}}'") {
+		t.Errorf("table output = %q, want no uncomposed template", out)
+	}
+}
+
+func TestResultsExposeRenderedCommandAndLowConfidence(t *testing.T) {
+	var stdout, stderr bytes.Buffer
+	c := &CLI{Stdout: &stdout, Stderr: &stderr}
+	result := search.Result{
+		Entry:      index.Entry{Description: "description", Command: "tool {{path}}"},
+		Command:    "tool actual.txt",
+		Confidence: search.ConfidenceLow,
+	}
+	if code := c.printResults([]search.Result{result}, resultOutput{asTable: true}); code != 0 {
+		t.Fatalf("printResults(table) code = %d", code)
+	}
+	if !strings.Contains(stdout.String(), "tool actual.txt") ||
+		strings.Contains(stdout.String(), "{{path}}") {
+		t.Errorf("table output = %q, want rendered command", stdout.String())
+	}
+	if strings.Contains(stderr.String(), "low-confidence match") {
+		t.Errorf("table stderr = %q, want no low-confidence warning without verbose", stderr.String())
+	}
+
+	stdout.Reset()
+	stderr.Reset()
+	if code := c.printResults([]search.Result{result}, resultOutput{}); code != 0 {
+		t.Fatalf("printResults(human) code = %d", code)
+	}
+	if strings.Contains(stderr.String(), "low-confidence match") {
+		t.Errorf("human stderr = %q, want no low-confidence warning without verbose", stderr.String())
+	}
+	if got := strings.TrimSpace(stdout.String()); got != "tool actual.txt" {
+		t.Errorf("human command = %q, want rendered command", got)
+	}
+
+	stdout.Reset()
+	stderr.Reset()
+	if code := c.printResults([]search.Result{result}, resultOutput{verbose: true}); code != 0 {
+		t.Fatalf("printResults(verbose) code = %d", code)
+	}
+	if !strings.Contains(stderr.String(), "low-confidence match") {
+		t.Errorf("verbose stderr = %q, want low-confidence warning", stderr.String())
+	}
+
+	stdout.Reset()
+	stderr.Reset()
+	if code := c.printResults([]search.Result{result}, resultOutput{asJSON: true}); code != 0 {
+		t.Fatalf("printResults(json) code = %d", code)
+	}
+	var got []jsonResult
+	if err := json.Unmarshal(stdout.Bytes(), &got); err != nil {
+		t.Fatalf("invalid JSON: %v", err)
+	}
+	if len(got) != 1 || got[0].Command != "tool actual.txt" ||
+		got[0].Confidence != search.ConfidenceLow {
+		t.Errorf("JSON result = %+v, want rendered command and low confidence", got)
+	}
+	if stderr.Len() != 0 {
+		t.Errorf("JSON stderr = %q, want machine-readable output only", stderr.String())
+	}
+}
+
+func TestQueryReportsNoMatchRecovery(t *testing.T) {
+	c, _, stderr := testCLI(t)
+	code := c.Run(context.Background(), []string{"--lexical", "tell", "me", "a", "joke"})
+	if code != 1 {
+		t.Fatalf("Run() code = %d, want 1", code)
+	}
+	if !strings.Contains(stderr.String(), "no relevant command found") ||
+		!strings.Contains(stderr.String(), "shorter description") {
+		t.Errorf("stderr = %q, want actionable no-match guidance", stderr)
+	}
+}
+
+func TestQuerySupportsDoubleDashForLeadingHyphen(t *testing.T) {
+	c, stdout, stderr := testCLI(t)
+	code := c.Run(context.Background(), []string{
+		"--lexical", "--", "--follow", "a", "log", "file",
+	})
+	if code != 0 {
+		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
+	}
+	if got := strings.TrimSpace(stdout.String()); got != "tail -f {{path}}" {
+		t.Errorf("stdout = %q, want the query after -- to be searched", got)
+	}
+}
+
+func TestExplainNamesEvidenceAndActiveFilters(t *testing.T) {
+	c, _, stderr := testCLI(t)
+	code := c.Run(context.Background(), []string{
+		"--lexical", "--explain", "--platform", "linux", "--shell", "bash",
+		"--display-server", "x11", "follow", "a", "log", "file",
+	})
+	if code != 0 {
+		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
+	}
+	out := stderr.String()
+	for _, want := range []string{
+		"active filters: platform=linux, shell=bash, display-server=x11",
+		"rank score",
+		"semantic evidence",
+		"lexical evidence",
+	} {
+		if !strings.Contains(out, want) {
+			t.Errorf("stderr = %q, want %q", out, want)
+		}
 	}
 }
 

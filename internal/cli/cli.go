@@ -4,6 +4,7 @@ package cli
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"flag"
 	"fmt"
 	"io"
@@ -338,13 +339,15 @@ func (c *CLI) runRandom(ctx context.Context, args []string) int {
 	fs.Usage = func() { c.usage(c.Stderr) }
 
 	var results int
-	var asJSON, asTable, noDescription bool
+	var asJSON, asTable, noDescription, verbose bool
 	var platform, shellName, displayServer string
 	fs.IntVar(&results, "n", 0, "number of commands to print")
 	fs.IntVar(&results, "results", 0, "number of commands to print")
 	fs.BoolVar(&asJSON, "json", false, "print JSON")
 	fs.BoolVar(&asTable, "table", false, "print a table with description and command")
 	fs.BoolVar(&noDescription, "no-description", false, "do not print descriptions to stderr")
+	fs.BoolVar(&verbose, "v", false, "show detailed match diagnostics")
+	fs.BoolVar(&verbose, "verbose", false, "show detailed match diagnostics")
 	fs.StringVar(&platform, "platform", "", "tldr platform: auto, common, linux, osx, windows, android, freebsd, netbsd, openbsd, sunos")
 	fs.StringVar(&shellName, "shell", "", "shell family: auto, common, posix, bash, zsh, fish, nushell, elvish, xonsh, murex, powershell, cmd")
 	fs.StringVar(&displayServer, "display-server", "", "display environment: auto, common, x11, wayland, windows, macos")
@@ -386,6 +389,7 @@ func (c *CLI) runRandom(ctx context.Context, args []string) int {
 	return c.printResults(res, resultOutput{
 		asJSON:   asJSON,
 		asTable:  asTable,
+		verbose:  verbose,
 		describe: !noDescription,
 	})
 }
@@ -396,7 +400,7 @@ func (c *CLI) runQuery(ctx context.Context, args []string) int {
 	fs.Usage = func() { c.usage(c.Stderr) }
 
 	var results int
-	var asJSON, asTable, explain, lexical, noDescription bool
+	var asJSON, asTable, explain, lexical, noDescription, verbose bool
 	var platform, shellName, displayServer string
 	fs.IntVar(&results, "n", 0, "number of commands to print")
 	fs.IntVar(&results, "results", 0, "number of commands to print")
@@ -405,6 +409,8 @@ func (c *CLI) runQuery(ctx context.Context, args []string) int {
 	fs.BoolVar(&explain, "explain", false, "show the matched entry and score")
 	fs.BoolVar(&lexical, "lexical", false, "rank with BM25 only")
 	fs.BoolVar(&noDescription, "no-description", false, "do not print descriptions to stderr")
+	fs.BoolVar(&verbose, "v", false, "show detailed match diagnostics")
+	fs.BoolVar(&verbose, "verbose", false, "show detailed match diagnostics")
 	fs.StringVar(&platform, "platform", "", "tldr platform: auto, common, linux, osx, windows, android, freebsd, netbsd, openbsd, sunos")
 	fs.StringVar(&shellName, "shell", "", "shell family: auto, common, posix, bash, zsh, fish, nushell, elvish, xonsh, murex, powershell, cmd")
 	fs.StringVar(&displayServer, "display-server", "", "display environment: auto, common, x11, wayland, windows, macos")
@@ -457,6 +463,12 @@ func (c *CLI) runQuery(ctx context.Context, args []string) int {
 		DisplayServer: displayServer,
 	})
 	if err != nil {
+		var noMatch *app.NoMatchError
+		if errors.As(err, &noMatch) {
+			c.println(c.Stderr, "how:", err)
+			c.println(c.Stderr, "how:", noMatch.Guidance())
+			return 1
+		}
 		c.println(c.Stderr, "how:", err)
 		return 1
 	}
@@ -465,6 +477,7 @@ func (c *CLI) runQuery(ctx context.Context, args []string) int {
 		asJSON:   asJSON,
 		asTable:  asTable,
 		explain:  explain,
+		verbose:  verbose,
 		describe: !noDescription,
 	})
 }
@@ -474,6 +487,7 @@ type resultOutput struct {
 	asJSON   bool
 	asTable  bool
 	explain  bool
+	verbose  bool
 	describe bool
 }
 
@@ -481,15 +495,26 @@ func (c *CLI) printResults(results []search.Result, opts resultOutput) int {
 	if opts.asJSON {
 		return c.printJSON(results)
 	}
+	if opts.verbose && hasLowConfidence(results) {
+		c.println(c.Stderr, "# low-confidence match — verify the command or refine the query")
+	}
 	if opts.asTable {
 		c.printTable(results)
 		return 0
+	}
+	if opts.explain && len(results) > 0 {
+		result := results[0]
+		c.print(c.Stderr, "# active filters: platform=%s, shell=%s, display-server=%s\n",
+			filterValue(result.FilterPlatform),
+			filterValue(result.FilterShell),
+			filterValue(result.FilterDisplayServer),
+		)
 	}
 	for _, result := range results {
 		if opts.describe || opts.explain {
 			c.print(c.Stderr, "# %s — %s\n", result.Entry.Title, result.Entry.Description)
 		}
-		c.println(c.Stdout, result.Entry.Command)
+		c.println(c.Stdout, renderedCommand(result))
 		if opts.explain {
 			if result.Entry.Source != "" {
 				c.print(c.Stderr, "# %s\n", result.Entry.Source)
@@ -497,11 +522,21 @@ func (c *CLI) printResults(results []search.Result, opts resultOutput) int {
 			if result.Generated {
 				c.println(c.Stderr, "# composed from the matched table entry")
 			}
-			c.print(c.Stderr, "# score %.2f (semantic %.2f, lexical %.2f)\n",
+			c.print(c.Stderr, "# confidence %s\n", filterValue(result.Confidence))
+			c.print(c.Stderr, "# rank score %.2f (semantic evidence %.2f, lexical evidence %.2f; rank includes boosts)\n",
 				result.Score, result.Semantic, result.Lexical)
 		}
 	}
 	return 0
+}
+
+func hasLowConfidence(results []search.Result) bool {
+	for _, result := range results {
+		if result.Confidence == search.ConfidenceLow {
+			return true
+		}
+	}
+	return false
 }
 
 func (c *CLI) printTable(results []search.Result) {
@@ -512,7 +547,7 @@ func (c *CLI) printTable(results []search.Result) {
 		return
 	}
 	for _, result := range results {
-		if _, err := fmt.Fprintf(w, "%s\t%s\n", tableCell(result.Entry.Description), tableCell(result.Entry.Command)); err != nil {
+		if _, err := fmt.Fprintf(w, "%s\t%s\n", tableCell(result.Entry.Description), tableCell(renderedCommand(result))); err != nil {
 			c.writeErr = err
 			return
 		}
@@ -522,6 +557,20 @@ func (c *CLI) printTable(results []search.Result) {
 		return
 	}
 	c.print(c.Stdout, "%s", out.String())
+}
+
+func renderedCommand(result search.Result) string {
+	if result.Command != "" {
+		return result.Command
+	}
+	return result.Entry.Command
+}
+
+func filterValue(value string) string {
+	if value == "" {
+		return "unspecified"
+	}
+	return value
 }
 
 var tableCellReplacer = strings.NewReplacer("\t", " ", "\r", " ", "\n", " ")
@@ -541,6 +590,7 @@ type jsonResult struct {
 	Recipe      bool    `json:"recipe"`
 	Project     bool    `json:"project"`
 	Generated   bool    `json:"generated"`
+	Confidence  string  `json:"confidence,omitempty"`
 	Score       float64 `json:"score"`
 	Semantic    float64 `json:"semantic"`
 	Lexical     float64 `json:"lexical"`
@@ -550,7 +600,7 @@ func (c *CLI) printJSON(results []search.Result) int {
 	out := make([]jsonResult, len(results))
 	for i, result := range results {
 		out[i] = jsonResult{
-			Command:     result.Entry.Command,
+			Command:     renderedCommand(result),
 			Title:       result.Entry.Title,
 			Description: result.Entry.Description,
 			Platform:    result.Entry.Platform,
@@ -558,6 +608,7 @@ func (c *CLI) printJSON(results []search.Result) int {
 			Recipe:      result.Recipe,
 			Project:     result.Entry.Project,
 			Generated:   result.Generated,
+			Confidence:  result.Confidence,
 			Score:       result.Score,
 			Semantic:    result.Semantic,
 			Lexical:     result.Lexical,
@@ -717,13 +768,16 @@ Usage:
   how --json <description>             print JSON
   how --table <description>            print a table with description and command
   how --explain <description>          show the matched entry and score
+  how -v, --verbose <description>      show detailed match diagnostics
   how --lexical <description>          rank with BM25 only
   how --no-description <description>   do not print descriptions to stderr
   how --platform NAME <description>    search a specific tldr platform
   how --shell NAME <description>       search a shell family (auto, common, posix, bash, zsh, fish, nushell, elvish, xonsh, murex, powershell, cmd)
   how --display-server NAME <description>
                                        search a display environment (auto, common, x11, wayland, windows, macos)
-  how random [-n N] [--table] [--json]
+  how -- <description beginning with a hyphen>
+                                       use -- before a query that starts with -
+  how random [-n N] [--table] [--json] [--verbose]
                                        print random commands from the index
   how init [zsh|bash|fish|powershell] [--pick]
                                        print shell integration; --pick uses fzf

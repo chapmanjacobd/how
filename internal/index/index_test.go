@@ -308,6 +308,60 @@ func TestDedupeKeepsFirstCommandAndOrder(t *testing.T) {
 	}
 }
 
+func TestDedupeMergesDuplicateApplicabilityAndMetadata(t *testing.T) {
+	entries := []Entry{
+		{
+			Title:         "copy",
+			Description:   "Copy a file",
+			Command:       "copy {{path}}",
+			Platform:      "linux",
+			Shell:         "bash",
+			DisplayServer: "x11",
+			Source:        "first source",
+			Keywords:      []string{"file"},
+		},
+		{
+			Title:         "copy",
+			Description:   "Copy a file on Windows",
+			Command:       "copy {{other}}",
+			Platform:      "windows",
+			Shell:         "powershell",
+			DisplayServer: "windows",
+			Source:        "second source",
+			Keywords:      []string{"clipboard"},
+			Recipe:        true,
+			Project:       true,
+		},
+	}
+
+	got := Dedupe(entries)
+	if len(got) != 1 {
+		t.Fatalf("Dedupe() returned %d entries, want 1", len(got))
+	}
+	entry := got[0]
+	if entry.Command != entries[0].Command {
+		t.Errorf("command = %q, want first command %q", entry.Command, entries[0].Command)
+	}
+	if entry.Platform != "linux,windows" {
+		t.Errorf("platform = %q, want linux,windows", entry.Platform)
+	}
+	if entry.Shell != "bash,powershell" {
+		t.Errorf("shell = %q, want bash,powershell", entry.Shell)
+	}
+	if entry.DisplayServer != "x11,windows" {
+		t.Errorf("display server = %q, want x11,windows", entry.DisplayServer)
+	}
+	if entry.Source != "first source; second source" {
+		t.Errorf("source = %q, want both sources", entry.Source)
+	}
+	if !reflect.DeepEqual(entry.Keywords, []string{"file", "clipboard"}) {
+		t.Errorf("keywords = %v, want both keyword lists", entry.Keywords)
+	}
+	if !entry.Recipe || !entry.Project {
+		t.Errorf("merged flags = recipe %v, project %v, want both true", entry.Recipe, entry.Project)
+	}
+}
+
 func TestIndexSizeRejectsOverflow(t *testing.T) {
 	maxInt := int(^uint(0) >> 1)
 	tests := []struct {

@@ -126,19 +126,116 @@ var (
 	placeholderRE   = regexp.MustCompile(`\{\{[^{}]*\}\}`)
 )
 
-// Dedupe removes entries with the same command, keeping the first. Sources
+// Dedupe removes entries with the same command, keeping the first entry's
+// presentation while merging metadata from all matching entries. Sources
 // such as tldr and cheat/cheatsheets overlap heavily, and the same command is
 // not more useful just because two pages mention it.
 func Dedupe(entries []Entry) []Entry {
 	out := make([]Entry, 0, len(entries))
-	seen := make(map[string]bool, len(entries))
+	positions := make(map[string]int, len(entries))
 	for _, entry := range entries {
 		key := commandKey(entry.Command)
-		if key == "" || seen[key] {
+		if key == "" {
 			continue
 		}
-		seen[key] = true
+		if position, ok := positions[key]; ok {
+			out[position] = mergeEntryMetadata(out[position], entry)
+			continue
+		}
+		positions[key] = len(out)
 		out = append(out, entry)
+	}
+	return out
+}
+
+// mergeEntryMetadata preserves the first entry's title, description, and
+// command while retaining all applicability and provenance information from
+// duplicate entries.
+func mergeEntryMetadata(base, extra Entry) Entry {
+	base.Platform = mergeApplicability(base.Platform, extra.Platform)
+	base.Shell = mergeApplicability(base.Shell, extra.Shell)
+	base.DisplayServer = mergeApplicability(base.DisplayServer, extra.DisplayServer)
+	base.Source = mergeMetadataValue(base.Source, extra.Source)
+	base.Keywords = mergeStrings(base.Keywords, extra.Keywords)
+	base.Recipe = base.Recipe || extra.Recipe
+	base.Project = base.Project || extra.Project
+	if base.Title == "" {
+		base.Title = extra.Title
+	}
+	if base.Description == "" {
+		base.Description = extra.Description
+	}
+	return base
+}
+
+func mergeApplicability(first, second string) string {
+	first = strings.TrimSpace(first)
+	second = strings.TrimSpace(second)
+	if first == "" && second == "" {
+		return ""
+	}
+	if isUniversalApplicability(first) || isUniversalApplicability(second) {
+		return "common"
+	}
+	return mergeCSV(first, second)
+}
+
+func isUniversalApplicability(value string) bool {
+	switch strings.ToLower(strings.TrimSpace(value)) {
+	case "", "common", "all":
+		return true
+	default:
+		return false
+	}
+}
+
+func mergeCSV(first, second string) string {
+	parts := make([]string, 0, 2)
+	seen := make(map[string]bool)
+	for _, value := range []string{first, second} {
+		for _, part := range strings.Split(value, ",") {
+			part = strings.TrimSpace(part)
+			if part == "" {
+				continue
+			}
+			key := strings.ToLower(part)
+			if seen[key] {
+				continue
+			}
+			seen[key] = true
+			parts = append(parts, part)
+		}
+	}
+	return strings.Join(parts, ",")
+}
+
+func mergeMetadataValue(first, second string) string {
+	first = strings.TrimSpace(first)
+	second = strings.TrimSpace(second)
+	switch {
+	case first == "":
+		return second
+	case second == "" || first == second:
+		return first
+	default:
+		return first + "; " + second
+	}
+}
+
+func mergeStrings(first, second []string) []string {
+	if len(second) == 0 {
+		return first
+	}
+	out := append([]string(nil), first...)
+	seen := make(map[string]bool, len(out)+len(second))
+	for _, value := range out {
+		seen[value] = true
+	}
+	for _, value := range second {
+		if !seen[value] {
+			seen[value] = true
+			out = append(out, value)
+		}
 	}
 	return out
 }

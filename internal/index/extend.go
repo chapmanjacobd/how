@@ -22,6 +22,15 @@ func Extend(base *Index, entries []Entry, m Embedder) (*Index, error) {
 
 	extra := dedupeLast(entries)
 	replace := make(map[string]bool, len(extra))
+	baseByKey := make(map[string]Entry, base.Count())
+	for _, entry := range base.Entries {
+		baseByKey[commandKey(entry.Command)] = entry
+	}
+	for i, entry := range extra {
+		if previous, ok := baseByKey[commandKey(entry.Command)]; ok {
+			extra[i] = mergeEntryMetadata(entry, previous)
+		}
+	}
 	for _, entry := range extra {
 		replace[commandKey(entry.Command)] = true
 	}
@@ -89,7 +98,9 @@ func dedupeLast(entries []Entry) []Entry {
 			continue
 		}
 		if position, ok := positions[key]; ok {
-			out[position] = entry
+			// Keep the later entry's presentation, as before, while carrying
+			// forward applicability and provenance from the earlier duplicate.
+			out[position] = mergeEntryMetadata(entry, out[position])
 			continue
 		}
 		positions[key] = len(out)

@@ -284,6 +284,7 @@ receive the normal recipe boost. Both kinds are included in `how random` and
 how <description>                 print the best command
 how -n 3 <description>            print three candidates
 how --explain <description>       show the matched entry and score
+how -v, --verbose <description>   show detailed match diagnostics
 how --json <description>          print machine-readable results
 how --table <description>         print a description and command table
 how --no-description <description>
@@ -293,7 +294,10 @@ how --platform osx <description>  search macOS tldr pages
 how --shell fish <description>    show recipes for a specific shell family
 how --display-server x11 <description>
                                   show recipes for a specific display environment
-how random [-n 3] [--table]      print random commands from the index
+how -- <description beginning with a hyphen>
+                                  search a query that starts with -
+how random [-n 3] [--table] [--verbose]
+                                  print random commands from the index
 ```
 
 Each command printed on stdout is preceded by its `# title — description` line
@@ -301,6 +305,12 @@ on stderr. That line is red on an interactive terminal; set `NO_COLOR` to keep
 stderr plain. Pass `--no-description` when another program consumes stdout and
 the descriptions would be noise. `--table` keeps the description beside the
 command on stdout instead.
+
+When ranking evidence is weak, `-v` or `--verbose` labels the human-readable
+result as a low-confidence match. JSON results carry the same `"confidence"`
+field so scripts can decide how to handle it. If no relevant command is found,
+stderr suggests either relaxing exhausted platform, shell, or display filters
+or trying a shorter description.
 
 Queries can also come from stdin:
 

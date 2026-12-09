@@ -64,6 +64,50 @@ func TestExtendReplacesAnExistingCommand(t *testing.T) {
 	}
 }
 
+func TestExtendReplacementPreservesApplicabilityMetadata(t *testing.T) {
+	base, err := Build([]Entry{{
+		Title:         "built in",
+		Description:   "Built-in copy",
+		Command:       "copy {{path/to/source}}",
+		Platform:      "linux",
+		Shell:         "bash",
+		DisplayServer: "x11",
+		Source:        "built-in",
+	}}, fakeEmbedder{dim: 2}, "test")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	extended, err := Extend(base, []Entry{{
+		Title:         "project",
+		Description:   "Project copy",
+		Command:       "copy {{source}}",
+		Platform:      "windows",
+		Shell:         "powershell",
+		DisplayServer: "windows",
+		Source:        "project",
+		Project:       true,
+	}}, fakeEmbedder{dim: 2})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(extended.Entries) != 1 {
+		t.Fatalf("entries = %d, want 1", len(extended.Entries))
+	}
+	entry := extended.Entries[0]
+	if entry.Title != "project" || entry.Description != "Project copy" || !entry.Project {
+		t.Errorf("replacement presentation = %+v, want project metadata", entry)
+	}
+	if entry.Platform != "windows,linux" ||
+		entry.Shell != "powershell,bash" ||
+		entry.DisplayServer != "windows,x11" {
+		t.Errorf("replacement applicability = %+v, want both entries' environments", entry)
+	}
+	if entry.Source != "project; built-in" {
+		t.Errorf("replacement source = %q, want both sources", entry.Source)
+	}
+}
+
 func TestExtendWithoutModelKeepsEntriesLexical(t *testing.T) {
 	base, err := Build([]Entry{{Title: "build", Description: "Build", Command: "make build"}}, fakeEmbedder{dim: 2}, "test")
 	if err != nil {

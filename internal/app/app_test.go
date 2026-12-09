@@ -13,6 +13,7 @@ import (
 	"github.com/chapmanjacobd/how/internal/manifest"
 	"github.com/chapmanjacobd/how/internal/model"
 	"github.com/chapmanjacobd/how/internal/recipes"
+	"github.com/chapmanjacobd/how/internal/search"
 	"github.com/chapmanjacobd/how/internal/xdg"
 )
 
@@ -34,6 +35,33 @@ func TestIndexUsable(t *testing.T) {
 				t.Errorf("indexUsable() = %v, want %v", got, tt.want)
 			}
 		})
+	}
+}
+
+func TestNoMatchGuidanceDistinguishesFilterExhaustion(t *testing.T) {
+	filtered := (&NoMatchError{
+		Platform:      "linux",
+		Shell:         "bash",
+		DisplayServer: "wayland",
+		Diagnostics: search.SearchDiagnostics{
+			TotalEntries:      10,
+			CompatibleEntries: 0,
+		},
+	}).Guidance()
+	if !strings.Contains(filtered, "active filters") ||
+		!strings.Contains(filtered, "--platform") {
+		t.Errorf("filter guidance = %q, want actionable filter recovery", filtered)
+	}
+
+	unmatched := (&NoMatchError{
+		Diagnostics: search.SearchDiagnostics{
+			TotalEntries:      10,
+			CompatibleEntries: 10,
+		},
+	}).Guidance()
+	if !strings.Contains(unmatched, "shorter description") ||
+		strings.Contains(unmatched, "active filters") {
+		t.Errorf("query guidance = %q, want no-match recovery", unmatched)
 	}
 }
 

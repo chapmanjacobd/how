@@ -17,13 +17,41 @@ import (
 
 // Result is one ranked command.
 type Result struct {
-	Entry     index.Entry
-	Score     float64
-	Semantic  float64
-	Lexical   float64
-	Recipe    bool
-	Generated bool
+	Entry index.Entry
+	// Command is the filled or composed command returned to the caller. Search
+	// itself leaves it empty; the app layer populates it after retrieval.
+	Command    string
+	Score      float64
+	Semantic   float64
+	Lexical    float64
+	Confidence string
+	Recipe     bool
+	Generated  bool
+	// Filter* record the resolved environment used for this result. They are
+	// useful for diagnostics but are intentionally not part of JSON output.
+	FilterPlatform      string
+	FilterShell         string
+	FilterDisplayServer string
 }
+
+// SearchDiagnostics describes why a query did or did not produce results.
+// Counts are taken before ranking boosts, so they remain useful when
+// explaining filter exhaustion.
+type SearchDiagnostics struct {
+	TotalEntries      int
+	CompatibleEntries int
+	CandidateEntries  int
+	RelevantEntries   int
+}
+
+const (
+	// ConfidenceHigh means the result has substantial lexical, semantic, or
+	// request-coverage evidence independent of ranking boosts.
+	ConfidenceHigh = "high"
+	// ConfidenceLow means the result passed the relevance floor but has weak
+	// evidence and should be checked before being treated as authoritative.
+	ConfidenceLow = "low"
+)
 
 // entryView holds the lowercased and tokenized forms of one entry that
 // ranking uses. Building them once per searcher avoids re-normalizing every
@@ -38,12 +66,13 @@ type entryView struct {
 }
 
 type scoredEntry struct {
-	entryIx  int32
-	score    float64
-	semantic float64
-	lexical  float64
-	coverage int
-	action   float64
+	entryIx    int32
+	score      float64
+	semantic   float64
+	lexical    float64
+	coverage   int
+	action     float64
+	confidence string
 }
 
 // Searcher ranks entries from one reference index.
@@ -112,7 +141,13 @@ func Random(idx *index.Index, platform, shellName, displayServer string, limit i
 	})
 	results := make([]Result, limit)
 	for i := range results {
-		results[i] = Result{Entry: candidates[i], Recipe: candidates[i].Recipe}
+		results[i] = Result{
+			Entry:               candidates[i],
+			Recipe:              candidates[i].Recipe,
+			FilterPlatform:      platform,
+			FilterShell:         normalizeShell(shellName),
+			FilterDisplayServer: normalizeDisplayServer(displayServer),
+		}
 	}
 	return results
 }
@@ -266,14 +301,26 @@ func isEnvAssignment(word string) bool {
 
 // Search returns up to limit commands, best first.
 func (s *Searcher) Search(query string, limit int) []Result {
+	results, _ := s.SearchWithDiagnostics(query, limit)
+	return results
+}
+
+// SearchWithDiagnostics returns ranked commands and the evidence counts used
+// to decide whether the query was exhausted by filters or lacked a relevant
+// match.
+func (s *Searcher) SearchWithDiagnostics(query string, limit int) ([]Result, SearchDiagnostics) {
+	diagnostics := SearchDiagnostics{}
+	if s.idx != nil {
+		diagnostics.TotalEntries = s.idx.Count()
+	}
 	query = strings.TrimSpace(query)
 	if query == "" || limit <= 0 || s.idx == nil {
-		return nil
+		return nil, diagnostics
 	}
 	intent := intentText(query)
 	terms := queryTerms(intent)
 	if len(terms) == 0 {
-		return nil
+		return nil, diagnostics
 	}
 	queryTokens := make(map[string]bool)
 	for _, term := range tokenize(intent) {
@@ -363,6 +410,7 @@ func (s *Searcher) Search(query string, limit int) []Result {
 		if !s.displayServerOK(entry.DisplayServer) {
 			continue
 		}
+		diagnostics.CompatibleEntries++
 		if !entryAllowed(&s.views[j], query) {
 			continue
 		}
@@ -375,8 +423,9 @@ func (s *Searcher) Search(query string, limit int) []Result {
 		}
 		candidates = append(candidates, c)
 	}
+	diagnostics.CandidateEntries = len(candidates)
 	if len(candidates) == 0 {
-		return nil
+		return nil, diagnostics
 	}
 
 	// Calibrate scores so a weak best match does not look as confident as a
@@ -419,6 +468,7 @@ func (s *Searcher) Search(query string, limit int) []Result {
 			// Otherwise unknown queries return the first recipe in the table.
 			continue
 		}
+		diagnostics.RelevantEntries++
 
 		description := view.description
 		if !queryNegative && negatesQuery(description, queryWords) {
@@ -1190,6 +1240,14 @@ func (s *Searcher) Search(query string, limit int) []Result {
 			lexical:  lexNorm,
 			coverage: coverage,
 			action:   affinity,
+			confidence: confidenceFor(
+				lexNorm,
+				semNorm,
+				relevanceCoverage,
+				len(meaningfulWords),
+				explicitCommand,
+				actionMatch,
+			),
 		})
 	}
 
@@ -1208,7 +1266,7 @@ func (s *Searcher) Search(query string, limit int) []Result {
 		return scored[i].coverage > scored[j].coverage
 	})
 
-	return s.topResults(scored, limit)
+	return s.topResults(scored, limit), diagnostics
 }
 
 // platformOK reports whether an entry applies to the active tldr platform.
@@ -1401,11 +1459,15 @@ func (s *Searcher) topResults(scored []scoredEntry, limit int) []Result {
 		}
 		seen[key] = true
 		out = append(out, Result{
-			Entry:    entry,
-			Score:    item.score,
-			Semantic: item.semantic,
-			Lexical:  item.lexical,
-			Recipe:   entry.Recipe,
+			Entry:               entry,
+			Score:               item.score,
+			Semantic:            item.semantic,
+			Lexical:             item.lexical,
+			Confidence:          item.confidence,
+			Recipe:              entry.Recipe,
+			FilterPlatform:      s.platform,
+			FilterShell:         normalizeShell(s.shell),
+			FilterDisplayServer: normalizeDisplayServer(s.displayServer),
 		})
 		if len(out) == limit {
 			break
@@ -1493,6 +1555,23 @@ func hasRelevance(lexical, semantic float64, coverage, meaningful int, explicitC
 		return false
 	}
 	return coverage >= meaningful || coverage >= 2 || explicitCommand || meaningful == 1 && actionMatch
+}
+
+// confidenceFor measures evidence before ranking-specific boosts are applied.
+// A recipe or platform preference can improve ordering, but it cannot turn a
+// weak semantic neighbour into a high-confidence answer.
+func confidenceFor(lexical, semantic float64, coverage, meaningful int, explicitCommand, actionMatch bool) string {
+	if meaningful >= 2 && coverage >= meaningful {
+		return ConfidenceHigh
+	}
+	if lexical >= 0.35 &&
+		(meaningful == 1 || coverage >= 2 || explicitCommand || actionMatch) {
+		return ConfidenceHigh
+	}
+	if semantic >= 0.60 {
+		return ConfidenceHigh
+	}
+	return ConfidenceLow
 }
 
 func meaningfulQueryWords(text string) []string {

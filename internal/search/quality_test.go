@@ -27,6 +27,81 @@ func TestSearchRejectsWeakLexicalNeighbors(t *testing.T) {
 	}
 }
 
+func TestSearchDiagnosticsDistinguishFiltersFromMissingRelevance(t *testing.T) {
+	tests := []struct {
+		name       string
+		entries    []index.Entry
+		platform   string
+		query      string
+		compatible int
+		candidates int
+		relevant   int
+	}{
+		{
+			name: "filter exhaustion",
+			entries: []index.Entry{
+				{Title: "copy", Description: "Copy files", Command: "copy {{path}}", Platform: "windows"},
+			},
+			platform:   "linux",
+			query:      "copy files",
+			compatible: 0,
+			candidates: 0,
+			relevant:   0,
+		},
+		{
+			name: "no relevant match",
+			entries: []index.Entry{
+				{Title: "copy", Description: "Copy files", Command: "copy {{path}}", Platform: "common"},
+			},
+			platform:   "linux",
+			query:      "tell me a joke",
+			compatible: 1,
+			candidates: 1,
+			relevant:   0,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			s := New(&index.Index{Entries: tt.entries}, nil, tt.platform)
+			results, diagnostics := s.SearchWithDiagnostics(tt.query, 1)
+			if len(results) != 0 {
+				t.Fatalf("SearchWithDiagnostics() results = %+v, want none", results)
+			}
+			if diagnostics.CompatibleEntries != tt.compatible ||
+				diagnostics.CandidateEntries != tt.candidates ||
+				diagnostics.RelevantEntries != tt.relevant {
+				t.Errorf("diagnostics = %+v, want compatible=%d candidates=%d relevant=%d",
+					diagnostics, tt.compatible, tt.candidates, tt.relevant)
+			}
+		})
+	}
+}
+
+func TestConfidenceLabelsWeakEvidence(t *testing.T) {
+	tests := []struct {
+		name       string
+		lexical    float64
+		semantic   float64
+		coverage   int
+		meaningful int
+		want       string
+	}{
+		{"weak one-word lexical match", 0.1, 0, 1, 1, ConfidenceLow},
+		{"strong one-word lexical match", 0.5, 0, 1, 1, ConfidenceHigh},
+		{"strong semantic match", 0, 0.8, 0, 1, ConfidenceHigh},
+		{"semantic floor", 0, semanticOnlyMinScore, 0, 1, ConfidenceLow},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got := confidenceFor(tt.lexical, tt.semantic, tt.coverage, tt.meaningful, false, false)
+			if got != tt.want {
+				t.Errorf("confidenceFor() = %q, want %q", got, tt.want)
+			}
+		})
+	}
+}
+
 func TestSearchHonorsDirectoryPreservation(t *testing.T) {
 	entries := []index.Entry{
 		{

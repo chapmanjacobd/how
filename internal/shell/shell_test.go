@@ -68,7 +68,7 @@ func TestCompletionContainsSubcommands(t *testing.T) {
 			if err != nil {
 				t.Fatalf("Completion(%q) error = %v", name, err)
 			}
-			for _, want := range []string{"init", "index", "random", "doctor", "platform", "table", "no-description"} {
+			for _, want := range []string{"init", "index", "random", "doctor", "platform", "table", "no-description", "verbose"} {
 				if !strings.Contains(script, want) {
 					t.Errorf("%s completion does not contain %q:\n%s", name, want, script)
 				}

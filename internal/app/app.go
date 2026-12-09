@@ -66,6 +66,31 @@ type SearchOptions struct {
 	DisplayServer string
 }
 
+// NoMatchError reports a query that produced no relevant command.
+// Diagnostics distinguish a filter-only exhaustion from a query with no
+// relevant match while preserving the historical error text.
+type NoMatchError struct {
+	Platform      string
+	Shell         string
+	DisplayServer string
+	Diagnostics   search.SearchDiagnostics
+}
+
+func (e *NoMatchError) Error() string {
+	return "no matching command"
+}
+
+// Guidance gives a short, actionable recovery hint for an empty query result.
+func (e *NoMatchError) Guidance() string {
+	if e.Diagnostics.TotalEntries > 0 && e.Diagnostics.CompatibleEntries == 0 {
+		return fmt.Sprintf(
+			"no compatible commands match the active filters (platform=%s, shell=%s, display-server=%s); try relaxing --platform, --shell, or --display-server",
+			e.Platform, e.Shell, e.DisplayServer,
+		)
+	}
+	return "no relevant command found; try a shorter description or different wording"
+}
+
 // ModelDir returns the resolved model directory.
 func (a *App) ModelDir() string {
 	if a.Config.ModelDir != "" {
@@ -369,9 +394,14 @@ func (a *App) Search(ctx context.Context, opts SearchOptions) ([]search.Result, 
 	}
 
 	engine := search.New(referenceIndex, m, platform, shellName).WithDisplayServer(displayServer)
-	results := engine.Search(opts.Query, opts.Limit)
+	results, diagnostics := engine.SearchWithDiagnostics(opts.Query, opts.Limit)
 	if len(results) == 0 {
-		return nil, errors.New("no matching command")
+		return nil, &NoMatchError{
+			Platform:      platform,
+			Shell:         shellName,
+			DisplayServer: displayServer,
+			Diagnostics:   diagnostics,
+		}
 	}
 	for i := range results {
 		command := fill.FillForShell(results[i].Entry.Command, opts.Query, shellName)
@@ -383,6 +413,7 @@ func (a *App) Search(ctx context.Context, opts SearchOptions) ([]search.Result, 
 			command = generated
 			results[i].Generated = true
 		}
+		results[i].Command = command
 		results[i].Entry.Command = command
 	}
 	return results, nil
