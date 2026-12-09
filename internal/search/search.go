@@ -297,6 +297,8 @@ func (s *Searcher) Search(query string, limit int) []Result {
 	convertSource, convertTarget, hasConversion := conversionPair(queryLower)
 	action := queryAction(queryLower)
 	queryLeading := leadingActionText(queryLower)
+	wantsScreenRecording := queryTokens[stem("screen")] &&
+		queryTokens[stem("record")]
 	wantsAll := queryWantsAll(queryLower)
 	wantsPrintedDocument := queryWantsPrintedDocument(queryLower, queryWords)
 	asksForMessage := queryAsksForMessage(queryWords)
@@ -484,6 +486,12 @@ func (s *Searcher) Search(query string, limit int) []Result {
 			// "convert json to yaml" and "convert yaml to json" share the same
 			// words. Prefer the entry whose description names the direction.
 			score += 0.20
+		}
+		if wantsScreenRecording && textContainsWord(description, "screen") &&
+			actionAffinity("record", view) > 0 {
+			// A terse "screen record" request should prefer screen capture over
+			// commands that merely record audio or run GNU screen.
+			score += 0.35
 		}
 		if queryNamesCommand(queryLower, view.firstCommandWord) &&
 			(queryLeading == "" || queryLeading == "inspect" || leadingAction(view) != "inspect") {

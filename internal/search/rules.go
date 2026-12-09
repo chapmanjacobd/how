@@ -24,6 +24,7 @@ var actionFamilyWords = map[string][]string{
 	"install":  {"install"},
 	"download": {"download", "fetch"},
 	"upload":   {"upload", "push"},
+	"record":   {"record", "capture"},
 	"connect":  {"connect", "ssh", "login"},
 	"mount":    {"mount", "unmount"},
 	"inspect":  {"list", "show", "display", "print", "view", "preview", "see", "find", "search", "check", "inspect", "status", "count", "info"},

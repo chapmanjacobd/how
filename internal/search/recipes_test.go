@@ -37,6 +37,41 @@ func TestRecipesRankPlainFileAndRepositoryRequests(t *testing.T) {
 	}
 }
 
+func TestRecipesHandleLazyRequests(t *testing.T) {
+	entries, err := recipes.Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := New(&index.Index{Entries: entries}, nil, "linux", "bash").WithDisplayServer("x11")
+
+	tests := []struct {
+		query string
+		want  string
+	}{
+		{"big files", "find {{path}} -type f -printf '%s %p\\n' | sort -nr | head -n 20"},
+		{"disk space", "df -h"},
+		{"kill port", "fuser -k"},
+		{"public ip", "curl -s https://ifconfig.me"},
+		{"youtube mp3", "yt-dlp -x --audio-format mp3"},
+		{"pdf text", "pdftotext"},
+		{"screen record", "ffmpeg -f x11grab"},
+		{"json pretty", "jq ."},
+		{"find empty", "find {{path}} -type f -empty"},
+		{"untar", "tar xf"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.query, func(t *testing.T) {
+			results := s.Search(tt.query, 1)
+			if len(results) == 0 {
+				t.Fatalf("Search(%q) returned no results", tt.query)
+			}
+			if got := results[0].Entry.Command; !strings.Contains(got, tt.want) {
+				t.Errorf("Search(%q) = %q, want it to contain %q", tt.query, got, tt.want)
+			}
+		})
+	}
+}
+
 func TestRecipesRankCommonRequests(t *testing.T) {
 	entries, err := recipes.Load()
 	if err != nil {
@@ -100,7 +135,7 @@ func TestRecipesRankAdditionalRequests(t *testing.T) {
 		{"show a directory tree", "tree -L 2"},
 		{"find directories by name", "-type d -name"},
 		{"find files by name ignoring case", "-iname"},
-		{"find empty files", "-type f -empty"},
+		{"find empty files", "find {{path}} -type f -empty"},
 		{"find broken symbolic links", "-xtype l"},
 		{"count files in a directory", "find {{path}} -type f | wc -l"},
 		{"list files with details", "ls -lah"},
