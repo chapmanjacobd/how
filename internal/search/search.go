@@ -297,6 +297,10 @@ func (s *Searcher) Search(query string, limit int) []Result {
 	convertSource, convertTarget, hasConversion := conversionPair(queryLower)
 	action := queryAction(queryLower)
 	queryLeading := leadingActionText(queryLower)
+	wantsGenericHostname := action == "" && queryWords["hostname"] &&
+		!queryWords["hostnames"]
+	wantsGenericDiskUsage := action == "" &&
+		queryWords["disk"] && queryWords["usage"]
 	wantsScreenRecording := queryTokens[stem("screen")] &&
 		queryTokens[stem("record")]
 	wantsAll := queryWantsAll(queryLower)
@@ -481,6 +485,24 @@ func (s *Searcher) Search(query string, limit int) []Result {
 			if hits > 0 {
 				score += math.Min(0.12, 0.06*float64(hits))
 			}
+		}
+		if wantsGenericHostname && textContainsWord(view.description, "hostname") &&
+			!negatesQuery(view.description, queryWords) &&
+			!textContainsWord(view.description, "container") &&
+			!strings.Contains(entry.Command, "--no-hostname") {
+			switch leadingAction(view) {
+			case "inspect":
+				score += 0.20
+			case "change":
+				score -= 0.20
+			}
+		}
+		if wantsGenericHostname &&
+			(view.firstCommandWord == "hostname" || view.firstCommandWord == "hostnamectl") {
+			score += 0.25
+		}
+		if wantsGenericDiskUsage && isDiskUsageCommand(view.firstCommandWord) {
+			score += 0.25
 		}
 		if hasConversion && strings.Contains(description, "convert "+convertSource+" to "+convertTarget) {
 			// "convert json to yaml" and "convert yaml to json" share the same

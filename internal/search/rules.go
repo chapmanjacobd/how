@@ -191,6 +191,15 @@ func queryNamesCommand(query, command string) bool {
 	return false
 }
 
+func isDiskUsageCommand(command string) bool {
+	switch command {
+	case "du", "dust", "ncdu":
+		return true
+	default:
+		return false
+	}
+}
+
 func queryAsksForMessage(queryWords map[string]bool) bool {
 	for _, word := range []string{"message", "note", "comment", "description", "named"} {
 		if queryWords[word] {
