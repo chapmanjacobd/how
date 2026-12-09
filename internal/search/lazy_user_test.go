@@ -33,6 +33,9 @@ func TestRecipesHandleMoreLazyRequests(t *testing.T) {
 		{"random password", "tr -dc 'A-Za-z0-9' </dev/urandom | head -c {{count}}"},
 		{"weather", "curl -s 'wttr.in/?format=3'"},
 		{"disk usage", "du -h --max-depth=1 {{path}} | sort -hr"},
+		{"show disk usage", "du -h --max-depth=1 {{path}} | sort -hr"},
+		{"show hostname", "hostnamectl"},
+		{"list files", "ls {{path}}"},
 		{"undo git", "git reset --soft HEAD~1"},
 	}
 	for _, tt := range tests {

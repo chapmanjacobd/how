@@ -297,9 +297,14 @@ func (s *Searcher) Search(query string, limit int) []Result {
 	convertSource, convertTarget, hasConversion := conversionPair(queryLower)
 	action := queryAction(queryLower)
 	queryLeading := leadingActionText(queryLower)
-	wantsGenericHostname := action == "" && queryWords["hostname"] &&
+	genericInspection := action == "" || action == "inspect"
+	wantsSimpleFileList := asksToList(queryLower) &&
+		(queryWords["files"] || queryWords["contents"]) &&
+		!queryWords["recursive"] && !queryWords["recursively"] &&
+		!queryWords["descendant"] && !queryWords["descendants"]
+	wantsGenericHostname := genericInspection && queryWords["hostname"] &&
 		!queryWords["hostnames"]
-	wantsGenericDiskUsage := action == "" &&
+	wantsGenericDiskUsage := genericInspection &&
 		queryWords["disk"] && queryWords["usage"]
 	wantsScreenRecording := queryTokens[stem("screen")] &&
 		queryTokens[stem("record")]
@@ -450,6 +455,19 @@ func (s *Searcher) Search(query string, limit int) []Result {
 			strings.Contains(description, "all files") ||
 			strings.Contains(description, "all matching")) {
 			score += 0.12
+		}
+		if wantsSimpleFileList && textContainsWord(view.all, "recursive") {
+			// A plain listing should not lose to a recursive variant merely
+			// because both descriptions contain "list files".
+			score -= 0.18
+		}
+		if wantsSimpleFileList {
+			if leading := leadingAction(view); leading != "" && leading != "inspect" {
+				// A listing request should not lose to a command that
+				// deletes, changes, or creates files just because it mentions
+				// the same noun.
+				score -= 0.25
+			}
 		}
 		if wantsRenameExtension && (strings.Contains(description, "extension") ||
 			strings.Contains(entry.Command, "old_ext")) {
