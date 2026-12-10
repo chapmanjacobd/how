@@ -317,7 +317,8 @@ func (s *Searcher) SearchWithDiagnostics(query string, limit int) ([]Result, Sea
 	if query == "" || limit <= 0 || s.idx == nil {
 		return nil, diagnostics
 	}
-	intent := intentText(query)
+	constraints := splitQueryConstraints(query, s.views)
+	intent := intentText(constraints.text)
 	terms := queryTerms(intent)
 	if len(terms) == 0 {
 		return nil, diagnostics
@@ -335,7 +336,7 @@ func (s *Searcher) SearchWithDiagnostics(query string, limit int) ([]Result, Sea
 	compoundHints := queryCompoundHints(query)
 	queryLower := strings.ToLower(query)
 	queryWords := make(map[string]bool)
-	for _, word := range wordList(query) {
+	for _, word := range wordList(constraints.text) {
 		queryWords[word] = true
 	}
 	targetGroups := mediaGroupsInQuery(queryWords)
@@ -343,8 +344,8 @@ func (s *Searcher) SearchWithDiagnostics(query string, limit int) ([]Result, Sea
 	wantsContainerStats := queryTokens[stem("container")] &&
 		(queryTokens[stem("usage")] || queryTokens[stem("resource")] ||
 			queryTokens[stem("cpu")] || queryTokens[stem("memory")] || queryTokens[stem("stats")])
-	queryNegative := hasNegation(queryLower)
-	modifiers := modifierWords(query)
+	queryNegative := hasNegation(strings.ToLower(query))
+	modifiers := modifierWords(constraints.text)
 	convertSource, convertTarget, hasConversion := conversionPair(queryLower)
 	action := queryAction(queryLower)
 	queryLeading := leadingActionText(queryLower)
@@ -392,7 +393,7 @@ func (s *Searcher) SearchWithDiagnostics(query string, limit int) ([]Result, Sea
 	useSemantic := s.model != nil && s.idx.Dim > 0
 	var queryVec []float32
 	if useSemantic {
-		semanticText := semanticQuery(semanticInput(query))
+		semanticText := semanticQuery(semanticInput(constraints.text))
 		if wantsDestination {
 			semanticText += " save to a specific file"
 		}
@@ -412,6 +413,9 @@ func (s *Searcher) SearchWithDiagnostics(query string, limit int) ([]Result, Sea
 		}
 		diagnostics.CompatibleEntries++
 		if !entryAllowed(&s.views[j], query) {
+			continue
+		}
+		if entryExcluded(&s.views[j], constraints.exclusions, constraints.hardExclusions) {
 			continue
 		}
 		c := candidate{

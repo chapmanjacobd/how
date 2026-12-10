@@ -27,6 +27,43 @@ func TestSearchRejectsWeakLexicalNeighbors(t *testing.T) {
 	}
 }
 
+func TestSearchHonorsExcludedWordsAndAliases(t *testing.T) {
+	entries := []index.Entry{
+		{
+			Title:       "libreoffice",
+			Description: "Print files with a specific printer",
+			Command:     "libreoffice --pt {{printer}} {{files}}",
+			Platform:    "common",
+		},
+		{
+			Title:       "soffice",
+			Description: "Print files using a specific printer",
+			Command:     "soffice --pt {{printer}} {{files}}",
+			Platform:    "common",
+		},
+		{
+			Title:       "lpr",
+			Description: "Print files to a specific printer",
+			Command:     "lpr -P {{printer}} {{path}}",
+			Platform:    "common",
+		},
+	}
+	s := New(&index.Index{Entries: entries}, nil, "linux")
+
+	for _, query := range []string{
+		"specific printer without libreoffice",
+		"specific printer no libreoffice",
+		"specific printer -libreoffice",
+	} {
+		t.Run(query, func(t *testing.T) {
+			results := s.Search(query, 5)
+			if len(results) != 1 || results[0].Entry.Title != "lpr" {
+				t.Errorf("Search(%q) = %+v, want only lpr", query, results)
+			}
+		})
+	}
+}
+
 func TestSearchDiagnosticsDistinguishFiltersFromMissingRelevance(t *testing.T) {
 	tests := []struct {
 		name       string

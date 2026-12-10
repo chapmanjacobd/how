@@ -1,6 +1,9 @@
 package search
 
-import "testing"
+import (
+	"strings"
+	"testing"
+)
 
 func TestQueryWantsPrintedDocument(t *testing.T) {
 	tests := []struct {
@@ -51,6 +54,56 @@ func TestQueryNamesPrinter(t *testing.T) {
 			}
 			if got := queryNamesPrinter(words); got != tt.want {
 				t.Errorf("queryNamesPrinter(%q) = %v, want %v", tt.query, got, tt.want)
+			}
+		})
+	}
+}
+
+func TestSplitQueryConstraints(t *testing.T) {
+	tests := []struct {
+		query      string
+		text       string
+		exclusions []string
+		hard       []string
+	}{
+		{"specific printer without libreoffice", "specific printer without libreoffice", []string{"libreoffice"}, nil},
+		{"specific printer no libreoffice", "specific printer no libreoffice", []string{"libreoffice"}, nil},
+		{"specific printer -libreoffice", "specific printer", nil, []string{"libreoffice"}},
+		{"docker ps without truncating", "docker ps without truncating", []string{"truncating"}, nil},
+		{"rm -rf directory", "rm -rf directory", nil, nil},
+		{"cpdf -info file", "cpdf -info file", nil, nil},
+	}
+	for _, tt := range tests {
+		t.Run(tt.query, func(t *testing.T) {
+			got := splitQueryConstraints(tt.query)
+			if got.text != tt.text {
+				t.Errorf("splitQueryConstraints(%q).text = %q, want %q", tt.query, got.text, tt.text)
+			}
+			if strings.Join(got.exclusions, ",") != strings.Join(tt.exclusions, ",") {
+				t.Errorf("splitQueryConstraints(%q).exclusions = %v, want %v", tt.query, got.exclusions, tt.exclusions)
+			}
+			if strings.Join(got.hardExclusions, ",") != strings.Join(tt.hard, ",") {
+				t.Errorf("splitQueryConstraints(%q).hardExclusions = %v, want %v", tt.query, got.hardExclusions, tt.hard)
+			}
+		})
+	}
+}
+
+func TestExcludedTextMatchesWordsAndAliases(t *testing.T) {
+	tests := []struct {
+		text string
+		term string
+		want bool
+	}{
+		{"libreoffice --pt {{printer}} {{files}}", "libreoffice", true},
+		{"soffice --pt {{printer}} {{files}}", "libreoffice", true},
+		{"Print files with a specific printer", "specific printer", true},
+		{"lpr -P {{printer}} {{path}}", "libreoffice", false},
+	}
+	for _, tt := range tests {
+		t.Run(tt.text+" excludes "+tt.term, func(t *testing.T) {
+			if got := excludedText(tt.text, tt.term); got != tt.want {
+				t.Errorf("excludedText(%q, %q) = %v, want %v", tt.text, tt.term, got, tt.want)
 			}
 		})
 	}

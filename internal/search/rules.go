@@ -100,6 +100,167 @@ func queryNamesPrinter(words map[string]bool) bool {
 	return words["named"] || words["specific"] || words["name"]
 }
 
+type queryConstraints struct {
+	text           string
+	exclusions     []string
+	hardExclusions []string
+}
+
+var exclusionConnectors = map[string]bool{
+	"except": true, "exclude": true, "excluding": true,
+	"minus": true, "no": true, "not": true, "without": true,
+}
+
+// splitQueryConstraints removes explicit exclusions from the text used for
+// ranking and retains the excluded terms for command-level filtering. A
+// leading hyphen is accepted for concise exclusions such as "-docker".
+func splitQueryConstraints(query string, viewSets ...[]entryView) queryConstraints {
+	fields := strings.Fields(query)
+	positive := make([]string, 0, len(fields))
+	exclusions := make([]string, 0, 2)
+	hardExclusions := make([]string, 0, 1)
+	var views []entryView
+	if len(viewSets) > 0 {
+		views = viewSets[0]
+	}
+
+	for i := 0; i < len(fields); i++ {
+		field := fields[i]
+		word := strings.Trim(strings.ToLower(field), `"'.,;:()[]{}`)
+		if strings.HasPrefix(word, "-") && !strings.HasPrefix(word, "--") {
+			exclusion := strings.TrimLeft(word, "-")
+			if len(exclusion) >= 3 && !commandLikeOption(fields, i, exclusion, views) {
+				hardExclusions = append(hardExclusions, exclusion)
+				continue
+			}
+			positive = append(positive, field)
+			continue
+		}
+		positive = append(positive, field)
+		if !exclusionConnectors[word] {
+			continue
+		}
+
+		nextIndex := i + 1
+		for nextIndex < len(fields) {
+			next := strings.Trim(strings.ToLower(fields[nextIndex]), `"'.,;:()[]{}`)
+			if next == "" || next == "a" || next == "an" || next == "the" || next == "using" {
+				nextIndex++
+				continue
+			}
+			if nextIndex == len(fields)-1 {
+				exclusions = append(exclusions, strings.TrimLeft(next, "-"))
+			}
+			break
+		}
+	}
+
+	return queryConstraints{
+		text:           strings.Join(positive, " "),
+		exclusions:     exclusions,
+		hardExclusions: hardExclusions,
+	}
+}
+
+func commandLikeOption(fields []string, index int, option string, views []entryView) bool {
+	if len(option) <= 4 {
+		return true
+	}
+	for _, r := range option {
+		if r >= 'A' && r <= 'Z' {
+			return true
+		}
+	}
+	for i := index - 1; i >= 0; i-- {
+		word := strings.Trim(strings.ToLower(fields[i]), `"'.,;:()[]{}`)
+		if word == "" {
+			continue
+		}
+		for j := range views {
+			if views[j].firstCommandWord == word {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+// entryExcluded reports whether an exclusion appears anywhere in an entry's
+// searchable text. This makes "-libreoffice" remove both LibreOffice and
+// soffice results, including entries whose command is only mentioned in prose.
+func entryExcluded(view *entryView, exclusions, hardExclusions []string) bool {
+	for _, exclusion := range hardExclusions {
+		if excludedText(view.all, exclusion) {
+			return true
+		}
+	}
+	for _, exclusion := range exclusions {
+		if excludedProgram(view, exclusion) {
+			return true
+		}
+	}
+	return false
+}
+
+func excludedProgram(view *entryView, exclusion string) bool {
+	exclusion = strings.ToLower(strings.TrimSpace(exclusion))
+	if exclusion == "" {
+		return false
+	}
+
+	phrases := []string{exclusion}
+	switch exclusion {
+	case "libreoffice", "soffice":
+		phrases = []string{"libreoffice", "soffice"}
+	}
+	for _, phrase := range phrases {
+		if textContainsPhrase(view.title, phrase) || commandUsesProgram(view.command, phrase) {
+			return true
+		}
+	}
+	return false
+}
+
+func excludedText(text, exclusion string) bool {
+	exclusion = strings.ToLower(strings.TrimSpace(exclusion))
+	if exclusion == "" {
+		return false
+	}
+
+	phrases := []string{exclusion}
+	switch exclusion {
+	case "libreoffice", "soffice":
+		phrases = []string{"libreoffice", "soffice"}
+	}
+	for _, phrase := range phrases {
+		if textContainsPhrase(text, phrase) {
+			return true
+		}
+	}
+	return false
+}
+
+func textContainsPhrase(text, phrase string) bool {
+	want := wordList(phrase)
+	if len(want) == 0 {
+		return false
+	}
+	got := wordList(text)
+	for start := 0; start+len(want) <= len(got); start++ {
+		match := true
+		for i := range want {
+			if got[start+i] != want[i] {
+				match = false
+				break
+			}
+		}
+		if match {
+			return true
+		}
+	}
+	return false
+}
+
 // isPrintCommand reports whether a command submits a print job to a printer.
 func isPrintCommand(command string) bool {
 	first, _ := commandWords(command)
