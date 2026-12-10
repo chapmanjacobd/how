@@ -217,7 +217,6 @@
     "description": "Delete files while keeping directories",
     "command": "find {{path}} -type f -delete",
     "keywords": [
-      "delete",
       "remove",
       "files",
       "keep",
