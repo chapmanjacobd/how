@@ -463,11 +463,13 @@ $ how gallery
 $ how gallery --query docker --platform linux --shell fish
 ```
 
-The left pane lists commands with their titles and a command preview; the right
-pane shows the full description, command, source, and applicability tags.
-Library tabs split the catalog into recipes, tldr, cheat, user, and project
-entries. Search filters across titles, descriptions, commands, keywords, and
-sources, requiring every typed word to match.
+The left pane groups entries by command name. A family with more than one entry
+gets a heading and indented child rows showing the rest of the command and its
+description; a command with a single entry stays on one line. The right pane
+shows the full description, command, source, and applicability tags. Library
+tabs split the catalog into recipes, tldr, cheat, user, and project entries.
+Search filters across titles, descriptions, commands, and keywords, requiring
+every typed word to match.
 
 | Key | Action |
 |---|---|

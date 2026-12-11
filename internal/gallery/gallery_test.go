@@ -11,16 +11,25 @@ import (
 func testEntries() []index.Entry {
 	return []index.Entry{
 		{
-			Title:       "Zeta",
-			Description: "Archive files",
-			Command:     "zip -r {{archive}} {{path}}",
-			Platform:    "linux",
-			Shell:       "posix",
-			Source:      "tldr linux",
-			Keywords:    []string{"compress"},
+			Title:       "git",
+			Description: "Show log with graph",
+			Command:     "git log --graph --oneline",
+			Source:      "https://github.com/tldr-pages/tldr/blob/main/pages/common/git-log.md",
 		},
 		{
-			Title:       "Alpha",
+			Title:       "git",
+			Description: "Show recent commits",
+			Command:     "git log --oneline -10",
+			Source:      "https://github.com/tldr-pages/tldr/blob/main/pages/common/git-log.md",
+		},
+		{
+			Title:       "Show working tree status",
+			Description: "Show working tree status",
+			Command:     "git status --short",
+			Source:      "user recipe /home/x/.config/how/recipes.json",
+		},
+		{
+			Title:       "List files",
 			Description: "List files",
 			Command:     "ls -la",
 			Platform:    "common",
@@ -28,31 +37,34 @@ func testEntries() []index.Entry {
 			Recipe:      true,
 		},
 		{
-			Title:       "Beta",
+			Title:       "rg",
 			Description: "Search text",
 			Command:     "rg {{pattern}}",
 			Platform:    "common",
-			Source:      "cheat",
+			Source:      "https://github.com/cheat/cheatsheets/blob/master/rg",
 			Keywords:    []string{"grep"},
 		},
 		{
-			Title:       "Beta duplicate",
-			Description: "Same command as Beta",
+			Title:       "rg",
+			Description: "Same command as Search text",
 			Command:     "rg {{pattern}}",
-			Source:      "cheat",
+			Source:      "https://github.com/cheat/cheatsheets/blob/master/rg",
 		},
 		{
-			Title:       "Gamma",
+			Title:       "Deploy the service",
 			Description: "Deploy the service",
 			Command:     "make deploy",
 			Source:      "project recipe /src/.how-recipes.json",
 			Project:     true,
 		},
 		{
-			Title:       "Delta",
-			Description: "Personal shortcut",
-			Command:     "echo hi",
-			Source:      "user recipe /home/x/.config/how/recipes.json",
+			Title:       "zip",
+			Description: "Archive files",
+			Command:     "zip -r {{archive}} {{path}}",
+			Platform:    "linux",
+			Shell:       "posix",
+			Source:      "https://github.com/tldr-pages/tldr/blob/main/pages/common/zip.md",
+			Keywords:    []string{"compress"},
 		},
 		{
 			Title:       "Empty",
@@ -73,18 +85,32 @@ func newTestModel(t *testing.T, opts Options) *Model {
 	return New(testEntries(), opts)
 }
 
-func TestNewSortsDropsEmptyAndDeduplicates(t *testing.T) {
+func TestNewGroupsCommandsAndDropsDuplicates(t *testing.T) {
 	m := newTestModel(t, Options{})
-	if got, want := m.Total(), 5; got != want {
+	if got, want := m.Total(), 7; got != want {
 		t.Fatalf("Total() = %d, want %d", got, want)
 	}
-	titles := make([]string, 0, m.Total())
-	for _, entry := range m.items {
-		titles = append(titles, entry.Title)
+	if got, want := len(m.groups), 5; got != want {
+		t.Fatalf("groups = %d, want %d", got, want)
 	}
-	want := []string{"Alpha", "Beta", "Delta", "Gamma", "Zeta"}
-	if strings.Join(titles, ",") != strings.Join(want, ",") {
-		t.Errorf("titles = %v, want %v", titles, want)
+	if got, want := m.groups[0].name, "git"; got != want {
+		t.Errorf("first group = %q, want %q", got, want)
+	}
+	if got, want := len(m.groups[0].entries), 3; got != want {
+		t.Errorf("git entries = %d, want %d", got, want)
+	}
+	if got, want := len(m.rows), 8; got != want {
+		t.Fatalf("rows = %d, want %d", got, want)
+	}
+	if m.rows[0].entry >= 0 {
+		t.Errorf("rows[0] = %+v, want a group header", m.rows[0])
+	}
+	if m.rows[4].entry < 0 {
+		t.Errorf("rows[4] = %+v, want a single-entry leaf", m.rows[4])
+	}
+	entry, ok := m.Selected()
+	if !ok || entry.Command != "git log --graph --oneline" {
+		t.Errorf("Selected() = %+v, want the first git leaf", entry)
 	}
 }
 
@@ -94,22 +120,25 @@ func TestFilterMatchesAllTermsAcrossFields(t *testing.T) {
 		query string
 		want  []string
 	}{
-		{"title", "list files", []string{"Alpha"}},
-		{"keyword", "grep", []string{"Beta"}},
-		{"description and keyword", "archive compress", []string{"Zeta"}},
-		{"command", "make deploy", []string{"Gamma"}},
-		{"source", "project recipe", []string{"Gamma"}},
+		{"title and description", "list files", []string{"ls -la"}},
+		{"keyword", "grep", []string{"rg {{pattern}}"}},
+		{"description and keyword", "archive compress", []string{"zip -r {{archive}} {{path}}"}},
+		{"command", "make deploy", []string{"make deploy"}},
+		{"command family", "git", []string{"git log --graph --oneline", "git log --oneline -10", "git status --short"}},
 		{"no match", "kubernetes", nil},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			m := newTestModel(t, Options{Query: tt.query})
-			got := make([]string, 0, m.Matches())
-			for _, position := range m.visible {
-				got = append(got, m.items[position].Title)
+			got := make([]string, 0, len(m.matched))
+			for _, position := range m.matched {
+				got = append(got, m.items[position].Command)
 			}
 			if strings.Join(got, ",") != strings.Join(tt.want, ",") {
 				t.Errorf("matches = %v, want %v", got, tt.want)
+			}
+			if len(m.matched) != m.Matches() {
+				t.Errorf("Matches() = %d, want %d", m.Matches(), len(m.matched))
 			}
 		})
 	}
@@ -118,9 +147,9 @@ func TestFilterMatchesAllTermsAcrossFields(t *testing.T) {
 func TestFacetsFilterAndCount(t *testing.T) {
 	m := newTestModel(t, Options{})
 	wantCounts := map[Facet]int{
-		FacetAll:     5,
+		FacetAll:     7,
 		FacetRecipes: 1,
-		FacetTLDR:    1,
+		FacetTLDR:    3,
 		FacetCheat:   1,
 		FacetUser:    1,
 		FacetProject: 1,
@@ -138,8 +167,18 @@ func TestFacetsFilterAndCount(t *testing.T) {
 	if got, want := m.Matches(), 1; got != want {
 		t.Errorf("Matches() = %d, want %d", got, want)
 	}
-	if entry, ok := m.Selected(); !ok || entry.Title != "Alpha" {
-		t.Errorf("Selected() = %+v, want Alpha", entry)
+	if entry, ok := m.Selected(); !ok || entry.Title != "List files" {
+		t.Errorf("Selected() = %+v, want List files", entry)
+	}
+
+	// A group that is multiple entries wide in All becomes a single line when
+	// only one entry survives the library filter.
+	m.Handle(Event{Key: KeyTab}) // tldr
+	if got, want := m.Matches(), 3; got != want {
+		t.Errorf("tldr Matches() = %d, want %d", got, want)
+	}
+	if got := len(m.groups); got != 2 {
+		t.Errorf("tldr groups = %d, want 2", got)
 	}
 }
 
@@ -153,6 +192,44 @@ func TestFacetCycleWraps(t *testing.T) {
 	if got, want := m.Facet(), FacetProject; got != want {
 		t.Errorf("Facet() after ShiftTab = %v, want %v", got, want)
 	}
+	if entry, ok := m.Selected(); !ok || entry.Command != "make deploy" {
+		t.Errorf("Selected() = %+v, want make deploy", entry)
+	}
+}
+
+func TestTreeSkipsGroupHeaders(t *testing.T) {
+	m := newTestModel(t, Options{})
+	if got, want := m.cursor, 1; got != want {
+		t.Fatalf("initial cursor = %d, want %d (first leaf)", got, want)
+	}
+	m.Handle(Event{Key: KeyUp})
+	if got := m.cursor; got != 1 {
+		t.Errorf("cursor after Up = %d, want 1; group headers are not selectable", got)
+	}
+	var commands []string
+	for i := 0; i < 3; i++ {
+		entry, ok := m.Selected()
+		if !ok {
+			t.Fatalf("cursor %d is not a leaf", m.cursor)
+		}
+		commands = append(commands, entry.Command)
+		m.Handle(Event{Key: KeyDown})
+	}
+	want := []string{"git log --graph --oneline", "git log --oneline -10", "git status --short"}
+	if strings.Join(commands, ",") != strings.Join(want, ",") {
+		t.Errorf("commands = %v, want %v", commands, want)
+	}
+	if entry, ok := m.Selected(); !ok || entry.Command != "ls -la" {
+		t.Errorf("fourth selection = %+v, want ls -la", entry)
+	}
+	m.Handle(Event{Key: KeyHome})
+	if entry, ok := m.Selected(); !ok || entry.Command != "git log --graph --oneline" {
+		t.Errorf("Home selection = %+v, want the first leaf", entry)
+	}
+	m.Handle(Event{Key: KeyEnd})
+	if entry, ok := m.Selected(); !ok || entry.Command != "zip -r {{archive}} {{path}}" {
+		t.Errorf("End selection = %+v, want the last leaf", entry)
+	}
 }
 
 func TestNavigationClampsAndScrolls(t *testing.T) {
@@ -165,8 +242,11 @@ func TestNavigationClampsAndScrolls(t *testing.T) {
 		}
 	}
 	m := New(entries, Options{Width: 60, Height: 10})
-	if rows := m.pageRows(); rows != 2 {
-		t.Fatalf("pageRows() = %d, want 2", rows)
+	if rows := m.pageRows(); rows != 5 {
+		t.Fatalf("pageRows() = %d, want 5", rows)
+	}
+	if got, want := len(m.rows), 31; got != want {
+		t.Fatalf("rows = %d, want %d", got, want)
 	}
 	for i := 0; i < 10; i++ {
 		m.Handle(Event{Key: KeyDown})
@@ -263,5 +343,78 @@ func TestResizeRaisesMinimum(t *testing.T) {
 	m := New(nil, Options{Width: 5, Height: 2})
 	if m.width != minWidth || m.height != minHeight {
 		t.Errorf("size = %dx%d, want %dx%d", m.width, m.height, minWidth, minHeight)
+	}
+}
+
+func TestCommandNameAndSuffix(t *testing.T) {
+	tests := []struct {
+		command string
+		name    string
+		suffix  string
+	}{
+		{"git log --graph", "git", "log --graph"},
+		{"GIT_LFS_SKIP_SMUDGE=1 git clone x", "git", "GIT_LFS_SKIP_SMUDGE=1 clone x"},
+		{"ls", "ls", ""},
+		{"  ", "", ""},
+		{"{{command}} --flag", "{{command}}", "--flag"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.command, func(t *testing.T) {
+			if got := commandName(tt.command); got != tt.name {
+				t.Errorf("commandName() = %q, want %q", got, tt.name)
+			}
+			if got := commandSuffix(tt.command, tt.name); got != tt.suffix {
+				t.Errorf("commandSuffix() = %q, want %q", got, tt.suffix)
+			}
+		})
+	}
+}
+
+func TestGroupNameUsesPageTitleForSnippets(t *testing.T) {
+	tests := []struct {
+		name  string
+		entry index.Entry
+		want  string
+	}{
+		{
+			name:  "cheat page title",
+			entry: index.Entry{Title: "chmod", Command: "0 - none (---)", Source: "https://github.com/cheat/cheatsheets/blob/master/chmod"},
+			want:  "chmod",
+		},
+		{
+			name:  "tldr multi-word title falls back to command",
+			entry: index.Entry{Title: "git log", Command: "git log --graph", Source: "https://github.com/tldr-pages/tldr/blob/main/pages/common/git-log.md"},
+			want:  "git",
+		},
+		{
+			name:  "recipe uses command",
+			entry: index.Entry{Title: "Deploy the service", Command: "make deploy", Recipe: true},
+			want:  "make",
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := groupName(tt.entry); got != tt.want {
+				t.Errorf("groupName() = %q, want %q", got, tt.want)
+			}
+		})
+	}
+}
+
+func TestGroupSortPutsPunctuationLast(t *testing.T) {
+	entries := []index.Entry{
+		{Title: "exclaim", Command: "!foo", Recipe: true},
+		{Title: "dollar", Command: "$bar", Recipe: true},
+		{Title: "git", Command: "git status", Recipe: true},
+		{Title: "zsh", Command: "zsh -f", Recipe: true},
+	}
+	m := New(entries, Options{})
+	names := make([]string, 0, len(m.groups))
+	for _, g := range m.groups {
+		names = append(names, g.name)
+	}
+	want := []string{"git", "zsh", "!foo", "$bar"}
+	if strings.Join(names, ",") != strings.Join(want, ",") {
+		t.Errorf("group order = %v, want %v", names, want)
 	}
 }

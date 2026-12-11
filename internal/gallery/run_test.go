@@ -33,7 +33,7 @@ func TestRunSelectsEnteredEntry(t *testing.T) {
 	if !selection.OK {
 		t.Fatal("Run() returned no selection")
 	}
-	if got, want := selection.Entry.Command, "ls -la"; got != want {
+	if got, want := selection.Entry.Command, "git log --graph --oneline"; got != want {
 		t.Errorf("selected command = %q, want %q", got, want)
 	}
 }
@@ -44,13 +44,14 @@ func TestRunCopiesWithOSC52(t *testing.T) {
 	if _, err := Run(context.Background(), m, strings.NewReader("cq"), &out); err != nil {
 		t.Fatalf("Run() error = %v", err)
 	}
-	want := OSC52("ls -la")
+	const command = "git log --graph --oneline"
+	want := OSC52(command)
 	if !strings.Contains(out.String(), want) {
-		t.Errorf("Run() output does not contain the clipboard sequence for %q", "ls -la")
+		t.Errorf("Run() output does not contain the clipboard sequence for %q", command)
 	}
 	payload := strings.TrimSuffix(strings.TrimPrefix(want, "\x1b]52;c;"), "\x07")
 	decoded, err := base64.StdEncoding.DecodeString(payload)
-	if err != nil || string(decoded) != "ls -la" {
-		t.Errorf("clipboard payload = %q, want %q", decoded, "ls -la")
+	if err != nil || string(decoded) != command {
+		t.Errorf("clipboard payload = %q, want %q", decoded, command)
 	}
 }

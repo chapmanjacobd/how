@@ -112,7 +112,7 @@ func (m *Model) titleRight() string {
 		return sanitize("/"+string(m.query)) + "▏ "
 	}
 	if query := m.Query(); query != "" {
-		return sanitize("filter: "+query) + " · " + strconv.Itoa(len(m.visible)) + "/" + strconv.Itoa(len(m.items)) + " "
+		return sanitize("filter: "+query) + " · " + strconv.Itoa(len(m.matched)) + "/" + strconv.Itoa(len(m.items)) + " "
 	}
 	return strconv.Itoa(len(m.items)) + " commands "
 }
@@ -143,45 +143,64 @@ func (m *Model) viewRule(l layout) string {
 }
 
 func (m *Model) viewContentRow(l layout, row int, detail []seg) string {
-	listText, selected := m.listRowText(row)
-	style := ""
-	if selected {
-		style = sgrReverse
+	list, selected := m.listRowSegs(row)
+	list = fitSegs(list, l.listWidth)
+	if selected && m.color {
+		for i := range list {
+			list[i].style = sgrReverse
+		}
 	}
-	list := m.styled(style, fitPlain(listText, l.listWidth))
 	if !l.showDetail {
-		return renderSegs([]seg{list}, l.width)
+		return renderSegs(list, l.width)
 	}
 	detailText, detailStyle := "", ""
 	if row < len(detail) {
 		detailText = detail[row].text
 		detailStyle = detail[row].style
 	}
-	separator := m.styled(sgrDim, "│ ")
-	body := m.styled(detailStyle, fitPlain(detailText, l.detailWidth))
-	return renderSegs([]seg{list, separator, body}, l.width)
+	segs := append(list, m.styled(sgrDim, "│ "))
+	segs = append(segs, m.styled(detailStyle, fitPlain(detailText, l.detailWidth)))
+	return renderSegs(segs, l.width)
 }
 
-func (m *Model) listRowText(row int) (string, bool) {
-	index := m.offset + row/2
-	if index >= len(m.visible) {
-		return "", false
+// listRowSegs renders one line of the tree. Group headings carry the command
+// name once; child rows show only the remaining command and the description.
+func (m *Model) listRowSegs(row int) ([]seg, bool) {
+	if row < 0 || row >= len(m.rows) {
+		return nil, false
 	}
-	selected := index == m.cursor
-	entry := m.items[m.visible[index]]
-	digits := len(strconv.Itoa(len(m.visible)))
-	if digits < 1 {
-		digits = 1
-	}
-	gutter := fmt.Sprintf("%*d ", digits, index+1)
-	marker := "  "
+	r := m.rows[row]
+	selected := row == m.cursor
+	cursor := "  "
 	if selected {
-		marker = "▸ "
+		cursor = "▌ "
 	}
-	if row%2 == 0 {
-		return marker + gutter + entry.Title, selected
+	if r.entry < 0 {
+		g := m.groups[r.group]
+		return []seg{
+			{text: cursor},
+			m.styled(sgrBold, g.name),
+			m.styled(sgrDim, "  ("+strconv.Itoa(len(g.entries))+")"),
+		}, selected
 	}
-	return "  " + strings.Repeat(" ", len(gutter)) + entry.Command, selected
+	entry := m.items[r.entry]
+	g := m.groups[r.group]
+	description := entryDescription(entry)
+	if len(g.entries) > 1 {
+		suffix := commandSuffix(entry.Command, g.name)
+		segs := []seg{{text: cursor + "  "}}
+		if suffix != "" {
+			segs = append(segs, m.styled(sgrAccent, suffix), seg{text: "  "})
+		}
+		segs = append(segs, m.styled(sgrDim, description))
+		return segs, selected
+	}
+	return []seg{
+		{text: cursor},
+		m.styled(sgrAccent, entry.Command),
+		{text: "  "},
+		m.styled(sgrDim, description),
+	}, selected
 }
 
 func (m *Model) detailSegs(w int) []seg {
@@ -242,7 +261,8 @@ func (m *Model) detailSegs(w int) []seg {
 func (m *Model) viewStatus(l layout) string {
 	text := m.status
 	if text == "" {
-		text = fmt.Sprintf("%d of %d commands · library: %s", len(m.visible), len(m.items), m.facet)
+		text = fmt.Sprintf("%d of %d commands · %d groups · library: %s",
+			len(m.matched), len(m.items), len(m.groups), m.facet)
 		if query := m.Query(); query != "" {
 			text += " · filter: " + query
 		}
@@ -312,6 +332,32 @@ func renderSegs(segs []seg, w int) string {
 		b.WriteString(strings.Repeat(" ", w-used))
 	}
 	return b.String()
+}
+
+// fitSegs pads or truncates a segment list to exactly w cells so it can be
+// composed beside another pane without the last segment swallowing the split.
+func fitSegs(segs []seg, w int) []seg {
+	out := make([]seg, 0, len(segs)+1)
+	used := 0
+	for _, s := range segs {
+		if used >= w {
+			break
+		}
+		text := sanitize(s.text)
+		remaining := w - used
+		if displayWidth(text) > remaining {
+			text = truncatePlain(text, remaining)
+		}
+		if text == "" {
+			continue
+		}
+		out = append(out, seg{text: text, style: s.style})
+		used += displayWidth(text)
+	}
+	if used < w {
+		out = append(out, seg{text: strings.Repeat(" ", w-used)})
+	}
+	return out
 }
 
 // fitPlain truncates or pads text to exactly w terminal cells.

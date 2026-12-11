@@ -38,16 +38,35 @@ func TestViewFillsEveryLine(t *testing.T) {
 func TestViewShowsSelectedEntryAndDetail(t *testing.T) {
 	m := newTestModel(t, Options{Width: 100, Height: 24})
 	view := m.View()
-	for _, want := range []string{"▸", "Alpha", "List files", "ls -la", "read-only", "source:", "recipe"} {
+	for _, want := range []string{"▌", "git", "(3)", "Show log with graph", "git log --graph --oneline", "read-only", "source:"} {
 		if !strings.Contains(view, want) {
 			t.Errorf("View() does not contain %q:\n%s", want, view)
 		}
 	}
 }
 
+func TestViewUsesTreeGrouping(t *testing.T) {
+	m := newTestModel(t, Options{Width: 100, Height: 24})
+	view := m.View()
+	if !strings.Contains(view, "  git  (3)") {
+		t.Errorf("View() does not show the git group header:\n%s", view)
+	}
+	if !strings.Contains(view, "▌   log --graph --oneline") {
+		t.Errorf("View() does not show the selected child without repeating the command name:\n%s", view)
+	}
+	if !strings.Contains(view, "  ls -la  List files") {
+		t.Errorf("View() does not show a single-entry command on one line:\n%s", view)
+	}
+	for _, line := range strings.Split(view, "\n") {
+		if strings.Contains(line, "▌   git log") {
+			t.Errorf("selected child repeats the group name: %q", line)
+		}
+	}
+}
+
 func TestViewShowsActiveFacetAndStatus(t *testing.T) {
 	m := newTestModel(t, Options{Width: 100, Height: 24})
-	if view := m.View(); !strings.Contains(view, "[All 5]") {
+	if view := m.View(); !strings.Contains(view, "[All 7]") {
 		t.Errorf("View() does not mark the All facet:\n%s", view)
 	}
 	m.Handle(Event{Key: KeyTab})
@@ -97,7 +116,7 @@ func TestViewNoMatchesExplainsFilter(t *testing.T) {
 	if !strings.Contains(view, "No commands match") {
 		t.Errorf("View() does not explain an empty filter:\n%s", view)
 	}
-	if !strings.Contains(view, "0 of 5 commands") {
+	if !strings.Contains(view, "0 of 7 commands") {
 		t.Errorf("View() does not report the match count:\n%s", view)
 	}
 }
@@ -170,5 +189,20 @@ func TestFitPlainPadsAndTruncates(t *testing.T) {
 	}
 	if got, want := fitPlain("hello world", 8), "hello w…"; got != want {
 		t.Errorf("fitPlain() = %q, want %q", got, want)
+	}
+}
+
+func TestFitSegsPadsAndLeavesRoomForTheNextPane(t *testing.T) {
+	segs := []seg{{text: "git", style: sgrBold}, {text: "  (3)"}}
+	fitted := fitSegs(segs, 12)
+	if got, want := displayWidth(renderSegs(fitted, 12)), 12; got != want {
+		t.Errorf("fitted width = %d, want %d", got, want)
+	}
+	line := renderSegs(append(fitted, seg{text: "│"}), 13)
+	if got := displayWidth(line); got != 13 {
+		t.Errorf("composed width = %d, want 13", got)
+	}
+	if !strings.Contains(line, "│") {
+		t.Errorf("composed line dropped the separator: %q", line)
 	}
 }

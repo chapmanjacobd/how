@@ -6,6 +6,8 @@ package gallery
 import (
 	"sort"
 	"strings"
+	"unicode"
+	"unicode/utf8"
 
 	"github.com/chapmanjacobd/how/internal/index"
 )
@@ -87,10 +89,26 @@ type Selection struct {
 	OK    bool
 }
 
+// group collects entries that share a command name. Groups with one entry are
+// rendered as a single line; larger groups get a header and indented children.
+type group struct {
+	name    string
+	entries []int
+}
+
+// row is one rendered list line. A header row has entry < 0 and is not
+// selectable.
+type row struct {
+	group int
+	entry int
+}
+
 // Model is the pure state behind the gallery view. Terminal I/O belongs to Run.
 type Model struct {
 	items       []index.Entry
-	visible     []int
+	matched     []int
+	groups      []group
+	rows        []row
 	facetCounts [facetCount]int
 	query       []rune
 	facet       Facet
@@ -105,8 +123,7 @@ type Model struct {
 }
 
 // New builds a gallery model. Entries with no command are dropped, duplicate
-// commands are collapsed, and the rest are sorted by title so browsing is
-// predictable.
+// commands are collapsed, and the rest are grouped by command name.
 func New(entries []index.Entry, opts Options) *Model {
 	if opts.Width <= 0 {
 		opts.Width = 80
@@ -127,7 +144,7 @@ func New(entries []index.Entry, opts Options) *Model {
 	}
 	m.Resize(m.width, m.height)
 	m.items = normalizeEntries(entries)
-	m.applyFilter(true)
+	m.applyFilter()
 	return m
 }
 
@@ -154,16 +171,12 @@ func normalizeEntries(entries []index.Entry) []index.Entry {
 	return out
 }
 
-func (m *Model) applyFilter(reset bool) {
-	if reset {
-		m.cursor = 0
-		m.offset = 0
-	}
+func (m *Model) applyFilter() {
 	terms := strings.Fields(strings.ToLower(string(m.query)))
 	for i := range m.facetCounts {
 		m.facetCounts[i] = 0
 	}
-	m.visible = m.visible[:0]
+	m.matched = m.matched[:0]
 	for i := range m.items {
 		if !matchesTerms(m.items[i], terms) {
 			continue
@@ -172,11 +185,64 @@ func (m *Model) applyFilter(reset bool) {
 		m.facetCounts[facet]++
 		m.facetCounts[FacetAll]++
 		if m.facet == FacetAll || m.facet == facet {
-			m.visible = append(m.visible, i)
+			m.matched = append(m.matched, i)
 		}
 	}
-	m.clampSelection()
+	m.buildGroups()
+	m.buildRows()
+	if len(m.rows) == 0 {
+		m.cursor = 0
+		m.offset = 0
+		return
+	}
+	m.cursor = m.firstLeaf()
+	m.offset = 0
 	m.ensureVisible()
+}
+
+// buildGroups collects matching entries under their command name and sorts the
+// groups alphabetically, with punctuation-only names after letters and digits.
+func (m *Model) buildGroups() {
+	m.groups = m.groups[:0]
+	positions := make(map[string]int, len(m.matched))
+	for _, itemIndex := range m.matched {
+		name := groupName(m.items[itemIndex])
+		key := strings.ToLower(name)
+		if key == "" {
+			name = "?"
+			key = "?"
+		}
+		position, ok := positions[key]
+		if !ok {
+			position = len(m.groups)
+			positions[key] = position
+			m.groups = append(m.groups, group{name: name})
+		}
+		m.groups[position].entries = append(m.groups[position].entries, itemIndex)
+	}
+	sort.SliceStable(m.groups, func(i, j int) bool {
+		left := groupSortKey(m.groups[i].name)
+		right := groupSortKey(m.groups[j].name)
+		if left != right {
+			return left < right
+		}
+		return m.groups[i].name < m.groups[j].name
+	})
+}
+
+func (m *Model) buildRows() {
+	m.rows = m.rows[:0]
+	for groupIndex := range m.groups {
+		entries := m.groups[groupIndex].entries
+		if len(entries) == 1 {
+			m.rows = append(m.rows, row{group: groupIndex, entry: entries[0]})
+			continue
+		}
+		m.rows = append(m.rows, row{group: groupIndex, entry: -1})
+		for _, itemIndex := range entries {
+			m.rows = append(m.rows, row{group: groupIndex, entry: itemIndex})
+		}
+	}
 }
 
 func matchesTerms(entry index.Entry, terms []string) bool {
@@ -189,8 +255,6 @@ func matchesTerms(entry index.Entry, terms []string) bool {
 	b.WriteString(strings.ToLower(entry.Description))
 	b.WriteByte(' ')
 	b.WriteString(strings.ToLower(entry.Command))
-	b.WriteByte(' ')
-	b.WriteString(strings.ToLower(entry.Source))
 	for _, keyword := range entry.Keywords {
 		b.WriteByte(' ')
 		b.WriteString(strings.ToLower(keyword))
@@ -204,18 +268,98 @@ func matchesTerms(entry index.Entry, terms []string) bool {
 	return true
 }
 
-func (m *Model) clampSelection() {
-	if len(m.visible) == 0 {
-		m.cursor = 0
-		m.offset = 0
-		return
+// groupName picks the heading for an entry. tldr and cheat pages name the
+// program in their title, which is more reliable than the first token of a
+// free-form snippet. Recipes use the command they actually run.
+func groupName(entry index.Entry) string {
+	switch facetOf(entry) {
+	case FacetTLDR, FacetCheat:
+		title := strings.TrimSpace(entry.Title)
+		if title != "" && !strings.ContainsAny(title, " \t") {
+			return title
+		}
 	}
-	if m.cursor >= len(m.visible) {
-		m.cursor = len(m.visible) - 1
+	return commandName(entry.Command)
+}
+
+// commandName returns the program a command invokes, skipping a leading
+// environment assignment such as GIT_LFS_SKIP_SMUDGE=1.
+func commandName(command string) string {
+	for _, word := range strings.Fields(command) {
+		if isEnvAssignment(word) {
+			continue
+		}
+		return word
 	}
-	if m.cursor < 0 {
-		m.cursor = 0
+	return ""
+}
+
+// commandSuffix removes the group's command name from a command so child rows
+// do not repeat the heading. Prefix environment assignments stay in place.
+func commandSuffix(command, name string) string {
+	if name == "" {
+		return ""
 	}
+	fields := strings.Fields(command)
+	for i, word := range fields {
+		if isEnvAssignment(word) {
+			continue
+		}
+		if !strings.EqualFold(word, name) {
+			break
+		}
+		rest := make([]string, 0, len(fields)-1)
+		rest = append(rest, fields[:i]...)
+		rest = append(rest, fields[i+1:]...)
+		return strings.Join(rest, " ")
+	}
+	return command
+}
+
+func groupSortKey(name string) string {
+	if name == "" {
+		return "\uffff"
+	}
+	r, _ := utf8.DecodeRuneInString(name)
+	if !unicode.IsLetter(r) && !unicode.IsDigit(r) {
+		return "\uffff" + strings.ToLower(name)
+	}
+	return strings.ToLower(name)
+}
+
+func entryDescription(entry index.Entry) string {
+	if description := strings.TrimSpace(entry.Description); description != "" {
+		return description
+	}
+	return entry.Title
+}
+
+// isEnvAssignment reports whether word is an uppercase NAME=value token with
+// an unquoted alphanumeric value. It mirrors the search package's rule so the
+// gallery groups by the program that actually runs.
+func isEnvAssignment(word string) bool {
+	name, value, ok := strings.Cut(word, "=")
+	if !ok || name == "" || value == "" {
+		return false
+	}
+	for i := 0; i < len(name); i++ {
+		c := name[i]
+		if c == '_' || c >= 'A' && c <= 'Z' {
+			continue
+		}
+		if i > 0 && c >= '0' && c <= '9' {
+			continue
+		}
+		return false
+	}
+	for i := 0; i < len(value); i++ {
+		c := value[i]
+		if c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' {
+			continue
+		}
+		return false
+	}
+	return true
 }
 
 // Resize updates the viewport. Values below the usable minimum are raised so a
@@ -242,7 +386,7 @@ func (m *Model) Facet() Facet { return m.facet }
 func (m *Model) Total() int { return len(m.items) }
 
 // Matches returns the number of entries visible under the current filter.
-func (m *Model) Matches() int { return len(m.visible) }
+func (m *Model) Matches() int { return len(m.matched) }
 
 // Status returns the transient status message, if any.
 func (m *Model) Status() string { return m.status }
@@ -250,12 +394,16 @@ func (m *Model) Status() string { return m.status }
 // SetStatus records a transient message shown above the help line.
 func (m *Model) SetStatus(status string) { m.status = status }
 
-// Selected returns the highlighted entry.
+// Selected returns the highlighted entry. Group headers are never selectable.
 func (m *Model) Selected() (index.Entry, bool) {
-	if m.cursor < 0 || m.cursor >= len(m.visible) {
+	if m.cursor < 0 || m.cursor >= len(m.rows) {
 		return index.Entry{}, false
 	}
-	return m.items[m.visible[m.cursor]], true
+	r := m.rows[m.cursor]
+	if r.entry < 0 {
+		return index.Entry{}, false
+	}
+	return m.items[r.entry], true
 }
 
 // Selection wraps Selected for the terminal driver's return value.
@@ -276,7 +424,7 @@ func (m *Model) Handle(event Event) Action {
 	case KeyEsc:
 		if len(m.query) > 0 {
 			m.query = nil
-			m.applyFilter(true)
+			m.applyFilter()
 		}
 		return ActionNone
 	case KeyEnter:
@@ -296,9 +444,9 @@ func (m *Model) Handle(event Event) Action {
 	case KeyPageDown, KeyCtrlF, KeyCtrlD:
 		m.move(m.pageRows())
 	case KeyHome:
-		m.jump(0)
+		m.jumpFirst()
 	case KeyEnd:
-		m.jump(len(m.visible) - 1)
+		m.jumpLast()
 	case KeyTab:
 		m.cycleFacet(1)
 	case KeyShiftTab:
@@ -322,9 +470,9 @@ func (m *Model) Handle(event Event) Action {
 		case 'l':
 			m.move(m.pageRows())
 		case 'g':
-			m.jump(0)
+			m.jumpFirst()
 		case 'G':
-			m.jump(len(m.visible) - 1)
+			m.jumpLast()
 		case 'f':
 			m.cycleFacet(1)
 		case 'F':
@@ -341,15 +489,15 @@ func (m *Model) handleSearch(event Event) Action {
 	case KeyEsc:
 		m.query = nil
 		m.searching = false
-		m.applyFilter(true)
+		m.applyFilter()
 	case KeyBackspace:
 		if len(m.query) > 0 {
 			m.query = m.query[:len(m.query)-1]
-			m.applyFilter(true)
+			m.applyFilter()
 		}
 	case KeyCtrlU:
 		m.query = nil
-		m.applyFilter(true)
+		m.applyFilter()
 	case KeyUp:
 		m.move(-1)
 	case KeyDown:
@@ -361,42 +509,82 @@ func (m *Model) handleSearch(event Event) Action {
 	case KeyRune:
 		if event.Rune >= 0x20 && event.Rune != 0x7f {
 			m.query = append(m.query, event.Rune)
-			m.applyFilter(true)
+			m.applyFilter()
 		}
 	}
 	return ActionNone
 }
 
+func (m *Model) firstLeaf() int {
+	for i, r := range m.rows {
+		if r.entry >= 0 {
+			return i
+		}
+	}
+	return 0
+}
+
+func (m *Model) lastLeaf() int {
+	for i := len(m.rows) - 1; i >= 0; i-- {
+		if m.rows[i].entry >= 0 {
+			return i
+		}
+	}
+	return 0
+}
+
 func (m *Model) move(delta int) {
-	if len(m.visible) == 0 {
+	if delta == 0 || len(m.rows) == 0 {
 		return
 	}
-	m.cursor += delta
-	m.clampSelection()
+	step := 1
+	if delta < 0 {
+		step = -1
+		delta = -delta
+	}
+	position := m.cursor
+	for delta > 0 {
+		next := position + step
+		for next >= 0 && next < len(m.rows) && m.rows[next].entry < 0 {
+			next += step
+		}
+		if next < 0 || next >= len(m.rows) {
+			break
+		}
+		position = next
+		delta--
+	}
+	m.cursor = position
 	m.ensureVisible()
 }
 
-func (m *Model) jump(index int) {
-	if len(m.visible) == 0 {
+func (m *Model) jumpFirst() {
+	if len(m.rows) == 0 {
 		return
 	}
-	m.cursor = index
-	m.clampSelection()
+	m.cursor = m.firstLeaf()
+	m.ensureVisible()
+}
+
+func (m *Model) jumpLast() {
+	if len(m.rows) == 0 {
+		return
+	}
+	m.cursor = m.lastLeaf()
 	m.ensureVisible()
 }
 
 func (m *Model) cycleFacet(delta int) {
 	m.facet = Facet((int(m.facet) + delta + int(facetCount)) % int(facetCount))
-	m.applyFilter(true)
+	m.applyFilter()
 }
 
 func (m *Model) pageRows() int {
 	l := m.layout()
-	rows := l.content / 2
-	if rows < 1 {
-		rows = 1
+	if l.content < 1 {
+		return 1
 	}
-	return rows
+	return l.content
 }
 
 func (m *Model) ensureVisible() {
@@ -410,7 +598,7 @@ func (m *Model) ensureVisible() {
 	if m.offset < 0 {
 		m.offset = 0
 	}
-	maxOffset := len(m.visible) - rows
+	maxOffset := len(m.rows) - rows
 	if maxOffset < 0 {
 		maxOffset = 0
 	}
