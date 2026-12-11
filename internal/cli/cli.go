@@ -813,7 +813,7 @@ func (c *CLI) docsProgressWith(w io.Writer, now func() time.Time) app.DocsProgre
 	return app.DocsProgress{
 		Begin: func(firstRun bool) {
 			if firstRun {
-				c.print(w, "how: first run: reading local man pages and completions (only done once)\n")
+				c.print(w, "how: first run: reading local man pages and completions\n")
 			}
 		},
 		Update: func(done, total int, name string) {
