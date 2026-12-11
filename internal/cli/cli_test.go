@@ -662,7 +662,7 @@ func TestDocsProgressReportsBarAndSummary(t *testing.T) {
 	progress.Update(1, 2, "git-log")
 	progress.Finish(2)
 	got := out.String()
-	if !strings.Contains(got, "first run") || !strings.Contains(got, "only done once") {
+	if !strings.Contains(got, "first run") || !strings.Contains(got, "reading local man pages and completions") {
 		t.Errorf("docsProgress output = %q, want a one-time first-run explanation", got)
 	}
 	if !strings.Contains(got, "reading local docs") {
