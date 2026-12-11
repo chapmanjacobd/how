@@ -143,7 +143,7 @@ func (m *Model) viewRule(l layout) string {
 }
 
 func (m *Model) viewContentRow(l layout, row int, detail []seg) string {
-	list, selected := m.listRowSegs(row)
+	list, selected := m.listRowSegs(m.offset + row)
 	list = fitSegs(list, l.listWidth)
 	if selected && m.color {
 		for i := range list {

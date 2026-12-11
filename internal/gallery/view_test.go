@@ -64,6 +64,32 @@ func TestViewUsesTreeGrouping(t *testing.T) {
 	}
 }
 
+func TestViewUsesOffsetForScrolledRows(t *testing.T) {
+	entries := make([]index.Entry, 20)
+	for i := range entries {
+		entries[i] = index.Entry{
+			Title:       fmt.Sprintf("Entry %02d", i),
+			Description: "command",
+			Command:     fmt.Sprintf("cmd%02d run", i),
+		}
+	}
+	m := New(entries, Options{Width: 60, Height: 10})
+	for i := 0; i < 6; i++ {
+		m.Handle(Event{Key: KeyDown})
+	}
+
+	if m.offset == 0 {
+		t.Fatal("offset = 0, want a scrolled viewport")
+	}
+	view := m.View()
+	if !strings.Contains(view, "cmd06 run") {
+		t.Errorf("View() does not show the selected scrolled row:\n%s", view)
+	}
+	if strings.Contains(view, "cmd00 run") {
+		t.Errorf("View() still shows rows before the viewport offset:\n%s", view)
+	}
+}
+
 func TestViewShowsActiveFacetAndStatus(t *testing.T) {
 	m := newTestModel(t, Options{Width: 100, Height: 24})
 	if view := m.View(); !strings.Contains(view, "[All 7]") {
