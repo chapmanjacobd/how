@@ -110,11 +110,11 @@ func (s *Searcher) WithDisplayServer(name string) *Searcher {
 	return s
 }
 
-// Random returns up to limit randomly chosen entries that are compatible with
-// the active platform, shell, and display environment. It does not build the
-// ranking structures, so displaying a sample stays cheap.
-func Random(idx *index.Index, platform, shellName, displayServer string, limit int) []Result {
-	if idx == nil || limit <= 0 || idx.Count() == 0 {
+// Entries returns every entry compatible with the active platform, shell, and
+// display environment, deduplicated by command and kept in index order. It is
+// the browsing counterpart to Random and never builds ranking structures.
+func Entries(idx *index.Index, platform, shellName, displayServer string) []index.Entry {
+	if idx == nil || idx.Count() == 0 {
 		return nil
 	}
 	s := &Searcher{idx: idx, platform: platform, shell: normalizeShell(shellName), displayServer: displayServer}
@@ -130,6 +130,17 @@ func Random(idx *index.Index, platform, shellName, displayServer string, limit i
 		seen[entry.Command] = true
 		candidates = append(candidates, entry)
 	}
+	return candidates
+}
+
+// Random returns up to limit randomly chosen entries that are compatible with
+// the active platform, shell, and display environment. It does not build the
+// ranking structures, so displaying a sample stays cheap.
+func Random(idx *index.Index, platform, shellName, displayServer string, limit int) []Result {
+	if idx == nil || limit <= 0 || idx.Count() == 0 {
+		return nil
+	}
+	candidates := Entries(idx, platform, shellName, displayServer)
 	if len(candidates) == 0 {
 		return nil
 	}

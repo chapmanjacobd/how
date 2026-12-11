@@ -19,6 +19,7 @@ import (
 	"github.com/chapmanjacobd/how/internal/app"
 	"github.com/chapmanjacobd/how/internal/config"
 	"github.com/chapmanjacobd/how/internal/fetch"
+	"github.com/chapmanjacobd/how/internal/gallery"
 	"github.com/chapmanjacobd/how/internal/manifest"
 	"github.com/chapmanjacobd/how/internal/search"
 	"github.com/chapmanjacobd/how/internal/shell"
@@ -32,6 +33,10 @@ type CLI struct {
 	Stderr  io.Writer
 	Stdin   io.Reader
 	Paths   xdg.Paths
+
+	// GalleryRun overrides the interactive gallery driver in tests. A nil
+	// value uses gallery.Run.
+	GalleryRun func(context.Context, *gallery.Model, io.Reader, io.Writer) (gallery.Selection, error)
 
 	writeErr error
 }
@@ -127,6 +132,10 @@ func (c *CLI) run(ctx context.Context, args []string) int {
 	case "random":
 		if isFlagInvocation(args[1:]) {
 			return c.runRandom(ctx, args[1:])
+		}
+	case "gallery":
+		if isFlagInvocation(args[1:]) {
+			return c.runGallery(ctx, args[1:])
 		}
 	case "model":
 		if isFlagInvocation(args[1:]) {
@@ -394,6 +403,98 @@ func (c *CLI) runRandom(ctx context.Context, args []string) int {
 	})
 }
 
+func (c *CLI) runGallery(ctx context.Context, args []string) int {
+	fs := flag.NewFlagSet("gallery", flag.ContinueOnError)
+	fs.SetOutput(c.Stderr)
+	fs.Usage = func() { c.galleryUsage(c.Stderr) }
+
+	var query, platform, shellName, displayServer string
+	var noColor, help bool
+	fs.BoolVar(&help, "h", false, "show gallery help")
+	fs.BoolVar(&help, "help", false, "show gallery help")
+	fs.StringVar(&query, "query", "", "initial search filter")
+	fs.BoolVar(&noColor, "no-color", false, "disable color")
+	fs.StringVar(&platform, "platform", "", "tldr platform: auto, common, linux, osx, windows, android, freebsd, netbsd, openbsd, sunos")
+	fs.StringVar(&shellName, "shell", "", "shell family: auto, common, posix, bash, zsh, fish, nushell, elvish, xonsh, murex, powershell, cmd")
+	fs.StringVar(&displayServer, "display-server", "", "display environment: auto, common, x11, wayland, windows, macos")
+	if err := fs.Parse(args); err != nil {
+		return 2
+	}
+	if help {
+		c.galleryUsage(c.Stdout)
+		return 0
+	}
+	if fs.NArg() > 0 {
+		c.println(c.Stderr, "how gallery: unexpected arguments:", strings.Join(fs.Args(), " "))
+		return 2
+	}
+	if c.GalleryRun == nil && !(c.stdinIsTerminal() && c.stdoutIsTerminal()) {
+		c.println(c.Stderr, "how gallery: needs an interactive terminal; try `how random --table` for a pipe")
+		return 2
+	}
+
+	a, _, err := c.setup()
+	if err != nil {
+		c.println(c.Stderr, "how:", err)
+		return 1
+	}
+	browse, err := a.Browse(ctx, app.BrowseOptions{
+		Platform:      platform,
+		Shell:         shellName,
+		DisplayServer: displayServer,
+	})
+	if err != nil {
+		c.println(c.Stderr, "how gallery:", err)
+		return 1
+	}
+	if len(browse.Entries) == 0 {
+		c.println(c.Stderr, "how gallery: no compatible commands; try relaxing --platform, --shell, or --display-server")
+		return 1
+	}
+
+	model := gallery.New(browse.Entries, gallery.Options{
+		Width:       80,
+		Height:      24,
+		Color:       !noColor && os.Getenv("NO_COLOR") == "" && c.stdoutIsTerminal(),
+		Query:       query,
+		Environment: browse.Platform + "/" + browse.Shell + "/" + browse.DisplayServer,
+	})
+	run := c.GalleryRun
+	if run == nil {
+		run = gallery.Run
+	}
+	selection, err := run(ctx, model, c.Stdin, c.Stdout)
+	if err != nil && !errors.Is(err, context.Canceled) {
+		c.println(c.Stderr, "how gallery:", err)
+		return 1
+	}
+	if !selection.OK {
+		return 0
+	}
+	c.print(c.Stderr, "# %s — %s\n", selection.Entry.Title, selection.Entry.Description)
+	c.println(c.Stdout, selection.Entry.Command)
+	return 0
+}
+
+func (c *CLI) galleryUsage(w io.Writer) {
+	c.print(w, "%s", `how gallery - browse the command reference table in a terminal
+
+Usage:
+  how gallery [--query TEXT] [--platform NAME] [--shell NAME]
+              [--display-server NAME] [--no-color]
+
+The gallery is read-only: it never runs a command. Enter prints the selected
+command after leaving the browser, c copies it with OSC 52, and q quits.
+
+Keys:
+  ↑/↓, j/k         move            PgUp/PgDn, ←/→   page
+  g/G, Home/End    first/last      /                search
+  Tab, f/F         next/prev library facet
+  c                copy command    Enter            print command
+  q, Ctrl+C        quit            Esc              clear filter
+`)
+}
+
 func (c *CLI) runQuery(ctx context.Context, args []string) int {
 	fs := flag.NewFlagSet("how", flag.ContinueOnError)
 	fs.SetOutput(c.Stderr)
@@ -653,6 +754,11 @@ func (c *CLI) stdinIsTerminal() bool {
 	return ok && term.IsTerminal(int(f.Fd()))
 }
 
+func (c *CLI) stdoutIsTerminal() bool {
+	f, ok := c.Stdout.(*os.File)
+	return ok && term.IsTerminal(int(f.Fd()))
+}
+
 func (c *CLI) stderrIsTerminal() bool {
 	w := c.Stderr
 	if red, ok := w.(redWriter); ok {
@@ -779,6 +885,10 @@ Usage:
                                        use -- before a query that starts with -
   how random [-n N] [--table] [--json] [--verbose]
                                        print random commands from the index
+  how gallery [--query TEXT] [--platform NAME] [--shell NAME]
+              [--display-server NAME] [--no-color]
+                                       browse the reference table in a
+                                       read-only terminal gallery
   how init [zsh|bash|fish|powershell] [--pick]
                                        print shell integration; --pick uses fzf
   how completions [zsh|bash|fish|powershell]

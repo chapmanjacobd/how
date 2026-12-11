@@ -275,8 +275,9 @@ the nearest file. Commit it with the project so commands specific to that
 codebase, such as its deploy or test command, travel with the code. Project
 recipes rank above the global reference table when they match, but they are
 only loaded inside their project. User-wide recipes are always available and
-receive the normal recipe boost. Both kinds are included in `how random` and
-`--json` output, where project entries carry `"project": true`.
+receive the normal recipe boost. Both kinds appear in `how random`,
+`how gallery`, and `--json` output, where project entries carry
+`"project": true`.
 
 ## Usage
 
@@ -298,6 +299,9 @@ how -- <description beginning with a hyphen>
                                   search a query that starts with -
 how random [-n 3] [--table] [--verbose]
                                   print random commands from the index
+how gallery [--query TEXT] [--platform NAME] [--shell NAME]
+            [--display-server NAME] [--no-color]
+                                  browse the reference table in a read-only TUI
 ```
 
 Each command printed on stdout is preceded by its `# title — description` line
@@ -446,6 +450,38 @@ _how_pick() {
 }
 zle -N _how_pick; bindkey '^G' _how_pick
 ```
+
+### Gallery
+
+`how gallery` opens the whole reference table in a full-screen, read-only
+browser. It never executes a command: <kbd>Enter</kbd> prints the selected
+command after closing the browser, and <kbd>c</kbd> copies it with the terminal's
+OSC 52 clipboard sequence.
+
+```console
+$ how gallery
+$ how gallery --query docker --platform linux --shell fish
+```
+
+The left pane lists commands with their titles and a command preview; the right
+pane shows the full description, command, source, and applicability tags.
+Library tabs split the catalog into recipes, tldr, cheat, user, and project
+entries. Search filters across titles, descriptions, commands, keywords, and
+sources, requiring every typed word to match.
+
+| Key | Action |
+|---|---|
+| <kbd>↑</kbd>/<kbd>↓</kbd>, <kbd>j</kbd>/<kbd>k</kbd> | Move the selection |
+| <kbd>PgUp</kbd>/<kbd>PgDn</kbd>, <kbd>←</kbd>/<kbd>→</kbd> | Page |
+| <kbd>g</kbd>/<kbd>G</kbd>, <kbd>Home</kbd>/<kbd>End</kbd> | First or last command |
+| <kbd>/</kbd> | Search |
+| <kbd>Tab</kbd>, <kbd>f</kbd>/<kbd>F</kbd> | Next or previous library |
+| <kbd>c</kbd> | Copy the command with OSC 52 |
+| <kbd>Enter</kbd> | Print the command and close |
+| <kbd>q</kbd>, <kbd>Ctrl</kbd>+<kbd>C</kbd> | Close without printing |
+
+The gallery needs an interactive terminal. For a pipe or a log, use
+`how random --table` instead.
 
 ### Completions
 

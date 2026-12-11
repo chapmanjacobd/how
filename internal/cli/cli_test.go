@@ -4,12 +4,14 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"io"
 	"path/filepath"
 	"strings"
 	"testing"
 	"time"
 
 	"github.com/chapmanjacobd/how/internal/config"
+	"github.com/chapmanjacobd/how/internal/gallery"
 	"github.com/chapmanjacobd/how/internal/index"
 	"github.com/chapmanjacobd/how/internal/manifest"
 	"github.com/chapmanjacobd/how/internal/recipes"
@@ -288,6 +290,65 @@ func TestRandomJSON(t *testing.T) {
 	}
 }
 
+func TestGalleryHelp(t *testing.T) {
+	c, stdout, stderr := testCLI(t)
+	if code := c.Run(context.Background(), []string{"gallery", "--help"}); code != 0 {
+		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
+	}
+	if got := stdout.String(); !strings.Contains(got, "read-only") {
+		t.Errorf("stdout = %q, want gallery help", got)
+	}
+}
+
+func TestGalleryNeedsTerminal(t *testing.T) {
+	c, _, stderr := testCLI(t)
+	if code := c.Run(context.Background(), []string{"gallery"}); code != 2 {
+		t.Errorf("Run() code = %d, want 2", code)
+	}
+	if got := stderr.String(); !strings.Contains(got, "interactive terminal") {
+		t.Errorf("stderr = %q, want an interactive-terminal hint", got)
+	}
+}
+
+func TestGalleryPrintsSelection(t *testing.T) {
+	c, stdout, stderr := testCLI(t)
+	var query string
+	c.GalleryRun = func(_ context.Context, model *gallery.Model, _ io.Reader, _ io.Writer) (gallery.Selection, error) {
+		query = model.Query()
+		entry, ok := model.Selected()
+		if !ok {
+			t.Fatal("gallery model has no selection")
+		}
+		return gallery.Selection{Entry: entry, OK: true}, nil
+	}
+	code := c.Run(context.Background(), []string{"gallery", "--query", "list files"})
+	if code != 0 {
+		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
+	}
+	if query != "list files" {
+		t.Errorf("gallery query = %q, want %q", query, "list files")
+	}
+	if got := strings.TrimSpace(stdout.String()); got == "" {
+		t.Error("stdout is empty, want the selected command")
+	}
+	if got := stderr.String(); !strings.Contains(got, "# ") {
+		t.Errorf("stderr = %q, want a prefixed description", got)
+	}
+}
+
+func TestGalleryQuitPrintsNothing(t *testing.T) {
+	c, stdout, _ := testCLI(t)
+	c.GalleryRun = func(_ context.Context, _ *gallery.Model, _ io.Reader, _ io.Writer) (gallery.Selection, error) {
+		return gallery.Selection{}, nil
+	}
+	if code := c.Run(context.Background(), []string{"gallery"}); code != 0 {
+		t.Errorf("Run() code = %d, want 0", code)
+	}
+	if got := stdout.String(); got != "" {
+		t.Errorf("stdout = %q, want nothing after quitting", got)
+	}
+}
+
 func TestQueryFromStdin(t *testing.T) {
 	c, stdout, stderr := testCLI(t)
 	c.Stdin = strings.NewReader("list open ports\n")
@@ -521,6 +582,7 @@ func TestReservedWordsDoNotShadowQueries(t *testing.T) {
 		{"model", []string{"model", "a", "database"}, "rows x"},
 		{"index", []string{"index", "a", "directory"}, "commands indexed"},
 		{"doctor", []string{"doctor", "my", "system"}, "os/arch:"},
+		{"gallery", []string{"gallery", "docker", "images"}, "read-only command browser"},
 		{"version", []string{"version", "control", "changes"}, "how v"},
 	}
 	for _, tt := range tests {

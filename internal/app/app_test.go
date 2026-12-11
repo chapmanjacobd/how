@@ -377,3 +377,59 @@ func TestSearchReturnsIndexError(t *testing.T) {
 		t.Errorf("Search() results = %d, want 0", len(results))
 	}
 }
+
+func TestBrowseReturnsCompatibleEntriesAndUserRecipes(t *testing.T) {
+	paths := xdg.Paths{
+		ConfigHome: t.TempDir(),
+		DataHome:   t.TempDir(),
+		CacheHome:  t.TempDir(),
+	}
+	entries := []index.Entry{
+		{Title: "linux", Description: "linux command", Command: "linux-command", Platform: "linux"},
+		{Title: "windows", Description: "windows command", Command: "windows-command", Platform: "windows"},
+		{Title: "common", Description: "common command", Command: "common-command", Platform: "common"},
+	}
+	idx, err := index.Build(entries, testEmbedder{}, "test")
+	if err != nil {
+		t.Fatal(err)
+	}
+	modelName := config.Default().Model
+	if err := idx.Save(paths.IndexFile(manifest.IndexName(modelName))); err != nil {
+		t.Fatal(err)
+	}
+
+	userPath := paths.UserRecipesFile()
+	if err := os.MkdirAll(filepath.Dir(userPath), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	userRecipes := `[{"title":"Deploy","description":"deploy the service","command":"make deploy"}]`
+	if err := os.WriteFile(userPath, []byte(userRecipes), 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	a := &App{
+		Paths:  paths,
+		Config: config.Config{Model: modelName},
+		Err:    io.Discard,
+	}
+	result, err := a.Browse(context.Background(), BrowseOptions{
+		Platform:      "linux",
+		Shell:         "bash",
+		DisplayServer: "common",
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	commands := make([]string, 0, len(result.Entries))
+	for _, entry := range result.Entries {
+		commands = append(commands, entry.Command)
+	}
+	want := []string{"linux-command", "common-command", "make deploy"}
+	if strings.Join(commands, ",") != strings.Join(want, ",") {
+		t.Errorf("Browse() commands = %v, want %v", commands, want)
+	}
+	if result.Platform != "linux" || result.Shell != "bash" || result.DisplayServer != "common" {
+		t.Errorf("Browse() filters = %s/%s/%s, want linux/bash/common",
+			result.Platform, result.Shell, result.DisplayServer)
+	}
+}

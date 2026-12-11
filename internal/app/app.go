@@ -448,6 +448,57 @@ func (a *App) Random(ctx context.Context, opts SearchOptions) ([]search.Result, 
 	return results, nil
 }
 
+// BrowseOptions selects the slice of the reference table that an interactive
+// browser shows.
+type BrowseOptions struct {
+	Platform      string
+	Shell         string
+	DisplayServer string
+}
+
+// BrowseResult is the filtered reference table plus the environment that was
+// used, so the browser can label its filters.
+type BrowseResult struct {
+	Entries       []index.Entry
+	Platform      string
+	Shell         string
+	DisplayServer string
+}
+
+// Browse returns the full compatible reference table, including user and
+// project recipes, without loading the embedding model. It is a read-only
+// listing: unlike Search it does not fill placeholders or compose commands.
+func (a *App) Browse(ctx context.Context, opts BrowseOptions) (BrowseResult, error) {
+	platform, shellName, displayServer, err := a.resolveFilters(SearchOptions{
+		Platform:      opts.Platform,
+		Shell:         opts.Shell,
+		DisplayServer: opts.DisplayServer,
+	})
+	if err != nil {
+		return BrowseResult{}, err
+	}
+	referenceIndex, err := a.EnsureIndex(ctx, nil, false, "", "")
+	if err != nil {
+		return BrowseResult{}, fmt.Errorf("reference index unavailable: %w", err)
+	}
+	extraEntries, err := a.userEntries()
+	if err != nil {
+		return BrowseResult{}, err
+	}
+	if len(extraEntries) > 0 {
+		referenceIndex, err = index.Extend(referenceIndex, extraEntries, nil)
+		if err != nil {
+			return BrowseResult{}, fmt.Errorf("user recipes unavailable: %w", err)
+		}
+	}
+	return BrowseResult{
+		Entries:       search.Entries(referenceIndex, platform, shellName, displayServer),
+		Platform:      platform,
+		Shell:         shellName,
+		DisplayServer: displayServer,
+	}, nil
+}
+
 // userEntries loads the user-wide recipe file and the nearest project recipe
 // file. Project entries are added last so they win when both files define the
 // same command.

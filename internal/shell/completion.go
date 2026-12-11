@@ -50,6 +50,9 @@ _how() {
     random)
       values=(-n --results --json --table --no-description -v --verbose --platform --shell --display-server)
       ;;
+    gallery)
+      values=(--query --no-color --platform --shell --display-server)
+      ;;
     --platform)
       values=(auto common linux osx windows android freebsd netbsd openbsd sunos)
       ;;
@@ -60,7 +63,7 @@ _how() {
       values=(auto common x11 wayland windows macos)
       ;;
     *)
-      values=(help init model index random doctor version completions --help --version -n --results --json --table --explain -v --verbose --lexical --no-description --platform --shell --display-server)
+      values=(help init model index random gallery doctor version completions --help --version -n --results --json --table --explain -v --verbose --lexical --no-description --platform --shell --display-server)
       ;;
   esac
   _describe 'value' values
@@ -80,24 +83,27 @@ const bashCompletion = `_how_completions() {
     model) COMPREPLY=( $(compgen -W "--list --force" -- "$cur") ); return ;;
     index) COMPREPLY=( $(compgen -W "--rebuild --tldr --cheat" -- "$cur") ); return ;;
     random) COMPREPLY=( $(compgen -W "-n --results --json --table --no-description -v --verbose --platform --shell --display-server" -- "$cur") ); return ;;
+    gallery) COMPREPLY=( $(compgen -W "--query --no-color --platform --shell --display-server" -- "$cur") ); return ;;
   esac
   if [[ "$cur" == -* ]]; then
     COMPREPLY=( $(compgen -W "--help --version -n --results --json --table --explain -v --verbose --lexical --no-description --platform --shell --display-server" -- "$cur") )
   else
-    COMPREPLY=( $(compgen -W "help init model index random doctor version completions" -- "$cur") )
+    COMPREPLY=( $(compgen -W "help init model index random gallery doctor version completions" -- "$cur") )
   fi
 }
 complete -F _how_completions how
 `
 
 const fishCompletion = `complete -c how -f
-complete -c how -n '__fish_use_subcommand' -a 'help init model index random doctor version completions'
+complete -c how -n '__fish_use_subcommand' -a 'help init model index random gallery doctor version completions'
 complete -c how -n '__fish_seen_subcommand_from init' -a 'zsh bash fish powershell'
 complete -c how -n '__fish_seen_subcommand_from model' -l list -d 'List built-in models'
 complete -c how -n '__fish_seen_subcommand_from model' -l force -d 'Download again'
 complete -c how -n '__fish_seen_subcommand_from index' -l rebuild -d 'Rebuild the index'
 complete -c how -n '__fish_seen_subcommand_from index' -l tldr -r -d 'Local tldr checkout'
 complete -c how -n '__fish_seen_subcommand_from index' -l cheat -r -d 'Local cheat checkout'
+complete -c how -n '__fish_seen_subcommand_from gallery' -l query -r -d 'Initial search filter'
+complete -c how -n '__fish_seen_subcommand_from gallery' -l no-color -d 'Disable color'
 complete -c how -l json -d 'Print JSON'
 complete -c how -l table -d 'Print a table with description and command'
 complete -c how -l explain -d 'Show the matched entry and score'
@@ -113,9 +119,9 @@ complete -c how -l display-server -r -a 'auto common x11 wayland windows macos'
 const powershellCompletion = `Register-ArgumentCompleter -Native -CommandName how -ScriptBlock {
     param($wordToComplete, $commandAst, $cursorPosition)
     $values = @(
-        'help', 'init', 'model', 'index', 'random', 'doctor', 'version', 'completions',
+        'help', 'init', 'model', 'index', 'random', 'gallery', 'doctor', 'version', 'completions',
         '--help', '--version', '-n', '--results', '--json', '--table', '--explain',
-        '-v', '--verbose', '--lexical', '--no-description', '--platform', '--shell', '--display-server'
+        '-v', '--verbose', '--lexical', '--no-description', '--platform', '--shell', '--display-server', '--query', '--no-color'
     )
     $values | Where-Object { $_ -like "$wordToComplete*" } | ForEach-Object {
         [System.Management.Automation.CompletionResult]::new($_, $_, 'ParameterValue', $_)

@@ -121,6 +121,31 @@ func TestRandomFiltersEntries(t *testing.T) {
 	}
 }
 
+func TestEntriesFiltersAndKeepsIndexOrder(t *testing.T) {
+	entries := []index.Entry{
+		{Title: "common", Command: "common-command"},
+		{Title: "windows", Command: "windows-command", Platform: "windows"},
+		{Title: "linux", Command: "linux-command", Platform: "linux"},
+		{Title: "duplicate", Command: "common-command"},
+		{Title: "fish", Command: "fish-command", Shell: "fish"},
+		{Title: "bash", Command: "bash-command", Shell: "bash"},
+		{Title: "empty", Command: "   "},
+	}
+	got := Entries(&index.Index{Entries: entries}, "linux", "bash", "common")
+	want := []string{"common-command", "linux-command", "bash-command"}
+	if len(got) != len(want) {
+		t.Fatalf("Entries() returned %d entries, want %d: %+v", len(got), len(want), got)
+	}
+	for i := range want {
+		if got[i].Command != want[i] {
+			t.Errorf("Entries()[%d] = %q, want %q", i, got[i].Command, want[i])
+		}
+	}
+	if Entries(nil, "linux", "bash", "common") != nil {
+		t.Error("Entries(nil) returned entries")
+	}
+}
+
 func TestRandomLimitsAndDeduplicatesCommands(t *testing.T) {
 	entries := []index.Entry{
 		{Command: "same-command"},
