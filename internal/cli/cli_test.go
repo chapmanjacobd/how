@@ -91,6 +91,34 @@ func TestRedWriterPaintsStderrRed(t *testing.T) {
 	}
 }
 
+type partialWriter struct {
+	bytes.Buffer
+	limit int
+}
+
+func (w *partialWriter) Write(p []byte) (int, error) {
+	n := w.limit
+	if n > len(p) {
+		n = len(p)
+	}
+	_, _ = w.Buffer.Write(p[:n])
+	return n, nil
+}
+
+func TestRedWriterReturnsUnderlyingShortWrite(t *testing.T) {
+	stderr := &partialWriter{limit: len(ansiRed) + 1}
+	n, err := (redWriter{w: stderr}).Write([]byte("this is stderr\n"))
+	if n != 1 {
+		t.Errorf("Write() count = %d, want input count 1", n)
+	}
+	if err != io.ErrShortWrite {
+		t.Errorf("Write() error = %v, want %v", err, io.ErrShortWrite)
+	}
+	if got, want := stderr.String(), ansiRed+"t"; got != want {
+		t.Errorf("underlying output = %q, want %q", got, want)
+	}
+}
+
 func TestNewLeavesNonTerminalStderrPlain(t *testing.T) {
 	var stderr bytes.Buffer
 	c := New("test", &bytes.Buffer{}, &stderr, strings.NewReader(""))

@@ -67,8 +67,19 @@ func (w redWriter) Write(p []byte) (int, error) {
 	out = append(out, ansiRed...)
 	out = append(out, p...)
 	out = append(out, ansiReset...)
-	if _, err := w.w.Write(out); err != nil {
-		return 0, err
+	n, err := w.w.Write(out)
+	written := n - len(ansiRed)
+	if written < 0 {
+		written = 0
+	}
+	if written > len(p) {
+		written = len(p)
+	}
+	if err != nil {
+		return written, err
+	}
+	if n != len(out) {
+		return written, io.ErrShortWrite
 	}
 	return len(p), nil
 }
