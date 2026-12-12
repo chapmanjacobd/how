@@ -48,7 +48,8 @@ pass `WARM=0` to skip it for offline builds or staged package installs.
 
 ## First run
 
-The first query downloads three pinned assets and verifies their checksums:
+The first query downloads the pinned model files and two source snapshots, then
+verifies their checksums:
 
 | Asset | Size | Location |
 |---|---:|---|
@@ -270,8 +271,10 @@ current directory, and is only available while you are inside that project.
 The file uses the same array shape as the built-in recipe book. Each entry
 needs `title`, `description`, and `command`; `keywords` is optional. Unlike the
 built-in book, a user entry may also declare `platform`, `shell`, and
-`display_server`, using the same values as the command-line filters. Invalid
-files are reported instead of being ignored.
+`display_server`, using the values supported for user recipes. `platform`
+accepts `common`, `unix`, or a named platform; `shell` accepts a shell family;
+and `display_server` accepts `common`, `x11`, or `wayland`. Invalid files are
+reported instead of being ignored.
 
 `how` looks for `.how-recipes.json` from the current directory upward and uses
 the nearest file. Commit it with the project so commands specific to that
@@ -300,18 +303,19 @@ how --display-server x11 <description>
                                   show recipes for a specific display environment
 how -- <description beginning with a hyphen>
                                   search a query that starts with -
-how random [-n 3] [--table] [--verbose]
+how random [-n 3] [--json] [--table] [--verbose]
                                   print random commands from the index
 how gallery [--all] [--query TEXT] [--platform NAME] [--shell NAME]
             [--display-server NAME] [--no-color]
                                   browse the reference table in a read-only TUI
 ```
 
-Each command printed on stdout is preceded by its `# title — description` line
-on stderr. That line is red on an interactive terminal; set `NO_COLOR` to keep
-stderr plain. Pass `--no-description` when another program consumes stdout and
-the descriptions would be noise. `--table` keeps the description beside the
-command on stdout instead.
+In normal output, each command printed on stdout is preceded by its
+`# title — description` line on stderr. That line is red on an interactive
+terminal; set `NO_COLOR` to keep stderr plain. `--json` emits only JSON, while
+`--table` keeps the description beside the command on stdout. Pass
+`--no-description` when another program consumes stdout and the descriptions
+would be noise.
 
 When ranking evidence is weak, `-v` or `--verbose` labels the human-readable
 result as a low-confidence match. JSON results carry the same `"confidence"`
@@ -328,7 +332,7 @@ ss -tulpn
 
 `how random` picks commands at random from the same reference table. It honors
 the platform, shell, and display-environment filters, so `how random --shell
-fish` only prints recipes that run in fish. Add `-n 3` for several commands or
+fish` filters out recipes for other shells. Add `-n 3` for several commands or
 `--table` to browse descriptions and commands together.
 
 The active shell comes from `$SHELL` when it is set. On Windows, where
@@ -530,8 +534,10 @@ platform = "auto"
 # index = "index/my-index.idx"
 ```
 
-A custom `index` path is treated as user-managed: `how` reuses it when its
-model and format match, and does not rebuild or prune it automatically. Delete
+A custom `index` path is treated as user-managed: `how` reuses a compatible
+file even when pinned snapshots or built-in recipes change, and does not remove
+or replace it automatically. If the file is missing or incompatible, `how`
+rebuilds it at that path; pass `how index --rebuild` to force a rebuild. Delete
 it or point `index` elsewhere to pick up new snapshot revisions.
 
 Environment variables override the file:
@@ -541,7 +547,7 @@ Environment variables override the file:
 | `HOW_MODEL` | Model name |
 | `HOW_MODEL_DIR` | Custom model directory |
 | `HOW_INDEX` | Custom index file |
-| `HOW_PLATFORM` | tldr platform (cheat sheets are platform-neutral) |
+| `HOW_PLATFORM` | Platform filter for tldr pages and recipes (cheat sheets are platform-neutral) |
 | `HOW_RESULTS` | Default number of results |
 
 ### Models
@@ -615,8 +621,9 @@ Always read a command before running it, especially anything involving
 
 ### `how` is not found after install
 
-`go install` writes binaries to `$(go env GOPATH)/bin`, which is not on `PATH`
-by default. Add it for your shell:
+`go install` writes binaries to `$(go env GOBIN)` when `GOBIN` is set;
+otherwise it uses `$(go env GOPATH)/bin`. The destination is not always on
+`PATH` by default, so add the applicable directory for your shell:
 
 ```bash
 # bash — ~/.bashrc
