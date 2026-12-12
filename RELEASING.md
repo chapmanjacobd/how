@@ -35,8 +35,9 @@ GitHub release. Do not move a published tag; publish a new patch release instead
 ## Tag and publish
 
 ```console
-git tag -a v1.0.0 -m "how v1.0.0"
-git push origin v1.0.0
+VERSION=v1.0.9 # replace with the release version
+git tag -a "$VERSION" -m "how $VERSION"
+git push origin "$VERSION"
 ```
 
 The Release workflow runs these jobs:
@@ -56,24 +57,27 @@ The Release workflow runs these jobs:
 Download an archive and check it:
 
 ```console
+VERSION=v1.0.9 # use the tag you released
 sha256sum -c checksums.txt
-tar xzf how_v1.0.0_linux_amd64.tar.gz
+tar xzf "how_${VERSION}_linux_amd64.tar.gz"
 ./how --version
 ```
 
 Also verify the module install path:
 
 ```console
-go install github.com/chapmanjacobd/how@v1.0.0
+VERSION=v1.0.9 # use the tag you released
+go install "github.com/chapmanjacobd/how@${VERSION}"
 how --version
 ```
 
 For a Windows zip, use PowerShell rather than a package manager:
 
 ```powershell
-Expand-Archive .\how_v1.0.0_windows_amd64.zip .\how-release
-& .\how-release\how_v1.0.0_windows_amd64.exe --version
-& .\how-release\how_v1.0.0_windows_amd64.exe doctor
+$Version = "v1.0.9" # use the tag you released
+Expand-Archive ".\how_${Version}_windows_amd64.zip" ".\how-release"
+& ".\how-release\how_${Version}_windows_amd64.exe" --version
+& ".\how-release\how_${Version}_windows_amd64.exe" doctor
 ```
 
 Confirm the release notes, archive names, and `checksums.txt` are attached to
