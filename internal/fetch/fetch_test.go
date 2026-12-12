@@ -49,6 +49,32 @@ func TestEnsureDownloadsAndCaches(t *testing.T) {
 	}
 }
 
+func TestCacheMarkerRoundTripsCurrentMetadata(t *testing.T) {
+	dir := t.TempDir()
+	dest := filepath.Join(dir, "data.txt")
+	if err := os.WriteFile(dest, []byte("hello, how"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	sum := sha256.Sum256([]byte("hello, how"))
+	markerPath := dest + ".sha256"
+
+	if err := writeCacheMarker(markerPath, dest, hex.EncodeToString(sum[:])); err != nil {
+		t.Fatalf("writeCacheMarker() error = %v", err)
+	}
+	marker, ok := readCacheMarker(markerPath)
+	if !ok {
+		t.Fatal("readCacheMarker() rejected a current marker")
+	}
+	info, err := os.Stat(dest)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if marker.Version != 1 || marker.SHA256 != hex.EncodeToString(sum[:]) ||
+		marker.Size != info.Size() || marker.ModTime != info.ModTime().UnixNano() {
+		t.Errorf("marker = %+v, want current file metadata", marker)
+	}
+}
+
 func TestEnsureRejectsBadChecksum(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if _, err := w.Write([]byte("tampered")); err != nil {

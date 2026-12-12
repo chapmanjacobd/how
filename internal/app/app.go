@@ -115,7 +115,9 @@ func (a *App) IndexFile() string {
 // EnsureModel loads the configured model, downloading it when missing.
 func (a *App) EnsureModel(ctx context.Context, force bool) (*model.Model, error) {
 	dir := a.ModelDir()
-	if !force {
+	_, builtIn := manifest.ModelByName(a.Config.Model)
+	useManifest := a.Config.ModelDir == "" && builtIn
+	if !force && !useManifest {
 		if m, err := model.LoadDir(dir); err == nil {
 			return m, nil
 		}
@@ -578,9 +580,9 @@ func (a *App) downloader() *fetch.Downloader {
 func (a *App) Doctor() string {
 	modelDir := a.ModelDir()
 	indexFile := a.IndexFile()
-	modelCached := allFilesExist(modelDir, "model.safetensors", "tokenizer.json", "config.json")
-	indexCached := fileExists(indexFile)
-	recipeEntries, _ := recipes.Load()
+	modelStatus := localModelStatus(modelDir)
+	indexStatus, idx := localIndexStatus(indexFile)
+	recipeEntries, recipeErr := recipes.Load()
 
 	var b []byte
 	add := func(format string, args ...any) {
@@ -591,11 +593,11 @@ func (a *App) Doctor() string {
 	add("config:        %s\n", a.Paths.ConfigFile())
 	add("data:          %s\n", a.Paths.DataDir())
 	add("cache:         %s\n", a.Paths.CacheDir())
-	add("model:         %s (%s)\n", a.Config.Model, cachedLabel(modelCached))
+	add("model:         %s (%s)\n", a.Config.Model, modelStatus)
 	add("model dir:     %s\n", modelDir)
-	add("index:         %s\n", cachedLabel(indexCached))
+	add("index:         %s\n", indexStatus)
 	add("index file:    %s\n", indexFile)
-	if idx, err := index.LoadMetadata(indexFile); err == nil {
+	if idx != nil {
 		add("index entries: %d\n", idx.Count())
 		add("index docs:    %d commands\n", len(idx.Docs))
 		add("index source:  %s\n", idx.Source)
@@ -603,7 +605,11 @@ func (a *App) Doctor() string {
 	}
 	add("tldr snapshot:  %s\n", manifest.TldrSnapshot.Revision)
 	add("cheat snapshot: %s\n", manifest.CheatSnapshot.Revision)
-	add("recipes:       %d\n", len(recipeEntries))
+	if recipeErr != nil {
+		add("recipes:       error (%v)\n", recipeErr)
+	} else {
+		add("recipes:       %d\n", len(recipeEntries))
+	}
 	if userPath := a.Paths.UserRecipesFile(); fileExists(userPath) {
 		if entries, err := recipes.LoadUserFile(userPath); err != nil {
 			add("user recipes:   error (%v)\n", err)
@@ -631,11 +637,26 @@ func (a *App) Doctor() string {
 	return string(b)
 }
 
-func cachedLabel(ok bool) string {
-	if ok {
-		return "cached"
+func localModelStatus(dir string) string {
+	missing := missingFiles(dir, "model.safetensors", "tokenizer.json", "config.json")
+	if len(missing) > 0 {
+		return fmt.Sprintf("not cached (missing %s)", strings.Join(missing, ", "))
 	}
-	return "not cached"
+	if _, err := model.LoadDir(dir); err != nil {
+		return fmt.Sprintf("invalid (%v)", err)
+	}
+	return "cached (valid)"
+}
+
+func localIndexStatus(path string) (string, *index.Index) {
+	if !fileExists(path) {
+		return "not cached (missing)", nil
+	}
+	idx, err := index.LoadMetadata(path)
+	if err != nil {
+		return fmt.Sprintf("invalid (%v)", err), nil
+	}
+	return "cached (valid)", idx
 }
 
 func fileExists(path string) bool {
@@ -643,11 +664,12 @@ func fileExists(path string) bool {
 	return err == nil && !info.IsDir()
 }
 
-func allFilesExist(dir string, names ...string) bool {
+func missingFiles(dir string, names ...string) []string {
+	var missing []string
 	for _, name := range names {
 		if !fileExists(filepath.Join(dir, name)) {
-			return false
+			missing = append(missing, name)
 		}
 	}
-	return true
+	return missing
 }

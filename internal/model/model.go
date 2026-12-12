@@ -7,6 +7,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"io"
 	"math"
 	"os"
 	"path/filepath"
@@ -28,6 +29,13 @@ type Model struct {
 type modelConfig struct {
 	Normalize *bool `json:"normalize"`
 	MaxLength *int  `json:"max_length"`
+}
+
+type cacheMarker struct {
+	Version int    `json:"version"`
+	SHA256  string `json:"sha256"`
+	Size    int64  `json:"size"`
+	ModTime int64  `json:"mod_time"`
 }
 
 // LoadDir loads model.safetensors, tokenizer.json and config.json from dir.
@@ -71,24 +79,32 @@ func LoadDir(dir string) (*Model, error) {
 }
 
 // Fingerprint identifies the model files that produced an embedding index.
-// Downloaded model files carry a .sha256 marker, so pinned models are
-// identified by content and survive re-downloads or copies that change
-// modification times. Custom models without markers fall back to size and
-// modification time.
+// Downloaded model files carry a current JSON .sha256 marker, so pinned
+// models are identified by content. Custom models without valid markers fall
+// back to size and modification time.
 func (m *Model) Fingerprint() string { return m.fingerprint }
 
 func fileFingerprint(dir string, names ...string) string {
 	var b strings.Builder
 	for _, name := range names {
 		path := filepath.Join(dir, name)
-		if sum := readSHA256Marker(path + ".sha256"); sum != "" {
-			fmt.Fprintf(&b, "%s:sha256:%s;", name, sum)
-			continue
-		}
 		info, err := os.Stat(path)
 		if err != nil {
 			b.WriteString(name + ":missing;")
 			continue
+		}
+		if sum := readSHA256Marker(path + ".sha256"); sum != "" {
+			fmt.Fprintf(&b, "%s:sha256:%s;", name, sum)
+			continue
+		}
+		if marker, ok := readCacheMarker(path + ".sha256"); ok && marker.Size == info.Size() {
+			// A copied file can keep its content marker while receiving a new
+			// mtime. Confirm the content so a stale marker never acts as a
+			// compatibility format.
+			if sum, hashErr := hashFile(path); hashErr == nil {
+				fmt.Fprintf(&b, "%s:sha256:%s;", name, sum)
+				continue
+			}
 		}
 		fmt.Fprintf(&b, "%s:%d:%d;", name, info.Size(), info.ModTime().UnixNano())
 	}
@@ -96,18 +112,52 @@ func fileFingerprint(dir string, names ...string) string {
 }
 
 func readSHA256Marker(path string) string {
+	marker, ok := readCacheMarker(path)
+	if !ok {
+		return ""
+	}
+	info, err := os.Stat(strings.TrimSuffix(path, ".sha256"))
+	if err != nil || marker.Size != info.Size() || marker.ModTime != info.ModTime().UnixNano() {
+		return ""
+	}
+	return marker.SHA256
+}
+
+func readCacheMarker(path string) (cacheMarker, bool) {
 	data, err := os.ReadFile(path)
 	if err != nil {
-		return ""
+		return cacheMarker{}, false
 	}
-	sum := strings.ToLower(strings.TrimSpace(string(data)))
-	if len(sum) != sha256.Size*2 {
-		return ""
+	var marker cacheMarker
+	if err := json.Unmarshal(data, &marker); err != nil ||
+		marker.Version != 1 ||
+		marker.Size < 0 ||
+		len(marker.SHA256) != sha256.Size*2 {
+		return cacheMarker{}, false
 	}
+	sum := strings.ToLower(marker.SHA256)
 	if _, err := hex.DecodeString(sum); err != nil {
-		return ""
+		return cacheMarker{}, false
 	}
-	return sum
+	marker.SHA256 = sum
+	return marker, true
+}
+
+func hashFile(path string) (sum string, err error) {
+	f, err := os.Open(path)
+	if err != nil {
+		return "", err
+	}
+	defer func() {
+		if closeErr := f.Close(); closeErr != nil && err == nil {
+			err = closeErr
+		}
+	}()
+	h := sha256.New()
+	if _, err := io.Copy(h, f); err != nil {
+		return "", err
+	}
+	return hex.EncodeToString(h.Sum(nil)), nil
 }
 
 // Dim returns the embedding dimension.

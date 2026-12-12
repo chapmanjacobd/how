@@ -39,6 +39,61 @@ func TestIndexUsable(t *testing.T) {
 	}
 }
 
+func TestDoctorReportsInvalidLocalState(t *testing.T) {
+	paths := xdg.Paths{
+		ConfigHome: t.TempDir(),
+		DataHome:   t.TempDir(),
+		CacheHome:  t.TempDir(),
+	}
+	modelDir := t.TempDir()
+	for _, name := range []string{"model.safetensors", "tokenizer.json", "config.json"} {
+		if err := os.WriteFile(filepath.Join(modelDir, name), []byte("invalid"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	indexFile := filepath.Join(t.TempDir(), "reference.idx")
+	if err := os.WriteFile(indexFile, []byte("invalid"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	a := &App{
+		Paths: paths,
+		Config: config.Config{
+			Model:    "custom",
+			ModelDir: modelDir,
+			Index:    indexFile,
+		},
+	}
+	out := a.Doctor()
+	if !strings.Contains(out, "model:         custom (invalid (") {
+		t.Errorf("doctor model status =\n%s", out)
+	}
+	if !strings.Contains(out, "index:         invalid (") ||
+		!strings.Contains(out, "not a how index") {
+		t.Errorf("doctor index status =\n%s", out)
+	}
+}
+
+func TestDoctorReportsMissingLocalState(t *testing.T) {
+	a := &App{
+		Paths: xdg.Paths{
+			ConfigHome: t.TempDir(),
+			DataHome:   t.TempDir(),
+			CacheHome:  t.TempDir(),
+		},
+		Config: config.Config{
+			Model:    "custom",
+			ModelDir: filepath.Join(t.TempDir(), "missing-model"),
+			Index:    filepath.Join(t.TempDir(), "missing.idx"),
+		},
+	}
+	out := a.Doctor()
+	if !strings.Contains(out, "model:         custom (not cached (missing") ||
+		!strings.Contains(out, "index:         not cached (missing)") {
+		t.Errorf("doctor missing status =\n%s", out)
+	}
+}
+
 func TestNoMatchGuidanceDistinguishesFilterExhaustion(t *testing.T) {
 	filtered := (&NoMatchError{
 		Platform:      "linux",
