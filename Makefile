@@ -14,7 +14,7 @@ DESTDIR ?=
 
 GOFLAGS ?=
 LDFLAGS ?=
-GO_SOURCES := $(shell find . -name '*.go' -not -path './.git/*')
+GO_SOURCES := $(shell find . -name '*.go' ! -path './.git/*')
 BOOK_SOURCES := $(shell find internal/recipes/book -name '*.json')
 
 # Warm the cache after installing so the first query does not download or read
@@ -38,8 +38,8 @@ install:
 	fi
 
 install-local: build
-	install -d $(DESTDIR)$(BINDIR)
-	install -m 0755 $(BIN) $(DESTDIR)$(BINDIR)/$(BINARY)
+	install -d "$(DESTDIR)$(BINDIR)"
+	install -m 0755 "$(BIN)" "$(DESTDIR)$(BINDIR)/$(BINARY)"
 	@if [ "$(WARM)" = 1 ] && [ -z "$(DESTDIR)" ]; then \
 		$(BIN) index || printf '%s\n' "how: index warm-up failed; run 'how index' when online" >&2; \
 	fi

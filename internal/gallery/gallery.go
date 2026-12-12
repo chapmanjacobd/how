@@ -268,12 +268,13 @@ func matchesTerms(entry index.Entry, terms []string) bool {
 	return true
 }
 
-// groupName picks the heading for an entry. tldr and cheat pages name the
-// program in their title, which is more reliable than the first token of a
-// free-form snippet. Recipes use the command they actually run.
+// groupName picks the heading for an entry. Cheat snippets may begin with a
+// value rather than the command they invoke, so their page title is more
+// reliable than the first token. tldr pages use hyphenated titles for
+// subcommands such as git-log, so group them by the executable instead.
 func groupName(entry index.Entry) string {
 	switch facetOf(entry) {
-	case FacetTLDR, FacetCheat:
+	case FacetCheat:
 		title := strings.TrimSpace(entry.Title)
 		if title != "" && !strings.ContainsAny(title, " \t") {
 			return title

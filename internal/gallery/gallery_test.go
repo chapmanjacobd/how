@@ -387,6 +387,11 @@ func TestGroupNameUsesPageTitleForSnippets(t *testing.T) {
 			want:  "git",
 		},
 		{
+			name:  "tldr hyphenated page title uses executable",
+			entry: index.Entry{Title: "git-log", Command: "git log --graph", Source: "https://github.com/tldr-pages/tldr/blob/main/pages/common/git-log.md"},
+			want:  "git",
+		},
+		{
 			name:  "recipe uses command",
 			entry: index.Entry{Title: "Deploy the service", Command: "make deploy", Recipe: true},
 			want:  "make",
