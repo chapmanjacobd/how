@@ -83,7 +83,7 @@ func TestFilterAvailableChecksCommandAfterLaunchWrappers(t *testing.T) {
 func TestFilterAvailableChecksNestedShellCommands(t *testing.T) {
 	setTestPATHEXT(t)
 	dir := t.TempDir()
-	for _, name := range []string{"cat", "rm"} {
+	for _, name := range []string{"cat", "rm", "sudo"} {
 		path := testExecutablePath(dir, name)
 		if err := os.WriteFile(path, []byte("#!/bin/sh\n"), 0o755); err != nil {
 			t.Fatal(err)
