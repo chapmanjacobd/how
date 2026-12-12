@@ -1,6 +1,8 @@
 package app
 
 import (
+	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 	"strings"
@@ -20,17 +22,32 @@ func (a *App) pruneCaches(indexPath string, pruneSnapshots bool) {
 	if !ok {
 		return
 	}
-	pruneIndexDir(filepath.Dir(indexPath), keep, model)
+	diagnostics := cacheDebugWriter(a.Err)
+	pruneIndexDirWithDiagnostics(filepath.Dir(indexPath), keep, model, diagnostics)
 	if pruneSnapshots {
-		pruneSnapshotDir(a.Paths.CacheDir())
+		pruneSnapshotDirWithDiagnostics(a.Paths.CacheDir(), diagnostics)
 	}
+}
+
+func cacheDebugWriter(errOut io.Writer) io.Writer {
+	if os.Getenv("HOW_DEBUG") != "1" {
+		return nil
+	}
+	return errOut
 }
 
 // pruneIndexDir removes rewritten or legacy indexes for one model. Indexes
 // for other models and files this package does not recognize are kept.
 func pruneIndexDir(dir, keep, model string) {
+	pruneIndexDirWithDiagnostics(dir, keep, model, nil)
+}
+
+func pruneIndexDirWithDiagnostics(dir, keep, model string, diagnostics io.Writer) {
 	entries, err := os.ReadDir(dir)
 	if err != nil {
+		if !os.IsNotExist(err) {
+			reportCacheDiagnostic(diagnostics, "read index cache directory %q: %v", dir, err)
+		}
 		return
 	}
 	for _, entry := range entries {
@@ -41,7 +58,10 @@ func pruneIndexDir(dir, keep, model string) {
 		if !ok || entryModel != model {
 			continue
 		}
-		_ = os.Remove(filepath.Join(dir, entry.Name()))
+		path := filepath.Join(dir, entry.Name())
+		if err := os.Remove(path); err != nil && !os.IsNotExist(err) {
+			reportCacheDiagnostic(diagnostics, "remove index cache file %q: %v", path, err)
+		}
 	}
 }
 
@@ -99,6 +119,10 @@ func isFingerprint(value string) bool {
 // pruneSnapshotDir removes tldr and cheat archives for revisions other than
 // the ones pinned in this build.
 func pruneSnapshotDir(dir string) {
+	pruneSnapshotDirWithDiagnostics(dir, nil)
+}
+
+func pruneSnapshotDirWithDiagnostics(dir string, diagnostics io.Writer) {
 	keep := map[string]bool{
 		snapshotFile("tldr", manifest.TldrSnapshot).Name:               true,
 		snapshotFile("tldr", manifest.TldrSnapshot).Name + ".sha256":   true,
@@ -107,6 +131,9 @@ func pruneSnapshotDir(dir string) {
 	}
 	entries, err := os.ReadDir(dir)
 	if err != nil {
+		if !os.IsNotExist(err) {
+			reportCacheDiagnostic(diagnostics, "read snapshot cache directory %q: %v", dir, err)
+		}
 		return
 	}
 	for _, entry := range entries {
@@ -114,8 +141,18 @@ func pruneSnapshotDir(dir string) {
 		if entry.IsDir() || keep[name] || !snapshotName(name) {
 			continue
 		}
-		_ = os.Remove(filepath.Join(dir, name))
+		path := filepath.Join(dir, name)
+		if err := os.Remove(path); err != nil && !os.IsNotExist(err) {
+			reportCacheDiagnostic(diagnostics, "remove snapshot cache file %q: %v", path, err)
+		}
 	}
+}
+
+func reportCacheDiagnostic(out io.Writer, format string, args ...any) {
+	if out == nil {
+		return
+	}
+	_, _ = fmt.Fprintf(out, "how: debug: cache cleanup: "+format+"\n", args...)
 }
 
 func snapshotName(name string) bool {

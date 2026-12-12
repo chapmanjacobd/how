@@ -1,12 +1,15 @@
 package app
 
 import (
+	"bytes"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/chapmanjacobd/how/internal/config"
 	"github.com/chapmanjacobd/how/internal/manifest"
+	"github.com/chapmanjacobd/how/internal/xdg"
 )
 
 func TestIndexFileModel(t *testing.T) {
@@ -78,6 +81,65 @@ func TestPruneCachesLeavesConfiguredIndexAlone(t *testing.T) {
 
 	if _, err := os.Stat(old); err != nil {
 		t.Errorf("configured index directory was pruned: %v", err)
+	}
+}
+
+func TestPruneCachesMissingDirectoriesStaySilent(t *testing.T) {
+	t.Setenv("HOW_DEBUG", "1")
+	var diagnostics bytes.Buffer
+	root := t.TempDir()
+	a := &App{
+		Paths: xdg.Paths{CacheHome: root},
+		Err:   &diagnostics,
+	}
+
+	a.pruneCaches(filepath.Join(root, "missing-index", "reference-a-b-potion-base-8M.idx"), true)
+
+	if diagnostics.Len() != 0 {
+		t.Errorf("missing cache directories produced diagnostics: %q", diagnostics.String())
+	}
+}
+
+func TestPruneCachesReadDirDiagnosticsAreOptIn(t *testing.T) {
+	for _, tt := range []struct {
+		name       string
+		debug      string
+		wantOutput bool
+	}{
+		{name: "default", debug: "", wantOutput: false},
+		{name: "debug", debug: "1", wantOutput: true},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Setenv("HOW_DEBUG", tt.debug)
+			var diagnostics bytes.Buffer
+			root := t.TempDir()
+			indexDir := filepath.Join(root, "index-file")
+			cacheDir := filepath.Join(root, "how")
+			for _, path := range []string{indexDir, cacheDir} {
+				if err := os.WriteFile(path, []byte("not a directory"), 0o644); err != nil {
+					t.Fatal(err)
+				}
+			}
+
+			a := &App{
+				Paths: xdg.Paths{CacheHome: root},
+				Err:   &diagnostics,
+			}
+			a.pruneCaches(filepath.Join(indexDir, "reference-a-b-potion-base-8M.idx"), true)
+
+			output := diagnostics.String()
+			if !tt.wantOutput {
+				if output != "" {
+					t.Errorf("default cleanup produced diagnostics: %q", output)
+				}
+				return
+			}
+			for _, want := range []string{"read index cache directory", "read snapshot cache directory"} {
+				if !strings.Contains(output, want) {
+					t.Errorf("debug cleanup output %q does not contain %q", output, want)
+				}
+			}
+		})
 	}
 }
 
