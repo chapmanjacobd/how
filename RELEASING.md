@@ -46,17 +46,22 @@ The Release workflow runs these jobs:
 2. `build-release` builds Linux, macOS, and Windows archives for amd64 and
    arm64, checks both Windows zips on Ubuntu, writes `checksums.txt`, and
    uploads the complete `dist` directory as a short-lived, run-scoped artifact.
-3. `windows-smoke` downloads that exact artifact on a native Windows runner,
+3. `linux-smoke` and `macos-smoke` download that exact artifact on native
+   runners. Each resolves the runner architecture from the GitHub runner
+   metadata (falling back to `uname`), executes the matching archive with
+   `--version` and `doctor` using isolated XDG paths, and structurally checks
+   the other architecture archive because it cannot execute natively.
+4. `windows-smoke` downloads that exact artifact on a native Windows runner,
    checks the source-built Windows smoke path, and validates and extracts both
    generated Windows zips. It executes the archive matching the runner
    architecture (`amd64` on the standard x64 runner); the other architecture
    is structurally checked because an x64 runner cannot execute an arm64
    binary.
-4. `release` runs only after `build-release` and `windows-smoke` succeed,
+5. `release` runs only after `build-release` and all native smoke jobs succeed,
    downloads the same artifact, and publishes it.
-5. Each archive contains the binary, `LICENSE`, `NOTICE`, and `README.md`.
-6. `checksums.txt` contains the SHA-256 of every archive.
-7. The release is created with generated notes. Edit the notes to call out
+6. Each archive contains the binary, `LICENSE`, `NOTICE`, and `README.md`.
+7. `checksums.txt` contains the SHA-256 of every archive.
+8. The release is created with generated notes. Edit the notes to call out
    highlights, breaking changes, and any first-run download requirements.
 
 ## Post-release verification
