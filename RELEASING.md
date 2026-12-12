@@ -43,10 +43,17 @@ git push origin "$VERSION"
 The Release workflow runs these jobs:
 
 1. `verify` checks formatting, `go vet`, recipe cleanup, and the test suite.
-2. `windows-smoke` builds a native Windows binary and checks Windows config
-   paths, `doctor`, PowerShell initialization, and completions.
-3. `release` builds Linux, macOS, and Windows archives for amd64 and arm64.
-4. The release job smoke-tests each Windows zip before publishing.
+2. `build-release` builds Linux, macOS, and Windows archives for amd64 and
+   arm64, checks both Windows zips on Ubuntu, writes `checksums.txt`, and
+   uploads the complete `dist` directory as a short-lived, run-scoped artifact.
+3. `windows-smoke` downloads that exact artifact on a native Windows runner,
+   checks the source-built Windows smoke path, and validates and extracts both
+   generated Windows zips. It executes the archive matching the runner
+   architecture (`amd64` on the standard x64 runner); the other architecture
+   is structurally checked because an x64 runner cannot execute an arm64
+   binary.
+4. `release` runs only after `build-release` and `windows-smoke` succeed,
+   downloads the same artifact, and publishes it.
 5. Each archive contains the binary, `LICENSE`, `NOTICE`, and `README.md`.
 6. `checksums.txt` contains the SHA-256 of every archive.
 7. The release is created with generated notes. Edit the notes to call out

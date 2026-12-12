@@ -5,7 +5,8 @@ on:
     tags: ["v*"]
 
 permissions:
-  contents: write
+  actions: read
+  contents: read
 
 jobs:
   verify:
@@ -19,21 +20,8 @@ jobs:
       - name: Check
         run: make check
 
-  windows-smoke:
+  build-release:
     needs: verify
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-        with:
-          go-version-file: go.mod
-      - name: Check Windows config paths and shell commands
-        shell: pwsh
-        working-directory: ${{ github.workspace }}
-        run: ./scripts/windows-smoke.ps1
-
-  release:
-    needs: [verify, windows-smoke]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -69,7 +57,10 @@ jobs:
       - name: Smoke-test Windows archives
         run: |
           set -eu
-          for archive in dist/how_*_windows_*.zip; do
+          for archive in \
+            "dist/how_${{ github.ref_name }}_windows_amd64.zip" \
+            "dist/how_${{ github.ref_name }}_windows_arm64.zip"; do
+            test -f "$archive"
             unzip -t "$archive" >/dev/null
             unzip -Z1 "$archive" | grep -Eq '\.exe$'
             for file in LICENSE NOTICE README.md; do
@@ -80,6 +71,115 @@ jobs:
         run: |
           set -eu
           (cd dist && sha256sum how_* > checksums.txt)
+      - name: Upload release artifacts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: release-dist-${{ github.run_id }}
+          path: dist
+          if-no-files-found: error
+          retention-days: 1
+
+  windows-smoke:
+    needs: [verify, build-release]
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - name: Download release artifacts
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: release-dist-${{ github.run_id }}
+          path: dist
+      - name: Check Windows config paths and shell commands
+        shell: pwsh
+        working-directory: ${{ github.workspace }}
+        run: ./scripts/windows-smoke.ps1
+      - name: Smoke-test generated Windows archives
+        shell: pwsh
+        working-directory: ${{ github.workspace }}
+        env:
+          VERSION: ${{ github.ref_name }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          $dist = Join-Path $env:GITHUB_WORKSPACE "dist"
+          $version = $env:VERSION
+          $archives = @(
+            (Join-Path $dist "how_${version}_windows_amd64.zip"),
+            (Join-Path $dist "how_${version}_windows_arm64.zip")
+          )
+          $runnerArchitecture = if ($env:PROCESSOR_ARCHITEW6432) {
+            $env:PROCESSOR_ARCHITEW6432
+          } else {
+            $env:PROCESSOR_ARCHITECTURE
+          }
+
+          foreach ($archive in $archives) {
+            if (-not (Test-Path -LiteralPath $archive -PathType Leaf)) {
+              throw "Missing generated Windows archive: $archive"
+            }
+
+            $zip = [IO.Compression.ZipFile]::OpenRead($archive)
+            try {
+              $entries = @($zip.Entries | ForEach-Object { $_.FullName })
+            } finally {
+              $zip.Dispose()
+            }
+
+            foreach ($required in @("LICENSE", "NOTICE", "README.md")) {
+              if ($entries -notcontains $required) {
+                throw "$archive is missing $required"
+              }
+            }
+            $executables = @($entries | Where-Object { $_ -match "\.exe$" })
+            if ($executables.Count -ne 1) {
+              throw "$archive must contain exactly one executable"
+            }
+
+            $extract = Join-Path $env:RUNNER_TEMP (
+              "how-archive-smoke-" + [Guid]::NewGuid().ToString()
+            )
+            Expand-Archive -LiteralPath $archive -DestinationPath $extract
+            $executable = Join-Path $extract $executables[0]
+            if (-not (Test-Path -LiteralPath $executable -PathType Leaf)) {
+              throw "$archive executable was not extracted"
+            }
+            if ((Get-Item -LiteralPath $executable).Length -le 0) {
+              throw "$archive executable is empty"
+            }
+
+            $archiveArchitecture = if ($archive -match "_windows_(amd64|arm64)\.zip$") {
+              $Matches[1].ToUpperInvariant()
+            } else {
+              throw "Unexpected Windows archive name: $archive"
+            }
+            if ($archiveArchitecture -eq $runnerArchitecture) {
+              $versionOutput = & $executable --version 2>&1 | Out-String
+              if ($LASTEXITCODE -ne 0 -or $versionOutput.Trim() -notmatch "^how ") {
+                throw "$archive --version smoke check failed: $versionOutput"
+              }
+            } else {
+              Write-Host (
+                "Validated $archiveArchitecture archive structure; " +
+                "$runnerArchitecture runner cannot execute it."
+              )
+            }
+          }
+
+  release:
+    needs: [build-release, windows-smoke]
+    permissions:
+      actions: read
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Download release artifacts
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: release-dist-${{ github.run_id }}
+          path: dist
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
