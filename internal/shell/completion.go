@@ -28,9 +28,9 @@ func Completion(name string) (string, error) {
 	case "powershell":
 		return powershellCompletion, nil
 	case "cmd":
-		return "", fmt.Errorf("cmd.exe has no how completion; use PowerShell or Git Bash")
+		return cmdCompletion, nil
 	default:
-		return "", fmt.Errorf("unsupported shell %q; supported shells are zsh, bash, fish and powershell", name)
+		return "", fmt.Errorf("unsupported shell %q; supported shells are zsh, bash, fish, powershell and cmd (with Clink)", name)
 	}
 }
 
@@ -128,4 +128,20 @@ const powershellCompletion = `Register-ArgumentCompleter -Native -CommandName ho
         [System.Management.Automation.CompletionResult]::new($_, $_, 'ParameterValue', $_)
     }
 }
+`
+
+const cmdCompletion = `-- how completion for cmd.exe through Clink.
+-- Save as %LocalAppData%\clink\completions\how.lua.
+-- Requires Clink 1.3.23 or newer for completion directories.
+local how = clink.argmatcher("how")
+how:addarg({
+    "help", "init", "model", "index", "random", "gallery",
+    "doctor", "version", "completions",
+})
+how:addflags({
+    "-n", "--results", "--json", "--table", "--explain",
+    "-v", "--verbose", "--lexical", "--no-description",
+    "--platform", "--shell", "--display-server",
+    "--all", "--query", "--no-color", "--help", "--version",
+})
 `

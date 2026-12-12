@@ -10,16 +10,18 @@ import (
 	"github.com/chapmanjacobd/how/internal/index"
 )
 
-// Set contains executable names discovered on PATH.
+// Set contains command names available in the current environment.
 type Set struct {
 	names           map[string]struct{}
 	caseInsensitive bool
 	enabled         bool
 }
 
-// Scan returns the commands available through the current process PATH.
+// Scan returns the commands available through the current process environment.
 func Scan() Set {
-	return ScanPath(os.Getenv("PATH"))
+	set := ScanPath(os.Getenv("PATH"))
+	scanShellCommands(&set)
+	return set
 }
 
 // ScanPath reads each PATH directory once and records its executable names.
@@ -80,12 +82,12 @@ func (s Set) Available(commandLine string) bool {
 		return true
 	}
 	if strings.ContainsAny(name, `/\`) {
+		if runtime.GOOS == "windows" {
+			return windowsPathAvailable(name)
+		}
 		info, err := os.Stat(name)
 		if err != nil || info.IsDir() {
 			return false
-		}
-		if runtime.GOOS == "windows" {
-			return windowsExecutable(filepath.Base(name))
 		}
 		return info.Mode()&0o111 != 0
 	}
@@ -137,16 +139,53 @@ func windowsExecutable(name string) bool {
 	if ext == "" {
 		return false
 	}
-	pathtype := strings.ToLower(os.Getenv("PATHEXT"))
-	if pathtype == "" {
-		pathtype = ".com;.exe;.bat;.cmd"
-	}
-	for _, allowed := range strings.Split(pathtype, ";") {
-		if strings.TrimSpace(allowed) == ext {
+	for _, allowed := range windowsExtensions() {
+		if allowed == ext {
 			return true
 		}
 	}
 	return false
+}
+
+func windowsPathAvailable(name string) bool {
+	for _, candidate := range windowsPathCandidates(name) {
+		info, err := os.Stat(candidate)
+		if err == nil && !info.IsDir() && windowsExecutable(filepath.Base(candidate)) {
+			return true
+		}
+	}
+	return false
+}
+
+func windowsPathCandidates(name string) []string {
+	candidates := []string{name}
+	if filepath.Ext(name) != "" {
+		return candidates
+	}
+	for _, ext := range windowsExtensions() {
+		candidates = append(candidates, name+ext)
+	}
+	return candidates
+}
+
+func windowsExtensions() []string {
+	pathtype := strings.ToLower(os.Getenv("PATHEXT"))
+	if pathtype == "" {
+		pathtype = ".com;.exe;.bat;.cmd"
+	}
+	var extensions []string
+	for _, ext := range strings.FieldsFunc(pathtype, func(r rune) bool {
+		return r == ';' || r == ':'
+	}) {
+		ext = strings.TrimSpace(ext)
+		if len(ext) > 1 && ext[0] == '.' {
+			extensions = append(extensions, ext)
+		}
+	}
+	if len(extensions) == 0 {
+		return []string{".com", ".exe", ".bat", ".cmd"}
+	}
+	return extensions
 }
 
 func isEnvAssignment(word string) bool {

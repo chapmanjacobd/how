@@ -112,7 +112,8 @@ func (s *Searcher) WithDisplayServer(name string) *Searcher {
 	return s
 }
 
-// WithInstalled supplies the commands available in the current environment.
+// WithInstalled supplies the commands available in the current environment,
+// including shell commands that are not files on PATH.
 // Installed commands receive a small ranking boost without becoming a hard
 // filter, so a missing local tool can still be returned when it is the only
 // relevant match.

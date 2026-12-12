@@ -16,6 +16,7 @@ func TestScriptContainsBinding(t *testing.T) {
 		{"powershell", "Set-PSReadLineKeyHandler -Chord 'Ctrl+g'"},
 		{"pwsh", "Set-PSReadLineKeyHandler -Chord 'Ctrl+g'"},
 		{"ps1", "Set-PSReadLineKeyHandler -Chord 'Ctrl+g'"},
+		{"cmd", `rl.setbinding([["\C-g"]], [["luafunc:_how_widget"]])`},
 	}
 	for _, tt := range tests {
 		t.Run(tt.shell, func(t *testing.T) {
@@ -31,7 +32,7 @@ func TestScriptContainsBinding(t *testing.T) {
 }
 
 func TestWidgetScriptsSuppressDescriptions(t *testing.T) {
-	for _, name := range []string{"zsh", "bash", "fish", "powershell"} {
+	for _, name := range []string{"zsh", "bash", "fish", "powershell", "cmd"} {
 		for _, pick := range []bool{false, true} {
 			script, err := ScriptWithOptions(name, Options{Pick: pick})
 			if err != nil {
@@ -45,7 +46,7 @@ func TestWidgetScriptsSuppressDescriptions(t *testing.T) {
 }
 
 func TestPickScriptUsesFzfAndFallsBack(t *testing.T) {
-	for _, name := range []string{"zsh", "bash", "fish", "powershell"} {
+	for _, name := range []string{"zsh", "bash", "fish", "powershell", "cmd"} {
 		t.Run(name, func(t *testing.T) {
 			script, err := ScriptWithOptions(name, Options{Pick: true})
 			if err != nil {
@@ -77,9 +78,15 @@ func TestCompletionContainsSubcommands(t *testing.T) {
 	}
 }
 
-func TestCompletionRejectsCmd(t *testing.T) {
-	if _, err := Completion("cmd"); err == nil {
-		t.Fatal("Completion(cmd) error = nil, want error")
+func TestCompletionSupportsCmdWithClink(t *testing.T) {
+	script, err := Completion("cmd")
+	if err != nil {
+		t.Fatalf("Completion(cmd) error = %v", err)
+	}
+	for _, want := range []string{"clink.argmatcher", "how:addarg", "--platform", "--shell"} {
+		if !strings.Contains(script, want) {
+			t.Errorf("cmd completion does not contain %q:\n%s", want, script)
+		}
 	}
 }
 
@@ -89,8 +96,26 @@ func TestScriptRejectsUnknownShell(t *testing.T) {
 	}
 }
 
-func TestScriptRejectsCmdWithoutWidget(t *testing.T) {
-	if _, err := Script("cmd"); err == nil {
-		t.Fatal("Script(cmd) error = nil, want error")
+func TestScriptSupportsCmdThroughClink(t *testing.T) {
+	script, err := Script("cmd")
+	if err != nil {
+		t.Fatalf("Script(cmd) error = %v", err)
+	}
+	for _, want := range []string{"Clink", "rl_buffer:getbuffer", "rl_buffer:remove", "Stock cmd.exe cannot"} {
+		if !strings.Contains(script, want) {
+			t.Errorf("cmd integration does not contain %q:\n%s", want, script)
+		}
+	}
+}
+
+func TestPowerShellScriptGuardsPSReadLine(t *testing.T) {
+	for _, pick := range []bool{false, true} {
+		script, err := ScriptWithOptions("powershell", Options{Pick: pick})
+		if err != nil {
+			t.Fatalf("ScriptWithOptions(powershell, pick=%v) error = %v", pick, err)
+		}
+		if !strings.Contains(script, "Get-Command Set-PSReadLineKeyHandler -ErrorAction SilentlyContinue") {
+			t.Errorf("PowerShell script does not guard PSReadLine (pick=%v):\n%s", pick, script)
+		}
 	}
 }

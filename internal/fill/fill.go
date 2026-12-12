@@ -535,6 +535,9 @@ func quoteAt(command string, pos int, style quoteStyle) byte {
 }
 
 func escapeDoubleQuoted(value string, style quoteStyle) string {
+	if style == quoteCmd {
+		return escapeCmdDoubleQuoted(value)
+	}
 	var b strings.Builder
 	b.Grow(len(value))
 	for _, r := range value {
@@ -543,14 +546,6 @@ func escapeDoubleQuoted(value string, style quoteStyle) string {
 			switch r {
 			case '`', '$', '"':
 				b.WriteByte('`')
-			}
-			b.WriteRune(r)
-			continue
-		case quoteCmd:
-			// Inside double quotes cmd.exe treats &, |, <, and > literally.
-			// The backslash escape keeps a literal quote for most programs.
-			if r == '"' {
-				b.WriteByte('\\')
 			}
 			b.WriteRune(r)
 			continue
@@ -572,7 +567,9 @@ func ShellQuote(value string) string {
 
 // ShellQuoteFor quotes value using the rules of the target shell. PowerShell
 // escapes a single quote inside a single-quoted string by doubling it, while
-// cmd.exe uses double quotes.
+// cmd.exe uses double quotes and protects characters that cmd expands even
+// inside double quotes. The cmd form targets an interactive cmd.exe command;
+// batch files have a separate percent-expansion phase.
 func ShellQuoteFor(shellName, value string) string {
 	style := styleForShell(shellName)
 	if value == "" {
@@ -580,6 +577,9 @@ func ShellQuoteFor(shellName, value string) string {
 			return `""`
 		}
 		return "''"
+	}
+	if style == quoteCmd {
+		return quoteCmdValue(value)
 	}
 	safe := true
 	for _, r := range value {
@@ -594,9 +594,61 @@ func ShellQuoteFor(shellName, value string) string {
 	switch style {
 	case quotePowerShell:
 		return "'" + strings.ReplaceAll(value, "'", "''") + "'"
-	case quoteCmd:
-		return `"` + strings.ReplaceAll(value, `"`, `\"`) + `"`
 	default:
 		return "'" + strings.ReplaceAll(value, "'", `'\''`) + "'"
 	}
+}
+
+func quoteCmdValue(value string) string {
+	if value == "" {
+		return `""`
+	}
+	if cmdSafeUnquoted(value) {
+		return value
+	}
+	return `"` + escapeCmdDoubleQuoted(value) + `"`
+}
+
+func cmdSafeUnquoted(value string) bool {
+	for _, r := range value {
+		if (r < 'a' || r > 'z') && (r < 'A' || r > 'Z') &&
+			(r < '0' || r > '9') && !strings.ContainsRune("_@+=:,./~-", r) {
+			return false
+		}
+	}
+	return true
+}
+
+// escapeCmdDoubleQuoted escapes a value inserted while a cmd.exe double quote
+// is already open. cmd expands percent variables and delayed-expansion
+// exclamations inside quotes, so those characters temporarily leave the quoted
+// region and are caret-escaped. Carets and metacharacters are literal while
+// quoted. Backslashes are doubled where the Windows argv parser would
+// otherwise consume them before a quote.
+func escapeCmdDoubleQuoted(value string) string {
+	var b strings.Builder
+	b.Grow(len(value))
+	backslashes := 0
+	for _, r := range value {
+		if r == '\\' {
+			backslashes++
+			continue
+		}
+		switch r {
+		case '"':
+			b.WriteString(strings.Repeat(`\`, backslashes*2+1))
+			b.WriteString(`^"`)
+		case '%', '!':
+			b.WriteString(strings.Repeat(`\`, backslashes*2))
+			b.WriteString(`"^`)
+			b.WriteRune(r)
+			b.WriteByte('"')
+		default:
+			b.WriteString(strings.Repeat(`\`, backslashes))
+			b.WriteRune(r)
+		}
+		backslashes = 0
+	}
+	b.WriteString(strings.Repeat(`\`, backslashes*2))
+	return b.String()
 }

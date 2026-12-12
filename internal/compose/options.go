@@ -234,6 +234,10 @@ func flagDescriptionMatches(flag index.Flag, word string) bool {
 }
 
 func plausibleBase(name string) bool {
+	return plausibleBaseForOS(name, runtime.GOOS)
+}
+
+func plausibleBaseForOS(name, goos string) bool {
 	if name == "" || strings.HasPrefix(name, "-") || strings.ContainsAny(name, `/\{}`) {
 		return false
 	}
@@ -243,8 +247,13 @@ func plausibleBase(name string) bool {
 			return false
 		}
 	}
-	_, err := exec.LookPath(name)
-	return err == nil
+	if _, err := exec.LookPath(name); err == nil {
+		return true
+	}
+	if goos != "windows" {
+		return false
+	}
+	return docs.IsPowerShellCommandName(name) || docs.IsCmdBuiltin(name)
 }
 
 type selectedFlag struct {
@@ -289,7 +298,7 @@ func applyOptionsForQuery(command string, insertAt int, query string, targets []
 				continue
 			}
 			value := ""
-			if option.TakesValue || len(option.Values) > 0 || option.ValueKind != "" {
+			if option.TakesValue || len(option.Values) > 0 || option.ValueKind != "" || option.ValueName != "" {
 				found, ok := optionValueFor(option, query, target)
 				if !ok {
 					if option.TakesValue {
@@ -350,26 +359,39 @@ func renderSelected(selected selectedFlag) string {
 	}
 	placeholder := isPlaceholderValue(value)
 	if flag.Long != "" {
-		if placeholder || !strings.HasPrefix(flag.Long, "--") {
-			return flag.Long + " " + valueForShell(value)
+		if strings.HasPrefix(flag.Long, "/") {
+			quoted := valueForFlag(flag, value)
+			if flag.Attached {
+				return flag.Long + ":" + quoted
+			}
+			return flag.Long + " " + quoted
 		}
-		return flag.Long + "=" + fill.ShellQuote(value)
+		if placeholder || !strings.HasPrefix(flag.Long, "--") {
+			return flag.Long + " " + valueForFlag(flag, value)
+		}
+		return flag.Long + "=" + valueForFlag(flag, value)
 	}
 	if flag.Short != "" {
 		if flag.Attached {
 			if placeholder {
 				return flag.Short + value
 			}
-			return flag.Short + fill.ShellQuote(value)
+			return flag.Short + valueForFlag(flag, value)
 		}
-		return flag.Short + " " + valueForShell(value)
+		return flag.Short + " " + valueForFlag(flag, value)
 	}
 	return ""
 }
 
-func valueForShell(value string) string {
+func valueForFlag(flag index.Flag, value string) string {
 	if isPlaceholderValue(value) {
 		return value
+	}
+	if strings.HasPrefix(flag.Long, "/") || strings.HasPrefix(flag.Short, "/") {
+		return fill.ShellQuoteFor("cmd", value)
+	}
+	if strings.HasPrefix(flag.Long, "-") && strings.ContainsAny(flag.Long[1:], "ABCDEFGHIJKLMNOPQRSTUVWXYZ") {
+		return fill.ShellQuoteFor("powershell", value)
 	}
 	return fill.ShellQuote(value)
 }
@@ -379,11 +401,15 @@ func isPlaceholderValue(value string) bool {
 }
 
 func flagNameMatches(option index.Flag, word string) bool {
-	word = strings.Trim(word, "-")
-	long := strings.TrimLeft(option.Long, "-")
+	word = strings.Trim(word, "-/")
+	long := strings.TrimLeft(option.Long, "-/")
 	short := strings.TrimPrefix(option.Short, "-")
 	if long != "" && strings.EqualFold(word, long) {
 		return true
+	}
+	if strings.HasPrefix(option.Short, "/") {
+		short = strings.TrimPrefix(option.Short, "/")
+		return short != "" && strings.EqualFold(word, short)
 	}
 	return short != "" && word == short
 }
@@ -421,13 +447,13 @@ func isInflection(suffix string) bool {
 
 func flagPresent(command string, option index.Flag) bool {
 	for _, token := range scanTokens(firstSegment(command)) {
-		if option.Long != "" && (token.text == option.Long || strings.HasPrefix(token.text, option.Long+"=")) {
+		if option.Long != "" && optionTokenMatches(token.text, option.Long) {
 			return true
 		}
 		if option.Short == "" {
 			continue
 		}
-		if token.text == option.Short {
+		if optionTokenMatches(token.text, option.Short) {
 			return true
 		}
 		if len(token.text) > 2 && strings.HasPrefix(token.text, "-") && !strings.HasPrefix(token.text, "--") {
@@ -437,6 +463,21 @@ func flagPresent(command string, option index.Flag) bool {
 		}
 	}
 	return false
+}
+
+func optionTokenMatches(token, option string) bool {
+	if token == option {
+		return true
+	}
+	if option == "" {
+		return false
+	}
+	if strings.HasPrefix(option, "/") {
+		return strings.EqualFold(token, option) ||
+			strings.HasPrefix(strings.ToLower(token), strings.ToLower(option)+"=") ||
+			strings.HasPrefix(strings.ToLower(token), strings.ToLower(option)+":")
+	}
+	return strings.HasPrefix(token, option+"=") || strings.HasPrefix(token, option+":")
 }
 
 func optionPicked(picked []selectedFlag, option index.Flag) bool {
@@ -488,6 +529,13 @@ func flagNameInQuery(flag index.Flag, query string) (string, bool) {
 			}
 		}
 	}
+	if strings.HasPrefix(flag.Long, "/") {
+		for _, token := range scanTokens(query) {
+			if optionTokenMatches(token.text, flag.Long) {
+				return strings.TrimLeft(flag.Long, "/"), true
+			}
+		}
+	}
 	short := strings.TrimPrefix(flag.Short, "-")
 	if short == "" {
 		return "", false
@@ -495,9 +543,7 @@ func flagNameInQuery(flag index.Flag, query string) (string, bool) {
 	for _, token := range scanTokens(query) {
 		text := strings.Trim(token.text, `"'`)
 		switch {
-		case text == flag.Short:
-			return short, true
-		case strings.HasPrefix(text, flag.Short+"="):
+		case optionTokenMatches(text, flag.Short):
 			return short, true
 		case flag.Attached && len(text) > len(flag.Short) && strings.HasPrefix(text, flag.Short):
 			return short, true
@@ -556,9 +602,18 @@ func valueAfterFlag(flag index.Flag, query string) (string, bool) {
 		switch {
 		case longName != "" && strings.HasPrefix(text, longEq):
 			return cleanQueryValue(strings.TrimPrefix(text, longEq)), true
+		case longName != "" && strings.HasPrefix(flag.Long, "-") &&
+			strings.HasPrefix(strings.ToLower(text), strings.ToLower(flag.Long)+"="):
+			return cleanQueryValue(text[len(flag.Long)+1:]), true
 		case longName != "" && strings.EqualFold(text, longName):
 			return valueAtToken(flag, query, tokens, i+1)
-		case shortName != "" && text == shortName:
+		case longName != "" && strings.EqualFold(strings.TrimLeft(text, "-/"), longName):
+			return valueAtToken(flag, query, tokens, i+1)
+		case strings.HasPrefix(flag.Long, "/") && strings.EqualFold(text, flag.Long):
+			return valueAtToken(flag, query, tokens, i+1)
+		case strings.HasPrefix(flag.Long, "/") && strings.HasPrefix(strings.ToLower(text), strings.ToLower(flag.Long)+":"):
+			return cleanQueryValue(text[len(flag.Long)+1:]), true
+		case shortName != "" && (text == shortName || text == flag.Short):
 			return valueAtToken(flag, query, tokens, i+1)
 		case shortName != "" && strings.HasPrefix(text, shortName+"="):
 			return cleanQueryValue(strings.TrimPrefix(text, shortName+"=")), true
@@ -723,6 +778,12 @@ func optionTargets(query string) []optionTarget {
 	for _, match := range explicitFlagRE.FindAllStringSubmatch(query, -1) {
 		addOne(match[1], false, cleanQueryValue(match[2]))
 	}
+	for _, match := range explicitPowerShellFlagRE.FindAllStringSubmatch(query, -1) {
+		addOne(match[1], false, cleanQueryValue(match[2]))
+	}
+	for _, match := range explicitCmdFlagRE.FindAllStringSubmatch(query, -1) {
+		addOne(match[1], false, cleanQueryValue(match[2]))
+	}
 	for _, phrase := range optionPhrases {
 		if strings.Contains(lower, phrase.phrase) {
 			addMany(phrase.targets)
@@ -755,9 +816,11 @@ func optionTargets(query string) []optionTarget {
 }
 
 var explicitFlagRE = regexp.MustCompile(`(?:^|\s)(--[A-Za-z0-9][A-Za-z0-9-]*|-[A-Za-z0-9])(?:=("[^"]*"|'[^']*'|\S+))?`)
+var explicitPowerShellFlagRE = regexp.MustCompile(`(?:^|\s)(-[A-Za-z][A-Za-z0-9-]+)(?:[=:]("[^"]*"|'[^']*'|\S+))?`)
+var explicitCmdFlagRE = regexp.MustCompile(`(?:^|\s)(/[A-Za-z?][A-Za-z0-9?_-]*)(?::("[^"]*"|'[^']*'|\S+))?`)
 
 func normalizeTargetWord(word string) string {
-	word = strings.Trim(word, "-")
+	word = strings.Trim(word, "-/")
 	if word == "" {
 		return ""
 	}

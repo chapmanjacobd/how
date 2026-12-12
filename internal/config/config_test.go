@@ -87,6 +87,7 @@ func TestResolvePath(t *testing.T) {
 		{"absolute", absolute, dataDir, absolute},
 		{"relative", "index/foo.idx", dataDir, filepath.Join(dataDir, "index", "foo.idx")},
 		{"home", "~/foo", dataDir, filepath.Join(home, "foo")},
+		{"windows home", `~\foo\bar`, dataDir, filepath.Join(home, "foo", "bar")},
 		{"empty", "", dataDir, ""},
 	}
 	for _, tt := range tests {

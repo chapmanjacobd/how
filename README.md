@@ -33,9 +33,10 @@ cd how
 go install .
 ```
 
-For a machine without Go, download the latest stable Linux or macOS binary.
-The release API selects the current version and matching architecture, so this
-does not depend on a versioned URL that will go stale:
+For a machine without Go, download the latest stable Linux, macOS, or Windows
+binary. On Linux and macOS, the release API selects the current version and
+matching architecture, so this does not depend on a versioned URL that will go
+stale:
 
 ```console
 set -eu
@@ -72,6 +73,65 @@ install -m 755 "$tmpdir/${asset_name%.tar.gz}" "$HOME/.local/bin/how"
 
 This requires `curl`, `jq`, and `tar`. Add `~/.local/bin` to `PATH` if needed.
 
+### Windows PowerShell
+
+The Windows release asset is a zip containing a versioned `how_*.exe` binary,
+`LICENSE`, `NOTICE`, and this README. PowerShell can install it without Go or
+an external package manager:
+
+```powershell
+$repo = "chapmanjacobd/how"
+$archName = if ($env:PROCESSOR_ARCHITEW6432) {
+    ($env:PROCESSOR_ARCHITEW6432).ToLowerInvariant()
+} else {
+    ($env:PROCESSOR_ARCHITECTURE).ToLowerInvariant()
+}
+$arch = switch ($archName) {
+    "amd64" { "amd64"; break }
+    "arm64" { "arm64"; break }
+    default { throw "Unsupported Windows architecture: $archName" }
+}
+
+$release = Invoke-RestMethod `
+    -Headers @{ Accept = "application/vnd.github+json" } `
+    "https://api.github.com/repos/$repo/releases/latest"
+$asset = $release.assets |
+    Where-Object { $_.name -like "*_windows_${arch}.zip" } |
+    Select-Object -First 1
+if ($null -eq $asset) {
+    throw "No Windows $arch release asset was found"
+}
+
+$temp = Join-Path ([IO.Path]::GetTempPath()) "how-$([guid]::NewGuid())"
+$installDir = Join-Path $HOME "bin"
+try {
+    New-Item -ItemType Directory -Force $temp, $installDir | Out-Null
+    $zip = Join-Path $temp $asset.name
+    Invoke-WebRequest $asset.browser_download_url -OutFile $zip
+    Expand-Archive -Path $zip -DestinationPath $temp
+    $binary = [IO.Path]::ChangeExtension($asset.name, ".exe")
+    Copy-Item (Join-Path $temp $binary) (Join-Path $installDir "how.exe") -Force
+
+    $userPath = [Environment]::GetEnvironmentVariable("Path", "User")
+    if (-not (($userPath -split ";") -contains $installDir)) {
+        $newPath = if ([string]::IsNullOrWhiteSpace($userPath)) {
+            $installDir
+        } else {
+            "$installDir;$userPath"
+        }
+        [Environment]::SetEnvironmentVariable("Path", $newPath, "User")
+    }
+    $env:Path = "$installDir;$env:Path"
+    & (Join-Path $installDir "how.exe") --version
+} finally {
+    Remove-Item $temp -Recurse -Force -ErrorAction SilentlyContinue
+}
+```
+
+The script installs to `$HOME\bin`, updates the user `PATH`, and supports the
+`amd64` and `arm64` release zips. Open a new PowerShell session if another
+terminal does not see the updated `PATH`.
+
 If the shell cannot find `how` after installing, see
 [Troubleshooting](#troubleshooting).
 
@@ -85,6 +145,21 @@ Install scripts and package maintainers can run the same command as a
 post-install step. `make install` and `make install-local` run it automatically;
 pass `WARM=0` to skip it for offline builds or staged package installs.
 
+On Windows, run the same setup and acceptance path from PowerShell:
+
+```powershell
+how index                         # first run: download and build the index
+how "convert png to jpg"          # query the local index
+how index --rebuild               # force a rebuild from pinned snapshots
+how doctor                        # verify Windows paths and cache status
+how init powershell | Out-String | Invoke-Expression
+```
+
+The first `how index` downloads the pinned model and snapshots and captures
+available local documentation. `--rebuild` repeats that work even when an
+index is present. `doctor` does not download anything, and `init powershell`
+prints the widget setup for `$PROFILE`.
+
 ## First run
 
 The first query downloads the pinned model files and two source snapshots, then
@@ -95,6 +170,10 @@ verifies their checksums:
 | `blink-8M` static embedding model | ~30 MB | `$XDG_DATA_HOME/how/models/blink-8M/` |
 | tldr-pages snapshot | ~7 MB | `$XDG_CACHE_HOME/how/` |
 | cheat/cheatsheets snapshot | ~100 KB | `$XDG_CACHE_HOME/how/` |
+
+On Windows, the model, index, and downloads use
+`%LOCALAPPDATA%\how\`; the configuration file uses
+`%APPDATA%\how\config.toml`.
 
 It then embeds the reference entries and captures options, documented value
 choices, and completion value types from local man pages and completion files,
@@ -466,14 +545,18 @@ how init fish | source
 how init powershell | Out-String | Invoke-Expression
 ```
 
+For cmd.exe, install [Clink](https://chrisant996.github.io/clink/) and save
+`how init cmd` as `%LocalAppData%\clink\how.lua`. Reload Clink or start a new
+Clink-enabled cmd.exe session. Stock cmd.exe has no programmable input buffer,
+so the widget and completions require Clink.
+
 The widget uses the current command line as the query. Type a description,
 press <kbd>Ctrl</kbd>+<kbd>G</kbd>, and edit the returned command before
 pressing Enter.
 
 > [!NOTE]
-> cmd.exe has no programmable editing buffer, so `how init` prints an error
-> there. Run `how init powershell` from PowerShell, or use the Git Bash
-> integration.
+> Without Clink, run `how init powershell` from PowerShell, or use the Git Bash
+> integration instead.
 
 ### Picking from several results
 
@@ -549,6 +632,10 @@ how completions fish | source
 how completions powershell | Out-String | Invoke-Expression
 ```
 
+For cmd.exe, save `how completions cmd` as
+`%LocalAppData%\clink\completions\how.lua` in a UTF-8 file. The completion
+script requires Clink 1.3.23 or newer.
+
 The scripts complete **how**'s own subcommands, flags, platform names, shell
 families, and display environments.
 
@@ -578,6 +665,10 @@ file even when pinned snapshots or built-in recipes change, and does not remove
 or replace it automatically. If the file is missing or incompatible, `how`
 rebuilds it at that path; pass `how index --rebuild` to force a rebuild. Delete
 it or point `index` elsewhere to pick up new snapshot revisions.
+
+Path overrides may be absolute or relative to the data directory. A `~/...`
+prefix expands to the current user's home directory; Windows also accepts the
+native `~\...` spelling.
 
 Environment variables override the file:
 

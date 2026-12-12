@@ -1,4 +1,5 @@
-// Package docs reads locally installed man pages and shell completion files.
+// Package docs reads locally installed man pages, shell completion files, and
+// native Windows help when running on Windows.
 // It is used only as a grounded vocabulary for command composition: every
 // option it returns was found in local documentation.
 package docs
@@ -10,6 +11,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"regexp"
+	"runtime"
 	"strings"
 	"sync/atomic"
 	"time"
@@ -99,16 +101,29 @@ func Lookup(ctx context.Context, paths xdg.Paths, base, sub string) (*Docs, erro
 		}
 	}
 
+	var windowsDoc *Docs
+	var windowsErr error
+	if runtime.GOOS == "windows" {
+		windowsDoc, windowsErr = lookupWindows(ctx, names)
+	}
+
 	completionDoc, completionErr := lookupCompletionsForNames(ctx, paths, names)
 	if manDoc != nil {
 		mergeCompletionMetadata(manDoc, completionDoc)
 		return manDoc, nil
+	}
+	if windowsDoc != nil {
+		mergeCompletionMetadata(windowsDoc, completionDoc)
+		return windowsDoc, nil
 	}
 	if completionDoc != nil && len(completionDoc.Options) > 0 {
 		return completionDoc, nil
 	}
 	if err := ctx.Err(); err != nil {
 		return nil, err
+	}
+	if windowsErr != nil && !errors.Is(windowsErr, ErrNotFound) {
+		return nil, windowsErr
 	}
 	if completionErr != nil && !errors.Is(completionErr, ErrNotFound) {
 		return nil, completionErr

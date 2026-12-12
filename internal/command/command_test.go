@@ -8,6 +8,7 @@ import (
 )
 
 func TestScanPathFindsExecutableCommands(t *testing.T) {
+	setTestPATHEXT(t)
 	dir := t.TempDir()
 	extension := ""
 	if runtime.GOOS == "windows" {
@@ -39,6 +40,7 @@ func TestScanPathFindsExecutableCommands(t *testing.T) {
 }
 
 func TestAvailableIncludesShellBuiltinsAndDirectPaths(t *testing.T) {
+	setTestPATHEXT(t)
 	dir := t.TempDir()
 	extension := ""
 	if runtime.GOOS == "windows" {
@@ -58,5 +60,23 @@ func TestAvailableIncludesShellBuiltinsAndDirectPaths(t *testing.T) {
 	}
 	if installed.Available("{{command}} --flag") {
 		t.Error("Available() = true for a placeholder command")
+	}
+}
+
+func setTestPATHEXT(t *testing.T) {
+	t.Helper()
+	if runtime.GOOS == "windows" {
+		t.Setenv("PATHEXT", ".COM;.EXE;.BAT;.CMD")
+	}
+}
+
+func TestAddCommandOutput(t *testing.T) {
+	installed := ScanPath("")
+	addCommandOutput(&installed, "\ufeffGet-ChildItem\r\n  gci \n\n")
+
+	for _, name := range []string{"Get-ChildItem", "gci"} {
+		if !installed.Available(name) {
+			t.Errorf("Available(%q) = false after parsing command output", name)
+		}
 	}
 }

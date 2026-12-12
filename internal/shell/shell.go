@@ -146,9 +146,12 @@ func ScriptWithOptions(name string, opts Options) (string, error) {
 		}
 		return powershell, nil
 	case "cmd":
-		return "", fmt.Errorf("cmd.exe has no how widget; use PowerShell or Git Bash")
+		if opts.Pick {
+			return strings.Replace(cmd, "local how_pick = false", "local how_pick = true", 1), nil
+		}
+		return cmd, nil
 	default:
-		return "", fmt.Errorf("unsupported shell %q; supported shells are zsh, bash, fish and powershell", name)
+		return "", fmt.Errorf("unsupported shell %q; supported shells are zsh, bash, fish, powershell and cmd (with Clink)", name)
 	}
 }
 
@@ -232,26 +235,30 @@ bind \cg _how_widget
 `
 
 const powershellPick = `# Add to $PROFILE.
-Set-PSReadLineKeyHandler -Chord 'Ctrl+g' -ScriptBlock {
-    $line = ''
-    $cursor = 0
-    [Microsoft.PowerShell.PSConsoleReadLine]::GetBufferState([ref]$line, [ref]$cursor)
-    if ([string]::IsNullOrWhiteSpace($line)) {
-        return
+# PSReadLine is optional. If it is unavailable this block is skipped; use
+# how directly or install PSReadLine to enable the Ctrl+G widget.
+if (Get-Command Set-PSReadLineKeyHandler -ErrorAction SilentlyContinue) {
+    Set-PSReadLineKeyHandler -Chord 'Ctrl+g' -ScriptBlock {
+        $line = ''
+        $cursor = 0
+        [Microsoft.PowerShell.PSConsoleReadLine]::GetBufferState([ref]$line, [ref]$cursor)
+        if ([string]::IsNullOrWhiteSpace($line)) {
+            return
+        }
+        if (Get-Command fzf -ErrorAction SilentlyContinue) {
+            $result = @(& how -n 5 --no-description -- $line | fzf --height 40% --reverse --no-multi)
+        } else {
+            $result = @(& how --no-description -- $line)
+        }
+        if ($LASTEXITCODE -ne 0 -or $result.Count -eq 0) {
+            return
+        }
+        $result = $result -join [Environment]::NewLine
+        if ([string]::IsNullOrWhiteSpace($result)) {
+            return
+        }
+        [Microsoft.PowerShell.PSConsoleReadLine]::Replace(0, $line.Length, $result)
     }
-    if (Get-Command fzf -ErrorAction SilentlyContinue) {
-        $result = & how -n 5 --no-description -- $line | fzf --height 40% --reverse --no-multi
-    } else {
-        $result = & how --no-description -- $line
-    }
-    if ($LASTEXITCODE -ne 0 -or $null -eq $result) {
-        return
-    }
-    $result = @($result) -join [Environment]::NewLine
-    if ([string]::IsNullOrWhiteSpace($result)) {
-        return
-    }
-    [Microsoft.PowerShell.PSConsoleReadLine]::Replace(0, $line.Length, $result)
 }
 `
 
@@ -268,17 +275,124 @@ bind \cg _how_widget
 `
 
 const powershell = `# Add to $PROFILE.
-Set-PSReadLineKeyHandler -Chord 'Ctrl+g' -ScriptBlock {
-    $line = ''
-    $cursor = 0
-    [Microsoft.PowerShell.PSConsoleReadLine]::GetBufferState([ref]$line, [ref]$cursor)
-    if ([string]::IsNullOrWhiteSpace($line)) {
-        return
+# PSReadLine is optional. If it is unavailable this block is skipped; use
+# how directly or install PSReadLine to enable the Ctrl+G widget.
+if (Get-Command Set-PSReadLineKeyHandler -ErrorAction SilentlyContinue) {
+    Set-PSReadLineKeyHandler -Chord 'Ctrl+g' -ScriptBlock {
+        $line = ''
+        $cursor = 0
+        [Microsoft.PowerShell.PSConsoleReadLine]::GetBufferState([ref]$line, [ref]$cursor)
+        if ([string]::IsNullOrWhiteSpace($line)) {
+            return
+        }
+        $result = @(& how --no-description -- $line)
+        if ($LASTEXITCODE -ne 0 -or $result.Count -eq 0) {
+            return
+        }
+        $result = $result -join [Environment]::NewLine
+        if ([string]::IsNullOrWhiteSpace($result)) {
+            return
+        }
+        [Microsoft.PowerShell.PSConsoleReadLine]::Replace(0, $line.Length, $result)
     }
-    $result = & how --no-description -- $line
-    if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($result)) {
-        return
-    }
-    [Microsoft.PowerShell.PSConsoleReadLine]::Replace(0, $line.Length, $result)
 }
+`
+
+const cmd = `-- how cmd.exe integration for Clink.
+-- Stock cmd.exe cannot replace its input buffer.  Clink provides the
+-- programmable Readline buffer used below.
+--
+-- Save this output as %LocalAppData%\clink\how.lua, then reload Clink with
+-- Ctrl-X Ctrl-R (or start a new Clink-enabled cmd.exe session).
+-- Requires Clink 1.1.20 or newer.  Press Ctrl-G after typing a description.
+local how_pick = false
+
+local function _how_cmd_quote(value)
+    if value == "" then
+        return '""'
+    end
+
+    -- cmd expands % and (when delayed expansion is enabled) ! even inside
+    -- double quotes.  Close the quote around those characters and protect
+    -- them with a caret.  Backslashes are doubled for the Windows argv
+    -- parser, including the run before the closing quote.
+    local out = {'"'}
+    local slashes = 0
+    for i = 1, #value do
+        local ch = value:sub(i, i)
+        if ch == "\\" then
+            slashes = slashes + 1
+        elseif ch == '"' then
+            out[#out + 1] = string.rep("\\", slashes * 2 + 1)
+            out[#out + 1] = '^"'
+            slashes = 0
+        elseif ch == "%" or ch == "!" then
+            out[#out + 1] = string.rep("\\", slashes * 2)
+            out[#out + 1] = '"' .. '^' .. ch .. '"'
+            slashes = 0
+        else
+            out[#out + 1] = string.rep("\\", slashes)
+            out[#out + 1] = ch
+            slashes = 0
+        end
+    end
+    out[#out + 1] = string.rep("\\", slashes * 2)
+    out[#out + 1] = '"'
+    return table.concat(out)
+end
+
+local function _how_fzf_available()
+    local handle = io.popen("where fzf 2>nul")
+    if not handle then
+        return false
+    end
+    local path = handle:read("*a")
+    handle:close()
+    return path ~= nil and path:match("%S") ~= nil
+end
+
+local function _how_query(query)
+    local quoted = _how_cmd_quote(query)
+    local command
+    if how_pick and _how_fzf_available() then
+        command = "how -n 5 --no-description -- " .. quoted ..
+            " | fzf --height 40% --reverse --no-multi 2>nul"
+    else
+        command = "how --no-description -- " .. quoted .. " 2>nul"
+    end
+    local handle = io.popen(command)
+    if not handle then
+        return nil
+    end
+    local result = handle:read("*a")
+    handle:close()
+    if not result then
+        return nil
+    end
+    result = result:gsub("[\r\n]+$", "")
+    if result == "" then
+        return nil
+    end
+    return result
+end
+
+function _how_widget(rl_buffer)
+    local query = rl_buffer:getbuffer()
+    if not query:match("%S") then
+        return
+    end
+    local result = _how_query(query)
+    if not result then
+        return
+    end
+    rl_buffer:beginundogroup()
+    rl_buffer:remove(1, rl_buffer:getlength() + 1)
+    rl_buffer:insert(result)
+    rl_buffer:setcursor(rl_buffer:getlength() + 1)
+    rl_buffer:endundogroup()
+    rl_buffer:refreshline()
+end
+
+rl.describemacro([["luafunc:_how_widget"]], "Replace the cmd line with how's best match")
+rl.setbinding([["\C-g"]], [["luafunc:_how_widget"]])
 `

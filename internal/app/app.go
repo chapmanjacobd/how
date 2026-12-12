@@ -37,8 +37,9 @@ type App struct {
 	Err      io.Writer
 	Version  string
 	Progress fetch.Progress
-	// InstalledCommands is scanned from PATH once when the app is created. A
-	// nil value is populated lazily for callers that construct App directly.
+	// InstalledCommands is scanned from the environment once when the app is
+	// created. A nil value is populated lazily for callers that construct App
+	// directly.
 	InstalledCommands *command.Set
 	// WorkDir is the directory searched for a project recipe file. An empty
 	// value means the process working directory.

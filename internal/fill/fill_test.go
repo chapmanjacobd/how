@@ -247,11 +247,67 @@ func TestFillForShellPowerShell(t *testing.T) {
 }
 
 func TestFillForShellCmd(t *testing.T) {
-	command := "curl -o {{destination}} {{url}}"
-	query := "download https://example.com/a?x=1&y=2"
-	want := `curl -o {{destination}} "https://example.com/a?x=1&y=2"`
-	if got := FillForShell(command, query, "cmd"); got != want {
-		t.Errorf("FillForShell(%q, %q, cmd) = %q, want %q", command, query, got, want)
+	tests := []struct {
+		name    string
+		command string
+		query   string
+		want    string
+	}{
+		{
+			name:    "metacharacters are protected by quotes",
+			command: "curl -o {{destination}} {{url}}",
+			query:   "download https://example.com/a?x=1&y=2",
+			want:    `curl -o {{destination}} "https://example.com/a?x=1&y=2"`,
+		},
+		{
+			name:    "percent expansion is escaped outside quotes",
+			command: "echo {{pattern}}",
+			query:   `search for "100%"`,
+			want:    `echo "100"^%""`,
+		},
+		{
+			name:    "environment variable syntax stays literal",
+			command: "echo {{pattern}}",
+			query:   `search for "%PATH%"`,
+			want:    `echo ""^%"PATH"^%""`,
+		},
+		{
+			name:    "delayed expansion is escaped outside quotes",
+			command: "echo {{pattern}}",
+			query:   `search for "a!b"`,
+			want:    `echo "a"^!"b"`,
+		},
+		{
+			name:    "carets stay literal inside quotes",
+			command: "echo {{pattern}}",
+			query:   `search for "a^b"`,
+			want:    `echo "a^b"`,
+		},
+		{
+			name:    "quotes are escaped for cmd and argv parsing",
+			command: "echo {{pattern}}",
+			query:   `search for a"b`,
+			want:    `echo "a\^"b"`,
+		},
+		{
+			name:    "trailing backslash is doubled",
+			command: "echo {{pattern}}",
+			query:   `search for "C:\path\"`,
+			want:    `echo "C:\path\\"`,
+		},
+		{
+			name:    "unsafe characters inside an existing quote are protected",
+			command: `echo "{{pattern}}"`,
+			query:   `search for "100%"`,
+			want:    `echo "100"^%""`,
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := FillForShell(tt.command, tt.query, "cmd"); got != tt.want {
+				t.Errorf("FillForShell(%q, %q, cmd) = %q, want %q", tt.command, tt.query, got, tt.want)
+			}
+		})
 	}
 }
 
@@ -286,16 +342,28 @@ func TestShellQuoteForPowerShell(t *testing.T) {
 }
 
 func TestShellQuoteForCmd(t *testing.T) {
-	tests := []struct{ in, want string }{
-		{"simple", "simple"},
-		{"foo bar", `"foo bar"`},
-		{"it's", `"it's"`},
-		{"https://example.com/a?x=1&y=2", `"https://example.com/a?x=1&y=2"`},
-		{"", `""`},
+	tests := []struct {
+		name string
+		in   string
+		want string
+	}{
+		{name: "simple", in: "simple", want: "simple"},
+		{name: "spaces", in: "foo bar", want: `"foo bar"`},
+		{name: "single quote", in: "it's", want: `"it's"`},
+		{name: "metacharacter", in: "https://example.com/a?x=1&y=2", want: `"https://example.com/a?x=1&y=2"`},
+		{name: "percent", in: "100%", want: `"100"^%""`},
+		{name: "environment variable syntax", in: "%PATH%", want: `""^%"PATH"^%""`},
+		{name: "caret", in: "a^b", want: `"a^b"`},
+		{name: "exclamation", in: "a!b", want: `"a"^!"b"`},
+		{name: "quote", in: `a"b`, want: `"a\^"b"`},
+		{name: "trailing backslash", in: `C:\path\`, want: `"C:\path\\"`},
+		{name: "empty", in: "", want: `""`},
 	}
 	for _, tt := range tests {
-		if got := ShellQuoteFor("cmd", tt.in); got != tt.want {
-			t.Errorf("ShellQuoteFor(%q) = %q, want %q", tt.in, got, tt.want)
-		}
+		t.Run(tt.name, func(t *testing.T) {
+			if got := ShellQuoteFor("cmd", tt.in); got != tt.want {
+				t.Errorf("ShellQuoteFor(%q) = %q, want %q", tt.in, got, tt.want)
+			}
+		})
 	}
 }

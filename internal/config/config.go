@@ -154,7 +154,7 @@ func ApplyEnv(cfg *Config) error {
 }
 
 // ResolvePath resolves a config path relative to the how data directory.
-// Absolute paths and ~/ are used as given.
+// Absolute paths and home-prefixed paths are used as given.
 func ResolvePath(path, dataDir string) string {
 	if path == "" {
 		return ""
@@ -174,6 +174,13 @@ func expandHome(path string) string {
 				return home
 			}
 			return filepath.Join(home, path[2:])
+		}
+	}
+	if strings.HasPrefix(path, `~\`) {
+		home, err := os.UserHomeDir()
+		if err == nil {
+			rest := strings.ReplaceAll(path[2:], `\`, string(filepath.Separator))
+			return filepath.Join(home, rest)
 		}
 	}
 	return path

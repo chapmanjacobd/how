@@ -437,6 +437,9 @@ func TestBrowseReturnsCompatibleEntriesAndUserRecipes(t *testing.T) {
 }
 
 func TestBrowseFiltersUnavailableCommandsUnlessAll(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Setenv("PATHEXT", ".COM;.EXE;.BAT;.CMD")
+	}
 	dir := t.TempDir()
 	extension := ""
 	if runtime.GOOS == "windows" {

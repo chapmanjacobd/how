@@ -155,6 +155,76 @@ func TestOptionsAddsOptionalValueFlagWithoutValue(t *testing.T) {
 	}
 }
 
+func TestOptionsAddsPowerShellCmdletFlag(t *testing.T) {
+	doc := testCommandDoc(
+		docs.Option{Long: "-Recurse", Description: "Gets items recursively in all child items"},
+	)
+	catalog := index.DocsCatalog{"Get-ChildItem": doc}
+	got, ok := Options(context.Background(), xdg.Paths{}, catalog, "list files recursively", "Get-ChildItem -Path {{path}}")
+	if !ok {
+		t.Fatal("Options() returned no change")
+	}
+	if got != "Get-ChildItem -Recurse -Path {{path}}" {
+		t.Errorf("Options() = %q, want Get-ChildItem -Recurse -Path {{path}}", got)
+	}
+}
+
+func TestOptionsAddsPowerShellValueParameter(t *testing.T) {
+	doc := testCommandDoc(
+		docs.Option{Long: "-Filter", TakesValue: true, ValueName: "String"},
+	)
+	catalog := index.DocsCatalog{"Get-ChildItem": doc}
+	got, ok := Options(context.Background(), xdg.Paths{}, catalog, "Get-ChildItem -Filter '*.txt'", "Get-ChildItem")
+	if !ok {
+		t.Fatal("Options() returned no change")
+	}
+	if got != "Get-ChildItem -Filter '*.txt'" {
+		t.Errorf("Options() = %q, want Get-ChildItem -Filter '*.txt'", got)
+	}
+}
+
+func TestOptionsAddsCmdSlashFlag(t *testing.T) {
+	doc := testCommandDoc(
+		docs.Option{Long: "/Y", Description: "Suppress prompting to confirm creation of a destination file"},
+	)
+	catalog := index.DocsCatalog{"copy": doc}
+	got, ok := Options(context.Background(), xdg.Paths{}, catalog, "copy /Y", "copy source destination")
+	if !ok {
+		t.Fatal("Options() returned no change")
+	}
+	if got != "copy /Y source destination" {
+		t.Errorf("Options() = %q, want copy /Y source destination", got)
+	}
+}
+
+func TestOptionsRendersAttachedCmdValue(t *testing.T) {
+	doc := testCommandDoc(
+		docs.Option{Long: "/T", TakesValue: true, ValueName: "color", Attached: true},
+	)
+	catalog := index.DocsCatalog{"tool.exe": doc}
+	got, ok := Options(context.Background(), xdg.Paths{}, catalog, "tool /T:blue", "tool.exe")
+	if !ok {
+		t.Fatal("Options() returned no change")
+	}
+	if got != "tool.exe /T:blue" {
+		t.Errorf("Options() = %q, want tool.exe /T:blue", got)
+	}
+}
+
+func TestOptionsRendersOptionalCmdValue(t *testing.T) {
+	doc := testCommandDoc(
+		docs.Option{Long: "/A", OptionalValue: true, ValueName: "attributes", Attached: true},
+	)
+	catalog := index.DocsCatalog{"tool.exe": doc}
+	got, ok := Options(context.Background(), xdg.Paths{}, catalog, "tool /A:archive", "tool.exe")
+	if !ok {
+		t.Fatal("Options() returned no change")
+	}
+	if got != "tool.exe /A:archive" {
+		t.Errorf("Options() = %q, want tool.exe /A:archive", got)
+	}
+}
+
 func TestOptionsQuotesQuerySuppliedValue(t *testing.T) {
 	doc := testCommandDoc(
 		docs.Option{Long: "--since", TakesValue: true, ValueName: "date"},
@@ -510,6 +580,26 @@ func TestBuildCatalogUsesResolvedNameAndSkipsUnknownCommands(t *testing.T) {
 	}
 	if _, ok := catalog["go"]; !ok {
 		t.Error("catalog is missing the go fallback entry")
+	}
+}
+
+func TestPlausibleBaseForOSRecognizesWindowsNativeCommands(t *testing.T) {
+	tests := []struct {
+		name string
+		want bool
+	}{
+		{"Get-ChildItem", true},
+		{"Where-Object", true},
+		{"dir", true},
+		{"not-a-real-command-xyz", false},
+	}
+	for _, tt := range tests {
+		if got := plausibleBaseForOS(tt.name, "windows"); got != tt.want {
+			t.Errorf("plausibleBaseForOS(%q, windows) = %v, want %v", tt.name, got, tt.want)
+		}
+	}
+	if plausibleBaseForOS("Get-ChildItem", "linux") {
+		t.Error("plausibleBaseForOS(Get-ChildItem, linux) = true, want unchanged non-Windows behavior")
 	}
 }
 

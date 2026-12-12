@@ -7,6 +7,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"reflect"
+	"strings"
 	"testing"
 
 	"github.com/chapmanjacobd/how/internal/xdg"
@@ -326,6 +327,133 @@ func TestParseZshDetectsValueOptions(t *testing.T) {
 	}
 	if byLong["--all"].TakesValue {
 		t.Errorf("--all = %+v, want no TakesValue", byLong["--all"])
+	}
+}
+
+func TestParsePowerShellHelp(t *testing.T) {
+	text := `NAME
+    Get-ChildItem
+
+SYNTAX
+    Get-ChildItem [[-Path] <String[]>] [[-Filter] <String>] [-Include <String[]>]
+    [-Exclude <String[]>] [-Recurse] [-Force] [-Attributes {Archive | Hidden}]
+    [<CommonParameters>]
+
+PARAMETERS
+    -Path <String[]>
+        Specifies a path to one or more locations.
+
+    -Recurse
+        Gets the items in the specified locations and in all child items.
+
+    -Attributes <FileAttributes>
+        Specifies the attributes of the items to get.
+`
+	options := ParsePowerShell(text)
+	byName := make(map[string]Option)
+	for _, option := range options {
+		byName[strings.ToLower(option.Long)] = option
+	}
+	path := byName["-path"]
+	if !path.TakesValue || path.ValueName != "String[]" || path.Description != "Specifies a path to one or more locations." {
+		t.Errorf("-Path = %+v, want a typed documented parameter", path)
+	}
+	recurse := byName["-recurse"]
+	if recurse.TakesValue || recurse.Description == "" {
+		t.Errorf("-Recurse = %+v, want a switch with a description", recurse)
+	}
+	attributes := byName["-attributes"]
+	if !attributes.TakesValue {
+		t.Errorf("-Attributes = %+v, want a value parameter", attributes)
+	}
+	if got, want := attributes.Values, []string{"Archive", "Hidden"}; !reflect.DeepEqual(got, want) {
+		t.Errorf("-Attributes values = %v, want %v", got, want)
+	}
+}
+
+func TestParseCmdHelp(t *testing.T) {
+	text := `Copies one or more files to another location.
+
+COPY [/D] [/V] [/N] [/Y | /-Y] [/Z] [/E:ON | /E:OFF] [/A[[:]attributes]] source [destination]
+
+Options:
+  /D           Allow the destination file to be created decrypted.
+  /Y           Suppress prompting to confirm creation of a destination file.
+  /T:color     Set the console color.
+  /?           Display this help message.
+  -h, --help   Display this help message.
+`
+	options := ParseCmd(text)
+	byName := make(map[string]Option)
+	for _, option := range options {
+		byName[strings.ToLower(option.Long)] = option
+	}
+	for _, name := range []string{"/d", "/v", "/n", "/y", "/-y", "/z", "/a", "/?", "--help"} {
+		if _, ok := byName[name]; !ok {
+			t.Errorf("ParseCmd() missing %s: %+v", name, options)
+		}
+	}
+	if got := byName["/y"].Description; got != "Suppress prompting to confirm creation of a destination file." {
+		t.Errorf("/Y description = %q", got)
+	}
+	color := byName["/t"]
+	if !color.TakesValue || !color.Attached || color.ValueName != "color" {
+		t.Errorf("/T = %+v, want an attached value", color)
+	}
+	attributes := byName["/a"]
+	if !attributes.OptionalValue || !attributes.Attached || attributes.ValueName != "attributes" {
+		t.Errorf("/A = %+v, want an optional attached value", attributes)
+	}
+	mode := byName["/e"]
+	if !mode.TakesValue || !reflect.DeepEqual(mode.Values, []string{"ON", "OFF"}) {
+		t.Errorf("/E = %+v, want ON/OFF choices", mode)
+	}
+}
+
+func TestLookupWindowsWithFixture(t *testing.T) {
+	source := func(_ context.Context, name string, kind windowsHelpKind) (string, error) {
+		if name != "Get-ChildItem" {
+			return "", ErrNotFound
+		}
+		switch kind {
+		case windowsPowerShellHelp:
+			return `SYNTAX
+    Get-ChildItem [-Recurse]
+PARAMETERS
+    -Recurse
+        Gets child items.
+`, nil
+		default:
+			return "", ErrNotFound
+		}
+	}
+	doc, err := lookupWindowsWith(context.Background(), []string{"Get-ChildItem"}, source)
+	if err != nil {
+		t.Fatalf("lookupWindowsWith() error = %v", err)
+	}
+	if doc.Name != "Get-ChildItem" || len(doc.Options) != 1 || doc.Options[0].Long != "-Recurse" {
+		t.Fatalf("lookupWindowsWith() = %+v, want the PowerShell fixture", doc)
+	}
+}
+
+func TestSafeWindowsHelpNameRejectsShellSyntax(t *testing.T) {
+	for _, name := range []string{
+		"Get-ChildItem",
+		"tool.exe",
+	} {
+		if !safeWindowsHelpName(name) {
+			t.Errorf("safeWindowsHelpName(%q) = false, want true", name)
+		}
+	}
+	for _, name := range []string{
+		"tool; Get-Help Secret",
+		`tool\..\other`,
+		"tool | whoami",
+		"tool name",
+	} {
+		if safeWindowsHelpName(name) {
+			t.Errorf("safeWindowsHelpName(%q) = true, want false", name)
+		}
 	}
 }
 
