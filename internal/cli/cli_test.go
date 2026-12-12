@@ -298,6 +298,9 @@ func TestGalleryHelp(t *testing.T) {
 	if got := stdout.String(); !strings.Contains(got, "read-only") {
 		t.Errorf("stdout = %q, want gallery help", got)
 	}
+	if got := stdout.String(); !strings.Contains(got, "--all") {
+		t.Errorf("stdout = %q, want the --all gallery option", got)
+	}
 }
 
 func TestGalleryNeedsTerminal(t *testing.T) {
@@ -321,7 +324,7 @@ func TestGalleryPrintsSelection(t *testing.T) {
 		}
 		return gallery.Selection{Entry: entry, OK: true}, nil
 	}
-	code := c.Run(context.Background(), []string{"gallery", "--query", "list files"})
+	code := c.Run(context.Background(), []string{"gallery", "--all", "--query", "list files"})
 	if code != 0 {
 		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
 	}

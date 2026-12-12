@@ -17,6 +17,7 @@ import (
 	"golang.org/x/term"
 
 	"github.com/chapmanjacobd/how/internal/app"
+	"github.com/chapmanjacobd/how/internal/command"
 	"github.com/chapmanjacobd/how/internal/config"
 	"github.com/chapmanjacobd/how/internal/fetch"
 	"github.com/chapmanjacobd/how/internal/gallery"
@@ -409,9 +410,10 @@ func (c *CLI) runGallery(ctx context.Context, args []string) int {
 	fs.Usage = func() { c.galleryUsage(c.Stderr) }
 
 	var query, platform, shellName, displayServer string
-	var noColor, help bool
+	var noColor, help, all bool
 	fs.BoolVar(&help, "h", false, "show gallery help")
 	fs.BoolVar(&help, "help", false, "show gallery help")
+	fs.BoolVar(&all, "all", false, "show commands whose program is not installed")
 	fs.StringVar(&query, "query", "", "initial search filter")
 	fs.BoolVar(&noColor, "no-color", false, "disable color")
 	fs.StringVar(&platform, "platform", "", "tldr platform: auto, common, linux, osx, windows, android, freebsd, netbsd, openbsd, sunos")
@@ -442,13 +444,18 @@ func (c *CLI) runGallery(ctx context.Context, args []string) int {
 		Platform:      platform,
 		Shell:         shellName,
 		DisplayServer: displayServer,
+		All:           all,
 	})
 	if err != nil {
 		c.println(c.Stderr, "how gallery:", err)
 		return 1
 	}
 	if len(browse.Entries) == 0 {
-		c.println(c.Stderr, "how gallery: no compatible commands; try relaxing --platform, --shell, or --display-server")
+		if all {
+			c.println(c.Stderr, "how gallery: no compatible commands; try relaxing --platform, --shell, or --display-server")
+		} else {
+			c.println(c.Stderr, "how gallery: no installed commands; try --all or relax --platform, --shell, or --display-server")
+		}
 		return 1
 	}
 
@@ -480,11 +487,13 @@ func (c *CLI) galleryUsage(w io.Writer) {
 	c.print(w, "%s", `how gallery - browse the command reference table in a terminal
 
 Usage:
-  how gallery [--query TEXT] [--platform NAME] [--shell NAME]
+  how gallery [--all] [--query TEXT] [--platform NAME] [--shell NAME]
               [--display-server NAME] [--no-color]
 
 The gallery is read-only: it never runs a command. Enter prints the selected
 command after leaving the browser, c copies it with OSC 52, and q quits.
+By default, entries whose program is not installed on PATH are hidden; use
+--all to show the complete reference table.
 
 Keys:
   ↑/↓, j/k         move            PgUp/PgDn, ←/→   page
@@ -742,6 +751,8 @@ func (c *CLI) setup() (*app.App, config.Config, error) {
 		Err:     c.Stderr,
 		Version: versionOrDev(c.Version),
 	}
+	installed := command.Scan()
+	a.InstalledCommands = &installed
 	if c.stderrIsTerminal() {
 		a.Progress = c.newProgress(c.Stderr)
 		a.DocsProgress = c.docsProgress(c.Stderr)
@@ -885,7 +896,7 @@ Usage:
                                        use -- before a query that starts with -
   how random [-n N] [--table] [--json] [--verbose]
                                        print random commands from the index
-  how gallery [--query TEXT] [--platform NAME] [--shell NAME]
+  how gallery [--all] [--query TEXT] [--platform NAME] [--shell NAME]
               [--display-server NAME] [--no-color]
                                        browse the reference table in a
                                        read-only terminal gallery

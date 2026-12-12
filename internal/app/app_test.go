@@ -416,6 +416,7 @@ func TestBrowseReturnsCompatibleEntriesAndUserRecipes(t *testing.T) {
 		Platform:      "linux",
 		Shell:         "bash",
 		DisplayServer: "common",
+		All:           true,
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -431,5 +432,43 @@ func TestBrowseReturnsCompatibleEntriesAndUserRecipes(t *testing.T) {
 	if result.Platform != "linux" || result.Shell != "bash" || result.DisplayServer != "common" {
 		t.Errorf("Browse() filters = %s/%s/%s, want linux/bash/common",
 			result.Platform, result.Shell, result.DisplayServer)
+	}
+}
+
+func TestBrowseFiltersUnavailableCommandsUnlessAll(t *testing.T) {
+	dir := t.TempDir()
+	available := filepath.Join(dir, "available")
+	if err := os.WriteFile(available, []byte("#!/bin/sh\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("PATH", dir)
+
+	a := newCachedApp(t, []index.Entry{
+		{Title: "available", Description: "Available command", Command: "available", Platform: "common"},
+		{Title: "missing", Description: "Missing command", Command: "missing", Platform: "common"},
+	})
+	browse, err := a.Browse(context.Background(), BrowseOptions{
+		Platform:      "linux",
+		Shell:         "bash",
+		DisplayServer: "common",
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(browse.Entries) != 1 || browse.Entries[0].Command != "available" {
+		t.Errorf("Browse() entries = %+v, want only the installed command", browse.Entries)
+	}
+
+	all, err := a.Browse(context.Background(), BrowseOptions{
+		Platform:      "linux",
+		Shell:         "bash",
+		DisplayServer: "common",
+		All:           true,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(all.Entries) != 2 {
+		t.Errorf("Browse(--all) entries = %+v, want all commands", all.Entries)
 	}
 }

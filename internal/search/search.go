@@ -11,6 +11,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/chapmanjacobd/how/internal/command"
 	"github.com/chapmanjacobd/how/internal/index"
 	"github.com/chapmanjacobd/how/internal/model"
 )
@@ -83,6 +84,7 @@ type Searcher struct {
 	platform      string
 	shell         string
 	displayServer string
+	installed     command.Set
 	views         []entryView
 }
 
@@ -107,6 +109,15 @@ func New(idx *index.Index, m *model.Model, platform string, shells ...string) *S
 // on every environment.
 func (s *Searcher) WithDisplayServer(name string) *Searcher {
 	s.displayServer = name
+	return s
+}
+
+// WithInstalled supplies the commands available in the current environment.
+// Installed commands receive a small ranking boost without becoming a hard
+// filter, so a missing local tool can still be returned when it is the only
+// relevant match.
+func (s *Searcher) WithInstalled(installed command.Set) *Searcher {
+	s.installed = installed
 	return s
 }
 
@@ -513,6 +524,9 @@ func (s *Searcher) SearchWithDiagnostics(query string, limit int) ([]Result, Sea
 		}
 		if commonCommands[view.firstCommandWord] {
 			score += 0.03
+		}
+		if s.installed.Available(entry.Command) {
+			score += 0.12
 		}
 
 		descriptionHits := 0

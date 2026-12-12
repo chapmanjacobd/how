@@ -1,8 +1,11 @@
 package search
 
 import (
+	"os"
+	"path/filepath"
 	"testing"
 
+	"github.com/chapmanjacobd/how/internal/command"
 	"github.com/chapmanjacobd/how/internal/index"
 )
 
@@ -190,6 +193,25 @@ func TestSearchPrefersExplicitCommandPrefix(t *testing.T) {
 	results := s.Search("docker ps without truncating", 1)
 	if len(results) == 0 || results[0].Entry.Command != "docker ps -a" {
 		t.Errorf("Search() = %+v, want docker ps", results)
+	}
+}
+
+func TestSearchPrefersInstalledCommand(t *testing.T) {
+	dir := t.TempDir()
+	available := filepath.Join(dir, "beta")
+	if err := os.WriteFile(available, []byte("#!/bin/sh\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+
+	entries := []index.Entry{
+		{Title: "alpha", Description: "Convert a file", Command: "alpha {{path}}", Platform: "common"},
+		{Title: "beta", Description: "Convert a file", Command: "beta {{path}}", Platform: "common"},
+	}
+	s := New(&index.Index{Entries: entries}, nil, "linux").
+		WithInstalled(command.ScanPath(dir))
+	results := s.Search("convert a file", 1)
+	if len(results) == 0 || results[0].Entry.Command != "beta {{path}}" {
+		t.Errorf("Search() = %+v, want the installed command", results)
 	}
 }
 

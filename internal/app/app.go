@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"github.com/chapmanjacobd/how/internal/cheat"
+	"github.com/chapmanjacobd/how/internal/command"
 	"github.com/chapmanjacobd/how/internal/compose"
 	"github.com/chapmanjacobd/how/internal/config"
 	"github.com/chapmanjacobd/how/internal/display"
@@ -36,6 +37,9 @@ type App struct {
 	Err      io.Writer
 	Version  string
 	Progress fetch.Progress
+	// InstalledCommands is scanned from PATH once when the app is created. A
+	// nil value is populated lazily for callers that construct App directly.
+	InstalledCommands *command.Set
 	// WorkDir is the directory searched for a project recipe file. An empty
 	// value means the process working directory.
 	WorkDir string
@@ -393,7 +397,9 @@ func (a *App) Search(ctx context.Context, opts SearchOptions) ([]search.Result, 
 		}
 	}
 
-	engine := search.New(referenceIndex, m, platform, shellName).WithDisplayServer(displayServer)
+	engine := search.New(referenceIndex, m, platform, shellName).
+		WithDisplayServer(displayServer).
+		WithInstalled(a.installedCommands())
 	results, diagnostics := engine.SearchWithDiagnostics(opts.Query, opts.Limit)
 	if len(results) == 0 {
 		return nil, &NoMatchError{
@@ -454,6 +460,8 @@ type BrowseOptions struct {
 	Platform      string
 	Shell         string
 	DisplayServer string
+	// All keeps entries whose leading command is not installed on PATH.
+	All bool
 }
 
 // BrowseResult is the filtered reference table plus the environment that was
@@ -465,9 +473,10 @@ type BrowseResult struct {
 	DisplayServer string
 }
 
-// Browse returns the full compatible reference table, including user and
-// project recipes, without loading the embedding model. It is a read-only
-// listing: unlike Search it does not fill placeholders or compose commands.
+// Browse returns the compatible installed-command reference table by default,
+// including user and project recipes, without loading the embedding model.
+// All disables the installed-command filter. It is a read-only listing: unlike
+// Search it does not fill placeholders or compose commands.
 func (a *App) Browse(ctx context.Context, opts BrowseOptions) (BrowseResult, error) {
 	platform, shellName, displayServer, err := a.resolveFilters(SearchOptions{
 		Platform:      opts.Platform,
@@ -491,12 +500,25 @@ func (a *App) Browse(ctx context.Context, opts BrowseOptions) (BrowseResult, err
 			return BrowseResult{}, fmt.Errorf("user recipes unavailable: %w", err)
 		}
 	}
+	entries := search.Entries(referenceIndex, platform, shellName, displayServer)
+	if !opts.All {
+		entries = command.FilterAvailable(entries, a.installedCommands())
+	}
 	return BrowseResult{
-		Entries:       search.Entries(referenceIndex, platform, shellName, displayServer),
+		Entries:       entries,
 		Platform:      platform,
 		Shell:         shellName,
 		DisplayServer: displayServer,
 	}, nil
+}
+
+func (a *App) installedCommands() command.Set {
+	if a.InstalledCommands != nil {
+		return *a.InstalledCommands
+	}
+	installed := command.Scan()
+	a.InstalledCommands = &installed
+	return installed
 }
 
 // userEntries loads the user-wide recipe file and the nearest project recipe

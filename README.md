@@ -101,6 +101,9 @@ a harmless request. **how** instead retrieves from a curated reference table:
 4. Placeholder filling for URLs, hosts, ports, sizes, and file extensions
    that appear in the request. Paths, sources, and destinations are always left
    as `{{placeholders}}` for you to fill in.
+5. A small boost for commands whose program is installed on the current
+   `PATH`, while still allowing a missing tool to be returned when it is the
+   only relevant match.
 
 **how** is deterministic, starts in well under a second on a laptop, uses
 about 30 MB of model weights, and returns only commands that come from a
@@ -299,7 +302,7 @@ how -- <description beginning with a hyphen>
                                   search a query that starts with -
 how random [-n 3] [--table] [--verbose]
                                   print random commands from the index
-how gallery [--query TEXT] [--platform NAME] [--shell NAME]
+how gallery [--all] [--query TEXT] [--platform NAME] [--shell NAME]
             [--display-server NAME] [--no-color]
                                   browse the reference table in a read-only TUI
 ```
@@ -453,14 +456,16 @@ zle -N _how_pick; bindkey '^G' _how_pick
 
 ### Gallery
 
-`how gallery` opens the whole reference table in a full-screen, read-only
-browser. It never executes a command: <kbd>Enter</kbd> prints the selected
-command after closing the browser, and <kbd>c</kbd> copies it with the terminal's
-OSC 52 clipboard sequence.
+`how gallery` opens the installed-command slice of the reference table in a
+full-screen, read-only browser. It never executes a command: <kbd>Enter</kbd>
+prints the selected command after closing the browser, and <kbd>c</kbd> copies
+it with the terminal's OSC 52 clipboard sequence. Use `--all` to include
+commands whose program is not installed on `PATH`.
 
 ```console
 $ how gallery
 $ how gallery --query docker --platform linux --shell fish
+$ how gallery --all
 ```
 
 The left pane groups entries by command name. A family with more than one entry
