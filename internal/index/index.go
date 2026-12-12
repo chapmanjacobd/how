@@ -57,6 +57,20 @@ type Entry struct {
 	Project bool `json:"project,omitempty"`
 }
 
+// CheatPageName returns the single-token page name used to identify a cheat
+// sheet in the gallery, or an empty string for other entries.
+func CheatPageName(entry Entry) string {
+	source := strings.ToLower(entry.Source)
+	if !strings.Contains(source, "github.com/cheat/cheatsheets/") {
+		return ""
+	}
+	name := strings.TrimSpace(entry.Title)
+	if name == "" || strings.ContainsAny(name, " \t") {
+		return ""
+	}
+	return name
+}
+
 // Flag is one documented command-line option. Man page prose is reduced to the
 // cue words and keywords its description matched before the option reaches the
 // index.

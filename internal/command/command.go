@@ -107,10 +107,19 @@ func (s Set) availableName(name string) bool {
 	return ok
 }
 
-// FilterAvailable keeps entries whose executable and launch wrappers are available.
+// FilterAvailable keeps entries whose executable and launch wrappers are
+// available. Cheat sheets use their page title as the executable identity,
+// matching the gallery's grouping behavior for snippets that begin with a
+// value or shell syntax.
 func FilterAvailable(entries []index.Entry, installed Set) []index.Entry {
 	filtered := make([]index.Entry, 0, len(entries))
 	for _, entry := range entries {
+		if name := index.CheatPageName(entry); name != "" {
+			if installed.Available(name) {
+				filtered = append(filtered, entry)
+			}
+			continue
+		}
 		if installed.Available(entry.Command) {
 			filtered = append(filtered, entry)
 		}

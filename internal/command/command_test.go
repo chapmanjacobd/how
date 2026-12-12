@@ -80,6 +80,38 @@ func TestFilterAvailableChecksCommandAfterLaunchWrappers(t *testing.T) {
 	}
 }
 
+func TestFilterAvailableUsesCheatPageTitle(t *testing.T) {
+	setTestPATHEXT(t)
+	dir := t.TempDir()
+	path := filepath.Join(dir, "available")
+	if err := os.WriteFile(path, []byte("#!/bin/sh\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+
+	installed := ScanPath(dir)
+	entries := []index.Entry{
+		{
+			Title:   "apparmor",
+			Command: "export _PROFILE_='usr.bin.firefox' sudo $(rm /etc/apparmor.d/disable/$_PROFILE_ ; cat /etc/apparmor.d/$_PROFILE_ | apparmor_parser -a )",
+			Source:  "https://github.com/cheat/cheatsheets/blob/master/apparmor",
+		},
+		{
+			Title:   "available",
+			Command: "0 - none (---)",
+			Source:  "https://github.com/cheat/cheatsheets/blob/master/available",
+		},
+		{
+			Title:   "missing",
+			Command: "export MISSING=1 sudo available",
+			Source:  "https://github.com/cheat/cheatsheets/blob/master/missing",
+		},
+	}
+	filtered := FilterAvailable(entries, installed)
+	if len(filtered) != 1 || filtered[0].Title != "available" {
+		t.Errorf("FilterAvailable() = %+v, want only the installed cheat page", filtered)
+	}
+}
+
 func TestAvailableIncludesShellBuiltinsAndDirectPaths(t *testing.T) {
 	setTestPATHEXT(t)
 	dir := t.TempDir()

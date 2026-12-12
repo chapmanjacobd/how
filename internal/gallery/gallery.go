@@ -275,9 +275,8 @@ func matchesTerms(entry index.Entry, terms []string) bool {
 func groupName(entry index.Entry) string {
 	switch facetOf(entry) {
 	case FacetCheat:
-		title := strings.TrimSpace(entry.Title)
-		if title != "" && !strings.ContainsAny(title, " \t") {
-			return title
+		if name := index.CheatPageName(entry); name != "" {
+			return name
 		}
 	}
 	return commandName(entry.Command)
