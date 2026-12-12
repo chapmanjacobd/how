@@ -33,104 +33,32 @@ cd how
 go install .
 ```
 
-For a machine without Go, download the latest stable Linux, macOS, or Windows
-binary. On Linux and macOS, the release API selects the current version and
-matching architecture, so this does not depend on a versioned URL that will go
-stale:
+For a machine without Go, download the latest stable Linux or macOS binary.
+The installer selects the current release and matching architecture, so it
+does not depend on a versioned URL that will go stale:
 
 ```console
-set -eu
-repo=chapmanjacobd/how
-os=$(uname -s | tr '[:upper:]' '[:lower:]')
-arch=$(uname -m)
-case "$arch" in
-  x86_64|amd64) arch=amd64 ;;
-  arm64|aarch64) arch=arm64 ;;
-  *) printf 'Unsupported architecture: %s\n' "$arch" >&2; exit 1 ;;
-esac
-case "$os" in
-  linux|darwin) suffix="_${os}_${arch}.tar.gz" ;;
-  *) printf 'Unsupported operating system: %s\n' "$os" >&2; exit 1 ;;
-esac
-
-release_json=$(curl --fail --silent --show-error --location \
-  -H 'Accept: application/vnd.github+json' \
-  "https://api.github.com/repos/$repo/releases/latest")
-asset_name=$(printf '%s' "$release_json" | jq -er --arg suffix "$suffix" '
-  [.assets[] | select(.name | endswith($suffix)) | .name][0]
-')
-asset_url=$(printf '%s' "$release_json" | jq -er --arg suffix "$suffix" '
-  [.assets[] | select(.name | endswith($suffix)) | .browser_download_url][0]
-')
-tmpdir=$(mktemp -d)
-trap 'rm -rf "$tmpdir"' EXIT
-archive="$tmpdir/$asset_name"
-curl --fail --silent --show-error --location "$asset_url" --output "$archive"
-tar -xzf "$archive" -C "$tmpdir"
-install -d "$HOME/.local/bin"
-install -m 755 "$tmpdir/${asset_name%.tar.gz}" "$HOME/.local/bin/how"
+curl --fail --silent --show-error --location \
+  https://raw.githubusercontent.com/chapmanjacobd/how/main/scripts/install.sh | sh
 ```
 
 This requires `curl`, `jq`, and `tar`. Add `~/.local/bin` to `PATH` if needed.
 
 ### Windows PowerShell
 
-The Windows release asset is a zip containing a versioned `how_*.exe` binary,
-`LICENSE`, `NOTICE`, and this README. PowerShell can install it without Go or
-an external package manager:
+PowerShell can install the latest Windows release without Go or an external
+package manager:
 
 ```powershell
-$repo = "chapmanjacobd/how"
-$archName = if ($env:PROCESSOR_ARCHITEW6432) {
-    ($env:PROCESSOR_ARCHITEW6432).ToLowerInvariant()
-} else {
-    ($env:PROCESSOR_ARCHITECTURE).ToLowerInvariant()
-}
-$arch = switch ($archName) {
-    "amd64" { "amd64"; break }
-    "arm64" { "arm64"; break }
-    default { throw "Unsupported Windows architecture: $archName" }
-}
-
-$release = Invoke-RestMethod `
-    -Headers @{ Accept = "application/vnd.github+json" } `
-    "https://api.github.com/repos/$repo/releases/latest"
-$asset = $release.assets |
-    Where-Object { $_.name -like "*_windows_${arch}.zip" } |
-    Select-Object -First 1
-if ($null -eq $asset) {
-    throw "No Windows $arch release asset was found"
-}
-
-$temp = Join-Path ([IO.Path]::GetTempPath()) "how-$([guid]::NewGuid())"
-$installDir = Join-Path $HOME "bin"
-try {
-    New-Item -ItemType Directory -Force $temp, $installDir | Out-Null
-    $zip = Join-Path $temp $asset.name
-    Invoke-WebRequest $asset.browser_download_url -OutFile $zip
-    Expand-Archive -Path $zip -DestinationPath $temp
-    $binary = [IO.Path]::ChangeExtension($asset.name, ".exe")
-    Copy-Item (Join-Path $temp $binary) (Join-Path $installDir "how.exe") -Force
-
-    $userPath = [Environment]::GetEnvironmentVariable("Path", "User")
-    if (-not (($userPath -split ";") -contains $installDir)) {
-        $newPath = if ([string]::IsNullOrWhiteSpace($userPath)) {
-            $installDir
-        } else {
-            "$installDir;$userPath"
-        }
-        [Environment]::SetEnvironmentVariable("Path", $newPath, "User")
-    }
-    $env:Path = "$installDir;$env:Path"
-    & (Join-Path $installDir "how.exe") --version
-} finally {
-    Remove-Item $temp -Recurse -Force -ErrorAction SilentlyContinue
-}
+irm https://raw.githubusercontent.com/chapmanjacobd/how/main/scripts/install.ps1 | iex
 ```
 
 The script installs to `$HOME\bin`, updates the user `PATH`, and supports the
 `amd64` and `arm64` release zips. Open a new PowerShell session if another
 terminal does not see the updated `PATH`.
+
+Both installers replace an existing binary when run again; the PowerShell
+installer also avoids adding a duplicate `$HOME\bin` entry to the user `PATH`.
 
 If the shell cannot find `how` after installing, see
 [Troubleshooting](#troubleshooting).
