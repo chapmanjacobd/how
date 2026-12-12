@@ -2,9 +2,6 @@ package recipes
 
 import (
 	"testing"
-
-	"github.com/chapmanjacobd/how/internal/index"
-	"github.com/chapmanjacobd/how/internal/search"
 )
 
 // TestAzureCLICommandsRank covers Azure CLI recipes for login, resource
@@ -159,7 +156,7 @@ func TestAzureCLICommandsRank(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			s := search.New(&index.Index{Entries: entries}, nil, tt.platform, tt.shell)
+			s := newRecipeSearcher(entries, tt.platform, tt.shell, "")
 			results := s.Search(tt.query, 1)
 			if len(results) == 0 {
 				t.Fatalf("Search(%q) returned no results", tt.query)

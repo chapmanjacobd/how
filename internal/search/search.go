@@ -361,6 +361,7 @@ func (s *Searcher) SearchWithDiagnostics(query string, limit int) ([]Result, Sea
 	for _, word := range wordList(constraints.text) {
 		queryWords[word] = true
 	}
+	quotedCommand := quotedCommandText(query)
 	targetGroups := mediaGroupsInQuery(queryWords)
 	wantsContainerList := queryTokens[stem("container")] && !strings.Contains(queryLower, "container image") && asksToList(queryLower)
 	wantsContainerStats := queryTokens[stem("container")] &&
@@ -423,6 +424,7 @@ func (s *Searcher) SearchWithDiagnostics(query string, limit int) ([]Result, Sea
 	}
 
 	lexicalScores := s.bm25.scoreAll(terms)
+	lexicalCandidates := 0
 	for j, entry := range s.idx.Entries {
 		if !s.platformOK(entry.Platform) {
 			continue
@@ -434,7 +436,11 @@ func (s *Searcher) SearchWithDiagnostics(query string, limit int) ([]Result, Sea
 			continue
 		}
 		diagnostics.CompatibleEntries++
-		if !entryAllowed(&s.views[j], query) {
+		if !useSemantic && lexicalScores[j] == 0 {
+			continue
+		}
+		lexicalCandidates++
+		if !entryAllowed(&s.views[j], queryLower, quotedCommand) {
 			continue
 		}
 		if entryExcluded(&s.views[j], constraints.exclusions, constraints.hardExclusions) {
@@ -449,7 +455,13 @@ func (s *Searcher) SearchWithDiagnostics(query string, limit int) ([]Result, Sea
 		}
 		candidates = append(candidates, c)
 	}
-	diagnostics.CandidateEntries = len(candidates)
+	if !useSemantic && lexicalCandidates == 0 {
+		// No lexical term can reach the ranking stage, so every compatible
+		// entry remains a diagnostic candidate even though none is relevant.
+		diagnostics.CandidateEntries = diagnostics.CompatibleEntries
+	} else {
+		diagnostics.CandidateEntries = len(candidates)
+	}
 	if len(candidates) == 0 {
 		return nil, diagnostics
 	}
@@ -459,6 +471,12 @@ func (s *Searcher) SearchWithDiagnostics(query string, limit int) ([]Result, Sea
 	// bounded but model-specific.
 	scored := make([]scoredEntry, 0, len(candidates))
 	for _, c := range candidates {
+		if !useSemantic && c.lexical == 0 {
+			// A lexical-only search cannot produce a result without a BM25
+			// match. Keep zero-score candidates in the diagnostics above, but
+			// avoid applying the full ranking rules to them.
+			continue
+		}
 		entry := s.idx.Entries[c.entryIx]
 		view := &s.views[c.entryIx]
 		lexNorm := clamp(c.lexical/18, 0, 1)

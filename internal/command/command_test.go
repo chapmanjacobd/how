@@ -3,13 +3,18 @@ package command
 import (
 	"os"
 	"path/filepath"
+	"runtime"
 	"testing"
 )
 
 func TestScanPathFindsExecutableCommands(t *testing.T) {
 	dir := t.TempDir()
+	extension := ""
+	if runtime.GOOS == "windows" {
+		extension = ".exe"
+	}
 	for _, name := range []string{"available", "also-available"} {
-		path := filepath.Join(dir, name)
+		path := filepath.Join(dir, name+extension)
 		if err := os.WriteFile(path, []byte("#!/bin/sh\n"), 0o755); err != nil {
 			t.Fatal(err)
 		}
@@ -35,7 +40,11 @@ func TestScanPathFindsExecutableCommands(t *testing.T) {
 
 func TestAvailableIncludesShellBuiltinsAndDirectPaths(t *testing.T) {
 	dir := t.TempDir()
-	path := filepath.Join(dir, "direct-command")
+	extension := ""
+	if runtime.GOOS == "windows" {
+		extension = ".exe"
+	}
+	path := filepath.Join(dir, "direct-command"+extension)
 	if err := os.WriteFile(path, []byte("#!/bin/sh\n"), 0o755); err != nil {
 		t.Fatal(err)
 	}

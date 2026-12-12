@@ -5,6 +5,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 
@@ -437,7 +438,11 @@ func TestBrowseReturnsCompatibleEntriesAndUserRecipes(t *testing.T) {
 
 func TestBrowseFiltersUnavailableCommandsUnlessAll(t *testing.T) {
 	dir := t.TempDir()
-	available := filepath.Join(dir, "available")
+	extension := ""
+	if runtime.GOOS == "windows" {
+		extension = ".exe"
+	}
+	available := filepath.Join(dir, "available"+extension)
 	if err := os.WriteFile(available, []byte("#!/bin/sh\n"), 0o755); err != nil {
 		t.Fatal(err)
 	}

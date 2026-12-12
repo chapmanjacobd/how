@@ -3,6 +3,7 @@ package search
 import (
 	"os"
 	"path/filepath"
+	"runtime"
 	"testing"
 
 	"github.com/chapmanjacobd/how/internal/command"
@@ -198,7 +199,11 @@ func TestSearchPrefersExplicitCommandPrefix(t *testing.T) {
 
 func TestSearchPrefersInstalledCommand(t *testing.T) {
 	dir := t.TempDir()
-	available := filepath.Join(dir, "beta")
+	extension := ""
+	if runtime.GOOS == "windows" {
+		extension = ".exe"
+	}
+	available := filepath.Join(dir, "beta"+extension)
 	if err := os.WriteFile(available, []byte("#!/bin/sh\n"), 0o755); err != nil {
 		t.Fatal(err)
 	}

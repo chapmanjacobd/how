@@ -1014,8 +1014,7 @@ func isArchiveMemberCommand(view *entryView) bool {
 		strings.Contains(view.description, "one member")
 }
 
-func matchesQuotedCommand(view *entryView, query string) bool {
-	request := quotedCommandText(query)
+func matchesQuotedCommand(view *entryView, request string) bool {
 	if request == "" {
 		return true
 	}
@@ -1066,8 +1065,7 @@ func mentionsFormat(view *entryView) bool {
 // entryAllowed applies request-specific constraints to one entry. These
 // constraints protect object scope and output mode before scoring can reward
 // a near match.
-func entryAllowed(view *entryView, query string) bool {
-	lower := strings.ToLower(query)
+func entryAllowed(view *entryView, lower, quotedCommand string) bool {
 	if strings.Contains(lower, "kernel errors and warnings") &&
 		strings.Contains(lower, "human-readable") &&
 		!strings.Contains(view.command, "dmesg -t -l") {
@@ -1087,7 +1085,7 @@ func entryAllowed(view *entryView, query string) bool {
 		!strings.Contains(view.command, "git fetch --all --prune") {
 		return false
 	}
-	if !matchesQuotedCommand(view, lower) {
+	if !matchesQuotedCommand(view, quotedCommand) {
 		return false
 	}
 	if view.firstCommandWord == "rmdir" && !queryAllowsRmdir(lower) {

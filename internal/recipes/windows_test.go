@@ -15,7 +15,7 @@ func TestWindowsQoLRecipeTricksRank(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	s := search.New(&index.Index{Entries: entries}, nil, "windows", "cmd")
+	s := newRecipeSearcher(entries, "windows", "cmd", "")
 
 	tests := []struct {
 		query string

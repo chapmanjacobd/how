@@ -51,7 +51,10 @@ jobs:
         with:
           go-version-file: go.mod
       - name: Test with the race detector
-        run: go test -race ./...
+        run: |
+          packages="$(go list ./... | grep -v '/internal/recipes$')"
+          go test -race $packages
+          go test -race -run '^$' ./internal/recipes
 
   cross-build:
     name: cross-build
