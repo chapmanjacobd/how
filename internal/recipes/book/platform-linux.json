@@ -11144,5 +11144,453 @@
       "table",
       "disks"
     ]
+  },
+  {
+    "title": "rpm-ostree",
+    "description": "Show the booted Fedora CoreOS deployment as JSON",
+    "command": "rpm-ostree status --json",
+    "keywords": [
+      "booted",
+      "deployment",
+      "coreos"
+    ]
+  },
+  {
+    "title": "rpm-ostree",
+    "description": "Search available packages on Fedora CoreOS",
+    "command": "rpm-ostree search {{package}}",
+    "keywords": [
+      "find",
+      "available",
+      "packages",
+      "coreos"
+    ]
+  },
+  {
+    "title": "rpm-ostree",
+    "description": "Remove a layered package from Fedora CoreOS",
+    "command": "sudo rpm-ostree uninstall {{package}}",
+    "keywords": [
+      "remove",
+      "layered",
+      "package",
+      "coreos"
+    ]
+  },
+  {
+    "title": "rpm-ostree",
+    "description": "Roll back Fedora CoreOS and reboot",
+    "command": "sudo rpm-ostree rollback --reboot",
+    "keywords": [
+      "revert",
+      "previous",
+      "deployment",
+      "coreos"
+    ]
+  },
+  {
+    "title": "rpm-ostree",
+    "description": "Rebase Fedora CoreOS to another refspec",
+    "command": "sudo rpm-ostree rebase {{refspec}}",
+    "keywords": [
+      "switch",
+      "tree",
+      "ref",
+      "coreos"
+    ]
+  },
+  {
+    "title": "rpm-ostree",
+    "description": "Remove the pending Fedora CoreOS deployment",
+    "command": "sudo rpm-ostree cleanup --pending",
+    "keywords": [
+      "clear",
+      "deployment",
+      "coreos"
+    ]
+  },
+  {
+    "title": "rpm-ostree",
+    "description": "List RPM packages in an rpm-ostree commit",
+    "command": "rpm-ostree db list {{commit}}",
+    "keywords": [
+      "list",
+      "rpm",
+      "packages",
+      "commit"
+    ]
+  },
+  {
+    "title": "rpm-ostree",
+    "description": "Append a kernel argument to Fedora CoreOS",
+    "command": "sudo rpm-ostree kargs --append={{kernel_arg}}",
+    "keywords": [
+      "kernel",
+      "argument",
+      "boot",
+      "coreos"
+    ]
+  },
+  {
+    "title": "rpm-ostree",
+    "description": "Temporarily unlock the Fedora CoreOS usr tree",
+    "command": "sudo rpm-ostree usroverlay",
+    "keywords": [
+      "unlock",
+      "mutable",
+      "usr",
+      "coreos"
+    ]
+  },
+  {
+    "title": "rpm-ostree",
+    "description": "Reset Fedora CoreOS base package overrides",
+    "command": "sudo rpm-ostree override reset",
+    "keywords": [
+      "reset",
+      "base",
+      "overrides",
+      "coreos"
+    ]
+  },
+  {
+    "title": "ostree admin",
+    "description": "List OSTree deployments on the host",
+    "command": "sudo ostree admin status",
+    "keywords": [
+      "list",
+      "deployments",
+      "ostree",
+      "host"
+    ]
+  },
+  {
+    "title": "ostree admin",
+    "description": "Clean unused OSTree deployments and objects",
+    "command": "sudo ostree admin cleanup",
+    "keywords": [
+      "delete",
+      "unused",
+      "deployments",
+      "objects"
+    ]
+  },
+  {
+    "title": "ostree admin",
+    "description": "Pin an OSTree deployment",
+    "command": "sudo ostree admin pin {{deployment}}",
+    "keywords": [
+      "retain",
+      "deployment",
+      "ostree",
+      "rollback"
+    ]
+  },
+  {
+    "title": "ostree admin",
+    "description": "Temporarily unlock the current OSTree deployment",
+    "command": "sudo ostree admin unlock --transient",
+    "keywords": [
+      "mutable",
+      "development",
+      "ostree",
+      "overlay"
+    ]
+  },
+  {
+    "title": "ostree",
+    "description": "Show the commit history for an OSTree ref",
+    "command": "ostree log {{ref}}",
+    "keywords": [
+      "history",
+      "commits",
+      "revision"
+    ]
+  },
+  {
+    "title": "ostree",
+    "description": "List refs in the OSTree repository",
+    "command": "ostree refs",
+    "keywords": [
+      "list",
+      "refs",
+      "branches"
+    ]
+  },
+  {
+    "title": "ostree remote",
+    "description": "List configured OSTree remotes",
+    "command": "ostree remote list",
+    "keywords": [
+      "list",
+      "repositories",
+      "remotes",
+      "ostree"
+    ]
+  },
+  {
+    "title": "ostree",
+    "description": "Pull an OSTree branch from a remote",
+    "command": "sudo ostree pull {{remote}} {{branch}}",
+    "keywords": [
+      "download",
+      "branch",
+      "remote"
+    ]
+  },
+  {
+    "title": "ostree",
+    "description": "Check an OSTree repository for corruption",
+    "command": "sudo ostree fsck",
+    "keywords": [
+      "verify",
+      "repository",
+      "corruption"
+    ]
+  },
+  {
+    "title": "ostree",
+    "description": "Compare two OSTree revisions",
+    "command": "ostree diff {{old_revision}} {{new_revision}}",
+    "keywords": [
+      "compare",
+      "revisions",
+      "changes"
+    ]
+  },
+  {
+    "title": "ostree",
+    "description": "List files in an OSTree commit",
+    "command": "ostree ls {{commit}} {{path}}",
+    "keywords": [
+      "files",
+      "commit",
+      "tree"
+    ]
+  },
+  {
+    "title": "ostree",
+    "description": "Show metadata for an OSTree object",
+    "command": "ostree show {{object}}",
+    "keywords": [
+      "metadata",
+      "object",
+      "commit"
+    ]
+  },
+  {
+    "title": "coreos-installer",
+    "description": "List images in a Fedora CoreOS stream",
+    "command": "coreos-installer list-stream --stream={{stream}}",
+    "keywords": [
+      "images",
+      "stream",
+      "release",
+      "coreos"
+    ]
+  },
+  {
+    "title": "coreos-installer",
+    "description": "Download a Fedora CoreOS image",
+    "command": "coreos-installer download --stream={{stream}} --architecture={{architecture}} --format={{format}}",
+    "keywords": [
+      "fetch",
+      "image",
+      "architecture",
+      "coreos"
+    ]
+  },
+  {
+    "title": "coreos-installer",
+    "description": "Install Fedora CoreOS with an Ignition file",
+    "command": "sudo coreos-installer install --ignition-file={{ignition_file}} {{device}}",
+    "keywords": [
+      "write",
+      "disk",
+      "ignition",
+      "coreos"
+    ]
+  },
+  {
+    "title": "toolbox",
+    "description": "Create a Toolbx development container",
+    "command": "toolbox create",
+    "keywords": [
+      "development",
+      "container",
+      "fedora"
+    ]
+  },
+  {
+    "title": "toolbox",
+    "description": "Enter a Toolbx development container",
+    "command": "toolbox enter {{name}}",
+    "keywords": [
+      "shell",
+      "development",
+      "container"
+    ]
+  },
+  {
+    "title": "toolbox",
+    "description": "List Toolbx containers and images",
+    "command": "toolbox list",
+    "keywords": [
+      "show",
+      "containers",
+      "images"
+    ]
+  },
+  {
+    "title": "nmstatectl",
+    "description": "Show network state as JSON",
+    "command": "nmstatectl show --json",
+    "keywords": [
+      "network",
+      "state",
+      "nmstate"
+    ]
+  },
+  {
+    "title": "nmstatectl",
+    "description": "Apply a persistent network state file",
+    "command": "sudo nmstatectl apply {{state_file}}",
+    "keywords": [
+      "configure",
+      "network",
+      "persistent",
+      "nmstate"
+    ]
+  },
+  {
+    "title": "nmstatectl",
+    "description": "Validate an Nmstate policy file",
+    "command": "nmstatectl validate {{state_file}}",
+    "keywords": [
+      "check",
+      "network",
+      "policy",
+      "nmstate"
+    ]
+  },
+  {
+    "title": "nmstatectl",
+    "description": "Roll back an Nmstate checkpoint",
+    "command": "sudo nmstatectl rollback {{checkpoint}}",
+    "keywords": [
+      "revert",
+      "network",
+      "checkpoint",
+      "nmstate"
+    ]
+  },
+  {
+    "title": "bootc",
+    "description": "Show bootc host status as JSON",
+    "command": "bootc status --format=json",
+    "keywords": [
+      "bootable",
+      "image",
+      "deployment",
+      "json"
+    ]
+  },
+  {
+    "title": "bootc",
+    "description": "Check for a bootc image update",
+    "command": "sudo bootc upgrade --check",
+    "keywords": [
+      "update",
+      "image",
+      "bootable"
+    ]
+  },
+  {
+    "title": "bootc",
+    "description": "Apply a bootc image update immediately",
+    "command": "sudo bootc upgrade --apply",
+    "keywords": [
+      "install",
+      "update",
+      "reboot",
+      "bootable"
+    ]
+  },
+  {
+    "title": "bootc",
+    "description": "Switch bootc to another container image",
+    "command": "sudo bootc switch {{image}}",
+    "keywords": [
+      "target",
+      "container",
+      "image",
+      "bootable"
+    ]
+  },
+  {
+    "title": "bootc",
+    "description": "Apply the bootc rollback deployment",
+    "command": "sudo bootc rollback --apply",
+    "keywords": [
+      "revert",
+      "previous",
+      "deployment",
+      "bootable"
+    ]
+  },
+  {
+    "title": "bootc",
+    "description": "Apply a bootc host specification file",
+    "command": "sudo bootc edit --filename {{spec_file}}",
+    "keywords": [
+      "configure",
+      "host",
+      "specification",
+      "bootable"
+    ]
+  },
+  {
+    "title": "zincati-update-now",
+    "description": "Trigger an immediate Zincati update check",
+    "command": "sudo zincati-update-now",
+    "keywords": [
+      "automatic",
+      "update",
+      "check",
+      "coreos"
+    ]
+  },
+  {
+    "title": "skopeo",
+    "description": "Inspect a container image in a registry",
+    "command": "skopeo inspect docker://{{image}}",
+    "keywords": [
+      "container",
+      "registry",
+      "metadata",
+      "image"
+    ]
+  },
+  {
+    "title": "skopeo",
+    "description": "Copy a container image between registries",
+    "command": "skopeo copy docker://{{source_image}} docker://{{destination_image}}",
+    "keywords": [
+      "transfer",
+      "container",
+      "registries",
+      "image"
+    ]
+  },
+  {
+    "title": "skopeo",
+    "description": "List tags in a container registry repository",
+    "command": "skopeo list-tags docker://{{repository}}",
+    "keywords": [
+      "tags",
+      "container",
+      "registry",
+      "repository"
+    ]
   }
 ]
