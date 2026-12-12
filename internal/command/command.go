@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"github.com/chapmanjacobd/how/internal/index"
+	"mvdan.cc/sh/v3/syntax"
 )
 
 // Set contains command names available in the current environment.
@@ -108,23 +109,96 @@ func (s Set) availableName(name string) bool {
 }
 
 // FilterAvailable keeps entries whose executable and launch wrappers are
-// available. Cheat sheets use their page title as the executable identity,
-// matching the gallery's grouping behavior for snippets that begin with a
-// value or shell syntax.
+// available. Cheat sheets also inspect nested shell commands and may fall
+// back to their page identity for syntax-only examples.
 func FilterAvailable(entries []index.Entry, installed Set) []index.Entry {
 	filtered := make([]index.Entry, 0, len(entries))
 	for _, entry := range entries {
-		if name := index.CheatPageName(entry); name != "" {
-			if installed.Available(name) {
+		if index.CheatPageName(entry) == "" {
+			if installed.Available(entry.Command) {
 				filtered = append(filtered, entry)
 			}
 			continue
 		}
-		if installed.Available(entry.Command) {
+		if availableShellLine(entry.Command, installed) || availableCheatIdentity(entry, installed) {
 			filtered = append(filtered, entry)
 		}
 	}
 	return filtered
+}
+
+func availableShellLine(commandLine string, installed Set) bool {
+	names, parsed := shellCommandNames(commandLine)
+	if !parsed {
+		return installed.Available(commandLine)
+	}
+	if len(names) == 0 {
+		return false
+	}
+	for _, name := range names {
+		if !installed.Available(name) {
+			return false
+		}
+	}
+	return true
+}
+
+func availableCheatIdentity(entry index.Entry, installed Set) bool {
+	name := index.CheatPageName(entry)
+	if name == "" {
+		return false
+	}
+	if installed.Available(name) {
+		return true
+	}
+
+	lowerName := strings.ToLower(name)
+	for _, keyword := range entry.Keywords {
+		keyword = strings.TrimSpace(keyword)
+		if keyword == "" || !strings.HasPrefix(lowerName, strings.ToLower(keyword)+"-") {
+			continue
+		}
+		if installed.Available(keyword) {
+			return true
+		}
+	}
+	return false
+}
+
+func shellCommandNames(commandLine string) ([]string, bool) {
+	file, err := syntax.NewParser(syntax.Variant(syntax.LangBash)).Parse(strings.NewReader(commandLine), "")
+	if err != nil {
+		return nil, false
+	}
+
+	var names []string
+	seen := make(map[string]bool)
+	syntax.Walk(file, func(node syntax.Node) bool {
+		call, ok := node.(*syntax.CallExpr)
+		if !ok || len(call.Args) == 0 {
+			return true
+		}
+
+		words := make([]string, 0, len(call.Args))
+		for _, arg := range call.Args {
+			words = append(words, arg.Lit())
+		}
+		wrappers, name := commandParts(strings.Join(words, " "))
+		for _, candidate := range append(wrappers, name) {
+			if isCommandPlaceholder(candidate) || seen[candidate] {
+				continue
+			}
+			seen[candidate] = true
+			names = append(names, candidate)
+		}
+		return true
+	})
+	return names, true
+}
+
+func isCommandPlaceholder(name string) bool {
+	name = strings.TrimSpace(name)
+	return strings.HasPrefix(name, "{{") && strings.HasSuffix(name, "}}")
 }
 
 // Name returns the executable name, skipping environment assignments and

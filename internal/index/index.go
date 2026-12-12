@@ -57,7 +57,7 @@ type Entry struct {
 	Project bool `json:"project,omitempty"`
 }
 
-// CheatPageName returns the single-token page name used to identify a cheat
+// CheatPageName returns the single-token page name used to group a cheat
 // sheet in the gallery, or an empty string for other entries.
 func CheatPageName(entry Entry) string {
 	source := strings.ToLower(entry.Source)

@@ -80,15 +80,16 @@ func TestFilterAvailableChecksCommandAfterLaunchWrappers(t *testing.T) {
 	}
 }
 
-func TestFilterAvailableUsesCheatPageTitle(t *testing.T) {
+func TestFilterAvailableChecksNestedShellCommands(t *testing.T) {
 	setTestPATHEXT(t)
 	dir := t.TempDir()
-	path := filepath.Join(dir, "available")
-	if err := os.WriteFile(path, []byte("#!/bin/sh\n"), 0o755); err != nil {
-		t.Fatal(err)
+	for _, name := range []string{"cat", "rm"} {
+		path := filepath.Join(dir, name)
+		if err := os.WriteFile(path, []byte("#!/bin/sh\n"), 0o755); err != nil {
+			t.Fatal(err)
+		}
 	}
 
-	installed := ScanPath(dir)
 	entries := []index.Entry{
 		{
 			Title:   "apparmor",
@@ -96,19 +97,62 @@ func TestFilterAvailableUsesCheatPageTitle(t *testing.T) {
 			Source:  "https://github.com/cheat/cheatsheets/blob/master/apparmor",
 		},
 		{
-			Title:   "available",
-			Command: "0 - none (---)",
-			Source:  "https://github.com/cheat/cheatsheets/blob/master/available",
+			Title:   "apparmor",
+			Command: "cat /etc/profile | apparmor_parser -a",
+			Source:  "https://github.com/cheat/cheatsheets/blob/master/apparmor",
+		},
+	}
+	if filtered := FilterAvailable(entries, ScanPath(dir)); len(filtered) != 0 {
+		t.Errorf("FilterAvailable() = %+v, want no entries without apparmor_parser", filtered)
+	}
+
+	path := filepath.Join(dir, "apparmor_parser")
+	if err := os.WriteFile(path, []byte("#!/bin/sh\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	filtered := FilterAvailable(entries, ScanPath(dir))
+	if len(filtered) != 2 {
+		t.Errorf("FilterAvailable() = %+v, want both runnable nested commands", filtered)
+	}
+}
+
+func TestFilterAvailableUsesCheatFallbackIdentity(t *testing.T) {
+	setTestPATHEXT(t)
+	dir := t.TempDir()
+	for _, name := range []string{"vim", "mvn"} {
+		path := filepath.Join(dir, name)
+		if err := os.WriteFile(path, []byte("#!/bin/sh\n"), 0o755); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	installed := ScanPath(dir)
+	entries := []index.Entry{
+		{
+			Title:    "vim-fzf",
+			Command:  ":Files [PATH] Files",
+			Keywords: []string{"vim", "vim-plugins"},
+			Source:   "https://github.com/cheat/cheatsheets/blob/master/vim-plugins/vim-fzf",
 		},
 		{
-			Title:   "missing",
-			Command: "export MISSING=1 sudo available",
-			Source:  "https://github.com/cheat/cheatsheets/blob/master/missing",
+			Title:   "maven",
+			Command: "mvn -Dartifact={{artifact}}",
+			Source:  "https://github.com/cheat/cheatsheets/blob/master/maven",
+		},
+		{
+			Title:   "apparmor",
+			Command: "sudo aa-status",
+			Source:  "https://github.com/cheat/cheatsheets/blob/master/apparmor",
 		},
 	}
 	filtered := FilterAvailable(entries, installed)
-	if len(filtered) != 1 || filtered[0].Title != "available" {
-		t.Errorf("FilterAvailable() = %+v, want only the installed cheat page", filtered)
+	if len(filtered) != 2 {
+		t.Fatalf("FilterAvailable() kept %d entries, want 2: %+v", len(filtered), filtered)
+	}
+	for _, entry := range filtered {
+		if entry.Title == "apparmor" {
+			t.Errorf("FilterAvailable() kept unavailable page %q", entry.Title)
+		}
 	}
 }
 
