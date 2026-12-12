@@ -84,7 +84,7 @@ func TestFilterAvailableChecksNestedShellCommands(t *testing.T) {
 	setTestPATHEXT(t)
 	dir := t.TempDir()
 	for _, name := range []string{"cat", "rm"} {
-		path := filepath.Join(dir, name)
+		path := testExecutablePath(dir, name)
 		if err := os.WriteFile(path, []byte("#!/bin/sh\n"), 0o755); err != nil {
 			t.Fatal(err)
 		}
@@ -120,7 +120,7 @@ func TestFilterAvailableUsesCheatFallbackIdentity(t *testing.T) {
 	setTestPATHEXT(t)
 	dir := t.TempDir()
 	for _, name := range []string{"vim", "mvn"} {
-		path := filepath.Join(dir, name)
+		path := testExecutablePath(dir, name)
 		if err := os.WriteFile(path, []byte("#!/bin/sh\n"), 0o755); err != nil {
 			t.Fatal(err)
 		}
@@ -185,6 +185,14 @@ func setTestPATHEXT(t *testing.T) {
 	if runtime.GOOS == "windows" {
 		t.Setenv("PATHEXT", ".COM;.EXE;.BAT;.CMD")
 	}
+}
+
+func testExecutablePath(dir, name string) string {
+	extension := ""
+	if runtime.GOOS == "windows" {
+		extension = ".exe"
+	}
+	return filepath.Join(dir, name+extension)
 }
 
 func TestAddCommandOutput(t *testing.T) {

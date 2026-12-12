@@ -80,9 +80,7 @@ func pruneIndexDir(dir, keep, model string) {
 func pruneIndexDirWithDiagnostics(dir, keep, model string, diagnostics io.Writer) {
 	entries, err := os.ReadDir(dir)
 	if err != nil {
-		if !os.IsNotExist(err) {
-			reportCacheDiagnostic(diagnostics, "read index cache directory %q: %v", dir, err)
-		}
+		reportCacheReadDirError(diagnostics, "index", dir, err)
 		return
 	}
 	for _, entry := range entries {
@@ -166,9 +164,7 @@ func pruneSnapshotDirWithDiagnostics(dir string, diagnostics io.Writer) {
 	}
 	entries, err := os.ReadDir(dir)
 	if err != nil {
-		if !os.IsNotExist(err) {
-			reportCacheDiagnostic(diagnostics, "read snapshot cache directory %q: %v", dir, err)
-		}
+		reportCacheReadDirError(diagnostics, "snapshot", dir, err)
 		return
 	}
 	for _, entry := range entries {
@@ -181,6 +177,15 @@ func pruneSnapshotDirWithDiagnostics(dir string, diagnostics io.Writer) {
 			reportCacheDiagnostic(diagnostics, "remove snapshot cache file %q: %v", path, err)
 		}
 	}
+}
+
+func reportCacheReadDirError(out io.Writer, kind, dir string, err error) {
+	if os.IsNotExist(err) {
+		if _, statErr := os.Stat(dir); statErr != nil && os.IsNotExist(statErr) {
+			return
+		}
+	}
+	reportCacheDiagnostic(out, "read %s cache directory %q: %v", kind, dir, err)
 }
 
 func reportCacheDiagnostic(out io.Writer, format string, args ...any) {
