@@ -7,16 +7,37 @@ import (
 	"os/exec"
 	"path/filepath"
 	"strings"
+	"sync"
 )
 
 const powershellCommand = `$OutputEncoding = [System.Text.Encoding]::UTF8; [Console]::OutputEncoding = [System.Text.Encoding]::UTF8; Get-Command -CommandType Cmdlet,Alias,Function | ForEach-Object { $_.Name }`
 
+var shellCommands struct {
+	sync.Once
+	names []string
+}
+
 // scanShellCommands adds commands that are not represented by files on PATH.
 // PowerShell is started once with profiles disabled; cmd built-ins are static
-// because they are part of cmd.exe rather than the current process PATH.
+// because they are part of cmd.exe rather than the current process PATH. The
+// inventory is cached because starting PowerShell is relatively expensive.
 func scanShellCommands(set *Set) {
-	scanPowerShellCommands(set)
-	for _, name := range windowsCmdBuiltins {
+	shellCommands.Do(func() {
+		discovered := Set{
+			names:           make(map[string]struct{}),
+			caseInsensitive: true,
+			enabled:         true,
+		}
+		scanPowerShellCommands(&discovered)
+		for _, name := range windowsCmdBuiltins {
+			discovered.add(name)
+		}
+		shellCommands.names = make([]string, 0, len(discovered.names))
+		for name := range discovered.names {
+			shellCommands.names = append(shellCommands.names, name)
+		}
+	})
+	for _, name := range shellCommands.names {
 		set.add(name)
 	}
 }
