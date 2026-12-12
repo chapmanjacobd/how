@@ -1,12 +1,14 @@
 package app
 
 import (
+	"encoding/json"
 	"fmt"
 	"io"
 	"os"
 	"path/filepath"
 	"strings"
 
+	"github.com/chapmanjacobd/how/internal/fetch"
 	"github.com/chapmanjacobd/how/internal/manifest"
 )
 
@@ -34,6 +36,39 @@ func cacheDebugWriter(errOut io.Writer) io.Writer {
 		return nil
 	}
 	return errOut
+}
+
+// manifestFilesCached reports whether every pinned file has the current
+// downloader marker. A missing or legacy marker is deliberately not treated
+// as a fast-path hit; the downloader can validate and rewrite it while the
+// initialization lock is held.
+func manifestFilesCached(dir string, files []fetch.File) bool {
+	for _, file := range files {
+		path := filepath.Join(dir, file.Name)
+		info, err := os.Stat(path)
+		if err != nil || info.IsDir() || (file.Size > 0 && info.Size() != file.Size) {
+			return false
+		}
+
+		data, err := os.ReadFile(path + ".sha256")
+		if err != nil {
+			return false
+		}
+		var marker struct {
+			Version int    `json:"version"`
+			SHA256  string `json:"sha256"`
+			Size    int64  `json:"size"`
+			ModTime int64  `json:"mod_time"`
+		}
+		if err := json.Unmarshal(data, &marker); err != nil ||
+			marker.Version != 1 ||
+			!strings.EqualFold(marker.SHA256, file.SHA256) ||
+			marker.Size != info.Size() ||
+			marker.ModTime != info.ModTime().UnixNano() {
+			return false
+		}
+	}
+	return true
 }
 
 // pruneIndexDir removes rewritten or legacy indexes for one model. Indexes

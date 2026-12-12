@@ -104,6 +104,10 @@ func (a *App) ModelDir() string {
 	return a.Paths.ModelDir(a.Config.Model)
 }
 
+func (a *App) initializationLockPath() string {
+	return filepath.Join(a.Paths.CacheDir(), "initialization.lock")
+}
+
 // IndexFile returns the resolved reference index path.
 func (a *App) IndexFile() string {
 	if a.Config.Index != "" {
@@ -127,6 +131,21 @@ func (a *App) EnsureModel(ctx context.Context, force bool) (*model.Model, error)
 	if !ok {
 		return nil, fmt.Errorf("unknown model %q; set model_dir in %s to use a custom Model2Vec model", a.Config.Model, a.Paths.ConfigFile())
 	}
+
+	cached := func() (*model.Model, bool) {
+		if force || (useManifest && !manifestFilesCached(dir, spec.Files)) {
+			return nil, false
+		}
+		m, err := model.LoadDir(dir)
+		return m, err == nil
+	}
+	initialize := func() (*model.Model, error) {
+		return a.ensureModelFiles(ctx, dir, spec, force)
+	}
+	return withInitializationLock(ctx, a.initializationLockPath(), cached, initialize)
+}
+
+func (a *App) ensureModelFiles(ctx context.Context, dir string, spec manifest.Model, force bool) (*model.Model, error) {
 	downloader := a.downloader()
 	for _, file := range spec.Files {
 		if _, err := downloader.Ensure(ctx, dir, file, force); err != nil {
@@ -141,7 +160,10 @@ func (a *App) EnsureModel(ctx context.Context, force bool) (*model.Model, error)
 // is required, so cached lexical queries do not need the model.
 func (a *App) EnsureIndex(ctx context.Context, m *model.Model, force bool, tldrDir, cheatDir string) (*index.Index, error) {
 	path := a.IndexFile()
-	if !force && tldrDir == "" && cheatDir == "" {
+	cached := func() (*index.Index, bool) {
+		if force || tldrDir != "" || cheatDir != "" {
+			return nil, false
+		}
 		loadIndex := index.Load
 		if m == nil {
 			// Lexical searches and status commands do not read vectors.
@@ -149,89 +171,110 @@ func (a *App) EnsureIndex(ctx context.Context, m *model.Model, force bool, tldrD
 		}
 		if idx, err := loadIndex(path); err == nil && indexUsable(idx, m) {
 			a.pruneCaches(path, true)
-			return idx, nil
+			return idx, true
 		}
+		return nil, false
 	}
 
-	if m == nil {
-		loaded, err := a.EnsureModel(ctx, false)
+	initialize := func() (*index.Index, error) {
+		if m == nil {
+			loaded, err := a.ensureModelForInitialization(ctx)
+			if err != nil {
+				return nil, err
+			}
+			m = loaded
+		}
+
+		recipeEntries, err := recipes.Load()
 		if err != nil {
 			return nil, err
 		}
-		m = loaded
-	}
 
-	recipeEntries, err := recipes.Load()
-	if err != nil {
-		return nil, err
-	}
+		var tldrEntries, cheatEntries []index.Entry
+		source := []string{"recipes"}
+		if tldrDir != "" {
+			tldrEntries, err = tldr.EntriesFromDir(tldrDir, manifest.AllPlatforms())
+			if err != nil {
+				return nil, err
+			}
+			source = append(source, "tldr at "+tldrDir)
+		} else {
+			archive, err := a.ensureSnapshot(ctx, "tldr", manifest.TldrSnapshot)
+			if err != nil {
+				return nil, err
+			}
+			tldrEntries, err = readTldrArchive(archive)
+			if err != nil {
+				return nil, err
+			}
+			source = append(source, "tldr@"+manifest.ShortRevision(manifest.TldrSnapshot.Revision))
+		}
 
-	var tldrEntries, cheatEntries []index.Entry
-	source := []string{"recipes"}
-	if tldrDir != "" {
-		tldrEntries, err = tldr.EntriesFromDir(tldrDir, manifest.AllPlatforms())
+		if cheatDir != "" {
+			cheatEntries, err = cheat.EntriesFromDir(cheatDir)
+			if err != nil {
+				return nil, err
+			}
+			source = append(source, "cheat at "+cheatDir)
+		} else {
+			archive, err := a.ensureSnapshot(ctx, "cheat", manifest.CheatSnapshot)
+			if err != nil {
+				return nil, err
+			}
+			cheatEntries, err = readCheatArchive(archive)
+			if err != nil {
+				return nil, err
+			}
+			source = append(source, "cheat@"+manifest.ShortRevision(manifest.CheatSnapshot.Revision))
+		}
+
+		// Dedupe the reference sources, then append recipes. Recipes intentionally
+		// contain a few overlapping commands with different descriptions, and the
+		// result stage still removes duplicate commands.
+		entries := index.Dedupe(append(tldrEntries, cheatEntries...))
+		entries = append(entries, recipeEntries...)
+		if len(entries) == 0 {
+			return nil, errors.New("no reference entries found")
+		}
+
+		if a.DocsProgress.Begin != nil {
+			a.DocsProgress.Begin(!fileExists(path))
+		}
+		catalogCtx, cancelCatalog := context.WithTimeout(ctx, catalogBuildBudget)
+		catalog := compose.BuildCatalog(catalogCtx, a.Paths, entryCommandsByPriority(entries), a.DocsProgress.Update, a.DocsProgress.Finish)
+		cancelCatalog()
+		if err := ctx.Err(); err != nil {
+			return nil, err
+		}
+
+		idx, err := index.Build(entries, m, strings.Join(source, "+"), index.WithDocs(catalog))
 		if err != nil {
 			return nil, err
 		}
-		source = append(source, "tldr at "+tldrDir)
-	} else {
-		archive, err := a.ensureSnapshot(ctx, "tldr", manifest.TldrSnapshot)
-		if err != nil {
+		if err := idx.Save(path); err != nil {
 			return nil, err
 		}
-		tldrEntries, err = readTldrArchive(archive)
-		if err != nil {
-			return nil, err
-		}
-		source = append(source, "tldr@"+manifest.ShortRevision(manifest.TldrSnapshot.Revision))
+		a.pruneCaches(path, tldrDir == "" && cheatDir == "")
+		return idx, nil
 	}
 
-	if cheatDir != "" {
-		cheatEntries, err = cheat.EntriesFromDir(cheatDir)
-		if err != nil {
-			return nil, err
-		}
-		source = append(source, "cheat at "+cheatDir)
-	} else {
-		archive, err := a.ensureSnapshot(ctx, "cheat", manifest.CheatSnapshot)
-		if err != nil {
-			return nil, err
-		}
-		cheatEntries, err = readCheatArchive(archive)
-		if err != nil {
-			return nil, err
-		}
-		source = append(source, "cheat@"+manifest.ShortRevision(manifest.CheatSnapshot.Revision))
-	}
+	return withInitializationLock(ctx, a.initializationLockPath(), cached, initialize)
+}
 
-	// Dedupe the reference sources, then append recipes. Recipes intentionally
-	// contain a few overlapping commands with different descriptions, and the
-	// result stage still removes duplicate commands.
-	entries := index.Dedupe(append(tldrEntries, cheatEntries...))
-	entries = append(entries, recipeEntries...)
-	if len(entries) == 0 {
-		return nil, errors.New("no reference entries found")
+func (a *App) ensureModelForInitialization(ctx context.Context) (*model.Model, error) {
+	dir := a.ModelDir()
+	_, builtIn := manifest.ModelByName(a.Config.Model)
+	useManifest := a.Config.ModelDir == "" && builtIn
+	if !useManifest {
+		if m, err := model.LoadDir(dir); err == nil {
+			return m, nil
+		}
 	}
-
-	if a.DocsProgress.Begin != nil {
-		a.DocsProgress.Begin(!fileExists(path))
+	spec, ok := manifest.ModelByName(a.Config.Model)
+	if !ok {
+		return nil, fmt.Errorf("unknown model %q; set model_dir in %s to use a custom Model2Vec model", a.Config.Model, a.Paths.ConfigFile())
 	}
-	catalogCtx, cancelCatalog := context.WithTimeout(ctx, catalogBuildBudget)
-	catalog := compose.BuildCatalog(catalogCtx, a.Paths, entryCommandsByPriority(entries), a.DocsProgress.Update, a.DocsProgress.Finish)
-	cancelCatalog()
-	if err := ctx.Err(); err != nil {
-		return nil, err
-	}
-
-	idx, err := index.Build(entries, m, strings.Join(source, "+"), index.WithDocs(catalog))
-	if err != nil {
-		return nil, err
-	}
-	if err := idx.Save(path); err != nil {
-		return nil, err
-	}
-	a.pruneCaches(path, tldrDir == "" && cheatDir == "")
-	return idx, nil
+	return a.ensureModelFiles(ctx, dir, spec, false)
 }
 
 // catalogBuildBudget is a safety limit for local documentation capture. It is
