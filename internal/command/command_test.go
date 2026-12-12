@@ -106,7 +106,7 @@ func TestFilterAvailableChecksNestedShellCommands(t *testing.T) {
 		t.Errorf("FilterAvailable() = %+v, want no entries without apparmor_parser", filtered)
 	}
 
-	path := filepath.Join(dir, "apparmor_parser")
+	path := testExecutablePath(dir, "apparmor_parser")
 	if err := os.WriteFile(path, []byte("#!/bin/sh\n"), 0o755); err != nil {
 		t.Fatal(err)
 	}
