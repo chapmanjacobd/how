@@ -5,6 +5,8 @@ import (
 	"path/filepath"
 	"runtime"
 	"testing"
+
+	"github.com/chapmanjacobd/how/internal/index"
 )
 
 func TestScanPathFindsExecutableCommands(t *testing.T) {
@@ -36,6 +38,45 @@ func TestScanPathFindsExecutableCommands(t *testing.T) {
 	}
 	if installed.Available("missing") {
 		t.Error("Available() = true for a command absent from PATH")
+	}
+}
+
+func TestFilterAvailableChecksCommandAfterLaunchWrappers(t *testing.T) {
+	setTestPATHEXT(t)
+	dir := t.TempDir()
+	extension := ""
+	if runtime.GOOS == "windows" {
+		extension = ".exe"
+	}
+	for _, name := range []string{"sudo", "doas", "setsid", "available"} {
+		path := filepath.Join(dir, name+extension)
+		if err := os.WriteFile(path, []byte("#!/bin/sh\n"), 0o755); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	installed := ScanPath(dir)
+	entries := []index.Entry{
+		{Title: "available", Command: "sudo available"},
+		{Title: "available with options", Command: "sudo -u root available"},
+		{Title: "available after doas", Command: "doas available"},
+		{Title: "bare sudo", Command: "sudo"},
+		{Title: "bare doas", Command: "doas"},
+		{Title: "bare setsid", Command: "setsid"},
+		{Title: "missing", Command: "sudo missing"},
+		{Title: "missing apparmor command", Command: "sudo aa-status"},
+		{Title: "missing after setsid", Command: "setsid aa-status"},
+	}
+	filtered := FilterAvailable(entries, installed)
+	if len(filtered) != 6 {
+		t.Fatalf("FilterAvailable() kept %d entries, want 6: %+v", len(filtered), filtered)
+	}
+	for _, entry := range filtered {
+		switch entry.Command {
+		case "sudo available", "sudo -u root available", "doas available", "sudo", "doas", "setsid":
+		default:
+			t.Errorf("FilterAvailable() kept %q, want only available commands", entry.Command)
+		}
 	}
 }
 

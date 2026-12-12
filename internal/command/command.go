@@ -70,10 +70,19 @@ func (s Set) Available(commandLine string) bool {
 	if !s.enabled {
 		return false
 	}
-	name := Name(commandLine)
+	wrappers, name := commandParts(commandLine)
 	if name == "" {
 		return false
 	}
+	for _, wrapper := range wrappers {
+		if !s.availableName(wrapper) {
+			return false
+		}
+	}
+	return s.availableName(name)
+}
+
+func (s Set) availableName(name string) bool {
 	builtinName := name
 	if runtime.GOOS == "windows" {
 		builtinName = strings.ToLower(builtinName)
@@ -98,7 +107,7 @@ func (s Set) Available(commandLine string) bool {
 	return ok
 }
 
-// FilterAvailable keeps entries whose leading command is available.
+// FilterAvailable keeps entries whose executable and launch wrappers are available.
 func FilterAvailable(entries []index.Entry, installed Set) []index.Entry {
 	filtered := make([]index.Entry, 0, len(entries))
 	for _, entry := range entries {
@@ -109,16 +118,136 @@ func FilterAvailable(entries []index.Entry, installed Set) []index.Entry {
 	return filtered
 }
 
-// Name returns the leading command name, skipping a simple environment
-// assignment such as GIT_OPTIONAL_LOCKS=0.
+// Name returns the executable name, skipping environment assignments and
+// transparent command-launch wrappers such as sudo.
 func Name(commandLine string) string {
-	for _, word := range strings.Fields(commandLine) {
+	_, name := commandParts(commandLine)
+	return name
+}
+
+func commandParts(commandLine string) (wrappers []string, name string) {
+	words := strings.Fields(commandLine)
+	for len(words) > 0 {
+		word := strings.Trim(words[0], `"'([{`)
 		if isEnvAssignment(word) {
+			words = words[1:]
 			continue
 		}
-		return strings.Trim(word, `"'([{`)
+		if !isTransparentWrapper(word) || len(words) == 1 {
+			return wrappers, word
+		}
+		wrappers = append(wrappers, word)
+		words = skipWrapperOptions(word, words[1:])
 	}
-	return ""
+	if len(wrappers) > 0 {
+		return wrappers[:len(wrappers)-1], wrappers[len(wrappers)-1]
+	}
+	return wrappers, ""
+}
+
+func isTransparentWrapper(word string) bool {
+	switch word {
+	case "chrt", "doas", "env", "ionice", "nice", "nohup",
+		"runuser", "setsid", "stdbuf", "sudo", "taskset", "timeout":
+		return true
+	default:
+		return false
+	}
+}
+
+func skipWrapperOptions(wrapper string, words []string) []string {
+	for len(words) > 0 {
+		word := words[0]
+		if word == "--" {
+			return words[1:]
+		}
+		if !strings.HasPrefix(word, "-") {
+			if wrapper == "timeout" {
+				return skipTimeoutDuration(words)
+			}
+			if wrapper == "chrt" {
+				return skipChrtPriority(words)
+			}
+			if isEnvAssignment(word) {
+				words = words[1:]
+				continue
+			}
+			return words
+		}
+		words = words[1:]
+		if wrapperOptionTakesValue(wrapper, word) && len(words) > 0 && !strings.Contains(word, "=") {
+			words = words[1:]
+		}
+	}
+	return words
+}
+
+func skipTimeoutDuration(words []string) []string {
+	if len(words) == 0 {
+		return words
+	}
+	return words[1:]
+}
+
+func skipChrtPriority(words []string) []string {
+	if len(words) == 0 {
+		return words
+	}
+	return words[1:]
+}
+
+func wrapperOptionTakesValue(wrapper, option string) bool {
+	switch wrapper {
+	case "sudo", "doas":
+		return sudoOptionTakesValue(option)
+	case "chrt":
+		switch option {
+		case "-T", "-P", "-D", "--sched-runtime", "--sched-period",
+			"--sched-deadline":
+			return true
+		}
+	case "env":
+		switch option {
+		case "-C", "-u", "--chdir", "--unset":
+			return true
+		}
+	case "ionice":
+		switch option {
+		case "-c", "-n", "-p":
+			return true
+		}
+	case "nice":
+		return option == "-n" || option == "--adjustment"
+	case "runuser":
+		switch option {
+		case "-g", "-G", "-u", "--group", "--supp-group", "--user":
+			return true
+		}
+	case "taskset":
+		switch option {
+		case "-c", "-p", "--cpu-list", "--cpu-mask", "--pid":
+			return true
+		}
+	case "stdbuf":
+		switch option {
+		case "-i", "-o", "-e", "--input", "--output", "--error":
+			return true
+		}
+	case "timeout":
+		return option == "-k" || option == "--kill-after"
+	}
+	return false
+}
+
+func sudoOptionTakesValue(option string) bool {
+	switch option {
+	case "-C", "-D", "-g", "-p", "-R", "-r", "-T", "-U", "-u",
+		"--chdir", "--close-from", "--group", "--host", "--prompt",
+		"--role", "--type", "--user":
+		return true
+	default:
+		return false
+	}
 }
 
 func (s *Set) add(name string) {
