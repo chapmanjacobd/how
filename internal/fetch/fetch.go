@@ -5,6 +5,7 @@ import (
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
+	"encoding/json"
 	"fmt"
 	"io"
 	"net"
@@ -73,10 +74,17 @@ func (d *Downloader) Ensure(ctx context.Context, dir string, file File, force bo
 	if err := d.download(ctx, file, dest); err != nil {
 		return "", err
 	}
-	if err := os.WriteFile(marker, []byte(file.SHA256+"\n"), 0o644); err != nil {
+	if err := writeCacheMarker(marker, dest, file.SHA256); err != nil {
 		return "", err
 	}
 	return dest, nil
+}
+
+type cacheMarker struct {
+	Version int    `json:"version"`
+	SHA256  string `json:"sha256"`
+	Size    int64  `json:"size"`
+	ModTime int64  `json:"mod_time"`
 }
 
 func verifyCached(dest, marker string, file File) (bool, error) {
@@ -89,8 +97,11 @@ func verifyCached(dest, marker string, file File) (bool, error) {
 		// model or archive from ever healing itself.
 		return false, nil
 	}
-	if data, err := os.ReadFile(marker); err == nil {
-		return strings.TrimSpace(string(data)) == file.SHA256, nil
+	if cached, ok := readCacheMarker(marker); ok &&
+		cached.SHA256 == file.SHA256 &&
+		cached.Size == info.Size() &&
+		cached.ModTime == info.ModTime().UnixNano() {
+		return true, nil
 	}
 	hash, err := hashFile(dest)
 	if err != nil {
@@ -99,10 +110,46 @@ func verifyCached(dest, marker string, file File) (bool, error) {
 	if hash != file.SHA256 {
 		return false, nil
 	}
-	if err := os.WriteFile(marker, []byte(file.SHA256+"\n"), 0o644); err != nil {
+	if err := writeCacheMarker(marker, dest, file.SHA256); err != nil {
 		return false, err
 	}
 	return true, nil
+}
+
+func readCacheMarker(path string) (cacheMarker, bool) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return cacheMarker{}, false
+	}
+	var marker cacheMarker
+	if err := json.Unmarshal(data, &marker); err != nil ||
+		marker.Version != 1 ||
+		marker.Size < 0 ||
+		len(marker.SHA256) != sha256.Size*2 {
+		return cacheMarker{}, false
+	}
+	if _, err := hex.DecodeString(marker.SHA256); err != nil {
+		return cacheMarker{}, false
+	}
+	return marker, true
+}
+
+func writeCacheMarker(path, dest, sum string) error {
+	info, err := os.Stat(dest)
+	if err != nil {
+		return err
+	}
+	data, err := json.Marshal(cacheMarker{
+		Version: 1,
+		SHA256:  sum,
+		Size:    info.Size(),
+		ModTime: info.ModTime().UnixNano(),
+	})
+	if err != nil {
+		return err
+	}
+	data = append(data, '\n')
+	return os.WriteFile(path, data, 0o644)
 }
 
 func (d *Downloader) download(ctx context.Context, file File, dest string) (err error) {
