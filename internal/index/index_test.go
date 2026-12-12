@@ -1,6 +1,10 @@
 package index
 
 import (
+	"bytes"
+	"compress/gzip"
+	"encoding/binary"
+	"encoding/gob"
 	"math"
 	"os"
 	"path/filepath"
@@ -11,6 +15,84 @@ import (
 type fakeEmbedder struct {
 	dim  int
 	vecs map[string][]float32
+}
+
+func saveTestIndex(t *testing.T) string {
+	t.Helper()
+	idx, err := Build(
+		[]Entry{{Title: "tar", Description: "create an archive", Command: "tar czf out.tar.gz dir"}},
+		fakeEmbedder{dim: 2},
+		"test",
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+	path := filepath.Join(t.TempDir(), "index.idx")
+	if err := idx.Save(path); err != nil {
+		t.Fatal(err)
+	}
+	return path
+}
+
+func mutateSerializedVector(t *testing.T, path string, offset int, value byte) {
+	t.Helper()
+	data, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	headerLen := binary.LittleEndian.Uint64(data[len(magic):])
+	vectorOffset := len(magic) + headerLengthSize + int(headerLen)
+	if vectorOffset+offset >= len(data) {
+		t.Fatalf("vector offset %d is outside index of %d bytes", offset, len(data)-vectorOffset)
+	}
+	data[vectorOffset+offset] = value
+	if err := os.WriteFile(path, data, 0o644); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func mutateSerializedHeader(t *testing.T, path string, mutate func(*Index)) {
+	t.Helper()
+	data, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	prefixLen := len(magic) + headerLengthSize
+	headerLen := binary.LittleEndian.Uint64(data[len(magic):prefixLen])
+	headerStart := prefixLen
+	headerEnd := headerStart + int(headerLen)
+	gz, err := gzip.NewReader(bytes.NewReader(data[headerStart:headerEnd]))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var metadata Index
+	if err := gob.NewDecoder(gz).Decode(&metadata); err != nil {
+		t.Fatal(err)
+	}
+	if err := gz.Close(); err != nil {
+		t.Fatal(err)
+	}
+	mutate(&metadata)
+
+	var header bytes.Buffer
+	writer := gzip.NewWriter(&header)
+	metadata.Vectors = nil
+	if err := gob.NewEncoder(writer).Encode(&metadata); err != nil {
+		t.Fatal(err)
+	}
+	if err := writer.Close(); err != nil {
+		t.Fatal(err)
+	}
+	var encodedLen [headerLengthSize]byte
+	binary.LittleEndian.PutUint64(encodedLen[:], uint64(header.Len()))
+	out := make([]byte, 0, len(data)-int(headerLen)+header.Len())
+	out = append(out, data[:len(magic)]...)
+	out = append(out, encodedLen[:]...)
+	out = append(out, header.Bytes()...)
+	out = append(out, data[headerEnd:]...)
+	if err := os.WriteFile(path, out, 0o644); err != nil {
+		t.Fatal(err)
+	}
 }
 
 func (f fakeEmbedder) Dim() int { return f.dim }
@@ -125,6 +207,87 @@ func TestSaveLoadRoundTrip(t *testing.T) {
 	}
 	if got := metadata.Similarity([]float32{1, 0}, 0); got != 0 {
 		t.Errorf("metadata similarity = %v, want 0", got)
+	}
+}
+
+func TestLoadRejectsMutatedVectorData(t *testing.T) {
+	tests := []struct {
+		name  string
+		value byte
+	}{
+		{name: "valid int8 with changed checksum", value: 1},
+		{name: "int8 minimum", value: 0x80},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			path := saveTestIndex(t)
+			mutateSerializedVector(t, path, 1, tt.value)
+
+			loaders := []struct {
+				name string
+				load func(string) (*Index, error)
+			}{
+				{name: "full", load: Load},
+				{name: "metadata", load: LoadMetadata},
+			}
+			for _, loader := range loaders {
+				t.Run(loader.name, func(t *testing.T) {
+					if _, err := loader.load(path); err == nil {
+						t.Error("load error = nil, want malformed vector error")
+					}
+				})
+			}
+		})
+	}
+}
+
+func TestLoadRejectsMutatedScaleData(t *testing.T) {
+	tests := []struct {
+		name  string
+		value float32
+	}{
+		{name: "valid-looking but changed checksum", value: 0.5},
+		{name: "zero", value: 0},
+		{name: "not a number", value: float32(math.NaN())},
+		{name: "infinity", value: float32(math.Inf(1))},
+		{name: "negative", value: -1},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			path := saveTestIndex(t)
+			mutateSerializedHeader(t, path, func(metadata *Index) {
+				metadata.Scales[0] = tt.value
+			})
+
+			loaders := []struct {
+				name string
+				load func(string) (*Index, error)
+			}{
+				{name: "full", load: Load},
+				{name: "metadata", load: LoadMetadata},
+			}
+			for _, loader := range loaders {
+				t.Run(loader.name, func(t *testing.T) {
+					if _, err := loader.load(path); err == nil {
+						t.Error("load error = nil, want malformed scale error")
+					}
+				})
+			}
+		})
+	}
+}
+
+func TestLoadAcceptsIndexWithoutChecksum(t *testing.T) {
+	path := saveTestIndex(t)
+	mutateSerializedHeader(t, path, func(metadata *Index) {
+		metadata.VectorChecksum = 0
+	})
+
+	if _, err := Load(path); err != nil {
+		t.Fatalf("Load() error = %v, want legacy index to load", err)
+	}
+	if _, err := LoadMetadata(path); err != nil {
+		t.Fatalf("LoadMetadata() error = %v, want legacy index to load", err)
 	}
 }
 

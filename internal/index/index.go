@@ -8,6 +8,7 @@ import (
 	"encoding/binary"
 	"encoding/gob"
 	"fmt"
+	"hash/crc64"
 	"io"
 	"math"
 	"os"
@@ -27,7 +28,8 @@ const (
 
 	// The file is magic, a uint64 header length, a gzip-compressed gob header,
 	// then the raw int8 vectors. Keeping vectors out of the gzip stream lets a
-	// lexical query skip them and avoids spending CPU on incompressible data.
+	// lexical query avoid retaining them; the optional header checksum still
+	// lets loaders verify the serialized vector section.
 	headerLengthSize     = 8
 	maxHeaderSize        = 64 << 20
 	maxDecodedHeaderSize = 256 << 20
@@ -126,6 +128,10 @@ type Index struct {
 	// quantization, so MetricCosine applies to every index.
 	Vectors []int8
 	Scales  []float32
+	// VectorChecksum is a CRC-64 of Scales followed by Vectors. A zero value
+	// means no checksum is available, as in indexes written before checksums
+	// were added.
+	VectorChecksum uint64
 	// ModelFingerprint identifies the embedding model that produced Vectors.
 	ModelFingerprint string
 }
@@ -426,6 +432,7 @@ func (idx *Index) Save(path string) error {
 	gz := gzip.NewWriter(&header)
 	metadata := *idx
 	metadata.Vectors = nil
+	metadata.VectorChecksum = vectorChecksum(idx.Scales, idx.Vectors)
 	if err := gob.NewEncoder(gz).Encode(&metadata); err != nil {
 		_ = gz.Close()
 		return err
@@ -485,8 +492,9 @@ func Load(path string) (*Index, error) {
 	return load(path, true)
 }
 
-// LoadMetadata reads everything except the vector section. Lexical searches
-// and status commands only need this part.
+// LoadMetadata reads the metadata without retaining the vector section.
+// Lexical searches and status commands only need the metadata, but the vector
+// bytes are still scanned to reject malformed or corrupted indexes.
 func LoadMetadata(path string) (*Index, error) {
 	return load(path, false)
 }
@@ -551,6 +559,13 @@ func load(path string, withVectors bool) (idx *Index, err error) {
 		return nil, fmt.Errorf("%s: index size %d, want %d", path, info.Size(), want)
 	}
 	if !withVectors {
+		actualChecksum, err := scanVectorSection(f, parsed.Count(), parsed.Dim, parsed.Scales)
+		if err != nil {
+			return nil, fmt.Errorf("%s: read index vectors: %w", path, err)
+		}
+		if err := parsed.validateChecksum(actualChecksum); err != nil {
+			return nil, fmt.Errorf("%s: %w", path, err)
+		}
 		return &parsed, nil
 	}
 
@@ -563,6 +578,9 @@ func load(path string, withVectors bool) (idx *Index, err error) {
 		parsed.Vectors[i] = int8(b)
 	}
 	if err := parsed.validate(); err != nil {
+		return nil, fmt.Errorf("%s: %w", path, err)
+	}
+	if err := parsed.validateChecksum(vectorChecksum(parsed.Scales, parsed.Vectors)); err != nil {
 		return nil, fmt.Errorf("%s: %w", path, err)
 	}
 	return &parsed, nil
@@ -591,6 +609,11 @@ func (idx *Index) validateCommon() error {
 	if len(idx.Scales) != idx.Count() {
 		return fmt.Errorf("index has %d scales, want %d", len(idx.Scales), idx.Count())
 	}
+	for i, scale := range idx.Scales {
+		if !isValidScale(scale) {
+			return fmt.Errorf("index scale %d is invalid: %v", i, scale)
+		}
+	}
 	return nil
 }
 
@@ -615,7 +638,72 @@ func (idx *Index) validate() error {
 	if len(idx.Vectors) != size {
 		return fmt.Errorf("index has %d vectors, want %d", len(idx.Vectors), size)
 	}
+	for i, vector := range idx.Vectors {
+		if vector == -128 {
+			return fmt.Errorf("index vector %d has invalid value %d", i, vector)
+		}
+	}
 	return nil
+}
+
+func isValidScale(scale float32) bool {
+	return scale > 0 && scale <= 1 && !math.IsNaN(float64(scale)) && !math.IsInf(float64(scale), 0)
+}
+
+func (idx *Index) validateChecksum(actual uint64) error {
+	if idx.VectorChecksum != 0 && idx.VectorChecksum != actual {
+		return fmt.Errorf("index vector checksum %x, want %x", actual, idx.VectorChecksum)
+	}
+	return nil
+}
+
+var vectorChecksumTable = crc64.MakeTable(crc64.ECMA)
+
+func vectorChecksum(scales []float32, vectors []int8) uint64 {
+	checksum := scaleChecksum(scales)
+	const chunkSize = 64 << 10
+	buf := make([]byte, chunkSize)
+	for offset := 0; offset < len(vectors); {
+		n := min(chunkSize, len(vectors)-offset)
+		for i := 0; i < n; i++ {
+			buf[i] = byte(vectors[offset+i])
+		}
+		checksum = crc64.Update(checksum, vectorChecksumTable, buf[:n])
+		offset += n
+	}
+	return checksum
+}
+
+func scaleChecksum(scales []float32) uint64 {
+	var encoded [4]byte
+	var checksum uint64
+	for _, scale := range scales {
+		binary.LittleEndian.PutUint32(encoded[:], math.Float32bits(scale))
+		checksum = crc64.Update(checksum, vectorChecksumTable, encoded[:])
+	}
+	return checksum
+}
+
+func scanVectorSection(r io.Reader, count, dim int, scales []float32) (uint64, error) {
+	const chunkSize = 64 << 10
+	buf := make([]byte, min(chunkSize, dim))
+	checksum := scaleChecksum(scales)
+	for row := 0; row < count; row++ {
+		for remaining := dim; remaining > 0; {
+			n := min(len(buf), remaining)
+			if _, err := io.ReadFull(r, buf[:n]); err != nil {
+				return 0, err
+			}
+			checksum = crc64.Update(checksum, vectorChecksumTable, buf[:n])
+			for i, value := range buf[:n] {
+				if int8(value) == -128 {
+					return 0, fmt.Errorf("vector %d has invalid value %d", row*dim+i, int8(value))
+				}
+			}
+			remaining -= n
+		}
+	}
+	return checksum, nil
 }
 
 // Similarity returns the cosine similarity between query and entry i. Stored
