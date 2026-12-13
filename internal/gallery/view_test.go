@@ -38,10 +38,13 @@ func TestViewFillsEveryLine(t *testing.T) {
 func TestViewShowsSelectedEntryAndDetail(t *testing.T) {
 	m := newTestModel(t, Options{Width: 100, Height: 24})
 	view := m.View()
-	for _, want := range []string{"▌", "git", "(3)", "Show log with graph", "git log --graph --oneline", "read-only", "source:"} {
+	for _, want := range []string{"how gallery", "▌", "git", "(3)", "Show log with graph", "git log --graph --oneline", "source:"} {
 		if !strings.Contains(view, want) {
 			t.Errorf("View() does not contain %q:\n%s", want, view)
 		}
+	}
+	if strings.Contains(view, "read-only") || strings.Contains(view, "linux/fish/common") {
+		t.Errorf("View() contains unexplained environment chrome:\n%s", view)
 	}
 }
 
@@ -87,6 +90,18 @@ func TestViewUsesOffsetForScrolledRows(t *testing.T) {
 	}
 	if strings.Contains(view, "cmd00 run") {
 		t.Errorf("View() still shows rows before the viewport offset:\n%s", view)
+	}
+}
+
+func TestViewKeepsWidthWhenListScrollsHorizontally(t *testing.T) {
+	m := newTestModel(t, Options{Width: 40, Height: 12})
+	for i := 0; i < 12; i++ {
+		m.Handle(Event{Key: KeyRight})
+	}
+	for i, line := range strings.Split(m.View(), "\n") {
+		if got := displayWidth(line); got != 40 {
+			t.Errorf("line %d width = %d, want 40", i, got)
+		}
 	}
 }
 
@@ -181,8 +196,8 @@ func TestViewUsesCompactNavigationChromeOnNarrowTerminals(t *testing.T) {
 	if strings.Contains(view, "Recipes 1") {
 		t.Errorf("narrow View() shows the full facet list:\n%s", view)
 	}
-	if !strings.Contains(view, "Tab libs") {
-		t.Errorf("narrow View() does not explain the facet shortcut:\n%s", view)
+	if !strings.Contains(view, "←→ scroll") {
+		t.Errorf("narrow View() does not explain horizontal scrolling:\n%s", view)
 	}
 	if strings.Contains(view, "q qui") {
 		t.Errorf("narrow View() clips the quit hint:\n%s", view)

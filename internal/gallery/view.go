@@ -93,10 +93,7 @@ func (m *Model) styled(code, text string) seg {
 }
 
 func (m *Model) viewTitle(l layout) string {
-	left := " how gallery  read-only command browser "
-	if m.environment != "" {
-		left = " how gallery  read-only · " + m.environment + " "
-	}
+	left := " how gallery "
 	if m.searching {
 		left = " how gallery  search "
 	}
@@ -149,7 +146,7 @@ func (m *Model) viewRule(l layout) string {
 
 func (m *Model) viewContentRow(l layout, row int, detail []seg) string {
 	list, selected := m.listRowSegs(m.offset + row)
-	list = fitSegs(list, l.listWidth)
+	list = scrollSegs(list, l.listWidth, m.listOffset)
 	if selected && m.color {
 		for i := range list {
 			list[i].style = sgrReverse
@@ -280,16 +277,16 @@ func (m *Model) viewStatus(l layout) string {
 }
 
 func (m *Model) viewHelp(l layout) string {
-	help := "↑↓ move · PgUp/PgDn page · / search · Tab library · c copy · Enter select · q quit"
+	help := "↑↓ move · PgUp/PgDn page · ←→ scroll · / search · Tab library · c copy · Enter select · q quit"
 	if m.searching {
 		help = "type to filter · Enter apply · Esc clear · Ctrl-U clear"
 		if l.width < 76 {
 			help = "type to filter · Enter done · Esc clear"
 		}
 	} else if l.width < 44 {
-		help = "↑↓ / search · Tab libs · c · Enter · q"
-	} else if l.width < 76 {
-		help = "↑↓ move · / search · Tab library · c copy · Enter select · q quit"
+		help = "↑↓ / search · ←→ scroll · c · Enter · q"
+	} else if l.width < 96 {
+		help = "↑↓ / search · ←→ scroll · c copy · Enter · q"
 	}
 	plain := fitPlain(help, l.width)
 	if m.color {
@@ -372,6 +369,55 @@ func fitSegs(segs []seg, w int) []seg {
 	}
 	if used < w {
 		out = append(out, seg{text: strings.Repeat(" ", w-used)})
+	}
+	return out
+}
+
+func scrollSegs(segs []seg, w, offset int) []seg {
+	if offset <= 0 {
+		return fitSegs(segs, w)
+	}
+	const prefixWidth = 2
+	if w <= prefixWidth {
+		return fitSegs(segs, w)
+	}
+	prefix := fitSegs(clipSegs(segs, 0, prefixWidth), prefixWidth)
+	bodyWidth := w - prefixWidth
+	body := fitSegs(clipSegs(segs, prefixWidth+offset, bodyWidth), bodyWidth)
+	return append(prefix, body...)
+}
+
+func clipSegs(segs []seg, skip, w int) []seg {
+	if w <= 0 {
+		return nil
+	}
+	out := make([]seg, 0, len(segs))
+	used := 0
+	for _, s := range segs {
+		text := sanitize(s.text)
+		var b strings.Builder
+		for _, r := range text {
+			runeCells := runeWidth(r)
+			if skip > 0 {
+				if runeCells <= skip {
+					skip -= runeCells
+				} else {
+					skip = 0
+				}
+				continue
+			}
+			if used+runeCells > w {
+				break
+			}
+			b.WriteRune(r)
+			used += runeCells
+		}
+		if b.Len() > 0 {
+			out = append(out, seg{text: b.String(), style: s.style})
+		}
+		if used >= w {
+			break
+		}
 	}
 	return out
 }

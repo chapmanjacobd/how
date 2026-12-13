@@ -471,11 +471,10 @@ func (c *CLI) runGallery(ctx context.Context, args []string) int {
 	}
 
 	model := gallery.New(browse.Entries, gallery.Options{
-		Width:       80,
-		Height:      24,
-		Color:       !noColor && os.Getenv("NO_COLOR") == "" && c.stdoutIsTerminal(),
-		Query:       query,
-		Environment: browse.Platform + "/" + browse.Shell + "/" + browse.DisplayServer,
+		Width:  80,
+		Height: 24,
+		Color:  !noColor && os.Getenv("NO_COLOR") == "" && c.stdoutIsTerminal(),
+		Query:  query,
 	})
 	run := c.GalleryRun
 	if run == nil {

@@ -64,12 +64,11 @@ func facetOf(entry index.Entry) Facet {
 
 // Options configures a gallery model.
 type Options struct {
-	Width       int
-	Height      int
-	Color       bool
-	Query       string
-	Facet       Facet
-	Environment string
+	Width  int
+	Height int
+	Color  bool
+	Query  string
+	Facet  Facet
 }
 
 // Action is what a key press asks the terminal driver to do.
@@ -114,12 +113,12 @@ type Model struct {
 	facet       Facet
 	cursor      int
 	offset      int
+	listOffset  int
 	width       int
 	height      int
 	color       bool
 	searching   bool
 	status      string
-	environment string
 }
 
 // New builds a gallery model. Entries with no command are dropped, duplicate
@@ -132,12 +131,11 @@ func New(entries []index.Entry, opts Options) *Model {
 		opts.Height = 24
 	}
 	m := &Model{
-		facet:       opts.Facet,
-		width:       opts.Width,
-		height:      opts.Height,
-		color:       opts.Color,
-		query:       []rune(opts.Query),
-		environment: opts.Environment,
+		facet:  opts.Facet,
+		width:  opts.Width,
+		height: opts.Height,
+		color:  opts.Color,
+		query:  []rune(opts.Query),
 	}
 	if m.facet < 0 || m.facet >= facetCount {
 		m.facet = FacetAll
@@ -172,6 +170,7 @@ func normalizeEntries(entries []index.Entry) []index.Entry {
 }
 
 func (m *Model) applyFilter() {
+	m.listOffset = 0
 	terms := strings.Fields(strings.ToLower(string(m.query)))
 	for i := range m.facetCounts {
 		m.facetCounts[i] = 0
@@ -374,6 +373,7 @@ func (m *Model) Resize(width, height int) {
 	m.width = width
 	m.height = height
 	m.ensureVisible()
+	m.clampListOffset()
 }
 
 // Query returns the current search text.
@@ -443,6 +443,10 @@ func (m *Model) Handle(event Event) Action {
 		m.jumpFirst()
 	case KeyEnd:
 		m.jumpLast()
+	case KeyLeft:
+		m.scrollList(-1)
+	case KeyRight:
+		m.scrollList(1)
 	case KeyTab:
 		m.cycleFacet(1)
 	case KeyShiftTab:
@@ -550,6 +554,9 @@ func (m *Model) move(delta int) {
 		position = next
 		delta--
 	}
+	if position != m.cursor {
+		m.listOffset = 0
+	}
 	m.cursor = position
 	m.ensureVisible()
 }
@@ -559,6 +566,7 @@ func (m *Model) jumpFirst() {
 		return
 	}
 	m.cursor = m.firstLeaf()
+	m.listOffset = 0
 	m.ensureVisible()
 }
 
@@ -567,7 +575,45 @@ func (m *Model) jumpLast() {
 		return
 	}
 	m.cursor = m.lastLeaf()
+	m.listOffset = 0
 	m.ensureVisible()
+}
+
+func (m *Model) scrollList(delta int) {
+	if delta == 0 {
+		return
+	}
+	m.listOffset += delta
+	m.clampListOffset()
+}
+
+func (m *Model) clampListOffset() {
+	maxOffset := m.maxListOffset()
+	if m.listOffset < 0 {
+		m.listOffset = 0
+	}
+	if m.listOffset > maxOffset {
+		m.listOffset = maxOffset
+	}
+}
+
+func (m *Model) maxListOffset() int {
+	if m.cursor < 0 || m.cursor >= len(m.rows) {
+		return 0
+	}
+	listWidth := m.layout().listWidth
+	if listWidth <= 0 {
+		return 0
+	}
+	segs, _ := m.listRowSegs(m.cursor)
+	totalWidth := 0
+	for _, s := range segs {
+		totalWidth += displayWidth(s.text)
+	}
+	if totalWidth <= listWidth {
+		return 0
+	}
+	return totalWidth - listWidth
 }
 
 func (m *Model) cycleFacet(delta int) {

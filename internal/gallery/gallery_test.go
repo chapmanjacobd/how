@@ -270,32 +270,33 @@ func TestNavigationClampsAndScrolls(t *testing.T) {
 	}
 }
 
-func TestHorizontalArrowsKeepSelection(t *testing.T) {
-	entries := make([]index.Entry, 30)
-	for i := range entries {
-		entries[i] = index.Entry{
-			Title:       fmt.Sprintf("Entry %02d", i),
-			Description: "command",
-			Command:     fmt.Sprintf("tool %02d", i),
-		}
+func TestHorizontalArrowsScrollSelectedCommand(t *testing.T) {
+	m := newTestModel(t, Options{Width: 40, Height: 12})
+	beforeCursor, beforeOffset, beforeFacet := m.cursor, m.offset, m.Facet()
+	if got := m.Handle(Event{Key: KeyRight}); got != ActionNone {
+		t.Errorf("Handle(Right) = %v, want ActionNone", got)
 	}
-	m := New(entries, Options{Width: 60, Height: 10})
-	beforeCursor, beforeOffset := m.cursor, m.offset
-	before, ok := m.Selected()
-	if !ok {
-		t.Fatal("Selected() returned no initial entry")
+	if m.listOffset == 0 {
+		t.Fatal("listOffset = 0 after Right, want selected text to scroll")
 	}
-
-	for _, key := range []Key{KeyLeft, KeyRight} {
-		m.Handle(Event{Key: key})
-		after, ok := m.Selected()
-		if !ok || after.Command != before.Command {
-			t.Errorf("selection after %v = %+v, want %q", key, after, before.Command)
-		}
-		if m.cursor != beforeCursor || m.offset != beforeOffset {
-			t.Errorf("position after %v = cursor %d, offset %d; want cursor %d, offset %d",
-				key, m.cursor, m.offset, beforeCursor, beforeOffset)
-		}
+	if m.cursor != beforeCursor {
+		t.Errorf("cursor after Right = %d, want %d", m.cursor, beforeCursor)
+	}
+	if m.offset != beforeOffset {
+		t.Errorf("vertical offset after Right = %d, want %d", m.offset, beforeOffset)
+	}
+	if got := m.Facet(); got != beforeFacet {
+		t.Errorf("Facet() after Right = %v, want %v", got, beforeFacet)
+	}
+	for i := 0; i < 100; i++ {
+		m.Handle(Event{Key: KeyRight})
+	}
+	if got, want := m.listOffset, m.maxListOffset(); got != want {
+		t.Errorf("listOffset after repeated Right = %d, want %d", got, want)
+	}
+	m.Handle(Event{Key: KeyLeft})
+	if got, want := m.listOffset, m.maxListOffset()-1; got != want {
+		t.Errorf("listOffset after Left = %d, want %d", got, want)
 	}
 }
 
