@@ -4,11 +4,8 @@
     "description": "Activate a Python virtual environment",
     "command": "source .venv/bin/activate",
     "keywords": [
-      "activate",
-      "python",
       "virtualenv",
-      "venv",
-      "environment"
+      "venv"
     ]
   },
   {
@@ -16,10 +13,6 @@
     "description": "Rename all files with one extension to another extension",
     "command": "for f in *.{{old_ext}}; do mv -- \"$f\" \"${f%.*}.{{new_ext}}\"; done",
     "keywords": [
-      "rename",
-      "all",
-      "files",
-      "extension",
       "jpg",
       "png",
       "bulk"
@@ -30,11 +23,7 @@
     "description": "Organize files into folders by extension",
     "command": "for f in *.*; do mkdir -p \"${f##*.}\"; mv -- \"$f\" \"${f##*.}/\"; done",
     "keywords": [
-      "organize",
       "sort",
-      "files",
-      "folders",
-      "extension",
       "group"
     ]
   },
@@ -43,8 +32,6 @@
     "description": "Add a prefix to every filename",
     "command": "for f in *; do mv -- \"$f\" \"{{prefix}}$f\"; done",
     "keywords": [
-      "add",
-      "prefix",
       "filenames",
       "batch",
       "rename"
@@ -55,7 +42,6 @@
     "description": "Lowercase every filename",
     "command": "for f in *; do mv -- \"$f\" \"$(printf '%s' \"$f\" | tr '[:upper:]' '[:lower:]')\"; done",
     "keywords": [
-      "lowercase",
       "filenames",
       "batch",
       "rename"
@@ -66,11 +52,7 @@
     "description": "Add a directory to the PATH for this session",
     "command": "export PATH=\"{{path}}:$PATH\"",
     "keywords": [
-      "add",
-      "path",
-      "directory",
       "environment",
-      "session",
       "bash",
       "zsh"
     ]
@@ -80,10 +62,6 @@
     "description": "Use a default value when a variable is unset or empty",
     "command": "echo \"${var:-{{default}}}\"",
     "keywords": [
-      "default",
-      "unset",
-      "empty",
-      "variable",
       "parameter",
       "expansion",
       "posix"
@@ -94,9 +72,6 @@
     "description": "Use an alternate value when a variable is set and non-empty",
     "command": "echo \"${var:+{{alternate}}}\"",
     "keywords": [
-      "alternate",
-      "set",
-      "variable",
       "parameter",
       "expansion",
       "posix"
@@ -107,8 +82,6 @@
     "description": "Get the length of a string",
     "command": "echo \"${#var}\"",
     "keywords": [
-      "length",
-      "string",
       "characters",
       "count",
       "variable",
@@ -120,11 +93,8 @@
     "description": "Extract a substring from a variable",
     "command": "echo \"${var:{{offset}}:{{length}}}\"",
     "keywords": [
-      "substring",
-      "extract",
       "slice",
       "characters",
-      "variable",
       "posix"
     ]
   },
@@ -133,10 +103,6 @@
     "description": "Remove the longest matching prefix from a variable",
     "command": "echo \"${var##{{pattern}}}\"",
     "keywords": [
-      "remove",
-      "longest",
-      "prefix",
-      "variable",
       "parameter",
       "expansion",
       "posix"
@@ -147,10 +113,6 @@
     "description": "Remove the longest matching suffix from a variable",
     "command": "echo \"${var%%{{pattern}}}\"",
     "keywords": [
-      "remove",
-      "longest",
-      "suffix",
-      "variable",
       "parameter",
       "expansion",
       "posix"
@@ -161,8 +123,6 @@
     "description": "Access a positional parameter above nine",
     "command": "echo \"${10}\"",
     "keywords": [
-      "positional",
-      "parameter",
       "argument",
       "tenth",
       "ten",
@@ -174,9 +134,6 @@
     "description": "Split a string on a delimiter into positional parameters",
     "command": "(IFS=,; set -f; set -- $var; printf '%s\\n' \"$@\")",
     "keywords": [
-      "split",
-      "string",
-      "delimiter",
       "comma",
       "arguments",
       "posix"
@@ -187,9 +144,6 @@
     "description": "Convert a relative path to an absolute path",
     "command": "case $path in /*) ;; *) path=$PWD/$path ;; esac; printf '%s\\n' \"$path\"",
     "keywords": [
-      "absolute",
-      "path",
-      "relative",
       "resolve",
       "posix"
     ]
@@ -199,10 +153,7 @@
     "description": "Get the directory of the current script in POSIX sh",
     "command": "script_dir=$(CDPATH= cd -- \"$(dirname -- \"$0\")\" && pwd)",
     "keywords": [
-      "script",
-      "directory",
-      "location",
-      "posix"
+      "location"
     ]
   },
   {
@@ -223,10 +174,7 @@
     "description": "Test whether a variable is set, even when it is empty",
     "command": "[ -n \"${var+x}\" ] && echo set",
     "keywords": [
-      "variable",
-      "set",
       "defined",
-      "empty",
       "posix"
     ]
   },
@@ -235,10 +183,6 @@
     "description": "Test whether a string starts with a prefix",
     "command": "case $var in {{prefix}}*) echo match ;; esac",
     "keywords": [
-      "test",
-      "string",
-      "starts",
-      "prefix",
       "posix"
     ]
   },
@@ -247,10 +191,6 @@
     "description": "Test whether a string ends with a suffix",
     "command": "case $var in *{{suffix}}) echo match ;; esac",
     "keywords": [
-      "test",
-      "string",
-      "ends",
-      "suffix",
       "posix"
     ]
   },
@@ -259,10 +199,6 @@
     "description": "Test whether a string contains a substring",
     "command": "case $var in *{{pattern}}*) echo match ;; esac",
     "keywords": [
-      "test",
-      "string",
-      "contains",
-      "substring",
       "posix"
     ]
   },
@@ -271,8 +207,6 @@
     "description": "Validate that a value is a non-negative integer",
     "command": "case $var in ''|*[!0-9]*) echo invalid ;; *) echo valid ;; esac",
     "keywords": [
-      "validate",
-      "integer",
       "number",
       "numeric",
       "input",
@@ -284,9 +218,7 @@
     "description": "Check whether standard input is a terminal",
     "command": "[ -t 0 ] && echo interactive",
     "keywords": [
-      "check",
       "stdin",
-      "terminal",
       "tty",
       "interactive",
       "posix"
@@ -297,9 +229,7 @@
     "description": "Check whether standard output is a terminal",
     "command": "[ -t 1 ] && echo terminal",
     "keywords": [
-      "check",
       "stdout",
-      "terminal",
       "tty",
       "color",
       "posix"
@@ -310,8 +240,6 @@
     "description": "Check whether the script is running as root",
     "command": "[ \"$(id -u)\" -eq 0 ] && echo root",
     "keywords": [
-      "check",
-      "root",
       "user",
       "uid",
       "privilege",
@@ -323,11 +251,8 @@
     "description": "Check whether a file is non-empty",
     "command": "[ -s {{path}} ]",
     "keywords": [
-      "check",
-      "file",
       "non-empty",
       "size",
-      "empty",
       "posix"
     ]
   },
@@ -336,11 +261,7 @@
     "description": "Check whether a path is a symbolic link",
     "command": "[ -L {{path}} ]",
     "keywords": [
-      "check",
       "symlink",
-      "symbolic",
-      "link",
-      "path",
       "posix"
     ]
   },
@@ -349,9 +270,6 @@
     "description": "Check whether a file is readable",
     "command": "[ -r {{path}} ]",
     "keywords": [
-      "check",
-      "file",
-      "readable",
       "permission",
       "posix"
     ]
@@ -361,9 +279,6 @@
     "description": "Check whether a file is writable",
     "command": "[ -w {{path}} ]",
     "keywords": [
-      "check",
-      "file",
-      "writable",
       "permission",
       "posix"
     ]
@@ -373,9 +288,6 @@
     "description": "Check whether a file is executable",
     "command": "[ -x {{path}} ]",
     "keywords": [
-      "check",
-      "file",
-      "executable",
       "permission",
       "posix"
     ]
@@ -385,9 +297,6 @@
     "description": "Test whether the first file is newer than the second",
     "command": "[ {{path1}} -nt {{path2}} ]",
     "keywords": [
-      "file",
-      "newer",
-      "than",
       "modification",
       "time",
       "mtime",
@@ -399,9 +308,6 @@
     "description": "Test whether the first file is older than the second",
     "command": "[ {{path1}} -ot {{path2}} ]",
     "keywords": [
-      "file",
-      "older",
-      "than",
       "modification",
       "time",
       "mtime",
@@ -413,8 +319,6 @@
     "description": "Test whether two paths refer to the same file",
     "command": "[ {{path1}} -ef {{path2}} ]",
     "keywords": [
-      "same",
-      "file",
       "hard",
       "link",
       "inode",
@@ -428,10 +332,7 @@
     "description": "Combine two test expressions with the -a conjunction",
     "command": "[ -f {{path}} -a -r {{path}} ]",
     "keywords": [
-      "combine",
-      "expressions",
       "and",
-      "conjunction",
       "file",
       "readable",
       "obsolescent",
@@ -443,10 +344,7 @@
     "description": "Combine two test expressions with the -o disjunction",
     "command": "[ -f {{path}} -o -d {{path}} ]",
     "keywords": [
-      "combine",
-      "expressions",
       "or",
-      "disjunction",
       "file",
       "directory",
       "obsolescent",
@@ -458,10 +356,6 @@
     "description": "Loop over files without acting on an unmatched glob",
     "command": "for f in *.{{ext}}; do [ -e \"$f\" ] || continue; {{command}} \"$f\"; done",
     "keywords": [
-      "loop",
-      "files",
-      "glob",
-      "unmatched",
       "guard",
       "extension",
       "posix"
@@ -472,10 +366,7 @@
     "description": "Read a file line by line without a subshell",
     "command": "while IFS= read -r line; do {{command}} \"$line\"; done < {{path}}",
     "keywords": [
-      "file",
-      "line",
       "loop",
-      "subshell",
       "whitespace",
       "posix"
     ]
@@ -485,12 +376,8 @@
     "description": "Loop a fixed number of times in POSIX sh",
     "command": "i=0; while [ \"$i\" -lt {{count}} ]; do {{command}}; i=$((i + 1)); done",
     "keywords": [
-      "loop",
       "count",
-      "number",
-      "times",
-      "counter",
-      "posix"
+      "counter"
     ]
   },
   {
@@ -498,7 +385,6 @@
     "description": "Retry a command until it succeeds",
     "command": "until {{command}}; do sleep 1; done",
     "keywords": [
-      "retry",
       "succeed",
       "wait",
       "loop",
@@ -510,10 +396,7 @@
     "description": "Check whether a process is still running",
     "command": "kill -0 \"$pid\" 2>/dev/null && echo running",
     "keywords": [
-      "check",
-      "process",
       "pid",
-      "running",
       "alive",
       "posix"
     ]
@@ -523,9 +406,6 @@
     "description": "Save the PID of a background command",
     "command": "{{command}} & pid=$!",
     "keywords": [
-      "save",
-      "pid",
-      "background",
       "process",
       "job",
       "posix"
@@ -536,9 +416,6 @@
     "description": "Kill background jobs when the script exits",
     "command": "trap 'kill $(jobs -p) 2>/dev/null' EXIT",
     "keywords": [
-      "kill",
-      "background",
-      "jobs",
       "cleanup",
       "exit",
       "posix"
@@ -549,11 +426,7 @@
     "description": "Redirect a group of commands to a file",
     "command": "{ {{command1}}; {{command2}}; } > {{path}}",
     "keywords": [
-      "redirect",
-      "group",
-      "commands",
       "output",
-      "file",
       "posix"
     ]
   },
@@ -562,9 +435,6 @@
     "description": "Redirect all output from the rest of a script",
     "command": "exec >{{path}} 2>&1",
     "keywords": [
-      "redirect",
-      "script",
-      "output",
       "errors",
       "log",
       "posix"
@@ -575,10 +445,7 @@
     "description": "Print a message to standard error",
     "command": "printf '%s\\n' '{{message}}' >&2",
     "keywords": [
-      "print",
-      "message",
       "stderr",
-      "error",
       "diagnostic",
       "posix"
     ]
@@ -589,12 +456,7 @@
     "command": "set -eu",
     "keywords": [
       "strict",
-      "mode",
-      "errors",
-      "unset",
-      "variables",
-      "script",
-      "posix"
+      "mode"
     ]
   },
   {
@@ -602,8 +464,6 @@
     "description": "Sort a file in the C locale for stable byte order",
     "command": "LC_ALL=C sort {{path}}",
     "keywords": [
-      "locale",
-      "stable",
       "deterministic",
       "bytes",
       "posix"
@@ -614,9 +474,7 @@
     "description": "Pass a filename that starts with a dash",
     "command": "{{command}} -- {{path}}",
     "keywords": [
-      "dash",
       "hyphen",
-      "filename",
       "options",
       "end",
       "posix"
@@ -627,10 +485,6 @@
     "description": "Repeat a character to draw a separator line",
     "command": "printf '%*s\\n' {{count}} '' | tr ' ' '='",
     "keywords": [
-      "repeat",
-      "character",
-      "separator",
-      "line",
       "divider",
       "posix"
     ]
@@ -640,8 +494,6 @@
     "description": "Prompt for input without bash-specific read options",
     "command": "printf '{{prompt}} '; read -r {{var}}",
     "keywords": [
-      "prompt",
-      "input",
       "portable",
       "posix"
     ]
@@ -650,26 +502,13 @@
     "title": "fc",
     "description": "Show shell history without line numbers",
     "command": "fc -l -n 1",
-    "keywords": [
-      "history",
-      "show",
-      "without",
-      "line",
-      "numbers"
-    ]
+    "keywords": []
   },
   {
     "title": "shell",
     "description": "Run a command only if changing into a directory succeeds",
     "command": "if cd {{dir}}; then {{command}}; fi",
     "keywords": [
-      "run",
-      "command",
-      "only",
-      "changing",
-      "into",
-      "directory",
-      "succeeds",
       "condition"
     ]
   },
@@ -678,8 +517,6 @@
     "description": "Test whether a variable is empty",
     "command": "[ -z \"$var\" ] && echo \"{{message}}\"",
     "keywords": [
-      "variable",
-      "empty",
       "zero-length",
       "condition",
       "shell"
@@ -690,9 +527,7 @@
     "description": "Test whether a variable is non-empty and echo a fallback",
     "command": "test -n \"$var\" && echo \"$var\" || echo \"{{message}}\"",
     "keywords": [
-      "variable",
       "non-empty",
-      "fallback",
       "unset",
       "condition",
       "shell"
@@ -703,10 +538,6 @@
     "description": "Test whether a path exists, including a broken symlink",
     "command": "[ -e {{path}} ] || [ -L {{path}} ]",
     "keywords": [
-      "path",
-      "exists",
-      "broken",
-      "symlink",
       "link",
       "condition"
     ]
@@ -716,12 +547,6 @@
     "description": "Expand uniq -c counts back into repeated lines",
     "command": "while read a b; do yes \"$b\" | head -n \"$a\"; done < {{path}}",
     "keywords": [
-      "expand",
-      "uniq",
-      "counts",
-      "back",
-      "repeated",
-      "lines",
       "yes",
       "loop"
     ]
@@ -731,13 +556,6 @@
     "description": "Create a directory only when changing into it fails",
     "command": "cd {{dir}} || mkdir -p {{dir}}",
     "keywords": [
-      "create",
-      "directory",
-      "only",
-      "when",
-      "changing",
-      "into",
-      "fails",
       "mkdir",
       "missing"
     ]
@@ -747,11 +565,6 @@
     "description": "Join a file's lines into one space-separated line without newlines",
     "command": "while read line ; do printf \"%s\" \"$line \" ; done < {{path}}",
     "keywords": [
-      "join",
-      "lines",
-      "space",
-      "separated",
-      "newlines",
       "read"
     ]
   },
@@ -760,32 +573,20 @@
     "description": "Substitute a command's output into a string.",
     "command": "echo \"$(pwd)\"",
     "keywords": [
-      "echo",
-      "substitute",
-      "output"
+      "echo"
     ]
   },
   {
     "title": "sh",
     "description": "Branch on a string value using case.",
     "command": "case \"$x\" in start) echo go;; stop) echo halt;; *) echo unknown;; esac",
-    "keywords": [
-      "branch",
-      "case"
-    ]
+    "keywords": []
   },
   {
     "title": "sh",
     "description": "Run a cleanup command via an EXIT trap as the shell exits.",
     "command": "trap 'echo cleanup' EXIT",
-    "keywords": [
-      "run",
-      "cleanup",
-      "exit",
-      "trap",
-      "shell",
-      "exits"
-    ]
+    "keywords": []
   },
   {
     "title": "sh",
@@ -793,12 +594,6 @@
     "command": "trap 'printf \"\\033[?25h\"' EXIT",
     "keywords": [
       "trap",
-      "restore",
-      "terminal",
-      "cursor",
-      "script",
-      "exits",
-      "when",
       "exit"
     ]
   },
@@ -806,88 +601,51 @@
     "title": "fg",
     "description": "Resume job 1, putting it in the foreground.",
     "command": "fg %1",
-    "keywords": [
-      "resume",
-      "job",
-      "foreground"
-    ]
+    "keywords": []
   },
   {
     "title": "bg",
     "description": "Resume job 1 by moving it to the background.",
     "command": "bg %1",
-    "keywords": [
-      "resume",
-      "job",
-      "background"
-    ]
+    "keywords": []
   },
   {
     "title": "nohup",
     "description": "Keep a command running even after logout.",
     "command": "nohup ./server.sh &",
-    "keywords": [
-      "keep",
-      "running",
-      "after",
-      "logout"
-    ]
+    "keywords": []
   },
   {
     "title": "ssh-agent",
     "description": "Start ssh-agent, then export its environment.",
     "command": "eval \"$(ssh-agent -s)\"",
     "keywords": [
-      "eval",
-      "start",
-      "ssh",
-      "agent",
-      "export",
-      "environment"
+      "eval"
     ]
   },
   {
     "title": "fc",
     "description": "List the ten most recent entries in history.",
     "command": "fc -l -10",
-    "keywords": [
-      "ten",
-      "most",
-      "recent",
-      "history",
-      "entries"
-    ]
+    "keywords": []
   },
   {
     "title": "printf",
     "description": "Print red text using an ANSI escape.",
     "command": "printf '\\033[31mred\\033[0m\\n'",
-    "keywords": [
-      "red",
-      "text",
-      "ansi",
-      "escape"
-    ]
+    "keywords": []
   },
   {
     "title": "tput",
     "description": "Use terminfo to get portable terminal colors.",
     "command": "tput setaf 1; echo red; tput sgr0",
-    "keywords": [
-      "terminfo",
-      "portable",
-      "terminal",
-      "colors"
-    ]
+    "keywords": []
   },
   {
     "title": "test",
     "description": "Check whether a file is missing before continuing",
     "command": "if [ ! -f {{path}} ]; then echo \"File not found!\"; fi",
     "keywords": [
-      "check",
-      "file",
-      "missing",
       "absent",
       "not",
       "exists",
@@ -902,9 +660,6 @@
     "command": "if [ $# -eq 0 ]; then echo \"usage: $0\"; fi",
     "keywords": [
       "check",
-      "arguments",
-      "script",
-      "usage",
       "none",
       "missing",
       "parameter",
@@ -917,10 +672,6 @@
     "command": "now=$(date)",
     "keywords": [
       "capture",
-      "save",
-      "command",
-      "output",
-      "variable",
       "assignment",
       "substitution",
       "date",
@@ -932,8 +683,6 @@
     "description": "Start an SSH agent and add the default keys. Load the agent variables into the shell and then add identities.",
     "command": "eval \"$(ssh-agent -s)\"; ssh-add",
     "keywords": [
-      "ssh",
-      "agent",
       "key",
       "identity"
     ]
@@ -943,14 +692,8 @@
     "description": "Only when it was nonzero, print the previous exit status.",
     "command": "RETVAL=$?; [ \"$RETVAL\" -ne 0 ] && echo \"$RETVAL\"",
     "keywords": [
-      "exit",
-      "status",
       "retval",
-      "nonzero",
-      "previous",
-      "was",
-      "echo",
-      "when"
+      "echo"
     ]
   },
   {
@@ -959,13 +702,7 @@
     "command": "echo \"$@\" 1>&2",
     "keywords": [
       "stderr",
-      "standard error",
-      "message",
-      "write",
-      "standard",
-      "error",
-      "instead",
-      "output"
+      "instead"
     ]
   },
   {
@@ -973,14 +710,6 @@
     "description": "Discard the options getopts parsed before reading positional arguments.",
     "command": "shift $((OPTIND-1))",
     "keywords": [
-      "getopts",
-      "options",
-      "positional",
-      "arguments",
-      "discard",
-      "parsed",
-      "before",
-      "reading",
       "optind-1"
     ]
   },
@@ -988,28 +717,16 @@
     "title": "fre",
     "description": "Record the current directory in fre's frequency database.",
     "command": "fre --add \"$PWD\"",
-    "keywords": [
-      "record",
-      "current",
-      "directory",
-      "frequency",
-      "database"
-    ]
+    "keywords": []
   },
   {
     "title": "eval",
     "description": "Load the fields of the rustc target triple into the shell you are currently using.",
     "command": "eval \"$(rustc --print cfg | grep target)\"",
     "keywords": [
-      "rustc",
-      "target",
-      "triple",
       "environment",
       "variables",
-      "load",
-      "fields",
       "current",
-      "shell",
       "grep"
     ]
   },
@@ -1019,11 +736,8 @@
     "command": "eval \"$(command rbenv init - --no-rehash)\"",
     "keywords": [
       "init",
-      "shims",
       "ruby",
       "no-rehash",
-      "initialize",
-      "rewriting",
       "eval",
       "command"
     ]
@@ -1033,11 +747,7 @@
     "description": "Install the direnv hook so it applies to the current shell.",
     "command": "eval \"$(direnv hook $SHELL)\"",
     "keywords": [
-      "hook",
-      "current",
-      "shell",
       "environment",
-      "install",
       "eval"
     ]
   },
@@ -1046,10 +756,6 @@
     "description": "Enter a directory only when its path exists.",
     "command": "[ -d \"{{path}}\" ] && cd \"{{path}}\" || echo \"{{path}} doesn't exist\"",
     "keywords": [
-      "directory",
-      "path",
-      "exists",
-      "enter",
       "change",
       "conditional"
     ]
@@ -1058,33 +764,20 @@
     "title": "set",
     "description": "List all shell variables.",
     "command": "set",
-    "keywords": [
-      "list",
-      "all",
-      "shell",
-      "variables"
-    ]
+    "keywords": []
   },
   {
     "title": "set",
     "description": "Enable shell history in the current shell.",
     "command": "set -o history",
-    "keywords": [
-      "history",
-      "enable",
-      "shell",
-      "current"
-    ]
+    "keywords": []
   },
   {
     "title": "set",
     "description": "Turn off shell history in the current shell.",
     "command": "set +o history",
     "keywords": [
-      "history",
       "disable",
-      "shell",
-      "current",
       "command-history"
     ]
   },
@@ -1093,36 +786,21 @@
     "description": "Activate a virtual environment created in the current directory.",
     "command": "source bin/activate",
     "keywords": [
-      "bin",
-      "activate",
-      "virtual",
-      "environment",
-      "created",
-      "current",
-      "directory"
+      "bin"
     ]
   },
   {
     "title": "deactivate",
     "description": "Leave the active virtual environment.",
     "command": "deactivate",
-    "keywords": [
-      "leave",
-      "active",
-      "virtual",
-      "environment"
-    ]
+    "keywords": []
   },
   {
     "title": "set",
     "description": "Turn on noclobber so redirection cannot overwrite a regular file that already exists.",
     "command": "set -C",
     "keywords": [
-      "noclobber",
-      "overwrite",
-      "redirection",
       "existing",
-      "file",
       "protect",
       "shell",
       "option"
@@ -1133,13 +811,8 @@
     "description": "Bypass a shell alias so the real command runs.",
     "command": "\\ls",
     "keywords": [
-      "bypass",
-      "alias",
-      "real",
-      "command",
       "backslash",
-      "escape",
-      "shell"
+      "escape"
     ]
   },
   {
@@ -1147,11 +820,8 @@
     "description": "Test if a value is an integer by having printf parse it.",
     "command": "is_int() { printf %d \"$1\" >/dev/null 2>&1; }",
     "keywords": [
-      "integer",
-      "test",
       "validate",
       "number",
-      "printf",
       "function",
       "numeric"
     ]
@@ -1161,12 +831,6 @@
     "description": "Parse a file of key=value pairs without sourcing it.",
     "command": "while IFS=\"=\" read -r key val; do printf '%s: %s\\n' \"$key\" \"$val\"; done < {{file}}",
     "keywords": [
-      "parse",
-      "key",
-      "value",
-      "file",
-      "without",
-      "sourcing",
       "properties"
     ]
   },
@@ -1175,12 +839,8 @@
     "description": "Create, in POSIX shell, a variable whose name is built from another variable.",
     "command": "eval \"{{prefix}}_$var=value\"",
     "keywords": [
-      "create",
-      "variable",
       "dynamic",
-      "name",
       "prefix",
-      "posix",
       "indirect"
     ]
   },
@@ -1189,12 +849,7 @@
     "description": "Read a file line by line and still process a final line with no trailing newline.",
     "command": "while IFS= read -r line || [ -n \"$line\" ]; do printf '%s\\n' \"$line\"; done < {{file}}",
     "keywords": [
-      "file",
-      "line",
-      "final",
       "without",
-      "trailing",
-      "newline",
       "last",
       "posix"
     ]
@@ -1204,9 +859,6 @@
     "description": "Open a file in the user's editor, with a fallback for when EDITOR is unset.",
     "command": "\"${EDITOR:-vi}\" {{file}}",
     "keywords": [
-      "open",
-      "file",
-      "fallback",
       "default",
       "environment",
       "variable",
@@ -1218,36 +870,21 @@
     "description": "Show the option flags that are active in the shell.",
     "command": "printf '%s\\n' \"$-\"",
     "keywords": [
-      "shell",
-      "option",
-      "flags",
       "state",
-      "settings",
-      "active"
+      "settings"
     ]
   },
   {
     "title": "echo",
     "description": "Check whether a variable is set before returning text",
     "command": "echo ${variable:+variable is set and contains $variable}",
-    "keywords": [
-      "check",
-      "whether",
-      "variable",
-      "returning",
-      "text"
-    ]
+    "keywords": []
   },
   {
     "title": "kubectl",
     "description": "Set the Rancher log level in every Rancher pod",
     "command": "kubectl -n cattle-system get pods -l app=rancher --no-headers -o custom-columns=name:.metadata.name | while read rancherpod; do kubectl -n cattle-system exec \"$rancherpod\" -c rancher -- loglevel --set {{level}}; done",
     "keywords": [
-      "rancher",
-      "log",
-      "level",
-      "every",
-      "pod",
       "loglevel"
     ]
   },
@@ -1256,14 +893,6 @@
     "description": "Print the runtime user and group ID for every pod in every namespace",
     "command": "for ns in $(kubectl get ns --no-headers -o custom-columns=:metadata.name); do for pod in $(kubectl get pods -n \"$ns\" --no-headers -o custom-columns=:metadata.name); do userid=$(kubectl exec \"$pod\" -n \"$ns\" -- /bin/sh -c 'id -u $(whoami)'); groupid=$(kubectl exec \"$pod\" -n \"$ns\" -- /bin/sh -c 'id -g $(whoami)'); echo pod \"$pod\" in ns \"$ns\": \"$userid/$groupid\"; done; done",
     "keywords": [
-      "print",
-      "runtime",
-      "user",
-      "group",
-      "id",
-      "every",
-      "pod",
-      "namespace",
       "loop"
     ]
   }

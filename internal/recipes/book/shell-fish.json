@@ -4,11 +4,7 @@
     "description": "Add a directory to the fish PATH",
     "command": "fish_add_path {{path}}",
     "keywords": [
-      "add",
-      "path",
-      "directory",
-      "environment",
-      "fish"
+      "environment"
     ]
   },
   {
@@ -16,11 +12,8 @@
     "description": "Create a fish abbreviation",
     "command": "abbr --add {{name}} '{{pattern}}'",
     "keywords": [
-      "create",
-      "abbreviation",
       "alias",
-      "shortcut",
-      "fish"
+      "shortcut"
     ]
   },
   {
@@ -28,11 +21,7 @@
     "description": "Set a universal fish environment variable",
     "command": "set -Ux {{name}} '{{pattern}}'",
     "keywords": [
-      "environment",
-      "variable",
-      "universal",
-      "export",
-      "fish"
+      "export"
     ]
   },
   {
@@ -40,31 +29,20 @@
     "description": "Save a fish function to disk",
     "command": "funcsave {{name}}",
     "keywords": [
-      "save",
-      "persist",
-      "function",
-      "fish"
+      "persist"
     ]
   },
   {
     "title": "fish_update_completions",
     "description": "Update fish shell completions",
     "command": "fish_update_completions",
-    "keywords": [
-      "update",
-      "completions",
-      "fish",
-      "shell"
-    ]
+    "keywords": []
   },
   {
     "title": "history",
     "description": "Search fish shell history",
     "command": "history search --contains {{pattern}}",
     "keywords": [
-      "search",
-      "fish",
-      "shell",
       "commands"
     ]
   },
@@ -73,12 +51,8 @@
     "description": "Activate a Python virtual environment in fish",
     "command": "source .venv/bin/activate.fish",
     "keywords": [
-      "activate",
-      "python",
       "virtualenv",
-      "venv",
-      "environment",
-      "fish"
+      "venv"
     ]
   },
   {
@@ -86,10 +60,8 @@
     "description": "Reload the fish configuration",
     "command": "source ~/.config/fish/config.fish",
     "keywords": [
-      "reload",
       "shell",
       "config",
-      "fish",
       "profile"
     ]
   },
@@ -98,12 +70,7 @@
     "description": "Rename all files with one extension to another in fish",
     "command": "for f in *.{{old_ext}}; mv -- $f (string replace -r '\\.{{old_ext}}$' '.{{new_ext}}' $f); end",
     "keywords": [
-      "rename",
-      "all",
-      "files",
-      "extension",
-      "bulk",
-      "fish"
+      "bulk"
     ]
   },
   {
@@ -111,13 +78,8 @@
     "description": "Organize files into folders by extension in fish",
     "command": "for f in *.*; set ext (string split -m1 . $f)[-1]; mkdir -p $ext; mv -- $f \"$ext/\"; end",
     "keywords": [
-      "organize",
       "sort",
-      "files",
-      "folders",
-      "extension",
-      "group",
-      "fish"
+      "group"
     ]
   },
   {
@@ -126,12 +88,7 @@
     "command": "for f in *; mv -- $f (string replace -a ' ' '_' $f); end",
     "keywords": [
       "rename",
-      "replace",
-      "spaces",
-      "underscores",
-      "filenames",
-      "batch",
-      "fish"
+      "batch"
     ]
   },
   {
@@ -139,12 +96,9 @@
     "description": "Add a prefix to every filename in fish",
     "command": "for f in *; mv -- $f '{{prefix}}'$f; end",
     "keywords": [
-      "add",
-      "prefix",
       "filenames",
       "batch",
-      "rename",
-      "fish"
+      "rename"
     ]
   },
   {
@@ -152,11 +106,9 @@
     "description": "Lowercase every filename in fish",
     "command": "for f in *; mv -- $f (string lower $f); end",
     "keywords": [
-      "lowercase",
       "filenames",
       "batch",
-      "rename",
-      "fish"
+      "rename"
     ]
   },
   {
@@ -164,13 +116,8 @@
     "description": "Show lines only in the first file in fish",
     "command": "comm -23 (sort {{path}} | psub) (sort {{destination}} | psub)",
     "keywords": [
-      "lines",
-      "only",
-      "first",
-      "file",
       "difference",
-      "compare",
-      "fish"
+      "compare"
     ]
   },
   {
@@ -178,11 +125,9 @@
     "description": "Print each PATH entry on its own line in fish",
     "command": "printf '%s\\n' $PATH",
     "keywords": [
-      "path",
       "entries",
       "list",
-      "environment",
-      "fish"
+      "environment"
     ]
   },
   {
@@ -190,10 +135,6 @@
     "description": "Start an SSH agent in fish",
     "command": "eval (ssh-agent -c)",
     "keywords": [
-      "start",
-      "ssh",
-      "agent",
-      "fish",
       "authentication"
     ]
   },
@@ -202,9 +143,6 @@
     "description": "Split a string into a list on a delimiter",
     "command": "string split '{{delimiter}}' '{{text}}'",
     "keywords": [
-      "split",
-      "list",
-      "delimiter",
       "fish"
     ]
   },
@@ -213,9 +151,6 @@
     "description": "Join a list into a string with a delimiter",
     "command": "string join '{{delimiter}}' $list",
     "keywords": [
-      "join",
-      "list",
-      "delimiter",
       "fish"
     ]
   },
@@ -224,9 +159,6 @@
     "description": "Replace all occurrences of text in a string",
     "command": "string replace -a '{{old}}' '{{new}}' '{{text}}'",
     "keywords": [
-      "replace",
-      "all",
-      "text",
       "fish"
     ]
   },
@@ -235,10 +167,7 @@
     "description": "Replace text in a string with a regular expression",
     "command": "string replace -r '{{pattern}}' '{{replacement}}' '{{text}}'",
     "keywords": [
-      "replace",
       "regex",
-      "regular",
-      "expression",
       "substitution",
       "fish"
     ]
@@ -248,9 +177,6 @@
     "description": "Extract regex capture groups from a string",
     "command": "string match -rg '{{pattern}}' '{{text}}'",
     "keywords": [
-      "extract",
-      "regex",
-      "capture",
       "group",
       "match",
       "fish"
@@ -261,7 +187,6 @@
     "description": "Test whether a string matches a regular expression",
     "command": "string match -qr '{{pattern}}' '{{text}}'",
     "keywords": [
-      "test",
       "match",
       "regex",
       "pattern",
@@ -273,8 +198,6 @@
     "description": "Extract a substring by position and length",
     "command": "string sub -s {{start}} -l {{length}} '{{text}}'",
     "keywords": [
-      "extract",
-      "substring",
       "slice",
       "characters",
       "fish"
@@ -285,9 +208,6 @@
     "description": "Extract the last characters of a string",
     "command": "string sub -s -{{count}} '{{text}}'",
     "keywords": [
-      "extract",
-      "last",
-      "characters",
       "suffix",
       "fish"
     ]
@@ -297,9 +217,7 @@
     "description": "Escape a string for safe reuse in the shell",
     "command": "string escape -- '{{text}}'",
     "keywords": [
-      "escape",
       "quote",
-      "shell",
       "fish"
     ]
   },
@@ -308,9 +226,7 @@
     "description": "Unescape a shell-escaped string",
     "command": "string unescape '{{text}}'",
     "keywords": [
-      "unescape",
       "decode",
-      "shell",
       "fish"
     ]
   },
@@ -319,8 +235,6 @@
     "description": "URL-encode a string",
     "command": "string escape --style=url '{{text}}'",
     "keywords": [
-      "url",
-      "encode",
       "percent",
       "fish"
     ]
@@ -330,8 +244,6 @@
     "description": "URL-decode a string",
     "command": "string unescape --style=url '{{text}}'",
     "keywords": [
-      "url",
-      "decode",
       "percent",
       "fish"
     ]
@@ -341,10 +253,7 @@
     "description": "Escape a string for use in a regular expression",
     "command": "string escape --style=regex '{{text}}'",
     "keywords": [
-      "escape",
       "regex",
-      "regular",
-      "expression",
       "pattern",
       "fish"
     ]
@@ -354,9 +263,6 @@
     "description": "Escape a string for use in a variable name",
     "command": "string escape --style=var '{{text}}'",
     "keywords": [
-      "escape",
-      "variable",
-      "name",
       "fish"
     ]
   },
@@ -365,7 +271,6 @@
     "description": "Convert a string to uppercase",
     "command": "string upper '{{text}}'",
     "keywords": [
-      "uppercase",
       "upper",
       "case",
       "fish"
@@ -376,7 +281,6 @@
     "description": "Convert a string to lowercase",
     "command": "string lower '{{text}}'",
     "keywords": [
-      "lowercase",
       "lower",
       "case",
       "fish"
@@ -388,7 +292,6 @@
     "command": "string trim '{{text}}'",
     "keywords": [
       "trim",
-      "whitespace",
       "fish"
     ]
   },
@@ -397,9 +300,7 @@
     "description": "Count the characters in a string",
     "command": "string length '{{text}}'",
     "keywords": [
-      "count",
       "length",
-      "characters",
       "fish"
     ]
   },
@@ -408,7 +309,6 @@
     "description": "Repeat a string a number of times",
     "command": "string repeat -n {{count}} '{{text}}'",
     "keywords": [
-      "repeat",
       "fish"
     ]
   },
@@ -417,9 +317,7 @@
     "description": "Pad a string to a fixed width",
     "command": "string pad -w {{width}} '{{text}}'",
     "keywords": [
-      "pad",
       "align",
-      "width",
       "fish"
     ]
   },
@@ -428,9 +326,7 @@
     "description": "Shorten a string to a maximum width",
     "command": "string shorten -m {{width}} '{{text}}'",
     "keywords": [
-      "shorten",
       "truncate",
-      "width",
       "fish"
     ]
   },
@@ -439,10 +335,6 @@
     "description": "Collect multiline command output into a single variable",
     "command": "set -l var ({{command}} | string collect)",
     "keywords": [
-      "collect",
-      "multiline",
-      "output",
-      "variable",
       "fish"
     ]
   },
@@ -451,10 +343,7 @@
     "description": "Split NUL-separated output into a list",
     "command": "{{command}} | string split0",
     "keywords": [
-      "split",
-      "nul",
       "null",
-      "list",
       "filenames",
       "fish"
     ]
@@ -464,10 +353,7 @@
     "description": "Print a list separated by NUL bytes",
     "command": "string join0 $list",
     "keywords": [
-      "print",
-      "nul",
       "null",
-      "list",
       "xargs",
       "fish"
     ]
@@ -477,7 +363,6 @@
     "description": "Get the filename from a path",
     "command": "path basename {{path}}",
     "keywords": [
-      "filename",
       "basename",
       "fish"
     ]
@@ -487,9 +372,7 @@
     "description": "Get the filename without its extension",
     "command": "path basename -E {{path}}",
     "keywords": [
-      "filename",
       "basename",
-      "extension",
       "fish"
     ]
   },
@@ -498,7 +381,6 @@
     "description": "Get the directory from a path",
     "command": "path dirname {{path}}",
     "keywords": [
-      "directory",
       "dirname",
       "fish"
     ]
@@ -508,7 +390,6 @@
     "description": "Get the extension from a path",
     "command": "path extension {{path}}",
     "keywords": [
-      "extension",
       "suffix",
       "fish"
     ]
@@ -518,8 +399,6 @@
     "description": "Change the extension of a path",
     "command": "path change-extension {{ext}} {{path}}",
     "keywords": [
-      "change",
-      "extension",
       "rename",
       "fish"
     ]
@@ -529,7 +408,6 @@
     "description": "Normalize a path",
     "command": "path normalize {{path}}",
     "keywords": [
-      "normalize",
       "resolve",
       "clean",
       "fish"
@@ -540,8 +418,6 @@
     "description": "Resolve a path to its absolute target",
     "command": "path resolve {{path}}",
     "keywords": [
-      "resolve",
-      "absolute",
       "symlink",
       "fish"
     ]
@@ -551,9 +427,6 @@
     "description": "Check whether a path is a regular file",
     "command": "path is -f {{path}}; and echo file",
     "keywords": [
-      "check",
-      "file",
-      "regular",
       "fish"
     ]
   },
@@ -562,8 +435,6 @@
     "description": "Check whether a path is a directory",
     "command": "path is -d {{path}}; and echo directory",
     "keywords": [
-      "check",
-      "directory",
       "folder",
       "fish"
     ]
@@ -573,9 +444,7 @@
     "description": "Check whether a path is a symbolic link",
     "command": "path is -l {{path}}; and echo symlink",
     "keywords": [
-      "check",
       "symlink",
-      "link",
       "fish"
     ]
   },
@@ -584,8 +453,6 @@
     "description": "Check whether a path is executable",
     "command": "path is -x {{path}}; and echo executable",
     "keywords": [
-      "check",
-      "executable",
       "permission",
       "fish"
     ]
@@ -595,9 +462,6 @@
     "description": "Filter a list down to files",
     "command": "path filter -f *",
     "keywords": [
-      "filter",
-      "list",
-      "files",
       "fish"
     ]
   },
@@ -606,9 +470,6 @@
     "description": "Filter a list down to directories",
     "command": "path filter -d *",
     "keywords": [
-      "filter",
-      "list",
-      "directories",
       "folders",
       "fish"
     ]
@@ -618,9 +479,6 @@
     "description": "List executable commands found in PATH",
     "command": "path filter -fx $PATH/*",
     "keywords": [
-      "list",
-      "executable",
-      "commands",
       "fish"
     ]
   },
@@ -629,10 +487,8 @@
     "description": "Evaluate a math expression",
     "command": "math '{{expression}}'",
     "keywords": [
-      "evaluate",
       "calculate",
       "arithmetic",
-      "expression",
       "fish"
     ]
   },
@@ -652,10 +508,6 @@
     "description": "Round a number to the nearest integer",
     "command": "math 'round({{number}})'",
     "keywords": [
-      "round",
-      "nearest",
-      "integer",
-      "number",
       "fish"
     ]
   },
@@ -664,11 +516,8 @@
     "description": "Round a number up",
     "command": "math 'ceil({{number}})'",
     "keywords": [
-      "round",
-      "up",
       "ceil",
       "ceiling",
-      "number",
       "fish"
     ]
   },
@@ -677,10 +526,7 @@
     "description": "Round a number down",
     "command": "math 'floor({{number}})'",
     "keywords": [
-      "round",
-      "down",
       "floor",
-      "number",
       "fish"
     ]
   },
@@ -689,8 +535,6 @@
     "description": "Find the smaller of two numbers",
     "command": "math 'min({{a}}, {{b}})'",
     "keywords": [
-      "find",
-      "smaller",
       "minimum",
       "min",
       "number",
@@ -702,8 +546,6 @@
     "description": "Find the larger of two numbers",
     "command": "math 'max({{a}}, {{b}})'",
     "keywords": [
-      "find",
-      "larger",
       "maximum",
       "max",
       "number",
@@ -715,9 +557,6 @@
     "description": "Calculate a square root",
     "command": "math 'sqrt({{number}})'",
     "keywords": [
-      "calculate",
-      "square",
-      "root",
       "sqrt",
       "number",
       "fish"
@@ -728,9 +567,6 @@
     "description": "Calculate an absolute value",
     "command": "math 'abs({{number}})'",
     "keywords": [
-      "calculate",
-      "absolute",
-      "value",
       "abs",
       "number",
       "fish"
@@ -741,11 +577,7 @@
     "description": "Convert a hexadecimal number to decimal",
     "command": "math '0x{{hex}}'",
     "keywords": [
-      "convert",
-      "hexadecimal",
       "hex",
-      "decimal",
-      "number",
       "fish"
     ]
   },
@@ -754,9 +586,6 @@
     "description": "Generate a random number in a range",
     "command": "random {{start}} {{end}}",
     "keywords": [
-      "generate",
-      "number",
-      "range",
       "fish"
     ]
   },
@@ -765,9 +594,6 @@
     "description": "Pick a random item from a list",
     "command": "random choice $list",
     "keywords": [
-      "pick",
-      "item",
-      "list",
       "choice",
       "fish"
     ]
@@ -777,10 +603,6 @@
     "description": "Get the last item in a list",
     "command": "echo $list[-1]",
     "keywords": [
-      "get",
-      "last",
-      "item",
-      "list",
       "fish"
     ]
   },
@@ -789,10 +611,7 @@
     "description": "Get a slice of a list",
     "command": "echo $list[{{start}}..{{end}}]",
     "keywords": [
-      "get",
-      "slice",
       "range",
-      "list",
       "fish"
     ]
   },
@@ -801,8 +620,6 @@
     "description": "Count the items in a list",
     "command": "count $list",
     "keywords": [
-      "items",
-      "list",
       "elements",
       "fish"
     ]
@@ -812,8 +629,6 @@
     "description": "Count the lines in a file",
     "command": "count < {{path}}",
     "keywords": [
-      "lines",
-      "file",
       "fish"
     ]
   },
@@ -822,8 +637,6 @@
     "description": "Count the files matching an extension",
     "command": "count *.{{ext}}",
     "keywords": [
-      "files",
-      "extension",
       "glob",
       "fish"
     ]
@@ -833,9 +646,6 @@
     "description": "Check whether a list contains an item",
     "command": "contains -- '{{value}}' $list",
     "keywords": [
-      "check",
-      "list",
-      "item",
       "value",
       "fish"
     ]
@@ -845,11 +655,7 @@
     "description": "Find the position of an item in a list",
     "command": "contains -i -- '{{value}}' $list",
     "keywords": [
-      "find",
-      "position",
       "index",
-      "item",
-      "list",
       "fish"
     ]
   },
@@ -858,10 +664,7 @@
     "description": "Append an item to a list",
     "command": "set -a {{name}} '{{value}}'",
     "keywords": [
-      "append",
       "add",
-      "item",
-      "list",
       "variable",
       "fish"
     ]
@@ -871,10 +674,7 @@
     "description": "Prepend an item to a list",
     "command": "set -p {{name}} '{{value}}'",
     "keywords": [
-      "prepend",
       "add",
-      "item",
-      "list",
       "variable",
       "fish"
     ]
@@ -884,11 +684,7 @@
     "description": "Remove an item from a list by index",
     "command": "set -e {{name}}[{{index}}]",
     "keywords": [
-      "remove",
       "delete",
-      "item",
-      "list",
-      "index",
       "fish"
     ]
   },
@@ -897,9 +693,6 @@
     "description": "Show the scope and attributes of a variable",
     "command": "set --show {{name}}",
     "keywords": [
-      "variable",
-      "scope",
-      "attributes",
       "definition",
       "fish"
     ]
@@ -909,8 +702,6 @@
     "description": "Check whether a variable is set",
     "command": "set -q {{name}}",
     "keywords": [
-      "check",
-      "variable",
       "defined",
       "exists",
       "fish"
@@ -921,10 +712,8 @@
     "description": "Erase a variable",
     "command": "set -e {{name}}",
     "keywords": [
-      "erase",
       "delete",
       "remove",
-      "variable",
       "fish"
     ]
   },
@@ -933,10 +722,7 @@
     "description": "List exported variables",
     "command": "set --export",
     "keywords": [
-      "list",
-      "exported",
       "environment",
-      "variables",
       "fish"
     ]
   },
@@ -945,9 +731,6 @@
     "description": "Set an environment variable for one command",
     "command": "{{name}}='{{value}}' {{command}}",
     "keywords": [
-      "environment",
-      "variable",
-      "command",
       "temporary",
       "fish"
     ]
@@ -957,9 +740,6 @@
     "description": "Change the fish greeting",
     "command": "set -U fish_greeting '{{message}}'",
     "keywords": [
-      "change",
-      "fish",
-      "greeting",
       "message",
       "startup"
     ]
@@ -969,9 +749,6 @@
     "description": "Disable the fish greeting",
     "command": "set -U fish_greeting ''",
     "keywords": [
-      "disable",
-      "fish",
-      "greeting",
       "startup",
       "quiet"
     ]
@@ -981,8 +758,6 @@
     "description": "Check whether a command exists",
     "command": "command -sq {{command}}; and echo found",
     "keywords": [
-      "check",
-      "exists",
       "found",
       "fish"
     ]
@@ -991,19 +766,13 @@
     "title": "functions",
     "description": "List functions defined in fish",
     "command": "functions --names",
-    "keywords": [
-      "list",
-      "fish"
-    ]
+    "keywords": []
   },
   {
     "title": "functions",
     "description": "Check whether a function exists",
     "command": "functions -q {{name}}",
     "keywords": [
-      "check",
-      "function",
-      "exists",
       "defined",
       "fish"
     ]
@@ -1013,8 +782,6 @@
     "description": "Copy a function under a new name",
     "command": "functions -c {{old}} {{new}}",
     "keywords": [
-      "copy",
-      "function",
       "rename",
       "fish"
     ]
@@ -1024,10 +791,8 @@
     "description": "Erase a function",
     "command": "functions -e {{name}}",
     "keywords": [
-      "erase",
       "delete",
       "remove",
-      "function",
       "fish"
     ]
   },
@@ -1036,8 +801,6 @@
     "description": "Show where a function is defined",
     "command": "functions --details {{name}}",
     "keywords": [
-      "show",
-      "function",
       "definition",
       "path",
       "fish"
@@ -1048,8 +811,6 @@
     "description": "List event handlers",
     "command": "functions --handlers",
     "keywords": [
-      "list",
-      "event",
       "fish"
     ]
   },
@@ -1058,8 +819,6 @@
     "description": "Edit a function interactively",
     "command": "funced {{name}}",
     "keywords": [
-      "edit",
-      "function",
       "interactive",
       "fish"
     ]
@@ -1069,9 +828,7 @@
     "description": "Create an alias and save it to the fish configuration",
     "command": "alias --save {{name}}='{{command}}'",
     "keywords": [
-      "create",
-      "persist",
-      "fish"
+      "persist"
     ]
   },
   {
@@ -1079,9 +836,6 @@
     "description": "Get the directory of the current script",
     "command": "status dirname",
     "keywords": [
-      "get",
-      "directory",
-      "script",
       "path",
       "fish"
     ]
@@ -1091,9 +845,6 @@
     "description": "Get the filename of the current script",
     "command": "status filename",
     "keywords": [
-      "get",
-      "filename",
-      "script",
       "path",
       "fish"
     ]
@@ -1103,8 +854,6 @@
     "description": "Check whether fish is running interactively",
     "command": "status is-interactive",
     "keywords": [
-      "check",
-      "fish",
       "interactive",
       "shell"
     ]
@@ -1113,21 +862,13 @@
     "title": "status",
     "description": "Check whether fish is a login shell",
     "command": "status is-login",
-    "keywords": [
-      "check",
-      "fish",
-      "login",
-      "shell"
-    ]
+    "keywords": []
   },
   {
     "title": "status",
     "description": "Check whether code is running in a command substitution",
     "command": "status is-command-substitution",
     "keywords": [
-      "check",
-      "command",
-      "substitution",
       "context",
       "fish"
     ]
@@ -1137,10 +878,6 @@
     "description": "Show the name of the current command",
     "command": "status current-command",
     "keywords": [
-      "show",
-      "name",
-      "current",
-      "command",
       "fish"
     ]
   },
@@ -1149,10 +886,6 @@
     "description": "Show the current command line",
     "command": "status current-commandline",
     "keywords": [
-      "show",
-      "current",
-      "command",
-      "line",
       "fish"
     ]
   },
@@ -1161,10 +894,6 @@
     "description": "Print a stack trace of the current function calls",
     "command": "status stack-trace",
     "keywords": [
-      "print",
-      "stack",
-      "trace",
-      "function",
       "debug",
       "fish"
     ]
@@ -1174,11 +903,6 @@
     "description": "Show the exit status of the last command",
     "command": "echo $status",
     "keywords": [
-      "show",
-      "exit",
-      "status",
-      "last",
-      "command",
       "fish"
     ]
   },
@@ -1187,10 +911,6 @@
     "description": "Show the exit status of each command in the last pipeline",
     "command": "echo $pipestatus",
     "keywords": [
-      "show",
-      "exit",
-      "status",
-      "pipeline",
       "commands",
       "fish"
     ]
@@ -1200,11 +920,8 @@
     "description": "Show how long the last command took",
     "command": "echo $CMD_DURATION",
     "keywords": [
-      "show",
       "duration",
       "time",
-      "last",
-      "command",
       "fish"
     ]
   },
@@ -1213,11 +930,7 @@
     "description": "Show the PID of the last background command",
     "command": "echo $last_pid",
     "keywords": [
-      "show",
-      "pid",
       "process",
-      "background",
-      "command",
       "fish"
     ]
   },
@@ -1226,9 +939,7 @@
     "description": "Loop over a list",
     "command": "for x in $list; echo $x; end",
     "keywords": [
-      "loop",
       "iterate",
-      "list",
       "fish"
     ]
   },
@@ -1237,11 +948,7 @@
     "description": "Loop over the lines of a command's output",
     "command": "for line in ({{command}}); echo $line; end",
     "keywords": [
-      "loop",
       "iterate",
-      "lines",
-      "command",
-      "output",
       "fish"
     ]
   },
@@ -1250,9 +957,6 @@
     "description": "Read a file line by line",
     "command": "while read -l line; echo $line; end < {{path}}",
     "keywords": [
-      "read",
-      "file",
-      "line",
       "loop",
       "fish"
     ]
@@ -1262,10 +966,7 @@
     "description": "Loop a fixed number of times",
     "command": "for i in (seq {{count}}); echo $i; end",
     "keywords": [
-      "loop",
       "repeat",
-      "number",
-      "times",
       "seq",
       "fish"
     ]
@@ -1275,10 +976,6 @@
     "description": "Loop over files matching a recursive glob",
     "command": "for f in **/*.{{ext}}; echo $f; end",
     "keywords": [
-      "loop",
-      "files",
-      "recursive",
-      "glob",
       "extension",
       "fish"
     ]
@@ -1288,10 +985,8 @@
     "description": "Use a switch statement to match a value against several patterns.",
     "command": "switch $var; case '{{pattern}}'; echo match; end",
     "keywords": [
-      "match",
       "case",
       "pattern",
-      "value",
       "fish"
     ]
   },
@@ -1301,10 +996,7 @@
     "command": "{{command}}; and {{command}}",
     "keywords": [
       "run",
-      "execute",
-      "command",
       "success",
-      "succeeds",
       "fish"
     ]
   },
@@ -1314,10 +1006,7 @@
     "command": "{{command}}; or {{command}}",
     "keywords": [
       "run",
-      "execute",
-      "command",
       "failure",
-      "fails",
       "fish"
     ]
   },
@@ -1326,10 +1015,7 @@
     "description": "Negate the exit status of a command",
     "command": "not {{command}}",
     "keywords": [
-      "negate",
       "invert",
-      "exit",
-      "status",
       "fish"
     ]
   },
@@ -1338,9 +1024,7 @@
     "description": "Retry a command until it succeeds",
     "command": "while not {{command}}; sleep 1; end",
     "keywords": [
-      "retry",
       "repeat",
-      "until",
       "success",
       "fish"
     ]
@@ -1350,9 +1034,6 @@
     "description": "Run a command in a directory without leaving the current one",
     "command": "pushd {{path}} >/dev/null; and {{command}}; popd >/dev/null",
     "keywords": [
-      "run",
-      "command",
-      "directory",
       "temporary",
       "popd",
       "fish"
@@ -1363,10 +1044,7 @@
     "description": "Read NUL-separated input into a variable",
     "command": "read -z {{name}}",
     "keywords": [
-      "nul",
       "null",
-      "input",
-      "variable",
       "fish"
     ]
   },
@@ -1378,7 +1056,6 @@
       "tokenize",
       "quotes",
       "escaping",
-      "input",
       "fish"
     ]
   },
@@ -1387,8 +1064,6 @@
     "description": "Read input until a delimiter",
     "command": "read -d '{{delimiter}}' {{name}}",
     "keywords": [
-      "delimiter",
-      "input",
       "variable",
       "fish"
     ]
@@ -1398,8 +1073,6 @@
     "description": "Read whitespace-separated words into a list",
     "command": "read -l -a {{name}}",
     "keywords": [
-      "words",
-      "list",
       "input",
       "fish"
     ]
@@ -1409,8 +1082,6 @@
     "description": "Search history for commands starting with text",
     "command": "history search --prefix '{{prefix}}'",
     "keywords": [
-      "search",
-      "commands",
       "fish"
     ]
   },
@@ -1419,9 +1090,7 @@
     "description": "Delete an exact command from history",
     "command": "history delete --exact --case-sensitive '{{command}}'",
     "keywords": [
-      "delete",
       "remove",
-      "command",
       "fish"
     ]
   },
@@ -1430,10 +1099,7 @@
     "description": "Merge history from other fish sessions",
     "command": "history merge",
     "keywords": [
-      "merge",
-      "sessions",
-      "sync",
-      "fish"
+      "sync"
     ]
   },
   {
@@ -1441,11 +1107,7 @@
     "description": "Add a command to history without running it",
     "command": "history append '{{command}}'",
     "keywords": [
-      "add",
       "append",
-      "command",
-      "without",
-      "running",
       "fish"
     ]
   },
@@ -1454,9 +1116,7 @@
     "description": "Clear the current session from history",
     "command": "history clear-session",
     "keywords": [
-      "clear",
       "delete",
-      "session",
       "privacy",
       "fish"
     ]
@@ -1466,9 +1126,6 @@
     "description": "Create an abbreviation that expands anywhere on the command line",
     "command": "abbr --add {{name}} --position anywhere '{{expansion}}'",
     "keywords": [
-      "create",
-      "abbreviation",
-      "anywhere",
       "expansion",
       "fish"
     ]
@@ -1478,9 +1135,6 @@
     "description": "Create an abbreviation that leaves the cursor in the expansion",
     "command": "abbr --add {{name}} --set-cursor '{{expansion}}'",
     "keywords": [
-      "create",
-      "abbreviation",
-      "cursor",
       "template",
       "fish"
     ]
@@ -1490,8 +1144,6 @@
     "description": "Create an abbreviation that matches a regular expression",
     "command": "abbr --add {{name}} --regex '{{pattern}}' '{{expansion}}'",
     "keywords": [
-      "create",
-      "abbreviation",
       "pattern",
       "fish"
     ]
@@ -1501,9 +1153,7 @@
     "description": "Bind a key to a command",
     "command": "bind {{key}} '{{command}}'",
     "keywords": [
-      "key",
       "keybinding",
-      "command",
       "hotkey",
       "fish"
     ]
@@ -1513,11 +1163,7 @@
     "description": "Bind a key to a fish input function",
     "command": "bind {{key}} {{function}}",
     "keywords": [
-      "key",
-      "input",
-      "function",
-      "hotkey",
-      "fish"
+      "hotkey"
     ]
   },
   {
@@ -1526,8 +1172,6 @@
     "command": "bind --erase {{key}}",
     "keywords": [
       "delete",
-      "key",
-      "binding",
       "hotkey",
       "fish"
     ]
@@ -1536,21 +1180,13 @@
     "title": "bind",
     "description": "List fish input functions",
     "command": "bind --function-names",
-    "keywords": [
-      "list",
-      "input",
-      "functions",
-      "fish"
-    ]
+    "keywords": []
   },
   {
     "title": "fish_key_reader",
     "description": "Show the name of a key you press",
     "command": "fish_key_reader",
     "keywords": [
-      "show",
-      "key",
-      "name",
       "keybinding",
       "fish"
     ]
@@ -1559,49 +1195,25 @@
     "title": "fish_vi_key_bindings",
     "description": "Use vi key bindings in fish",
     "command": "fish_vi_key_bindings",
-    "keywords": [
-      "use",
-      "vi",
-      "key",
-      "bindings",
-      "fish"
-    ]
+    "keywords": []
   },
   {
     "title": "fish_default_key_bindings",
     "description": "Use the default emacs key bindings in fish",
     "command": "fish_default_key_bindings",
-    "keywords": [
-      "use",
-      "default",
-      "emacs",
-      "key",
-      "bindings",
-      "fish"
-    ]
+    "keywords": []
   },
   {
     "title": "fish_hybrid_key_bindings",
     "description": "Use hybrid vi and emacs key bindings in fish",
     "command": "fish_hybrid_key_bindings",
-    "keywords": [
-      "use",
-      "hybrid",
-      "vi",
-      "emacs",
-      "key",
-      "bindings",
-      "fish"
-    ]
+    "keywords": []
   },
   {
     "title": "complete",
     "description": "Add a completion for a command",
     "command": "complete -c {{command}} -a '{{arguments}}'",
     "keywords": [
-      "add",
-      "completion",
-      "command",
       "arguments",
       "fish"
     ]
@@ -1611,9 +1223,6 @@
     "description": "Add a completion with a description",
     "command": "complete -c {{command}} -a '{{arguments}}' -d '{{description}}'",
     "keywords": [
-      "add",
-      "completion",
-      "description",
       "command",
       "fish"
     ]
@@ -1623,9 +1232,7 @@
     "description": "Inherit completions from another command",
     "command": "complete -c {{command}} -w {{other}}",
     "keywords": [
-      "inherit",
       "completion",
-      "command",
       "wrap",
       "fish"
     ]
@@ -1635,7 +1242,6 @@
     "description": "Remove custom completions for a command",
     "command": "complete --erase --command {{command}}",
     "keywords": [
-      "remove",
       "completion",
       "fish"
     ]
@@ -1645,9 +1251,6 @@
     "description": "List the completions for a command",
     "command": "complete --do-complete '{{command}} '",
     "keywords": [
-      "list",
-      "completions",
-      "command",
       "fish"
     ]
   },
@@ -1656,9 +1259,6 @@
     "description": "Open the fish configuration interface",
     "command": "fish_config",
     "keywords": [
-      "open",
-      "fish",
-      "configuration",
       "browser",
       "interactive"
     ]
@@ -1668,10 +1268,6 @@
     "description": "Change the fish prompt theme",
     "command": "fish_config prompt choose {{theme}}",
     "keywords": [
-      "change",
-      "fish",
-      "prompt",
-      "theme",
       "choose"
     ]
   },
@@ -1679,22 +1275,13 @@
     "title": "fish_config",
     "description": "List available fish prompt themes",
     "command": "fish_config prompt list",
-    "keywords": [
-      "list",
-      "fish",
-      "prompt",
-      "themes"
-    ]
+    "keywords": []
   },
   {
     "title": "fish_config",
     "description": "Change the fish color theme",
     "command": "fish_config theme choose {{theme}}",
     "keywords": [
-      "change",
-      "fish",
-      "color",
-      "theme",
       "choose"
     ]
   },
@@ -1703,10 +1290,7 @@
     "description": "Format a fish script in place",
     "command": "fish_indent --write {{path}}",
     "keywords": [
-      "format",
       "indent",
-      "fish",
-      "script",
       "file"
     ]
   },
@@ -1715,9 +1299,6 @@
     "description": "Copy a file to the system clipboard",
     "command": "fish_clipboard_copy < {{path}}",
     "keywords": [
-      "copy",
-      "file",
-      "clipboard",
       "fish"
     ]
   },
@@ -1726,9 +1307,6 @@
     "description": "Paste the system clipboard into a file",
     "command": "fish_clipboard_paste > {{path}}",
     "keywords": [
-      "paste",
-      "clipboard",
-      "file",
       "fish"
     ]
   },
@@ -1737,9 +1315,6 @@
     "description": "Run a command without loading the fish configuration",
     "command": "fish --no-config -c '{{command}}'",
     "keywords": [
-      "run",
-      "command",
-      "without",
       "config",
       "clean"
     ]
@@ -1749,9 +1324,7 @@
     "description": "Show what slows down fish startup",
     "command": "fish --profile-startup {{path}} -ic exit; sort -nk2 {{path}}",
     "keywords": [
-      "show",
       "profile",
-      "startup",
       "slow",
       "performance"
     ]
@@ -1761,9 +1334,6 @@
     "description": "Move a directory to the front of PATH",
     "command": "fish_add_path --move {{path}}",
     "keywords": [
-      "directory",
-      "front",
-      "path",
       "fish"
     ]
   },
@@ -1772,8 +1342,6 @@
     "description": "Append a directory to PATH",
     "command": "fish_add_path --append {{path}}",
     "keywords": [
-      "directory",
-      "path",
       "fish"
     ]
   },
@@ -1782,8 +1350,6 @@
     "description": "Run a function when a variable changes",
     "command": "function {{name}} --on-variable {{variable}}; {{command}}; end",
     "keywords": [
-      "run",
-      "variable",
       "change",
       "handler",
       "fish"
@@ -1794,9 +1360,6 @@
     "description": "Run a function when a custom event occurs",
     "command": "function {{name}} --on-event {{event}}; {{command}}; end",
     "keywords": [
-      "run",
-      "custom",
-      "event",
       "handler",
       "fish"
     ]
@@ -1806,8 +1369,6 @@
     "description": "Run a function when a job exits",
     "command": "function {{name}} --on-job-exit {{pid}}; {{command}}; end",
     "keywords": [
-      "run",
-      "job",
       "exit",
       "pid",
       "handler",
@@ -1819,8 +1380,6 @@
     "description": "Run a function when a process exits",
     "command": "function {{name}} --on-process-exit {{pid}}; {{command}}; end",
     "keywords": [
-      "run",
-      "process",
       "exit",
       "handler",
       "fish"
@@ -1832,10 +1391,7 @@
     "command": "emit {{event}} {{args}}",
     "keywords": [
       "fire",
-      "send",
-      "custom",
-      "event",
-      "fish"
+      "send"
     ]
   },
   {
@@ -1843,11 +1399,6 @@
     "description": "Get the current interactive command line",
     "command": "commandline",
     "keywords": [
-      "get",
-      "current",
-      "interactive",
-      "command",
-      "line",
       "fish"
     ]
   },
@@ -1856,11 +1407,6 @@
     "description": "Replace the current interactive command line",
     "command": "commandline -r '{{command}}'",
     "keywords": [
-      "replace",
-      "current",
-      "interactive",
-      "command",
-      "line",
       "fish"
     ]
   },
@@ -1869,11 +1415,6 @@
     "description": "Insert text at the cursor in the command line",
     "command": "commandline -i '{{text}}'",
     "keywords": [
-      "insert",
-      "text",
-      "cursor",
-      "command",
-      "line",
       "fish"
     ]
   },
@@ -1882,12 +1423,7 @@
     "description": "Get the current token from the command line",
     "command": "commandline -t",
     "keywords": [
-      "get",
-      "current",
-      "token",
       "word",
-      "command",
-      "line",
       "fish"
     ]
   },
@@ -1896,11 +1432,7 @@
     "description": "Repaint the interactive command line",
     "command": "commandline -f repaint",
     "keywords": [
-      "repaint",
       "refresh",
-      "interactive",
-      "command",
-      "line",
       "fish"
     ]
   },
@@ -1909,8 +1441,6 @@
     "description": "Accept the current autosuggestion",
     "command": "commandline -f accept-autosuggestion",
     "keywords": [
-      "accept",
-      "autosuggestion",
       "completion",
       "command",
       "line",
@@ -1921,34 +1451,19 @@
     "title": "function",
     "description": "Set a custom fish prompt",
     "command": "function fish_prompt; echo '{{prompt}}'; end",
-    "keywords": [
-      "set",
-      "custom",
-      "fish",
-      "prompt"
-    ]
+    "keywords": []
   },
   {
     "title": "function",
     "description": "Set a custom fish right prompt",
     "command": "function fish_right_prompt; echo '{{text}}'; end",
-    "keywords": [
-      "set",
-      "custom",
-      "fish",
-      "right",
-      "prompt"
-    ]
+    "keywords": []
   },
   {
     "title": "function",
     "description": "Set the terminal window title",
     "command": "function fish_title; echo '{{title}}'; end",
     "keywords": [
-      "set",
-      "terminal",
-      "window",
-      "title",
       "fish"
     ]
   },
@@ -1956,43 +1471,28 @@
     "title": "fisher",
     "description": "Install a fish plugin with fisher",
     "command": "fisher install {{plugin}}",
-    "keywords": [
-      "install",
-      "fish",
-      "plugin"
-    ]
+    "keywords": []
   },
   {
     "title": "fisher",
     "description": "Update installed fish plugins",
     "command": "fisher update",
     "keywords": [
-      "update",
-      "upgrade",
-      "fish",
-      "plugins"
+      "upgrade"
     ]
   },
   {
     "title": "fisher",
     "description": "List installed fish plugins",
     "command": "fisher list",
-    "keywords": [
-      "list",
-      "installed",
-      "fish",
-      "plugins"
-    ]
+    "keywords": []
   },
   {
     "title": "fisher",
     "description": "Remove a fish plugin with fisher",
     "command": "fisher remove {{plugin}}",
     "keywords": [
-      "remove",
-      "uninstall",
-      "fish",
-      "plugin"
+      "uninstall"
     ]
   },
   {
@@ -2000,11 +1500,7 @@
     "description": "Enable zoxide directory navigation in fish",
     "command": "zoxide init fish | source",
     "keywords": [
-      "enable",
-      "directory",
-      "navigation",
-      "init",
-      "fish"
+      "init"
     ]
   },
   {
@@ -2012,10 +1508,7 @@
     "description": "Enable the starship prompt in fish",
     "command": "starship init fish | source",
     "keywords": [
-      "enable",
-      "prompt",
-      "init",
-      "fish"
+      "init"
     ]
   },
   {
@@ -2023,10 +1516,8 @@
     "description": "Enable direnv in fish",
     "command": "direnv hook fish | source",
     "keywords": [
-      "enable",
       "hook",
-      "environment",
-      "fish"
+      "environment"
     ]
   },
   {
@@ -2034,11 +1525,7 @@
     "description": "Enable atuin history search in fish",
     "command": "atuin init fish | source",
     "keywords": [
-      "enable",
-      "history",
-      "search",
-      "init",
-      "fish"
+      "init"
     ]
   },
   {
@@ -2046,13 +1533,9 @@
     "description": "Install the how shell widget in fish",
     "command": "how init fish | source",
     "keywords": [
-      "install",
-      "shell",
-      "widget",
       "hook",
       "integration",
       "init",
-      "fish",
       "ctrl-g"
     ]
   },
@@ -2061,14 +1544,9 @@
     "description": "Install the how shell widget with fzf picking in fish",
     "command": "how init fish --pick | source",
     "keywords": [
-      "install",
-      "shell",
-      "widget",
       "hook",
       "integration",
       "init",
-      "fzf",
-      "fish",
       "ctrl-g"
     ]
   },
@@ -2077,10 +1555,7 @@
     "description": "Install how completions in fish",
     "command": "how completions fish | source",
     "keywords": [
-      "install",
-      "completions",
-      "completion",
-      "fish"
+      "completion"
     ]
   },
   {
@@ -2088,12 +1563,7 @@
     "description": "Enable atuin in fish but keep the up arrow",
     "command": "atuin init fish --disable-up-arrow | source",
     "keywords": [
-      "enable",
-      "fish",
-      "keep",
       "disable",
-      "up",
-      "arrow",
       "init"
     ]
   },
@@ -2101,24 +1571,13 @@
     "title": "string",
     "description": "Match a string in fish against a regular expression.",
     "command": "string match -r 'foo' $var",
-    "keywords": [
-      "fish",
-      "against",
-      "regular",
-      "expression"
-    ]
+    "keywords": []
   },
   {
     "title": "printf",
     "description": "Print the atuin host UUID next to the machine hostname",
     "command": "printf '%s %s\\n' (cat ~/.local/share/atuin/host_id) (hostname -s)",
     "keywords": [
-      "print",
-      "atuin",
-      "host",
-      "uuid",
-      "machine",
-      "hostname",
       "map",
       "fish"
     ]

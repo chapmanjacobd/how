@@ -19,6 +19,7 @@ import (
 	"path/filepath"
 	"sort"
 	"strings"
+	"unicode"
 
 	"github.com/chapmanjacobd/how/internal/recipes"
 )
@@ -229,10 +230,10 @@ func clean(file string, entries []entry) report {
 	descriptionCounts := make(map[string]int, len(entries))
 
 	for _, current := range entries {
-		keywords, removed := cleanKeywords(current.Title, current.Command, current.Keywords)
 		current.Title = strings.TrimSpace(current.Title)
 		current.Description = strings.TrimSpace(current.Description)
 		current.Command = strings.TrimSpace(current.Command)
+		keywords, removed := cleanKeywords(current.Title, current.Description, current.Command, current.Keywords)
 		current.Keywords = keywords
 		for _, keyword := range removed {
 			result.removedKeywords = append(result.removedKeywords, removedKeyword{
@@ -258,46 +259,64 @@ func clean(file string, entries []entry) report {
 	return result
 }
 
-// cleanKeywords removes keyword noise. An option name, such as -o or
+// cleanKeywords removes keyword noise. Multiword keywords are split because
+// search indexes individual terms, not phrases. An option name, such as -o or
 // --untracked-files=no, only repeats the command text, a possessive form such
-// as "jq's" should be its base word, and a keyword that repeats the title is
-// already covered by the title's higher index weight. Blank, duplicate, and
-// punctuation-only keywords are dropped as well.
-func cleanKeywords(title, command string, keywords []string) ([]string, []string) {
+// as "jq's" should be its base word, and a keyword already covered by the
+// description is redundant. Blank, duplicate, and punctuation-only keywords
+// are dropped as well.
+func cleanKeywords(title, description, command string, keywords []string) ([]string, []string) {
 	title = strings.ToLower(strings.TrimSpace(title))
 	flagBodies := optionBodies(command)
+	descriptionWords := wordSet(description)
 	out := make([]string, 0, len(keywords))
 	seen := make(map[string]bool, len(keywords))
 	var removed []string
-	for _, keyword := range keywords {
-		keyword = strings.Join(strings.Fields(keyword), " ")
-		if keyword == "" {
-			removed = append(removed, keyword)
+	for _, rawKeyword := range keywords {
+		parts := strings.Fields(strings.Join(strings.Fields(rawKeyword), " "))
+		if len(parts) == 0 {
+			removed = append(removed, "")
 			continue
 		}
-		if redundantKeyword(keyword, title, flagBodies) {
-			removed = append(removed, keyword)
-			continue
+		for _, keyword := range parts {
+			if redundantKeyword(keyword, title, flagBodies) {
+				removed = append(removed, keyword)
+				continue
+			}
+			base := strings.TrimSuffix(strings.TrimSuffix(keyword, "'s"), "'")
+			if base != keyword && strings.EqualFold(strings.TrimSpace(base), title) {
+				removed = append(removed, keyword)
+				continue
+			}
+			keyword = base
+			if keyword == "" || redundantKeyword(keyword, title, flagBodies) {
+				removed = append(removed, keyword)
+				continue
+			}
+			if descriptionWords[strings.ToLower(keyword)] {
+				removed = append(removed, keyword)
+				continue
+			}
+			key := strings.ToLower(keyword)
+			if seen[key] {
+				removed = append(removed, keyword)
+				continue
+			}
+			seen[key] = true
+			out = append(out, keyword)
 		}
-		base := strings.TrimSuffix(strings.TrimSuffix(keyword, "'s"), "'")
-		if base != keyword && strings.EqualFold(strings.TrimSpace(base), title) {
-			removed = append(removed, keyword)
-			continue
-		}
-		keyword = base
-		if keyword == "" || redundantKeyword(keyword, title, flagBodies) {
-			removed = append(removed, keyword)
-			continue
-		}
-		key := strings.ToLower(keyword)
-		if seen[key] {
-			removed = append(removed, keyword)
-			continue
-		}
-		seen[key] = true
-		out = append(out, keyword)
 	}
 	return out, removed
+}
+
+func wordSet(text string) map[string]bool {
+	words := make(map[string]bool)
+	for _, word := range strings.FieldsFunc(strings.ToLower(text), func(r rune) bool {
+		return !unicode.IsLetter(r) && !unicode.IsDigit(r)
+	}) {
+		words[word] = true
+	}
+	return words
 }
 
 // redundantKeyword reports whether a keyword only restates the title, an

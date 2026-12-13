@@ -4,12 +4,8 @@
     "description": "Run a nushell command from another shell",
     "command": "nu -c '{{command}}'",
     "keywords": [
-      "run",
       "execute",
-      "nushell",
-      "command",
-      "one-liner",
-      "shell"
+      "one-liner"
     ]
   },
   {
@@ -17,11 +13,8 @@
     "description": "Run a nushell script",
     "command": "nu {{path}}",
     "keywords": [
-      "run",
       "execute",
-      "script",
-      "file",
-      "nushell"
+      "file"
     ]
   },
   {
@@ -29,12 +22,8 @@
     "description": "Run a nushell script without loading the user configuration",
     "command": "nu --no-config-file {{path}}",
     "keywords": [
-      "run",
-      "script",
-      "without",
       "config",
-      "clean",
-      "nushell"
+      "clean"
     ]
   },
   {
@@ -42,12 +31,8 @@
     "description": "Check a nushell script for syntax errors",
     "command": "nu-check {{path}}",
     "keywords": [
-      "check",
       "validate",
-      "script",
-      "syntax",
-      "parse",
-      "nushell"
+      "parse"
     ]
   },
   {
@@ -55,12 +40,8 @@
     "description": "Check a nushell module for syntax errors",
     "command": "nu-check --as-module {{path}}",
     "keywords": [
-      "check",
       "validate",
-      "module",
-      "syntax",
-      "parse",
-      "nushell"
+      "parse"
     ]
   },
   {
@@ -68,11 +49,9 @@
     "description": "Explain how a nushell pipeline is evaluated",
     "command": "explain {|| {{command}} } | table --expand",
     "keywords": [
-      "pipeline",
       "evaluate",
       "debug",
-      "closure",
-      "nushell"
+      "closure"
     ]
   },
   {
@@ -80,12 +59,9 @@
     "description": "Measure how long a nushell command takes",
     "command": "timeit { {{command}} }",
     "keywords": [
-      "measure",
       "time",
       "benchmark",
-      "duration",
-      "command",
-      "nushell"
+      "duration"
     ]
   },
   {
@@ -93,12 +69,9 @@
     "description": "Profile each step of a nushell pipeline",
     "command": "debug profile { {{command}} }",
     "keywords": [
-      "profile",
       "debug",
-      "pipeline",
       "performance",
-      "timing",
-      "nushell"
+      "timing"
     ]
   },
   {
@@ -106,36 +79,22 @@
     "description": "Show the source of a nushell command or closure",
     "command": "view source {{command}}",
     "keywords": [
-      "show",
-      "source",
       "definition",
-      "command",
-      "function",
-      "nushell"
+      "function"
     ]
   },
   {
     "title": "describe",
     "description": "Show the type and structure of a nushell value",
     "command": "{{value}} | describe --detailed",
-    "keywords": [
-      "show",
-      "type",
-      "structure",
-      "value",
-      "nushell"
-    ]
+    "keywords": []
   },
   {
     "title": "metadata",
     "description": "Show metadata for a nushell pipeline value",
     "command": "{{value}} | metadata",
     "keywords": [
-      "show",
-      "pipeline",
-      "value",
-      "stream",
-      "nushell"
+      "stream"
     ]
   },
   {
@@ -143,13 +102,9 @@
     "description": "Convert text to uppercase in nushell",
     "command": "'{{text}}' | str upcase",
     "keywords": [
-      "convert",
-      "uppercase",
       "upper",
-      "text",
       "string",
-      "case",
-      "nushell"
+      "case"
     ]
   },
   {
@@ -157,13 +112,9 @@
     "description": "Convert text to lowercase in nushell",
     "command": "'{{text}}' | str downcase",
     "keywords": [
-      "convert",
-      "lowercase",
       "lower",
-      "text",
       "string",
-      "case",
-      "nushell"
+      "case"
     ]
   },
   {
@@ -171,12 +122,7 @@
     "description": "Capitalize the first letter of text in nushell",
     "command": "'{{text}}' | str capitalize",
     "keywords": [
-      "capitalize",
-      "first",
-      "letter",
-      "text",
-      "string",
-      "nushell"
+      "string"
     ]
   },
   {
@@ -184,12 +130,7 @@
     "description": "Convert text to title case in nushell",
     "command": "'{{text}}' | str title-case",
     "keywords": [
-      "convert",
-      "title",
-      "case",
-      "text",
-      "string",
-      "nushell"
+      "string"
     ]
   },
   {
@@ -197,12 +138,7 @@
     "description": "Convert text to camel case in nushell",
     "command": "'{{text}}' | str camel-case",
     "keywords": [
-      "convert",
-      "camel",
-      "case",
-      "text",
-      "string",
-      "nushell"
+      "string"
     ]
   },
   {
@@ -210,12 +146,7 @@
     "description": "Convert text to kebab case in nushell",
     "command": "'{{text}}' | str kebab-case",
     "keywords": [
-      "convert",
-      "kebab",
-      "case",
-      "text",
-      "string",
-      "nushell"
+      "string"
     ]
   },
   {
@@ -223,12 +154,7 @@
     "description": "Convert text to snake case in nushell",
     "command": "'{{text}}' | str snake-case",
     "keywords": [
-      "convert",
-      "snake",
-      "case",
-      "text",
-      "string",
-      "nushell"
+      "string"
     ]
   },
   {
@@ -236,11 +162,8 @@
     "description": "Replace all occurrences of text in nushell",
     "command": "'{{text}}' | str replace --all '{{old}}' '{{new}}'",
     "keywords": [
-      "replace",
-      "text",
       "string",
-      "substring",
-      "nushell"
+      "substring"
     ]
   },
   {
@@ -248,12 +171,8 @@
     "description": "Replace text with a regular expression in nushell",
     "command": "'{{text}}' | str replace --regex '{{pattern}}' '{{replacement}}'",
     "keywords": [
-      "replace",
-      "regular",
-      "expression",
       "substitution",
-      "string",
-      "nushell"
+      "string"
     ]
   },
   {
@@ -261,12 +180,7 @@
     "description": "Check whether text contains a substring in nushell",
     "command": "'{{text}}' | str contains '{{substring}}'",
     "keywords": [
-      "check",
-      "contains",
-      "substring",
-      "text",
-      "string",
-      "nushell"
+      "string"
     ]
   },
   {
@@ -274,13 +188,7 @@
     "description": "Check whether text starts with a prefix in nushell",
     "command": "'{{text}}' | str starts-with '{{prefix}}'",
     "keywords": [
-      "check",
-      "starts",
-      "with",
-      "prefix",
-      "text",
-      "string",
-      "nushell"
+      "string"
     ]
   },
   {
@@ -288,13 +196,7 @@
     "description": "Check whether text ends with a suffix in nushell",
     "command": "'{{text}}' | str ends-with '{{suffix}}'",
     "keywords": [
-      "check",
-      "ends",
-      "with",
-      "suffix",
-      "text",
-      "string",
-      "nushell"
+      "string"
     ]
   },
   {
@@ -302,12 +204,7 @@
     "description": "Split a string into rows on a delimiter in nushell",
     "command": "'{{text}}' | split row '{{delimiter}}'",
     "keywords": [
-      "split",
-      "string",
-      "rows",
-      "delimiter",
-      "separator",
-      "nushell"
+      "separator"
     ]
   },
   {
@@ -315,12 +212,7 @@
     "description": "Split a string into columns on a delimiter in nushell",
     "command": "'{{text}}' | split column '{{delimiter}}'",
     "keywords": [
-      "split",
-      "string",
-      "columns",
-      "delimiter",
-      "separator",
-      "nushell"
+      "separator"
     ]
   },
   {
@@ -328,12 +220,8 @@
     "description": "Split text into words in nushell",
     "command": "'{{text}}' | split words",
     "keywords": [
-      "split",
-      "text",
-      "words",
       "tokens",
-      "string",
-      "nushell"
+      "string"
     ]
   },
   {
@@ -341,12 +229,8 @@
     "description": "Split text into characters in nushell",
     "command": "'{{text}}' | split chars",
     "keywords": [
-      "split",
-      "text",
-      "characters",
       "chars",
-      "string",
-      "nushell"
+      "string"
     ]
   },
   {
@@ -354,37 +238,22 @@
     "description": "Extract named fields from text with a pattern in nushell",
     "command": "'{{text}}' | parse '{{pattern}}'",
     "keywords": [
-      "extract",
-      "fields",
-      "text",
-      "pattern",
-      "capture",
-      "nushell"
+      "capture"
     ]
   },
   {
     "title": "parse",
     "description": "Extract fields with a regular expression in nushell",
     "command": "'{{text}}' | parse --regex '{{pattern}}'",
-    "keywords": [
-      "extract",
-      "regular",
-      "expression",
-      "fields",
-      "nushell"
-    ]
+    "keywords": []
   },
   {
     "title": "str substring",
     "description": "Extract a substring by character range in nushell",
     "command": "'{{text}}' | str substring {{start}}..{{end}}",
     "keywords": [
-      "extract",
-      "substring",
       "part",
-      "range",
-      "string",
-      "nushell"
+      "string"
     ]
   },
   {
@@ -392,12 +261,8 @@
     "description": "Find the position of a substring in nushell",
     "command": "'{{text}}' | str index-of '{{substring}}'",
     "keywords": [
-      "find",
-      "position",
       "index",
-      "substring",
-      "string",
-      "nushell"
+      "string"
     ]
   },
   {
@@ -405,12 +270,8 @@
     "description": "Trim whitespace from text in nushell",
     "command": "'{{text}}' | str trim",
     "keywords": [
-      "trim",
-      "whitespace",
       "strip",
-      "text",
-      "string",
-      "nushell"
+      "string"
     ]
   },
   {
@@ -418,12 +279,8 @@
     "description": "Trim specific characters from text in nushell",
     "command": "'{{text}}' | str trim --char '{{char}}'",
     "keywords": [
-      "trim",
-      "characters",
       "strip",
-      "text",
-      "string",
-      "nushell"
+      "string"
     ]
   },
   {
@@ -431,11 +288,7 @@
     "description": "Count the characters in a string in nushell",
     "command": "'{{text}}' | str length",
     "keywords": [
-      "count",
-      "characters",
-      "length",
-      "string",
-      "nushell"
+      "length"
     ]
   },
   {
@@ -443,11 +296,8 @@
     "description": "Reverse a string in nushell",
     "command": "'{{text}}' | str reverse",
     "keywords": [
-      "reverse",
       "flip",
-      "string",
-      "text",
-      "nushell"
+      "text"
     ]
   },
   {
@@ -455,12 +305,7 @@
     "description": "Join a list into a string with a delimiter in nushell",
     "command": "[{{items}}] | str join '{{delimiter}}'",
     "keywords": [
-      "join",
-      "list",
-      "string",
-      "delimiter",
-      "separator",
-      "nushell"
+      "separator"
     ]
   },
   {
@@ -468,12 +313,7 @@
     "description": "Expand brace alternatives into a list in nushell",
     "command": "'{{pattern}}' | str expand",
     "keywords": [
-      "expand",
-      "brace",
-      "alternatives",
-      "list",
-      "pattern",
-      "nushell"
+      "pattern"
     ]
   },
   {
@@ -481,13 +321,8 @@
     "description": "Count words, lines, and bytes in text in nushell",
     "command": "'{{text}}' | str stats",
     "keywords": [
-      "count",
-      "words",
-      "lines",
-      "bytes",
       "statistics",
-      "string",
-      "nushell"
+      "string"
     ]
   },
   {
@@ -495,13 +330,8 @@
     "description": "Remove ANSI color codes from text in nushell",
     "command": "'{{text}}' | ansi strip",
     "keywords": [
-      "remove",
       "strip",
-      "ansi",
-      "color",
-      "escape",
-      "text",
-      "nushell"
+      "escape"
     ]
   },
   {
@@ -509,11 +339,8 @@
     "description": "Interpolate a value into a string in nushell",
     "command": "$'{{text}} ({{expression}})'",
     "keywords": [
-      "interpolate",
-      "string",
       "variable",
-      "expression",
-      "nushell"
+      "expression"
     ]
   },
   {
@@ -521,12 +348,8 @@
     "description": "Create a table from inline rows in nushell",
     "command": "[[{{columns}}]; [{{values}}]]",
     "keywords": [
-      "create",
-      "inline",
-      "rows",
       "columns",
-      "literal",
-      "nushell"
+      "literal"
     ]
   },
   {
@@ -534,12 +357,8 @@
     "description": "Filter rows by a condition in nushell",
     "command": "open {{path}} | where {{column}} == '{{value}}'",
     "keywords": [
-      "filter",
-      "rows",
-      "condition",
       "table",
-      "query",
-      "nushell"
+      "query"
     ]
   },
   {
@@ -547,13 +366,10 @@
     "description": "Filter rows with a regular expression in nushell",
     "command": "open {{path}} | where {{column}} =~ '{{pattern}}'",
     "keywords": [
-      "filter",
-      "rows",
       "regex",
       "pattern",
       "match",
-      "table",
-      "nushell"
+      "table"
     ]
   },
   {
@@ -561,11 +377,8 @@
     "description": "Select columns from a table in nushell",
     "command": "open {{path}} | select {{columns}}",
     "keywords": [
-      "columns",
-      "table",
       "project",
-      "fields",
-      "nushell"
+      "fields"
     ]
   },
   {
@@ -573,11 +386,7 @@
     "description": "Remove columns from a table in nushell",
     "command": "open {{path}} | reject {{columns}}",
     "keywords": [
-      "remove",
-      "drop",
-      "columns",
-      "table",
-      "nushell"
+      "drop"
     ]
   },
   {
@@ -585,10 +394,7 @@
     "description": "Rename columns in a table in nushell",
     "command": "open {{path}} | rename {{columns}}",
     "keywords": [
-      "columns",
-      "table",
-      "headers",
-      "nushell"
+      "headers"
     ]
   },
   {
@@ -596,11 +402,7 @@
     "description": "Add a column to a table in nushell",
     "command": "open {{path}} | insert {{name}} '{{value}}'",
     "keywords": [
-      "add",
-      "column",
-      "table",
-      "field",
-      "nushell"
+      "field"
     ]
   },
   {
@@ -609,10 +411,7 @@
     "command": "open {{path}} | update {{column}} {{value}}",
     "keywords": [
       "change",
-      "column",
-      "table",
-      "field",
-      "nushell"
+      "field"
     ]
   },
   {
@@ -620,12 +419,7 @@
     "description": "Add or update a column in a table in nushell",
     "command": "open {{path}} | upsert {{column}} {{value}}",
     "keywords": [
-      "add",
-      "update",
-      "column",
-      "table",
-      "field",
-      "nushell"
+      "field"
     ]
   },
   {
@@ -633,10 +427,8 @@
     "description": "Move a column before another column in nushell",
     "command": "open {{path}} | move {{column}} --before {{other}}",
     "keywords": [
-      "column",
       "reorder",
-      "table",
-      "nushell"
+      "table"
     ]
   },
   {
@@ -645,9 +437,7 @@
     "command": "{ {{key}}: '{{value}}' } | merge { {{other_key}}: '{{other_value}}' }",
     "keywords": [
       "combine",
-      "records",
-      "join",
-      "nushell"
+      "join"
     ]
   },
   {
@@ -655,10 +445,7 @@
     "description": "Append rows to a table in nushell",
     "command": "open {{path}} | append {{rows}}",
     "keywords": [
-      "add",
-      "rows",
-      "table",
-      "nushell"
+      "add"
     ]
   },
   {
@@ -666,10 +453,7 @@
     "description": "Prepend rows to a table in nushell",
     "command": "open {{path}} | prepend {{rows}}",
     "keywords": [
-      "add",
-      "rows",
-      "table",
-      "nushell"
+      "add"
     ]
   },
   {
@@ -677,12 +461,8 @@
     "description": "Sort rows by a column in nushell",
     "command": "open {{path}} | sort-by {{column}}",
     "keywords": [
-      "sort",
-      "rows",
-      "column",
       "order",
-      "table",
-      "nushell"
+      "table"
     ]
   },
   {
@@ -690,12 +470,8 @@
     "description": "Sort rows by a column in reverse order in nushell",
     "command": "open {{path}} | sort-by {{column}} --reverse",
     "keywords": [
-      "sort",
-      "rows",
       "descending",
-      "column",
-      "table",
-      "nushell"
+      "table"
     ]
   },
   {
@@ -703,11 +479,8 @@
     "description": "Sort alphanumeric values naturally in nushell",
     "command": "open {{path}} | sort-by {{column}} --natural",
     "keywords": [
-      "sort",
-      "alphanumeric",
       "column",
-      "order",
-      "nushell"
+      "order"
     ]
   },
   {
@@ -715,12 +488,8 @@
     "description": "Remove duplicate rows in nushell",
     "command": "open {{path}} | uniq",
     "keywords": [
-      "remove",
-      "duplicate",
       "unique",
-      "rows",
-      "deduplicate",
-      "nushell"
+      "deduplicate"
     ]
   },
   {
@@ -728,11 +497,8 @@
     "description": "Count occurrences of each list value in nushell",
     "command": "[{{items}}] | uniq --count",
     "keywords": [
-      "occurrences",
       "frequency",
-      "list",
-      "unique",
-      "nushell"
+      "unique"
     ]
   },
   {
@@ -740,11 +506,7 @@
     "description": "Count unique values in a table column in nushell",
     "command": "open {{path}} | uniq-by {{column}} --count",
     "keywords": [
-      "unique",
-      "values",
-      "column",
-      "frequency",
-      "nushell"
+      "frequency"
     ]
   },
   {
@@ -752,12 +514,7 @@
     "description": "Group table rows by a column in nushell",
     "command": "open {{path}} | group-by {{column}} --to-table",
     "keywords": [
-      "group",
-      "rows",
-      "column",
-      "table",
-      "aggregate",
-      "nushell"
+      "aggregate"
     ]
   },
   {
@@ -766,10 +523,7 @@
     "command": "open {{path}} | histogram {{column}}",
     "keywords": [
       "distribution",
-      "frequency",
-      "column",
-      "table",
-      "nushell"
+      "frequency"
     ]
   },
   {
@@ -781,8 +535,7 @@
       "iterate",
       "rows",
       "map",
-      "table",
-      "nushell"
+      "table"
     ]
   },
   {
@@ -790,12 +543,8 @@
     "description": "Transform rows in parallel in nushell",
     "command": "open {{path}} | par-each {|row| {{expression}} }",
     "keywords": [
-      "parallel",
-      "transform",
-      "rows",
       "each",
-      "concurrent",
-      "nushell"
+      "concurrent"
     ]
   },
   {
@@ -805,9 +554,7 @@
     "keywords": [
       "aggregate",
       "sum",
-      "list",
-      "accumulate",
-      "nushell"
+      "accumulate"
     ]
   },
   {
@@ -815,12 +562,8 @@
     "description": "Add row indexes to a list in nushell",
     "command": "[{{items}}] | enumerate",
     "keywords": [
-      "add",
       "index",
-      "row",
-      "number",
-      "list",
-      "nushell"
+      "number"
     ]
   },
   {
@@ -828,11 +571,8 @@
     "description": "Combine two lists into pairs in nushell",
     "command": "[{{items}}] | zip [{{other_items}}]",
     "keywords": [
-      "combine",
       "pair",
-      "lists",
-      "merge",
-      "nushell"
+      "merge"
     ]
   },
   {
@@ -840,10 +580,7 @@
     "description": "Flatten nested lists in nushell",
     "command": "[{{items}}] | flatten",
     "keywords": [
-      "nested",
-      "lists",
-      "unpack",
-      "nushell"
+      "unpack"
     ]
   },
   {
@@ -851,12 +588,7 @@
     "description": "Remove null values from a list in nushell",
     "command": "[{{items}}] | compact",
     "keywords": [
-      "remove",
-      "null",
-      "empty",
-      "values",
-      "list",
-      "nushell"
+      "empty"
     ]
   },
   {
@@ -864,12 +596,7 @@
     "description": "Fill missing values in a table column in nushell",
     "command": "open {{path}} | default '{{value}}' {{column}}",
     "keywords": [
-      "fill",
-      "missing",
-      "null",
-      "column",
-      "table",
-      "nushell"
+      "null"
     ]
   },
   {
@@ -877,11 +604,7 @@
     "description": "Take the first rows of a table in nushell",
     "command": "open {{path}} | first {{count}}",
     "keywords": [
-      "take",
-      "rows",
-      "head",
-      "table",
-      "nushell"
+      "head"
     ]
   },
   {
@@ -889,11 +612,7 @@
     "description": "Take the last rows of a table in nushell",
     "command": "open {{path}} | last {{count}}",
     "keywords": [
-      "take",
-      "rows",
-      "tail",
-      "table",
-      "nushell"
+      "tail"
     ]
   },
   {
@@ -901,10 +620,7 @@
     "description": "Skip the first rows of a table in nushell",
     "command": "open {{path}} | skip {{count}}",
     "keywords": [
-      "rows",
-      "ignore",
-      "table",
-      "nushell"
+      "ignore"
     ]
   },
   {
@@ -912,12 +628,8 @@
     "description": "Drop a row by index in nushell",
     "command": "open {{path}} | drop nth {{index}}",
     "keywords": [
-      "drop",
       "remove",
-      "row",
-      "index",
-      "table",
-      "nushell"
+      "table"
     ]
   },
   {
@@ -925,11 +637,8 @@
     "description": "Split rows into fixed-size chunks in nushell",
     "command": "open {{path}} | chunks {{size}}",
     "keywords": [
-      "split",
       "batch",
-      "rows",
-      "table",
-      "nushell"
+      "table"
     ]
   },
   {
@@ -937,11 +646,8 @@
     "description": "Create a sliding window over a list in nushell",
     "command": "[{{items}}] | window {{size}}",
     "keywords": [
-      "sliding",
-      "list",
       "pairs",
-      "chunks",
-      "nushell"
+      "chunks"
     ]
   },
   {
@@ -949,12 +655,9 @@
     "description": "Take every nth row in nushell",
     "command": "open {{path}} | every {{stride}}",
     "keywords": [
-      "take",
-      "nth",
       "stride",
       "rows",
-      "table",
-      "nushell"
+      "table"
     ]
   },
   {
@@ -962,12 +665,8 @@
     "description": "Take rows until a condition becomes false in nushell",
     "command": "open {{path}} | take while {|row| {{condition}} }",
     "keywords": [
-      "take",
       "while",
-      "condition",
-      "rows",
-      "table",
-      "nushell"
+      "table"
     ]
   },
   {
@@ -975,12 +674,7 @@
     "description": "Skip rows until a condition becomes true in nushell",
     "command": "open {{path}} | skip until {|row| {{condition}} }",
     "keywords": [
-      "skip",
-      "until",
-      "condition",
-      "rows",
-      "table",
-      "nushell"
+      "table"
     ]
   },
   {
@@ -988,34 +682,21 @@
     "description": "Count the rows in a table in nushell",
     "command": "open {{path}} | length",
     "keywords": [
-      "count",
-      "rows",
-      "table",
-      "size",
-      "nushell"
+      "size"
     ]
   },
   {
     "title": "is-empty",
     "description": "Check whether a table or list is empty in nushell",
     "command": "open {{path}} | is-empty",
-    "keywords": [
-      "check",
-      "empty",
-      "table",
-      "list",
-      "nushell"
-    ]
+    "keywords": []
   },
   {
     "title": "table",
     "description": "Show all table columns without truncation in nushell",
     "command": "open {{path}} | table --expand",
     "keywords": [
-      "show",
-      "columns",
-      "untruncated",
-      "nushell"
+      "untruncated"
     ]
   },
   {
@@ -1023,11 +704,7 @@
     "description": "Transpose table rows and columns in nushell",
     "command": "open {{path}} | transpose {{key}} {{value}}",
     "keywords": [
-      "pivot",
-      "rows",
-      "columns",
-      "table",
-      "nushell"
+      "pivot"
     ]
   },
   {
@@ -1035,11 +712,7 @@
     "description": "Convert a table into a record in nushell",
     "command": "open {{path}} | transpose --header-row --as-record",
     "keywords": [
-      "convert",
-      "table",
-      "record",
-      "header",
-      "nushell"
+      "header"
     ]
   },
   {
@@ -1047,12 +720,8 @@
     "description": "Convert a table to a Markdown table in nushell",
     "command": "open {{path}} | to md",
     "keywords": [
-      "convert",
-      "table",
-      "markdown",
       "md",
-      "format",
-      "nushell"
+      "format"
     ]
   },
   {
@@ -1060,12 +729,8 @@
     "description": "Convert a table to CSV in nushell",
     "command": "open {{path}} | to csv",
     "keywords": [
-      "convert",
-      "table",
-      "csv",
       "format",
-      "export",
-      "nushell"
+      "export"
     ]
   },
   {
@@ -1073,12 +738,8 @@
     "description": "Convert a table to JSON in nushell",
     "command": "open {{path}} | to json",
     "keywords": [
-      "convert",
-      "table",
-      "json",
       "format",
-      "export",
-      "nushell"
+      "export"
     ]
   },
   {
@@ -1086,11 +747,7 @@
     "description": "Convert a value to nushell object notation in nushell",
     "command": "open {{path}} | to nuon",
     "keywords": [
-      "convert",
       "nuon",
-      "nushell",
-      "object",
-      "notation",
       "format"
     ]
   },
@@ -1099,12 +756,7 @@
     "description": "Save a table to a SQLite database in nushell",
     "command": "open {{path}} | into sqlite {{database}}",
     "keywords": [
-      "save",
-      "table",
-      "sqlite",
-      "database",
-      "convert",
-      "nushell"
+      "convert"
     ]
   },
   {
@@ -1113,11 +765,7 @@
     "command": "open {{database}} | query db '{{sql}}'",
     "keywords": [
       "query",
-      "sql",
-      "sqlite",
-      "database",
-      "select",
-      "nushell"
+      "select"
     ]
   },
   {
@@ -1125,11 +773,8 @@
     "description": "Join two tables on a column in nushell",
     "command": "open {{path}} | join (open {{destination}}) {{column}}",
     "keywords": [
-      "tables",
-      "column",
       "merge",
-      "sql",
-      "nushell"
+      "sql"
     ]
   },
   {
@@ -1137,12 +782,8 @@
     "description": "Rotate table rows upward in nushell",
     "command": "open {{path}} | roll up",
     "keywords": [
-      "rotate",
       "roll",
-      "rows",
-      "shift",
-      "table",
-      "nushell"
+      "shift"
     ]
   },
   {
@@ -1150,48 +791,28 @@
     "description": "Rotate table columns left in nushell",
     "command": "open {{path}} | roll left",
     "keywords": [
-      "rotate",
       "roll",
-      "columns",
-      "shift",
-      "table",
-      "nushell"
+      "shift"
     ]
   },
   {
     "title": "get",
     "description": "Read a field from a JSON file in nushell",
     "command": "open {{path}} | get {{field}}",
-    "keywords": [
-      "read",
-      "field",
-      "json",
-      "file",
-      "nushell"
-    ]
+    "keywords": []
   },
   {
     "title": "get",
     "description": "Read an array element by index in nushell",
     "command": "open {{path}} | get {{index}}",
-    "keywords": [
-      "read",
-      "array",
-      "element",
-      "index",
-      "nushell"
-    ]
+    "keywords": []
   },
   {
     "title": "flatten",
     "description": "Flatten nested JSON records in nushell",
     "command": "open {{path}} | flatten",
     "keywords": [
-      "nested",
-      "json",
-      "records",
-      "table",
-      "nushell"
+      "table"
     ]
   },
   {
@@ -1199,25 +820,14 @@
     "description": "Parse XML into nushell data in nushell",
     "command": "open {{path}} --raw | from xml",
     "keywords": [
-      "parse",
-      "xml",
-      "convert",
-      "data",
-      "nushell"
+      "convert"
     ]
   },
   {
     "title": "from url",
     "description": "Parse a URL-encoded form into a record in nushell",
     "command": "'{{text}}' | from url",
-    "keywords": [
-      "parse",
-      "url",
-      "encoded",
-      "form",
-      "record",
-      "nushell"
-    ]
+    "keywords": []
   },
   {
     "title": "lines",
@@ -1225,10 +835,7 @@
     "command": "open {{path}} | lines --skip-empty",
     "keywords": [
       "read",
-      "file",
-      "skip",
-      "empty",
-      "nushell"
+      "skip"
     ]
   },
   {
@@ -1236,12 +843,8 @@
     "description": "Detect columns in plain text in nushell",
     "command": "open {{path}} --raw | detect columns",
     "keywords": [
-      "detect",
-      "columns",
       "parse",
-      "text",
-      "table",
-      "nushell"
+      "table"
     ]
   },
   {
@@ -1249,13 +852,8 @@
     "description": "Split file lines into columns in nushell",
     "command": "open {{path}} --raw | split column '{{delimiter}}' {{columns}}",
     "keywords": [
-      "split",
-      "file",
-      "lines",
-      "columns",
       "delimiter",
-      "table",
-      "nushell"
+      "table"
     ]
   },
   {
@@ -1263,12 +861,7 @@
     "description": "Read newline-delimited JSON in nushell",
     "command": "open {{path}} | lines | each {|line| $line | from json }",
     "keywords": [
-      "read",
-      "newline",
-      "delimited",
-      "json",
-      "lines",
-      "nushell"
+      "lines"
     ]
   },
   {
@@ -1277,10 +870,8 @@
     "command": "open {{path}} | to json | save {{destination}}",
     "keywords": [
       "write",
-      "json",
       "file",
-      "export",
-      "nushell"
+      "export"
     ]
   },
   {
@@ -1289,34 +880,23 @@
     "command": "open {{path}} | to csv | save {{destination}}",
     "keywords": [
       "write",
-      "csv",
       "file",
-      "export",
-      "nushell"
+      "export"
     ]
   },
   {
     "title": "open",
     "description": "Read a file as raw text in nushell",
     "command": "open --raw {{path}}",
-    "keywords": [
-      "read",
-      "text",
-      "file",
-      "nushell"
-    ]
+    "keywords": []
   },
   {
     "title": "path expand",
     "description": "Convert a path to an absolute path in nushell",
     "command": "'{{path}}' | path expand",
     "keywords": [
-      "convert",
-      "absolute",
-      "path",
       "expand",
-      "resolve",
-      "nushell"
+      "resolve"
     ]
   },
   {
@@ -1324,12 +904,8 @@
     "description": "Join path components in nushell",
     "command": "['{{parent}}' '{{child}}'] | path join",
     "keywords": [
-      "join",
-      "path",
-      "components",
       "directory",
-      "file",
-      "nushell"
+      "file"
     ]
   },
   {
@@ -1337,11 +913,7 @@
     "description": "Get the basename of a path in nushell",
     "command": "'{{path}}' | path basename",
     "keywords": [
-      "get",
-      "basename",
-      "filename",
-      "path",
-      "nushell"
+      "filename"
     ]
   },
   {
@@ -1349,12 +921,8 @@
     "description": "Get the directory of a path in nushell",
     "command": "'{{path}}' | path dirname",
     "keywords": [
-      "get",
-      "directory",
       "dirname",
-      "path",
-      "parent",
-      "nushell"
+      "parent"
     ]
   },
   {
@@ -1362,12 +930,8 @@
     "description": "Get the extension of a path in nushell",
     "command": "'{{path}}' | path parse | get extension",
     "keywords": [
-      "get",
-      "extension",
-      "path",
       "file",
-      "suffix",
-      "nushell"
+      "suffix"
     ]
   },
   {
@@ -1375,12 +939,8 @@
     "description": "Check whether a path exists in nushell",
     "command": "'{{path}}' | path exists",
     "keywords": [
-      "check",
-      "path",
-      "exists",
       "file",
-      "directory",
-      "nushell"
+      "directory"
     ]
   },
   {
@@ -1388,13 +948,7 @@
     "description": "Show whether a path is a file, directory, or symlink in nushell",
     "command": "'{{path}}' | path type",
     "keywords": [
-      "show",
-      "path",
-      "type",
-      "file",
-      "directory",
-      "symlink",
-      "nushell"
+      "type"
     ]
   },
   {
@@ -1402,12 +956,7 @@
     "description": "Make a path relative to another directory in nushell",
     "command": "'{{path}}' | path relative-to '{{base}}'",
     "keywords": [
-      "make",
-      "relative",
-      "path",
-      "directory",
-      "base",
-      "nushell"
+      "base"
     ]
   },
   {
@@ -1415,11 +964,7 @@
     "description": "Split a path into its components in nushell",
     "command": "'{{path}}' | path split",
     "keywords": [
-      "split",
-      "path",
-      "components",
-      "parts",
-      "nushell"
+      "parts"
     ]
   },
   {
@@ -1427,11 +972,7 @@
     "description": "Find files by extension recursively in nushell",
     "command": "glob '**/*.{{ext}}'",
     "keywords": [
-      "find",
-      "files",
-      "extension",
-      "recursive",
-      "nushell"
+      "recursive"
     ]
   },
   {
@@ -1439,12 +980,7 @@
     "description": "Find files matching a name pattern in nushell",
     "command": "glob '**/*{{pattern}}*'",
     "keywords": [
-      "find",
-      "files",
-      "name",
-      "pattern",
-      "match",
-      "nushell"
+      "match"
     ]
   },
   {
@@ -1453,10 +989,7 @@
     "command": "glob '**/*.{{ext}}' --depth {{depth}}",
     "keywords": [
       "find",
-      "files",
-      "recursive",
-      "limit",
-      "nushell"
+      "files"
     ]
   },
   {
@@ -1464,12 +997,7 @@
     "description": "Find files without directories in nushell",
     "command": "glob '**/*' --no-dir",
     "keywords": [
-      "find",
-      "files",
-      "only",
-      "without",
-      "directories",
-      "nushell"
+      "only"
     ]
   },
   {
@@ -1478,9 +1006,7 @@
     "command": "glob '**/*' --exclude ['{{pattern}}']",
     "keywords": [
       "skip",
-      "paths",
-      "pattern",
-      "nushell"
+      "pattern"
     ]
   },
   {
@@ -1488,12 +1014,8 @@
     "description": "List the largest files in a directory in nushell",
     "command": "ls | sort-by size --reverse | first {{count}}",
     "keywords": [
-      "list",
-      "largest",
-      "files",
       "size",
-      "sort",
-      "nushell"
+      "sort"
     ]
   },
   {
@@ -1501,12 +1023,7 @@
     "description": "Find files larger than a size in nushell",
     "command": "ls | where size > {{size}}",
     "keywords": [
-      "find",
-      "files",
-      "larger",
-      "size",
-      "filter",
-      "nushell"
+      "filter"
     ]
   },
   {
@@ -1514,13 +1031,7 @@
     "description": "Find files modified since a duration in nushell",
     "command": "ls | where modified > (date now) - {{duration}}",
     "keywords": [
-      "find",
-      "files",
-      "modified",
-      "recent",
-      "since",
-      "duration",
-      "nushell"
+      "recent"
     ]
   },
   {
@@ -1528,12 +1039,7 @@
     "description": "Sort files by modification time in nushell",
     "command": "ls | sort-by modified",
     "keywords": [
-      "sort",
-      "files",
-      "modification",
-      "time",
-      "modified",
-      "nushell"
+      "modified"
     ]
   },
   {
@@ -1541,9 +1047,6 @@
     "description": "Group files by their path extension",
     "command": "ls | get name | path parse | group-by extension --to-table",
     "keywords": [
-      "group",
-      "files",
-      "extension",
       "type",
       "count"
     ]
@@ -1553,11 +1056,8 @@
     "description": "Show a histogram of file types in nushell",
     "command": "ls | histogram type",
     "keywords": [
-      "file",
-      "types",
       "distribution",
-      "count",
-      "nushell"
+      "count"
     ]
   },
   {
@@ -1565,12 +1065,7 @@
     "description": "Show disk usage of a directory in nushell",
     "command": "du {{path}}",
     "keywords": [
-      "show",
-      "disk",
-      "usage",
-      "directory",
-      "size",
-      "nushell"
+      "size"
     ]
   },
   {
@@ -1578,12 +1073,7 @@
     "description": "Show disk usage by immediate subdirectory in nushell",
     "command": "du --max-depth 1 {{path}}",
     "keywords": [
-      "show",
-      "disk",
-      "usage",
-      "subdirectory",
-      "depth",
-      "nushell"
+      "depth"
     ]
   },
   {
@@ -1591,10 +1081,7 @@
     "description": "Create a temporary directory in nushell",
     "command": "mktemp --directory",
     "keywords": [
-      "create",
-      "temporary",
-      "temp",
-      "nushell"
+      "temp"
     ]
   },
   {
@@ -1602,34 +1089,21 @@
     "description": "Create a temporary file with an extension in nushell",
     "command": "mktemp --suffix '.{{ext}}'",
     "keywords": [
-      "create",
-      "temporary",
-      "file",
-      "extension",
-      "temp",
-      "nushell"
+      "temp"
     ]
   },
   {
     "title": "save",
     "description": "Write text to a file in nushell",
     "command": "'{{text}}' | save {{path}}",
-    "keywords": [
-      "write",
-      "text",
-      "file",
-      "nushell"
-    ]
+    "keywords": []
   },
   {
     "title": "save",
     "description": "Append text to a file in nushell",
     "command": "'{{text}}' | save --append {{path}}",
     "keywords": [
-      "write",
-      "text",
-      "file",
-      "nushell"
+      "write"
     ]
   },
   {
@@ -1637,35 +1111,22 @@
     "description": "Overwrite a file with pipeline output in nushell",
     "command": "{{data}} | save --force {{path}}",
     "keywords": [
-      "overwrite",
-      "write",
-      "file",
-      "pipeline",
-      "nushell"
+      "write"
     ]
   },
   {
     "title": "watch",
     "description": "Run a command when a file changes in nushell",
     "command": "watch {{path}} {|op, path, new_path| print $op $path }",
-    "keywords": [
-      "file",
-      "changes",
-      "run",
-      "command",
-      "nushell"
-    ]
+    "keywords": []
   },
   {
     "title": "config nu",
     "description": "Open the nushell configuration file",
     "command": "config nu",
     "keywords": [
-      "open",
       "edit",
-      "nushell",
       "config",
-      "configuration",
       "config.nu"
     ]
   },
@@ -1674,10 +1135,7 @@
     "description": "Open the nushell environment configuration file",
     "command": "config env",
     "keywords": [
-      "open",
       "edit",
-      "nushell",
-      "environment",
       "config",
       "env.nu"
     ]
@@ -1687,12 +1145,9 @@
     "description": "Reset nushell configuration to defaults",
     "command": "config reset",
     "keywords": [
-      "reset",
       "restore",
       "default",
-      "nushell",
-      "config",
-      "configuration"
+      "config"
     ]
   },
   {
@@ -1700,10 +1155,7 @@
     "description": "Reload the nushell configuration",
     "command": "source ~/.config/nushell/config.nu",
     "keywords": [
-      "reload",
-      "nushell",
       "config",
-      "configuration",
       "profile"
     ]
   },
@@ -1712,11 +1164,7 @@
     "description": "Create an immutable variable in nushell",
     "command": "let {{name}} = {{value}}",
     "keywords": [
-      "create",
-      "set",
-      "immutable",
-      "variable",
-      "nushell"
+      "set"
     ]
   },
   {
@@ -1724,61 +1172,36 @@
     "description": "Create a mutable variable in nushell",
     "command": "mut {{name}} = {{value}}; ${{name}} = {{new}}",
     "keywords": [
-      "create",
       "set",
-      "mutable",
-      "variable",
-      "change",
-      "nushell"
+      "change"
     ]
   },
   {
     "title": "const",
     "description": "Create a parse-time constant in nushell",
     "command": "const {{name}} = {{value}}",
-    "keywords": [
-      "create",
-      "constant",
-      "parse",
-      "time",
-      "nushell"
-    ]
+    "keywords": []
   },
   {
     "title": "env",
     "description": "Set an environment variable in nushell",
     "command": "$env.{{name}} = '{{value}}'",
     "keywords": [
-      "set",
-      "environment",
-      "variable",
-      "export",
-      "nushell"
+      "export"
     ]
   },
   {
     "title": "with-env",
     "description": "Run a command with a temporary environment variable in nushell",
     "command": "with-env { {{name}}: '{{value}}' } { {{command}} }",
-    "keywords": [
-      "run",
-      "temporary",
-      "environment",
-      "variable",
-      "nushell"
-    ]
+    "keywords": []
   },
   {
     "title": "load-env",
     "description": "Load environment variables from a record in nushell",
     "command": "load-env { {{name}}: '{{value}}' }",
     "keywords": [
-      "load",
-      "environment",
-      "variables",
-      "record",
-      "env",
-      "nushell"
+      "env"
     ]
   },
   {
@@ -1786,38 +1209,23 @@
     "description": "Hide an environment variable in nushell",
     "command": "hide-env {{name}}",
     "keywords": [
-      "hide",
       "remove",
-      "environment",
-      "variable",
-      "env",
-      "nushell"
+      "env"
     ]
   },
   {
     "title": "env",
     "description": "List environment variable names in nushell",
     "command": "$env | columns",
-    "keywords": [
-      "list",
-      "environment",
-      "variable",
-      "names",
-      "nushell"
-    ]
+    "keywords": []
   },
   {
     "title": "env",
     "description": "Read an environment variable with a fallback in nushell",
     "command": "$env | get --ignore-errors {{name}} | default '{{value}}'",
     "keywords": [
-      "read",
       "get",
-      "environment",
-      "variable",
-      "fallback",
-      "default",
-      "nushell"
+      "default"
     ]
   },
   {
@@ -1826,11 +1234,7 @@
     "command": "$env.PATH = ($env.PATH | prepend '{{path}}')",
     "keywords": [
       "add",
-      "prepend",
-      "directory",
-      "path",
-      "environment",
-      "nushell"
+      "environment"
     ]
   },
   {
@@ -1838,12 +1242,7 @@
     "description": "Remove duplicate PATH entries in nushell",
     "command": "$env.PATH = ($env.PATH | uniq)",
     "keywords": [
-      "remove",
-      "duplicate",
-      "path",
-      "entries",
-      "unique",
-      "nushell"
+      "unique"
     ]
   },
   {
@@ -1851,10 +1250,7 @@
     "description": "Create a command alias in nushell",
     "command": "alias {{name}} = {{command}}",
     "keywords": [
-      "create",
-      "shortcut",
-      "command",
-      "nushell"
+      "shortcut"
     ]
   },
   {
@@ -1862,12 +1258,8 @@
     "description": "Define a custom command in nushell",
     "command": "def {{name}} [{{param}}: string] { {{body}} }",
     "keywords": [
-      "define",
       "create",
-      "custom",
-      "command",
-      "function",
-      "nushell"
+      "function"
     ]
   },
   {
@@ -1875,13 +1267,7 @@
     "description": "Define a custom command with rest arguments in nushell",
     "command": "def {{name}} [...{{args}}: string] { {{body}} }",
     "keywords": [
-      "define",
-      "custom",
-      "command",
-      "rest",
-      "variadic",
-      "arguments",
-      "nushell"
+      "variadic"
     ]
   },
   {
@@ -1889,13 +1275,9 @@
     "description": "Define a command that changes the current directory in nushell",
     "command": "def --env {{name}} [] { cd {{path}} }",
     "keywords": [
-      "define",
-      "command",
       "change",
-      "directory",
       "cd",
-      "environment",
-      "nushell"
+      "environment"
     ]
   },
   {
@@ -1903,11 +1285,7 @@
     "description": "Load command definitions from a nushell script",
     "command": "source {{path}}",
     "keywords": [
-      "load",
-      "definitions",
-      "script",
-      "commands",
-      "nushell"
+      "commands"
     ]
   },
   {
@@ -1915,12 +1293,7 @@
     "description": "Load environment variables from a nushell script",
     "command": "source-env {{path}}",
     "keywords": [
-      "load",
-      "source",
-      "environment",
-      "variables",
-      "script",
-      "nushell"
+      "source"
     ]
   },
   {
@@ -1928,33 +1301,22 @@
     "description": "Create a nushell module in nushell",
     "command": "module {{name}} { export def {{command}} [] { {{body}} } }",
     "keywords": [
-      "create",
       "export",
-      "command",
-      "nushell"
+      "command"
     ]
   },
   {
     "title": "use",
     "description": "Import all definitions from a nushell module",
     "command": "use {{module}} *",
-    "keywords": [
-      "import",
-      "module",
-      "definitions",
-      "nushell"
-    ]
+    "keywords": []
   },
   {
     "title": "overlay use",
     "description": "Activate a nushell module as an overlay",
     "command": "overlay use {{module}}",
     "keywords": [
-      "activate",
-      "overlay",
-      "module",
-      "use",
-      "nushell"
+      "use"
     ]
   },
   {
@@ -1962,11 +1324,8 @@
     "description": "Remove an active nushell overlay",
     "command": "overlay hide {{module}}",
     "keywords": [
-      "remove",
       "hide",
-      "overlay",
-      "module",
-      "nushell"
+      "module"
     ]
   },
   {
@@ -1974,56 +1333,33 @@
     "description": "List loaded nushell modules",
     "command": "scope modules",
     "keywords": [
-      "list",
-      "loaded",
-      "modules",
-      "scope",
-      "nushell"
+      "scope"
     ]
   },
   {
     "title": "scope commands",
     "description": "List commands in the current nushell scope",
     "command": "scope commands",
-    "keywords": [
-      "list",
-      "commands",
-      "scope",
-      "nushell"
-    ]
+    "keywords": []
   },
   {
     "title": "scope aliases",
     "description": "List aliases in the current nushell scope",
     "command": "scope aliases",
-    "keywords": [
-      "list",
-      "aliases",
-      "scope",
-      "nushell"
-    ]
+    "keywords": []
   },
   {
     "title": "scope variables",
     "description": "List variables in the current nushell scope",
     "command": "scope variables",
-    "keywords": [
-      "list",
-      "variables",
-      "scope",
-      "nushell"
-    ]
+    "keywords": []
   },
   {
     "title": "which",
     "description": "Find the path of a command in nushell",
     "command": "which {{command}}",
     "keywords": [
-      "find",
-      "path",
-      "location",
-      "command",
-      "nushell"
+      "location"
     ]
   },
   {
@@ -2031,11 +1367,9 @@
     "description": "Prompt for input in nushell",
     "command": "input '{{prompt}} '",
     "keywords": [
-      "prompt",
       "ask",
       "read",
-      "variable",
-      "nushell"
+      "variable"
     ]
   },
   {
@@ -2043,13 +1377,9 @@
     "description": "Choose one item from a list in nushell",
     "command": "[{{items}}] | input list '{{prompt}}'",
     "keywords": [
-      "choose",
       "select",
-      "item",
-      "list",
       "menu",
-      "input",
-      "nushell"
+      "input"
     ]
   },
   {
@@ -2057,13 +1387,9 @@
     "description": "Choose several items from a list in nushell",
     "command": "[{{items}}] | input list --multi '{{prompt}}'",
     "keywords": [
-      "choose",
       "select",
       "multiple",
-      "items",
-      "list",
-      "menu",
-      "nushell"
+      "menu"
     ]
   },
   {
@@ -2071,12 +1397,9 @@
     "description": "Listen for a keypress in nushell",
     "command": "input listen --types [key]",
     "keywords": [
-      "listen",
-      "keypress",
       "key",
       "input",
-      "event",
-      "nushell"
+      "event"
     ]
   },
   {
@@ -2084,13 +1407,8 @@
     "description": "Show the current nushell command line",
     "command": "let line = (commandline); print $line",
     "keywords": [
-      "show",
-      "current",
-      "command",
-      "line",
       "buffer",
-      "repl",
-      "nushell"
+      "repl"
     ]
   },
   {
@@ -2098,11 +1416,7 @@
     "description": "Replace the current nushell command line",
     "command": "commandline edit --replace '{{text}}'",
     "keywords": [
-      "current",
-      "command",
-      "line",
-      "buffer",
-      "nushell"
+      "buffer"
     ]
   },
   {
@@ -2110,11 +1424,8 @@
     "description": "Insert text at the nushell cursor",
     "command": "commandline edit --insert '{{text}}'",
     "keywords": [
-      "text",
-      "cursor",
       "command",
-      "line",
-      "nushell"
+      "line"
     ]
   },
   {
@@ -2122,9 +1433,7 @@
     "description": "Search nushell command history",
     "command": "history | where command =~ '{{pattern}}' | get command",
     "keywords": [
-      "search",
       "commands",
-      "nushell",
       "shell"
     ]
   },
@@ -2132,12 +1441,7 @@
     "title": "history",
     "description": "Show the last nushell commands",
     "command": "history | last {{count}}",
-    "keywords": [
-      "show",
-      "last",
-      "commands",
-      "nushell"
-    ]
+    "keywords": []
   },
   {
     "title": "history",
@@ -2145,8 +1449,7 @@
     "command": "history --clear",
     "keywords": [
       "delete",
-      "commands",
-      "nushell"
+      "commands"
     ]
   },
   {
@@ -2154,11 +1457,7 @@
     "description": "List available nushell keybinding options",
     "command": "keybindings list",
     "keywords": [
-      "list",
-      "keybinding",
-      "options",
-      "keys",
-      "nushell"
+      "keys"
     ]
   },
   {
@@ -2166,11 +1465,7 @@
     "description": "Show the default nushell keybindings",
     "command": "keybindings default",
     "keywords": [
-      "show",
-      "default",
-      "keybindings",
-      "keys",
-      "nushell"
+      "keys"
     ]
   },
   {
@@ -2178,12 +1473,7 @@
     "description": "Show the terminal width and height in nushell",
     "command": "term size",
     "keywords": [
-      "show",
-      "terminal",
-      "width",
-      "height",
-      "size",
-      "nushell"
+      "size"
     ]
   },
   {
@@ -2191,13 +1481,7 @@
     "description": "Capture the output and exit code of a command in nushell",
     "command": "do { ^{{command}} } | complete",
     "keywords": [
-      "capture",
-      "output",
-      "exit",
-      "code",
-      "status",
-      "command",
-      "nushell"
+      "status"
     ]
   },
   {
@@ -2205,12 +1489,8 @@
     "description": "Run an external command while bypassing nushell aliases",
     "command": "^{{command}}",
     "keywords": [
-      "run",
-      "external",
-      "command",
       "bypass",
-      "alias",
-      "nushell"
+      "alias"
     ]
   },
   {
@@ -2218,10 +1498,7 @@
     "description": "Replace nushell with another process",
     "command": "exec {{command}}",
     "keywords": [
-      "replace",
-      "process",
-      "command",
-      "nushell"
+      "command"
     ]
   },
   {
@@ -2229,11 +1506,8 @@
     "description": "Run a command conditionally in nushell",
     "command": "if {{condition}} { {{then}} } else { {{else}} }",
     "keywords": [
-      "run",
-      "conditionally",
       "else",
-      "branch",
-      "nushell"
+      "branch"
     ]
   },
   {
@@ -2244,8 +1518,7 @@
       "pattern",
       "switch",
       "branch",
-      "condition",
-      "nushell"
+      "condition"
     ]
   },
   {
@@ -2253,11 +1526,8 @@
     "description": "Catch an error and print its message in nushell",
     "command": "try { {{command}} } catch {|err| print $err.msg }",
     "keywords": [
-      "catch",
-      "error",
       "exception",
-      "handle",
-      "nushell"
+      "handle"
     ]
   },
   {
@@ -2265,12 +1535,8 @@
     "description": "Create a custom error in nushell",
     "command": "error make {msg: '{{message}}'}",
     "keywords": [
-      "create",
-      "custom",
-      "error",
       "message",
-      "throw",
-      "nushell"
+      "throw"
     ]
   },
   {
@@ -2278,11 +1544,8 @@
     "description": "Loop over a list in nushell",
     "command": "for {{item}} in [{{items}}] { print ${{item}} }",
     "keywords": [
-      "loop",
       "iterate",
-      "list",
-      "each",
-      "nushell"
+      "each"
     ]
   },
   {
@@ -2290,10 +1553,7 @@
     "description": "Loop while a condition is true in nushell",
     "command": "while {{condition}} { {{body}} }",
     "keywords": [
-      "loop",
-      "condition",
-      "repeat",
-      "nushell"
+      "repeat"
     ]
   },
   {
@@ -2301,12 +1561,7 @@
     "description": "Read and write the same file in nushell",
     "command": "open {{path}} | collect | save --force {{path}}",
     "keywords": [
-      "read",
-      "write",
-      "same",
-      "file",
-      "in-place",
-      "nushell"
+      "in-place"
     ]
   },
   {
@@ -2314,38 +1569,23 @@
     "description": "Generate a sequence with a closure in nushell",
     "command": "generate {|i| if $i <= {{count}} { {out: $i, next: ($i + 1)} } } 0",
     "keywords": [
-      "sequence",
-      "closure",
       "stream",
-      "numbers",
-      "nushell"
+      "numbers"
     ]
   },
   {
     "title": "items",
     "description": "Iterate over record key-value pairs in nushell",
     "command": "{ {{key}}: '{{value}}' } | items {|key, value| print $key $value }",
-    "keywords": [
-      "iterate",
-      "record",
-      "key",
-      "value",
-      "pairs",
-      "nushell"
-    ]
+    "keywords": []
   },
   {
     "title": "format pattern",
     "description": "Format table rows into strings in nushell",
     "command": "open {{path}} | format pattern '{{pattern}}'",
     "keywords": [
-      "format",
-      "table",
-      "rows",
-      "strings",
       "pattern",
-      "template",
-      "nushell"
+      "template"
     ]
   },
   {
@@ -2353,10 +1593,7 @@
     "description": "Pad a string to a fixed width in nushell",
     "command": "'{{text}}' | fill --width {{width}} --alignment right",
     "keywords": [
-      "pad",
-      "string",
-      "align",
-      "nushell"
+      "align"
     ]
   },
   {
@@ -2364,12 +1601,9 @@
     "description": "Check whether nushell is running as root",
     "command": "is-admin",
     "keywords": [
-      "check",
-      "root",
       "admin",
       "administrator",
-      "privileges",
-      "nushell"
+      "privileges"
     ]
   },
   {
@@ -2377,10 +1611,7 @@
     "description": "Check whether nushell output is a terminal",
     "command": "is-terminal --stdout",
     "keywords": [
-      "check",
-      "terminal",
-      "tty",
-      "nushell"
+      "tty"
     ]
   },
   {
@@ -2388,11 +1619,7 @@
     "description": "Show nushell system information",
     "command": "sys",
     "keywords": [
-      "show",
-      "system",
-      "information",
-      "hardware",
-      "nushell"
+      "hardware"
     ]
   },
   {
@@ -2400,11 +1627,7 @@
     "description": "Show CPU information in nushell",
     "command": "sys cpu",
     "keywords": [
-      "show",
-      "cpu",
-      "processor",
-      "information",
-      "nushell"
+      "processor"
     ]
   },
   {
@@ -2412,11 +1635,7 @@
     "description": "Show memory information in nushell",
     "command": "sys mem",
     "keywords": [
-      "show",
-      "memory",
-      "ram",
-      "information",
-      "nushell"
+      "ram"
     ]
   },
   {
@@ -2424,47 +1643,29 @@
     "description": "Show disk information in nushell",
     "command": "sys disks",
     "keywords": [
-      "show",
-      "disk",
-      "storage",
-      "information",
-      "nushell"
+      "storage"
     ]
   },
   {
     "title": "sys net",
     "description": "Show network interface information in nushell",
     "command": "sys net",
-    "keywords": [
-      "show",
-      "network",
-      "interface",
-      "information",
-      "nushell"
-    ]
+    "keywords": []
   },
   {
     "title": "sys users",
     "description": "Show logged-in users in nushell",
     "command": "sys users",
-    "keywords": [
-      "show",
-      "users",
-      "logged",
-      "in",
-      "nushell"
-    ]
+    "keywords": []
   },
   {
     "title": "sys temp",
     "description": "Show system temperatures in nushell",
     "command": "sys temp",
     "keywords": [
-      "show",
       "temperature",
       "sensors",
-      "thermal",
-      "nushell"
+      "thermal"
     ]
   },
   {
@@ -2472,12 +1673,8 @@
     "description": "Show the processes using the most CPU in nushell",
     "command": "ps | sort-by cpu --reverse | first {{count}}",
     "keywords": [
-      "show",
-      "processes",
       "top",
-      "cpu",
-      "usage",
-      "nushell"
+      "usage"
     ]
   },
   {
@@ -2485,12 +1682,8 @@
     "description": "Show the processes using the most memory in nushell",
     "command": "ps | sort-by mem --reverse | first {{count}}",
     "keywords": [
-      "show",
-      "processes",
       "top",
-      "memory",
-      "usage",
-      "nushell"
+      "usage"
     ]
   },
   {
@@ -2498,11 +1691,7 @@
     "description": "Find a process by name in nushell",
     "command": "ps | where name =~ '{{pattern}}'",
     "keywords": [
-      "find",
-      "process",
-      "name",
-      "search",
-      "nushell"
+      "search"
     ]
   },
   {
@@ -2510,11 +1699,7 @@
     "description": "Find a free TCP port in nushell",
     "command": "port {{start}} {{end}}",
     "keywords": [
-      "find",
-      "free",
-      "tcp",
-      "network",
-      "nushell"
+      "network"
     ]
   },
   {
@@ -2522,11 +1707,7 @@
     "description": "Show the current username in nushell",
     "command": "whoami",
     "keywords": [
-      "show",
-      "current",
-      "username",
-      "user",
-      "nushell"
+      "user"
     ]
   },
   {
@@ -2534,12 +1715,7 @@
     "description": "Show operating system information in nushell",
     "command": "uname",
     "keywords": [
-      "show",
-      "operating",
-      "system",
-      "kernel",
-      "information",
-      "nushell"
+      "kernel"
     ]
   },
   {
@@ -2547,12 +1723,7 @@
     "description": "Show the current date and time in nushell",
     "command": "date now",
     "keywords": [
-      "show",
-      "current",
-      "date",
-      "time",
-      "now",
-      "nushell"
+      "now"
     ]
   },
   {
@@ -2560,12 +1731,8 @@
     "description": "Format the current date in nushell",
     "command": "date now | format date '{{format}}'",
     "keywords": [
-      "format",
-      "current",
-      "date",
       "time",
-      "strftime",
-      "nushell"
+      "strftime"
     ]
   },
   {
@@ -2573,12 +1740,8 @@
     "description": "Parse a date string in nushell",
     "command": "'{{date}}' | into datetime",
     "keywords": [
-      "parse",
       "convert",
-      "date",
-      "string",
-      "datetime",
-      "nushell"
+      "datetime"
     ]
   },
   {
@@ -2586,13 +1749,7 @@
     "description": "Show how long ago a date was in nushell",
     "command": "'{{date}}' | into datetime | date humanize",
     "keywords": [
-      "show",
-      "how",
-      "long",
-      "ago",
-      "date",
-      "relative",
-      "nushell"
+      "relative"
     ]
   },
   {
@@ -2600,11 +1757,7 @@
     "description": "Convert the current time to another timezone in nushell",
     "command": "date now | date to-timezone '{{timezone}}'",
     "keywords": [
-      "convert",
-      "time",
-      "timezone",
-      "date",
-      "nushell"
+      "date"
     ]
   },
   {
@@ -2612,11 +1765,7 @@
     "description": "Convert a date into a record in nushell",
     "command": "date now | date to-record",
     "keywords": [
-      "convert",
-      "date",
-      "record",
-      "fields",
-      "nushell"
+      "fields"
     ]
   },
   {
@@ -2624,11 +1773,8 @@
     "description": "List the next days in nushell",
     "command": "seq date --days {{count}}",
     "keywords": [
-      "list",
-      "next",
       "dates",
-      "sequence",
-      "nushell"
+      "sequence"
     ]
   },
   {
@@ -2636,12 +1782,8 @@
     "description": "Sum a list of numbers in nushell",
     "command": "[{{numbers}}] | math sum",
     "keywords": [
-      "sum",
       "add",
-      "numbers",
-      "list",
-      "total",
-      "nushell"
+      "total"
     ]
   },
   {
@@ -2649,11 +1791,7 @@
     "description": "Average a list of numbers in nushell",
     "command": "[{{numbers}}] | math avg",
     "keywords": [
-      "average",
-      "mean",
-      "numbers",
-      "list",
-      "nushell"
+      "mean"
     ]
   },
   {
@@ -2661,12 +1799,8 @@
     "description": "Find the median of a list of numbers in nushell",
     "command": "[{{numbers}}] | math median",
     "keywords": [
-      "median",
       "middle",
-      "numbers",
-      "list",
-      "statistics",
-      "nushell"
+      "statistics"
     ]
   },
   {
@@ -2674,13 +1808,9 @@
     "description": "Find the smallest number in a list in nushell",
     "command": "[{{numbers}}] | math min",
     "keywords": [
-      "find",
-      "smallest",
       "minimum",
       "min",
-      "numbers",
-      "list",
-      "nushell"
+      "numbers"
     ]
   },
   {
@@ -2688,13 +1818,9 @@
     "description": "Find the largest number in a list in nushell",
     "command": "[{{numbers}}] | math max",
     "keywords": [
-      "find",
-      "largest",
       "maximum",
       "max",
-      "numbers",
-      "list",
-      "nushell"
+      "numbers"
     ]
   },
   {
@@ -2702,11 +1828,8 @@
     "description": "Round a number to a precision in nushell",
     "command": "{{number}} | math round --precision {{precision}}",
     "keywords": [
-      "round",
-      "number",
       "decimal",
-      "math",
-      "nushell"
+      "math"
     ]
   },
   {
@@ -2714,12 +1837,8 @@
     "description": "Calculate a square root in nushell",
     "command": "{{number}} | math sqrt",
     "keywords": [
-      "calculate",
-      "square",
-      "root",
       "sqrt",
-      "math",
-      "nushell"
+      "math"
     ]
   },
   {
@@ -2727,12 +1846,8 @@
     "description": "Calculate standard deviation in nushell",
     "command": "[{{numbers}}] | math stddev",
     "keywords": [
-      "calculate",
-      "standard",
-      "deviation",
       "statistics",
-      "numbers",
-      "nushell"
+      "numbers"
     ]
   },
   {
@@ -2740,11 +1855,8 @@
     "description": "Calculate variance in nushell",
     "command": "[{{numbers}}] | math variance",
     "keywords": [
-      "calculate",
-      "variance",
       "statistics",
-      "numbers",
-      "nushell"
+      "numbers"
     ]
   },
   {
@@ -2752,12 +1864,8 @@
     "description": "Generate a random integer in nushell",
     "command": "random int {{min}}..{{max}}",
     "keywords": [
-      "generate",
-      "random",
-      "integer",
       "number",
-      "range",
-      "nushell"
+      "range"
     ]
   },
   {
@@ -2765,12 +1873,7 @@
     "description": "Generate a random alphanumeric string in nushell",
     "command": "random chars --length {{length}}",
     "keywords": [
-      "generate",
-      "random",
-      "alphanumeric",
-      "string",
-      "password",
-      "nushell"
+      "password"
     ]
   },
   {
@@ -2778,11 +1881,7 @@
     "description": "Generate a random UUID in nushell",
     "command": "random uuid",
     "keywords": [
-      "generate",
-      "random",
-      "uuid",
-      "identifier",
-      "nushell"
+      "identifier"
     ]
   },
   {
@@ -2791,9 +1890,7 @@
     "command": "[{{items}}] | shuffle",
     "keywords": [
       "randomize",
-      "order",
-      "list",
-      "nushell"
+      "order"
     ]
   },
   {
@@ -2801,12 +1898,8 @@
     "description": "Convert a hexadecimal string to an integer in nushell",
     "command": "'{{hex}}' | into int --radix 16",
     "keywords": [
-      "convert",
-      "hexadecimal",
       "hex",
-      "integer",
-      "number",
-      "nushell"
+      "number"
     ]
   },
   {
@@ -2814,13 +1907,10 @@
     "description": "Format a byte count as megabytes in nushell",
     "command": "{{bytes}} | into filesize | format filesize MB",
     "keywords": [
-      "format",
       "bytes",
-      "megabytes",
       "filesize",
       "human",
-      "readable",
-      "nushell"
+      "readable"
     ]
   },
   {
@@ -2828,11 +1918,7 @@
     "description": "Convert seconds to a duration in nushell",
     "command": "{{seconds}} | into duration --unit sec",
     "keywords": [
-      "convert",
-      "seconds",
-      "duration",
-      "time",
-      "nushell"
+      "time"
     ]
   },
   {
@@ -2840,11 +1926,7 @@
     "description": "Base64 encode a string in nushell",
     "command": "'{{text}}' | encode base64",
     "keywords": [
-      "base64",
-      "encode",
-      "string",
-      "binary",
-      "nushell"
+      "binary"
     ]
   },
   {
@@ -2852,11 +1934,7 @@
     "description": "Base64 decode a string in nushell",
     "command": "'{{base64}}' | decode base64",
     "keywords": [
-      "base64",
-      "decode",
-      "string",
-      "binary",
-      "nushell"
+      "binary"
     ]
   },
   {
@@ -2864,11 +1942,7 @@
     "description": "Hex encode a string in nushell",
     "command": "'{{text}}' | encode hex",
     "keywords": [
-      "hex",
-      "encode",
-      "string",
-      "binary",
-      "nushell"
+      "binary"
     ]
   },
   {
@@ -2876,11 +1950,7 @@
     "description": "Hex decode a string in nushell",
     "command": "'{{hex}}' | decode hex",
     "keywords": [
-      "hex",
-      "decode",
-      "string",
-      "binary",
-      "nushell"
+      "binary"
     ]
   },
   {
@@ -2888,12 +1958,9 @@
     "description": "Hash a string with SHA-256 in nushell",
     "command": "'{{text}}' | hash sha256",
     "keywords": [
-      "hash",
       "sha256",
-      "string",
       "checksum",
-      "digest",
-      "nushell"
+      "digest"
     ]
   },
   {
@@ -2901,12 +1968,9 @@
     "description": "Hash a file with SHA-256 in nushell",
     "command": "open --raw {{path}} | hash sha256",
     "keywords": [
-      "hash",
       "sha256",
-      "file",
       "checksum",
-      "digest",
-      "nushell"
+      "digest"
     ]
   },
   {
@@ -2914,12 +1978,8 @@
     "description": "URL encode a string in nushell",
     "command": "'{{text}}' | url encode",
     "keywords": [
-      "url",
-      "encode",
       "percent",
-      "string",
-      "escape",
-      "nushell"
+      "escape"
     ]
   },
   {
@@ -2927,12 +1987,8 @@
     "description": "URL decode a string in nushell",
     "command": "'{{text}}' | url decode",
     "keywords": [
-      "url",
-      "decode",
       "percent",
-      "string",
-      "unescape",
-      "nushell"
+      "unescape"
     ]
   },
   {
@@ -2940,13 +1996,9 @@
     "description": "Parse a URL into its components in nushell",
     "command": "'{{url}}' | url parse",
     "keywords": [
-      "parse",
-      "url",
-      "components",
       "host",
       "path",
-      "query",
-      "nushell"
+      "query"
     ]
   },
   {
@@ -2954,65 +2006,33 @@
     "description": "Build a URL query string from a record in nushell",
     "command": "{ {{key}}: '{{value}}' } | url build-query",
     "keywords": [
-      "build",
-      "url",
-      "query",
-      "string",
-      "record",
-      "parameters",
-      "nushell"
+      "parameters"
     ]
   },
   {
     "title": "http get",
     "description": "Fetch a URL with an HTTP GET request in nushell",
     "command": "http get {{url}}",
-    "keywords": [
-      "fetch",
-      "get",
-      "http",
-      "request",
-      "url",
-      "nushell"
-    ]
+    "keywords": []
   },
   {
     "title": "http get",
     "description": "Send custom headers with an HTTP GET request in nushell",
     "command": "http get --headers [{{header}} {{value}}] {{url}}",
-    "keywords": [
-      "send",
-      "custom",
-      "http",
-      "get",
-      "request",
-      "nushell"
-    ]
+    "keywords": []
   },
   {
     "title": "http post",
     "description": "Send JSON with an HTTP POST request in nushell",
     "command": "http post {{url}} { {{key}}: '{{value}}' }",
-    "keywords": [
-      "send",
-      "json",
-      "post",
-      "http",
-      "request",
-      "nushell"
-    ]
+    "keywords": []
   },
   {
     "title": "http get",
     "description": "Download a file with an HTTP GET request in nushell",
     "command": "http get {{url}} | save {{path}}",
     "keywords": [
-      "download",
-      "file",
-      "http",
-      "get",
-      "save",
-      "nushell"
+      "save"
     ]
   },
   {
@@ -3020,12 +2040,7 @@
     "description": "Set a timeout for an HTTP request in nushell",
     "command": "http get --max-time {{seconds}} {{url}}",
     "keywords": [
-      "set",
-      "timeout",
-      "http",
-      "request",
-      "get",
-      "nushell"
+      "get"
     ]
   },
   {
@@ -3033,25 +2048,14 @@
     "description": "Show the full HTTP response in nushell",
     "command": "http get --full {{url}}",
     "keywords": [
-      "show",
-      "http",
-      "response",
       "headers",
-      "status",
-      "nushell"
+      "status"
     ]
   },
   {
     "title": "http get",
     "description": "Ignore TLS certificate errors in an HTTP request in nushell",
     "command": "http get --insecure {{url}}",
-    "keywords": [
-      "ignore",
-      "tls",
-      "certificate",
-      "errors",
-      "http",
-      "nushell"
-    ]
+    "keywords": []
   }
 ]

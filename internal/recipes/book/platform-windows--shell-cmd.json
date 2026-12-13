@@ -4,9 +4,6 @@
     "description": "Install clink into the cmd.exe autorun",
     "command": "clink autorun install",
     "keywords": [
-      "install",
-      "autorun",
-      "cmd",
       "shell",
       "upgrade"
     ]
@@ -16,9 +13,6 @@
     "description": "Hide the clink startup logo",
     "command": "clink set clink.logo none",
     "keywords": [
-      "hide",
-      "logo",
-      "startup",
       "cmd"
     ]
   },
@@ -27,11 +21,7 @@
     "description": "Increase the cmd history limit",
     "command": "clink set history.max_lines {{count}}",
     "keywords": [
-      "increase",
-      "history",
-      "size",
-      "limit",
-      "cmd"
+      "size"
     ]
   },
   {
@@ -39,10 +29,7 @@
     "description": "Make cmd automatically answer yes",
     "command": "clink set cmd.auto_answer answer_yes",
     "keywords": [
-      "automatic",
-      "answer",
-      "yes",
-      "cmd"
+      "automatic"
     ]
   },
   {
@@ -50,9 +37,6 @@
     "description": "Add a directory to the user PATH permanently",
     "command": "setx PATH \"%PATH%;{{path}}\"",
     "keywords": [
-      "add",
-      "directory",
-      "path",
       "environment",
       "permanent",
       "cmd"
@@ -63,12 +47,8 @@
     "description": "Find the location of an executable in cmd",
     "command": "where {{command}}",
     "keywords": [
-      "find",
-      "location",
-      "executable",
       "command",
-      "path",
-      "cmd"
+      "path"
     ]
   },
   {
@@ -76,12 +56,7 @@
     "description": "Create a temporary command alias in cmd",
     "command": "doskey {{name}}={{command}} $*",
     "keywords": [
-      "create",
-      "temporary",
-      "alias",
-      "shortcut",
-      "command",
-      "cmd"
+      "shortcut"
     ]
   },
   {
@@ -89,11 +64,8 @@
     "description": "Run PowerShell as administrator from cmd",
     "command": "powershell -Command \"Start-Process powershell -Verb RunAs\"",
     "keywords": [
-      "run",
-      "administrator",
       "admin",
-      "elevated",
-      "cmd"
+      "elevated"
     ]
   },
   {
@@ -101,13 +73,7 @@
     "description": "Disable Bing and cloud search in the Start menu",
     "command": "reg add \"HKCU\\Software\\Policies\\Microsoft\\Windows\\Windows Search\" /v AllowCloudSearch /t REG_DWORD /d 0 /f",
     "keywords": [
-      "disable",
-      "bing",
       "web",
-      "cloud",
-      "search",
-      "start",
-      "menu",
       "privacy",
       "windows"
     ]
@@ -117,8 +83,6 @@
     "description": "Disable Cortana",
     "command": "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Search\" /v CortanaEnabled /t REG_DWORD /d 0 /f",
     "keywords": [
-      "disable",
-      "cortana",
       "assistant",
       "search",
       "windows"
@@ -129,12 +93,7 @@
     "description": "Restore the classic right-click menu",
     "command": "reg add \"HKCU\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32\" /f /ve",
     "keywords": [
-      "restore",
-      "classic",
       "context",
-      "menu",
-      "right",
-      "click",
       "windows11"
     ]
   },
@@ -143,10 +102,6 @@
     "description": "Disable the Edge shopping assistant",
     "command": "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge\" /v EdgeShoppingAssistantEnabled /t REG_DWORD /d 0 /f",
     "keywords": [
-      "disable",
-      "edge",
-      "shopping",
-      "assistant",
       "browser",
       "windows"
     ]
@@ -156,10 +111,6 @@
     "description": "Disable Bing ads in Edge",
     "command": "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge\" /v BingAdsSuppression /t REG_DWORD /d 1 /f",
     "keywords": [
-      "disable",
-      "bing",
-      "ads",
-      "edge",
       "browser",
       "windows"
     ]
@@ -169,13 +120,8 @@
     "description": "Disable Windows Spotlight tips and suggestions",
     "command": "reg add \"HKCU\\Software\\Policies\\Microsoft\\Windows\\CloudContent\" /v DisableWindowsSpotlightFeatures /t REG_DWORD /d 1 /f",
     "keywords": [
-      "disable",
-      "spotlight",
-      "tips",
-      "suggestions",
       "lock",
-      "screen",
-      "windows"
+      "screen"
     ]
   },
   {
@@ -183,12 +129,6 @@
     "description": "Hide recently added apps in the Start menu",
     "command": "reg add \"HKCU\\Software\\Policies\\Microsoft\\Windows\\Explorer\" /v HideRecentlyAddedApps /t REG_DWORD /d 1 /f",
     "keywords": [
-      "hide",
-      "recently",
-      "added",
-      "apps",
-      "start",
-      "menu",
       "windows"
     ]
   },
@@ -197,10 +137,6 @@
     "description": "Hide the People button on the taskbar",
     "command": "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer\" /v HidePeopleBar /t REG_DWORD /d 1 /f",
     "keywords": [
-      "hide",
-      "people",
-      "button",
-      "taskbar",
       "windows"
     ]
   },
@@ -209,11 +145,6 @@
     "description": "Hide the Meet Now button on the taskbar",
     "command": "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer\" /v HideSCAMeetNow /t REG_DWORD /d 1 /f",
     "keywords": [
-      "hide",
-      "meet",
-      "now",
-      "button",
-      "taskbar",
       "windows"
     ]
   },
@@ -222,11 +153,7 @@
     "description": "Hide the news and weather widget",
     "command": "reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Feeds\" /v ShellFeedsTaskbarViewMode /t REG_DWORD /d 2 /f",
     "keywords": [
-      "hide",
-      "news",
-      "weather",
       "interests",
-      "widget",
       "taskbar",
       "windows11"
     ]
@@ -235,24 +162,14 @@
     "title": "reg",
     "description": "Disable online tips in Windows settings",
     "command": "reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer\" /v AllowOnlineTips /t REG_DWORD /d 0 /f",
-    "keywords": [
-      "disable",
-      "online",
-      "tips",
-      "settings",
-      "windows"
-    ]
+    "keywords": []
   },
   {
     "title": "reg",
     "description": "Disable Windows transparency effects",
     "command": "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize\" /v EnableTransparency /t REG_DWORD /d 0 /f",
     "keywords": [
-      "disable",
-      "transparency",
-      "effects",
-      "performance",
-      "windows"
+      "performance"
     ]
   },
   {
@@ -260,11 +177,8 @@
     "description": "Disable Windows animations",
     "command": "reg add \"HKCU\\Control Panel\\Desktop\\WindowMetrics\" /v MinAnimate /t REG_SZ /d 0 /f",
     "keywords": [
-      "disable",
-      "animations",
       "effects",
-      "performance",
-      "windows"
+      "performance"
     ]
   },
   {
@@ -272,12 +186,7 @@
     "description": "Set Windows visual effects to best performance",
     "command": "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VisualEffects\" /v VisualFXSetting /t REG_DWORD /d 3 /f",
     "keywords": [
-      "set",
-      "visual",
-      "effects",
-      "performance",
-      "animations",
-      "windows"
+      "animations"
     ]
   },
   {
@@ -285,12 +194,7 @@
     "description": "Copy a file's contents to the clipboard with cmd",
     "command": "clip < {{path}}",
     "keywords": [
-      "copy",
-      "clipboard",
-      "file",
-      "contents",
-      "windows",
-      "cmd"
+      "windows"
     ]
   },
   {
@@ -298,12 +202,8 @@
     "description": "Paste the clipboard to a file from cmd",
     "command": "powershell -NoProfile -Command Get-Clipboard > {{destination}}",
     "keywords": [
-      "paste",
-      "clipboard",
       "save",
-      "file",
-      "windows",
-      "cmd"
+      "windows"
     ]
   },
   {
@@ -311,12 +211,7 @@
     "description": "Show the flags set on a Windows registry key.",
     "command": "reg flags {{key}} query",
     "keywords": [
-      "flags",
-      "query",
-      "show",
-      "windows",
-      "registry",
-      "key"
+      "query"
     ]
   },
   {
@@ -324,12 +219,8 @@
     "description": "Set flags on a registry key, unsetting any that are unmentioned.",
     "command": "reg flags {{key}} set {{flags}}",
     "keywords": [
-      "flags",
-      "set",
       "unset",
-      "windows",
-      "registry",
-      "key"
+      "windows"
     ]
   },
   {
@@ -337,13 +228,8 @@
     "description": "Set flags on a registry key and all of its subkeys.",
     "command": "reg flags {{key}} set {{flags}} /s",
     "keywords": [
-      "flags",
-      "set",
       "/s",
-      "subkeys",
-      "windows",
-      "registry",
-      "key"
+      "windows"
     ]
   },
   {
@@ -351,12 +237,7 @@
     "description": "Append a directory to the machine PATH using an intermediate variable.",
     "command": "set \"NEW_PATH=%PATH%;{{path}}\"\nsetx /M PATH \"%NEW_PATH%\"",
     "keywords": [
-      "append",
-      "directory",
-      "machine",
-      "path",
       "environment",
-      "variable",
       "cmd"
     ]
   },
@@ -365,12 +246,6 @@
     "description": "Switch the system theme of Windows to dark mode.",
     "command": "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize\" /v SystemUsesLightTheme /t REG_DWORD /d 0 /f",
     "keywords": [
-      "switch",
-      "windows",
-      "system",
-      "theme",
-      "dark",
-      "mode",
       "personalize"
     ]
   },
@@ -379,12 +254,7 @@
     "description": "Switch the windows of apps to dark mode.",
     "command": "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize\" /v AppsUseLightTheme /t REG_DWORD /d 0 /f",
     "keywords": [
-      "switch",
-      "apps",
       "app",
-      "windows",
-      "dark",
-      "mode",
       "theme",
       "personalize"
     ]
@@ -394,12 +264,6 @@
     "description": "Restart Explorer so the desktop picks up registry and theme changes.",
     "command": "taskkill /f /im explorer.exe && start explorer.exe",
     "keywords": [
-      "restart",
-      "explorer",
-      "desktop",
-      "theme",
-      "registry",
-      "changes",
       "cmd"
     ]
   }

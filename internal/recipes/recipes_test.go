@@ -4,6 +4,7 @@ import (
 	"regexp"
 	"strings"
 	"testing"
+	"unicode"
 
 	"github.com/chapmanjacobd/how/internal/index"
 	"github.com/chapmanjacobd/how/internal/search"
@@ -14,6 +15,7 @@ func TestLoad(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Load() error = %v", err)
 	}
+
 	if len(entries) < 100 {
 		t.Errorf("len(entries) = %d, want at least 100", len(entries))
 	}
@@ -51,6 +53,30 @@ func TestLoad(t *testing.T) {
 	}
 	if len(seen) < len(entries)-2 {
 		t.Errorf("only %d unique commands for %d entries", len(seen), len(entries))
+	}
+}
+
+func TestRecipeKeywordsAreAtomicAndNotInDescription(t *testing.T) {
+	entries, err := Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	for _, entry := range entries {
+		descriptionWords := make(map[string]bool)
+		for _, word := range strings.FieldsFunc(strings.ToLower(entry.Description), func(r rune) bool {
+			return !unicode.IsLetter(r) && !unicode.IsDigit(r)
+		}) {
+			descriptionWords[word] = true
+		}
+		for _, keyword := range entry.Keywords {
+			if strings.ContainsAny(keyword, " \t\r\n") {
+				t.Errorf("recipe %q has multiword keyword %q; use separate keywords", entry.Title, keyword)
+			}
+			if descriptionWords[strings.ToLower(keyword)] {
+				t.Errorf("recipe %q keyword %q is already covered by its description", entry.Title, keyword)
+			}
+		}
 	}
 }
 

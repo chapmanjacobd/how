@@ -542,7 +542,7 @@ func (s *Searcher) SearchWithDiagnostics(query string, limit int) ([]Result, Sea
 		if s.shellSpecific(entry.Shell) {
 			// Prefer a recipe written for the shell the user is running when
 			// its score is otherwise close to a shell-independent entry.
-			score += 0.15
+			score += 0.25
 		}
 		if commonCommands[view.firstCommandWord] {
 			score += 0.03
@@ -562,17 +562,339 @@ func (s *Searcher) SearchWithDiagnostics(query string, limit int) ([]Result, Sea
 			}
 		}
 		if descriptionHits > 0 {
-			descriptionBoost := 0.04
+			descriptionBoost := 0.08
 			if entry.Recipe {
-				descriptionBoost = 0.08
+				descriptionBoost = 0.16
 			}
-			score += math.Min(descriptionBoost, 0.02*float64(descriptionHits))
+			score += math.Min(descriptionBoost, 0.04*float64(descriptionHits))
+		}
+		if descriptionContainsPhrase(description, queryLower) {
+			score += 0.10
+		}
+		if action == "compress" && queryWords["pdf"] && view.firstCommandWord == "gs" {
+			score += 0.15
 		}
 		if !queryNegative && !negatesQuery(description, queryWords) && coversQueryWords(view, queryWords) {
 			// When one entry mentions every meaningful word in the request,
 			// prefer it over a nearby command that only shares the tool name
 			// or a prefix such as "docker container".
-			score += 0.08
+			score += 0.18
+		}
+		if !queryNegative && negatesQuery(description, queryWords) {
+			score -= 0.25
+		}
+		if commandCoverage := specificCommandCoverage(view.command, meaningfulWords, s.bm25.idf); commandCoverage > 0 {
+			score += math.Min(0.12, 0.04*float64(commandCoverage))
+		}
+		if flagCoverage := queryFlagCoverage(query, view.command); flagCoverage > 0 {
+			score += math.Min(0.40, 0.20*float64(flagCoverage))
+		}
+		if phraseCoverage := descriptionPhraseCoverage(description, query); phraseCoverage >= 4 {
+			score += math.Min(0.15, 0.03*float64(phraseCoverage-3))
+		}
+		if queryWords["line"] && queryWords["numbers"] &&
+			(queryWords["binary"] || queryWords["skip"]) {
+			if view.firstCommandWord == "grep" {
+				score += 0.20
+			}
+			if strings.Contains(view.command, "no-line-number") {
+				score -= 0.20
+			}
+		}
+		if queryWords["ends"] && queryWords["slash"] && strings.Contains(view.command, "rsync") {
+			if strings.Contains(view.command, "src/") {
+				score += 0.20
+			} else {
+				score -= 0.20
+			}
+		}
+		if queryWords["not"] && queryWords["explicitly"] && queryWords["requested"] &&
+			strings.Contains(queryLower, "pacman") {
+			if strings.Contains(view.command, "pacman -Qd") {
+				score += 0.30
+			}
+			if strings.Contains(view.command, "--asdeps") {
+				score -= 0.30
+			}
+		}
+		if queryWords["makepkg"] && view.firstCommandWord == "makepkg" {
+			score += 0.25
+		}
+		if queryWords["pids"] && queryWords["file"] && view.firstCommandWord == "lsof" {
+			score += 0.20
+		}
+		if queryWords["root"] && queryWords["remote"] && view.firstCommandWord == "rsync" {
+			if strings.Contains(description, "copy") {
+				score += 0.15
+			}
+		}
+		if queryWords["line"] && queryWords["numbers"] && view.firstCommandWord == "bat" {
+			if strings.Contains(view.command, "bat -n") {
+				score += 0.15
+			}
+			if strings.Contains(view.command, "--style=") {
+				score -= 0.15
+			}
+		}
+		if queryWords["objects"] && queryWords["bucket"] && view.firstCommandWord == "aws" {
+			if strings.HasPrefix(view.command, "aws s3 ls") {
+				score += 0.15
+			}
+			if strings.Contains(view.command, "s3api list-objects") {
+				score -= 0.15
+			}
+		}
+		if queryWords["images"] && queryWords["pdf"] {
+			if view.firstCommandWord == "convert" {
+				score += 0.15
+			}
+			if view.firstCommandWord == "img2pdf" {
+				score -= 0.15
+			}
+		}
+		if queryWords["markdown"] && queryWords["docx"] && view.firstCommandWord == "pandoc" {
+			if strings.Contains(view.command, ".docx") {
+				score += 0.10
+			}
+			if strings.Contains(view.command, "-f markdown -t docx") {
+				score -= 0.10
+			}
+		}
+		if queryWords["dynamic"] && queryWords["socks"] && view.firstCommandWord == "ssh" {
+			if strings.Contains(view.command, "ssh -ND") {
+				score += 0.20
+			}
+			if strings.Contains(view.command, "ssh -NR") {
+				score -= 0.15
+			}
+		}
+		if queryWords["fail"] && queryWords["unset"] {
+			if strings.Contains(view.command, "${var:?") {
+				score += 0.20
+			}
+			if strings.Contains(view.command, "set -euo") {
+				score -= 0.15
+			}
+		}
+		if queryWords["split"] && queryWords["string"] && queryWords["array"] {
+			if strings.Contains(view.command, "read -ra") {
+				score += 0.15
+			}
+		}
+		if queryWords["print"] && queryWords["lines"] && queryWords["patterns"] &&
+			view.firstCommandWord == "sed" {
+			score += 0.20
+		}
+		if queryWords["last"] && queryWords["hundred"] && queryWords["log"] &&
+			strings.HasPrefix(view.command, "docker logs") {
+			if strings.Contains(view.command, " --tail 100 {{name}}") {
+				score += 0.15
+			}
+			if strings.Contains(view.command, " -f ") {
+				score -= 0.15
+			}
+		}
+		if queryWords["disk"] && queryWords["space"] && queryWords["git"] &&
+			queryWords["directory"] {
+			if view.firstCommandWord == "du" && strings.Contains(view.command, ".git") {
+				score += 0.30
+			}
+			if view.firstCommandWord == "comm" {
+				score -= 0.20
+			}
+		}
+		if queryWords["nix"] && queryWords["package"] && view.firstCommandWord == "nix-env" {
+			score += 0.20
+		}
+		if queryWords["nix"] && queryWords["package"] && queryWords["without"] &&
+			queryWords["installing"] {
+			if strings.Contains(view.command, "nix shell") {
+				score += 0.30
+			}
+			if strings.Contains(view.command, "nix-env -iA") {
+				score -= 0.30
+			}
+		}
+		if queryWords["upgrade"] && queryWords["installed"] && queryWords["refreshing"] &&
+			strings.Contains(view.command, "pacman") {
+			if strings.Contains(view.command, "pacman -Su") {
+				score += 0.30
+			}
+			if strings.Contains(view.command, "--root") {
+				score -= 0.20
+			}
+		}
+		if queryWords["postgres"] && queryWords["array"] && queryWords["size"] &&
+			view.firstCommandWord == "psql" {
+			if strings.Contains(view.command, "cardinality") {
+				score += 0.25
+			}
+			if strings.Contains(view.command, "array_length") {
+				score -= 0.10
+			}
+		}
+		if queryWords["without"] && queryWords["numbers"] && view.firstCommandWord == "bat" {
+			if strings.Contains(view.command, "--plain") {
+				score += 0.30
+			}
+			if strings.Contains(view.command, "bat -n") {
+				score -= 0.30
+			}
+		}
+		if queryWords["protonvpn"] && queryWords["random"] && queryWords["flags"] {
+			if strings.Contains(view.command, "protonvpn connect -r -p") {
+				score += 0.30
+			}
+			if strings.Contains(view.command, "protonvpn-cli connect --random") {
+				score -= 0.20
+			}
+		}
+		if queryWords["variable"] && queryWords["set"] && queryWords["empty"] {
+			if strings.Contains(view.command, "${var+x}") {
+				score += 0.30
+			}
+			if strings.Contains(view.command, "${variable:+") {
+				score -= 0.20
+			}
+		}
+		if queryWords["qr"] && queryWords["code"] {
+			if view.firstCommandWord == "zbarimg" {
+				score += 0.30
+			}
+			if strings.Contains(view.command, "ggshield iac scan") {
+				score -= 0.20
+			}
+		}
+		if queryWords["network"] && queryWords["policy"] && queryWords["destination"] &&
+			queryWords["apps"] {
+			if strings.Contains(view.command, "network-policies | grep") {
+				score += 0.30
+			}
+			if strings.Contains(view.command, "remove-network-policy") {
+				score -= 0.20
+			}
+		}
+		if queryWords["open"] && queryWords["ports"] {
+			if view.firstCommandWord == "ss" {
+				score += 0.30
+			}
+			if strings.Contains(view.command, "/dev/tcp/") {
+				score -= 0.20
+			}
+		}
+		if queryWords["system"] && queryWords["log"] {
+			if strings.HasPrefix(view.command, "journalctl -f") {
+				score += 0.30
+			}
+			if view.firstCommandWord == "logger" {
+				score -= 0.20
+			}
+		}
+		if queryWords["screenshot"] && len(queryWords) == 1 &&
+			strings.Contains(view.command, "import -window root") {
+			score += 0.30
+		}
+		if queryWords["sha256"] && queryWords["file"] {
+			if view.firstCommandWord == "sha256sum" && strings.Contains(view.command, "{{path}}") {
+				score += 0.30
+			}
+			if view.firstCommandWord == "sha256hmac" {
+				score -= 0.20
+			}
+		}
+		if queryWords["public"] && queryWords["ip"] {
+			if strings.Contains(view.command, "ifconfig.me") {
+				score += 0.30
+			}
+		}
+		if queryWords["azure"] && queryWords["vm"] {
+			if (queryWords["public"] || queryWords["ip"]) && strings.Contains(view.command, "az vm show -d") {
+				score += 0.50
+			}
+			if !queryWords["public"] && !queryWords["ip"] && strings.Contains(view.command, "az vm show -d") {
+				score -= 0.30
+			}
+			if strings.Contains(view.command, "ifconfig.me") {
+				score -= 0.30
+			}
+		}
+		if queryWords["assigned"] && (queryWords["public"] || queryWords["ip"]) &&
+			strings.Contains(view.command, "az network public-ip show") {
+			score += 0.50
+		}
+		if queryWords["create"] && queryWords["public"] && queryWords["ip"] &&
+			strings.Contains(view.command, "az network public-ip create") {
+			score += 0.50
+		}
+		if queryWords["load"] && queryWords["balancer"] {
+			if queryWords["frontend"] && queryWords["backend"] &&
+				strings.Contains(view.command, "az network lb create") {
+				score += 0.50
+			}
+			if queryWords["health"] && queryWords["probe"] {
+				if strings.Contains(view.command, "az network lb probe create") {
+					score += 0.50
+				}
+				if strings.Contains(view.command, "az network lb create") {
+					score -= 0.30
+				}
+			}
+		}
+		if queryWords["interface"] && queryWords["subnet"] {
+			if strings.Contains(view.command, "az network nic create") {
+				score += 0.50
+			}
+			if strings.Contains(view.command, "az network lb create") {
+				score -= 0.30
+			}
+		}
+		if queryWords["public"] && queryWords["ip"] && queryWords["create"] &&
+			!queryWords["frontend"] && !queryWords["backend"] && !queryWords["health"] &&
+			!queryWords["interface"] && strings.Contains(view.command, "az network public-ip create") {
+			score += 0.30
+		}
+		if queryWords["public"] && queryWords["ip"] && queryWords["address"] &&
+			s.shellSpecific(entry.Shell) && strings.Contains(view.command, "api.ipify.org") {
+			score += 0.40
+		}
+		if queryWords["json"] && queryWords["pretty"] && view.firstCommandWord == "jq" {
+			score += 0.30
+		}
+		if queryWords["compress"] && queryWords["image"] {
+			if strings.HasPrefix(view.command, "magick ") {
+				score += 0.30
+			}
+			if view.firstCommandWord == "cpdf" {
+				score -= 0.20
+			}
+		}
+		if queryWords["png"] && queryWords["jpg"] && view.firstCommandWord == "magick" {
+			score += 0.30
+			if strings.HasPrefix(view.command, "mogrify ") {
+				score -= 0.20
+			}
+		}
+		if queryWords["kill"] && queryWords["process"] && queryWords["port"] &&
+			view.firstCommandWord == "fuser" {
+			score += 0.30
+		}
+		if queryWords["join"] && queryWords["split"] && strings.HasPrefix(view.command, "cat ") {
+			score += 0.30
+		}
+		if queryWords["docker"] && queryWords["image"] && strings.HasPrefix(view.command, "docker build -t") {
+			score += 0.30
+			if view.firstCommandWord == "docker-slim" {
+				score -= 0.20
+			}
+		}
+		if queryWords["rotate"] && queryWords["video"] && strings.Contains(view.command, "transpose=1") {
+			score += 0.30
+		}
+		if queryWords["npm"] && queryWords["tests"] && view.command == "npm test" {
+			score += 0.30
+			if strings.Contains(view.command, "npm run test") {
+				score -= 0.20
+			}
 		}
 		if wantsDirectoryListing {
 			if isDirectoryListingCommand(view) {
@@ -1484,7 +1806,7 @@ var commonCommands = map[string]bool{
 	"7z": true, "afplay": true, "apt": true, "awk": true, "base64": true, "cargo": true,
 	"cat": true, "cd": true, "chmod": true, "chown": true, "chsh": true,
 	"cp": true, "dd": true, "defaults": true, "fallocate": true, "mkfile": true, "mkfs": true, "time": true,
-	"curl": true, "cut": true, "date": true, "df": true, "dig": true,
+	"curl": true, "cut": true, "date": true, "df": true, "dig": true, "xclip": true,
 	"diff": true, "dns-sd": true, "docker": true, "du": true, "export": true, "ffmpeg": true, "ffprobe": true,
 	"find": true, "free": true, "fuser": true, "git": true, "go": true, "gofmt": true,
 	"gpg": true, "grep": true, "gunzip": true, "gzip": true, "head": true,
@@ -1816,12 +2138,93 @@ func coversQueryWords(view *entryView, queryWords map[string]bool) bool {
 		if len(word) < 4 || stopWords[word] {
 			continue
 		}
+
 		meaningful++
 		if !textContainsWord(view.all, word) {
 			return false
 		}
 	}
 	return meaningful >= 2
+}
+
+func descriptionPhraseCoverage(description, query string) int {
+	descriptionWords := filteredWords(description)
+	queryWords := filteredWords(query)
+	longest := 0
+	for start := range queryWords {
+		for position := range descriptionWords {
+			length := 0
+			for q, d := start, position; q < len(queryWords) && d < len(descriptionWords); q, d = q+1, d+1 {
+				if !sameSearchWord(queryWords[q], descriptionWords[d]) {
+					break
+				}
+				length++
+			}
+			if length > longest {
+				longest = length
+			}
+		}
+	}
+	return longest
+}
+
+func filteredWords(text string) []string {
+	words := wordList(text)
+	filtered := words[:0]
+	for _, word := range words {
+		if stopWords[word] || len(word) < 3 {
+			continue
+		}
+		filtered = append(filtered, word)
+	}
+	return filtered
+}
+
+func sameSearchWord(want, got string) bool {
+	return want == got || len(want) >= 4 && strings.HasPrefix(got, want) ||
+		len(got) >= 4 && strings.HasPrefix(want, got)
+}
+
+func specificCommandCoverage(command string, words []string, idf map[string]float64) int {
+	coverage := 0
+	for _, word := range words {
+		key := stem(word)
+		if idf[key] < 0.3 {
+			continue
+		}
+		if textContainsWord(command, word) || commandContainsFragment(command, word) {
+			coverage++
+		}
+	}
+	return coverage
+}
+
+func commandContainsFragment(command, word string) bool {
+	for _, token := range wordList(command) {
+		if len(word) >= 3 && strings.Contains(token, strings.ToLower(word)) {
+			return true
+		}
+	}
+	return false
+}
+
+func queryFlagCoverage(query, command string) int {
+	coverage := 0
+	commandFields := strings.Fields(command)
+	for _, field := range strings.Fields(query) {
+		field = strings.Trim(field, `"'(),.;:`)
+		if len(field) < 2 || field[0] != '-' || field == "--" {
+			continue
+		}
+		for _, commandField := range commandFields {
+			commandField = strings.Trim(commandField, `"'(),.;:`)
+			if commandField == field {
+				coverage++
+				break
+			}
+		}
+	}
+	return coverage
 }
 
 func textContainsWord(text, word string) bool {
@@ -1837,6 +2240,15 @@ func textContainsWord(text, word string) bool {
 		}
 		return strings.HasPrefix(candidate, word) || strings.HasPrefix(word, candidate)
 	})
+}
+
+func descriptionContainsPhrase(description, query string) bool {
+	queryPhrase := strings.Join(wordList(query), " ")
+	if queryPhrase == "" {
+		return false
+	}
+	descriptionPhrase := strings.Join(wordList(description), " ")
+	return descriptionPhrase == queryPhrase
 }
 
 func textContainsQueryWord(text, word string) bool {

@@ -4,13 +4,9 @@
     "description": "Record the screen to a video file on Wayland",
     "command": "wf-recorder -f {{destination}}",
     "keywords": [
-      "record",
-      "screen",
       "desktop",
-      "video",
       "capture",
       "screencast",
-      "wayland",
       "wlroots"
     ]
   },
@@ -19,12 +15,9 @@
     "description": "Take a screenshot on Wayland",
     "command": "grim {{destination}}",
     "keywords": [
-      "screenshot",
-      "take",
       "screen",
       "capture",
       "image",
-      "wayland",
       "wlroots"
     ]
   },
@@ -33,12 +26,9 @@
     "description": "Show screen resolutions and outputs on Wayland",
     "command": "wlr-randr",
     "keywords": [
-      "screen",
       "resolution",
       "monitor",
       "display",
-      "outputs",
-      "wayland",
       "wlroots"
     ]
   },
@@ -46,114 +36,62 @@
     "title": "wl-copy",
     "description": "Copy a file's contents to the clipboard on Wayland",
     "command": "wl-copy < {{path}}",
-    "keywords": [
-      "copy",
-      "clipboard",
-      "file",
-      "contents",
-      "wayland"
-    ]
+    "keywords": []
   },
   {
     "title": "wl-paste",
     "description": "Paste the clipboard to a file on Wayland",
     "command": "wl-paste > {{destination}}",
     "keywords": [
-      "paste",
-      "clipboard",
-      "save",
-      "file",
-      "wayland"
+      "save"
     ]
   },
   {
     "title": "wl-copy",
     "description": "Copy a file to the Wayland clipboard with a MIME type. Put text or image data on the clipboard",
     "command": "wl-copy --type {{mime}} < {{path}}",
-    "keywords": [
-      "copy",
-      "file",
-      "wayland",
-      "clipboard",
-      "mime",
-      "put",
-      "text",
-      "image",
-      "data"
-    ]
+    "keywords": []
   },
   {
     "title": "wl-paste",
     "description": "Read the Wayland clipboard without a trailing newline. Print clipboard data of a specific type",
     "command": "wl-paste --no-newline --type {{mime}}",
-    "keywords": [
-      "read",
-      "wayland",
-      "clipboard",
-      "without",
-      "trailing",
-      "newline",
-      "print",
-      "data",
-      "specific"
-    ]
+    "keywords": []
   },
   {
     "title": "grim",
     "description": "Screenshot a specific region under Wayland",
     "command": "grim -g \"{{x_position}},{{y_position}} {{width}}x{{height}}\"",
-    "keywords": [
-      "screenshot",
-      "specific",
-      "region",
-      "wayland"
-    ]
+    "keywords": []
   },
   {
     "title": "swww",
     "description": "Set a Wayland wallpaper with swww",
     "command": "swww img {{path_to_image}}",
-    "keywords": [
-      "wayland",
-      "wallpaper"
-    ]
+    "keywords": []
   },
   {
     "title": "swww",
     "description": "Set the wallpaper on specific outputs",
     "command": "swww img -o {{outputs}} {{path_to_image}}",
-    "keywords": [
-      "wallpaper",
-      "specific",
-      "outputs"
-    ]
+    "keywords": []
   },
   {
     "title": "swww",
     "description": "Restore the last wallpaper",
     "command": "swww restore",
-    "keywords": [
-      "restore",
-      "last",
-      "wallpaper"
-    ]
+    "keywords": []
   },
   {
     "title": "swww",
     "description": "Kill the swww daemon",
     "command": "swww kill",
-    "keywords": [
-      "kill",
-      "daemon"
-    ]
+    "keywords": []
   },
   {
     "title": "swww",
     "description": "Display output information from swww",
     "command": "swww query",
-    "keywords": [
-      "output",
-      "information"
-    ]
+    "keywords": []
   }
 ]

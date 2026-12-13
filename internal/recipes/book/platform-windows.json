@@ -4,8 +4,6 @@
     "description": "Install a scoop package",
     "command": "scoop install {{package}}",
     "keywords": [
-      "install",
-      "package",
       "windows"
     ]
   },
@@ -14,9 +12,7 @@
     "description": "Update all scoop packages",
     "command": "scoop update --all",
     "keywords": [
-      "update",
       "upgrade",
-      "packages",
       "windows"
     ]
   },
@@ -25,9 +21,7 @@
     "description": "Update Scoop itself along with its buckets.",
     "command": "scoop update",
     "keywords": [
-      "update",
       "refresh",
-      "buckets",
       "windows"
     ]
   },
@@ -36,9 +30,6 @@
     "description": "Add the scoop extras bucket",
     "command": "scoop bucket add extras",
     "keywords": [
-      "add",
-      "bucket",
-      "extras",
       "repository",
       "windows"
     ]
@@ -48,9 +39,6 @@
     "description": "List installed scoop packages",
     "command": "scoop list",
     "keywords": [
-      "list",
-      "installed",
-      "packages",
       "windows"
     ]
   },
@@ -59,10 +47,7 @@
     "description": "Clean up old scoop versions",
     "command": "scoop cleanup --all",
     "keywords": [
-      "clean",
       "cleanup",
-      "old",
-      "versions",
       "disk",
       "windows"
     ]
@@ -73,9 +58,7 @@
     "command": "scoop uninstall {{package}}",
     "keywords": [
       "remove",
-      "uninstall",
       "delete",
-      "package",
       "windows"
     ]
   },
@@ -84,8 +67,6 @@
     "description": "Install a package with winget",
     "command": "winget install --id {{package}}",
     "keywords": [
-      "install",
-      "package",
       "windows"
     ]
   },
@@ -94,9 +75,7 @@
     "description": "Update all winget packages",
     "command": "winget upgrade --all",
     "keywords": [
-      "update",
       "upgrade",
-      "packages",
       "windows"
     ]
   },
@@ -105,9 +84,6 @@
     "description": "List installed winget packages",
     "command": "winget list",
     "keywords": [
-      "list",
-      "installed",
-      "packages",
       "windows"
     ]
   },
@@ -116,9 +92,7 @@
     "description": "Search for a winget package",
     "command": "winget search {{pattern}}",
     "keywords": [
-      "search",
       "find",
-      "package",
       "windows"
     ]
   },
@@ -127,11 +101,8 @@
     "description": "Search files instantly with Everything",
     "command": "es {{pattern}}",
     "keywords": [
-      "search",
       "find",
-      "files",
       "instant",
-      "everything",
       "windows"
     ]
   },
@@ -140,13 +111,9 @@
     "description": "Record the screen to a video file on Windows",
     "command": "ffmpeg -f gdigrab -framerate 30 -i desktop {{destination}}",
     "keywords": [
-      "record",
-      "screen",
       "desktop",
-      "video",
       "capture",
-      "screencast",
-      "windows"
+      "screencast"
     ]
   },
   {
@@ -154,12 +121,9 @@
     "description": "Take a screenshot on Windows",
     "command": "ffmpeg -f gdigrab -i desktop -frames:v 1 {{destination}}",
     "keywords": [
-      "screenshot",
-      "take",
       "screen",
       "capture",
-      "image",
-      "windows"
+      "image"
     ]
   },
   {
@@ -167,9 +131,6 @@
     "description": "Install a package from Chocolatey.",
     "command": "choco install {{package}}",
     "keywords": [
-      "install",
-      "package",
-      "chocolatey",
       "windows"
     ]
   },
@@ -178,11 +139,9 @@
     "description": "Upgrade every Chocolatey package.",
     "command": "choco upgrade all",
     "keywords": [
-      "upgrade",
       "update",
       "all",
       "packages",
-      "chocolatey",
       "windows"
     ]
   },
@@ -191,11 +150,7 @@
     "description": "List the Chocolatey packages installed locally.",
     "command": "choco list --local-only",
     "keywords": [
-      "list",
-      "installed",
       "local",
-      "packages",
-      "chocolatey",
       "windows"
     ]
   },
@@ -203,22 +158,14 @@
     "title": "control",
     "description": "Open the Windows Control Panel.",
     "command": "control",
-    "keywords": [
-      "open",
-      "panel",
-      "windows"
-    ]
+    "keywords": []
   },
   {
     "title": "eventvwr",
     "description": "Open the Windows Event Viewer.",
     "command": "eventvwr",
     "keywords": [
-      "open",
-      "event",
-      "viewer",
-      "logs",
-      "windows"
+      "logs"
     ]
   },
   {
@@ -226,35 +173,20 @@
     "description": "Open Windows Programs and Features.",
     "command": "control appwiz.cpl",
     "keywords": [
-      "open",
-      "programs",
-      "features",
-      "uninstall",
-      "windows"
+      "uninstall"
     ]
   },
   {
     "title": "compmgmt.msc",
     "description": "Open the Windows Computer Management console.",
     "command": "compmgmt.msc",
-    "keywords": [
-      "open",
-      "computer",
-      "management",
-      "console",
-      "windows"
-    ]
+    "keywords": []
   },
   {
     "title": "diskmgmt.msc",
     "description": "Open the Disk Management console for disks, partitions, and volumes.",
     "command": "diskmgmt.msc",
     "keywords": [
-      "open",
-      "disk",
-      "management",
-      "partitions",
-      "volumes",
       "windows"
     ]
   },
@@ -263,11 +195,7 @@
     "description": "Open Windows System Information.",
     "command": "msinfo32",
     "keywords": [
-      "open",
-      "system",
-      "information",
-      "hardware",
-      "windows"
+      "hardware"
     ]
   },
   {
@@ -275,11 +203,6 @@
     "description": "Open System Configuration, including its boot options.",
     "command": "msconfig",
     "keywords": [
-      "open",
-      "system",
-      "configuration",
-      "boot",
-      "options",
       "startup",
       "windows"
     ]
@@ -288,26 +211,15 @@
     "title": "wf.msc",
     "description": "Open Advanced Security for Windows Defender Firewall.",
     "command": "wf.msc",
-    "keywords": [
-      "open",
-      "windows",
-      "defender",
-      "firewall",
-      "advanced",
-      "security"
-    ]
+    "keywords": []
   },
   {
     "title": "winget",
     "description": "Install a package with winget, without license or source prompts.",
     "command": "winget install {{package}} --accept-package-agreements --accept-source-agreements",
     "keywords": [
-      "install",
-      "package",
       "non-interactive",
       "accept",
-      "license",
-      "source",
       "agreements",
       "windows"
     ]
@@ -317,11 +229,6 @@
     "description": "Show a file's version, signature, and metadata with sigcheck.",
     "command": "sigcheck -a {{path}}",
     "keywords": [
-      "show",
-      "version",
-      "signature",
-      "metadata",
-      "file",
       "sysinternals"
     ]
   },
@@ -330,12 +237,6 @@
     "description": "Submit a file hash to VirusTotal with sigcheck, then show the scan result.",
     "command": "sigcheck -vt {{path}}",
     "keywords": [
-      "submit",
-      "file",
-      "hash",
-      "virustotal",
-      "scan",
-      "result",
       "sysinternals"
     ]
   },
@@ -344,12 +245,6 @@
     "description": "Dump every autostart entry from the command line using autorunsc.",
     "command": "autorunsc -accepteula -a *",
     "keywords": [
-      "dump",
-      "every",
-      "autostart",
-      "entry",
-      "command",
-      "line",
       "sysinternals"
     ]
   },
@@ -358,10 +253,6 @@
     "description": "Report the DLLs that a process has loaded, with listdlls.",
     "command": "listdlls {{process}}",
     "keywords": [
-      "report",
-      "dlls",
-      "loaded",
-      "process",
       "sysinternals"
     ]
   },
@@ -370,13 +261,7 @@
     "description": "List every TCP and UDP endpoint without resolving addresses, using tcpvcon.",
     "command": "tcpvcon -a -n",
     "keywords": [
-      "list",
-      "every",
-      "tcp",
-      "udp",
-      "endpoint",
       "resolve",
-      "addresses",
       "sysinternals"
     ]
   },
@@ -385,9 +270,7 @@
     "description": "Defragment one file with contig.",
     "command": "contig {{path}}",
     "keywords": [
-      "defragment",
       "single",
-      "file",
       "sysinternals"
     ]
   },
@@ -396,12 +279,6 @@
     "description": "Dump an event log, such as application, system, or security, with psloglist.",
     "command": "psloglist {{log}}",
     "keywords": [
-      "dump",
-      "event",
-      "log",
-      "application",
-      "system",
-      "security",
       "sysinternals"
     ]
   },
@@ -410,9 +287,6 @@
     "description": "Launch the Process Explorer application.",
     "command": "procexp",
     "keywords": [
-      "launch",
-      "process",
-      "explorer",
       "sysinternals"
     ]
   },
@@ -421,9 +295,6 @@
     "description": "Launch the Process Monitor application.",
     "command": "procmon",
     "keywords": [
-      "launch",
-      "process",
-      "monitor",
       "sysinternals"
     ]
   },
@@ -432,7 +303,6 @@
     "description": "Launch the Autoruns utility.",
     "command": "autoruns",
     "keywords": [
-      "launch",
       "startup",
       "autostart",
       "sysinternals"
@@ -443,7 +313,6 @@
     "description": "Launch the TCPView utility.",
     "command": "tcpview",
     "keywords": [
-      "launch",
       "tcp",
       "connections",
       "sysinternals"
@@ -454,7 +323,6 @@
     "description": "Launch the DiskView utility.",
     "command": "diskview",
     "keywords": [
-      "launch",
       "disk",
       "sysinternals"
     ]
@@ -464,10 +332,6 @@
     "description": "Show, with dumpbin, a summary of the sections and their sizes.",
     "command": "dumpbin /summary {{path}}",
     "keywords": [
-      "show",
-      "summary",
-      "sections",
-      "sizes",
       "visual",
       "studio"
     ]
@@ -477,10 +341,6 @@
     "description": "Show every view that dumpbin makes available.",
     "command": "dumpbin /all {{path}}",
     "keywords": [
-      "show",
-      "every",
-      "available",
-      "view",
       "visual",
       "studio"
     ]
@@ -490,10 +350,6 @@
     "description": "Show the COFF header and optional headers with dumpbin.",
     "command": "dumpbin /headers {{path}}",
     "keywords": [
-      "show",
-      "coff",
-      "optional",
-      "headers",
       "visual",
       "studio"
     ]
@@ -504,10 +360,6 @@
     "command": "dumpbin /exports {{path}}",
     "keywords": [
       "show",
-      "exported",
-      "symbols",
-      "dll",
-      "executable",
       "visual",
       "studio"
     ]
@@ -518,9 +370,6 @@
     "command": "dumpbin /symbols {{path}}",
     "keywords": [
       "show",
-      "coff",
-      "symbol",
-      "table",
       "visual",
       "studio"
     ]
@@ -530,9 +379,6 @@
     "description": "Disassemble the code section by using dumpbin.",
     "command": "dumpbin /disasm {{path}}",
     "keywords": [
-      "disassemble",
-      "code",
-      "section",
       "visual",
       "studio"
     ]
@@ -543,10 +389,6 @@
     "command": "dumpbin /rawdata {{path}}",
     "keywords": [
       "show",
-      "hexadecimal",
-      "raw",
-      "data",
-      "dump",
       "visual",
       "studio"
     ]
@@ -555,117 +397,67 @@
     "title": "sc.exe",
     "description": "Show the status of a Windows service",
     "command": "sc.exe query {{service_name}}",
-    "keywords": [
-      "status",
-      "windows",
-      "service"
-    ]
+    "keywords": []
   },
   {
     "title": "sc.exe",
     "description": "Create a Windows service",
     "command": "sc.exe create {{service_name}} binpath= {{path}}",
-    "keywords": [
-      "windows",
-      "service"
-    ]
+    "keywords": []
   },
   {
     "title": "sc.exe",
     "description": "Delete a Windows service",
     "command": "sc.exe delete {{service_name}}",
-    "keywords": [
-      "delete",
-      "windows",
-      "service"
-    ]
+    "keywords": []
   },
   {
     "title": "sc.exe",
     "description": "Set the type of a Windows service",
     "command": "sc.exe config {{service_name}} type= {{service_type}}",
-    "keywords": [
-      "type",
-      "windows",
-      "service"
-    ]
+    "keywords": []
   },
   {
     "title": "slmgr.vbs",
     "description": "Display current Windows license information",
     "command": "slmgr.vbs /dli",
-    "keywords": [
-      "current",
-      "windows",
-      "license",
-      "information"
-    ]
+    "keywords": []
   },
   {
     "title": "slmgr.vbs",
     "description": "Display the installation ID for the current device",
     "command": "slmgr.vbs /dti",
-    "keywords": [
-      "installation",
-      "id",
-      "current",
-      "device"
-    ]
+    "keywords": []
   },
   {
     "title": "slmgr.vbs",
     "description": "Display the license expiration date and time",
     "command": "slmgr.vbs /xpr",
-    "keywords": [
-      "license",
-      "expiration",
-      "date",
-      "time"
-    ]
+    "keywords": []
   },
   {
     "title": "slmgr.vbs",
     "description": "Install a new Windows product key",
     "command": "slmgr.vbs /ipk {{product_key}}",
-    "keywords": [
-      "install",
-      "new",
-      "windows",
-      "product",
-      "key"
-    ]
+    "keywords": []
   },
   {
     "title": "slmgr.vbs",
     "description": "Activate the Windows license online",
     "command": "slmgr.vbs /ato",
-    "keywords": [
-      "activate",
-      "windows",
-      "license",
-      "online"
-    ]
+    "keywords": []
   },
   {
     "title": "slmgr.vbs",
     "description": "Uninstall the current Windows product key",
     "command": "slmgr.vbs /upk",
-    "keywords": [
-      "uninstall",
-      "current",
-      "windows",
-      "product",
-      "key"
-    ]
+    "keywords": []
   },
   {
     "title": "SumatraPDF",
     "description": "Print a PDF document to the default printer.",
     "command": "SumatraPDF.exe -print-to-default {{path}}",
     "keywords": [
-      "pdf",
-      "document",
-      "printer",
       "windows"
     ]
   },
@@ -674,10 +466,6 @@
     "description": "Print a PDF document to a named printer.",
     "command": "SumatraPDF.exe -print-to \"{{printer}}\" {{path}}",
     "keywords": [
-      "pdf",
-      "document",
-      "named",
-      "printer",
       "windows"
     ]
   },
@@ -688,11 +476,6 @@
     "keywords": [
       "pdf",
       "document",
-      "named",
-      "printer",
-      "pages",
-      "copies",
-      "duplex",
       "windows"
     ]
   }

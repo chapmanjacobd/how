@@ -4,12 +4,8 @@
     "description": "List files in a directory with cmd",
     "command": "dir {{path}}",
     "keywords": [
-      "list",
-      "files",
-      "directory",
       "folder",
-      "contents",
-      "cmd"
+      "contents"
     ]
   },
   {
@@ -17,12 +13,9 @@
     "description": "List files recursively with cmd",
     "command": "dir /s /b {{path}}",
     "keywords": [
-      "list",
-      "files",
       "recursive",
       "directory",
-      "folder",
-      "cmd"
+      "folder"
     ]
   },
   {
@@ -30,12 +23,8 @@
     "description": "Find files by name with cmd",
     "command": "where /r {{path}} {{pattern}}",
     "keywords": [
-      "find",
       "search",
-      "files",
-      "name",
-      "glob",
-      "cmd"
+      "glob"
     ]
   },
   {
@@ -44,11 +33,8 @@
     "command": "rmdir /s /q {{path}}",
     "keywords": [
       "remove",
-      "delete",
-      "directory",
       "folder",
-      "recursive",
-      "cmd"
+      "recursive"
     ]
   },
   {
@@ -56,10 +42,7 @@
     "description": "Delete a file with cmd",
     "command": "del {{path}}",
     "keywords": [
-      "remove",
-      "delete",
-      "file",
-      "cmd"
+      "remove"
     ]
   },
   {
@@ -67,11 +50,9 @@
     "description": "Copy a directory recursively with cmd",
     "command": "xcopy /e /i {{path}} {{destination}}",
     "keywords": [
-      "copy",
       "duplicate",
       "recursive",
-      "folder",
-      "cmd"
+      "folder"
     ]
   },
   {
@@ -79,10 +60,7 @@
     "description": "Move or rename a file or directory with cmd",
     "command": "move {{path}} {{destination}}",
     "keywords": [
-      "rename",
-      "file",
-      "folder",
-      "cmd"
+      "folder"
     ]
   },
   {
@@ -90,11 +68,8 @@
     "description": "Create a directory with cmd",
     "command": "mkdir {{path}}",
     "keywords": [
-      "create",
       "make",
-      "folder",
-      "directory",
-      "cmd"
+      "folder"
     ]
   },
   {
@@ -102,12 +77,8 @@
     "description": "Show an environment variable with cmd",
     "command": "echo %{{name}}%",
     "keywords": [
-      "show",
-      "environment",
-      "variable",
       "env",
-      "value",
-      "cmd"
+      "value"
     ]
   },
   {
@@ -115,11 +86,7 @@
     "description": "Set an environment variable for this session with cmd",
     "command": "set {{name}}={{pattern}}",
     "keywords": [
-      "environment",
-      "variable",
-      "export",
-      "session",
-      "cmd"
+      "export"
     ]
   },
   {
@@ -127,11 +94,7 @@
     "description": "List running processes with cmd",
     "command": "tasklist",
     "keywords": [
-      "list",
-      "show",
-      "processes",
-      "running",
-      "cmd"
+      "show"
     ]
   },
   {
@@ -139,11 +102,7 @@
     "description": "Kill a process by name with cmd",
     "command": "taskkill /IM {{pattern}}",
     "keywords": [
-      "kill",
-      "stop",
-      "process",
-      "name",
-      "cmd"
+      "stop"
     ]
   },
   {
@@ -151,12 +110,8 @@
     "description": "List open ports with cmd",
     "command": "netstat -ano",
     "keywords": [
-      "list",
-      "open",
-      "ports",
       "listening",
-      "network",
-      "cmd"
+      "network"
     ]
   },
   {
@@ -164,12 +119,8 @@
     "description": "Show IP addresses with cmd",
     "command": "ipconfig",
     "keywords": [
-      "show",
-      "ip",
-      "addresses",
       "network",
-      "interface",
-      "cmd"
+      "interface"
     ]
   },
   {
@@ -177,13 +128,10 @@
     "description": "Download a file with cmd",
     "command": "curl -o {{destination}} {{url}}",
     "keywords": [
-      "download",
       "fetch",
       "save",
-      "file",
       "url",
-      "http",
-      "cmd"
+      "http"
     ]
   },
   {
@@ -191,11 +139,7 @@
     "description": "Show the contents of a file with cmd",
     "command": "type {{path}}",
     "keywords": [
-      "show",
-      "contents",
-      "file",
-      "cat",
-      "cmd"
+      "cat"
     ]
   },
   {
@@ -203,13 +147,9 @@
     "description": "Search files for a pattern with cmd",
     "command": "findstr /s /n /c:\"{{pattern}}\" *",
     "keywords": [
-      "search",
       "grep",
       "find",
-      "text",
-      "pattern",
-      "files",
-      "cmd"
+      "text"
     ]
   },
   {
@@ -217,13 +157,10 @@
     "description": "Show system information with cmd",
     "command": "systeminfo",
     "keywords": [
-      "show",
-      "system",
       "kernel",
       "version",
       "info",
-      "windows",
-      "cmd"
+      "windows"
     ]
   },
   {
@@ -231,11 +168,8 @@
     "description": "Show the directory tree with cmd",
     "command": "tree {{path}}",
     "keywords": [
-      "show",
-      "directory",
       "files",
-      "recursive",
-      "cmd"
+      "recursive"
     ]
   },
   {
@@ -243,13 +177,9 @@
     "description": "Find files larger than a size with cmd",
     "command": "forfiles /P {{path}} /S /M * /C \"cmd /c if @fsize GTR {{bytes}} echo @path\"",
     "keywords": [
-      "find",
       "large",
       "bigger",
-      "files",
-      "size",
-      "bytes",
-      "cmd"
+      "bytes"
     ]
   },
   {
@@ -257,12 +187,8 @@
     "description": "Show free disk space with cmd",
     "command": "fsutil volume diskfree %SystemDrive%",
     "keywords": [
-      "disk",
-      "free",
-      "space",
       "volume",
-      "usage",
-      "cmd"
+      "usage"
     ]
   },
   {
@@ -270,12 +196,8 @@
     "description": "Extract a zip or tar archive with cmd",
     "command": "tar -xf {{path}} -C {{destination}}",
     "keywords": [
-      "extract",
       "unzip",
-      "untar",
-      "archive",
-      "zip",
-      "cmd"
+      "untar"
     ]
   },
   {
@@ -283,13 +205,9 @@
     "description": "Redirect standard output and standard error to nul in cmd.",
     "command": "{{command}} >nul 2>&1",
     "keywords": [
-      "redirect",
       "silence",
       "suppress",
-      "discard",
-      "output",
-      "error",
-      "cmd"
+      "discard"
     ]
   },
   {
@@ -297,11 +215,7 @@
     "description": "Print the previous command's exit code in cmd.",
     "command": "echo %ERRORLEVEL%",
     "keywords": [
-      "print",
-      "exit",
-      "code",
-      "status",
-      "cmd"
+      "status"
     ]
   },
   {
@@ -310,12 +224,8 @@
     "command": "if errorlevel 1 echo ERROR",
     "keywords": [
       "check",
-      "exit",
-      "code",
       "errorlevel",
-      "compare",
-      "error",
-      "cmd"
+      "compare"
     ]
   },
   {
@@ -323,12 +233,7 @@
     "description": "Run another batch program in cmd, then return to the caller.",
     "command": "call {{program}}",
     "keywords": [
-      "run",
-      "another",
-      "batch",
-      "script",
-      "return",
-      "cmd"
+      "script"
     ]
   },
   {
@@ -336,14 +241,8 @@
     "description": "Print lines that do not contain a pattern, using cmd.",
     "command": "findstr /v \"{{pattern}}\" {{path}}",
     "keywords": [
-      "print",
-      "lines",
-      "not",
-      "contain",
-      "pattern",
       "invert",
-      "exclude",
-      "cmd"
+      "exclude"
     ]
   },
   {
@@ -351,42 +250,25 @@
     "description": "Show verbose information about processes with cmd.",
     "command": "tasklist /v",
     "keywords": [
-      "show",
-      "verbose",
       "process",
       "status",
       "user",
       "cpu",
-      "window",
-      "cmd"
+      "window"
     ]
   },
   {
     "title": "tasklist",
     "description": "Filter the process list in cmd by image name.",
     "command": "tasklist /fi \"imagename eq {{pattern}}\"",
-    "keywords": [
-      "filter",
-      "process",
-      "list",
-      "image",
-      "name",
-      "cmd"
-    ]
+    "keywords": []
   },
   {
     "title": "taskkill",
     "description": "Kill every process matching an image-name filter in cmd.",
     "command": "taskkill /fi \"imagename eq {{pattern}}\"",
     "keywords": [
-      "kill",
-      "stop",
-      "every",
-      "process",
-      "image",
-      "name",
-      "filter",
-      "cmd"
+      "stop"
     ]
   },
   {
@@ -394,10 +276,6 @@
     "description": "List the local user accounts using net.",
     "command": "net user",
     "keywords": [
-      "list",
-      "local",
-      "user",
-      "accounts",
       "cmd"
     ]
   },
@@ -406,12 +284,6 @@
     "description": "Show one local account's details and group memberships with net.",
     "command": "net user {{username}}",
     "keywords": [
-      "show",
-      "details",
-      "group",
-      "memberships",
-      "local",
-      "account",
       "user",
       "cmd"
     ]
@@ -421,12 +293,7 @@
     "description": "Refresh every DHCP lease, then re-register the computer's DNS names.",
     "command": "ipconfig /registerdns",
     "keywords": [
-      "refresh",
-      "dhcp",
       "leases",
-      "register",
-      "dns",
-      "names",
       "cmd"
     ]
   },
@@ -435,13 +302,8 @@
     "description": "Show every endpoint with its owning executable and PID.",
     "command": "netstat -bao",
     "keywords": [
-      "show",
-      "every",
       "active",
       "listening",
-      "endpoint",
-      "executable",
-      "pid",
       "cmd"
     ]
   },
@@ -450,11 +312,6 @@
     "description": "Refresh the connection list every second until it is interrupted.",
     "command": "netstat 1",
     "keywords": [
-      "refresh",
-      "connection",
-      "list",
-      "every",
-      "second",
       "continuous",
       "interval",
       "cmd"
@@ -465,15 +322,8 @@
     "description": "Show a stored wireless profile and its security key in plaintext.",
     "command": "netsh wlan show profile name=\"{{ssid}}\" key=clear",
     "keywords": [
-      "show",
-      "stored",
-      "wireless",
       "wifi",
-      "profile",
-      "security",
-      "key",
       "password",
-      "plaintext",
       "cmd"
     ]
   },
@@ -482,11 +332,7 @@
     "description": "List the wireless profiles that are stored.",
     "command": "netsh wlan show profile",
     "keywords": [
-      "list",
-      "stored",
-      "wireless",
       "wifi",
-      "profiles",
       "cmd"
     ]
   },
@@ -495,14 +341,7 @@
     "description": "Show each wireless device, interface, profile, and visible network.",
     "command": "netsh wlan show all",
     "keywords": [
-      "show",
       "every",
-      "wireless",
-      "device",
-      "interface",
-      "profile",
-      "visible",
-      "network",
       "cmd"
     ]
   },
@@ -511,13 +350,7 @@
     "description": "Show the details for every stored wireless profile.",
     "command": "netsh wlan show profile *",
     "keywords": [
-      "show",
-      "details",
-      "every",
-      "stored",
-      "wireless",
       "wifi",
-      "profile",
       "all",
       "cmd"
     ]
@@ -527,11 +360,6 @@
     "description": "Show every domain, private, and public firewall profile.",
     "command": "netsh advfirewall show allprofiles",
     "keywords": [
-      "show",
-      "domain",
-      "private",
-      "public",
-      "firewall",
       "profiles",
       "cmd"
     ]
@@ -541,12 +369,8 @@
     "description": "Show all firewall rules using netsh.",
     "command": "netsh advfirewall firewall show rule name=all",
     "keywords": [
-      "show",
       "every",
-      "firewall",
       "rule",
-      "rules",
-      "all",
       "cmd"
     ]
   },
@@ -555,12 +379,6 @@
     "description": "Allow inbound TCP traffic to a local port using netsh.",
     "command": "netsh advfirewall firewall add rule name=\"{{name}}\" action=allow localport={{port}} protocol=TCP dir=in",
     "keywords": [
-      "allow",
-      "inbound",
-      "tcp",
-      "traffic",
-      "local",
-      "port",
       "firewall",
       "rule",
       "add",
@@ -572,10 +390,6 @@
     "description": "Show a single named firewall rule with netsh.",
     "command": "netsh advfirewall firewall show rule name=\"{{name}}\"",
     "keywords": [
-      "show",
-      "named",
-      "firewall",
-      "rule",
       "name",
       "cmd"
     ]
@@ -585,11 +399,7 @@
     "description": "Delete a single named firewall rule using netsh.",
     "command": "netsh advfirewall firewall delete rule name=\"{{name}}\"",
     "keywords": [
-      "delete",
       "remove",
-      "named",
-      "firewall",
-      "rule",
       "name",
       "cmd"
     ]
@@ -599,10 +409,6 @@
     "description": "Allow inbound traffic for a single program with netsh.",
     "command": "netsh advfirewall firewall add rule name=\"{{name}}\" action=allow program=\"{{path}}\" dir=in",
     "keywords": [
-      "allow",
-      "inbound",
-      "traffic",
-      "program",
       "executable",
       "firewall",
       "rule",
@@ -615,11 +421,6 @@
     "description": "Allow inbound traffic that comes from one remote address with netsh.",
     "command": "netsh advfirewall firewall add rule name=\"{{name}}\" action=allow remoteip={{ip}} dir=in",
     "keywords": [
-      "allow",
-      "inbound",
-      "traffic",
-      "remote",
-      "address",
       "ip",
       "firewall",
       "rule",
@@ -632,11 +433,6 @@
     "description": "Show every interface's IP configuration with netsh.",
     "command": "netsh interface ip show config",
     "keywords": [
-      "show",
-      "ip",
-      "configuration",
-      "every",
-      "interface",
       "cmd"
     ]
   },
@@ -645,10 +441,6 @@
     "description": "List the network interfaces and the states they are in with netsh.",
     "command": "netsh interface show interface",
     "keywords": [
-      "list",
-      "network",
-      "interfaces",
-      "states",
       "cmd"
     ]
   },
@@ -657,9 +449,6 @@
     "description": "Disable a network interface by using netsh.",
     "command": "netsh interface set interface name=\"{{interface}}\" admin=disabled",
     "keywords": [
-      "disable",
-      "network",
-      "interface",
       "admin",
       "cmd"
     ]
@@ -669,11 +458,6 @@
     "description": "Configure an interface with netsh to obtain its address from DHCP.",
     "command": "netsh interface ip set address name=\"{{interface}}\" source=dhcp",
     "keywords": [
-      "configure",
-      "interface",
-      "obtain",
-      "address",
-      "dhcp",
       "cmd"
     ]
   },
@@ -682,14 +466,6 @@
     "description": "Assign a static IPv4 address, subnet mask, and default gateway with netsh.",
     "command": "netsh interface ip set address name=\"{{interface}}\" static {{address}} {{mask}} {{gateway}}",
     "keywords": [
-      "assign",
-      "static",
-      "ipv4",
-      "address",
-      "subnet",
-      "mask",
-      "default",
-      "gateway",
       "interface",
       "cmd",
       "fixed"
@@ -700,15 +476,10 @@
     "description": "Run the optimization that is appropriate for the media on drive C.",
     "command": "defrag c: /o",
     "keywords": [
-      "run",
-      "media",
-      "appropriate",
-      "optimization",
       "optimize",
       "ssd",
       "trim",
       "retrim",
-      "drive",
       "cmd"
     ]
   },
@@ -717,11 +488,6 @@
     "description": "Analyze fragmentation with progress and verbose output only.",
     "command": "defrag c: /a /u /v",
     "keywords": [
-      "analyze",
-      "fragmentation",
-      "only",
-      "progress",
-      "verbose",
       "read",
       "drive",
       "cmd"
@@ -732,11 +498,6 @@
     "description": "Read the reparse-point data of a path using fsutil.",
     "command": "fsutil reparsepoint query {{path}}",
     "keywords": [
-      "read",
-      "reparse",
-      "point",
-      "data",
-      "path",
       "cmd"
     ]
   },
@@ -745,10 +506,6 @@
     "description": "Show, with fsutil, whether a file is marked sparse.",
     "command": "fsutil sparse queryflag {{path}}",
     "keywords": [
-      "show",
-      "file",
-      "marked",
-      "sparse",
       "flag",
       "cmd"
     ]
@@ -758,9 +515,6 @@
     "description": "Dismount a volume with fsutil so it can be serviced.",
     "command": "fsutil volume dismount {{drive}}:",
     "keywords": [
-      "dismount",
-      "volume",
-      "serviced",
       "drive",
       "cmd"
     ]
@@ -770,10 +524,6 @@
     "description": "List the minifilter drivers that are loaded, with fltmc.",
     "command": "fltmc filters",
     "keywords": [
-      "list",
-      "loaded",
-      "minifilter",
-      "drivers",
       "filter",
       "cmd"
     ]

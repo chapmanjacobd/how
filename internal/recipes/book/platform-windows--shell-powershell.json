@@ -4,10 +4,8 @@
     "description": "Install scoop in PowerShell",
     "command": "Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression",
     "keywords": [
-      "install",
       "package",
       "manager",
-      "powershell",
       "windows"
     ]
   },
@@ -16,12 +14,8 @@
     "description": "Install the Everything PowerShell module",
     "command": "Install-Module PSEverything -Scope CurrentUser",
     "keywords": [
-      "install",
-      "module",
-      "everything",
       "search",
-      "files",
-      "powershell"
+      "files"
     ]
   },
   {
@@ -29,10 +23,6 @@
     "description": "Install the PowerTab completion module",
     "command": "Install-Module PowerTab -Scope CurrentUser",
     "keywords": [
-      "install",
-      "module",
-      "powertab",
-      "completion",
       "tab",
       "powershell"
     ]
@@ -42,12 +32,7 @@
     "description": "Use the menu for Tab completion in PowerShell",
     "command": "Set-PSReadLineKeyHandler -Key Tab -Function MenuComplete",
     "keywords": [
-      "use",
-      "menu",
-      "tab",
-      "completion",
-      "psreadline",
-      "powershell"
+      "psreadline"
     ]
   },
   {
@@ -55,12 +40,8 @@
     "description": "Enable PowerShell history-based command predictions",
     "command": "Set-PSReadLineOption -PredictionSource History",
     "keywords": [
-      "enable",
-      "history",
-      "predictions",
       "autosuggest",
-      "psreadline",
-      "powershell"
+      "psreadline"
     ]
   },
   {
@@ -68,12 +49,7 @@
     "description": "Show PowerShell predictions in a list view",
     "command": "Set-PSReadLineOption -PredictionViewStyle ListView",
     "keywords": [
-      "show",
-      "predictions",
-      "list",
-      "view",
-      "psreadline",
-      "powershell"
+      "psreadline"
     ]
   },
   {
@@ -81,13 +57,8 @@
     "description": "Use grep to search text in PowerShell",
     "command": "Set-Alias grep Select-String",
     "keywords": [
-      "use",
-      "grep",
       "alias",
-      "search",
-      "text",
-      "select-string",
-      "powershell"
+      "select-string"
     ]
   },
   {
@@ -95,11 +66,7 @@
     "description": "Enable zoxide directory navigation in PowerShell",
     "command": "Invoke-Expression (& { (zoxide init powershell | Out-String) })",
     "keywords": [
-      "enable",
-      "directory",
-      "navigation",
-      "init",
-      "powershell"
+      "init"
     ]
   },
   {
@@ -107,10 +74,7 @@
     "description": "Enable the starship prompt in PowerShell",
     "command": "Invoke-Expression (&starship init powershell)",
     "keywords": [
-      "enable",
-      "prompt",
-      "init",
-      "powershell"
+      "init"
     ]
   },
   {
@@ -118,10 +82,8 @@
     "description": "Enable direnv in PowerShell",
     "command": "Invoke-Expression \"$(direnv hook pwsh)\"",
     "keywords": [
-      "enable",
       "hook",
-      "environment",
-      "powershell"
+      "environment"
     ]
   },
   {
@@ -129,11 +91,7 @@
     "description": "Enable atuin history search in PowerShell",
     "command": "Invoke-Expression (& { (atuin init powershell | Out-String) })",
     "keywords": [
-      "enable",
-      "history",
-      "search",
-      "init",
-      "powershell"
+      "init"
     ]
   },
   {
@@ -141,11 +99,6 @@
     "description": "Install the GNU Rust toolchain on Windows",
     "command": "rustup set default-host x86_64-pc-windows-gnu; rustup toolchain install stable-gnu; rustup default stable-x86_64-pc-windows-gnu",
     "keywords": [
-      "install",
-      "gnu",
-      "rust",
-      "toolchain",
-      "windows",
       "powershell"
     ]
   },
@@ -154,12 +107,7 @@
     "description": "Copy a file's contents to the clipboard with PowerShell",
     "command": "Get-Content {{path}} -Raw | Set-Clipboard",
     "keywords": [
-      "copy",
-      "clipboard",
-      "file",
-      "contents",
-      "windows",
-      "powershell"
+      "windows"
     ]
   },
   {
@@ -167,12 +115,8 @@
     "description": "Paste the clipboard to a file with PowerShell",
     "command": "Get-Clipboard > {{destination}}",
     "keywords": [
-      "paste",
-      "clipboard",
       "save",
-      "file",
-      "windows",
-      "powershell"
+      "windows"
     ]
   },
   {
@@ -180,12 +124,6 @@
     "description": "List the Windows features whose names match a substring",
     "command": "Get-WindowsFeature | Where-Object Name -like '*{{search}}*' | Select-Object Name",
     "keywords": [
-      "list",
-      "windows",
-      "features",
-      "names",
-      "match",
-      "substring",
       "search"
     ]
   },
@@ -194,37 +132,21 @@
     "description": "Remove a Windows feature",
     "command": "Remove-WindowsFeature {{feature}}",
     "keywords": [
-      "remove",
-      "uninstall",
-      "windows",
-      "feature"
+      "uninstall"
     ]
   },
   {
     "title": "net.webrequest",
     "description": "Set a PowerShell process proxy that is not configured in Internet Options",
     "command": "[net.webrequest]::defaultwebproxy = new-object net.webproxy \"http://{{proxy_host}}:{{port}}\"",
-    "keywords": [
-      "set",
-      "powershell",
-      "process",
-      "proxy",
-      "not",
-      "internet",
-      "options"
-    ]
+    "keywords": []
   },
   {
     "title": "net.webrequest",
     "description": "Authenticate a PowerShell proxy with the logged-in Windows credentials",
     "command": "[net.webrequest]::defaultwebproxy.credentials = [net.credentialcache]::defaultcredentials",
     "keywords": [
-      "authenticate",
-      "powershell",
-      "proxy",
-      "logged-in",
-      "windows",
-      "credentials"
+      "logged-in"
     ]
   },
   {
@@ -232,11 +154,6 @@
     "description": "Authenticate a PowerShell proxy with explicit credentials",
     "command": "[net.webrequest]::defaultwebproxy.credentials = new-object net.networkcredential '{{username}}', '{{password}}'",
     "keywords": [
-      "authenticate",
-      "powershell",
-      "proxy",
-      "explicit",
-      "credentials",
       "username",
       "password"
     ]

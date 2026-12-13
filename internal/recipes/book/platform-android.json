@@ -3,40 +3,21 @@
     "title": "pm",
     "description": "Print an Android package's APK path.",
     "command": "pm path {{package}}",
-    "keywords": [
-      "path",
-      "print",
-      "apk",
-      "android",
-      "package"
-    ]
+    "keywords": []
   },
   {
     "title": "termux-setup-storage",
     "description": "Grant Termux access to the shared storage on Android.",
     "command": "termux-setup-storage",
-    "keywords": [
-      "termux",
-      "shared",
-      "storage",
-      "android",
-      "access",
-      "grant"
-    ]
+    "keywords": []
   },
   {
     "title": "termux-chroot",
     "description": "Start a shell in Termux with a conventional filesystem layout.",
     "command": "termux-chroot",
     "keywords": [
-      "termux",
       "chroot",
-      "filesystem",
-      "layout",
-      "android",
-      "start",
-      "shell",
-      "conventional"
+      "android"
     ]
   },
   {
@@ -44,9 +25,6 @@
     "description": "List the USB devices that Termux can see.",
     "command": "termux-usb -l",
     "keywords": [
-      "usb",
-      "devices",
-      "termux",
       "android",
       "visible"
     ]
@@ -55,25 +33,13 @@
     "title": "termux-usb",
     "description": "Request permission to access a USB device in Termux.",
     "command": "termux-usb -r {{device}}",
-    "keywords": [
-      "request",
-      "permission",
-      "usb",
-      "device",
-      "termux",
-      "access"
-    ]
+    "keywords": []
   },
   {
     "title": "termux-usb",
     "description": "Run a program that has access to a Termux USB device.",
     "command": "termux-usb -e {{executable}} {{device}}",
     "keywords": [
-      "program",
-      "usb",
-      "device",
-      "termux",
-      "access",
       "executable"
     ]
   }

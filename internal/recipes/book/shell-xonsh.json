@@ -4,11 +4,8 @@
     "description": "Run a xonsh command from another shell",
     "command": "xonsh -c 'echo hello'",
     "keywords": [
-      "run",
       "execute",
-      "command",
-      "one-liner",
-      "shell"
+      "one-liner"
     ]
   },
   {
@@ -16,11 +13,8 @@
     "description": "Set a variable in xonsh",
     "command": "$NAME = 'value'",
     "keywords": [
-      "set",
       "create",
-      "variable",
-      "assign",
-      "xonsh"
+      "assign"
     ]
   },
   {
@@ -28,11 +22,8 @@
     "description": "Delete a variable in xonsh",
     "command": "del $NAME",
     "keywords": [
-      "delete",
       "remove",
-      "variable",
-      "unset",
-      "xonsh"
+      "unset"
     ]
   },
   {
@@ -40,12 +31,8 @@
     "description": "Add a directory to PATH in xonsh",
     "command": "$PATH.append('/opt/bin')",
     "keywords": [
-      "add",
       "append",
-      "path",
-      "directory",
-      "environment",
-      "xonsh"
+      "environment"
     ]
   },
   {
@@ -53,12 +40,8 @@
     "description": "Prepend a directory to PATH in xonsh",
     "command": "$PATH.insert(0, '/opt/bin')",
     "keywords": [
-      "prepend",
       "insert",
-      "path",
-      "directory",
-      "environment",
-      "xonsh"
+      "environment"
     ]
   },
   {
@@ -66,11 +49,7 @@
     "description": "Print an environment variable in xonsh",
     "command": "echo $HOME",
     "keywords": [
-      "print",
-      "environment",
-      "variable",
-      "home",
-      "xonsh"
+      "home"
     ]
   },
   {
@@ -78,10 +57,7 @@
     "description": "Create an alias in xonsh",
     "command": "aliases['ll'] = 'ls -la'",
     "keywords": [
-      "create",
-      "alias",
-      "shortcut",
-      "xonsh"
+      "shortcut"
     ]
   },
   {
@@ -89,10 +65,8 @@
     "description": "Create several aliases in xonsh",
     "command": "aliases |= {'g': 'git status -sb', 'gp': 'git pull'}",
     "keywords": [
-      "create",
       "mapping",
-      "git",
-      "xonsh"
+      "git"
     ]
   },
   {
@@ -100,10 +74,7 @@
     "description": "Remove an alias in xonsh",
     "command": "del aliases['ll']",
     "keywords": [
-      "remove",
-      "delete",
-      "alias",
-      "xonsh"
+      "delete"
     ]
   },
   {
@@ -111,12 +82,7 @@
     "description": "Capture command output as a string in xonsh",
     "command": "output = $(ls -l)",
     "keywords": [
-      "capture",
-      "command",
-      "output",
-      "string",
-      "subprocess",
-      "xonsh"
+      "subprocess"
     ]
   },
   {
@@ -124,12 +90,7 @@
     "description": "Capture command output and status in xonsh",
     "command": "result = !(ls -l)",
     "keywords": [
-      "capture",
-      "command",
-      "output",
-      "status",
-      "subprocess",
-      "xonsh"
+      "subprocess"
     ]
   },
   {
@@ -137,11 +98,8 @@
     "description": "Run a subprocess explicitly in xonsh",
     "command": "$[ls -l]",
     "keywords": [
-      "run",
-      "subprocess",
       "command",
-      "explicit",
-      "xonsh"
+      "explicit"
     ]
   },
   {
@@ -149,11 +107,8 @@
     "description": "Run a subprocess without capturing output in xonsh",
     "command": "![ls -l]",
     "keywords": [
-      "run",
-      "subprocess",
       "command",
-      "uncaptured",
-      "xonsh"
+      "uncaptured"
     ]
   },
   {
@@ -161,12 +116,8 @@
     "description": "Insert a Python value into a command in xonsh",
     "command": "echo @(name)",
     "keywords": [
-      "insert",
-      "python",
-      "value",
       "argument",
-      "subprocess",
-      "xonsh"
+      "subprocess"
     ]
   },
   {
@@ -174,33 +125,21 @@
     "description": "Run the command produced by command substitution in xonsh",
     "command": "@$(which ls)",
     "keywords": [
-      "run",
-      "command",
-      "substitution",
-      "python",
-      "xonsh"
+      "python"
     ]
   },
   {
     "title": "print",
     "description": "Evaluate Python code in xonsh",
     "command": "print(1 + 1)",
-    "keywords": [
-      "evaluate",
-      "python",
-      "code",
-      "xonsh"
-    ]
+    "keywords": []
   },
   {
     "title": "for",
     "description": "Loop with Python in xonsh",
     "command": "for i in range(3):\\n    print(i)",
     "keywords": [
-      "loop",
-      "python",
-      "range",
-      "xonsh"
+      "range"
     ]
   },
   {
@@ -208,11 +147,7 @@
     "description": "Run a command with subprocess in xonsh",
     "command": "subprocess.run(['ls', '-l'])",
     "keywords": [
-      "run",
-      "command",
-      "subprocess",
-      "python",
-      "xonsh"
+      "python"
     ]
   },
   {
@@ -220,11 +155,7 @@
     "description": "Glob files with a glob literal in xonsh",
     "command": "g`*.py`",
     "keywords": [
-      "glob",
-      "files",
-      "pattern",
-      "literal",
-      "xonsh"
+      "pattern"
     ]
   },
   {
@@ -232,12 +163,7 @@
     "description": "Match files with a regular expression in xonsh",
     "command": "`.*\\.txt$`",
     "keywords": [
-      "match",
-      "files",
-      "regex",
-      "regular",
-      "expression",
-      "xonsh"
+      "regex"
     ]
   },
   {
@@ -245,11 +171,7 @@
     "description": "Create a path literal in xonsh",
     "command": "p'/tmp/file.txt'",
     "keywords": [
-      "create",
-      "path",
-      "literal",
-      "pathlib",
-      "xonsh"
+      "pathlib"
     ]
   },
   {
@@ -257,11 +179,7 @@
     "description": "Create a directory with pathlib in xonsh",
     "command": "p'/tmp/newdir'.mkdir(parents=True, exist_ok=True)",
     "keywords": [
-      "create",
-      "directory",
-      "pathlib",
-      "mkdir",
-      "xonsh"
+      "mkdir"
     ]
   },
   {
@@ -269,11 +187,7 @@
     "description": "Check whether a path exists in xonsh",
     "command": "p'/tmp/file.txt'.exists()",
     "keywords": [
-      "check",
-      "path",
-      "exists",
-      "pathlib",
-      "xonsh"
+      "pathlib"
     ]
   },
   {
@@ -281,11 +195,7 @@
     "description": "Read a file with pathlib in xonsh",
     "command": "p'/tmp/file.txt'.read_text()",
     "keywords": [
-      "read",
-      "file",
-      "pathlib",
-      "text",
-      "xonsh"
+      "text"
     ]
   },
   {
@@ -293,11 +203,7 @@
     "description": "Write a file with pathlib in xonsh",
     "command": "p'/tmp/file.txt'.write_text('hello')",
     "keywords": [
-      "write",
-      "file",
-      "pathlib",
-      "text",
-      "xonsh"
+      "text"
     ]
   },
   {
@@ -305,10 +211,7 @@
     "description": "Import a Python module in xonsh",
     "command": "import json",
     "keywords": [
-      "python",
-      "module",
-      "json",
-      "xonsh"
+      "json"
     ]
   },
   {
@@ -316,11 +219,7 @@
     "description": "Parse JSON from a command in xonsh",
     "command": "json.loads($(cat config.json))",
     "keywords": [
-      "parse",
-      "json",
-      "command",
-      "python",
-      "xonsh"
+      "python"
     ]
   },
   {
@@ -328,11 +227,7 @@
     "description": "Fetch and parse JSON in xonsh",
     "command": "$(@json curl https://example.com/data.json)",
     "keywords": [
-      "fetch",
-      "parse",
-      "json",
-      "http",
-      "xonsh"
+      "http"
     ]
   },
   {
@@ -340,11 +235,7 @@
     "description": "Parse JSON lines in xonsh",
     "command": "$(@jsonl cat data.jsonl)",
     "keywords": [
-      "parse",
-      "json",
-      "lines",
-      "jsonl",
-      "xonsh"
+      "jsonl"
     ]
   },
   {
@@ -352,58 +243,34 @@
     "description": "Parse YAML in xonsh",
     "command": "$(@yaml cat config.yaml)",
     "keywords": [
-      "parse",
-      "yaml",
-      "file",
-      "xonsh"
+      "file"
     ]
   },
   {
     "title": "json.dumps",
     "description": "Print a Python object as JSON in xonsh",
     "command": "echo @(json.dumps(data))",
-    "keywords": [
-      "print",
-      "python",
-      "object",
-      "json",
-      "xonsh"
-    ]
+    "keywords": []
   },
   {
     "title": "$XONSH_SUBPROC_OUTPUT_FORMAT",
     "description": "Return command output as a list of lines in xonsh",
     "command": "$XONSH_SUBPROC_OUTPUT_FORMAT = 'list_lines'",
-    "keywords": [
-      "return",
-      "command",
-      "output",
-      "list",
-      "lines",
-      "xonsh"
-    ]
+    "keywords": []
   },
   {
     "title": "$PROMPT",
     "description": "Set a custom prompt in xonsh",
     "command": "$PROMPT = '{cwd} > '",
-    "keywords": [
-      "set",
-      "custom",
-      "prompt",
-      "xonsh"
-    ]
+    "keywords": []
   },
   {
     "title": "$UPDATE_OS_ENVIRON",
     "description": "Update os.environ from xonsh variables",
     "command": "$UPDATE_OS_ENVIRON = True",
     "keywords": [
-      "update",
       "environment",
-      "variables",
-      "python",
-      "xonsh"
+      "python"
     ]
   },
   {
@@ -411,11 +278,7 @@
     "description": "Read a value from the xonsh environment mapping",
     "command": "@.env['HOME']",
     "keywords": [
-      "read",
-      "environment",
-      "mapping",
-      "session",
-      "xonsh"
+      "session"
     ]
   },
   {
@@ -423,11 +286,7 @@
     "description": "Import a module through the xonsh session in xonsh",
     "command": "@.imp.json.loads('{\"a\": 1}')",
     "keywords": [
-      "import",
-      "module",
-      "session",
-      "python",
-      "xonsh"
+      "python"
     ]
   },
   {
@@ -435,10 +294,8 @@
     "description": "Reload the xonsh configuration",
     "command": "source ~/.xonshrc",
     "keywords": [
-      "reload",
       "config",
-      "rc",
-      "xonsh"
+      "rc"
     ]
   },
   {
@@ -446,33 +303,23 @@
     "description": "Load the XDG xonsh configuration",
     "command": "source ~/.config/xonsh/rc.xsh",
     "keywords": [
-      "load",
       "config",
-      "xdg",
-      "rc",
-      "xonsh"
+      "rc"
     ]
   },
   {
     "title": "history",
     "description": "Show command history in xonsh",
     "command": "history show",
-    "keywords": [
-      "show",
-      "command",
-      "xonsh"
-    ]
+    "keywords": []
   },
   {
     "title": "showcmd",
     "description": "Show how xonsh parses a command",
     "command": "showcmd echo hi",
     "keywords": [
-      "show",
       "parse",
-      "command",
-      "debug",
-      "xonsh"
+      "debug"
     ]
   },
   {
@@ -480,11 +327,8 @@
     "description": "Replace xonsh with another process",
     "command": "xexec bash",
     "keywords": [
-      "replace",
       "exec",
-      "process",
-      "bash",
-      "xonsh"
+      "bash"
     ]
   },
   {
@@ -492,8 +336,7 @@
     "description": "Exit xonsh",
     "command": "exit",
     "keywords": [
-      "quit",
-      "xonsh"
+      "quit"
     ]
   },
   {
@@ -501,11 +344,9 @@
     "description": "Measure how long a command takes in xonsh",
     "command": "timeit {{command}}",
     "keywords": [
-      "measure",
       "time",
       "duration",
-      "benchmark",
-      "xonsh"
+      "benchmark"
     ]
   },
   {
@@ -513,11 +354,8 @@
     "description": "Change directory by typing its name in xonsh",
     "command": "$AUTO_CD = True",
     "keywords": [
-      "change",
-      "directory",
       "auto",
-      "cd",
-      "xonsh"
+      "cd"
     ]
   },
   {
@@ -525,10 +363,7 @@
     "description": "Confirm completion selections in xonsh",
     "command": "$COMPLETIONS_CONFIRM = True",
     "keywords": [
-      "confirm",
-      "completion",
-      "selection",
-      "xonsh"
+      "selection"
     ]
   },
   {
@@ -537,32 +372,22 @@
     "command": "$XONSH_AUTOPAIR = True",
     "keywords": [
       "automatic",
-      "brackets",
-      "pair",
-      "xonsh"
+      "pair"
     ]
   },
   {
     "title": "$MULTILINE_PROMPT",
     "description": "Set the xonsh multiline prompt",
     "command": "$MULTILINE_PROMPT = '... '",
-    "keywords": [
-      "set",
-      "multiline",
-      "prompt",
-      "xonsh"
-    ]
+    "keywords": []
   },
   {
     "title": "$XONSH_SHOW_TRACEBACK",
     "description": "Show Python tracebacks in xonsh",
     "command": "$XONSH_SHOW_TRACEBACK = True",
     "keywords": [
-      "show",
-      "python",
       "traceback",
-      "error",
-      "xonsh"
+      "error"
     ]
   },
   {
@@ -570,22 +395,13 @@
     "description": "Show the current xonsh environment",
     "command": "xcontext",
     "keywords": [
-      "show",
-      "current",
-      "environment",
-      "session",
-      "xonsh"
+      "session"
     ]
   },
   {
     "title": "xonfig",
     "description": "Show xonsh configuration information",
     "command": "xonfig info",
-    "keywords": [
-      "show",
-      "configuration",
-      "information",
-      "xonsh"
-    ]
+    "keywords": []
   }
 ]

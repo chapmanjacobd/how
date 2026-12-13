@@ -4,10 +4,6 @@
     "description": "Show lines only in the first file",
     "command": "comm -23 <(sort {{path}}) <(sort {{destination}})",
     "keywords": [
-      "lines",
-      "only",
-      "first",
-      "file",
       "difference",
       "compare"
     ]
@@ -17,10 +13,6 @@
     "description": "Show lines common to both files",
     "command": "comm -12 <(sort {{path}}) <(sort {{destination}})",
     "keywords": [
-      "lines",
-      "common",
-      "both",
-      "files",
       "intersection",
       "compare"
     ]
@@ -31,10 +23,6 @@
     "command": "for f in *; do mv -- \"$f\" \"${f// /_}\"; done",
     "keywords": [
       "rename",
-      "replace",
-      "spaces",
-      "underscores",
-      "filenames",
       "batch"
     ]
   },
@@ -43,7 +31,6 @@
     "description": "Print each PATH entry on its own line",
     "command": "tr ':' '\\n' <<< \"$PATH\"",
     "keywords": [
-      "path",
       "entries",
       "list",
       "environment"
@@ -54,9 +41,7 @@
     "description": "Create a command alias",
     "command": "alias {{name}}='{{command}}'",
     "keywords": [
-      "create",
-      "shortcut",
-      "command"
+      "shortcut"
     ]
   },
   {
@@ -64,11 +49,8 @@
     "description": "Rerun the previous command",
     "command": "!!",
     "keywords": [
-      "rerun",
       "repeat",
-      "previous",
       "last",
-      "command",
       "bang"
     ]
   },
@@ -77,10 +59,7 @@
     "description": "Rerun a command by history number",
     "command": "!{{count}}",
     "keywords": [
-      "rerun",
       "repeat",
-      "command",
-      "number",
       "bang"
     ]
   },
@@ -89,13 +68,8 @@
     "description": "Rerun the last command that starts with a prefix",
     "command": "!{{pattern}}",
     "keywords": [
-      "rerun",
       "repeat",
-      "last",
-      "command",
-      "starts",
       "started",
-      "prefix",
       "bang",
       "git"
     ]
@@ -105,10 +79,6 @@
     "description": "Close the shell but leave background jobs running",
     "command": "disown -a && exit",
     "keywords": [
-      "close",
-      "shell",
-      "background",
-      "jobs",
       "exit"
     ]
   },
@@ -117,10 +87,7 @@
     "description": "Convert ANSI-colored text to a PNG.",
     "command": "textimg $'\\x1b[31mRED\\x1b[0m' -o {{destination}}",
     "keywords": [
-      "convert",
       "ansi-colored",
-      "text",
-      "png",
       "output",
       "format",
       "follows"
@@ -131,12 +98,7 @@
     "description": "Translate a literal string with an explicit source and target language.",
     "command": "deepl -F {{source_lang}} -T {{target_lang}} -s <<< '{{text}}'",
     "keywords": [
-      "deepl-cli",
-      "translate",
-      "literal",
-      "string",
-      "explicit",
-      "source"
+      "deepl-cli"
     ]
   },
   {
@@ -144,13 +106,7 @@
     "description": "Translate a literal string and let DeepL detect the source language.",
     "command": "deepl -T {{target_lang}} -s <<< '{{text}}'",
     "keywords": [
-      "deepl-cli",
-      "translate",
-      "literal",
-      "string",
-      "let",
-      "detect",
-      "source"
+      "deepl-cli"
     ]
   },
   {
@@ -159,10 +115,7 @@
     "command": "column -t -s $'\\t'",
     "keywords": [
       "align",
-      "columns",
-      "tsv",
-      "padded",
-      "fields"
+      "padded"
     ]
   },
   {
@@ -170,10 +123,7 @@
     "description": "Create a directory, then enter it while following symlinks when changing directory.",
     "command": "mkdir -p -- {{path}} && cd -P -- {{path}}",
     "keywords": [
-      "enter",
       "follow",
-      "symlinks",
-      "directory",
       "path"
     ]
   },
@@ -182,10 +132,8 @@
     "description": "Probe quietly for an available program.",
     "command": "type {{command}} &>/dev/null",
     "keywords": [
-      "available",
       "quiet",
       "lookup",
-      "program",
       "null"
     ]
   },
@@ -194,13 +142,8 @@
     "description": "Reload the startup file of the shell that is currently running.",
     "command": "source \"${HOME}/.$(basename \"$SHELL\")rc\"",
     "keywords": [
-      "reload",
-      "startup",
       "rc",
       "current",
-      "file",
-      "shell",
-      "running",
       "home",
       "basename"
     ]
@@ -210,9 +153,6 @@
     "description": "Quote arguments with shell escaping so they can be reused.",
     "command": "printf '%q ' \"$@\"",
     "keywords": [
-      "quote",
-      "arguments",
-      "shell",
       "escape"
     ]
   },
@@ -221,14 +161,8 @@
     "description": "Convert a hex color to its red, green, and blue values.",
     "command": "hex=\"{{hex}}\"; printf '%d %d %d\\n' 0x${hex:0:2} 0x${hex:2:2} 0x${hex:4:2}",
     "keywords": [
-      "hex",
       "rgb",
-      "color",
-      "substring",
-      "red",
-      "green",
-      "blue",
-      "values"
+      "substring"
     ]
   },
   {
@@ -236,10 +170,7 @@
     "description": "Recalculate the terminal dimensions when SIGWINCH fires.",
     "command": "trap resize SIGWINCH",
     "keywords": [
-      "resize",
-      "sigwinch",
-      "terminal",
-      "dimensions"
+      "resize"
     ]
   },
   {
@@ -247,10 +178,7 @@
     "description": "Assign a Unicode code point to a variable with ANSI-C quoting.",
     "command": "{{name}}=$'\\U{{codepoint}}'",
     "keywords": [
-      "code point",
-      "unicode",
       "character",
-      "variable",
       "ansi-c",
       "escape",
       "codepoint",
@@ -261,58 +189,32 @@
     "title": "history",
     "description": "Recall a command from history by searching for a substring",
     "command": "!?{{string}}?",
-    "keywords": [
-      "recall",
-      "command",
-      "searching",
-      "substring"
-    ]
+    "keywords": []
   },
   {
     "title": "history",
     "description": "Run the previous command with one string replaced by another",
     "command": "^{{string1}}^{{string2}}^",
-    "keywords": [
-      "previous",
-      "command",
-      "string",
-      "replaced",
-      "another"
-    ]
+    "keywords": []
   },
   {
     "title": "history",
     "description": "Show the command at a negative history position and skip execution",
     "command": "!-{{n}}:p",
-    "keywords": [
-      "command",
-      "negative",
-      "position",
-      "skip",
-      "execution"
-    ]
+    "keywords": []
   },
   {
     "title": "let",
     "description": "Use the conditional operator in a shell arithmetic expression",
     "command": "let \"{{result}} = ({{x}} > 10) ? {{x}} : 0\"",
-    "keywords": [
-      "conditional",
-      "operator",
-      "shell",
-      "arithmetic",
-      "expression"
-    ]
+    "keywords": []
   },
   {
     "title": "nvm",
     "description": "Launch the Node.js REPL for a specific version",
     "command": "nvm run {{node_version}} --version",
     "keywords": [
-      "launch",
-      "node.js",
-      "repl",
-      "specific"
+      "node.js"
     ]
   },
   {
@@ -320,11 +222,6 @@
     "description": "Create an X.509 key with a subject alternative name and an in-memory config",
     "command": "openssl req -x509 -out {{domain}}.crt -keyout {{domain}}.key -newkey rsa:2048 -nodes -sha256 -subj \"/CN={{domain}}\" -extensions EXT -config <(printf \"[dn]\\nCN={{domain}}\\n[req]\\ndistinguished_name = dn\\n[EXT]\\nsubjectAltName=DNS:{{domain}}\\nkeyUsage=digitalSignature\\nextendedKeyUsage=serverAuth\")",
     "keywords": [
-      "create",
-      "key",
-      "subject",
-      "alternative",
-      "name",
       "process-substitution"
     ]
   },
@@ -333,10 +230,6 @@
     "description": "Show paths cached but unchanged on disk",
     "command": "comm -23 <(git diff --cached --name-only) <(git diff --name-only)",
     "keywords": [
-      "show",
-      "paths",
-      "unchanged",
-      "disk",
       "process-substitution",
       "git"
     ]

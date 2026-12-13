@@ -8,12 +8,13 @@ import (
 
 func TestCleanKeywords(t *testing.T) {
 	tests := []struct {
-		name    string
-		title   string
-		command string
-		in      []string
-		want    []string
-		removed []string
+		name        string
+		title       string
+		description string
+		command     string
+		in          []string
+		want        []string
+		removed     []string
 	}{
 		{
 			name:    "duplicate tags",
@@ -34,9 +35,10 @@ func TestCleanKeywords(t *testing.T) {
 			removed: []string{"", ""},
 		},
 		{
-			name: "whitespace is normalized",
-			in:   []string{"compress   image", "image"},
-			want: []string{"compress image", "image"},
+			name:    "whitespace is normalized",
+			in:      []string{"compress   image", "image"},
+			want:    []string{"compress", "image"},
+			removed: []string{"image"},
 		},
 		{
 			name: "nil input stays empty",
@@ -94,10 +96,24 @@ func TestCleanKeywords(t *testing.T) {
 			want:    []string{"image"},
 			removed: []string{"--", "??"},
 		},
+		{
+			name:        "multiword keywords split and description terms removed",
+			description: "Print the first ID whose boolean field is true.",
+			in:          []string{"first id true boolean field", "json"},
+			want:        []string{"json"},
+			removed:     []string{"first", "id", "true", "boolean", "field"},
+		},
+		{
+			name:        "keywords already in description are removed",
+			description: "Search manual pages by keyword",
+			in:          []string{"manual", "keyword", "apropos"},
+			want:        []string{"apropos"},
+			removed:     []string{"manual", "keyword"},
+		},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			got, removed := cleanKeywords(tt.title, tt.command, tt.in)
+			got, removed := cleanKeywords(tt.title, tt.description, tt.command, tt.in)
 			if !reflect.DeepEqual(got, tt.want) {
 				t.Errorf("cleanKeywords(%q) = %q, want %q", tt.in, got, tt.want)
 			}
@@ -122,7 +138,7 @@ func TestCleanRemovesExactDuplicateEntries(t *testing.T) {
 	if got, want := result.duplicateEntries, 1; got != want {
 		t.Errorf("duplicateEntries = %d, want %d", got, want)
 	}
-	if got, want := result.entries[0].Keywords, []string{"files"}; !reflect.DeepEqual(got, want) {
+	if got, want := result.entries[0].Keywords, []string{}; !reflect.DeepEqual(got, want) {
 		t.Errorf("keywords = %q, want %q", got, want)
 	}
 	if got, want := result.duplicateCommands, []string{"find {{path}}"}; !reflect.DeepEqual(got, want) {

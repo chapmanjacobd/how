@@ -5,11 +5,8 @@
     "command": "MallocPreScribble=1 {{command}}",
     "keywords": [
       "malloc",
-      "memory",
-      "uninitialized",
       "debug",
-      "scribble",
-      "macos"
+      "scribble"
     ]
   },
   {
@@ -17,11 +14,6 @@
     "description": "Show the bundle ID of the frontmost application",
     "command": "lsappinfo info -only bundleID $(lsappinfo front)",
     "keywords": [
-      "show",
-      "bundle",
-      "id",
-      "frontmost",
-      "application",
       "macos",
       "mac"
     ]
@@ -31,10 +23,6 @@
     "description": "Show the name of the frontmost application",
     "command": "lsappinfo info -only name $(lsappinfo front)",
     "keywords": [
-      "show",
-      "name",
-      "frontmost",
-      "application",
       "macos",
       "mac"
     ]
@@ -44,12 +32,6 @@
     "description": "Load a per-user launch agent in the GUI domain with launchctl bootstrap",
     "command": "launchctl bootstrap gui/$(id -u) {{path}}",
     "keywords": [
-      "load",
-      "launch",
-      "agent",
-      "user",
-      "gui",
-      "bootstrap",
       "service",
       "macos",
       "mac"
@@ -60,12 +42,6 @@
     "description": "Unload a per-user launch agent from the GUI domain with launchctl bootout",
     "command": "launchctl bootout gui/$(id -u)/{{label}}",
     "keywords": [
-      "unload",
-      "launch",
-      "agent",
-      "user",
-      "gui",
-      "bootout",
       "service",
       "macos",
       "mac"
@@ -76,9 +52,6 @@
     "description": "Restart a launch agent",
     "command": "launchctl kickstart -k gui/$(id -u)/{{label}}",
     "keywords": [
-      "restart",
-      "launch",
-      "agent",
       "kickstart",
       "service",
       "macos",
@@ -90,13 +63,8 @@
     "description": "Show a launch agent's configuration with launchctl print",
     "command": "launchctl print gui/$(id -u)/{{label}}",
     "keywords": [
-      "show",
       "inspect",
-      "configuration",
       "details",
-      "launch",
-      "agent",
-      "print",
       "service",
       "macos",
       "mac"
@@ -108,12 +76,6 @@
     "command": "eval \"$({{brew}} shellenv)\"",
     "keywords": [
       "shellenv",
-      "homebrew",
-      "environment",
-      "variables",
-      "load",
-      "current",
-      "shell",
       "eval"
     ]
   }

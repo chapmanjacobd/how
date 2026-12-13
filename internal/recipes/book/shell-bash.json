@@ -4,8 +4,6 @@
     "description": "Reload the shell configuration",
     "command": "source ~/.bashrc",
     "keywords": [
-      "reload",
-      "shell",
       "config",
       "bashrc",
       "profile"
@@ -16,11 +14,8 @@
     "description": "Enable recursive globbing in bash",
     "command": "shopt -s globstar",
     "keywords": [
-      "enable",
-      "recursive",
       "globstar",
       "glob",
-      "bash",
       "shell"
     ]
   },
@@ -29,11 +24,7 @@
     "description": "Delete a command from bash history by number",
     "command": "history -d {{count}}",
     "keywords": [
-      "delete",
-      "remove",
-      "bash",
-      "command",
-      "number"
+      "remove"
     ]
   },
   {
@@ -41,9 +32,6 @@
     "description": "List bash commands matching a pattern",
     "command": "compgen -c | grep {{pattern}}",
     "keywords": [
-      "list",
-      "commands",
-      "bash",
       "search"
     ]
   },
@@ -51,23 +39,13 @@
     "title": "declare",
     "description": "Show a bash variable's value and attributes",
     "command": "declare -p {{name}}",
-    "keywords": [
-      "show",
-      "variable",
-      "value",
-      "attributes",
-      "bash"
-    ]
+    "keywords": []
   },
   {
     "title": "bind",
     "description": "Show bash key bindings matching a pattern",
     "command": "bind -P | grep {{pattern}}",
     "keywords": [
-      "show",
-      "key",
-      "bindings",
-      "bash",
       "search"
     ]
   },
@@ -79,7 +57,6 @@
       "glob",
       "nullglob",
       "wildcard",
-      "bash",
       "shell",
       "option"
     ]
@@ -89,9 +66,6 @@
     "description": "Replace all occurrences of text in a variable",
     "command": "echo \"${var//{{old}}/{{new}}}\"",
     "keywords": [
-      "replace",
-      "all",
-      "variable",
       "substring",
       "string"
     ]
@@ -101,9 +75,6 @@
     "description": "Replace the first occurrence of text in a variable",
     "command": "echo \"${var/{{old}}/{{new}}}\"",
     "keywords": [
-      "replace",
-      "first",
-      "variable",
       "substring",
       "string"
     ]
@@ -113,10 +84,7 @@
     "description": "Substitute text at the start of a bash parameter",
     "command": "echo \"${var/#{{old}}/{{new}}}\"",
     "keywords": [
-      "substitute",
-      "start",
       "beginning",
-      "parameter",
       "expansion"
     ]
   },
@@ -125,9 +93,6 @@
     "description": "Substitute text at the end of a bash parameter",
     "command": "echo \"${var/%{{old}}/{{new}}}\"",
     "keywords": [
-      "substitute",
-      "end",
-      "parameter",
       "expansion"
     ]
   },
@@ -136,8 +101,6 @@
     "description": "Convert a variable to uppercase",
     "command": "echo \"${var^^}\"",
     "keywords": [
-      "uppercase",
-      "variable",
       "string",
       "case"
     ]
@@ -147,8 +110,6 @@
     "description": "Convert a variable to lowercase",
     "command": "echo \"${var,,}\"",
     "keywords": [
-      "lowercase",
-      "variable",
       "string",
       "case"
     ]
@@ -158,10 +119,6 @@
     "description": "Capitalize the first letter of a variable",
     "command": "echo \"${var^}\"",
     "keywords": [
-      "capitalize",
-      "first",
-      "letter",
-      "variable",
       "string"
     ]
   },
@@ -170,10 +127,6 @@
     "description": "Lowercase the first character of a variable",
     "command": "echo \"${var,}\"",
     "keywords": [
-      "lowercase",
-      "first",
-      "character",
-      "variable",
       "string",
       "case"
     ]
@@ -183,11 +136,6 @@
     "description": "Toggle the case of the first character of a variable",
     "command": "echo \"${var~}\"",
     "keywords": [
-      "toggle",
-      "case",
-      "first",
-      "character",
-      "variable",
       "string"
     ]
   },
@@ -196,12 +144,7 @@
     "description": "Toggle the case of every character in a variable",
     "command": "echo \"${var~~}\"",
     "keywords": [
-      "toggle",
-      "case",
-      "every",
       "all",
-      "character",
-      "variable",
       "string",
       "parameter",
       "expansion"
@@ -212,9 +155,6 @@
     "description": "Remove a prefix from a variable",
     "command": "echo \"${var#{{prefix}}}\"",
     "keywords": [
-      "remove",
-      "prefix",
-      "variable",
       "string"
     ]
   },
@@ -223,9 +163,6 @@
     "description": "Remove a suffix from a variable",
     "command": "echo \"${var%{{suffix}}}\"",
     "keywords": [
-      "remove",
-      "suffix",
-      "variable",
       "string"
     ]
   },
@@ -234,9 +171,7 @@
     "description": "Get the filename from a path with parameter expansion",
     "command": "echo \"${var##*/}\"",
     "keywords": [
-      "filename",
       "basename",
-      "path",
       "variable"
     ]
   },
@@ -245,9 +180,7 @@
     "description": "Get the directory from a path with parameter expansion",
     "command": "echo \"${var%/*}\"",
     "keywords": [
-      "directory",
       "dirname",
-      "path",
       "variable"
     ]
   },
@@ -256,9 +189,6 @@
     "description": "Remove the extension from a filename",
     "command": "echo \"${var%.*}\"",
     "keywords": [
-      "remove",
-      "extension",
-      "filename",
       "variable"
     ]
   },
@@ -267,8 +197,6 @@
     "description": "Get the extension from a filename",
     "command": "echo \"${var##*.}\"",
     "keywords": [
-      "extension",
-      "filename",
       "variable"
     ]
   },
@@ -277,14 +205,9 @@
     "description": "Extract a substring counting backward from the end of a variable",
     "command": "echo \"${var: -{{offset}}:{{length}}}\"",
     "keywords": [
-      "substring",
       "slice",
-      "extract",
       "negative",
-      "index",
-      "backward",
-      "end",
-      "variable"
+      "index"
     ]
   },
   {
@@ -292,33 +215,21 @@
     "description": "Fail with a message if a variable is unset or empty",
     "command": "echo \"${var:?{{message}}}\"",
     "keywords": [
-      "fail",
-      "error",
-      "unset",
-      "empty",
-      "variable"
+      "error"
     ]
   },
   {
     "title": "bash",
     "description": "Assign a default value to an unset variable",
     "command": "echo \"${var:=default}\"",
-    "keywords": [
-      "default",
-      "assign",
-      "unset",
-      "variable"
-    ]
+    "keywords": []
   },
   {
     "title": "printf",
     "description": "Quote a string for safe reuse in the shell",
     "command": "printf '%q\\n' \"$var\"",
     "keywords": [
-      "quote",
       "escape",
-      "string",
-      "shell",
       "bash"
     ]
   },
@@ -327,10 +238,7 @@
     "description": "Interpret backslash escapes in a variable",
     "command": "printf '%b\\n' \"$var\"",
     "keywords": [
-      "interpret",
       "escape",
-      "backslash",
-      "variable",
       "bash"
     ]
   },
@@ -339,10 +247,6 @@
     "description": "Test whether a string contains a substring",
     "command": "[[ $str == *{{pattern}}* ]] && echo match",
     "keywords": [
-      "test",
-      "contains",
-      "substring",
-      "string",
       "condition"
     ]
   },
@@ -351,10 +255,6 @@
     "description": "Extract a regex capture group with BASH_REMATCH",
     "command": "[[ $str =~ {{regex}} ]] && echo \"${BASH_REMATCH[1]}\"",
     "keywords": [
-      "extract",
-      "regex",
-      "capture",
-      "group",
       "string"
     ]
   },
@@ -363,9 +263,6 @@
     "description": "Split a string into an array",
     "command": "IFS=, read -ra arr <<< \"$str\"",
     "keywords": [
-      "split",
-      "string",
-      "array",
       "delimiter",
       "comma"
     ]
@@ -375,10 +272,6 @@
     "description": "Join an array into a comma-separated string",
     "command": "IFS=,; echo \"${arr[*]}\"",
     "keywords": [
-      "join",
-      "array",
-      "comma",
-      "string",
       "delimiter"
     ]
   },
@@ -387,10 +280,8 @@
     "description": "Replace newlines in a variable with spaces",
     "command": "echo \"${var//$'\\n'/ }\"",
     "keywords": [
-      "replace",
       "newline",
-      "space",
-      "variable"
+      "space"
     ]
   },
   {
@@ -398,10 +289,7 @@
     "description": "Append an item to a bash array",
     "command": "arr+=(\"{{item}}\")",
     "keywords": [
-      "append",
-      "add",
-      "item",
-      "array"
+      "add"
     ]
   },
   {
@@ -409,10 +297,8 @@
     "description": "Copy a bash array into a new array",
     "command": "copy=(\"${arr[@]}\")",
     "keywords": [
-      "copy",
       "duplicate",
-      "clone",
-      "array"
+      "clone"
     ]
   },
   {
@@ -420,13 +306,9 @@
     "description": "Concatenate two bash arrays into a new array",
     "command": "all=(\"${a[@]}\" \"${b[@]}\")",
     "keywords": [
-      "concatenate",
       "combine",
       "merge",
-      "join",
-      "two",
-      "arrays",
-      "array"
+      "join"
     ]
   },
   {
@@ -434,9 +316,7 @@
     "description": "Print each element of a bash array on its own line",
     "command": "printf '%s\\n' \"${arr[@]}\"",
     "keywords": [
-      "print",
       "elements",
-      "array",
       "lines"
     ]
   },
@@ -445,10 +325,7 @@
     "description": "Count the elements in a bash array",
     "command": "echo \"${#arr[@]}\"",
     "keywords": [
-      "count",
-      "length",
-      "elements",
-      "array"
+      "length"
     ]
   },
   {
@@ -456,10 +333,6 @@
     "description": "Print the size of one element in a bash array",
     "command": "echo \"${#arr[{{index}}]}\"",
     "keywords": [
-      "size",
-      "one",
-      "element",
-      "array",
       "length"
     ]
   },
@@ -468,10 +341,7 @@
     "description": "List the indexes of a bash array",
     "command": "printf '%s\\n' \"${!arr[@]}\"",
     "keywords": [
-      "list",
-      "indexes",
-      "indices",
-      "array"
+      "indices"
     ]
   },
   {
@@ -479,9 +349,7 @@
     "description": "Slice a bash array",
     "command": "printf '%s\\n' \"${arr[@]:1:2}\"",
     "keywords": [
-      "slice",
       "subset",
-      "array",
       "elements"
     ]
   },
@@ -490,11 +358,7 @@
     "description": "Remove an element from a bash array by index",
     "command": "unset 'arr[{{index}}]'",
     "keywords": [
-      "remove",
-      "delete",
-      "element",
-      "index",
-      "array"
+      "delete"
     ]
   },
   {
@@ -502,13 +366,8 @@
     "description": "Remove array elements that match a glob pattern",
     "command": "for i in \"${!arr[@]}\"; do [[ ${arr[i]} == {{pattern}} ]] && unset 'arr[i]'; done",
     "keywords": [
-      "remove",
       "delete",
-      "array",
-      "elements",
-      "matching",
-      "glob",
-      "pattern"
+      "matching"
     ]
   },
   {
@@ -516,10 +375,7 @@
     "description": "Loop over a bash array while preserving spaces",
     "command": "for x in \"${arr[@]}\"; do echo \"$x\"; done",
     "keywords": [
-      "loop",
-      "iterate",
-      "array",
-      "spaces"
+      "iterate"
     ]
   },
   {
@@ -527,12 +383,7 @@
     "description": "Loop over the keys and values of an associative array",
     "command": "for k in \"${!map[@]}\"; do echo \"$k=${map[$k]}\"; done",
     "keywords": [
-      "loop",
-      "iterate",
-      "keys",
-      "values",
-      "associative",
-      "array"
+      "iterate"
     ]
   },
   {
@@ -540,10 +391,6 @@
     "description": "Read NUL-terminated filenames into an array.",
     "command": "mapfile -d '' -t files < <(find {{path}} -type f -print0)",
     "keywords": [
-      "read",
-      "filenames",
-      "nul",
-      "array",
       "find",
       "bash"
     ]
@@ -553,9 +400,6 @@
     "description": "Print a NUL-separated list from an array",
     "command": "printf '%s\\0' \"${arr[@]}\"",
     "keywords": [
-      "print",
-      "nul",
-      "array",
       "xargs"
     ]
   },
@@ -564,8 +408,6 @@
     "description": "Read a file into a variable",
     "command": "var=$(<{{path}})",
     "keywords": [
-      "file",
-      "variable",
       "contents",
       "bash"
     ]
@@ -575,9 +417,6 @@
     "description": "Prompt for input with a timeout",
     "command": "read -r -t {{count}} -p '{{prompt}} ' var",
     "keywords": [
-      "prompt",
-      "input",
-      "timeout",
       "bash"
     ]
   },
@@ -586,10 +425,6 @@
     "description": "Log a command's output and errors while watching it",
     "command": "{{command}} 2>&1 | tee {{log}}",
     "keywords": [
-      "log",
-      "command",
-      "output",
-      "errors",
       "save",
       "bash"
     ]
@@ -599,9 +434,6 @@
     "description": "Log all output from the rest of a script",
     "command": "exec > >(tee -a {{log}}) 2>&1",
     "keywords": [
-      "log",
-      "script",
-      "output",
       "errors",
       "tee",
       "append",
@@ -613,10 +445,6 @@
     "description": "Save standard output and standard error to separate files",
     "command": "{{command}} > {{output}} 2> {{log}}",
     "keywords": [
-      "save",
-      "output",
-      "error",
-      "files",
       "redirect"
     ]
   },
@@ -625,10 +453,6 @@
     "description": "Open a file descriptor dynamically and read from it",
     "command": "exec {fd}<{{path}}; read -r -u \"$fd\" line",
     "keywords": [
-      "open",
-      "file",
-      "descriptor",
-      "read",
       "dynamic",
       "bash"
     ]
@@ -638,10 +462,6 @@
     "description": "Check whether a TCP port is open using bash",
     "command": "(exec 3<>/dev/tcp/{{host}}/{{port}}) 2>/dev/null && echo open",
     "keywords": [
-      "check",
-      "tcp",
-      "port",
-      "open",
       "network"
     ]
   },
@@ -650,9 +470,6 @@
     "description": "Check a bash script for syntax errors without running it",
     "command": "bash -n {{path}}",
     "keywords": [
-      "check",
-      "syntax",
-      "script",
       "validate"
     ]
   },
@@ -661,10 +478,6 @@
     "description": "Run a command in a login shell",
     "command": "bash -lc '{{command}}'",
     "keywords": [
-      "run",
-      "command",
-      "login",
-      "shell",
       "profile"
     ]
   },
@@ -673,12 +486,7 @@
     "description": "Run a command in a directory without changing the current directory",
     "command": "(cd {{path}} && {{command}})",
     "keywords": [
-      "run",
-      "command",
-      "directory",
-      "subshell",
-      "without",
-      "changing"
+      "subshell"
     ]
   },
   {
@@ -688,8 +496,6 @@
     "keywords": [
       "strict",
       "mode",
-      "errors",
-      "unset",
       "pipeline",
       "script",
       "bash"
@@ -700,9 +506,6 @@
     "description": "Disable history expansion in the current shell",
     "command": "set +H",
     "keywords": [
-      "disable",
-      "history",
-      "expansion",
       "bash"
     ]
   },
@@ -711,10 +514,7 @@
     "description": "Disable pathname expansion in the current shell",
     "command": "set -f",
     "keywords": [
-      "disable",
       "glob",
-      "pathname",
-      "expansion",
       "bash"
     ]
   },
@@ -723,10 +523,6 @@
     "description": "Verify that a shell option is enabled",
     "command": "[ -o {{option}} ]",
     "keywords": [
-      "verify",
-      "shell",
-      "option",
-      "enabled",
       "active",
       "bash"
     ]
@@ -736,9 +532,7 @@
     "description": "Inherit the ERR trap in functions and subshells",
     "command": "set -E",
     "keywords": [
-      "inherit",
       "error",
-      "trap",
       "function",
       "subshell",
       "bash"
@@ -749,8 +543,6 @@
     "description": "Run a command when a command fails",
     "command": "trap '{{command}}' ERR",
     "keywords": [
-      "run",
-      "command",
       "error",
       "fail",
       "bash"
@@ -761,12 +553,6 @@
     "description": "Report the source file and line when a command fails",
     "command": "trap 'printf \"ERROR: %s at about %s\\n\" \"${BASH_SOURCE[1]}\" \"${BASH_LINENO[0]}\"' ERR",
     "keywords": [
-      "report",
-      "source",
-      "file",
-      "line",
-      "command",
-      "fails",
       "error",
       "bash"
     ]
@@ -777,7 +563,6 @@
     "command": "shopt -s expand_aliases",
     "keywords": [
       "enable",
-      "aliases",
       "noninteractive",
       "script",
       "bash"
@@ -788,8 +573,6 @@
     "description": "Append history instead of overwriting it",
     "command": "shopt -s histappend",
     "keywords": [
-      "append",
-      "history",
       "file",
       "session",
       "bash"
@@ -800,10 +583,7 @@
     "description": "Check history expansion before running it",
     "command": "shopt -s histverify",
     "keywords": [
-      "check",
       "verify",
-      "history",
-      "expansion",
       "bash"
     ]
   },
@@ -812,9 +592,7 @@
     "description": "Match globs case-insensitively",
     "command": "shopt -s nocaseglob",
     "keywords": [
-      "match",
       "glob",
-      "case",
       "insensitive",
       "case-insensitive",
       "bash"
@@ -825,10 +603,6 @@
     "description": "Include hidden files in glob expansion",
     "command": "shopt -s dotglob",
     "keywords": [
-      "include",
-      "hidden",
-      "files",
-      "glob",
       "bash"
     ]
   },
@@ -837,9 +611,6 @@
     "description": "Fail instead of passing an unmatched glob",
     "command": "shopt -s failglob",
     "keywords": [
-      "fail",
-      "unmatched",
-      "glob",
       "error",
       "bash"
     ]
@@ -849,8 +620,6 @@
     "description": "Change directory by typing its name",
     "command": "shopt -s autocd",
     "keywords": [
-      "change",
-      "directory",
       "autocd",
       "bash"
     ]
@@ -860,8 +629,6 @@
     "description": "Correct typos when changing directories",
     "command": "shopt -s cdspell",
     "keywords": [
-      "correct",
-      "typos",
       "directory",
       "cd",
       "bash"
@@ -872,10 +639,6 @@
     "description": "Run the last command of a pipeline in the current shell",
     "command": "shopt -s lastpipe",
     "keywords": [
-      "last",
-      "pipeline",
-      "current",
-      "shell",
       "variable",
       "bash"
     ]
@@ -887,8 +650,6 @@
     "keywords": [
       "disable",
       "search",
-      "path",
-      "source",
       "security",
       "bash"
     ]
@@ -898,13 +659,7 @@
     "description": "Ignore glob patterns during shell wildcard expansion with GLOBIGNORE.",
     "command": "GLOBIGNORE='{{pattern}}:{{pattern}}'",
     "keywords": [
-      "ignore",
-      "glob",
-      "patterns",
-      "wildcard",
       "filename",
-      "expansion",
-      "shell",
       "bash",
       "skip"
     ]
@@ -914,7 +669,6 @@
     "description": "Disable history for the current shell",
     "command": "unset HISTFILE",
     "keywords": [
-      "disable",
       "file",
       "session",
       "bash"
@@ -925,9 +679,6 @@
     "description": "Ignore duplicate and space-prefixed commands in history",
     "command": "HISTCONTROL=ignoreboth",
     "keywords": [
-      "ignore",
-      "duplicate",
-      "space",
       "bash"
     ]
   },
@@ -936,8 +687,6 @@
     "description": "Ignore selected commands in history",
     "command": "HISTIGNORE='ls:cd:clear'",
     "keywords": [
-      "ignore",
-      "commands",
       "bash"
     ]
   },
@@ -946,7 +695,6 @@
     "description": "Add timestamps to history entries",
     "command": "HISTTIMEFORMAT='%F %T '",
     "keywords": [
-      "add",
       "timestamp",
       "bash"
     ]
@@ -956,9 +704,6 @@
     "description": "Append history after every command",
     "command": "PROMPT_COMMAND='history -a'",
     "keywords": [
-      "append",
-      "every",
-      "command",
       "bash"
     ]
   },
@@ -967,10 +712,6 @@
     "description": "Show history without line numbers",
     "command": "history | cut -c 8-",
     "keywords": [
-      "show",
-      "without",
-      "line",
-      "numbers",
       "bash"
     ]
   },
@@ -979,10 +720,6 @@
     "description": "Search history with the up arrow",
     "command": "bind '\"\\e[A\": history-search-backward'",
     "keywords": [
-      "search",
-      "history",
-      "up",
-      "arrow",
       "readline",
       "bash"
     ]
@@ -992,10 +729,6 @@
     "description": "Search forward through history with the down arrow",
     "command": "bind '\"\\e[B\": history-search-forward'",
     "keywords": [
-      "search",
-      "history",
-      "down",
-      "arrow",
       "readline",
       "bash"
     ]
@@ -1005,8 +738,6 @@
     "description": "Ignore case when completing commands",
     "command": "bind 'set completion-ignore-case on'",
     "keywords": [
-      "ignore",
-      "case",
       "completion",
       "readline",
       "bash"
@@ -1017,10 +748,6 @@
     "description": "Show all completions when ambiguous",
     "command": "bind 'set show-all-if-ambiguous on'",
     "keywords": [
-      "show",
-      "all",
-      "completions",
-      "ambiguous",
       "readline",
       "bash"
     ]
@@ -1030,10 +757,6 @@
     "description": "Reload readline key bindings",
     "command": "bind -f ~/.inputrc",
     "keywords": [
-      "reload",
-      "readline",
-      "key",
-      "bindings",
       "inputrc",
       "bash"
     ]
@@ -1043,12 +766,8 @@
     "description": "Run multiple commands at the same time and wait",
     "command": "{{command}} & {{command}} & wait",
     "keywords": [
-      "run",
-      "multiple",
-      "commands",
       "parallel",
-      "background",
-      "wait"
+      "background"
     ]
   },
   {
@@ -1056,11 +775,6 @@
     "description": "Run a command only if it is not already running",
     "command": "pgrep -f '{{pattern}}' >/dev/null || {{command}}",
     "keywords": [
-      "run",
-      "only",
-      "not",
-      "already",
-      "running",
       "pgrep"
     ]
   },
@@ -1069,9 +783,7 @@
     "description": "Retry a command a fixed number of times",
     "command": "for i in {1..5}; do {{command}} && break; sleep 1; done",
     "keywords": [
-      "retry",
       "repeat",
-      "command",
       "attempts"
     ]
   },
@@ -1081,8 +793,6 @@
     "command": "time { {{command}}; }",
     "keywords": [
       "measure",
-      "group",
-      "commands",
       "bash"
     ]
   },
@@ -1091,10 +801,6 @@
     "description": "Print the current Unix time with printf",
     "command": "printf '%(%s)T\\n' -1",
     "keywords": [
-      "print",
-      "current",
-      "unix",
-      "time",
       "epoch",
       "bash"
     ]
@@ -1104,10 +810,6 @@
     "description": "Format the current date and time with printf",
     "command": "printf '%(%Y-%m-%d %H:%M:%S)T\\n' -1",
     "keywords": [
-      "format",
-      "current",
-      "date",
-      "time",
       "bash"
     ]
   },
@@ -1116,9 +818,6 @@
     "description": "Wait for a file to be created",
     "command": "while [[ ! -e {{path}} ]]; do sleep 1; done",
     "keywords": [
-      "wait",
-      "file",
-      "created",
       "exist"
     ]
   },
@@ -1127,10 +826,6 @@
     "description": "Run a command in a temporary directory",
     "command": "(cd \"$(mktemp -d)\" && {{command}})",
     "keywords": [
-      "run",
-      "command",
-      "temporary",
-      "directory",
       "mktemp"
     ]
   },
@@ -1139,10 +834,6 @@
     "description": "Create a temporary directory and change into it",
     "command": "cd \"$(mktemp -d)\"",
     "keywords": [
-      "create",
-      "temporary",
-      "directory",
-      "change",
       "cd"
     ]
   },
@@ -1151,9 +842,6 @@
     "description": "Get the directory of the current script",
     "command": "script_dir=$(cd -- \"$(dirname -- \"${BASH_SOURCE[0]}\")\" && pwd)",
     "keywords": [
-      "get",
-      "directory",
-      "script",
       "location",
       "path"
     ]
@@ -1162,22 +850,13 @@
     "title": "bash",
     "description": "Generate a random number in a range",
     "command": "echo $((RANDOM % {{count}} + 1))",
-    "keywords": [
-      "generate",
-      "random",
-      "number",
-      "range"
-    ]
+    "keywords": []
   },
   {
     "title": "bash",
     "description": "Generate a random alphanumeric string",
     "command": "tr -dc 'A-Za-z0-9' </dev/urandom | head -c {{count}}",
     "keywords": [
-      "generate",
-      "random",
-      "alphanumeric",
-      "string",
       "password"
     ]
   },
@@ -1186,9 +865,6 @@
     "description": "Check whether a variable is set",
     "command": "[[ -v {{name}} ]] && echo set",
     "keywords": [
-      "check",
-      "variable",
-      "set",
       "defined"
     ]
   },
@@ -1197,9 +873,7 @@
     "description": "List function names defined in the shell",
     "command": "declare -F",
     "keywords": [
-      "list",
       "functions",
-      "names",
       "bash"
     ]
   },
@@ -1208,9 +882,6 @@
     "description": "Create a reference to another variable",
     "command": "declare -n ref={{name}}",
     "keywords": [
-      "create",
-      "reference",
-      "variable",
       "nameref",
       "alias",
       "bash"
@@ -1221,10 +892,6 @@
     "description": "List variable names matching a prefix",
     "command": "compgen -A variable {{prefix}}",
     "keywords": [
-      "list",
-      "variable",
-      "names",
-      "prefix",
       "bash"
     ]
   },
@@ -1233,8 +900,6 @@
     "description": "Check whether a command exists",
     "command": "command -v {{command}} >/dev/null && echo found",
     "keywords": [
-      "check",
-      "exists",
       "found",
       "bash"
     ]
@@ -1244,8 +909,6 @@
     "description": "Show the bash version",
     "command": "echo \"$BASH_VERSION\"",
     "keywords": [
-      "show",
-      "version",
       "shell"
     ]
   },
@@ -1254,10 +917,6 @@
     "description": "Copy a file with a backup suffix",
     "command": "cp {{path}}{,.bak}",
     "keywords": [
-      "copy",
-      "file",
-      "backup",
-      "suffix",
       "bash"
     ]
   },
@@ -1266,10 +925,6 @@
     "description": "Rename a file with a backup suffix",
     "command": "mv {{path}}{,.bak}",
     "keywords": [
-      "rename",
-      "file",
-      "backup",
-      "suffix",
       "bash"
     ]
   },
@@ -1278,8 +933,6 @@
     "description": "Remove a prefix from every filename",
     "command": "for f in {{prefix}}*; do mv -- \"$f\" \"${f#{{prefix}}}\"; done",
     "keywords": [
-      "remove",
-      "prefix",
       "filenames",
       "batch",
       "rename",
@@ -1291,8 +944,6 @@
     "description": "Remove a suffix from every filename",
     "command": "for f in *{{suffix}}; do mv -- \"$f\" \"${f%{{suffix}}}\"; done",
     "keywords": [
-      "remove",
-      "suffix",
       "filenames",
       "batch",
       "rename",
@@ -1304,8 +955,6 @@
     "description": "Add a suffix to every filename",
     "command": "for f in *; do mv -- \"$f\" \"$f{{suffix}}\"; done",
     "keywords": [
-      "add",
-      "suffix",
       "filenames",
       "batch",
       "rename",
@@ -1317,8 +966,6 @@
     "description": "Replace text in every filename",
     "command": "for f in *{{old}}*; do mv -- \"$f\" \"${f//{{old}}/{{new}}}\"; done",
     "keywords": [
-      "replace",
-      "text",
       "filenames",
       "batch",
       "rename",
@@ -1330,7 +977,6 @@
     "description": "Uppercase every filename",
     "command": "for f in *; do mv -- \"$f\" \"${f^^}\"; done",
     "keywords": [
-      "uppercase",
       "filenames",
       "batch",
       "rename",
@@ -1342,8 +988,6 @@
     "description": "Remove spaces from every filename",
     "command": "for f in *' '*; do mv -- \"$f\" \"${f// /}\"; done",
     "keywords": [
-      "remove",
-      "spaces",
       "filenames",
       "batch",
       "rename",
@@ -1355,9 +999,6 @@
     "description": "Create a directory and change into it",
     "command": "mkdir -p {{path}} && cd {{path}}",
     "keywords": [
-      "create",
-      "directory",
-      "change",
       "cd",
       "bash"
     ]
@@ -1367,10 +1008,7 @@
     "description": "Remove comment lines and blank lines",
     "command": "grep -vE '^[[:space:]]*(#|$)' {{path}}",
     "keywords": [
-      "remove",
       "comments",
-      "blank",
-      "lines",
       "config",
       "bash"
     ]
@@ -1380,11 +1018,7 @@
     "description": "Show a range of lines selected by two patterns",
     "command": "sed -n '/{{start}}/,/{{end}}/p' {{path}}",
     "keywords": [
-      "show",
-      "range",
-      "lines",
       "between",
-      "patterns",
       "bash"
     ]
   },
@@ -1393,10 +1027,7 @@
     "description": "Extract URLs from a file",
     "command": "grep -Eo 'https?://[^ ]+' {{path}}",
     "keywords": [
-      "extract",
-      "urls",
       "links",
-      "file",
       "bash"
     ]
   },
@@ -1405,10 +1036,6 @@
     "description": "Extract email addresses from a file",
     "command": "grep -Eo '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}' {{path}}",
     "keywords": [
-      "extract",
-      "email",
-      "addresses",
-      "file",
       "bash"
     ]
   },
@@ -1417,9 +1044,6 @@
     "description": "URL-encode a string with jq",
     "command": "jq -rn --arg s '{{text}}' '$s|@uri'",
     "keywords": [
-      "url",
-      "encode",
-      "string",
       "bash"
     ]
   },
@@ -1428,10 +1052,6 @@
     "description": "Convert a JSON array to CSV",
     "command": "jq -r '.[] | @csv' {{path}}",
     "keywords": [
-      "convert",
-      "json",
-      "array",
-      "csv",
       "bash",
       "spreadsheet"
     ]
@@ -1441,11 +1061,6 @@
     "description": "Show lines only in the second file",
     "command": "comm -13 <(sort {{path}}) <(sort {{destination}})",
     "keywords": [
-      "show",
-      "lines",
-      "only",
-      "second",
-      "file",
       "difference",
       "compare",
       "bash"
@@ -1456,11 +1071,6 @@
     "description": "Show lines unique to either file",
     "command": "comm -3 <(sort {{path}}) <(sort {{destination}})",
     "keywords": [
-      "show",
-      "lines",
-      "unique",
-      "either",
-      "file",
       "difference",
       "compare",
       "bash"
@@ -1471,10 +1081,6 @@
     "description": "Write output to multiple files while showing it",
     "command": "{{command}} | tee {{path}} {{destination}}",
     "keywords": [
-      "write",
-      "output",
-      "multiple",
-      "files",
       "show",
       "bash"
     ]
@@ -1484,11 +1090,7 @@
     "description": "Enable zoxide directory navigation in bash",
     "command": "eval \"$(zoxide init bash)\"",
     "keywords": [
-      "enable",
-      "directory",
-      "navigation",
-      "init",
-      "bash"
+      "init"
     ]
   },
   {
@@ -1496,10 +1098,7 @@
     "description": "Enable the starship prompt in bash",
     "command": "eval \"$(starship init bash)\"",
     "keywords": [
-      "enable",
-      "prompt",
-      "init",
-      "bash"
+      "init"
     ]
   },
   {
@@ -1507,10 +1106,8 @@
     "description": "Enable direnv in bash",
     "command": "eval \"$(direnv hook bash)\"",
     "keywords": [
-      "enable",
       "hook",
-      "environment",
-      "bash"
+      "environment"
     ]
   },
   {
@@ -1518,10 +1115,7 @@
     "description": "Enable atuin's search integration for bash.",
     "command": "eval \"$(atuin init bash)\"",
     "keywords": [
-      "enable",
-      "search",
-      "init",
-      "bash"
+      "init"
     ]
   },
   {
@@ -1529,13 +1123,9 @@
     "description": "Install the how shell widget in bash",
     "command": "eval \"$(how init bash)\"",
     "keywords": [
-      "install",
-      "shell",
-      "widget",
       "hook",
       "integration",
       "init",
-      "bash",
       "ctrl-g"
     ]
   },
@@ -1544,15 +1134,10 @@
     "description": "Install the how shell widget with fzf picking in bash",
     "command": "eval \"$(how init bash --pick)\"",
     "keywords": [
-      "install",
-      "shell",
-      "widget",
       "hook",
       "integration",
       "init",
       "pick",
-      "fzf",
-      "bash",
       "ctrl-g"
     ]
   },
@@ -1561,10 +1146,7 @@
     "description": "Install how completions in bash",
     "command": "eval \"$(how completions bash)\"",
     "keywords": [
-      "install",
-      "completions",
-      "completion",
-      "bash"
+      "completion"
     ]
   },
   {
@@ -1572,10 +1154,6 @@
     "description": "Run a command in an interactive bash shell",
     "command": "bash -ic '{{command}}'",
     "keywords": [
-      "run",
-      "command",
-      "interactive",
-      "shell",
       "bashrc",
       "aliases"
     ]
@@ -1584,23 +1162,13 @@
     "title": "history",
     "description": "Count command frequency in Bash history",
     "command": "history | awk '{CMD[$2]++;count++;}END { for (a in CMD)print CMD[a] \" \" CMD[a]/count*100 \"% \" a;}' | grep -v \"./\" | column -c3 -s \" \" -t | sort -nr | nl | head -n 20",
-    "keywords": [
-      "bash",
-      "count",
-      "frequency",
-      "command"
-    ]
+    "keywords": []
   },
   {
     "title": "bash",
     "description": "Test whether a remote TCP port is open with /dev/tcp",
     "command": "timeout 1 bash -c '</dev/tcp/{{host}}/{{port}}' >/dev/null 2>&1; echo $?",
     "keywords": [
-      "test",
-      "remote",
-      "tcp",
-      "port",
-      "open",
       "dev/tcp"
     ]
   },
@@ -1609,9 +1177,6 @@
     "description": "Open a TCP socket in Bash",
     "command": "exec 5<>/dev/tcp/{{host}}/{{port}}; cat <&5 & cat >&5; exec 5>&-",
     "keywords": [
-      "open",
-      "tcp",
-      "socket",
       "dev/tcp",
       "read",
       "write"
@@ -1623,11 +1188,8 @@
     "command": "TMOUT=10",
     "keywords": [
       "logout",
-      "inactivity",
       "timeout",
       "idle",
-      "shell",
-      "bash",
       "session"
     ]
   },
@@ -1636,9 +1198,6 @@
     "description": "Wait for a single keypress without echoing it or requiring Enter",
     "command": "read -rsp $'Press any key to continue...\\n' -n1 key",
     "keywords": [
-      "wait",
-      "keypress",
-      "single",
       "key",
       "prompt",
       "silent",
@@ -1651,11 +1210,8 @@
     "description": "Reread the bash history file after editing it",
     "command": "history -r",
     "keywords": [
-      "reread",
       "reload",
-      "file",
-      "edited",
-      "bash"
+      "edited"
     ]
   },
   {
@@ -1663,12 +1219,8 @@
     "description": "Truncate a file to zero length, creating it if needed",
     "command": "> {{path}}",
     "keywords": [
-      "truncate",
       "empty",
       "clear",
-      "file",
-      "zero",
-      "length",
       "create",
       "redirect"
     ]
@@ -1678,12 +1230,6 @@
     "description": "Register a fixed list of words for tab completion of a command",
     "command": "complete -W \"{{words}}\" {{command}}",
     "keywords": [
-      "register",
-      "completion",
-      "tab",
-      "words",
-      "list",
-      "command",
       "bash"
     ]
   },
@@ -1691,41 +1237,21 @@
     "title": "bash",
     "description": "Extract the first character of a variable using only parameter expansion",
     "command": "echo ${var%%\"${var#?}\"}",
-    "keywords": [
-      "extract",
-      "first",
-      "character",
-      "variable",
-      "parameter",
-      "expansion"
-    ]
+    "keywords": []
   },
   {
     "title": "bash",
     "description": "Remove a leading zero from each element of an array or positional parameter list",
     "command": "echo ${var[@]#0}",
-    "keywords": [
-      "remove",
-      "leading",
-      "zero",
-      "array",
-      "element",
-      "positional",
-      "parameter"
-    ]
+    "keywords": []
   },
   {
     "title": "grep",
     "description": "Turn a space-separated list into a basic-regex alternation for grep",
     "command": "grep \"${patterns// /\\\\|}\" {{path}}",
     "keywords": [
-      "space",
-      "separated",
-      "list",
       "words",
-      "alternation",
       "pattern",
-      "regex",
       "bash"
     ]
   },
@@ -1734,10 +1260,6 @@
     "description": "Read a file into a variable without starting an external command",
     "command": "foo=$(<{{path}})",
     "keywords": [
-      "read",
-      "file",
-      "variable",
-      "command",
       "substitution",
       "redirect"
     ]
@@ -1747,9 +1269,6 @@
     "description": "Increment a numeric variable in place",
     "command": "((var++))",
     "keywords": [
-      "increment",
-      "numeric",
-      "variable",
       "arithmetic",
       "counter"
     ]
@@ -1758,24 +1277,13 @@
     "title": "printf",
     "description": "Repeat a line of text five times with printf and brace expansion",
     "command": "printf '{{text}}\\n%.0s' {1..5}",
-    "keywords": [
-      "repeat",
-      "line",
-      "text",
-      "brace",
-      "expansion",
-      "five",
-      "times"
-    ]
+    "keywords": []
   },
   {
     "title": "bash",
     "description": "Generate the Cartesian product of two brace expansions",
     "command": "echo {1,2}{1,2}",
     "keywords": [
-      "cartesian",
-      "product",
-      "brace",
       "expansion",
       "combinations",
       "pairs"
@@ -1786,11 +1294,7 @@
     "description": "Match a literal tab with ANSI-C quoting",
     "command": "grep $'\\t' {{path}}",
     "keywords": [
-      "match",
-      "literal",
-      "tab",
-      "ansi-c",
-      "quoting"
+      "ansi-c"
     ]
   },
   {
@@ -1798,10 +1302,6 @@
     "description": "Use an arithmetic expression as an if condition",
     "command": "if (( x >= 5 )); then {{command}}; fi",
     "keywords": [
-      "arithmetic",
-      "expression",
-      "condition",
-      "if",
       "numeric",
       "comparison"
     ]
@@ -1811,9 +1311,6 @@
     "description": "Compare a numeric string with [[ and -gt",
     "command": "if [[ $age -gt 21 ]]; then {{command}}; fi",
     "keywords": [
-      "compare",
-      "numeric",
-      "string",
       "greater",
       "than",
       "condition",
@@ -1825,12 +1322,6 @@
     "description": "Create one directory for every line in a file",
     "command": "for dir in $(<{{path}}); do mkdir -p \"$dir\"; done",
     "keywords": [
-      "create",
-      "one",
-      "directory",
-      "every",
-      "line",
-      "file",
       "loop",
       "mkdir"
     ]
@@ -1840,13 +1331,6 @@
     "description": "Print a file line by line and pause for a key between lines",
     "command": "for line in $(cat {{path}}); do echo \"$line\"; read -n1; done",
     "keywords": [
-      "print",
-      "file",
-      "line",
-      "by",
-      "pause",
-      "key",
-      "between",
       "loop"
     ]
   },
@@ -1855,12 +1339,6 @@
     "description": "Read three columns from process substitution and subtract two of them",
     "command": "while read a b c; do echo $(($c-$b)); done < <({{command}})",
     "keywords": [
-      "read",
-      "three",
-      "columns",
-      "process",
-      "substitution",
-      "subtract",
       "arithmetic",
       "loop"
     ]
@@ -1870,13 +1348,6 @@
     "description": "Wait for a program to exit, then run another command",
     "command": "while [[ $(pidof {{program}}) ]]; do sleep 10; done && {{command}}",
     "keywords": [
-      "wait",
-      "program",
-      "exit",
-      "then",
-      "run",
-      "another",
-      "command",
       "loop",
       "pidof"
     ]
@@ -1885,26 +1356,13 @@
     "title": "bash",
     "description": "Sleep for a random duration between one and five seconds",
     "command": "sleep $[ ( $RANDOM % 5 ) + 1 ]",
-    "keywords": [
-      "sleep",
-      "random",
-      "duration",
-      "between",
-      "one",
-      "five",
-      "seconds"
-    ]
+    "keywords": []
   },
   {
     "title": "shell",
     "description": "Exit unless the script is running as root",
     "command": "if [ \"$EUID\" -ne 0 ]; then echo \"Please run this as root\"; exit 1; fi",
     "keywords": [
-      "exit",
-      "unless",
-      "script",
-      "running",
-      "root",
       "euid",
       "privilege",
       "check"
@@ -1915,12 +1373,7 @@
     "description": "Show every group name known to the shell",
     "command": "compgen -g",
     "keywords": [
-      "show",
-      "every",
-      "group",
       "names",
-      "known",
-      "shell",
       "groups"
     ]
   },
@@ -1929,11 +1382,6 @@
     "description": "Print text without a trailing newline",
     "command": "echo -e '{{text}}\\c'",
     "keywords": [
-      "print",
-      "text",
-      "without",
-      "trailing",
-      "newline",
       "no-newline"
     ]
   },
@@ -1942,15 +1390,7 @@
     "description": "Convert a decimal number to eight-bit binary with a brace-expansion lookup table",
     "command": "D2B=({0..1}{0..1}{0..1}{0..1}{0..1}{0..1}{0..1}{0..1}); echo ${D2B[{{number}}]}",
     "keywords": [
-      "convert",
-      "decimal",
-      "number",
-      "eight-bit",
-      "binary",
-      "brace",
-      "expansion",
-      "lookup",
-      "table"
+      "eight-bit"
     ]
   },
   {
@@ -1958,13 +1398,6 @@
     "description": "Start a command in the background with stdout and stderr in one file",
     "command": "{{command}} &> {{log}} &",
     "keywords": [
-      "start",
-      "command",
-      "background",
-      "stdout",
-      "stderr",
-      "one",
-      "file",
       "redirect"
     ]
   },
@@ -1974,10 +1407,6 @@
     "command": "{{command}} |& tee {{log}}",
     "keywords": [
       "pipe",
-      "stdout",
-      "stderr",
-      "shorthand",
-      "tee",
       "log",
       "redirect"
     ]
@@ -1987,12 +1416,6 @@
     "description": "Start two commands sequentially in a background subshell",
     "command": "(sleep 2; sleep 3) &",
     "keywords": [
-      "start",
-      "two",
-      "commands",
-      "sequentially",
-      "background",
-      "subshell",
       "group"
     ]
   },
@@ -2001,10 +1424,6 @@
     "description": "Kill the current shell process",
     "command": "kill -9 $$",
     "keywords": [
-      "kill",
-      "current",
-      "shell",
-      "process",
       "signal"
     ]
   },
@@ -2013,12 +1432,7 @@
     "description": "Send stdout and stderr to separate commands with process substitution",
     "command": "some_command > >(/bin/cmd_for_stdout) 2> >(/bin/cmd_for_stderr)",
     "keywords": [
-      "redirect",
-      "stdout",
-      "stderr",
-      "separate",
-      "process",
-      "substitution"
+      "redirect"
     ]
   },
   {
@@ -2026,11 +1440,6 @@
     "description": "Save stdout and stderr to separate logs while still printing both",
     "command": "(some_command 2>&1 1>&3 | tee errorlog ) 3>&1 1>&2 | tee stdoutlog",
     "keywords": [
-      "save",
-      "stdout",
-      "stderr",
-      "separate",
-      "logs",
       "tee"
     ]
   },
@@ -2039,10 +1448,6 @@
     "description": "Delete files whose names do not end with the listed extensions",
     "command": "rm !(*.foo|*.bar|*.baz)",
     "keywords": [
-      "delete",
-      "files",
-      "names",
-      "extensions",
       "extglob"
     ]
   },
@@ -2051,10 +1456,6 @@
     "description": "Loop over a numeric range with a step",
     "command": "for ((i=1; i<=10; i+=2)) ; do echo $i ; done",
     "keywords": [
-      "loop",
-      "numeric",
-      "range",
-      "step",
       "for"
     ]
   },
@@ -2063,11 +1464,6 @@
     "description": "Detect whether the shell was started by su",
     "command": "[[ $(who -m | awk '{ print $1 }') == $(whoami) ]] || echo \"You are su-ed to $(whoami)\"",
     "keywords": [
-      "detect",
-      "whether",
-      "shell",
-      "started",
-      "su",
       "whoami",
       "bash"
     ]
@@ -2078,10 +1474,6 @@
     "command": "stty raw -echo; fg",
     "keywords": [
       "background",
-      "shell",
-      "foreground",
-      "raw",
-      "input",
       "fg"
     ]
   },
@@ -2090,12 +1482,8 @@
     "description": "Set a usable terminal type and login environment in a restricted context",
     "command": "export TERM=xterm; export SHELL=bash",
     "keywords": [
-      "terminal",
-      "type",
       "limited",
-      "term",
-      "login",
-      "environment"
+      "term"
     ]
   },
   {
@@ -2103,11 +1491,6 @@
     "description": "Use bash mail checking to watch a file for changes",
     "command": "unset MAIL; export MAILCHECK=1; export MAILPATH='$FILE_TO_WATCH?$MESSAGE'",
     "keywords": [
-      "mail",
-      "checking",
-      "watch",
-      "file",
-      "changes",
       "mailpath"
     ]
   },
@@ -2116,11 +1499,7 @@
     "description": "Assign a literal value to a shell variable, then print it.",
     "command": "name=\"John\"; echo \"$name\"",
     "keywords": [
-      "namejohn",
-      "assign",
-      "literal",
-      "shell",
-      "variable"
+      "namejohn"
     ]
   },
   {
@@ -2128,11 +1507,7 @@
     "description": "Expand a brace list into exactly two words.",
     "command": "echo {A,B}.js",
     "keywords": [
-      "echo",
-      "expand",
-      "brace",
-      "two",
-      "words"
+      "echo"
     ]
   },
   {
@@ -2140,11 +1515,7 @@
     "description": "Expand, as numbers, a numeric brace range.",
     "command": "echo {1..5}",
     "keywords": [
-      "echo",
-      "expand",
-      "numeric",
-      "brace",
-      "range"
+      "echo"
     ]
   },
   {
@@ -2152,13 +1523,7 @@
     "description": "With zero-padded values, expand every numeric brace range.",
     "command": "echo {01..10}",
     "keywords": [
-      "echo",
-      "expand",
-      "zero",
-      "padded",
-      "numeric",
-      "brace",
-      "range"
+      "echo"
     ]
   },
   {
@@ -2166,9 +1531,7 @@
     "description": "Read a file into a string without using a subshell.",
     "command": "echo \"$(<file.txt)\"",
     "keywords": [
-      "echo",
-      "file",
-      "subshell"
+      "echo"
     ]
   },
   {
@@ -2177,33 +1540,21 @@
     "command": "echo \"${arr[0]}\"",
     "keywords": [
       "echo",
-      "one",
-      "element",
-      "array"
+      "one"
     ]
   },
   {
     "title": "bash",
     "description": "Declare a bash associative array using a map literal.",
     "command": "declare -A map=([host]=localhost [port]=8080)",
-    "keywords": [
-      "declare",
-      "associative",
-      "array",
-      "map",
-      "literal"
-    ]
+    "keywords": []
   },
   {
     "title": "bash",
     "description": "Use a C-style loop to count from zero to four.",
     "command": "for ((i=0; i<5; i++)); do echo \"$i\"; done",
     "keywords": [
-      "style",
-      "counting",
-      "loop",
-      "zero",
-      "four"
+      "counting"
     ]
   },
   {
@@ -2211,13 +1562,7 @@
     "description": "Loop over filenames safely, including names with spaces.",
     "command": "find . -name '*.txt' -print0 | while IFS= read -r -d '' f; do echo \"$f\"; done",
     "keywords": [
-      "find",
-      "loop",
-      "over",
-      "filenames",
-      "safely",
-      "including",
-      "spaces"
+      "find"
     ]
   },
   {
@@ -2226,81 +1571,46 @@
     "command": "mapfile -t lines <file",
     "keywords": [
       "mapfile",
-      "all",
-      "file",
-      "array"
+      "all"
     ]
   },
   {
     "title": "bash",
     "description": "Prompt for a line with backslash processing disabled.",
     "command": "read -r -p \"Name: \" name",
-    "keywords": [
-      "prompt",
-      "backslash",
-      "processing"
-    ]
+    "keywords": []
   },
   {
     "title": "rbash",
     "description": "Run a command within a restricted Bash shell.",
     "command": "rbash -c '{{command}}'",
-    "keywords": [
-      "run",
-      "command",
-      "restricted",
-      "bash",
-      "shell"
-    ]
+    "keywords": []
   },
   {
     "title": "rbash",
     "description": "Trace a Bash script that runs in restricted mode.",
     "command": "rbash -x {{script}}",
-    "keywords": [
-      "trace",
-      "restricted",
-      "bash",
-      "script"
-    ]
+    "keywords": []
   },
   {
     "title": "rbash",
     "description": "Stop a restricted Bash script at its first error.",
     "command": "rbash -e {{script}}",
-    "keywords": [
-      "stop",
-      "restricted",
-      "bash",
-      "script",
-      "error"
-    ]
+    "keywords": []
   },
   {
     "title": "read",
     "description": "Split a string on a chosen delimiter into an array.",
     "command": "IFS='{{delimiter}}' read -r -a {{array}} <<< \"{{string}}\"",
-    "keywords": [
-      "split",
-      "string",
-      "array",
-      "delimiter",
-      "chosen"
-    ]
+    "keywords": []
   },
   {
     "title": "bash",
     "description": "Run a remote installer script via process substitution.",
     "command": "bash <(curl -fsSL {{url}})",
     "keywords": [
-      "installer",
-      "remote",
       "curl",
-      "process substitution",
-      "script",
-      "through",
-      "process",
-      "substitution"
+      "through"
     ]
   },
   {
@@ -2308,12 +1618,7 @@
     "description": "Read a string with embedded newlines into a variable, preserving them.",
     "command": "read -r -d '' {{variable}} <<< \"{{text}}\"",
     "keywords": [
-      "string",
-      "variable",
-      "newlines",
       "preserve",
-      "preserving",
-      "embedded",
       "text"
     ]
   },
@@ -2322,12 +1627,8 @@
     "description": "Run a remote installer script that was downloaded with wget.",
     "command": "bash <(wget -qO- {{url}})",
     "keywords": [
-      "installer",
-      "remote",
-      "wget",
-      "process substitution",
-      "script",
-      "downloaded"
+      "process",
+      "substitution"
     ]
   },
   {
@@ -2338,9 +1639,7 @@
       "drain",
       "stdin",
       "non-blocking",
-      "pending",
-      "buffered",
-      "terminal"
+      "pending"
     ]
   },
   {
@@ -2348,15 +1647,8 @@
     "description": "When the user presses Ctrl-C, break out of two nested loops.",
     "command": "trap 'break 2' INT",
     "keywords": [
-      "break",
-      "nested",
-      "loops",
       "interrupt",
-      "ctrl-c",
-      "out",
-      "two",
-      "user",
-      "presses"
+      "ctrl-c"
     ]
   },
   {
@@ -2364,12 +1656,7 @@
     "description": "Source the result of process substitution in the current shell.",
     "command": ". <({{command}})",
     "keywords": [
-      "source",
       "dot",
-      "process",
-      "substitution",
-      "current",
-      "shell",
       "evaluate"
     ]
   },
@@ -2378,11 +1665,7 @@
     "description": "Trim leading and trailing whitespace using parameter expansion only.",
     "command": "trim_string() { local s=${1#\"${1%%[![:space:]]*}\"}; printf '%s\\n' \"${s%\"${s##*[![:space:]]}\"}\"; }",
     "keywords": [
-      "trim",
-      "whitespace",
       "string",
-      "parameter",
-      "expansion",
       "function",
       "without",
       "sed"
@@ -2394,12 +1677,8 @@
     "command": "trim_all() { set -f; set -- $1; printf '%s\\n' \"$*\"; set +f; }",
     "keywords": [
       "trim",
-      "collapse",
-      "whitespace",
       "words",
-      "glob",
-      "function",
-      "without"
+      "function"
     ]
   },
   {
@@ -2407,13 +1686,10 @@
     "description": "Swap every character's case in a Bash variable.",
     "command": "printf '%s\\n' \"${var~~}\"",
     "keywords": [
-      "swap",
-      "case",
       "toggle",
       "invert",
       "uppercase",
-      "lowercase",
-      "variable"
+      "lowercase"
     ]
   },
   {
@@ -2421,14 +1697,7 @@
     "description": "Remove both single and double quotes from a string using parameter expansion.",
     "command": "printf '%s\\n' \"${var//[\\\"\\']/}\"",
     "keywords": [
-      "remove",
-      "strip",
-      "quotes",
-      "single",
-      "double",
-      "string",
-      "parameter",
-      "expansion"
+      "strip"
     ]
   },
   {
@@ -2436,13 +1705,8 @@
     "description": "Print array elements from last to first, without tac.",
     "command": "reverse_array() { local i; for ((i=$#-1; i>=0; i--)); do printf '%s\\n' \"${@:i+1:1}\"; done; }",
     "keywords": [
-      "array",
-      "last",
-      "first",
-      "tac",
       "function",
-      "backwards",
-      "without"
+      "backwards"
     ]
   },
   {
@@ -2450,11 +1714,6 @@
     "description": "Remove duplicate elements from an array using an associative array.",
     "command": "remove_array_dups() { declare -A seen; for i in \"$@\"; do [[ $i ]] && seen[\"${i:- }\"]=1; done; printf '%s\\n' \"${!seen[@]}\"; }",
     "keywords": [
-      "remove",
-      "duplicate",
-      "array",
-      "elements",
-      "associative",
       "dedupe",
       "unique",
       "function"
@@ -2465,10 +1724,6 @@
     "description": "Choose one random element from an array.",
     "command": "printf '%s\\n' \"${arr[RANDOM % ${#arr[@]}]}\"",
     "keywords": [
-      "random",
-      "element",
-      "array",
-      "choose",
       "pick",
       "select"
     ]
@@ -2478,11 +1733,6 @@
     "description": "Loop over numbers in a fixed brace range.",
     "command": "for i in {0..100}; do printf '%s\\n' \"$i\"; done",
     "keywords": [
-      "loop",
-      "brace",
-      "range",
-      "fixed",
-      "numbers",
       "iterate"
     ]
   },
@@ -2491,13 +1741,6 @@
     "description": "Assign the contents of a file to a variable, without cat or a subshell.",
     "command": "file_data=\"$(<{{file}})\"",
     "keywords": [
-      "assign",
-      "file",
-      "contents",
-      "variable",
-      "without",
-      "cat",
-      "subshell",
       "data"
     ]
   },
@@ -2506,10 +1749,6 @@
     "description": "Count the files matching a glob without expanding it into the argument list.",
     "command": "compgen -G \"{{glob}}\" | wc -l",
     "keywords": [
-      "count",
-      "files",
-      "glob",
-      "without",
       "expansion",
       "match",
       "wc"
@@ -2521,12 +1760,8 @@
     "command": "printf '%s\\n' \"${!ref}\"",
     "keywords": [
       "indirect",
-      "variable",
       "reference",
-      "indirection",
-      "name",
-      "without",
-      "eval"
+      "indirection"
     ]
   },
   {
@@ -2534,10 +1769,6 @@
     "description": "Generate a brace-expansion range that uses an increment.",
     "command": "echo {1..10..2}",
     "keywords": [
-      "brace",
-      "expansion",
-      "range",
-      "increment",
       "step",
       "sequence",
       "numbers"
@@ -2548,11 +1779,7 @@
     "description": "Use the arithmetic ternary operator when setting a variable.",
     "command": "((var = var2 > var ? var2 : var))",
     "keywords": [
-      "arithmetic",
-      "ternary",
       "conditional",
-      "operator",
-      "variable",
       "maximum",
       "set"
     ]
@@ -2562,17 +1789,7 @@
     "description": "Read from a process-substitution pipe with a timeout to sleep without an external sleep command.",
     "command": "read -rt {{seconds}} <> <(:) || :",
     "keywords": [
-      "sleep",
-      "without",
-      "external",
-      "timeout",
-      "process",
-      "substitution",
-      "delay",
-      "pipe",
-      "process substitution",
-      "external sleep",
-      "sleep command"
+      "delay"
     ]
   },
   {
@@ -2580,12 +1797,8 @@
     "description": "Open a reusable file descriptor for sub-second sleeps using read -t.",
     "command": "exec {fd}<> <(:)",
     "keywords": [
-      "file",
-      "descriptor",
-      "reusable",
       "subsecond",
       "sleep",
-      "read",
       "timeout"
     ]
   },
@@ -2594,12 +1807,6 @@
     "description": "Strip the declare -f prefix from every element of a function-listing array.",
     "command": "for func in \"${funcs[@]//declare -f }\"; do printf '%s\\n' \"$func\"; done",
     "keywords": [
-      "strip",
-      "declare",
-      "prefix",
-      "function",
-      "listing",
-      "array",
       "names"
     ]
   },
@@ -2608,9 +1815,6 @@
     "description": "Build an underline matching the length of a heading.",
     "command": "printf '%s\\n' \"${head//?/-}\"",
     "keywords": [
-      "underline",
-      "heading",
-      "length",
       "separator",
       "rule",
       "dashes"
@@ -2667,12 +1871,7 @@
     "command": "echo 'set editing-mode vi' >> ~/.inputrc",
     "keywords": [
       "enable",
-      "make",
-      "vi",
-      "editing",
-      "mode",
       "inputrc",
-      "bash",
       "shell",
       "startup",
       "configuration"
@@ -2682,14 +1881,6 @@
     "title": "rbash",
     "description": "Start a restricted Bash shell that reads commands from stdin",
     "command": "rbash -s",
-    "keywords": [
-      "start",
-      "restricted",
-      "bash",
-      "shell",
-      "reads",
-      "commands",
-      "stdin"
-    ]
+    "keywords": []
   }
 ]

@@ -4,10 +4,7 @@
     "description": "Clone a repo without downloading Git LFS files",
     "command": "GIT_LFS_SKIP_SMUDGE=1 git clone {{url}}",
     "keywords": [
-      "clone",
-      "lfs",
       "large",
-      "files",
       "skip",
       "download"
     ]
@@ -17,10 +14,6 @@
     "description": "Load a 1Password secret into an environment variable",
     "command": "export {{name}}=$(op item get '{{item}}' --fields password | jq -r)",
     "keywords": [
-      "1password",
-      "secret",
-      "environment",
-      "variable",
       "export"
     ]
   },
@@ -29,9 +22,7 @@
     "description": "List usernames from the password file",
     "command": "while IFS=: read -r user pass uid gid gecos home shell; do echo \"$user\"; done < /etc/passwd",
     "keywords": [
-      "list",
       "users",
-      "usernames",
       "passwd",
       "fields",
       "colon",
@@ -43,9 +34,6 @@
     "description": "Use minikube's Docker daemon",
     "command": "eval $(minikube docker-env)",
     "keywords": [
-      "use",
-      "docker",
-      "daemon",
       "environment",
       "eval",
       "shell"
@@ -56,14 +44,6 @@
     "description": "Diff against the commit before a date. Compare the worktree with a historical commit",
     "command": "git diff --no-textconv \"$(git rev-list -n 1 --before='{{date}}' HEAD)\"",
     "keywords": [
-      "diff",
-      "against",
-      "commit",
-      "before",
-      "date",
-      "compare",
-      "worktree",
-      "historical",
       "rev-list"
     ]
   },
@@ -72,18 +52,6 @@
     "description": "List files with only added lines. Keep files whose diff has additions and no deletions",
     "command": "git diff --numstat HEAD | awk '$1 != 0 && $2 == 0 {print $3}'",
     "keywords": [
-      "list",
-      "files",
-      "only",
-      "added",
-      "lines",
-      "keep",
-      "whose",
-      "diff",
-      "has",
-      "additions",
-      "no",
-      "deletions",
       "head",
       "awk"
     ]
@@ -93,18 +61,6 @@
     "description": "List files with only deleted lines. Keep files whose diff has deletions and no additions",
     "command": "git diff --numstat HEAD | awk '$1 == 0 && $2 != 0 {print $3}'",
     "keywords": [
-      "list",
-      "files",
-      "only",
-      "deleted",
-      "lines",
-      "keep",
-      "whose",
-      "diff",
-      "has",
-      "deletions",
-      "no",
-      "additions",
       "head",
       "awk"
     ]
@@ -114,17 +70,6 @@
     "description": "Write a patch series to one file. Include full blob indexes and send the whole series to stdout",
     "command": "git format-patch --full-index --stdout {{range}} > {{patch}}",
     "keywords": [
-      "write",
-      "patch",
-      "series",
-      "one",
-      "file",
-      "include",
-      "full",
-      "blob",
-      "indexes",
-      "send",
-      "whole",
       "format-patch"
     ]
   },
@@ -133,16 +78,6 @@
     "description": "List every path ever deleted in the repository. Collect deleted paths across all branches",
     "command": "git log --all --pretty=format: --name-only --diff-filter=D | sort -u",
     "keywords": [
-      "list",
-      "every",
-      "path",
-      "ever",
-      "deleted",
-      "repository",
-      "collect",
-      "paths",
-      "across",
-      "branches",
       "log",
       "sort"
     ]
@@ -152,13 +87,7 @@
     "description": "List skip-worktree files. Show paths marked with the skip-worktree bit",
     "command": "git ls-files -v | grep '^S'",
     "keywords": [
-      "list",
       "skip-worktree",
-      "files",
-      "show",
-      "paths",
-      "marked",
-      "bit",
       "ls-files",
       "grep"
     ]
@@ -168,12 +97,6 @@
     "description": "Run a throwaway shell in a container with the current directory attached at /wd",
     "command": "docker run --rm -it -v $(pwd):/wd {{image}} /bin/bash",
     "keywords": [
-      "run",
-      "throwaway",
-      "shell",
-      "container",
-      "current",
-      "directory",
       "attach",
       "remove",
       "exit",
@@ -186,15 +109,11 @@
     "command": "prev=''; while true; do cur=$(adb -s {{device}} shell dumpsys window | grep -e mCurrentFocus | grep -e Window); if [ \"$cur\" != \"$prev\" ]; then echo \"$cur\"; prev=\"$cur\"; fi; sleep 0.3; done",
     "keywords": [
       "dumpsys",
-      "window",
-      "focus",
       "monitor",
-      "watch",
       "change",
       "loop",
       "android",
-      "mcurrentfocus",
-      "whenever"
+      "mcurrentfocus"
     ]
   },
   {
@@ -204,11 +123,7 @@
     "keywords": [
       "openssl",
       "rand",
-      "jks",
-      "random",
-      "password",
       "rsa",
-      "throwaway",
       "test",
       "signing"
     ]
@@ -221,14 +136,9 @@
       "keytool",
       "openssl",
       "rand",
-      "apk",
-      "sign",
       "resign",
-      "random",
       "jks",
-      "android",
-      "copy",
-      "signed"
+      "android"
     ]
   },
   {
@@ -236,16 +146,12 @@
     "description": "Create a temporary file, then remove it when the shell exits or is interrupted.",
     "command": "tmp=$(mktemp); trap 'rm -f \"$tmp\"' EXIT INT TERM",
     "keywords": [
-      "temporary",
       "cleanup",
       "trap",
       "exit",
-      "file",
-      "shell",
-      "exits",
-      "interrupted",
       "term",
-      "temporary file cleanup on shell exit interrupt"
+      "on",
+      "interrupt"
     ]
   },
   {
@@ -253,11 +159,6 @@
     "description": "Upgrade a reverse shell to a fully interactive TTY with job control, line editing, command history, tab completion, and signal handling",
     "command": "stty raw -echo; (echo 'python3 -c \"import pty;pty.spawn(\\\"/bin/bash\\\")\"'; echo \"stty $(stty -a | awk -F ';' '{print $2 $3}' | head -n 1)\"; echo reset; echo id; cat) | nc -lvnp {{port}} && reset",
     "keywords": [
-      "reverse",
-      "shell",
-      "tty",
-      "interactive",
-      "upgrade",
       "stabilize",
       "nc"
     ]
@@ -269,13 +170,9 @@
     "keywords": [
       "imagemagick",
       "blur",
-      "blurred",
-      "wallpaper",
       "background",
       "batch",
       "images",
-      "jpeg",
-      "png",
       "1920x1080",
       "uuidgen",
       "find"
@@ -303,12 +200,6 @@
     "title": "kubectl",
     "description": "List contexts from a merged custom KUBECONFIG file",
     "command": "export KUBECONFIG=\"{{path}}\" kubectl config get-contexts",
-    "keywords": [
-      "contexts",
-      "merged",
-      "custom",
-      "kubeconfig",
-      "file"
-    ]
+    "keywords": []
   }
 ]

@@ -5,8 +5,6 @@
     "command": "MALLOC_PERTURB_=127 {{command}}",
     "keywords": [
       "malloc",
-      "memory",
-      "uninitialized",
       "debug",
       "perturb",
       "glibc"
@@ -17,14 +15,6 @@
     "description": "Find the last commit before a date. Resolve a date to the newest commit that predates it",
     "command": "git rev-list --max-count=1 --before=\"$(date -d '{{date}}' +%Y-%m-%d)\" HEAD",
     "keywords": [
-      "find",
-      "last",
-      "commit",
-      "before",
-      "date",
-      "resolve",
-      "newest",
-      "predates",
       "rev-list",
       "head"
     ]
@@ -34,17 +24,6 @@
     "description": "Stash changes without unstaging the index. Save work in progress and keep staged changes for a commit",
     "command": "git stash push --keep-index -m \"checkpoint: $(date -Iseconds)\"",
     "keywords": [
-      "stash",
-      "changes",
-      "without",
-      "unstaging",
-      "index",
-      "save",
-      "work",
-      "progress",
-      "keep",
-      "staged",
-      "commit",
       "push"
     ]
   }
