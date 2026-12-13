@@ -24,8 +24,6 @@ const (
 	sgrWarn    = "\x1b[33m"
 )
 
-const helpLine = "↑↓ move · PgUp/PgDn page · / search · Tab library · c copy · Enter print · q quit"
-
 type seg struct {
 	text  string
 	style string
@@ -99,6 +97,9 @@ func (m *Model) viewTitle(l layout) string {
 	if m.environment != "" {
 		left = " how gallery  read-only · " + m.environment + " "
 	}
+	if m.searching {
+		left = " how gallery  search "
+	}
 	right := m.titleRight()
 	line := composeLR(left, right, l.width)
 	if m.color {
@@ -118,6 +119,10 @@ func (m *Model) titleRight() string {
 }
 
 func (m *Model) viewFacets(l layout) string {
+	if l.width < 76 {
+		active := "[" + facetLabels[m.facet] + " " + strconv.Itoa(m.facetCounts[m.facet]) + "]"
+		return composeLR(active, "Tab libs ", l.width)
+	}
 	segs := make([]seg, 0, facetCount*2)
 	for facet := FacetAll; facet < facetCount; facet++ {
 		if len(segs) > 0 {
@@ -275,7 +280,18 @@ func (m *Model) viewStatus(l layout) string {
 }
 
 func (m *Model) viewHelp(l layout) string {
-	plain := fitPlain(helpLine, l.width)
+	help := "↑↓ move · PgUp/PgDn page · / search · Tab library · c copy · Enter select · q quit"
+	if m.searching {
+		help = "type to filter · Enter apply · Esc clear · Ctrl-U clear"
+		if l.width < 76 {
+			help = "type to filter · Enter done · Esc clear"
+		}
+	} else if l.width < 44 {
+		help = "↑↓ / search · Tab libs · c · Enter · q"
+	} else if l.width < 76 {
+		help = "↑↓ move · / search · Tab library · c copy · Enter select · q quit"
+	}
+	plain := fitPlain(help, l.width)
 	if m.color {
 		return sgrDim + plain + sgrReset
 	}

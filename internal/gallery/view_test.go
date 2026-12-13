@@ -167,8 +167,25 @@ func TestSearchPromptIsVisible(t *testing.T) {
 		m.Handle(Event{Key: KeyRune, Rune: r})
 	}
 	view := m.View()
-	if !strings.Contains(view, "/dock▏") {
-		t.Errorf("View() does not show the search prompt:\n%s", view)
+	if !strings.Contains(view, "search") || !strings.Contains(view, "/dock▏") {
+		t.Errorf("View() does not clearly show the search prompt:\n%s", view)
+	}
+}
+
+func TestViewUsesCompactNavigationChromeOnNarrowTerminals(t *testing.T) {
+	m := newTestModel(t, Options{Width: 40, Height: 12})
+	view := m.View()
+	if !strings.Contains(view, "[All 7]") {
+		t.Errorf("narrow View() does not show the active facet:\n%s", view)
+	}
+	if strings.Contains(view, "Recipes 1") {
+		t.Errorf("narrow View() shows the full facet list:\n%s", view)
+	}
+	if !strings.Contains(view, "Tab libs") {
+		t.Errorf("narrow View() does not explain the facet shortcut:\n%s", view)
+	}
+	if strings.Contains(view, "q qui") {
+		t.Errorf("narrow View() clips the quit hint:\n%s", view)
 	}
 }
 
