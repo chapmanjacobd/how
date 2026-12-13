@@ -533,10 +533,12 @@ every typed word to match.
 | Key | Action |
 |---|---|
 | <kbd>↑</kbd>/<kbd>↓</kbd>, <kbd>j</kbd>/<kbd>k</kbd> | Move the selection |
-| <kbd>PgUp</kbd>/<kbd>PgDn</kbd>, <kbd>←</kbd>/<kbd>→</kbd> | Page |
+| <kbd>PgUp</kbd>/<kbd>PgDn</kbd> | Page |
+| <kbd>←</kbd>/<kbd>→</kbd> | Scroll the selected command in the left pane |
 | <kbd>g</kbd>/<kbd>G</kbd>, <kbd>Home</kbd>/<kbd>End</kbd> | First or last command |
 | <kbd>/</kbd> | Search |
 | <kbd>Tab</kbd>, <kbd>f</kbd>/<kbd>F</kbd> | Next or previous library |
+| <kbd>r</kbd> | Select a random visible command |
 | <kbd>c</kbd> | Copy the command with OSC 52 |
 | <kbd>Enter</kbd> | Print the command and close |
 | <kbd>q</kbd>, <kbd>Ctrl</kbd>+<kbd>C</kbd> | Close without printing |

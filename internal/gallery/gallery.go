@@ -4,6 +4,7 @@
 package gallery
 
 import (
+	"math/rand/v2"
 	"sort"
 	"strings"
 	"unicode"
@@ -119,6 +120,7 @@ type Model struct {
 	color       bool
 	searching   bool
 	status      string
+	randomIndex func(int) int
 }
 
 // New builds a gallery model. Entries with no command are dropped, duplicate
@@ -131,11 +133,12 @@ func New(entries []index.Entry, opts Options) *Model {
 		opts.Height = 24
 	}
 	m := &Model{
-		facet:  opts.Facet,
-		width:  opts.Width,
-		height: opts.Height,
-		color:  opts.Color,
-		query:  []rune(opts.Query),
+		facet:       opts.Facet,
+		width:       opts.Width,
+		height:      opts.Height,
+		color:       opts.Color,
+		query:       []rune(opts.Query),
+		randomIndex: rand.IntN,
 	}
 	if m.facet < 0 || m.facet >= facetCount {
 		m.facet = FacetAll
@@ -455,6 +458,8 @@ func (m *Model) Handle(event Event) Action {
 		switch event.Rune {
 		case 'q':
 			return ActionQuit
+		case 'r':
+			m.randomSelection()
 		case '/':
 			m.searching = true
 		case 'c':
@@ -575,6 +580,25 @@ func (m *Model) jumpLast() {
 		return
 	}
 	m.cursor = m.lastLeaf()
+	m.listOffset = 0
+	m.ensureVisible()
+}
+
+func (m *Model) randomSelection() {
+	leaves := make([]int, 0, len(m.rows))
+	for rowIndex, row := range m.rows {
+		if row.entry >= 0 {
+			leaves = append(leaves, rowIndex)
+		}
+	}
+	if len(leaves) == 0 {
+		return
+	}
+	randomIndex := m.randomIndex
+	if randomIndex == nil {
+		randomIndex = rand.IntN
+	}
+	m.cursor = leaves[randomIndex(len(leaves))]
 	m.listOffset = 0
 	m.ensureVisible()
 }

@@ -300,6 +300,24 @@ func TestHorizontalArrowsScrollSelectedCommand(t *testing.T) {
 	}
 }
 
+func TestRandomKeySelectsAVisibleCommand(t *testing.T) {
+	m := newTestModel(t, Options{Width: 40, Height: 12})
+	m.randomIndex = func(n int) int { return n - 1 }
+	if got := m.Handle(Event{Key: KeyRune, Rune: 'r'}); got != ActionNone {
+		t.Errorf("Handle(r) = %v, want ActionNone", got)
+	}
+	entry, ok := m.Selected()
+	if !ok {
+		t.Fatal("Selected() returned no command after r")
+	}
+	if got, want := entry.Command, "zip -r {{archive}} {{path}}"; got != want {
+		t.Errorf("Selected() after r = %q, want %q", got, want)
+	}
+	if m.listOffset != 0 {
+		t.Errorf("listOffset after r = %d, want 0", m.listOffset)
+	}
+}
+
 func TestSearchEditingAndClear(t *testing.T) {
 	m := newTestModel(t, Options{})
 	m.Handle(Event{Key: KeyRune, Rune: '/'})

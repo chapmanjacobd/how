@@ -506,7 +506,8 @@ By default, entries whose program is not installed on PATH are hidden; use
 --all to show the complete reference table.
 
 Keys:
-  ↑/↓, j/k         move            PgUp/PgDn, ←/→   page
+  ↑/↓, j/k         move            PgUp/PgDn       page
+  ←/→              scroll command  r                random selection
   g/G, Home/End    first/last      /                search
   Tab, f/F         next/prev library facet
   c                copy command    Enter            print command

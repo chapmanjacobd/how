@@ -277,16 +277,16 @@ func (m *Model) viewStatus(l layout) string {
 }
 
 func (m *Model) viewHelp(l layout) string {
-	help := "↑↓ move · PgUp/PgDn page · ←→ scroll · / search · Tab library · c copy · Enter select · q quit"
+	help := "↑↓ move · PgUp/PgDn page · ←→ scroll · / search · Tab library · r random · c copy · Enter select · q quit"
 	if m.searching {
 		help = "type to filter · Enter apply · Esc clear · Ctrl-U clear"
 		if l.width < 76 {
 			help = "type to filter · Enter done · Esc clear"
 		}
 	} else if l.width < 44 {
-		help = "↑↓ / search · ←→ scroll · c · Enter · q"
+		help = "↑↓ / search · ←→ scroll · r · c · q"
 	} else if l.width < 96 {
-		help = "↑↓ / search · ←→ scroll · c copy · Enter · q"
+		help = "↑↓ / search · ←→ scroll · r random · c copy · Enter · q"
 	}
 	plain := fitPlain(help, l.width)
 	if m.color {
