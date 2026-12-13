@@ -6079,7 +6079,8 @@
       "trailing",
       "commas",
       "each",
-      "line"
+      "line",
+      "trailing commas each line"
     ]
   },
   {
@@ -6131,7 +6132,8 @@
       "fields",
       "each",
       "line",
-      "field-count"
+      "field-count",
+      "field count each line"
     ]
   },
   {
@@ -7859,7 +7861,7 @@
   },
   {
     "title": "rsync",
-    "description": "Copy with one overall progress line",
+    "description": "Copy files with one overall progress line, updating only newer files",
     "command": "rsync -auh --info=progress2 --no-inc-recursive {{source}} {{destination}}",
     "keywords": [
       "copy",
@@ -9762,7 +9764,8 @@
       "length",
       "line",
       "characters",
-      "input"
+      "input",
+      "line length input"
     ]
   },
   {
@@ -10190,7 +10193,8 @@
       "line",
       "begin",
       "char",
-      "each"
+      "each",
+      "last occurrence character index each line"
     ]
   },
   {
@@ -10615,7 +10619,8 @@
       "field",
       "except",
       "last",
-      "one-per-record"
+      "one-per-record",
+      "fields except last each record"
     ]
   },
   {

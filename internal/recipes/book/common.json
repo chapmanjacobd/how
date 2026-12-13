@@ -637,7 +637,7 @@
   },
   {
     "title": "pip",
-    "description": "Save Python dependencies to requirements.txt",
+    "description": "Save installed Python packages to requirements.txt",
     "command": "python -m pip freeze > requirements.txt",
     "keywords": [
       "save",
@@ -5391,7 +5391,7 @@
   },
   {
     "title": "apropos",
-    "description": "Search manual pages by keyword",
+    "description": "Use apropos as an alias for man -k",
     "command": "apropos '{{pattern}}'",
     "keywords": [
       "search",
@@ -7112,7 +7112,7 @@
   },
   {
     "title": "ogr2ogr",
-    "description": "Convert a vector GIS file to GeoJSON",
+    "description": "Convert shapefile to GeoJSON",
     "command": "ogr2ogr -f GeoJSON {{destination}} {{path}}",
     "keywords": [
       "gis",
@@ -9876,7 +9876,6 @@
     "command": "rg -f {{patterns_file}} {{path}}",
     "keywords": [
       "ripgrep",
-      "search",
       "pattern",
       "listed",
       "own",
@@ -20495,7 +20494,6 @@
       "protocols",
       "destination",
       "source",
-      "apps",
       "awk",
       "uniq",
       "cloudfoundry",
@@ -20515,7 +20513,6 @@
       "ports",
       "destination",
       "source",
-      "apps",
       "awk",
       "uniq",
       "cloudfoundry",
@@ -25662,7 +25659,8 @@
     "keywords": [
       "search",
       "filenames",
-      "ripgrep"
+      "ripgrep",
+      "search filenames"
     ]
   },
   {

@@ -435,7 +435,14 @@ func queryWantsSingleContainer(lower string) bool {
 }
 
 func queryWantsGenericDiskFormat(lower string) bool {
-	return queryAction(lower) == "format" && strings.Contains(lower, "disk")
+	if queryAction(lower) == "format" && strings.Contains(lower, "disk") {
+		return true
+	}
+	return strings.Contains(lower, "create") &&
+		strings.Contains(lower, "filesystem") &&
+		!strings.Contains(lower, "ext") &&
+		!strings.Contains(lower, "fat") &&
+		!strings.Contains(lower, "xfs")
 }
 
 func queryWantsPagerView(lower string) bool {

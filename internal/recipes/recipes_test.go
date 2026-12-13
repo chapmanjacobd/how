@@ -127,6 +127,28 @@ func TestRecipeCommandsAreUniquePerEnvironment(t *testing.T) {
 	}
 }
 
+func TestLinuxRecipesDoNotUseHelpFallbacks(t *testing.T) {
+	entries, err := Load()
+	if err != nil {
+		t.Fatalf("Load() error = %v", err)
+	}
+
+	for _, entry := range entries {
+		if entry.Platform == "linux" && hasHelpFlag(entry.Command) {
+			t.Errorf("recipe %q uses --help fallback: %q", entry.Title, entry.Command)
+		}
+	}
+}
+
+func hasHelpFlag(command string) bool {
+	for _, field := range strings.Fields(command) {
+		if field == "--help" || strings.HasPrefix(field, "--help=") {
+			return true
+		}
+	}
+	return false
+}
+
 // TestLinuxOnlyRecipesAreLinuxPlatform keeps systemd, distro package manager,
 // Linux firewall, and kernel utilities off the unix platform. "unix" includes
 // macOS, where those commands do not exist.

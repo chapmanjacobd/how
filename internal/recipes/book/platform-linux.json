@@ -3696,7 +3696,7 @@
   },
   {
     "title": "split",
-    "description": "Split a file into size-limited parts without breaking lines",
+    "description": "Split a file into fifty megabyte parts with numeric suffixes",
     "command": "split -d -C 50MB {{file}} {{prefix}}",
     "keywords": [
       "file",
@@ -3870,7 +3870,7 @@
   },
   {
     "title": "journalctl",
-    "description": "Show logs since a time",
+    "description": "Show journal logs since a given time",
     "command": "journalctl --since '{{time}}'",
     "keywords": [
       "show",
@@ -4506,7 +4506,8 @@
       "stack",
       "counters",
       "statistics",
-      "zero"
+      "zero",
+      "including zeros"
     ]
   },
   {
@@ -4830,7 +4831,7 @@
   },
   {
     "title": "yum",
-    "description": "Download a yum package but do not install it.",
+    "description": "Download a yum package without installing it.",
     "command": "yum install --downloadonly --downloaddir={{directory}} {{package}}",
     "keywords": [
       "download",
@@ -4851,7 +4852,7 @@
   },
   {
     "title": "yum",
-    "description": "Install all security updates through yum.",
+    "description": "Apply all security updates with yum.",
     "command": "yum update --security",
     "keywords": [
       "install",
@@ -8551,16 +8552,13 @@
   },
   {
     "title": "chkservice",
-    "description": "Browse systemd services and start, stop, enable, or disable them",
+    "description": "Browse and manage systemd services in an interactive terminal UI",
     "command": "chkservice",
     "keywords": [
       "systemd",
       "services",
-      "start",
-      "stop",
-      "enable",
-      "disable",
       "browse",
+      "manage",
       "tui",
       "root"
     ]
@@ -8593,7 +8591,9 @@
     "title": "awk",
     "description": "Run a shell command from inside awk and capture its first output line.",
     "command": "awk '/^Pid/ { \"ps --no-header -o user \" $2 | getline user; print user }' /proc/{{pid}}/status",
-    "keywords": []
+    "keywords": [
+      "shell command capture first output line"
+    ]
   },
   {
     "title": "ps",
@@ -8996,7 +8996,9 @@
     "title": "strace",
     "description": "Follow threads until execve, then detach.",
     "command": "strace -f -b execve -p {{pid}}",
-    "keywords": []
+    "keywords": [
+      "follow threads execve detach"
+    ]
   },
   {
     "title": "strace",
@@ -11591,6 +11593,7255 @@
       "container",
       "registry",
       "repository"
+    ]
+  },
+  {
+    "title": "azure-nvme-id",
+    "description": "Enumerate Azure NVMe namespaces as JSON",
+    "command": "azure-nvme-id --format=json",
+    "keywords": [
+      "azure",
+      "nvme",
+      "devices",
+      "namespaces",
+      "identify",
+      "json"
+    ]
+  },
+  {
+    "title": "bootupctl",
+    "description": "Report bootloader component status as JSON",
+    "command": "bootupctl status --json",
+    "keywords": [
+      "bootloader",
+      "status",
+      "components",
+      "updates"
+    ]
+  },
+  {
+    "title": "grub2-editenv",
+    "description": "List variables in a GRUB environment block",
+    "command": "grub2-editenv {{environment_file}} list",
+    "keywords": [
+      "grub",
+      "environment",
+      "variables",
+      "list",
+      "boot"
+    ]
+  },
+  {
+    "title": "grub2-file",
+    "description": "Check whether a file is an x86 Linux kernel",
+    "command": "grub2-file --is-x86-linux {{file}}",
+    "keywords": [
+      "grub",
+      "file",
+      "kernel",
+      "linux",
+      "x86",
+      "check"
+    ]
+  },
+  {
+    "title": "grub2-get-kernel-settings",
+    "description": "Show kernel package settings used by GRUB",
+    "command": "grub2-get-kernel-settings",
+    "keywords": [
+      "grub",
+      "kernel",
+      "settings",
+      "configuration",
+      "boot"
+    ]
+  },
+  {
+    "title": "grub2-install",
+    "description": "Show the installed GRUB installer version",
+    "command": "grub2-install --version",
+    "keywords": [
+      "grub",
+      "install",
+      "boot"
+    ]
+  },
+  {
+    "title": "grub2-menulst2cfg",
+    "description": "Convert a legacy GRUB menu-list file to configuration",
+    "command": "grub2-menulst2cfg {{menu_file}}",
+    "keywords": [
+      "grub",
+      "menu",
+      "list",
+      "convert",
+      "legacy",
+      "configuration"
+    ]
+  },
+  {
+    "title": "grub2-mkconfig",
+    "description": "Show the installed GRUB configuration generator version",
+    "command": "grub2-mkconfig --version",
+    "keywords": [
+      "grub",
+      "config",
+      "configuration",
+      "generate"
+    ]
+  },
+  {
+    "title": "grub2-mkimage",
+    "description": "Show the installed GRUB image builder version",
+    "command": "grub2-mkimage --version",
+    "keywords": [
+      "grub",
+      "image",
+      "build",
+      "boot"
+    ]
+  },
+  {
+    "title": "grub2-mkrelpath",
+    "description": "Convert a system path to a GRUB relative path",
+    "command": "grub2-mkrelpath {{path}}",
+    "keywords": [
+      "grub",
+      "path",
+      "relative",
+      "convert"
+    ]
+  },
+  {
+    "title": "grub2-mount",
+    "description": "Mount a GRUB-supported filesystem image read-only for inspection",
+    "command": "grub2-mount {{filesystem_image}} {{mountpoint}}",
+    "keywords": [
+      "grub",
+      "mount",
+      "filesystem",
+      "image",
+      "inspect",
+      "read-only"
+    ]
+  },
+  {
+    "title": "grub2-probe",
+    "description": "Print the filesystem type for a path",
+    "command": "grub2-probe --target=fs {{path}}",
+    "keywords": [
+      "grub",
+      "probe",
+      "filesystem",
+      "type",
+      "path",
+      "device"
+    ]
+  },
+  {
+    "title": "grub2-reboot",
+    "description": "Show the installed GRUB reboot utility version",
+    "command": "grub2-reboot --version",
+    "keywords": [
+      "grub",
+      "reboot",
+      "boot"
+    ]
+  },
+  {
+    "title": "grub2-script-check",
+    "description": "Check a GRUB script for syntax errors",
+    "command": "grub2-script-check {{grub_config}}",
+    "keywords": [
+      "grub",
+      "script",
+      "check",
+      "syntax",
+      "errors",
+      "configuration"
+    ]
+  },
+  {
+    "title": "grub2-set-default",
+    "description": "Show the installed GRUB default-entry utility version",
+    "command": "grub2-set-default --version",
+    "keywords": [
+      "grub",
+      "default",
+      "entry",
+      "boot"
+    ]
+  },
+  {
+    "title": "grub2-setpassword",
+    "description": "Show the installed GRUB password utility version",
+    "command": "grub2-setpassword --version",
+    "keywords": [
+      "grub",
+      "password",
+      "bootloader",
+      "security"
+    ]
+  },
+  {
+    "title": "kdumpctl",
+    "description": "Show the current kdump service status",
+    "command": "kdumpctl status",
+    "keywords": [
+      "kdump",
+      "kernel",
+      "crash",
+      "dump",
+      "status"
+    ]
+  },
+  {
+    "title": "makedumpfile",
+    "description": "Report memory usage for kdump dump-level planning",
+    "command": "makedumpfile --mem-usage /proc/kcore",
+    "keywords": [
+      "kdump",
+      "memory",
+      "usage",
+      "dump",
+      "pages",
+      "planning"
+    ]
+  },
+  {
+    "title": "microdnf",
+    "description": "List enabled package repositories",
+    "command": "microdnf repolist",
+    "keywords": [
+      "dnf",
+      "packages",
+      "repositories",
+      "list"
+    ]
+  },
+  {
+    "title": "modulemd-validator",
+    "description": "Validate a ModuleMD YAML file",
+    "command": "modulemd-validator {{modulemd_file}}",
+    "keywords": [
+      "modulemd",
+      "yaml",
+      "validate",
+      "metadata",
+      "modules"
+    ]
+  },
+  {
+    "title": "os-prober",
+    "description": "Detect other operating systems on local disks",
+    "command": "os-prober",
+    "keywords": [
+      "os",
+      "operating",
+      "systems",
+      "detect",
+      "disks",
+      "boot"
+    ]
+  },
+  {
+    "title": "rpm2archive",
+    "description": "Convert an RPM package to a tar archive",
+    "command": "rpm2archive {{package_rpm}}",
+    "keywords": [
+      "rpm",
+      "archive",
+      "convert",
+      "package",
+      "tar"
+    ]
+  },
+  {
+    "title": "rpmdb",
+    "description": "Verify the RPM database",
+    "command": "rpmdb --verifydb",
+    "keywords": [
+      "rpm",
+      "database",
+      "verify",
+      "packages",
+      "integrity"
+    ]
+  },
+  {
+    "title": "rpmsort",
+    "description": "Sort RPM version strings from a file",
+    "command": "rpmsort {{version_file}}",
+    "keywords": [
+      "rpm",
+      "sort",
+      "versions",
+      "packages",
+      "order"
+    ]
+  },
+  {
+    "title": "rpmverify",
+    "description": "Verify all installed RPM packages",
+    "command": "rpmverify --all",
+    "keywords": [
+      "rpm",
+      "verify",
+      "packages",
+      "integrity",
+      "installed"
+    ]
+  },
+  {
+    "title": "systemd-home-fallback-shell",
+    "description": "Start the systemd home fallback shell",
+    "command": "systemd-home-fallback-shell",
+    "keywords": [
+      "systemd",
+      "home",
+      "fallback",
+      "shell",
+      "user"
+    ]
+  },
+  {
+    "title": "systemd-mstack",
+    "description": "Inspect a mount stack in read-only JSON mode",
+    "command": "systemd-mstack --read-only --json=pretty {{mount_stack}}",
+    "keywords": [
+      "systemd",
+      "mount",
+      "stack",
+      "inspect",
+      "json"
+    ]
+  },
+  {
+    "title": "systemd-pty-forward",
+    "description": "Run a command without accepting terminal input",
+    "command": "systemd-pty-forward --read-only /usr/bin/true",
+    "keywords": [
+      "systemd",
+      "pty",
+      "terminal",
+      "forward",
+      "input"
+    ]
+  },
+  {
+    "title": "systemd-vmspawn",
+    "description": "List firmware available to systemd-vmspawn",
+    "command": "systemd-vmspawn --firmware=list",
+    "keywords": [
+      "systemd",
+      "vm",
+      "virtual",
+      "machine",
+      "firmware",
+      "list"
+    ]
+  },
+  {
+    "title": "systemd-vpick",
+    "description": "Select the newest regular raw image from a versioned directory",
+    "command": "systemd-vpick --suffix=.raw --type=reg {{versioned_directory}}",
+    "keywords": [
+      "systemd",
+      "versioned",
+      "directory",
+      "raw",
+      "image",
+      "select"
+    ]
+  },
+  {
+    "title": "update-ca-trust",
+    "description": "Generate a CA trust store in a chosen directory",
+    "command": "update-ca-trust extract --output {{output_directory}}",
+    "keywords": [
+      "certificates",
+      "ca",
+      "trust",
+      "store",
+      "extract"
+    ]
+  },
+  {
+    "title": "update-mime-database",
+    "description": "Show MIME database update options",
+    "command": "update-mime-database -h",
+    "keywords": [
+      "mime",
+      "database",
+      "update",
+      "options",
+      "help"
+    ]
+  },
+  {
+    "title": "update-pciids",
+    "description": "Quietly update the PCI ID database",
+    "command": "update-pciids -q",
+    "keywords": [
+      "pci",
+      "ids",
+      "database",
+      "update",
+      "quiet",
+      "hardware"
+    ]
+  },
+  {
+    "title": "conmon",
+    "description": "Display conmon version and build information",
+    "command": "conmon --version",
+    "keywords": [
+      "containers",
+      "monitor",
+      "build",
+      "runtime"
+    ]
+  },
+  {
+    "title": "containerd",
+    "description": "Display the installed containerd version",
+    "command": "containerd --version",
+    "keywords": [
+      "containers",
+      "runtime",
+      "daemon"
+    ]
+  },
+  {
+    "title": "containerd-shim-runc-v2",
+    "description": "Display the containerd runc v2 shim version",
+    "command": "containerd-shim-runc-v2 --version",
+    "keywords": [
+      "containers",
+      "containerd",
+      "shim",
+      "runc",
+      "runtime"
+    ]
+  },
+  {
+    "title": "containerd-stress",
+    "description": "Display the containerd stress tool version without starting a test",
+    "command": "containerd-stress --version",
+    "keywords": [
+      "containers",
+      "containerd",
+      "stress",
+      "testing"
+    ]
+  },
+  {
+    "title": "crun",
+    "description": "Display the crun version and runtime features",
+    "command": "crun --version",
+    "keywords": [
+      "containers",
+      "runtime",
+      "oci"
+    ]
+  },
+  {
+    "title": "crun-wasm",
+    "description": "Display the crun-wasm version and runtime features",
+    "command": "crun-wasm --version",
+    "keywords": [
+      "containers",
+      "wasm",
+      "runtime",
+      "oci"
+    ]
+  },
+  {
+    "title": "docker-proxy",
+    "description": "Display the Docker port proxy version without opening a listener",
+    "command": "docker-proxy --version",
+    "keywords": [
+      "docker",
+      "containers",
+      "port",
+      "proxy"
+    ]
+  },
+  {
+    "title": "runc",
+    "description": "Display the runc version and supported features",
+    "command": "runc --version",
+    "keywords": [
+      "containers",
+      "runtime",
+      "oci"
+    ]
+  },
+  {
+    "title": "slirp4netns",
+    "description": "Display the slirp4netns version",
+    "command": "slirp4netns --version",
+    "keywords": [
+      "containers",
+      "network",
+      "rootless",
+      "user-mode"
+    ]
+  },
+  {
+    "title": "socat-broker.sh",
+    "description": "Run a loopback socat broker on an ephemeral listener port",
+    "command": "socat-broker.sh -V -T 1 TCP4-L:127.0.0.1:0",
+    "keywords": [
+      "socat",
+      "broker",
+      "loopback",
+      "broadcast",
+      "listener"
+    ]
+  },
+  {
+    "title": "socat-chain.sh",
+    "description": "Build a loopback socat proxy chain and print its relay commands",
+    "command": "socat-chain.sh -V STDIO PROXY:127.0.0.1:1:127.0.0.1:1 TCP4:127.0.0.1:1",
+    "keywords": [
+      "socat",
+      "chain",
+      "proxy",
+      "loopback",
+      "forwarding"
+    ]
+  },
+  {
+    "title": "socat-mux.sh",
+    "description": "Run a loopback socat multiplexer from an ephemeral listener to local port 1",
+    "command": "socat-mux.sh -V -T 1 TCP4-L:127.0.0.1:0 TCP4:127.0.0.1:1",
+    "keywords": [
+      "socat",
+      "multiplexer",
+      "loopback",
+      "forwarding",
+      "listener"
+    ]
+  },
+  {
+    "title": "socat1",
+    "description": "Display socat version and compiled feature information",
+    "command": "socat1 -V",
+    "keywords": [
+      "socat",
+      "relay",
+      "version",
+      "features",
+      "network"
+    ]
+  },
+  {
+    "title": "tini-static",
+    "description": "Display the tini-static version",
+    "command": "tini-static --version",
+    "keywords": [
+      "containers",
+      "init",
+      "signal",
+      "process"
+    ]
+  },
+  {
+    "title": "wasmedge",
+    "description": "Display the WasmEdge runtime version",
+    "command": "wasmedge --version",
+    "keywords": [
+      "wasm",
+      "runtime",
+      "webassembly",
+      "execution"
+    ]
+  },
+  {
+    "title": "NetworkManager",
+    "description": "Show the active NetworkManager configuration",
+    "command": "NetworkManager --print-config",
+    "keywords": [
+      "network",
+      "configuration",
+      "system"
+    ]
+  },
+  {
+    "title": "arpaname-9",
+    "description": "Convert an IPv4 address to reverse DNS notation",
+    "command": "arpaname-9 192.0.2.1",
+    "keywords": [
+      "dns",
+      "reverse",
+      "address",
+      "ipv4"
+    ]
+  },
+  {
+    "title": "augenrules",
+    "description": "Check the generated audit rules",
+    "command": "augenrules --check",
+    "keywords": [
+      "audit",
+      "rules",
+      "linux"
+    ]
+  },
+  {
+    "title": "aulast",
+    "description": "Show audit login records",
+    "command": "aulast -n 10",
+    "keywords": [
+      "audit",
+      "login",
+      "records",
+      "users"
+    ]
+  },
+  {
+    "title": "aulastlog",
+    "description": "Show the last login time for users",
+    "command": "aulastlog -n 10",
+    "keywords": [
+      "audit",
+      "login",
+      "users",
+      "history"
+    ]
+  },
+  {
+    "title": "avcstat",
+    "description": "Show SELinux access vector cache statistics",
+    "command": "avcstat -c",
+    "keywords": [
+      "selinux",
+      "avc",
+      "statistics",
+      "cache"
+    ]
+  },
+  {
+    "title": "bits",
+    "description": "Convert a hexadecimal bit mask to a compact bit list",
+    "command": "bits --list 0xeec2",
+    "keywords": [
+      "mask",
+      "convert"
+    ]
+  },
+  {
+    "title": "bond2team",
+    "description": "Convert a bonding interface configuration to team JSON",
+    "command": "bond2team --master {{interface}} --json",
+    "keywords": [
+      "network",
+      "bonding",
+      "team"
+    ]
+  },
+  {
+    "title": "bsdtar",
+    "description": "List the contents of an archive",
+    "command": "bsdtar -tf {{archive}}",
+    "keywords": [
+      "archive",
+      "list",
+      "tar",
+      "files"
+    ]
+  },
+  {
+    "title": "bzcmp",
+    "description": "Compare two bzip2-compressed files",
+    "command": "bzcmp {{file_a}} {{file_b}}",
+    "keywords": [
+      "bzip2",
+      "compare",
+      "compressed",
+      "files"
+    ]
+  },
+  {
+    "title": "bzdiff",
+    "description": "Compare two bzip2-compressed files",
+    "command": "bzdiff {{file_a}} {{file_b}}",
+    "keywords": [
+      "bzip2",
+      "compare",
+      "diff",
+      "files"
+    ]
+  },
+  {
+    "title": "bzless",
+    "description": "View a bzip2-compressed file with less",
+    "command": "bzless {{file}}",
+    "keywords": [
+      "bzip2",
+      "view",
+      "pager",
+      "compressed"
+    ]
+  },
+  {
+    "title": "bzmore",
+    "description": "View a bzip2-compressed file one page at a time",
+    "command": "bzmore {{file}}",
+    "keywords": [
+      "bzip2",
+      "view",
+      "pager",
+      "compressed"
+    ]
+  },
+  {
+    "title": "captoinfo",
+    "description": "Convert a termcap source file to terminfo format",
+    "command": "captoinfo {{source_file}}",
+    "keywords": [
+      "terminfo",
+      "termcap",
+      "convert",
+      "terminal"
+    ]
+  },
+  {
+    "title": "cgdisk",
+    "description": "List the partition table on a GPT disk",
+    "command": "cgdisk -l {{disk}}",
+    "keywords": [
+      "gpt",
+      "partition",
+      "disk",
+      "list"
+    ]
+  },
+  {
+    "title": "chronyd",
+    "description": "Show the chrony daemon version",
+    "command": "chronyd -v",
+    "keywords": [
+      "chrony",
+      "time",
+      "ntp",
+      "version"
+    ]
+  },
+  {
+    "title": "clock",
+    "description": "Show the hardware clock",
+    "command": "clock --show",
+    "keywords": [
+      "hardware",
+      "time",
+      "read"
+    ]
+  },
+  {
+    "title": "clockdiff",
+    "description": "Measure clock difference with a remote host",
+    "command": "clockdiff {{host}}",
+    "keywords": [
+      "network",
+      "clock",
+      "difference",
+      "host"
+    ]
+  },
+  {
+    "title": "coresched",
+    "description": "Show the core-scheduling cookie of the current process",
+    "command": "coresched get",
+    "keywords": [
+      "cpu",
+      "scheduling",
+      "cookie",
+      "process"
+    ]
+  },
+  {
+    "title": "cracklib-check",
+    "description": "Check a password against CrackLib",
+    "command": "printf '%s\\n' '{{password}}' | cracklib-check",
+    "keywords": [
+      "password",
+      "cracklib",
+      "check",
+      "security"
+    ]
+  },
+  {
+    "title": "cracklib-format",
+    "description": "Normalize a compressed word list for CrackLib",
+    "command": "cracklib-format {{wordlist.gz}}",
+    "keywords": [
+      "cracklib",
+      "dictionary",
+      "normalize",
+      "password"
+    ]
+  },
+  {
+    "title": "cracklib-unpacker",
+    "description": "Extract words from a CrackLib dictionary",
+    "command": "cracklib-unpacker {{dictionary_base}}",
+    "keywords": [
+      "cracklib",
+      "dictionary",
+      "unpack",
+      "words"
+    ]
+  },
+  {
+    "title": "ctstat",
+    "description": "Show conntrack statistics",
+    "command": "ctstat -o extended",
+    "keywords": [
+      "conntrack",
+      "network",
+      "statistics",
+      "connections"
+    ]
+  },
+  {
+    "title": "cvtsudoers",
+    "description": "Convert a sudoers file to sudoers format",
+    "command": "cvtsudoers -i {{sudoers_file}} -f sudoers",
+    "keywords": [
+      "sudo",
+      "sudoers",
+      "convert",
+      "configuration"
+    ]
+  },
+  {
+    "title": "dbxtool",
+    "description": "List entries in the UEFI forbidden-signature database",
+    "command": "dbxtool --list",
+    "keywords": [
+      "uefi",
+      "secure",
+      "boot",
+      "dbx"
+    ]
+  },
+  {
+    "title": "ddns-confgen",
+    "description": "Print a sample dynamic DNS update key configuration",
+    "command": "ddns-confgen -q",
+    "keywords": [
+      "dns",
+      "ddns",
+      "key",
+      "configuration"
+    ]
+  },
+  {
+    "title": "ddns-confgen-9",
+    "description": "Print a sample dynamic DNS update key configuration",
+    "command": "ddns-confgen-9 -q",
+    "keywords": [
+      "dns",
+      "ddns",
+      "key",
+      "configuration"
+    ]
+  },
+  {
+    "title": "delv",
+    "description": "Validate DNSSEC records for a host",
+    "command": "delv {{hostname}}",
+    "keywords": [
+      "dns",
+      "dnssec",
+      "validate",
+      "lookup"
+    ]
+  },
+  {
+    "title": "delv-9",
+    "description": "Validate DNSSEC records for a host",
+    "command": "delv-9 {{hostname}}",
+    "keywords": [
+      "dns",
+      "dnssec",
+      "validate",
+      "lookup"
+    ]
+  },
+  {
+    "title": "dig-9",
+    "description": "Query DNS records for a host",
+    "command": "dig-9 {{hostname}}",
+    "keywords": [
+      "dns",
+      "lookup",
+      "records",
+      "network"
+    ]
+  },
+  {
+    "title": "dnstap-read",
+    "description": "Read DNS dnstap messages from a file",
+    "command": "dnstap-read {{dnstap_file}}",
+    "keywords": [
+      "dns",
+      "dnstap",
+      "logs",
+      "read"
+    ]
+  },
+  {
+    "title": "dnstap-read-9",
+    "description": "Read DNS dnstap messages from a file",
+    "command": "dnstap-read-9 {{dnstap_file}}",
+    "keywords": [
+      "dns",
+      "dnstap",
+      "logs",
+      "read"
+    ]
+  },
+  {
+    "title": "domainname",
+    "description": "Show the system NIS domain name",
+    "command": "domainname",
+    "keywords": [
+      "nis",
+      "domain",
+      "system",
+      "network"
+    ]
+  },
+  {
+    "title": "dpll",
+    "description": "Show kernel DPLL status",
+    "command": "dpll status",
+    "keywords": [
+      "clock",
+      "hardware",
+      "status"
+    ]
+  },
+  {
+    "title": "e4crypt",
+    "description": "Show the encryption policy for a directory",
+    "command": "e4crypt get_policy {{directory}}",
+    "keywords": [
+      "ext4",
+      "encryption",
+      "filesystem",
+      "policy"
+    ]
+  },
+  {
+    "title": "enosys",
+    "description": "List system calls recognized by enosys",
+    "command": "enosys --list",
+    "keywords": [
+      "syscall",
+      "kernel",
+      "seccomp"
+    ]
+  },
+  {
+    "title": "era_check",
+    "description": "Check only the superblock of era metadata",
+    "command": "era_check --super-block-only {{metadata_dev}}",
+    "keywords": [
+      "device-mapper",
+      "era",
+      "metadata",
+      "check"
+    ]
+  },
+  {
+    "title": "era_dump",
+    "description": "Dump era metadata as XML",
+    "command": "era_dump {{metadata_dev}}",
+    "keywords": [
+      "device-mapper",
+      "era",
+      "metadata",
+      "dump"
+    ]
+  },
+  {
+    "title": "era_invalidate",
+    "description": "List blocks written since an era",
+    "command": "era_invalidate --written-since {{era}} {{metadata_dev}}",
+    "keywords": [
+      "device-mapper",
+      "era",
+      "blocks",
+      "metadata"
+    ]
+  },
+  {
+    "title": "filan",
+    "description": "Inspect a filesystem path and its descriptors",
+    "command": "filan -f {{path}}",
+    "keywords": [
+      "file",
+      "descriptor",
+      "socket",
+      "inspect"
+    ]
+  },
+  {
+    "title": "gapplication",
+    "description": "List installed D-Bus applications",
+    "command": "gapplication list-apps",
+    "keywords": [
+      "glib",
+      "dbus",
+      "applications",
+      "list"
+    ]
+  },
+  {
+    "title": "gdbm_dump",
+    "description": "Dump a GDBM database",
+    "command": "gdbm_dump {{database}}",
+    "keywords": [
+      "gdbm",
+      "database",
+      "dump",
+      "export"
+    ]
+  },
+  {
+    "title": "gdbmtool",
+    "description": "Count records in a GDBM database without modifying it",
+    "command": "gdbmtool --read-only {{database}} count",
+    "keywords": [
+      "gdbm",
+      "database",
+      "count"
+    ]
+  },
+  {
+    "title": "gencat",
+    "description": "Compile a message catalog from standard input to standard output",
+    "command": "printf '%s\\n' 'hello 1 \"Hello\"' | gencat - -",
+    "keywords": [
+      "gettext",
+      "catalog",
+      "messages",
+      "compile"
+    ]
+  },
+  {
+    "title": "getcifsacl",
+    "description": "Show CIFS ACLs for a path",
+    "command": "getcifsacl {{path}}",
+    "keywords": [
+      "cifs",
+      "smb",
+      "acl",
+      "permissions"
+    ]
+  },
+  {
+    "title": "getkeycodes",
+    "description": "Show Linux keyboard scan-code mappings",
+    "command": "getkeycodes",
+    "keywords": [
+      "keyboard",
+      "keycodes",
+      "console",
+      "linux"
+    ]
+  },
+  {
+    "title": "grpck",
+    "description": "Check group files without modifying them",
+    "command": "grpck -r",
+    "keywords": [
+      "groups",
+      "accounts",
+      "check",
+      "security"
+    ]
+  },
+  {
+    "title": "gtar",
+    "description": "List the contents of a tar archive",
+    "command": "gtar -tf {{archive}}",
+    "keywords": [
+      "tar",
+      "archive",
+      "list",
+      "files"
+    ]
+  },
+  {
+    "title": "host-9",
+    "description": "Look up DNS information for a host",
+    "command": "host-9 {{hostname}}",
+    "keywords": [
+      "dns",
+      "lookup",
+      "host",
+      "network"
+    ]
+  },
+  {
+    "title": "hugetop",
+    "description": "Show huge-page statistics once in human-readable form",
+    "command": "hugetop --once --human",
+    "keywords": [
+      "hugepages",
+      "memory",
+      "statistics",
+      "linux"
+    ]
+  },
+  {
+    "title": "idiag-socket-details",
+    "description": "Show a summary of inet-diag sockets",
+    "command": "idiag-socket-details --summary",
+    "keywords": [
+      "network",
+      "sockets",
+      "inet-diag"
+    ]
+  },
+  {
+    "title": "infocmp",
+    "description": "Compare terminal descriptions",
+    "command": "infocmp {{terminal}}",
+    "keywords": [
+      "terminfo",
+      "terminal",
+      "compare",
+      "capabilities"
+    ]
+  },
+  {
+    "title": "infotocap",
+    "description": "Convert a terminfo description to termcap format",
+    "command": "infotocap {{terminfo_file}}",
+    "keywords": [
+      "terminfo",
+      "termcap",
+      "convert",
+      "terminal"
+    ]
+  },
+  {
+    "title": "kcapi-hasher",
+    "description": "Hash a file with SHA-256 through the kernel crypto API",
+    "command": "kcapi-hasher -h sha256 {{file}}",
+    "keywords": [
+      "crypto",
+      "hash",
+      "sha256",
+      "file"
+    ]
+  },
+  {
+    "title": "lastlog2",
+    "description": "List users with recorded last-login entries",
+    "command": "lastlog2 --active",
+    "keywords": [
+      "login",
+      "users",
+      "lastlog"
+    ]
+  },
+  {
+    "title": "lesspipe.sh",
+    "description": "Decompress or format a file for less",
+    "command": "lesspipe.sh {{file}}",
+    "keywords": [
+      "less",
+      "pager",
+      "decompress",
+      "files"
+    ]
+  },
+  {
+    "title": "lnstat",
+    "description": "Show Linux network statistics",
+    "command": "lnstat -s 1 -c 1",
+    "keywords": [
+      "network",
+      "statistics",
+      "linux",
+      "kernel"
+    ]
+  },
+  {
+    "title": "lsclocks",
+    "description": "List system clocks",
+    "command": "lsclocks",
+    "keywords": [
+      "clock",
+      "hardware",
+      "system",
+      "list"
+    ]
+  },
+  {
+    "title": "lsirq",
+    "description": "List interrupt requests",
+    "command": "lsirq",
+    "keywords": [
+      "interrupts",
+      "irq",
+      "hardware",
+      "list"
+    ]
+  },
+  {
+    "title": "named-checkzone",
+    "description": "Check a DNS zone file",
+    "command": "named-checkzone {{zone_name}} {{zone_file}}",
+    "keywords": [
+      "dns",
+      "bind",
+      "zone",
+      "validate"
+    ]
+  },
+  {
+    "title": "named-checkzone-9",
+    "description": "Check a DNS zone file",
+    "command": "named-checkzone-9 {{zone_name}} {{zone_file}}",
+    "keywords": [
+      "dns",
+      "bind",
+      "zone",
+      "validate"
+    ]
+  },
+  {
+    "title": "named-compilezone",
+    "description": "Compile a DNS zone and write the result to standard output",
+    "command": "named-compilezone -o /dev/stdout {{zone_name}} {{zone_file}}",
+    "keywords": [
+      "dns",
+      "bind",
+      "zone",
+      "compile"
+    ]
+  },
+  {
+    "title": "named-compilezone-9",
+    "description": "Compile a DNS zone and write the result to standard output",
+    "command": "named-compilezone-9 -o /dev/stdout {{zone_name}} {{zone_file}}",
+    "keywords": [
+      "dns",
+      "bind",
+      "zone",
+      "compile"
+    ]
+  },
+  {
+    "title": "named-nzd2nzf",
+    "description": "Convert a BIND NZD database to NZF text",
+    "command": "named-nzd2nzf {{nzd_file}}",
+    "keywords": [
+      "dns",
+      "bind",
+      "zone",
+      "convert"
+    ]
+  },
+  {
+    "title": "named-nzd2nzf-9",
+    "description": "Convert a BIND NZD database to NZF text",
+    "command": "named-nzd2nzf-9 {{nzd_file}}",
+    "keywords": [
+      "dns",
+      "bind",
+      "zone",
+      "convert"
+    ]
+  },
+  {
+    "title": "ngettext",
+    "description": "Select a translated message by plural count",
+    "command": "ngettext '{{singular}}' '{{plural}}' 2",
+    "keywords": [
+      "gettext",
+      "translation",
+      "plural",
+      "messages"
+    ]
+  },
+  {
+    "title": "nisdomainname",
+    "description": "Show the system NIS domain name",
+    "command": "nisdomainname",
+    "keywords": [
+      "nis",
+      "domain",
+      "system",
+      "network"
+    ]
+  },
+  {
+    "title": "numastat",
+    "description": "Show NUMA memory statistics",
+    "command": "numastat",
+    "keywords": [
+      "numa",
+      "memory",
+      "statistics",
+      "hardware"
+    ]
+  },
+  {
+    "title": "pcilmr",
+    "description": "Scan PCIe links for margining capability",
+    "command": "pcilmr --scan",
+    "keywords": [
+      "pci",
+      "pcie",
+      "hardware"
+    ]
+  },
+  {
+    "title": "peekfd",
+    "description": "Observe reads and writes on a process file descriptor",
+    "command": "peekfd -n {{pid}}",
+    "keywords": [
+      "process",
+      "file",
+      "descriptor",
+      "trace"
+    ]
+  },
+  {
+    "title": "pipesz",
+    "description": "Show the buffer size of a file descriptor",
+    "command": "pipesz --get --fd {{fd}}",
+    "keywords": [
+      "pipe",
+      "buffer",
+      "size",
+      "inspect"
+    ]
+  },
+  {
+    "title": "pkaction",
+    "description": "List installed PolicyKit actions",
+    "command": "pkaction --verbose",
+    "keywords": [
+      "polkit",
+      "policy",
+      "actions",
+      "list"
+    ]
+  },
+  {
+    "title": "pkcheck",
+    "description": "Check an action for the current process",
+    "command": "pkcheck --action-id {{action_id}} --process $$",
+    "keywords": [
+      "polkit",
+      "policy",
+      "authorization",
+      "check"
+    ]
+  },
+  {
+    "title": "pkgconf",
+    "description": "Show the installed version of a pkg-config module",
+    "command": "pkgconf --modversion {{package}}",
+    "keywords": [
+      "pkg-config",
+      "package",
+      "version",
+      "development"
+    ]
+  },
+  {
+    "title": "pldd",
+    "description": "List shared libraries loaded by a process",
+    "command": "pldd {{pid}}",
+    "keywords": [
+      "process",
+      "libraries",
+      "elf",
+      "inspect"
+    ]
+  },
+  {
+    "title": "plipconfig",
+    "description": "Show PLIP settings for a network interface",
+    "command": "plipconfig {{interface}}",
+    "keywords": [
+      "network",
+      "plip",
+      "interface",
+      "configuration"
+    ]
+  },
+  {
+    "title": "printf_gettext",
+    "description": "Print a translated message with printf formatting",
+    "command": "printf_gettext '{{message}}'",
+    "keywords": [
+      "gettext",
+      "translation",
+      "printf",
+      "messages"
+    ]
+  },
+  {
+    "title": "printf_ngettext",
+    "description": "Print a plural-aware translated message with printf formatting",
+    "command": "printf_ngettext '{{singular}}' '{{plural}}' 2",
+    "keywords": [
+      "gettext",
+      "translation",
+      "plural",
+      "printf"
+    ]
+  },
+  {
+    "title": "procan",
+    "description": "Show compile-time process utility definitions",
+    "command": "procan -c",
+    "keywords": [
+      "process",
+      "system",
+      "compile",
+      "definitions"
+    ]
+  },
+  {
+    "title": "prtstat",
+    "description": "Show detailed process status",
+    "command": "prtstat {{pid}}",
+    "keywords": [
+      "process",
+      "status",
+      "pid",
+      "inspect"
+    ]
+  },
+  {
+    "title": "psfgettable",
+    "description": "Extract the Unicode table from a PSF font",
+    "command": "psfgettable {{font_file}}",
+    "keywords": [
+      "console",
+      "font",
+      "psf",
+      "unicode"
+    ]
+  },
+  {
+    "title": "psfstriptable",
+    "description": "Strip the Unicode table from a PSF font",
+    "command": "psfstriptable {{font_file}}",
+    "keywords": [
+      "console",
+      "font",
+      "psf",
+      "unicode"
+    ]
+  },
+  {
+    "title": "psfxtable",
+    "description": "Extract a Unicode table from a console font",
+    "command": "psfxtable -i {{font_file}} -ot -",
+    "keywords": [
+      "console",
+      "font",
+      "psf",
+      "unicode"
+    ]
+  },
+  {
+    "title": "pslog",
+    "description": "Show open files for a process",
+    "command": "pslog {{pid}}",
+    "keywords": [
+      "process",
+      "files",
+      "pid",
+      "inspect"
+    ]
+  },
+  {
+    "title": "pstree.x11",
+    "description": "Show the process tree with process IDs",
+    "command": "pstree.x11 -p",
+    "keywords": [
+      "process",
+      "tree",
+      "pid",
+      "x11"
+    ]
+  },
+  {
+    "title": "pzstd",
+    "description": "Test a zstd-compressed file",
+    "command": "pzstd -t {{archive}}",
+    "keywords": [
+      "zstd",
+      "compress",
+      "test",
+      "archive"
+    ]
+  },
+  {
+    "title": "readprofile",
+    "description": "Show kernel profiling statistics",
+    "command": "readprofile -m",
+    "keywords": [
+      "kernel",
+      "profiling",
+      "statistics",
+      "linux"
+    ]
+  },
+  {
+    "title": "rsync-ssl",
+    "description": "Show rsync over SSL version information",
+    "command": "rsync-ssl --version",
+    "keywords": [
+      "rsync",
+      "ssl",
+      "network"
+    ]
+  },
+  {
+    "title": "scalar",
+    "description": "List Scalar-managed Git repositories",
+    "command": "scalar list",
+    "keywords": [
+      "git",
+      "repositories",
+      "list"
+    ]
+  },
+  {
+    "title": "setmetamode",
+    "description": "Show the Linux console meta-key mode",
+    "command": "setmetamode",
+    "keywords": [
+      "console",
+      "keyboard",
+      "meta",
+      "mode"
+    ]
+  },
+  {
+    "title": "setpci",
+    "description": "Read a PCI configuration register",
+    "command": "setpci -s {{bus_slot}} {{register}}",
+    "keywords": [
+      "pci",
+      "hardware",
+      "configuration",
+      "read"
+    ]
+  },
+  {
+    "title": "setpriv",
+    "description": "Display the current process privilege state",
+    "command": "setpriv --dump",
+    "keywords": [
+      "process",
+      "privileges",
+      "security",
+      "linux"
+    ]
+  },
+  {
+    "title": "sha1hmac",
+    "description": "Calculate an unkeyed SHA-1 digest for a file",
+    "command": "sha1hmac -u {{file}}",
+    "keywords": [
+      "hash",
+      "sha1",
+      "digest",
+      "file"
+    ]
+  },
+  {
+    "title": "sha224hmac",
+    "description": "Calculate an unkeyed SHA-224 digest for a file",
+    "command": "sha224hmac -u {{file}}",
+    "keywords": [
+      "hash",
+      "sha224",
+      "digest",
+      "file"
+    ]
+  },
+  {
+    "title": "sha256hmac",
+    "description": "Calculate an unkeyed SHA-256 digest for a file",
+    "command": "sha256hmac -u {{file}}",
+    "keywords": [
+      "hash",
+      "sha256",
+      "digest",
+      "file"
+    ]
+  },
+  {
+    "title": "sha384hmac",
+    "description": "Calculate an unkeyed SHA-384 digest for a file",
+    "command": "sha384hmac -u {{file}}",
+    "keywords": [
+      "hash",
+      "sha384",
+      "digest",
+      "file"
+    ]
+  },
+  {
+    "title": "sha512hmac",
+    "description": "Calculate an unkeyed SHA-512 digest for a file",
+    "command": "sha512hmac -u {{file}}",
+    "keywords": [
+      "hash",
+      "sha512",
+      "digest",
+      "file"
+    ]
+  },
+  {
+    "title": "skdump",
+    "description": "Show the overall SMART status from a saved device dump",
+    "command": "skdump --overall --load={{smart_dump}}",
+    "keywords": [
+      "smart",
+      "storage",
+      "device",
+      "status"
+    ]
+  },
+  {
+    "title": "skill",
+    "description": "List signals supported by skill",
+    "command": "skill -l",
+    "keywords": [
+      "process",
+      "signals",
+      "list"
+    ]
+  },
+  {
+    "title": "sm3hmac",
+    "description": "Calculate an unkeyed SM3 digest for a file",
+    "command": "sm3hmac -u {{file}}",
+    "keywords": [
+      "hash",
+      "sm3",
+      "digest",
+      "file"
+    ]
+  },
+  {
+    "title": "snice",
+    "description": "Preview a process-priority change without applying it",
+    "command": "snice -n -v -p {{pid}}",
+    "keywords": [
+      "process",
+      "priority",
+      "preview",
+      "no-action"
+    ]
+  },
+  {
+    "title": "sotruss",
+    "description": "Trace shared-library calls made by a harmless command",
+    "command": "sotruss -- /usr/bin/true",
+    "keywords": [
+      "library",
+      "trace",
+      "debug",
+      "process"
+    ]
+  },
+  {
+    "title": "sudoreplay",
+    "description": "List recorded sudo command sessions",
+    "command": "sudoreplay -l",
+    "keywords": [
+      "sudo",
+      "audit",
+      "sessions",
+      "replay"
+    ]
+  },
+  {
+    "title": "uclampset",
+    "description": "Show utilization-clamp attributes for a process",
+    "command": "uclampset -p {{pid}}",
+    "keywords": [
+      "process",
+      "cpu",
+      "scheduling",
+      "uclamp"
+    ]
+  },
+  {
+    "title": "unpigz",
+    "description": "Test a gzip-compressed file",
+    "command": "unpigz -t {{archive}}",
+    "keywords": [
+      "gzip",
+      "compress",
+      "test",
+      "archive"
+    ]
+  },
+  {
+    "title": "vmcore-dmesg",
+    "description": "Extract kernel messages from a vmcore file",
+    "command": "vmcore-dmesg {{vmcore}}",
+    "keywords": [
+      "kernel",
+      "crash",
+      "vmcore",
+      "dmesg"
+    ]
+  },
+  {
+    "title": "x86_64-redhat-linux-gnu-pkg-config",
+    "description": "Show the installed version of a pkg-config module",
+    "command": "x86_64-redhat-linux-gnu-pkg-config --modversion {{package}}",
+    "keywords": [
+      "pkg-config",
+      "redhat",
+      "package",
+      "version"
+    ]
+  },
+  {
+    "title": "xb-tool",
+    "description": "Dump a compiled XMLB file",
+    "command": "xb-tool dump {{xmlb_file}}",
+    "keywords": [
+      "xml",
+      "xmlb",
+      "dump",
+      "file"
+    ]
+  },
+  {
+    "title": "xmlcatalog",
+    "description": "Look up an entity in an XML catalog",
+    "command": "xmlcatalog {{catalog_file}} '{{entity}}'",
+    "keywords": [
+      "xml",
+      "catalog",
+      "entity",
+      "lookup"
+    ]
+  },
+  {
+    "title": "xmlwf",
+    "description": "Check an XML document for well-formedness",
+    "command": "xmlwf {{xml_file}}",
+    "keywords": [
+      "xml",
+      "validate",
+      "well-formed",
+      "parser"
+    ]
+  },
+  {
+    "title": "xtables-monitor",
+    "description": "Monitor netfilter events",
+    "command": "xtables-monitor --event",
+    "keywords": [
+      "iptables",
+      "nftables",
+      "firewall",
+      "monitor"
+    ]
+  },
+  {
+    "title": "xtables-nft-multi",
+    "description": "Save the current nftables-compatible ruleset",
+    "command": "xtables-nft-multi iptables-save",
+    "keywords": [
+      "iptables",
+      "nftables",
+      "firewall",
+      "save"
+    ]
+  },
+  {
+    "title": "xzdec",
+    "description": "Decompress an xz file to standard output",
+    "command": "xzdec {{archive}}",
+    "keywords": [
+      "xz",
+      "decompress",
+      "archive",
+      "stdout"
+    ]
+  },
+  {
+    "title": "ypdomainname",
+    "description": "Show the system NIS domain name",
+    "command": "ypdomainname",
+    "keywords": [
+      "nis",
+      "domain",
+      "system",
+      "network"
+    ]
+  },
+  {
+    "title": "zstdgrep",
+    "description": "Search text inside a zstd-compressed file",
+    "command": "zstdgrep '{{pattern}}' {{file}}",
+    "keywords": [
+      "zstd",
+      "search",
+      "compressed",
+      "text"
+    ]
+  },
+  {
+    "title": "arptables-nft",
+    "description": "List nftables ARP filtering rules with counters",
+    "command": "arptables-nft -L -v --line-numbers",
+    "keywords": [
+      "arp",
+      "firewall",
+      "rules"
+    ]
+  },
+  {
+    "title": "arptables-nft-restore",
+    "description": "Restore nftables ARP filtering rules from a file",
+    "command": "arptables-nft-restore < {{path}}",
+    "keywords": [
+      "arp",
+      "firewall",
+      "restore"
+    ]
+  },
+  {
+    "title": "arptables-nft-save",
+    "description": "Save nftables ARP filtering rules",
+    "command": "arptables-nft-save",
+    "keywords": [
+      "arp",
+      "firewall",
+      "save"
+    ]
+  },
+  {
+    "title": "arptables-restore",
+    "description": "Restore legacy ARP filtering rules from a file",
+    "command": "arptables-restore < {{path}}",
+    "keywords": [
+      "arp",
+      "firewall",
+      "restore"
+    ]
+  },
+  {
+    "title": "arptables-save",
+    "description": "Save legacy ARP filtering rules",
+    "command": "arptables-save",
+    "keywords": [
+      "arp",
+      "firewall",
+      "save"
+    ]
+  },
+  {
+    "title": "arptables-translate",
+    "description": "Translate an ARP rule to nftables syntax",
+    "command": "arptables-translate -A INPUT -j ACCEPT",
+    "keywords": [
+      "arp",
+      "firewall",
+      "translate"
+    ]
+  },
+  {
+    "title": "dcb",
+    "description": "Show DCB settings for a network interface",
+    "command": "dcb -s link show dev {{interface}}",
+    "keywords": [
+      "network",
+      "interface"
+    ]
+  },
+  {
+    "title": "devlink",
+    "description": "List kernel devlink devices",
+    "command": "devlink dev show",
+    "keywords": [
+      "devices",
+      "network"
+    ]
+  },
+  {
+    "title": "ebtables",
+    "description": "List Ethernet bridge firewall rules and counters",
+    "command": "ebtables -L --Lc",
+    "keywords": [
+      "bridge",
+      "firewall",
+      "rules"
+    ]
+  },
+  {
+    "title": "ebtables-nft",
+    "description": "List nftables-backed Ethernet bridge rules",
+    "command": "ebtables-nft -L --Lc",
+    "keywords": [
+      "bridge",
+      "firewall",
+      "rules"
+    ]
+  },
+  {
+    "title": "ebtables-nft-restore",
+    "description": "Restore nftables-backed bridge rules from a file",
+    "command": "ebtables-nft-restore < {{path}}",
+    "keywords": [
+      "bridge",
+      "firewall",
+      "restore"
+    ]
+  },
+  {
+    "title": "ebtables-nft-save",
+    "description": "Save nftables-backed bridge rules",
+    "command": "ebtables-nft-save",
+    "keywords": [
+      "bridge",
+      "firewall",
+      "save"
+    ]
+  },
+  {
+    "title": "ebtables-restore",
+    "description": "Restore Ethernet bridge firewall rules from a file",
+    "command": "ebtables-restore < {{path}}",
+    "keywords": [
+      "bridge",
+      "firewall",
+      "restore"
+    ]
+  },
+  {
+    "title": "ebtables-save",
+    "description": "Save Ethernet bridge firewall rules",
+    "command": "ebtables-save",
+    "keywords": [
+      "bridge",
+      "firewall",
+      "save"
+    ]
+  },
+  {
+    "title": "ebtables-translate",
+    "description": "Translate a bridge firewall rule to nftables syntax",
+    "command": "ebtables-translate -A INPUT -p IPv4 -j ACCEPT",
+    "keywords": [
+      "bridge",
+      "firewall",
+      "translate"
+    ]
+  },
+  {
+    "title": "genl",
+    "description": "List generic netlink controller families",
+    "command": "genl ctrl list",
+    "keywords": [
+      "netlink",
+      "generic",
+      "controllers"
+    ]
+  },
+  {
+    "title": "genl-ctrl-list",
+    "description": "List generic netlink controller families",
+    "command": "genl-ctrl-list",
+    "keywords": [
+      "netlink",
+      "generic",
+      "controllers"
+    ]
+  },
+  {
+    "title": "gssproxy",
+    "description": "Print the installed gssproxy version",
+    "command": "gssproxy --version",
+    "keywords": [
+      "kerberos"
+    ]
+  },
+  {
+    "title": "ifenslave",
+    "description": "Show bonding information for all network interfaces",
+    "command": "ifenslave -a",
+    "keywords": [
+      "bonding",
+      "interfaces",
+      "status"
+    ]
+  },
+  {
+    "title": "ip6tables-nft",
+    "description": "List nftables IPv6 firewall rules with counters",
+    "command": "ip6tables-nft -L -n -v",
+    "keywords": [
+      "ipv6",
+      "firewall",
+      "rules"
+    ]
+  },
+  {
+    "title": "ip6tables-nft-restore",
+    "description": "Restore nftables IPv6 firewall rules from a file",
+    "command": "ip6tables-nft-restore < {{path}}",
+    "keywords": [
+      "ipv6",
+      "firewall",
+      "restore"
+    ]
+  },
+  {
+    "title": "ip6tables-nft-save",
+    "description": "Save nftables IPv6 firewall rules",
+    "command": "ip6tables-nft-save",
+    "keywords": [
+      "ipv6",
+      "firewall",
+      "save"
+    ]
+  },
+  {
+    "title": "ip6tables-restore-translate",
+    "description": "Translate saved IPv6 firewall rules to nftables syntax",
+    "command": "ip6tables-restore-translate -f {{path}}",
+    "keywords": [
+      "ipv6",
+      "firewall",
+      "translate"
+    ]
+  },
+  {
+    "title": "ip6tables-translate",
+    "description": "Translate an IPv6 firewall rule to nftables syntax",
+    "command": "ip6tables-translate -A INPUT -p tcp --dport 443 -j ACCEPT",
+    "keywords": [
+      "ipv6",
+      "firewall",
+      "translate"
+    ]
+  },
+  {
+    "title": "ipmaddr",
+    "description": "Show multicast addresses on network interfaces",
+    "command": "ipmaddr show",
+    "keywords": [
+      "multicast",
+      "network",
+      "addresses"
+    ]
+  },
+  {
+    "title": "iptables-nft",
+    "description": "List nftables IPv4 firewall rules with counters",
+    "command": "iptables-nft -L -n -v",
+    "keywords": [
+      "ipv4",
+      "firewall",
+      "rules"
+    ]
+  },
+  {
+    "title": "iptables-nft-restore",
+    "description": "Restore nftables IPv4 firewall rules from a file",
+    "command": "iptables-nft-restore < {{path}}",
+    "keywords": [
+      "ipv4",
+      "firewall",
+      "restore"
+    ]
+  },
+  {
+    "title": "iptables-nft-save",
+    "description": "Save nftables IPv4 firewall rules",
+    "command": "iptables-nft-save",
+    "keywords": [
+      "ipv4",
+      "firewall",
+      "save"
+    ]
+  },
+  {
+    "title": "iptables-restore-translate",
+    "description": "Translate saved IPv4 firewall rules to nftables syntax",
+    "command": "iptables-restore-translate -f {{path}}",
+    "keywords": [
+      "ipv4",
+      "firewall",
+      "translate"
+    ]
+  },
+  {
+    "title": "iptables-translate",
+    "description": "Translate an IPv4 firewall rule to nftables syntax",
+    "command": "iptables-translate -A INPUT -p tcp --dport 443 -j ACCEPT",
+    "keywords": [
+      "ipv4",
+      "firewall",
+      "translate"
+    ]
+  },
+  {
+    "title": "iptunnel",
+    "description": "List configured IP tunnels",
+    "command": "iptunnel show",
+    "keywords": [
+      "ip",
+      "tunnel",
+      "network"
+    ]
+  },
+  {
+    "title": "irqbalance",
+    "description": "Print the installed irqbalance version",
+    "command": "irqbalance --version",
+    "keywords": [
+      "interrupts",
+      "cpu"
+    ]
+  },
+  {
+    "title": "irqbalance-ui",
+    "description": "Open the interactive IRQ distribution monitor",
+    "command": "irqbalance-ui",
+    "keywords": [
+      "interrupts",
+      "cpu",
+      "monitor"
+    ]
+  },
+  {
+    "title": "irqtop",
+    "description": "Monitor interrupt activity by CPU",
+    "command": "irqtop",
+    "keywords": [
+      "interrupts",
+      "cpu",
+      "monitor"
+    ]
+  },
+  {
+    "title": "iscsi-gen-initiatorname",
+    "description": "Generate an iSCSI initiator name",
+    "command": "iscsi-gen-initiatorname",
+    "keywords": [
+      "iscsi",
+      "storage",
+      "initiator"
+    ]
+  },
+  {
+    "title": "iscsi-iname",
+    "description": "Print a generated iSCSI initiator name",
+    "command": "iscsi-iname",
+    "keywords": [
+      "iscsi",
+      "storage",
+      "initiator"
+    ]
+  },
+  {
+    "title": "iscsid",
+    "description": "Show the iSCSI daemon version and options",
+    "command": "iscsid -V",
+    "keywords": [
+      "iscsi",
+      "storage",
+      "daemon"
+    ]
+  },
+  {
+    "title": "iscsistart",
+    "description": "Show the iSCSI startup utility version",
+    "command": "iscsistart -V",
+    "keywords": [
+      "iscsi",
+      "storage",
+      "login"
+    ]
+  },
+  {
+    "title": "iscsiuio",
+    "description": "Show the iSCSI userspace I/O daemon version",
+    "command": "iscsiuio -V",
+    "keywords": [
+      "iscsi",
+      "storage",
+      "daemon"
+    ]
+  },
+  {
+    "title": "mii-diag",
+    "description": "Inspect Ethernet link and MII status",
+    "command": "mii-diag {{interface}}",
+    "keywords": [
+      "ethernet",
+      "link",
+      "mii"
+    ]
+  },
+  {
+    "title": "mii-tool",
+    "description": "Inspect Ethernet link negotiation status",
+    "command": "mii-tool {{interface}}",
+    "keywords": [
+      "ethernet",
+      "link",
+      "mii"
+    ]
+  },
+  {
+    "title": "ndptool",
+    "description": "Monitor incoming IPv6 Neighbor Discovery messages",
+    "command": "ndptool monitor -i {{interface}}",
+    "keywords": [
+      "ndp",
+      "ipv6",
+      "monitor"
+    ]
+  },
+  {
+    "title": "netshaper",
+    "description": "Show configured network traffic shapers",
+    "command": "netshaper show",
+    "keywords": [
+      "network",
+      "traffic",
+      "shaping"
+    ]
+  },
+  {
+    "title": "nf-ct-add",
+    "description": "Print the installed conntrack-add utility version",
+    "command": "nf-ct-add --version",
+    "keywords": [
+      "conntrack",
+      "netfilter"
+    ]
+  },
+  {
+    "title": "nf-ct-events",
+    "description": "Monitor conntrack events",
+    "command": "nf-ct-events",
+    "keywords": [
+      "conntrack",
+      "netfilter",
+      "events"
+    ]
+  },
+  {
+    "title": "nf-ct-list",
+    "description": "List conntrack entries",
+    "command": "nf-ct-list",
+    "keywords": [
+      "conntrack",
+      "netfilter",
+      "connections"
+    ]
+  },
+  {
+    "title": "nf-exp-add",
+    "description": "Print the installed conntrack-expectation add utility version",
+    "command": "nf-exp-add --version",
+    "keywords": [
+      "conntrack",
+      "expectation"
+    ]
+  },
+  {
+    "title": "nf-exp-delete",
+    "description": "Print the installed conntrack-expectation delete utility version",
+    "command": "nf-exp-delete --version",
+    "keywords": [
+      "conntrack",
+      "expectation"
+    ]
+  },
+  {
+    "title": "nf-exp-list",
+    "description": "List conntrack expectations",
+    "command": "nf-exp-list",
+    "keywords": [
+      "conntrack",
+      "expectation",
+      "netfilter"
+    ]
+  },
+  {
+    "title": "nf-log",
+    "description": "Monitor netfilter logging messages",
+    "command": "nf-log",
+    "keywords": [
+      "netfilter",
+      "logging",
+      "firewall"
+    ]
+  },
+  {
+    "title": "nf-monitor",
+    "description": "Monitor netfilter subsystem events",
+    "command": "nf-monitor",
+    "keywords": [
+      "netfilter",
+      "monitor",
+      "events"
+    ]
+  },
+  {
+    "title": "nf-queue",
+    "description": "Monitor packets delivered to a netfilter queue",
+    "command": "nf-queue",
+    "keywords": [
+      "netfilter",
+      "queue",
+      "packets"
+    ]
+  },
+  {
+    "title": "nfbpf_compile",
+    "description": "Compile a packet filter expression to BPF",
+    "command": "nfbpf_compile 'tcp port 443'",
+    "keywords": [
+      "bpf",
+      "packet",
+      "filter"
+    ]
+  },
+  {
+    "title": "nfsconf",
+    "description": "Display the effective NFS configuration",
+    "command": "nfsconf --dump",
+    "keywords": [
+      "nfs",
+      "configuration",
+      "storage"
+    ]
+  },
+  {
+    "title": "nfsidmap",
+    "description": "Show the configured NFS ID mapping domain",
+    "command": "nfsidmap -d",
+    "keywords": [
+      "nfs",
+      "idmap",
+      "domain"
+    ]
+  },
+  {
+    "title": "nfsstat",
+    "description": "Show mounted NFS client statistics",
+    "command": "nfsstat -m",
+    "keywords": [
+      "nfs",
+      "statistics",
+      "mounts"
+    ]
+  },
+  {
+    "title": "nl-addr-add",
+    "description": "Print the netlink address-add utility version",
+    "command": "nl-addr-add --version",
+    "keywords": [
+      "netlink",
+      "address"
+    ]
+  },
+  {
+    "title": "nl-addr-delete",
+    "description": "Print the netlink address-delete utility version",
+    "command": "nl-addr-delete --version",
+    "keywords": [
+      "netlink",
+      "address"
+    ]
+  },
+  {
+    "title": "nl-addr-list",
+    "description": "List addresses through netlink",
+    "command": "nl-addr-list",
+    "keywords": [
+      "netlink",
+      "address",
+      "list"
+    ]
+  },
+  {
+    "title": "nl-class-add",
+    "description": "Print the netlink traffic-class add utility version",
+    "command": "nl-class-add --version",
+    "keywords": [
+      "netlink",
+      "traffic"
+    ]
+  },
+  {
+    "title": "nl-class-delete",
+    "description": "Print the netlink traffic-class delete utility version",
+    "command": "nl-class-delete --version",
+    "keywords": [
+      "netlink",
+      "traffic"
+    ]
+  },
+  {
+    "title": "nl-class-list",
+    "description": "List traffic-control classes through netlink",
+    "command": "nl-class-list",
+    "keywords": [
+      "netlink",
+      "traffic",
+      "class"
+    ]
+  },
+  {
+    "title": "nl-classid-lookup",
+    "description": "Look up a traffic-control class identifier",
+    "command": "nl-classid-lookup {{classid}}",
+    "keywords": [
+      "netlink",
+      "traffic",
+      "classid"
+    ]
+  },
+  {
+    "title": "nl-cls-add",
+    "description": "Print the netlink classifier add utility version",
+    "command": "nl-cls-add --version",
+    "keywords": [
+      "netlink",
+      "classifier"
+    ]
+  },
+  {
+    "title": "nl-cls-delete",
+    "description": "Print the netlink classifier delete utility version",
+    "command": "nl-cls-delete --version",
+    "keywords": [
+      "netlink",
+      "classifier"
+    ]
+  },
+  {
+    "title": "nl-cls-list",
+    "description": "List traffic-control classifiers through netlink",
+    "command": "nl-cls-list",
+    "keywords": [
+      "netlink",
+      "traffic",
+      "classifier"
+    ]
+  },
+  {
+    "title": "nl-fib-lookup",
+    "description": "Look up a route in the kernel FIB",
+    "command": "nl-fib-lookup {{address}}",
+    "keywords": [
+      "netlink",
+      "routing",
+      "fib"
+    ]
+  },
+  {
+    "title": "nl-link-ifindex2name",
+    "description": "Resolve a network interface index to its name",
+    "command": "nl-link-ifindex2name {{ifindex}}",
+    "keywords": [
+      "netlink",
+      "interface",
+      "index"
+    ]
+  },
+  {
+    "title": "nl-link-list",
+    "description": "List network links through netlink",
+    "command": "nl-link-list",
+    "keywords": [
+      "netlink",
+      "interfaces",
+      "list"
+    ]
+  },
+  {
+    "title": "nl-link-name2ifindex",
+    "description": "Resolve a network interface name to its index",
+    "command": "nl-link-name2ifindex {{interface}}",
+    "keywords": [
+      "netlink",
+      "interface",
+      "index"
+    ]
+  },
+  {
+    "title": "nl-link-set",
+    "description": "Print the netlink link-set utility version",
+    "command": "nl-link-set --version",
+    "keywords": [
+      "netlink",
+      "link"
+    ]
+  },
+  {
+    "title": "nl-link-stats",
+    "description": "Show statistics for a network link",
+    "command": "nl-link-stats {{interface}}",
+    "keywords": [
+      "netlink",
+      "link",
+      "statistics"
+    ]
+  },
+  {
+    "title": "nl-list-caches",
+    "description": "List netlink object caches",
+    "command": "nl-list-caches",
+    "keywords": [
+      "netlink",
+      "cache",
+      "list"
+    ]
+  },
+  {
+    "title": "nl-list-sockets",
+    "description": "List netlink sockets",
+    "command": "nl-list-sockets",
+    "keywords": [
+      "netlink",
+      "sockets",
+      "list"
+    ]
+  },
+  {
+    "title": "nl-monitor",
+    "description": "Monitor netlink notifications",
+    "command": "nl-monitor",
+    "keywords": [
+      "netlink",
+      "monitor",
+      "events"
+    ]
+  },
+  {
+    "title": "nl-neigh-add",
+    "description": "Print the netlink neighbor-add utility version",
+    "command": "nl-neigh-add --version",
+    "keywords": [
+      "netlink",
+      "neighbors"
+    ]
+  },
+  {
+    "title": "nl-neigh-delete",
+    "description": "Print the netlink neighbor-delete utility version",
+    "command": "nl-neigh-delete --version",
+    "keywords": [
+      "netlink",
+      "neighbors"
+    ]
+  },
+  {
+    "title": "nl-neigh-list",
+    "description": "List network neighbor entries",
+    "command": "nl-neigh-list",
+    "keywords": [
+      "netlink",
+      "neighbors",
+      "arp"
+    ]
+  },
+  {
+    "title": "nl-neightbl-list",
+    "description": "List neighbor tables",
+    "command": "nl-neightbl-list",
+    "keywords": [
+      "netlink",
+      "neighbors",
+      "tables"
+    ]
+  },
+  {
+    "title": "nl-nh-list",
+    "description": "List nexthop objects",
+    "command": "nl-nh-list",
+    "keywords": [
+      "netlink",
+      "routing",
+      "nexthop"
+    ]
+  },
+  {
+    "title": "nl-pktloc-lookup",
+    "description": "Look up a packet location identifier",
+    "command": "nl-pktloc-lookup {{packet-location}}",
+    "keywords": [
+      "netlink",
+      "packet",
+      "lookup"
+    ]
+  },
+  {
+    "title": "nl-qdisc-add",
+    "description": "Print the netlink qdisc-add utility version",
+    "command": "nl-qdisc-add --version",
+    "keywords": [
+      "netlink",
+      "qdisc"
+    ]
+  },
+  {
+    "title": "nl-qdisc-delete",
+    "description": "Print the netlink qdisc-delete utility version",
+    "command": "nl-qdisc-delete --version",
+    "keywords": [
+      "netlink",
+      "qdisc"
+    ]
+  },
+  {
+    "title": "nl-qdisc-list",
+    "description": "List queueing disciplines",
+    "command": "nl-qdisc-list",
+    "keywords": [
+      "netlink",
+      "traffic",
+      "qdisc"
+    ]
+  },
+  {
+    "title": "nl-route-add",
+    "description": "Print the netlink route-add utility version",
+    "command": "nl-route-add --version",
+    "keywords": [
+      "netlink",
+      "routing"
+    ]
+  },
+  {
+    "title": "nl-route-delete",
+    "description": "Print the netlink route-delete utility version",
+    "command": "nl-route-delete --version",
+    "keywords": [
+      "netlink",
+      "routing"
+    ]
+  },
+  {
+    "title": "nl-route-get",
+    "description": "Look up the route to an address",
+    "command": "nl-route-get {{address}}",
+    "keywords": [
+      "netlink",
+      "routing",
+      "lookup"
+    ]
+  },
+  {
+    "title": "nl-route-list",
+    "description": "List routes through netlink",
+    "command": "nl-route-list",
+    "keywords": [
+      "netlink",
+      "routing",
+      "routes"
+    ]
+  },
+  {
+    "title": "nl-rule-list",
+    "description": "List policy routing rules",
+    "command": "nl-rule-list",
+    "keywords": [
+      "netlink",
+      "routing",
+      "rules"
+    ]
+  },
+  {
+    "title": "nl-tctree-list",
+    "description": "List the traffic-control hierarchy",
+    "command": "nl-tctree-list",
+    "keywords": [
+      "netlink",
+      "traffic",
+      "hierarchy"
+    ]
+  },
+  {
+    "title": "nl-util-addr",
+    "description": "Normalize and inspect a network address",
+    "command": "nl-util-addr {{address}}",
+    "keywords": [
+      "netlink",
+      "address",
+      "network"
+    ]
+  },
+  {
+    "title": "nsec3hash",
+    "description": "Compute an NSEC3 DNSSEC hash",
+    "command": "nsec3hash 1 0 - {{domain}}",
+    "keywords": [
+      "dns",
+      "dnssec",
+      "nsec3"
+    ]
+  },
+  {
+    "title": "nsec3hash-9",
+    "description": "Compute an NSEC3 DNSSEC hash with BIND 9 tooling",
+    "command": "nsec3hash-9 1 0 - {{domain}}",
+    "keywords": [
+      "dns",
+      "dnssec",
+      "nsec3"
+    ]
+  },
+  {
+    "title": "nslookup-9",
+    "description": "Query DNS records with the BIND 9 resolver",
+    "command": "nslookup-9 {{hostname}}",
+    "keywords": [
+      "dns",
+      "lookup",
+      "bind"
+    ]
+  },
+  {
+    "title": "nsupdate",
+    "description": "List DNS record types accepted by nsupdate",
+    "command": "nsupdate -T",
+    "keywords": [
+      "dns",
+      "records",
+      "types"
+    ]
+  },
+  {
+    "title": "nsupdate-9",
+    "description": "List DNS record types accepted by BIND 9 nsupdate",
+    "command": "nsupdate-9 -T",
+    "keywords": [
+      "dns",
+      "records",
+      "types"
+    ]
+  },
+  {
+    "title": "passt",
+    "description": "Print the installed passt version",
+    "command": "passt --version",
+    "keywords": [
+      "networking"
+    ]
+  },
+  {
+    "title": "passt.avx2",
+    "description": "Print the installed AVX2 passt version",
+    "command": "passt.avx2 --version",
+    "keywords": [
+      "passt",
+      "avx2"
+    ]
+  },
+  {
+    "title": "pasta",
+    "description": "Print the installed pasta version",
+    "command": "pasta --version",
+    "keywords": [
+      "networking"
+    ]
+  },
+  {
+    "title": "pasta.avx2",
+    "description": "Print the installed AVX2 pasta version",
+    "command": "pasta.avx2 --version",
+    "keywords": [
+      "pasta",
+      "avx2"
+    ]
+  },
+  {
+    "title": "rdma",
+    "description": "List RDMA links",
+    "command": "rdma link show",
+    "keywords": [
+      "infiniband",
+      "links"
+    ]
+  },
+  {
+    "title": "rpc.gssd",
+    "description": "Show the RPCSEC GSS daemon version",
+    "command": "rpc.gssd -v",
+    "keywords": [
+      "nfs",
+      "rpc",
+      "security"
+    ]
+  },
+  {
+    "title": "rpc.statd",
+    "description": "Show the NFS status monitor version",
+    "command": "rpc.statd -V",
+    "keywords": [
+      "nfs",
+      "rpc",
+      "status"
+    ]
+  },
+  {
+    "title": "rpcbind",
+    "description": "Print rpcbind version and built-in configuration",
+    "command": "rpcbind -v",
+    "keywords": [
+      "rpc",
+      "portmap",
+      "version"
+    ]
+  },
+  {
+    "title": "rpcdebug",
+    "description": "Display active kernel RPC debug flags",
+    "command": "rpcdebug -m nfsd",
+    "keywords": [
+      "rpc",
+      "nfs",
+      "debug"
+    ]
+  },
+  {
+    "title": "rtacct",
+    "description": "Display routing table accounting statistics",
+    "command": "rtacct",
+    "keywords": [
+      "routing",
+      "statistics",
+      "accounting"
+    ]
+  },
+  {
+    "title": "rtstat",
+    "description": "Monitor routing statistics at one-second intervals",
+    "command": "rtstat -i 1",
+    "keywords": [
+      "routing",
+      "statistics",
+      "monitor"
+    ]
+  },
+  {
+    "title": "slattach",
+    "description": "Print the installed serial-line networking utility version",
+    "command": "slattach --version",
+    "keywords": [
+      "serial",
+      "slip"
+    ]
+  },
+  {
+    "title": "teamd",
+    "description": "Check whether teamd is running for a team interface",
+    "command": "teamd -e -t {{team}}",
+    "keywords": [
+      "team",
+      "network",
+      "status"
+    ]
+  },
+  {
+    "title": "teamdctl",
+    "description": "Show the state of a team interface",
+    "command": "teamdctl {{team}} state dump",
+    "keywords": [
+      "team",
+      "network",
+      "status"
+    ]
+  },
+  {
+    "title": "teamnl",
+    "description": "List ports in a team interface",
+    "command": "teamnl {{team}} ports",
+    "keywords": [
+      "team",
+      "network",
+      "ports"
+    ]
+  },
+  {
+    "title": "tipc",
+    "description": "List TIPC links",
+    "command": "tipc link show",
+    "keywords": [
+      "network",
+      "links"
+    ]
+  },
+  {
+    "title": "tracepath6",
+    "description": "Trace the IPv6 path to a host",
+    "command": "tracepath6 {{host}}",
+    "keywords": [
+      "ipv6",
+      "network",
+      "trace"
+    ]
+  },
+  {
+    "title": "varlinkctl",
+    "description": "List available Varlink services",
+    "command": "varlinkctl list",
+    "keywords": [
+      "varlink",
+      "services",
+      "list"
+    ]
+  },
+  {
+    "title": "vdpa",
+    "description": "List vDPA devices",
+    "command": "vdpa dev show",
+    "keywords": [
+      "virtualization",
+      "devices"
+    ]
+  },
+  {
+    "title": "adcli",
+    "description": "Query an Active Directory domain without changing local state",
+    "command": "adcli info --domain={{domain}}",
+    "keywords": [
+      "active",
+      "directory",
+      "ad",
+      "domain",
+      "query"
+    ]
+  },
+  {
+    "title": "authselect",
+    "description": "Show the currently selected authentication profile",
+    "command": "authselect current",
+    "keywords": [
+      "authentication",
+      "profile",
+      "identity",
+      "pam",
+      "status"
+    ]
+  },
+  {
+    "title": "ca-legacy",
+    "description": "Show whether legacy CA certificates are enabled",
+    "command": "ca-legacy status",
+    "keywords": [
+      "certificate",
+      "ca",
+      "legacy",
+      "status",
+      "trust"
+    ]
+  },
+  {
+    "title": "capsh",
+    "description": "Display the current process capabilities",
+    "command": "capsh --print",
+    "keywords": [
+      "capabilities",
+      "security",
+      "process",
+      "linux",
+      "status"
+    ]
+  },
+  {
+    "title": "cifscreds",
+    "description": "List cached CIFS credentials",
+    "command": "cifscreds --list",
+    "keywords": [
+      "cifs",
+      "smb",
+      "credentials",
+      "cache"
+    ]
+  },
+  {
+    "title": "clevis",
+    "description": "List automated-encryption bindings on a LUKS device",
+    "command": "clevis luks list -d {{device}}",
+    "keywords": [
+      "luks",
+      "encryption",
+      "bindings",
+      "list"
+    ]
+  },
+  {
+    "title": "clevis-decrypt",
+    "description": "Decrypt Clevis-wrapped data from a file to standard output",
+    "command": "clevis-decrypt < {{ciphertext_file}}",
+    "keywords": [
+      "clevis",
+      "decrypt",
+      "encryption",
+      "file",
+      "stdin"
+    ]
+  },
+  {
+    "title": "clevis-decrypt-file",
+    "description": "Decrypt a Clevis-wrapped file to standard output",
+    "command": "clevis-decrypt-file < {{ciphertext_file}}",
+    "keywords": [
+      "clevis",
+      "decrypt",
+      "file",
+      "encryption",
+      "stdin"
+    ]
+  },
+  {
+    "title": "clevis-decrypt-null",
+    "description": "Decrypt data wrapped with the Clevis null pin",
+    "command": "clevis-decrypt-null < {{ciphertext_file}}",
+    "keywords": [
+      "clevis",
+      "decrypt",
+      "null",
+      "pin",
+      "file"
+    ]
+  },
+  {
+    "title": "clevis-decrypt-sss",
+    "description": "Decrypt data wrapped with a Clevis SSS pin",
+    "command": "clevis-decrypt-sss < {{ciphertext_file}}",
+    "keywords": [
+      "clevis",
+      "decrypt",
+      "sss",
+      "shamir",
+      "file"
+    ]
+  },
+  {
+    "title": "clevis-decrypt-tang",
+    "description": "Decrypt data wrapped with a Clevis Tang pin",
+    "command": "clevis-decrypt-tang < {{ciphertext_file}}",
+    "keywords": [
+      "clevis",
+      "decrypt",
+      "tang",
+      "network",
+      "file"
+    ]
+  },
+  {
+    "title": "clevis-decrypt-tpm2",
+    "description": "Decrypt data wrapped with a Clevis TPM2 pin",
+    "command": "clevis-decrypt-tpm2 < {{ciphertext_file}}",
+    "keywords": [
+      "clevis",
+      "decrypt",
+      "tpm2",
+      "encryption",
+      "file"
+    ]
+  },
+  {
+    "title": "clevis-decrypt-tpm2plus",
+    "description": "Decrypt data wrapped with a Clevis TPM2+ pin",
+    "command": "clevis-decrypt-tpm2plus < {{ciphertext_file}}",
+    "keywords": [
+      "clevis",
+      "decrypt",
+      "tpm2plus",
+      "encryption",
+      "file"
+    ]
+  },
+  {
+    "title": "clevis-encrypt-file",
+    "description": "Encrypt a file using the Clevis file wrapper",
+    "command": "clevis-encrypt-file {{plaintext_file}}",
+    "keywords": [
+      "clevis",
+      "encrypt",
+      "file",
+      "encryption",
+      "input"
+    ]
+  },
+  {
+    "title": "clevis-encrypt-null",
+    "description": "Encrypt standard input with the Clevis null pin",
+    "command": "printf '%s' '{{plaintext}}' | clevis-encrypt-null",
+    "keywords": [
+      "clevis",
+      "encrypt",
+      "null",
+      "pin",
+      "stdin"
+    ]
+  },
+  {
+    "title": "clevis-encrypt-sss",
+    "description": "Encrypt standard input with a Clevis SSS pin",
+    "command": "printf '%s' '{{plaintext}}' | clevis-encrypt-sss '{{sss_config}}'",
+    "keywords": [
+      "clevis",
+      "encrypt",
+      "sss",
+      "shamir",
+      "stdin"
+    ]
+  },
+  {
+    "title": "clevis-encrypt-tang",
+    "description": "Encrypt standard input with a Clevis Tang pin",
+    "command": "printf '%s' '{{plaintext}}' | clevis-encrypt-tang '{{tang_config}}'",
+    "keywords": [
+      "clevis",
+      "encrypt",
+      "tang",
+      "network",
+      "stdin"
+    ]
+  },
+  {
+    "title": "clevis-encrypt-tpm2",
+    "description": "Encrypt standard input with a Clevis TPM2 pin",
+    "command": "printf '%s' '{{plaintext}}' | clevis-encrypt-tpm2 '{{tpm2_config}}'",
+    "keywords": [
+      "clevis",
+      "encrypt",
+      "tpm2",
+      "encryption",
+      "stdin"
+    ]
+  },
+  {
+    "title": "clevis-encrypt-tpm2plus",
+    "description": "Encrypt standard input with a Clevis TPM2+ pin",
+    "command": "printf '%s' '{{plaintext}}' | clevis-encrypt-tpm2plus '{{tpm2plus_config}}'",
+    "keywords": [
+      "clevis",
+      "encrypt",
+      "tpm2plus",
+      "encryption",
+      "stdin"
+    ]
+  },
+  {
+    "title": "clevis-luks-list",
+    "description": "List Clevis bindings on a LUKS device",
+    "command": "clevis luks list {{device}}",
+    "keywords": [
+      "clevis",
+      "luks",
+      "bindings",
+      "list",
+      "disk"
+    ]
+  },
+  {
+    "title": "clevis-luks-report",
+    "description": "Report Clevis bindings on a LUKS device",
+    "command": "clevis luks report {{device}}",
+    "keywords": [
+      "clevis",
+      "luks",
+      "report",
+      "bindings",
+      "disk"
+    ]
+  },
+  {
+    "title": "clevis-pin-tpm2",
+    "description": "Pass a TPM2 pin configuration to the Clevis helper",
+    "command": "printf '%s' '{{tpm2_config}}' | clevis-pin-tpm2",
+    "keywords": [
+      "clevis",
+      "pin",
+      "tpm2",
+      "encryption",
+      "stdin"
+    ]
+  },
+  {
+    "title": "dirmngr-client",
+    "description": "List certificate revocation lists known to the GnuPG dirmngr",
+    "command": "dirmngr-client --list-crls",
+    "keywords": [
+      "gnupg",
+      "dirmngr",
+      "crl",
+      "certificates",
+      "list"
+    ]
+  },
+  {
+    "title": "getpcaps",
+    "description": "Display capabilities for a process",
+    "command": "getpcaps {{pid}}",
+    "keywords": [
+      "capabilities",
+      "process",
+      "security",
+      "linux",
+      "inspect"
+    ]
+  },
+  {
+    "title": "getpidprevcon",
+    "description": "Show the previous SELinux context for a process",
+    "command": "getpidprevcon {{pid}}",
+    "keywords": [
+      "selinux",
+      "context",
+      "process",
+      "security",
+      "inspect"
+    ]
+  },
+  {
+    "title": "getpolicyload",
+    "description": "Show the SELinux policy-load sequence number",
+    "command": "getpolicyload",
+    "keywords": [
+      "selinux",
+      "policy",
+      "load",
+      "sequence",
+      "status"
+    ]
+  },
+  {
+    "title": "getsubids",
+    "description": "Show subordinate ID ranges for a user",
+    "command": "getsubids {{user}}",
+    "keywords": [
+      "subuid",
+      "subgid",
+      "identity",
+      "user",
+      "ranges"
+    ]
+  },
+  {
+    "title": "gnupg-key-manage",
+    "description": "Identify OpenPGP or X.509 material without changing the keyring",
+    "command": "gnupg-key-manage identify {{file}} --dry-run",
+    "keywords": [
+      "gnupg",
+      "gpg",
+      "keys",
+      "identify"
+    ]
+  },
+  {
+    "title": "gpg-connect-agent",
+    "description": "Query the running GnuPG agent version",
+    "command": "gpg-connect-agent 'GETINFO version' /bye",
+    "keywords": [
+      "gnupg",
+      "gpg",
+      "agent",
+      "connect",
+      "version"
+    ]
+  },
+  {
+    "title": "gpg-error",
+    "description": "Translate a numeric GnuPG error code to its name",
+    "command": "gpg-error 1",
+    "keywords": [
+      "gnupg",
+      "gpg",
+      "errors",
+      "diagnostics",
+      "lookup"
+    ]
+  },
+  {
+    "title": "gpgme-json",
+    "description": "Identify the GPGME JSON operation for a file",
+    "command": "gpgme-json --identify {{file}}",
+    "keywords": [
+      "gnupg",
+      "gpgme",
+      "json",
+      "file"
+    ]
+  },
+  {
+    "title": "gpgv2",
+    "description": "Verify an OpenPGP signature with the trusted-keyring verifier",
+    "command": "gpgv2 {{signature}} {{file}}",
+    "keywords": [
+      "gnupg",
+      "gpg",
+      "verify",
+      "signature",
+      "trust"
+    ]
+  },
+  {
+    "title": "key.dns_resolver",
+    "description": "Resolve a kernel DNS key request",
+    "command": "key.dns_resolver {{key_serial}}",
+    "keywords": [
+      "kernel",
+      "dns",
+      "resolver",
+      "keyring",
+      "lookup"
+    ]
+  },
+  {
+    "title": "p11-kit",
+    "description": "List installed PKCS#11 modules",
+    "command": "p11-kit list-modules",
+    "keywords": [
+      "pkcs11",
+      "certificates",
+      "tokens",
+      "modules",
+      "list"
+    ]
+  },
+  {
+    "title": "pwck",
+    "description": "Check the integrity of local password files",
+    "command": "pwck -r",
+    "keywords": [
+      "password",
+      "accounts",
+      "integrity",
+      "passwd",
+      "audit"
+    ]
+  },
+  {
+    "title": "pwmake",
+    "description": "Generate a random password with the requested entropy",
+    "command": "pwmake 128",
+    "keywords": [
+      "password",
+      "generate",
+      "random",
+      "entropy",
+      "security"
+    ]
+  },
+  {
+    "title": "pwscore",
+    "description": "Check password strength from standard input",
+    "command": "printf %s\\n \"{{password}}\" | pwscore",
+    "keywords": [
+      "password",
+      "strength",
+      "security",
+      "audit",
+      "quality"
+    ]
+  },
+  {
+    "title": "request-key",
+    "description": "Debug a kernel key request without attempting fulfillment",
+    "command": "request-key -d {{operation}} {{key}} {{uid}} {{gid}} {{threadring}} {{processring}}",
+    "keywords": [
+      "kernel",
+      "keyring",
+      "request",
+      "security",
+      "debug"
+    ]
+  },
+  {
+    "title": "restorecon_xattr",
+    "description": "Inspect SELinux security.sehash data without changing it",
+    "command": "restorecon_xattr -n {{path}}",
+    "keywords": [
+      "selinux",
+      "xattr",
+      "security",
+      "restorecon",
+      "inspect"
+    ]
+  },
+  {
+    "title": "sasldblistusers2",
+    "description": "List users stored in the Cyrus SASL database",
+    "command": "sasldblistusers2",
+    "keywords": [
+      "sasl",
+      "users",
+      "database",
+      "authentication",
+      "list"
+    ]
+  },
+  {
+    "title": "selabel_compare",
+    "description": "Compare SELinux labels for a path",
+    "command": "selabel_compare {{path}}",
+    "keywords": [
+      "selinux",
+      "labels",
+      "compare",
+      "path",
+      "security"
+    ]
+  },
+  {
+    "title": "selabel_digest",
+    "description": "Calculate the SELinux labeling digest for a path",
+    "command": "selabel_digest {{path}}",
+    "keywords": [
+      "selinux",
+      "labels",
+      "digest",
+      "path",
+      "security"
+    ]
+  },
+  {
+    "title": "selabel_get_digests_all_partial_matches",
+    "description": "List SELinux labeling digests for partial path matches",
+    "command": "selabel_get_digests_all_partial_matches {{path}}",
+    "keywords": [
+      "selinux",
+      "labels",
+      "digest",
+      "partial",
+      "matches"
+    ]
+  },
+  {
+    "title": "selabel_lookup",
+    "description": "Look up the SELinux label for a path",
+    "command": "selabel_lookup {{path}}",
+    "keywords": [
+      "selinux",
+      "labels",
+      "lookup",
+      "path",
+      "security"
+    ]
+  },
+  {
+    "title": "selabel_lookup_best_match",
+    "description": "Find the best SELinux label match for a path",
+    "command": "selabel_lookup_best_match {{path}}",
+    "keywords": [
+      "selinux",
+      "labels",
+      "lookup",
+      "best",
+      "match"
+    ]
+  },
+  {
+    "title": "selabel_partial_match",
+    "description": "Check whether an SELinux label partially matches a path",
+    "command": "selabel_partial_match {{path}}",
+    "keywords": [
+      "selinux",
+      "labels",
+      "partial",
+      "match",
+      "security"
+    ]
+  },
+  {
+    "title": "selinux_check_access",
+    "description": "Check one SELinux access decision",
+    "command": "selinux_check_access {{source_context}} {{target_context}} {{class}} {{permission}}",
+    "keywords": [
+      "selinux",
+      "access",
+      "security",
+      "policy",
+      "check"
+    ]
+  },
+  {
+    "title": "selinuxconlist",
+    "description": "List SELinux security contexts available to a user",
+    "command": "selinuxconlist {{user}}",
+    "keywords": [
+      "selinux",
+      "contexts",
+      "user",
+      "security",
+      "list"
+    ]
+  },
+  {
+    "title": "selinuxdefcon",
+    "description": "Show the default SELinux context for a path",
+    "command": "selinuxdefcon {{path}}",
+    "keywords": [
+      "selinux",
+      "context",
+      "default",
+      "path",
+      "security"
+    ]
+  },
+  {
+    "title": "selinuxexeccon",
+    "description": "Show the SELinux execution context for a command",
+    "command": "selinuxexeccon {{command}}",
+    "keywords": [
+      "selinux",
+      "context",
+      "execute",
+      "command",
+      "security"
+    ]
+  },
+  {
+    "title": "semodule_expand",
+    "description": "Expand an SELinux base module package into a policy",
+    "command": "semodule_expand {{base_module_package}} {{output_policy}}",
+    "keywords": [
+      "selinux",
+      "modules",
+      "expand",
+      "policy",
+      "compile"
+    ]
+  },
+  {
+    "title": "semodule_link",
+    "description": "Link SELinux module packages into one package",
+    "command": "semodule_link -o {{output_package}} {{base_module_package}} {{module_package}}",
+    "keywords": [
+      "selinux",
+      "modules",
+      "link",
+      "policy",
+      "compile"
+    ]
+  },
+  {
+    "title": "semodule_package",
+    "description": "Build an SELinux module package from a module file",
+    "command": "semodule_package -o {{output_package}} -m {{module_file}}",
+    "keywords": [
+      "selinux",
+      "modules",
+      "package",
+      "policy",
+      "compile"
+    ]
+  },
+  {
+    "title": "semodule_unpackage",
+    "description": "Extract an SELinux module package",
+    "command": "semodule_unpackage {{module_package}} {{module_file}}",
+    "keywords": [
+      "selinux",
+      "modules",
+      "unpackage",
+      "policy",
+      "extract"
+    ]
+  },
+  {
+    "title": "setup-nsssysinit",
+    "description": "Show whether NSS system initialization is enabled",
+    "command": "setup-nsssysinit status",
+    "keywords": [
+      "nss",
+      "system",
+      "initialization",
+      "identity",
+      "status"
+    ]
+  },
+  {
+    "title": "setup-nsssysinit.sh",
+    "description": "Show NSS system initialization script status",
+    "command": "setup-nsssysinit.sh status",
+    "keywords": [
+      "nss",
+      "system",
+      "initialization",
+      "script",
+      "status"
+    ]
+  },
+  {
+    "title": "sss_ssh_authorizedkeys",
+    "description": "Retrieve SSH authorized keys from SSSD",
+    "command": "sss_ssh_authorizedkeys {{user}}",
+    "keywords": [
+      "sssd",
+      "ssh",
+      "authorized",
+      "keys",
+      "identity"
+    ]
+  },
+  {
+    "title": "sss_ssh_knownhosts",
+    "description": "Retrieve SSH known hosts from SSSD",
+    "command": "sss_ssh_knownhosts {{host}}",
+    "keywords": [
+      "sssd",
+      "ssh",
+      "knownhosts",
+      "identity",
+      "lookup"
+    ]
+  },
+  {
+    "title": "sss_ssh_knownhostsproxy",
+    "description": "Proxy an SSH connection using SSSD host lookup",
+    "command": "sss_ssh_knownhostsproxy {{host}} {{port}}",
+    "keywords": [
+      "sssd",
+      "ssh",
+      "knownhosts",
+      "proxy",
+      "identity"
+    ]
+  },
+  {
+    "title": "unix_chkpwd",
+    "description": "Check a local account password through the PAM helper",
+    "command": "printf '%s\\n' '{{password}}' | unix_chkpwd {{user}}",
+    "keywords": [
+      "password",
+      "authentication",
+      "pam",
+      "unix",
+      "check"
+    ]
+  },
+  {
+    "title": "unsetfiles",
+    "description": "Preview SELinux file-context cleanup without changing files",
+    "command": "unsetfiles -n {{path}}",
+    "keywords": [
+      "selinux",
+      "file",
+      "contexts",
+      "cleanup",
+      "dry-run"
+    ]
+  },
+  {
+    "title": "validatetrans",
+    "description": "Validate an SELinux type transition",
+    "command": "validatetrans {{source_context}} {{target_context}} {{class}}",
+    "keywords": [
+      "selinux",
+      "policy",
+      "transitions",
+      "validation",
+      "check"
+    ]
+  },
+  {
+    "title": "scsi-rescan",
+    "description": "Trigger a scan of every SCSI host for newly added LUNs",
+    "command": "sudo scsi-rescan -s",
+    "keywords": [
+      "rescan",
+      "scsi host",
+      "lun",
+      "hotplug"
+    ]
+  },
+  {
+    "title": "scsi_logging_level",
+    "description": "Raise kernel SCSI logging to level 7 for troubleshooting",
+    "command": "sudo scsi_logging_level -s 7",
+    "keywords": [
+      "kernel",
+      "scsi logging",
+      "level 7",
+      "troubleshooting"
+    ]
+  },
+  {
+    "title": "scsi_mandat",
+    "description": "Issue the mandatory SCSI command sequence against a generic device",
+    "command": "scsi_mandat /dev/sgX",
+    "keywords": [
+      "mandatory command",
+      "scsi generic",
+      "sg device",
+      "command sequence"
+    ]
+  },
+  {
+    "title": "scsi_readcap",
+    "description": "Read the device's last LBA and logical block size",
+    "command": "scsi_readcap -l /dev/sgX",
+    "keywords": [
+      "read capacity",
+      "last lba",
+      "block size",
+      "scsi-16"
+    ]
+  },
+  {
+    "title": "scsi_ready",
+    "description": "Poll test-unit-ready and show sense details for a not-ready device",
+    "command": "scsi_ready -v /dev/sgX",
+    "keywords": [
+      "test unit ready",
+      "tur",
+      "sense data",
+      "media status"
+    ]
+  },
+  {
+    "title": "scsi_satl",
+    "description": "Check ATA pass-through and SCSI-to-ATA translation support",
+    "command": "scsi_satl -v /dev/sgX",
+    "keywords": [
+      "sat",
+      "ata pass-through",
+      "translation",
+      "smart"
+    ]
+  },
+  {
+    "title": "scsi_start",
+    "description": "Spin up and start a stopped SCSI medium",
+    "command": "sudo scsi_start /dev/sgX",
+    "keywords": [
+      "start",
+      "spin up",
+      "medium",
+      "load"
+    ]
+  },
+  {
+    "title": "scsi_stop",
+    "description": "Stop a SCSI medium and spin down the device",
+    "command": "sudo scsi_stop /dev/sgX",
+    "keywords": [
+      "stop",
+      "spin down",
+      "medium",
+      "load"
+    ]
+  },
+  {
+    "title": "scsi_temperature",
+    "description": "Read the SCSI temperature log and display thermal readings",
+    "command": "scsi_temperature /dev/sgX",
+    "keywords": [
+      "temperature",
+      "thermal log",
+      "sensor",
+      "scsi"
+    ]
+  },
+  {
+    "title": "sg_bg_ctl",
+    "description": "Query the device's background scan or format operation state",
+    "command": "sg_bg_ctl --get /dev/sgX",
+    "keywords": [
+      "background operation",
+      "format progress",
+      "operation state",
+      "scsi"
+    ]
+  },
+  {
+    "title": "sg_compare_and_write",
+    "description": "Compare a block with data and write it atomically on match",
+    "command": "sg_compare_and_write --in=compare-write.bin /dev/sgX",
+    "keywords": [
+      "compare and write",
+      "atomic write",
+      "block compare",
+      "scsi"
+    ]
+  },
+  {
+    "title": "sg_copy_results",
+    "description": "Fetch status and residual counts from an XCOPY operation",
+    "command": "sg_copy_results /dev/sgX",
+    "keywords": [
+      "copy results",
+      "xcopy",
+      "residual count",
+      "status"
+    ]
+  },
+  {
+    "title": "sg_dd",
+    "description": "Copy a raw SCSI device into a disk image with sg_dd",
+    "command": "sg_dd if=/dev/sgX of=disk.img bs=512 count=2048",
+    "keywords": [
+      "raw copy",
+      "block transfer",
+      "disk image"
+    ]
+  },
+  {
+    "title": "sg_decode_sense",
+    "description": "Decode sense bytes from a saved hexadecimal response",
+    "command": "sg_decode_sense sense.hex",
+    "keywords": [
+      "sense data",
+      "hexadecimal",
+      "decode",
+      "scsi error"
+    ]
+  },
+  {
+    "title": "sg_emc_trespass",
+    "description": "Send EMC trespass to move ownership to this storage path",
+    "command": "sudo sg_emc_trespass --trespass /dev/sgX",
+    "keywords": [
+      "emc",
+      "path ownership",
+      "failover"
+    ]
+  },
+  {
+    "title": "sg_get_config",
+    "description": "List GET CONFIG features supported by an optical drive",
+    "command": "sg_get_config /dev/sr0",
+    "keywords": [
+      "get config",
+      "optical drive",
+      "feature list",
+      "media"
+    ]
+  },
+  {
+    "title": "sg_get_elem_status",
+    "description": "Report element addresses and occupancy for a media changer",
+    "command": "sg_get_elem_status /dev/sgX",
+    "keywords": [
+      "element status",
+      "media changer",
+      "slot",
+      "occupancy"
+    ]
+  },
+  {
+    "title": "sg_get_lba_status",
+    "description": "Report whether logical blocks are mapped, deallocated, or unavailable",
+    "command": "sg_get_lba_status --lba=0 /dev/sgX",
+    "keywords": [
+      "lba status",
+      "provisioning",
+      "deallocated",
+      "logical blocks"
+    ]
+  },
+  {
+    "title": "sg_ident",
+    "description": "Send the SCSI IDENTIFY command to query device identity",
+    "command": "sg_ident /dev/sgX",
+    "keywords": [
+      "identify",
+      "scsi command",
+      "device identity",
+      "inquiry"
+    ]
+  },
+  {
+    "title": "sg_inq",
+    "description": "Show vendor, product, revision, and peripheral type from INQUIRY",
+    "command": "sg_inq /dev/sgX",
+    "keywords": [
+      "inquiry",
+      "vendor",
+      "product",
+      "revision"
+    ]
+  },
+  {
+    "title": "sg_logs",
+    "description": "Dump supported SCSI log pages and their current counters",
+    "command": "sg_logs -a /dev/sgX",
+    "keywords": [
+      "log pages",
+      "log counters",
+      "scsi logs",
+      "diagnostics"
+    ]
+  },
+  {
+    "title": "sg_luns",
+    "description": "Enumerate logical unit numbers returned by a target",
+    "command": "sg_luns /dev/sgX",
+    "keywords": [
+      "luns",
+      "logical units",
+      "target",
+      "enumeration"
+    ]
+  },
+  {
+    "title": "sg_map",
+    "description": "Show /dev/sg* to block-device mappings",
+    "command": "sg_map -i",
+    "keywords": [
+      "sg map",
+      "generic device",
+      "block device",
+      "mapping"
+    ]
+  },
+  {
+    "title": "sg_map26",
+    "description": "Show legacy SCSI generic mappings with sg_map26",
+    "command": "sg_map26 -i",
+    "keywords": [
+      "legacy mapping",
+      "generic device",
+      "block device"
+    ]
+  },
+  {
+    "title": "sg_modes",
+    "description": "Dump every mode page and current device parameters",
+    "command": "sg_modes -a /dev/sgX",
+    "keywords": [
+      "mode pages",
+      "device parameters",
+      "scsi modes",
+      "page control"
+    ]
+  },
+  {
+    "title": "sg_opcodes",
+    "description": "List supported SCSI CDB operation codes and command lengths",
+    "command": "sg_opcodes -c /dev/sgX",
+    "keywords": [
+      "opcodes",
+      "cdb",
+      "command support",
+      "scsi commands"
+    ]
+  },
+  {
+    "title": "sg_persist",
+    "description": "Read keys held in the device's persistent reservation table",
+    "command": "sg_persist --in --read-keys /dev/sgX",
+    "keywords": [
+      "persistent reservation",
+      "reservation keys",
+      "pr key",
+      "scsi pr"
+    ]
+  },
+  {
+    "title": "sg_prevent",
+    "description": "Prevent a removable drive from ejecting or loading media",
+    "command": "sg_prevent --prevent /dev/sgX",
+    "keywords": [
+      "prevent removal",
+      "eject lock",
+      "removable media",
+      "scsi"
+    ]
+  },
+  {
+    "title": "sg_rbuf",
+    "description": "Benchmark sequential reads from the device's internal buffer",
+    "command": "sg_rbuf --size=1m /dev/sgX",
+    "keywords": [
+      "read buffer",
+      "throughput",
+      "benchmark",
+      "buffer size"
+    ]
+  },
+  {
+    "title": "sg_rdac",
+    "description": "Display RDAC controller ownership and path state",
+    "command": "sg_rdac -v /dev/sgX",
+    "keywords": [
+      "rdac",
+      "controller ownership",
+      "path state",
+      "multipath"
+    ]
+  },
+  {
+    "title": "sg_read",
+    "description": "Read one logical block starting at the specified LBA",
+    "command": "sg_read --lba=0 --num=1 /dev/sgX",
+    "keywords": [
+      "read blocks",
+      "lba",
+      "logical block",
+      "raw read"
+    ]
+  },
+  {
+    "title": "sg_read_attr",
+    "description": "Read attribute values for a selected media-changer element",
+    "command": "sg_read_attr --element=0 /dev/sgX",
+    "keywords": [
+      "read attributes",
+      "media changer",
+      "element",
+      "attribute values"
+    ]
+  },
+  {
+    "title": "sg_read_block_limits",
+    "description": "Display maximum transfer lengths and block-size limits",
+    "command": "sg_read_block_limits /dev/sgX",
+    "keywords": [
+      "block limits",
+      "transfer length",
+      "block size",
+      "scsi"
+    ]
+  },
+  {
+    "title": "sg_read_buffer",
+    "description": "Read data from a selected SCSI buffer mode",
+    "command": "sg_read_buffer --mode=0x0b /dev/sgX",
+    "keywords": [
+      "read buffer",
+      "buffer mode",
+      "scsi buffer",
+      "device data"
+    ]
+  },
+  {
+    "title": "sg_read_long",
+    "description": "Read a long block including its protection information bytes",
+    "command": "sg_read_long --lba=0 --length=512 /dev/sgX",
+    "keywords": [
+      "read long",
+      "protection bytes",
+      "sector",
+      "lba"
+    ]
+  },
+  {
+    "title": "sg_readcap",
+    "description": "Read the 16-byte READ CAPACITY response for a block device",
+    "command": "sg_readcap -l /dev/sgX",
+    "keywords": [
+      "read capacity",
+      "last lba",
+      "block size",
+      "scsi-16"
+    ]
+  },
+  {
+    "title": "sg_reassign",
+    "description": "Add a defective LBA to the device's grown defect list",
+    "command": "sudo sg_reassign --address=12345 /dev/sgX",
+    "keywords": [
+      "reassign",
+      "grown defect list",
+      "defective lba",
+      "bad block"
+    ]
+  },
+  {
+    "title": "sg_referrals",
+    "description": "Read logical-block referral descriptors beginning at an LBA",
+    "command": "sg_referrals --lba=0 /dev/sgX",
+    "keywords": [
+      "referrals",
+      "lba",
+      "referral descriptors",
+      "storage tiers"
+    ]
+  },
+  {
+    "title": "sg_rem_rest_elem",
+    "description": "Remove a reservation or restriction from a changer element",
+    "command": "sg_rem_rest_elem --element=1 /dev/sgX",
+    "keywords": [
+      "remove element restriction",
+      "media changer",
+      "element",
+      "reservation"
+    ]
+  },
+  {
+    "title": "sg_rep_density",
+    "description": "Report supported tape or optical media density codes",
+    "command": "sg_rep_density /dev/sgX",
+    "keywords": [
+      "report density",
+      "density codes",
+      "media types",
+      "scsi"
+    ]
+  },
+  {
+    "title": "sg_rep_pip",
+    "description": "Report the device's protection information operation parameters",
+    "command": "sg_rep_pip /dev/sgX",
+    "keywords": [
+      "report pip",
+      "protection information",
+      "pi parameters",
+      "scsi"
+    ]
+  },
+  {
+    "title": "sg_rep_zones",
+    "description": "List zone descriptors and write-pointer state for a zoned device",
+    "command": "sg_rep_zones --brief /dev/sgX",
+    "keywords": [
+      "report zones",
+      "zone descriptors",
+      "write pointer",
+      "zoned block"
+    ]
+  },
+  {
+    "title": "sg_requests",
+    "description": "Display outstanding SCSI task-management and I/O requests",
+    "command": "sg_requests /dev/sgX",
+    "keywords": [
+      "requests",
+      "outstanding io",
+      "task management",
+      "scsi"
+    ]
+  },
+  {
+    "title": "sg_reset",
+    "description": "Issue a bus or device reset to recover a stalled target",
+    "command": "sudo sg_reset /dev/sgX",
+    "keywords": [
+      "reset",
+      "stalled target",
+      "recovery",
+      "scsi device"
+    ]
+  },
+  {
+    "title": "sg_reset_wp",
+    "description": "Clear the device's software write-protect setting",
+    "command": "sudo sg_reset_wp /dev/sgX",
+    "keywords": [
+      "reset write protect",
+      "write protection",
+      "device setting",
+      "scsi"
+    ]
+  },
+  {
+    "title": "sg_rmsn",
+    "description": "Read the recommended minimum sense length for this device",
+    "command": "sg_rmsn /dev/sgX",
+    "keywords": [
+      "minimum sense length",
+      "sense data",
+      "rmsn",
+      "scsi"
+    ]
+  },
+  {
+    "title": "sg_rtpg",
+    "description": "Report asymmetric access states for every target port group",
+    "command": "sg_rtpg /dev/sgX",
+    "keywords": [
+      "rtpg",
+      "target port groups",
+      "asymmetric access",
+      "multipath"
+    ]
+  },
+  {
+    "title": "sg_safte",
+    "description": "Read SAF-TE enclosure sensors, fans, and status flags",
+    "command": "sg_safte -v /dev/sgX",
+    "keywords": [
+      "saf-te",
+      "enclosure sensors",
+      "fans",
+      "status flags"
+    ]
+  },
+  {
+    "title": "sg_sanitize",
+    "description": "Start a block-erase sanitize operation that destroys user data",
+    "command": "sudo sg_sanitize --block /dev/sgX",
+    "keywords": [
+      "sanitize",
+      "block erase",
+      "data destruction",
+      "scsi"
+    ]
+  },
+  {
+    "title": "sg_sat_datetime",
+    "description": "Read the ATA device date and time through SAT",
+    "command": "sg_sat_datetime -r /dev/sgX",
+    "keywords": [
+      "sat datetime",
+      "ata date",
+      "ata time",
+      "sat"
+    ]
+  },
+  {
+    "title": "sg_sat_identify",
+    "description": "Read the ATA IDENTIFY DEVICE words through SAT pass-through",
+    "command": "sg_sat_identify /dev/sgX",
+    "keywords": [
+      "sat identify",
+      "ata identify",
+      "pass-through",
+      "device words"
+    ]
+  },
+  {
+    "title": "sg_sat_phy_event",
+    "description": "Read ATA physical event counters through SAT",
+    "command": "sg_sat_phy_event /dev/sgX",
+    "keywords": [
+      "sat phy event",
+      "ata counters",
+      "physical events",
+      "sat"
+    ]
+  },
+  {
+    "title": "sg_sat_read_gplog",
+    "description": "Read a selected ATA general-purpose log page through SAT",
+    "command": "sg_sat_read_gplog --log=0x04 --page=0 /dev/sgX",
+    "keywords": [
+      "sat read gplog",
+      "ata log",
+      "general purpose log",
+      "log page"
+    ]
+  },
+  {
+    "title": "sg_sat_set_features",
+    "description": "Set an ATA feature register through SAT pass-through",
+    "command": "sudo sg_sat_set_features --feature=0x02 /dev/sgX",
+    "keywords": [
+      "sat set features",
+      "ata feature",
+      "pass-through",
+      "sat"
+    ]
+  },
+  {
+    "title": "sg_scan",
+    "description": "Enumerate SCSI generic addresses and matching device nodes",
+    "command": "sg_scan -n",
+    "keywords": [
+      "scan",
+      "scsi generic",
+      "device nodes",
+      "enumeration"
+    ]
+  },
+  {
+    "title": "sg_seek",
+    "description": "Seek to LBA 1000 to exercise device positioning",
+    "command": "sg_seek --lba=1000 /dev/sgX",
+    "keywords": [
+      "seek",
+      "lba",
+      "positioning",
+      "benchmark"
+    ]
+  },
+  {
+    "title": "sg_senddiag",
+    "description": "Start the device's diagnostic self-test and report its result",
+    "command": "sudo sg_senddiag --test /dev/sgX",
+    "keywords": [
+      "send diagnostic",
+      "self-test",
+      "diagnostic result",
+      "scsi"
+    ]
+  },
+  {
+    "title": "sg_ses",
+    "description": "Display enclosure services status for a selected SES page",
+    "command": "sg_ses -p 0x02 /dev/sgX",
+    "keywords": [
+      "ses",
+      "enclosure services",
+      "status page",
+      "fault indicators"
+    ]
+  },
+  {
+    "title": "sg_ses_microcode",
+    "description": "Download a firmware image as SES enclosure microcode",
+    "command": "sudo sg_ses_microcode --download=firmware.bin /dev/sgX",
+    "keywords": [
+      "ses microcode",
+      "firmware download",
+      "enclosure",
+      "microcode"
+    ]
+  },
+  {
+    "title": "sg_start",
+    "description": "Start the medium and make it ready for I/O",
+    "command": "sudo sg_start --start /dev/sgX",
+    "keywords": [
+      "load medium",
+      "ready for io",
+      "scsi"
+    ]
+  },
+  {
+    "title": "sg_stpg",
+    "description": "Set the preferred target port group for multipath access",
+    "command": "sg_stpg --pref /dev/sgX",
+    "keywords": [
+      "stpg",
+      "preferred port group",
+      "multipath",
+      "access state"
+    ]
+  },
+  {
+    "title": "sg_stream_ctl",
+    "description": "Read the device's streaming control settings",
+    "command": "sg_stream_ctl --get /dev/sgX",
+    "keywords": [
+      "stream control",
+      "streaming settings",
+      "read parameters",
+      "scsi"
+    ]
+  },
+  {
+    "title": "sg_sync",
+    "description": "Flush cached data by issuing SYNCHRONIZE CACHE",
+    "command": "sg_sync /dev/sgX",
+    "keywords": [
+      "sync cache",
+      "flush",
+      "synchronize cache",
+      "scsi"
+    ]
+  },
+  {
+    "title": "sg_test_rwbuf",
+    "description": "Exercise SCSI READ BUFFER and WRITE BUFFER transfers",
+    "command": "sg_test_rwbuf -t /dev/sgX",
+    "keywords": [
+      "test rwbuf",
+      "read buffer",
+      "write buffer",
+      "transfer test"
+    ]
+  },
+  {
+    "title": "sg_timestamp",
+    "description": "Read the device timestamp returned by the SCSI service action",
+    "command": "sg_timestamp --read /dev/sgX",
+    "keywords": [
+      "timestamp",
+      "scsi clock",
+      "device time"
+    ]
+  },
+  {
+    "title": "sg_turs",
+    "description": "Send ten TEST UNIT READY commands and summarize readiness",
+    "command": "sg_turs -t 10 /dev/sgX",
+    "keywords": [
+      "test unit ready",
+      "tur",
+      "readiness polling",
+      "scsi"
+    ]
+  },
+  {
+    "title": "sg_unmap",
+    "description": "Deallocate 2048 logical blocks with SCSI UNMAP",
+    "command": "sudo sg_unmap --lba=0 --num=2048 /dev/sgX",
+    "keywords": [
+      "unmap",
+      "deallocate",
+      "trim",
+      "logical blocks"
+    ]
+  },
+  {
+    "title": "sg_verify",
+    "description": "Verify eight logical blocks beginning at LBA 0",
+    "command": "sg_verify --lba=0 --count=8 /dev/sgX",
+    "keywords": [
+      "verify",
+      "lba",
+      "block integrity",
+      "read verify"
+    ]
+  },
+  {
+    "title": "sg_vpd",
+    "description": "Display the device identification VPD page",
+    "command": "sg_vpd -p di /dev/sgX",
+    "keywords": [
+      "vpd",
+      "device identification",
+      "vital product data",
+      "scsi"
+    ]
+  },
+  {
+    "title": "sg_wr_mode",
+    "description": "Write mode page 1 to change device operating parameters",
+    "command": "sudo sg_wr_mode --mode=1 /dev/sgX",
+    "keywords": [
+      "write mode",
+      "mode page",
+      "device parameters",
+      "scsi"
+    ]
+  },
+  {
+    "title": "sg_write_attr",
+    "description": "Write attribute values to a media-changer element",
+    "command": "sg_write_attr --in=attrs.bin /dev/sgX",
+    "keywords": [
+      "write attributes",
+      "media changer",
+      "element",
+      "attribute values"
+    ]
+  },
+  {
+    "title": "sg_write_buffer",
+    "description": "Download firmware or data through a SCSI WRITE BUFFER mode",
+    "command": "sudo sg_write_buffer --mode=0x05 --in=firmware.bin /dev/sgX",
+    "keywords": [
+      "write buffer",
+      "firmware download",
+      "buffer mode",
+      "scsi"
+    ]
+  },
+  {
+    "title": "sg_write_long",
+    "description": "Write a long block including protection information bytes",
+    "command": "sudo sg_write_long --lba=0 --in=sector.bin /dev/sgX",
+    "keywords": [
+      "write long",
+      "protection bytes",
+      "sector",
+      "lba"
+    ]
+  },
+  {
+    "title": "sg_write_same",
+    "description": "Issue WRITE SAME for 1024 blocks starting at LBA 0",
+    "command": "sudo sg_write_same --lba=0 --num=1024 /dev/sgX",
+    "keywords": [
+      "write same",
+      "block range",
+      "lba",
+      "scsi command"
+    ]
+  },
+  {
+    "title": "sg_write_verify",
+    "description": "Write one block from a file and verify the media response",
+    "command": "sudo sg_write_verify --lba=0 --in=sector.bin /dev/sgX",
+    "keywords": [
+      "write verify",
+      "block integrity",
+      "write and verify",
+      "lba"
+    ]
+  },
+  {
+    "title": "sg_write_x",
+    "description": "Write blocks using the SCSI WRITE XD command",
+    "command": "sudo sg_write_x --lba=0 --in=data.bin /dev/sgX",
+    "keywords": [
+      "write xd",
+      "scsi cdb",
+      "block write",
+      "lba"
+    ]
+  },
+  {
+    "title": "sg_xcopy",
+    "description": "Copy 2048 blocks between SCSI devices with XCOPY",
+    "command": "sudo sg_xcopy if=/dev/sgX of=/dev/sgY bs=512 count=2048",
+    "keywords": [
+      "xcopy",
+      "extended copy",
+      "device-to-device",
+      "block transfer"
+    ]
+  },
+  {
+    "title": "sg_z_act_query",
+    "description": "Query zone activity counters on a zoned SCSI device",
+    "command": "sg_z_act_query /dev/sgX",
+    "keywords": [
+      "zone activity",
+      "activity counters",
+      "zoned device",
+      "scsi"
+    ]
+  },
+  {
+    "title": "sg_zone",
+    "description": "Report zone descriptors for a zoned block device",
+    "command": "sg_zone --report /dev/sgX",
+    "keywords": [
+      "report zones",
+      "zone descriptors",
+      "zoned block",
+      "write pointer"
+    ]
+  },
+  {
+    "title": "sginfo",
+    "description": "Show inquiry, capacity, and mode details for a SCSI device",
+    "command": "sginfo -a /dev/sgX",
+    "keywords": [
+      "inquiry",
+      "capacity",
+      "mode pages"
+    ]
+  },
+  {
+    "title": "sgm_dd",
+    "description": "Copy blocks with sgm_dd's multithreaded I/O pipeline",
+    "command": "sgm_dd if=/dev/sgX of=disk.img bs=512 count=2048",
+    "keywords": [
+      "multithreaded",
+      "block copy",
+      "disk image"
+    ]
+  },
+  {
+    "title": "sgp_dd",
+    "description": "Copy blocks with sgp_dd's pipelined I/O",
+    "command": "sgp_dd if=/dev/sgX of=disk.img bs=512 count=2048",
+    "keywords": [
+      "pipelined",
+      "block copy",
+      "disk image"
+    ]
+  },
+  {
+    "title": "blkdeactivate",
+    "description": "Deactivate a block device and its dependent mappings",
+    "command": "sudo blkdeactivate {{device}}",
+    "keywords": [
+      "deactivate",
+      "block",
+      "device",
+      "mapping"
+    ]
+  },
+  {
+    "title": "btrfs-convert",
+    "description": "Convert an ext2, ext3, or ext4 filesystem to btrfs",
+    "command": "sudo btrfs-convert --no-progress {{device}}",
+    "keywords": [
+      "convert",
+      "filesystem",
+      "btrfs",
+      "ext4"
+    ]
+  },
+  {
+    "title": "btrfs-image",
+    "description": "Create a compact image of a btrfs filesystem for inspection",
+    "command": "sudo btrfs-image -c 9 {{device}} {{destination}}",
+    "keywords": [
+      "btrfs",
+      "filesystem",
+      "image",
+      "backup"
+    ]
+  },
+  {
+    "title": "btrfs-map-logical",
+    "description": "Map a btrfs logical address to its physical device location",
+    "command": "sudo btrfs-map-logical {{device}} {{logical_address}}",
+    "keywords": [
+      "btrfs",
+      "logical",
+      "physical",
+      "address",
+      "map"
+    ]
+  },
+  {
+    "title": "btrfs-select-super",
+    "description": "Select a backup btrfs superblock for recovery",
+    "command": "sudo btrfs-select-super -s {{superblock}} {{device}}",
+    "keywords": [
+      "btrfs",
+      "superblock",
+      "recovery",
+      "repair"
+    ]
+  },
+  {
+    "title": "btrfsck",
+    "description": "Check a btrfs filesystem without modifying it",
+    "command": "sudo btrfsck --readonly {{device}}",
+    "keywords": [
+      "check",
+      "verify",
+      "btrfs",
+      "filesystem"
+    ]
+  },
+  {
+    "title": "btrfstune",
+    "description": "Enable the btrfs no-holes feature on an unmounted filesystem",
+    "command": "sudo btrfstune -n {{device}}",
+    "keywords": [
+      "btrfs",
+      "filesystem",
+      "tune",
+      "no-holes",
+      "feature"
+    ]
+  },
+  {
+    "title": "cache_check",
+    "description": "Check device-mapper cache metadata for consistency",
+    "command": "sudo cache_check {{metadata_device}}",
+    "keywords": [
+      "device",
+      "mapper",
+      "cache",
+      "metadata",
+      "check"
+    ]
+  },
+  {
+    "title": "cache_dump",
+    "description": "Dump device-mapper cache metadata as XML",
+    "command": "sudo cache_dump {{metadata_device}}",
+    "keywords": [
+      "device",
+      "mapper",
+      "cache",
+      "metadata",
+      "dump",
+      "xml"
+    ]
+  },
+  {
+    "title": "cache_metadata_size",
+    "description": "Calculate the metadata size required for a cache",
+    "command": "cache_metadata_size --nr-blocks {{data_blocks}} --block-size {{block_size}}",
+    "keywords": [
+      "device",
+      "mapper",
+      "cache",
+      "metadata",
+      "size"
+    ]
+  },
+  {
+    "title": "cache_repair",
+    "description": "Repair damaged device-mapper cache metadata into a new device",
+    "command": "sudo cache_repair -i {{input_metadata}} -o {{output_metadata}}",
+    "keywords": [
+      "device",
+      "mapper",
+      "cache",
+      "metadata",
+      "repair"
+    ]
+  },
+  {
+    "title": "cache_restore",
+    "description": "Restore cache metadata from XML into a metadata device",
+    "command": "sudo cache_restore -i {{input_dump}} -o {{metadata_device}}",
+    "keywords": [
+      "device",
+      "mapper",
+      "cache",
+      "metadata",
+      "restore"
+    ]
+  },
+  {
+    "title": "cache_writeback",
+    "description": "Write back dirty blocks from a device-mapper cache",
+    "command": "sudo cache_writeback {{cache_device}}",
+    "keywords": [
+      "device",
+      "mapper",
+      "cache",
+      "writeback",
+      "flush"
+    ]
+  },
+  {
+    "title": "composefs-info",
+    "description": "Display metadata and contents of a composefs image",
+    "command": "composefs-info {{image}}",
+    "keywords": [
+      "composefs",
+      "image",
+      "filesystem",
+      "inspect",
+      "metadata"
+    ]
+  },
+  {
+    "title": "copyfilerange",
+    "description": "Copy a byte range between files using the copy_file_range call",
+    "command": "copyfilerange {{source}} {{destination}}",
+    "keywords": [
+      "copy",
+      "file",
+      "range",
+      "filesystem"
+    ]
+  },
+  {
+    "title": "dmeventd",
+    "description": "Run the device-mapper event daemon in the foreground",
+    "command": "sudo dmeventd --foreground",
+    "keywords": [
+      "device",
+      "mapper",
+      "event",
+      "daemon"
+    ]
+  },
+  {
+    "title": "dmfilemapd",
+    "description": "Monitor a file path and update its dmstats filemap group",
+    "command": "dmfilemapd {{file_descriptor}} {{group_id}} {{absolute_path}} path 1 1",
+    "keywords": [
+      "device",
+      "mapper",
+      "filemap",
+      "dmstats",
+      "monitor",
+      "path"
+    ]
+  },
+  {
+    "title": "dmsetup",
+    "description": "Show device-mapper information for a mapped device",
+    "command": "sudo dmsetup info {{device}}",
+    "keywords": [
+      "device",
+      "mapper",
+      "info",
+      "status"
+    ]
+  },
+  {
+    "title": "dmstats",
+    "description": "Display device-mapper I/O statistics for a device",
+    "command": "sudo dmstats info {{device}}",
+    "keywords": [
+      "device",
+      "mapper",
+      "statistics",
+      "io",
+      "status"
+    ]
+  },
+  {
+    "title": "dmvdostats",
+    "description": "Show VDO device statistics",
+    "command": "sudo dmvdostats {{device}}",
+    "keywords": [
+      "device",
+      "mapper",
+      "vdo",
+      "statistics",
+      "status"
+    ]
+  },
+  {
+    "title": "dosfsck",
+    "description": "Check a DOS filesystem without making changes",
+    "command": "sudo dosfsck -n {{device}}",
+    "keywords": [
+      "dos",
+      "fat",
+      "filesystem",
+      "check",
+      "readonly"
+    ]
+  },
+  {
+    "title": "dosfslabel",
+    "description": "Print the label of a DOS filesystem",
+    "command": "sudo dosfslabel {{device}}",
+    "keywords": [
+      "dos",
+      "fat",
+      "filesystem",
+      "label",
+      "read"
+    ]
+  },
+  {
+    "title": "e2mmpstatus",
+    "description": "Display ext filesystem multiple-mount protection status",
+    "command": "sudo e2mmpstatus {{device}}",
+    "keywords": [
+      "ext",
+      "filesystem",
+      "mmp",
+      "multiple",
+      "mount",
+      "status"
+    ]
+  },
+  {
+    "title": "fdformat",
+    "description": "Format and verify tracks on a floppy disk",
+    "command": "fdformat --from {{start_track}} --to {{end_track}} {{device}}",
+    "keywords": [
+      "floppy",
+      "disk",
+      "format",
+      "tracks",
+      "verify"
+    ]
+  },
+  {
+    "title": "fixparts",
+    "description": "Inspect and repair a damaged MBR partition table",
+    "command": "sudo fixparts {{device}}",
+    "keywords": [
+      "partition",
+      "mbr",
+      "disk",
+      "repair",
+      "inspect"
+    ]
+  },
+  {
+    "title": "fsck.btrfs",
+    "description": "Check a btrfs filesystem without modifying it",
+    "command": "sudo fsck.btrfs --readonly {{device}}",
+    "keywords": [
+      "check",
+      "verify",
+      "btrfs",
+      "filesystem"
+    ]
+  },
+  {
+    "title": "fsck.cramfs",
+    "description": "Check a cramfs filesystem image",
+    "command": "fsck.cramfs --verbose {{device}}",
+    "keywords": [
+      "check",
+      "verify",
+      "cramfs",
+      "filesystem",
+      "image"
+    ]
+  },
+  {
+    "title": "fsck.ext3",
+    "description": "Check an ext3 filesystem without repairing it",
+    "command": "sudo fsck.ext3 -n {{device}}",
+    "keywords": [
+      "check",
+      "verify",
+      "ext3",
+      "filesystem",
+      "readonly"
+    ]
+  },
+  {
+    "title": "fsck.minix",
+    "description": "Check a Minix filesystem without repairing it",
+    "command": "sudo fsck.minix -n {{device}}",
+    "keywords": [
+      "check",
+      "verify",
+      "minix",
+      "filesystem",
+      "readonly"
+    ]
+  },
+  {
+    "title": "fsck.msdos",
+    "description": "Check an MS-DOS filesystem without repairing it",
+    "command": "sudo fsck.msdos -n {{device}}",
+    "keywords": [
+      "check",
+      "verify",
+      "msdos",
+      "filesystem",
+      "readonly"
+    ]
+  },
+  {
+    "title": "fsck.vfat",
+    "description": "Check a FAT filesystem without repairing it",
+    "command": "sudo fsck.vfat -n {{device}}",
+    "keywords": [
+      "check",
+      "verify",
+      "vfat",
+      "fat",
+      "filesystem",
+      "readonly"
+    ]
+  },
+  {
+    "title": "fsck.xfs",
+    "description": "Show the XFS filesystem checker version",
+    "command": "fsck.xfs -V",
+    "keywords": [
+      "check",
+      "verify",
+      "xfs",
+      "filesystem",
+      "version"
+    ]
+  },
+  {
+    "title": "fsfreeze",
+    "description": "Freeze filesystem writes at a mount point",
+    "command": "sudo fsfreeze --freeze {{mountpoint}}",
+    "keywords": [
+      "filesystem",
+      "mount",
+      "writes",
+      "storage"
+    ]
+  },
+  {
+    "title": "fuse-overlayfs",
+    "description": "Mount an overlay filesystem with FUSE",
+    "command": "fuse-overlayfs -o lowerdir={{lowerdir}},upperdir={{upperdir}},workdir={{workdir}} {{mountpoint}}",
+    "keywords": [
+      "fuse",
+      "overlay",
+      "filesystem",
+      "mount",
+      "containers"
+    ]
+  },
+  {
+    "title": "fuse2fs",
+    "description": "Mount an ext filesystem through FUSE in read-only mode",
+    "command": "fuse2fs -o ro {{device}} {{mountpoint}}",
+    "keywords": [
+      "fuse",
+      "ext",
+      "filesystem",
+      "mount",
+      "readonly"
+    ]
+  },
+  {
+    "title": "fusermount3",
+    "description": "Unmount a FUSE filesystem",
+    "command": "fusermount3 -u {{mountpoint}}",
+    "keywords": [
+      "fuse",
+      "filesystem",
+      "unmount",
+      "mount"
+    ]
+  },
+  {
+    "title": "getino",
+    "description": "Print the inode number for a path",
+    "command": "getino {{path}}",
+    "keywords": [
+      "inode",
+      "file",
+      "path",
+      "filesystem",
+      "identify"
+    ]
+  },
+  {
+    "title": "luksmeta",
+    "description": "Show metadata slots stored in a LUKS device",
+    "command": "sudo luksmeta show -d {{device}}",
+    "keywords": [
+      "luks",
+      "disk",
+      "encryption",
+      "metadata",
+      "inspect"
+    ]
+  },
+  {
+    "title": "mdmon",
+    "description": "Monitor an md RAID metadata container in the foreground",
+    "command": "sudo mdmon --foreground {{container}}",
+    "keywords": [
+      "md",
+      "raid",
+      "monitor",
+      "metadata",
+      "container"
+    ]
+  },
+  {
+    "title": "mkcomposefs",
+    "description": "Create a composefs image from a directory tree",
+    "command": "mkcomposefs {{root}} {{image}}",
+    "keywords": [
+      "composefs",
+      "image",
+      "filesystem",
+      "create",
+      "root"
+    ]
+  },
+  {
+    "title": "mkdosfs",
+    "description": "Create a FAT filesystem on a device",
+    "command": "sudo mkdosfs -F 32 {{device}}",
+    "keywords": [
+      "format",
+      "create",
+      "fat32",
+      "filesystem",
+      "disk"
+    ]
+  },
+  {
+    "title": "mkfs.msdos",
+    "description": "Create an MS-DOS FAT filesystem on a device",
+    "command": "sudo mkfs.msdos -F 32 {{device}}",
+    "keywords": [
+      "format",
+      "create",
+      "msdos",
+      "fat32",
+      "filesystem"
+    ]
+  },
+  {
+    "title": "mount.composefs",
+    "description": "Mount a composefs image at a directory",
+    "command": "sudo mount.composefs {{image}} {{mountpoint}}",
+    "keywords": [
+      "composefs",
+      "image",
+      "mount",
+      "filesystem"
+    ]
+  },
+  {
+    "title": "mount.fuse.sshfs",
+    "description": "Mount a remote SSHFS filesystem through FUSE",
+    "command": "mount.fuse.sshfs {{user}}@{{host}}:{{remote_path}} {{mountpoint}}",
+    "keywords": [
+      "sshfs",
+      "fuse",
+      "remote",
+      "filesystem",
+      "mount"
+    ]
+  },
+  {
+    "title": "mount.fuse3",
+    "description": "Mount a FUSE3 filesystem",
+    "command": "mount.fuse3 {{source}} {{mountpoint}}",
+    "keywords": [
+      "fuse3",
+      "filesystem",
+      "mount",
+      "userspace"
+    ]
+  },
+  {
+    "title": "mount.mstack",
+    "description": "Mount a storage stack at a directory",
+    "command": "sudo mount.mstack {{device}} {{mountpoint}}",
+    "keywords": [
+      "mount",
+      "storage",
+      "filesystem",
+      "device"
+    ]
+  },
+  {
+    "title": "mount.nfs",
+    "description": "Mount an NFS export",
+    "command": "sudo mount.nfs {{host}}:{{remote_path}} {{mountpoint}}",
+    "keywords": [
+      "nfs",
+      "network",
+      "remote",
+      "filesystem",
+      "mount"
+    ]
+  },
+  {
+    "title": "mount.nfs4",
+    "description": "Mount an NFSv4 export",
+    "command": "sudo mount.nfs4 {{host}}:{{remote_path}} {{mountpoint}}",
+    "keywords": [
+      "nfs4",
+      "network",
+      "remote",
+      "filesystem",
+      "mount"
+    ]
+  },
+  {
+    "title": "mount.sshfs",
+    "description": "Mount a remote directory over SSHFS",
+    "command": "sudo mount.sshfs {{user}}@{{host}}:{{remote_path}} {{mountpoint}}",
+    "keywords": [
+      "sshfs",
+      "ssh",
+      "remote",
+      "filesystem",
+      "mount"
+    ]
+  },
+  {
+    "title": "mount.storage",
+    "description": "Mount a storage device at a directory",
+    "command": "sudo mount.storage {{device}} {{mountpoint}}",
+    "keywords": [
+      "storage",
+      "filesystem",
+      "mount",
+      "device"
+    ]
+  },
+  {
+    "title": "mpathcleanup",
+    "description": "Clean up stale device-mapper multipath maps",
+    "command": "sudo mpathcleanup",
+    "keywords": [
+      "multipath",
+      "device",
+      "mapper",
+      "cleanup",
+      "stale"
+    ]
+  },
+  {
+    "title": "mpathconf",
+    "description": "Display the current multipath configuration without modifying it",
+    "command": "mpathconf",
+    "keywords": [
+      "multipath",
+      "configuration",
+      "device",
+      "mapper",
+      "inspect"
+    ]
+  },
+  {
+    "title": "mpathpersist",
+    "description": "Read persistent reservations from a multipath device",
+    "command": "sudo mpathpersist -i -d {{device}}",
+    "keywords": [
+      "multipath",
+      "persistent",
+      "reservation",
+      "scsi",
+      "inspect"
+    ]
+  },
+  {
+    "title": "multipath",
+    "description": "List multipath devices and their paths",
+    "command": "sudo multipath -ll",
+    "keywords": [
+      "devices",
+      "paths",
+      "storage",
+      "status"
+    ]
+  },
+  {
+    "title": "multipathc",
+    "description": "Query multipathd for currently mapped multipath devices",
+    "command": "printf 'show maps\\nquit\\n' | sudo multipathc",
+    "keywords": [
+      "multipath",
+      "daemon",
+      "maps",
+      "devices",
+      "status"
+    ]
+  },
+  {
+    "title": "multipathd",
+    "description": "Query paths from the multipath daemon",
+    "command": "sudo multipathd -k 'show paths'",
+    "keywords": [
+      "multipath",
+      "daemon",
+      "paths",
+      "status",
+      "storage"
+    ]
+  },
+  {
+    "title": "pdata_tools",
+    "description": "List thin-provisioning mappings from metadata",
+    "command": "pdata_tools thin_ls {{metadata_device}}",
+    "keywords": [
+      "persistent",
+      "data",
+      "thin",
+      "metadata",
+      "mappings",
+      "list"
+    ]
+  },
+  {
+    "title": "pvmove",
+    "description": "Test moving extents from one physical volume",
+    "command": "sudo pvmove --test {{source_pv}}",
+    "keywords": [
+      "lvm",
+      "physical",
+      "volume",
+      "move"
+    ]
+  },
+  {
+    "title": "pvresize",
+    "description": "Test resizing a physical volume",
+    "command": "sudo pvresize --test {{device}}",
+    "keywords": [
+      "lvm",
+      "physical",
+      "volume",
+      "resize"
+    ]
+  },
+  {
+    "title": "raid-check",
+    "description": "Run the configured RAID consistency checks",
+    "command": "sudo raid-check",
+    "keywords": [
+      "raid",
+      "array",
+      "consistency",
+      "check",
+      "storage"
+    ]
+  },
+  {
+    "title": "raid6check",
+    "description": "Check RAID6 parity information",
+    "command": "sudo raid6check {{device}}",
+    "keywords": [
+      "raid6",
+      "raid",
+      "parity",
+      "check",
+      "storage"
+    ]
+  },
+  {
+    "title": "rescan-scsi-bus.sh",
+    "description": "Rescan selected SCSI LUNs on a host without rebooting",
+    "command": "sudo rescan-scsi-bus.sh --hosts={{host_id}} --luns=0 --nosync",
+    "keywords": [
+      "scsi",
+      "bus",
+      "rescan",
+      "host",
+      "lun",
+      "storage"
+    ]
+  },
+  {
+    "title": "resizecons",
+    "description": "Set the dimensions of a Linux virtual console",
+    "command": "resizecons {{columns}}x{{rows}}",
+    "keywords": [
+      "console",
+      "terminal",
+      "resize",
+      "columns",
+      "rows"
+    ]
+  },
+  {
+    "title": "resizepart",
+    "description": "Resize a disk partition to a specified end position",
+    "command": "sudo resizepart {{device}} {{partition_number}} {{end}}",
+    "keywords": [
+      "partition",
+      "disk",
+      "resize",
+      "end",
+      "sector"
+    ]
+  },
+  {
+    "title": "rofiles-fuse",
+    "description": "Mount a read-only FUSE view of a directory",
+    "command": "rofiles-fuse {{source}} {{mountpoint}}",
+    "keywords": [
+      "fuse",
+      "readonly",
+      "filesystem",
+      "mount",
+      "directory"
+    ]
+  },
+  {
+    "title": "thin_check",
+    "description": "Check thin-provisioning metadata for consistency",
+    "command": "thin_check {{metadata_device}}",
+    "keywords": [
+      "thin",
+      "provisioning",
+      "metadata",
+      "check",
+      "device"
+    ]
+  },
+  {
+    "title": "thin_delta",
+    "description": "Show changed mappings between two thin-provisioned snapshots",
+    "command": "thin_delta --thin1 {{thin_id}} --thin2 {{snapshot_id}} {{metadata_device}}",
+    "keywords": [
+      "thin",
+      "provisioning",
+      "snapshot",
+      "delta",
+      "mappings"
+    ]
+  },
+  {
+    "title": "thin_dump",
+    "description": "Dump thin-provisioning metadata as XML",
+    "command": "thin_dump {{metadata_device}}",
+    "keywords": [
+      "thin",
+      "provisioning",
+      "metadata",
+      "dump",
+      "xml"
+    ]
+  },
+  {
+    "title": "thin_ls",
+    "description": "List thin-provisioning mappings and snapshots",
+    "command": "thin_ls {{metadata_device}}",
+    "keywords": [
+      "thin",
+      "provisioning",
+      "metadata",
+      "list",
+      "snapshot"
+    ]
+  },
+  {
+    "title": "thin_metadata_pack",
+    "description": "Pack thin-provisioning metadata into a compact file",
+    "command": "thin_metadata_pack -i {{input_metadata}} -o {{output_metadata}}",
+    "keywords": [
+      "thin",
+      "metadata",
+      "pack",
+      "compress",
+      "device"
+    ]
+  },
+  {
+    "title": "thin_metadata_size",
+    "description": "Calculate required thin-provisioning metadata size",
+    "command": "thin_metadata_size --nr-blocks {{data_blocks}} --block-size {{block_size}}",
+    "keywords": [
+      "thin",
+      "metadata",
+      "size",
+      "provisioning",
+      "calculate"
+    ]
+  },
+  {
+    "title": "thin_metadata_unpack",
+    "description": "Unpack a thin-provisioning metadata file",
+    "command": "thin_metadata_unpack -i {{input_metadata}} -o {{output_metadata}}",
+    "keywords": [
+      "thin",
+      "metadata",
+      "unpack",
+      "provisioning",
+      "restore"
+    ]
+  },
+  {
+    "title": "thin_migrate",
+    "description": "Migrate thin-provisioning metadata to a new format",
+    "command": "thin_migrate -i {{input_metadata}} -o {{output_metadata}}",
+    "keywords": [
+      "thin",
+      "metadata",
+      "migrate",
+      "provisioning",
+      "convert"
+    ]
+  },
+  {
+    "title": "thin_repair",
+    "description": "Repair damaged thin-provisioning metadata",
+    "command": "thin_repair -i {{input_metadata}} -o {{output_metadata}}",
+    "keywords": [
+      "thin",
+      "metadata",
+      "repair",
+      "provisioning",
+      "device"
+    ]
+  },
+  {
+    "title": "thin_restore",
+    "description": "Restore thin-provisioning metadata from XML",
+    "command": "thin_restore -i {{input_xml}} -o {{metadata_device}}",
+    "keywords": [
+      "thin",
+      "metadata",
+      "restore",
+      "xml",
+      "provisioning"
+    ]
+  },
+  {
+    "title": "thin_rmap",
+    "description": "Show thin-provisioning mappings for a data-block range",
+    "command": "thin_rmap --region {{start_block}}..{{end_block}} {{metadata_device}}",
+    "keywords": [
+      "thin",
+      "provisioning",
+      "reverse",
+      "mapping",
+      "blocks"
+    ]
+  },
+  {
+    "title": "thin_trim",
+    "description": "Trim unused blocks from thin-provisioning metadata",
+    "command": "thin_trim {{metadata_device}}",
+    "keywords": [
+      "thin",
+      "provisioning",
+      "trim",
+      "blocks",
+      "storage"
+    ]
+  },
+  {
+    "title": "umount.nfs",
+    "description": "Unmount an NFS filesystem",
+    "command": "sudo umount.nfs {{mountpoint}}",
+    "keywords": [
+      "nfs",
+      "filesystem",
+      "unmount",
+      "network"
+    ]
+  },
+  {
+    "title": "umount.nfs4",
+    "description": "Unmount an NFSv4 filesystem",
+    "command": "sudo umount.nfs4 {{mountpoint}}",
+    "keywords": [
+      "nfs4",
+      "filesystem",
+      "unmount",
+      "network"
+    ]
+  },
+  {
+    "title": "umount.udisks2",
+    "description": "Unmount a filesystem through udisks2",
+    "command": "umount.udisks2 {{mountpoint}}",
+    "keywords": [
+      "udisks2",
+      "filesystem",
+      "unmount",
+      "desktop"
+    ]
+  },
+  {
+    "title": "vgck",
+    "description": "Test a volume group metadata check",
+    "command": "sudo vgck --test {{volume_group}}",
+    "keywords": [
+      "lvm",
+      "volume",
+      "group",
+      "check"
+    ]
+  },
+  {
+    "title": "vgconvert",
+    "description": "Test converting volume group metadata format",
+    "command": "sudo vgconvert --test {{volume_group}}",
+    "keywords": [
+      "lvm",
+      "volume",
+      "group",
+      "metadata",
+      "convert"
+    ]
+  },
+  {
+    "title": "vgexport",
+    "description": "Test exporting a volume group",
+    "command": "sudo vgexport --test {{volume_group}}",
+    "keywords": [
+      "lvm",
+      "volume",
+      "group",
+      "export"
+    ]
+  },
+  {
+    "title": "vgimport",
+    "description": "Test importing a volume group",
+    "command": "sudo vgimport --test {{volume_group}}",
+    "keywords": [
+      "lvm",
+      "volume",
+      "group",
+      "import"
+    ]
+  },
+  {
+    "title": "vgimportclone",
+    "description": "Test importing a cloned volume group with a new identity",
+    "command": "sudo vgimportclone --test {{device}}",
+    "keywords": [
+      "lvm",
+      "volume",
+      "group",
+      "clone",
+      "import"
+    ]
+  },
+  {
+    "title": "vgimportdevices",
+    "description": "List devices known to LVM",
+    "command": "sudo vgimportdevices --list",
+    "keywords": [
+      "lvm",
+      "devices",
+      "volume",
+      "group"
+    ]
+  },
+  {
+    "title": "vgmerge",
+    "description": "Test merging one volume group into another",
+    "command": "sudo vgmerge --test {{destination_vg}} {{source_vg}}",
+    "keywords": [
+      "lvm",
+      "volume",
+      "group",
+      "merge"
+    ]
+  },
+  {
+    "title": "vgmknodes",
+    "description": "Refresh device nodes for logical volumes",
+    "command": "sudo vgmknodes --refresh",
+    "keywords": [
+      "lvm",
+      "volume",
+      "group",
+      "device",
+      "nodes"
+    ]
+  },
+  {
+    "title": "vgreduce",
+    "description": "Test removing a physical volume from a volume group",
+    "command": "sudo vgreduce --test {{volume_group}} {{physical_volume}}",
+    "keywords": [
+      "lvm",
+      "volume",
+      "group",
+      "reduce"
+    ]
+  },
+  {
+    "title": "vgrename",
+    "description": "Test renaming a volume group",
+    "command": "sudo vgrename --test {{old_vg}} {{new_vg}}",
+    "keywords": [
+      "lvm",
+      "volume",
+      "group",
+      "rename"
+    ]
+  },
+  {
+    "title": "vgsplit",
+    "description": "Test splitting physical volumes into a new volume group",
+    "command": "sudo vgsplit --test {{source_vg}} {{new_vg}} {{physical_volume}}",
+    "keywords": [
+      "lvm",
+      "volume",
+      "group",
+      "split"
+    ]
+  },
+  {
+    "title": "xfs_bmap",
+    "description": "Display filesystem block mappings for an XFS file",
+    "command": "xfs_bmap -v {{file}}",
+    "keywords": [
+      "xfs",
+      "filesystem",
+      "block",
+      "mapping",
+      "file"
+    ]
+  },
+  {
+    "title": "xfs_copy",
+    "description": "Copy an XFS filesystem to another device",
+    "command": "xfs_copy -p {{source_device}} {{destination_device}}",
+    "keywords": [
+      "xfs",
+      "filesystem",
+      "copy",
+      "disk",
+      "device"
+    ]
+  },
+  {
+    "title": "xfs_db",
+    "description": "Inspect XFS filesystem metadata in read-only mode",
+    "command": "xfs_db -r {{device}}",
+    "keywords": [
+      "xfs",
+      "filesystem",
+      "metadata",
+      "inspect",
+      "readonly"
+    ]
+  },
+  {
+    "title": "xfs_estimate",
+    "description": "Estimate space required for an XFS filesystem",
+    "command": "xfs_estimate {{mountpoint}}",
+    "keywords": [
+      "xfs",
+      "filesystem",
+      "space",
+      "estimate",
+      "storage"
+    ]
+  },
+  {
+    "title": "xfs_freeze",
+    "description": "Freeze XFS filesystem writes at a mount point",
+    "command": "xfs_freeze -f {{mountpoint}}",
+    "keywords": [
+      "xfs",
+      "filesystem",
+      "freeze",
+      "mount",
+      "writes"
+    ]
+  },
+  {
+    "title": "xfs_fsr",
+    "description": "Reorganize files on an XFS filesystem verbosely",
+    "command": "xfs_fsr -v {{path}}",
+    "keywords": [
+      "xfs",
+      "filesystem",
+      "defragment",
+      "reorganize",
+      "files"
+    ]
+  },
+  {
+    "title": "xfs_growfs",
+    "description": "Show the XFS filesystem growth plan without changing it",
+    "command": "xfs_growfs -n {{mountpoint}}",
+    "keywords": [
+      "xfs",
+      "filesystem",
+      "grow",
+      "resize",
+      "dry-run"
+    ]
+  },
+  {
+    "title": "xfs_info",
+    "description": "Display XFS filesystem geometry and features",
+    "command": "xfs_info {{mountpoint}}",
+    "keywords": [
+      "xfs",
+      "filesystem",
+      "info",
+      "geometry",
+      "features"
+    ]
+  },
+  {
+    "title": "xfs_io",
+    "description": "Show XFS file metadata with xfs_io",
+    "command": "xfs_io -c 'stat' {{path}}",
+    "keywords": [
+      "xfs",
+      "filesystem",
+      "file",
+      "metadata",
+      "inspect"
+    ]
+  },
+  {
+    "title": "xfs_logprint",
+    "description": "Print the contents of an XFS journal log",
+    "command": "xfs_logprint {{device}}",
+    "keywords": [
+      "xfs",
+      "filesystem",
+      "journal",
+      "log",
+      "inspect"
+    ]
+  },
+  {
+    "title": "xfs_mdrestore",
+    "description": "Restore XFS metadata from a dump",
+    "command": "xfs_mdrestore -i {{input_dump}} {{device}}",
+    "keywords": [
+      "xfs",
+      "filesystem",
+      "metadata",
+      "restore",
+      "dump"
+    ]
+  },
+  {
+    "title": "xfs_metadump",
+    "description": "Create an XFS metadata-only dump",
+    "command": "xfs_metadump -o {{device}} {{output_dump}}",
+    "keywords": [
+      "xfs",
+      "filesystem",
+      "metadata",
+      "dump",
+      "backup"
+    ]
+  },
+  {
+    "title": "xfs_mkfile",
+    "description": "Create a file of a specified size on XFS",
+    "command": "xfs_mkfile 1m {{path}}",
+    "keywords": [
+      "xfs",
+      "filesystem",
+      "file",
+      "create",
+      "size"
+    ]
+  },
+  {
+    "title": "xfs_ncheck",
+    "description": "List XFS inode numbers and pathnames",
+    "command": "xfs_ncheck -s {{device}}",
+    "keywords": [
+      "xfs",
+      "filesystem",
+      "inode",
+      "path",
+      "check"
+    ]
+  },
+  {
+    "title": "xfs_property",
+    "description": "Display XFS properties for a file or directory",
+    "command": "xfs_property get {{path}}",
+    "keywords": [
+      "xfs",
+      "filesystem",
+      "property",
+      "inspect",
+      "file"
+    ]
+  },
+  {
+    "title": "xfs_quota",
+    "description": "Report XFS filesystem quotas in human-readable form",
+    "command": "xfs_quota -x -c 'report -h' {{mountpoint}}",
+    "keywords": [
+      "xfs",
+      "filesystem",
+      "quota",
+      "report",
+      "usage"
+    ]
+  },
+  {
+    "title": "xfs_rtcp",
+    "description": "Copy a file into an XFS realtime device",
+    "command": "xfs_rtcp {{source}} {{destination}}",
+    "keywords": [
+      "xfs",
+      "filesystem",
+      "realtime",
+      "copy",
+      "file"
+    ]
+  },
+  {
+    "title": "xfs_spaceman",
+    "description": "Report free space on an XFS filesystem",
+    "command": "xfs_spaceman -c 'freesp -s' {{mountpoint}}",
+    "keywords": [
+      "xfs",
+      "filesystem",
+      "space",
+      "free",
+      "report"
+    ]
+  },
+  {
+    "title": "tpm2_activatecredential",
+    "description": "Recover a credential using an activation key and credential blob",
+    "command": "tpm2_activatecredential -c {{activate_handle}} -C {{key_handle}} -i {{credential_blob}} -o {{credential_data}}",
+    "keywords": [
+      "tpm",
+      "credential",
+      "activate"
+    ]
+  },
+  {
+    "title": "tpm2_certify",
+    "description": "Certify an object with a signing key",
+    "command": "tpm2_certify -C {{signing_handle}} -c {{object_handle}} -g sha256 -o {{signature}}",
+    "keywords": [
+      "tpm",
+      "certify",
+      "signature"
+    ]
+  },
+  {
+    "title": "tpm2_certifyX509certutil",
+    "description": "Generate a partial DER certificate for TPM X.509 certification",
+    "command": "tpm2_certifyX509certutil -o {{partial_certificate}} -d 365",
+    "keywords": [
+      "tpm",
+      "x509",
+      "certificate"
+    ]
+  },
+  {
+    "title": "tpm2_certifycreation",
+    "description": "Certify the creation data for a TPM object",
+    "command": "tpm2_certifycreation -C {{signing_handle}} -c {{object_handle}} -g sha256 -o {{signature}}",
+    "keywords": [
+      "tpm",
+      "certify",
+      "creation"
+    ]
+  },
+  {
+    "title": "tpm2_changeauth",
+    "description": "Change the authorization value for a TPM object",
+    "command": "tpm2_changeauth -c {{handle}}",
+    "keywords": [
+      "tpm",
+      "auth",
+      "password"
+    ]
+  },
+  {
+    "title": "tpm2_changeeps",
+    "description": "Change the TPM endorsement hierarchy authorization",
+    "command": "tpm2_changeeps -c e",
+    "keywords": [
+      "tpm",
+      "endorsement",
+      "authorization"
+    ]
+  },
+  {
+    "title": "tpm2_changepps",
+    "description": "Change the TPM platform hierarchy authorization",
+    "command": "tpm2_changepps -c p",
+    "keywords": [
+      "tpm",
+      "platform",
+      "authorization"
+    ]
+  },
+  {
+    "title": "tpm2_checkquote",
+    "description": "Verify a TPM quote against a public key and PCR file",
+    "command": "tpm2_checkquote -u {{public_key}} -m {{quote}} -s {{signature}} -f {{pcr_file}}",
+    "keywords": [
+      "tpm",
+      "quote",
+      "verify"
+    ]
+  },
+  {
+    "title": "tpm2_clear",
+    "description": "Clear TPM state from a hierarchy",
+    "command": "tpm2_clear -c p",
+    "keywords": [
+      "tpm",
+      "clear",
+      "reset"
+    ]
+  },
+  {
+    "title": "tpm2_clearcontrol",
+    "description": "Enable or disable the TPM clear command",
+    "command": "tpm2_clearcontrol -C p -L {{lockout_handle}}",
+    "keywords": [
+      "tpm",
+      "clear",
+      "control"
+    ]
+  },
+  {
+    "title": "tpm2_clockrateadjust",
+    "description": "Adjust the TPM clock rate by one fine increment",
+    "command": "tpm2_clockrateadjust -c p f",
+    "keywords": [
+      "tpm",
+      "clock",
+      "rate"
+    ]
+  },
+  {
+    "title": "tpm2_commit",
+    "description": "Perform the first phase of an ECC anonymous signing operation",
+    "command": "tpm2_commit -c {{key_context}} -t {{counter_file}} --eccpoint-K {{point_k}} --eccpoint-L {{point_l}} -u {{point_e}}",
+    "keywords": [
+      "tpm",
+      "ecc",
+      "commit"
+    ]
+  },
+  {
+    "title": "tpm2_create",
+    "description": "Create a TPM child object under a parent",
+    "command": "tpm2_create -C {{parent_handle}} -u {{public_file}} -r {{private_file}}",
+    "keywords": [
+      "tpm",
+      "object",
+      "create"
+    ]
+  },
+  {
+    "title": "tpm2_createak",
+    "description": "Create an attestation key under the endorsement hierarchy",
+    "command": "tpm2_createak -C e -c {{ak_context}} -G rsa -g sha256 -s rsassa -u {{ak_public}} -r {{ak_private}}",
+    "keywords": [
+      "tpm",
+      "attestation",
+      "key"
+    ]
+  },
+  {
+    "title": "tpm2_createek",
+    "description": "Create an endorsement key under the endorsement hierarchy",
+    "command": "tpm2_createek -C e -c {{ek_context}} -G rsa -u {{ek_public}}",
+    "keywords": [
+      "tpm",
+      "endorsement",
+      "key"
+    ]
+  },
+  {
+    "title": "tpm2_createpolicy",
+    "description": "Create a TPM policy digest from PCR selections",
+    "command": "tpm2_createpolicy --policy-pcr -l sha256:0,1 -L {{policy_digest}}",
+    "keywords": [
+      "tpm",
+      "policy",
+      "pcr"
+    ]
+  },
+  {
+    "title": "tpm2_createprimary",
+    "description": "Create a primary TPM key in a hierarchy",
+    "command": "tpm2_createprimary -C o -g sha256 -G rsa -c {{context}}",
+    "keywords": [
+      "tpm",
+      "primary",
+      "key"
+    ]
+  },
+  {
+    "title": "tpm2_dictionarylockout",
+    "description": "Configure TPM dictionary-attack lockout parameters",
+    "command": "tpm2_dictionarylockout -c l -n 3 -t 10 -u 100",
+    "keywords": [
+      "tpm",
+      "lockout",
+      "dictionary"
+    ]
+  },
+  {
+    "title": "tpm2_duplicate",
+    "description": "Duplicate a TPM object for a different parent",
+    "command": "tpm2_duplicate -C {{new_parent}} -c {{object_handle}} -G rsa -r {{duplicate_private}} -u {{duplicate_public}}",
+    "keywords": [
+      "tpm",
+      "duplicate",
+      "object"
+    ]
+  },
+  {
+    "title": "tpm2_ecdhkeygen",
+    "description": "Generate an ephemeral ECDH key pair from a TPM ECC key",
+    "command": "tpm2_ecdhkeygen -u {{public_file}} -o {{private_file}} -c {{key_context}}",
+    "keywords": [
+      "tpm",
+      "ecc",
+      "ecdh"
+    ]
+  },
+  {
+    "title": "tpm2_ecdhzgen",
+    "description": "Recover an ECDH shared secret from a peer public point",
+    "command": "tpm2_ecdhzgen -u {{peer_public}} -o {{shared_secret}} -c {{key_context}}",
+    "keywords": [
+      "tpm",
+      "ecc",
+      "shared"
+    ]
+  },
+  {
+    "title": "tpm2_ecephemeral",
+    "description": "Create an ECC ephemeral key for a two-phase exchange",
+    "command": "tpm2_ecephemeral -u {{ephemeral_public}} -t {{counter_file}} ecc256",
+    "keywords": [
+      "tpm",
+      "ecc",
+      "ephemeral"
+    ]
+  },
+  {
+    "title": "tpm2_encodeobject",
+    "description": "Encode TPM public and private portions as a combined PEM object",
+    "command": "tpm2_encodeobject -C {{parent_context}} -u {{public_file}} -r {{private_file}} -o {{combined_pem}}",
+    "keywords": [
+      "tpm",
+      "object",
+      "pem"
+    ]
+  },
+  {
+    "title": "tpm2_encryptdecrypt",
+    "description": "Encrypt or decrypt data with a TPM symmetric key",
+    "command": "tpm2_encryptdecrypt -c {{key_context}} -i {{input_file}} -o {{output_file}}",
+    "keywords": [
+      "tpm",
+      "encrypt",
+      "decrypt"
+    ]
+  },
+  {
+    "title": "tpm2_eventlog",
+    "description": "Decode and display a TPM event log",
+    "command": "tpm2_eventlog {{event_log}}",
+    "keywords": [
+      "tpm",
+      "event",
+      "log"
+    ]
+  },
+  {
+    "title": "tpm2_evictcontrol",
+    "description": "Persist or remove a TPM object at a persistent handle",
+    "command": "tpm2_evictcontrol -C o {{persistent_handle}} -c {{object_context}}",
+    "keywords": [
+      "tpm",
+      "persistent",
+      "handle"
+    ]
+  },
+  {
+    "title": "tpm2_flushcontext",
+    "description": "Flush a TPM object or session context",
+    "command": "tpm2_flushcontext {{context}}",
+    "keywords": [
+      "tpm",
+      "flush",
+      "context"
+    ]
+  },
+  {
+    "title": "tpm2_getcap",
+    "description": "Query TPM capabilities and properties",
+    "command": "tpm2_getcap properties-fixed",
+    "keywords": [
+      "tpm",
+      "capabilities",
+      "properties"
+    ]
+  },
+  {
+    "title": "tpm2_getcommandauditdigest",
+    "description": "Create a signed attestation of the TPM command-audit digest",
+    "command": "tpm2_getcommandauditdigest -P {{endorsement_auth}} -c {{key_context}} -p {{key_auth}} -m {{attestation_file}} -s {{signature_file}}",
+    "keywords": [
+      "tpm",
+      "audit",
+      "attestation"
+    ]
+  },
+  {
+    "title": "tpm2_geteccparameters",
+    "description": "Display parameters for an ECC curve",
+    "command": "tpm2_geteccparameters 0x000B",
+    "keywords": [
+      "tpm",
+      "ecc",
+      "parameters"
+    ]
+  },
+  {
+    "title": "tpm2_getekcertificate",
+    "description": "Retrieve the endorsement key certificate",
+    "command": "tpm2_getekcertificate -o {{certificate}}",
+    "keywords": [
+      "tpm",
+      "endorsement",
+      "certificate"
+    ]
+  },
+  {
+    "title": "tpm2_getpolicydigest",
+    "description": "Read the policy digest from an authorization session",
+    "command": "tpm2_getpolicydigest -S {{session_context}} -o {{policy_digest}}",
+    "keywords": [
+      "tpm",
+      "policy",
+      "digest"
+    ]
+  },
+  {
+    "title": "tpm2_getrandom",
+    "description": "Generate random bytes from the TPM",
+    "command": "tpm2_getrandom 32 -o {{random_file}}",
+    "keywords": [
+      "tpm",
+      "random",
+      "bytes"
+    ]
+  },
+  {
+    "title": "tpm2_getsessionauditdigest",
+    "description": "Create a signed attestation of a session audit digest",
+    "command": "tpm2_getsessionauditdigest -c {{key_context}} -m {{attestation_file}} -s {{signature_file}} -S {{session_context}}",
+    "keywords": [
+      "tpm",
+      "audit",
+      "session"
+    ]
+  },
+  {
+    "title": "tpm2_gettestresult",
+    "description": "Read the TPM self-test result",
+    "command": "tpm2_gettestresult -o {{result_file}}",
+    "keywords": [
+      "tpm",
+      "test",
+      "result"
+    ]
+  },
+  {
+    "title": "tpm2_gettime",
+    "description": "Create a signed attestation of the TPM clock and time",
+    "command": "tpm2_gettime -c {{key_context}} -o {{signature_file}} --attestation {{attestation_file}}",
+    "keywords": [
+      "tpm",
+      "clock"
+    ]
+  },
+  {
+    "title": "tpm2_hash",
+    "description": "Hash a file using the TPM hash command",
+    "command": "tpm2_hash -C o -g sha256 -o {{digest_file}} {{file}}",
+    "keywords": [
+      "tpm",
+      "hash",
+      "digest"
+    ]
+  },
+  {
+    "title": "tpm2_hierarchycontrol",
+    "description": "Enable or disable a TPM hierarchy",
+    "command": "tpm2_hierarchycontrol -C p -c o -P {{auth}}",
+    "keywords": [
+      "tpm",
+      "hierarchy",
+      "control"
+    ]
+  },
+  {
+    "title": "tpm2_hmac",
+    "description": "Calculate an HMAC with a TPM key",
+    "command": "tpm2_hmac -c {{key_context}} -g sha256 -o {{mac_file}} {{file}}",
+    "keywords": [
+      "tpm",
+      "hmac",
+      "digest"
+    ]
+  },
+  {
+    "title": "tpm2_import",
+    "description": "Import an external key into a TPM parent",
+    "command": "tpm2_import -C {{parent_handle}} -G rsa -i {{key_file}} -u {{public_file}} -r {{private_file}}",
+    "keywords": [
+      "tpm",
+      "import",
+      "key"
+    ]
+  },
+  {
+    "title": "tpm2_incrementalselftest",
+    "description": "Run an incremental TPM self-test",
+    "command": "tpm2_incrementalselftest -g sha256",
+    "keywords": [
+      "tpm",
+      "selftest",
+      "diagnostics"
+    ]
+  },
+  {
+    "title": "tpm2_load",
+    "description": "Load a TPM object from public and private blobs",
+    "command": "tpm2_load -C {{parent_handle}} -u {{public_file}} -r {{private_file}} -c {{context}}",
+    "keywords": [
+      "tpm",
+      "load",
+      "object"
+    ]
+  },
+  {
+    "title": "tpm2_loadexternal",
+    "description": "Load an external public key into the TPM",
+    "command": "tpm2_loadexternal -C n -u {{public_file}} -c {{context}}",
+    "keywords": [
+      "tpm",
+      "load",
+      "external"
+    ]
+  },
+  {
+    "title": "tpm2_makecredential",
+    "description": "Create an encrypted credential for an attestation key",
+    "command": "tpm2_makecredential -u {{ek_public}} -s {{ak_name}} -r {{credential_blob}} -o {{secret}}",
+    "keywords": [
+      "tpm",
+      "credential",
+      "attestation"
+    ]
+  },
+  {
+    "title": "tpm2_nvcertify",
+    "description": "Certify the contents of a TPM NV index",
+    "command": "tpm2_nvcertify -C o -c {{nv_index}} -g sha256 -o {{signature}}",
+    "keywords": [
+      "tpm",
+      "nv",
+      "certify"
+    ]
+  },
+  {
+    "title": "tpm2_nvdefine",
+    "description": "Define a TPM non-volatile storage index",
+    "command": "tpm2_nvdefine -C o {{nv_index}} -s 32",
+    "keywords": [
+      "tpm",
+      "nv",
+      "define"
+    ]
+  },
+  {
+    "title": "tpm2_nvextend",
+    "description": "Extend a TPM NV index with data",
+    "command": "tpm2_nvextend -C o -i {{data_file}} {{nv_index}}",
+    "keywords": [
+      "tpm",
+      "nv",
+      "extend"
+    ]
+  },
+  {
+    "title": "tpm2_nvincrement",
+    "description": "Increment a TPM NV counter index",
+    "command": "tpm2_nvincrement -C o {{nv_index}}",
+    "keywords": [
+      "tpm",
+      "nv",
+      "counter"
+    ]
+  },
+  {
+    "title": "tpm2_nvread",
+    "description": "Read bytes from a TPM NV index",
+    "command": "tpm2_nvread -C o -s 32 -o {{output_file}} {{nv_index}}",
+    "keywords": [
+      "tpm",
+      "nv",
+      "read"
+    ]
+  },
+  {
+    "title": "tpm2_nvreadlock",
+    "description": "Lock a TPM NV index against further reads",
+    "command": "tpm2_nvreadlock -C o {{nv_index}}",
+    "keywords": [
+      "tpm",
+      "nv",
+      "lock"
+    ]
+  },
+  {
+    "title": "tpm2_nvreadpublic",
+    "description": "Display the public area of a TPM NV index",
+    "command": "tpm2_nvreadpublic {{nv_index}}",
+    "keywords": [
+      "tpm",
+      "nv",
+      "inspect"
+    ]
+  },
+  {
+    "title": "tpm2_nvsetbits",
+    "description": "Set bits in a TPM NV bitfield index",
+    "command": "tpm2_nvsetbits -C o {{nv_index}}",
+    "keywords": [
+      "tpm",
+      "nv",
+      "bits"
+    ]
+  },
+  {
+    "title": "tpm2_nvundefine",
+    "description": "Remove a TPM NV storage index",
+    "command": "tpm2_nvundefine -C o {{nv_index}}",
+    "keywords": [
+      "tpm",
+      "nv",
+      "delete"
+    ]
+  },
+  {
+    "title": "tpm2_nvwrite",
+    "description": "Write a file to a TPM NV index",
+    "command": "tpm2_nvwrite -C o -i {{data_file}} {{nv_index}}",
+    "keywords": [
+      "tpm",
+      "nv",
+      "write"
+    ]
+  },
+  {
+    "title": "tpm2_nvwritelock",
+    "description": "Lock a TPM NV index against further writes",
+    "command": "tpm2_nvwritelock -C o {{nv_index}}",
+    "keywords": [
+      "tpm",
+      "nv",
+      "lock"
+    ]
+  },
+  {
+    "title": "tpm2_pcrallocate",
+    "description": "Allocate PCR banks and selections on the TPM",
+    "command": "tpm2_pcrallocate -C p sha256:0,1,2",
+    "keywords": [
+      "tpm",
+      "pcr",
+      "allocate"
+    ]
+  },
+  {
+    "title": "tpm2_pcrevent",
+    "description": "Extend a PCR with a file event",
+    "command": "tpm2_pcrevent {{pcr_index}} {{event_file}}",
+    "keywords": [
+      "tpm",
+      "pcr",
+      "event"
+    ]
+  },
+  {
+    "title": "tpm2_pcrextend",
+    "description": "Extend a PCR with a supplied digest",
+    "command": "tpm2_pcrextend {{pcr_index}}:sha256={{digest}}",
+    "keywords": [
+      "tpm",
+      "pcr",
+      "extend"
+    ]
+  },
+  {
+    "title": "tpm2_pcrread",
+    "description": "Read PCR values from the TPM",
+    "command": "tpm2_pcrread sha256:0,1,2",
+    "keywords": [
+      "tpm",
+      "pcr",
+      "read"
+    ]
+  },
+  {
+    "title": "tpm2_pcrreset",
+    "description": "Reset a resettable PCR",
+    "command": "tpm2_pcrreset {{pcr_index}}",
+    "keywords": [
+      "tpm",
+      "pcr",
+      "reset"
+    ]
+  },
+  {
+    "title": "tpm2_policyauthorize",
+    "description": "Add a signer name and approved digest to a policy session",
+    "command": "tpm2_policyauthorize -S {{session_context}} -i {{approved_policy}} -n {{signer_name}} -L {{policy_digest}}",
+    "keywords": [
+      "tpm",
+      "policy",
+      "authorize"
+    ]
+  },
+  {
+    "title": "tpm2_policyauthorizenv",
+    "description": "Authorize a policy using an NV index containing an approved policy",
+    "command": "tpm2_policyauthorizenv -S {{session_context}} -L {{policy_digest}} -C o {{nv_index}}",
+    "keywords": [
+      "tpm",
+      "policy",
+      "nv"
+    ]
+  },
+  {
+    "title": "tpm2_policyauthvalue",
+    "description": "Require an object authorization value in a policy",
+    "command": "tpm2_policyauthvalue -S {{session_context}}",
+    "keywords": [
+      "tpm",
+      "policy",
+      "auth"
+    ]
+  },
+  {
+    "title": "tpm2_policycommandcode",
+    "description": "Restrict a policy to one TPM command code",
+    "command": "tpm2_policycommandcode -S {{session_context}} -L {{policy_digest}} tpm2_unseal",
+    "keywords": [
+      "tpm",
+      "policy",
+      "command"
+    ]
+  },
+  {
+    "title": "tpm2_policycountertimer",
+    "description": "Require a TPM clock value below a limit in a policy",
+    "command": "tpm2_policycountertimer -S {{session_context}} -L {{policy_digest}} --ult 60000",
+    "keywords": [
+      "tpm",
+      "policy",
+      "clock"
+    ]
+  },
+  {
+    "title": "tpm2_policycphash",
+    "description": "Add a command parameter hash to a policy",
+    "command": "tpm2_policycphash -S {{session_context}} -L {{policy_digest}}",
+    "keywords": [
+      "tpm",
+      "policy",
+      "hash"
+    ]
+  },
+  {
+    "title": "tpm2_policyduplicationselect",
+    "description": "Restrict duplication to a selected parent and object",
+    "command": "tpm2_policyduplicationselect -S {{session_context}} -n {{object_name}} -N {{parent_name}} -L {{policy_digest}}",
+    "keywords": [
+      "tpm",
+      "policy",
+      "duplication"
+    ]
+  },
+  {
+    "title": "tpm2_policylocality",
+    "description": "Restrict a policy to selected TPM localities",
+    "command": "tpm2_policylocality -S {{session_context}} -L {{policy_digest}} 0",
+    "keywords": [
+      "tpm",
+      "policy",
+      "locality"
+    ]
+  },
+  {
+    "title": "tpm2_policynamehash",
+    "description": "Bind a policy to the names of selected objects",
+    "command": "tpm2_policynamehash -S {{session_context}} -n {{object_name}} -L {{policy_digest}}",
+    "keywords": [
+      "tpm",
+      "policy",
+      "name"
+    ]
+  },
+  {
+    "title": "tpm2_policynv",
+    "description": "Require a TPM NV index to equal supplied data in a policy",
+    "command": "tpm2_policynv -S {{session_context}} -L {{policy_digest}} -i {{comparison_data}} {{nv_index}} eq",
+    "keywords": [
+      "tpm",
+      "policy",
+      "nv"
+    ]
+  },
+  {
+    "title": "tpm2_policynvwritten",
+    "description": "Require an NV index written state in a policy",
+    "command": "tpm2_policynvwritten -S {{session_context}} -L {{policy_digest}}",
+    "keywords": [
+      "tpm",
+      "policy",
+      "written"
+    ]
+  },
+  {
+    "title": "tpm2_policyor",
+    "description": "Combine policy digests with a TPM policy OR",
+    "command": "tpm2_policyor -S {{session_context}} -L {{policy_digest}} {{digest_a}} {{digest_b}}",
+    "keywords": [
+      "tpm",
+      "policy",
+      "or"
+    ]
+  },
+  {
+    "title": "tpm2_policypassword",
+    "description": "Require a password authorization in a policy",
+    "command": "tpm2_policypassword -S {{session_context}}",
+    "keywords": [
+      "tpm",
+      "policy",
+      "password"
+    ]
+  },
+  {
+    "title": "tpm2_policypcr",
+    "description": "Bind a policy to selected PCR values",
+    "command": "tpm2_policypcr -S {{session_context}} -l sha256:0,1 -L {{policy_digest}}",
+    "keywords": [
+      "tpm",
+      "policy",
+      "pcr"
+    ]
+  },
+  {
+    "title": "tpm2_policyrestart",
+    "description": "Restart a policy authorization session",
+    "command": "tpm2_policyrestart -S {{session_context}}",
+    "keywords": [
+      "tpm",
+      "policy",
+      "session"
+    ]
+  },
+  {
+    "title": "tpm2_policysecret",
+    "description": "Require authorization from a TPM hierarchy",
+    "command": "tpm2_policysecret -S {{session_context}} -c 0x4000000",
+    "keywords": [
+      "tpm",
+      "policy",
+      "secret"
+    ]
+  },
+  {
+    "title": "tpm2_policysigned",
+    "description": "Authorize a policy with an external signature",
+    "command": "tpm2_policysigned -S {{session_context}} -c {{key_context}} -g sha256 -s {{signature}} -L {{policy_digest}}",
+    "keywords": [
+      "tpm",
+      "policy",
+      "signature"
+    ]
+  },
+  {
+    "title": "tpm2_policytemplate",
+    "description": "Bind a policy to a TPM object template hash",
+    "command": "tpm2_policytemplate -S {{session_context}} -L {{policy_digest}} --template-hash {{template_hash}}",
+    "keywords": [
+      "tpm",
+      "policy",
+      "template"
+    ]
+  },
+  {
+    "title": "tpm2_policyticket",
+    "description": "Satisfy a policy with a TPM authorization ticket",
+    "command": "tpm2_policyticket -S {{session_context}} -L {{policy_digest}} -n {{object_name}} --ticket {{ticket_file}} --timeout {{timeout_file}}",
+    "keywords": [
+      "tpm",
+      "policy"
+    ]
+  },
+  {
+    "title": "tpm2_print",
+    "description": "Decode and print TPM structure data",
+    "command": "tpm2_print -t TPML_PCR_SELECTION {{file}}",
+    "keywords": [
+      "tpm",
+      "decode",
+      "print"
+    ]
+  },
+  {
+    "title": "tpm2_quote",
+    "description": "Generate a signed quote over PCR values",
+    "command": "tpm2_quote -c {{key_context}} -l sha256:0,1 -q {{nonce}} -m {{quote}} -s {{signature}}",
+    "keywords": [
+      "tpm",
+      "quote",
+      "pcr"
+    ]
+  },
+  {
+    "title": "tpm2_rc_decode",
+    "description": "Decode a TPM return code into a human-readable message",
+    "command": "tpm2_rc_decode {{return_code}}",
+    "keywords": [
+      "tpm",
+      "error",
+      "decode"
+    ]
+  },
+  {
+    "title": "tpm2_readclock",
+    "description": "Read the TPM clock and time information",
+    "command": "tpm2_readclock -o {{clock_file}}",
+    "keywords": [
+      "tpm",
+      "clock",
+      "read"
+    ]
+  },
+  {
+    "title": "tpm2_readpublic",
+    "description": "Read the public area of a TPM object",
+    "command": "tpm2_readpublic -c {{handle}} -o {{public_file}} -n {{name_file}}",
+    "keywords": [
+      "tpm",
+      "object",
+      "public"
+    ]
+  },
+  {
+    "title": "tpm2_rsadecrypt",
+    "description": "Decrypt data with a TPM RSA key",
+    "command": "tpm2_rsadecrypt -c {{key_context}} -o {{output_file}} -i {{input_file}}",
+    "keywords": [
+      "tpm",
+      "rsa",
+      "decrypt"
+    ]
+  },
+  {
+    "title": "tpm2_rsaencrypt",
+    "description": "Encrypt data with a TPM RSA key",
+    "command": "tpm2_rsaencrypt -c {{key_context}} -o {{output_file}} -i {{input_file}}",
+    "keywords": [
+      "tpm",
+      "rsa",
+      "encrypt"
+    ]
+  },
+  {
+    "title": "tpm2_selftest",
+    "description": "Run a TPM self-test",
+    "command": "tpm2_selftest --full",
+    "keywords": [
+      "tpm",
+      "selftest",
+      "diagnostics"
+    ]
+  },
+  {
+    "title": "tpm2_send",
+    "description": "Send a raw TPM command from a binary file and save its response",
+    "command": "tpm2_send -o {{response_file}} < {{command_file}}",
+    "keywords": [
+      "tpm",
+      "raw",
+      "command"
+    ]
+  },
+  {
+    "title": "tpm2_sessionconfig",
+    "description": "Disable continued use of a TPM session",
+    "command": "tpm2_sessionconfig --disable-continuesession {{session_context}}",
+    "keywords": [
+      "tpm",
+      "session",
+      "configure"
+    ]
+  },
+  {
+    "title": "tpm2_setclock",
+    "description": "Set the TPM clock to a specified future time",
+    "command": "tpm2_setclock -c p {{clock_time}}",
+    "keywords": [
+      "tpm",
+      "clock",
+      "set"
+    ]
+  },
+  {
+    "title": "tpm2_setcommandauditstatus",
+    "description": "Configure which TPM commands are audited",
+    "command": "tpm2_setcommandauditstatus -C o -g sha256",
+    "keywords": [
+      "tpm",
+      "audit",
+      "command"
+    ]
+  },
+  {
+    "title": "tpm2_setprimarypolicy",
+    "description": "Set the authorization policy for a TPM hierarchy",
+    "command": "tpm2_setprimarypolicy -C l -L {{policy_digest}} -g sha256",
+    "keywords": [
+      "tpm",
+      "hierarchy",
+      "policy"
+    ]
+  },
+  {
+    "title": "tpm2_shutdown",
+    "description": "Shut down the TPM cleanly",
+    "command": "tpm2_shutdown -c",
+    "keywords": [
+      "tpm",
+      "shutdown",
+      "state"
+    ]
+  },
+  {
+    "title": "tpm2_sign",
+    "description": "Sign a file with a TPM key",
+    "command": "tpm2_sign -c {{key_context}} -g sha256 -o {{signature}} {{file}}",
+    "keywords": [
+      "tpm",
+      "sign",
+      "signature"
+    ]
+  },
+  {
+    "title": "tpm2_startauthsession",
+    "description": "Start a TPM authorization or policy session",
+    "command": "tpm2_startauthsession --policy-session -S {{session_context}}",
+    "keywords": [
+      "tpm",
+      "session",
+      "authorization"
+    ]
+  },
+  {
+    "title": "tpm2_startup",
+    "description": "Start up the TPM after power loss or restart",
+    "command": "tpm2_startup -c",
+    "keywords": [
+      "tpm",
+      "startup",
+      "state"
+    ]
+  },
+  {
+    "title": "tpm2_stirrandom",
+    "description": "Mix external entropy into the TPM random generator",
+    "command": "tpm2_stirrandom -i {{entropy_file}}",
+    "keywords": [
+      "tpm",
+      "random",
+      "entropy"
+    ]
+  },
+  {
+    "title": "tpm2_testparms",
+    "description": "Validate TPM algorithm and parameter syntax",
+    "command": "tpm2_testparms rsa2048",
+    "keywords": [
+      "tpm",
+      "parameters",
+      "validate"
+    ]
+  },
+  {
+    "title": "tpm2_tr_encode",
+    "description": "Serialize a persistent TPM handle and public area",
+    "command": "tpm2_tr_encode -c {{persistent_handle}} -u {{public_file}} -o {{encoded_context}}",
+    "keywords": [
+      "tpm",
+      "handle",
+      "serialize"
+    ]
+  },
+  {
+    "title": "tpm2_unseal",
+    "description": "Unseal secret data from a TPM object",
+    "command": "tpm2_unseal -c {{object_context}} -o {{secret_file}}",
+    "keywords": [
+      "tpm",
+      "unseal",
+      "secret"
+    ]
+  },
+  {
+    "title": "tpm2_verifysignature",
+    "description": "Verify a signature using a TPM public key",
+    "command": "tpm2_verifysignature -c {{key_context}} -g sha256 -m {{data_file}} -s {{signature}}",
+    "keywords": [
+      "tpm",
+      "signature",
+      "verify"
+    ]
+  },
+  {
+    "title": "tpm2_zgen2phase",
+    "description": "Combine static and ephemeral ECC points for a two-phase exchange",
+    "command": "tpm2_zgen2phase -c {{key_context}} --static-public {{static_public}} --ephemeral-public {{ephemeral_public}} -t {{counter}} --output-Z1 {{z1_file}} --output-Z2 {{z2_file}}",
+    "keywords": [
+      "tpm",
+      "ecc",
+      "keyexchange"
+    ]
+  },
+  {
+    "title": "tss2",
+    "description": "Generate random bytes through the TPM2-TSS FAPI dispatcher",
+    "command": "tss2 getrandom --numBytes=32 --data={{random_file}}",
+    "keywords": [
+      "tss",
+      "fapi",
+      "random"
+    ]
+  },
+  {
+    "title": "tss2_authorizepolicy",
+    "description": "Authorize an FAPI policy with a signature",
+    "command": "tss2_authorizepolicy --keyPath=HS/SRK/{{key_name}} --policyPath=/policy/{{policy_name}} --policyRef={{policy_ref}}",
+    "keywords": [
+      "tss",
+      "policy",
+      "authorize"
+    ]
+  },
+  {
+    "title": "tss2_changeauth",
+    "description": "Change authorization for an FAPI object",
+    "command": "tss2_changeauth --entityPath=HS/SRK/{{object_name}} --authValue={{auth_value}}",
+    "keywords": [
+      "tss",
+      "auth",
+      "password"
+    ]
+  },
+  {
+    "title": "tss2_createkey",
+    "description": "Create an FAPI key object",
+    "command": "tss2_createkey --path=HS/SRK/{{key_name}} --type=\"sign\" --authValue=\"\"",
+    "keywords": [
+      "tss",
+      "fapi",
+      "key"
+    ]
+  },
+  {
+    "title": "tss2_createnv",
+    "description": "Create an FAPI NV object",
+    "command": "tss2_createnv --path=/nv/Owner/{{nv_name}} --size=32 --type=\"noDa\"",
+    "keywords": [
+      "tss",
+      "fapi",
+      "nv"
+    ]
+  },
+  {
+    "title": "tss2_createseal",
+    "description": "Create an FAPI sealed-data object",
+    "command": "tss2_createseal --path=HS/SRK/{{seal_name}} --type=\"noDa\" --data={{file}}",
+    "keywords": [
+      "tss",
+      "fapi",
+      "seal"
+    ]
+  },
+  {
+    "title": "tss2_decrypt",
+    "description": "Decrypt data with an FAPI key",
+    "command": "tss2_decrypt --keyPath=HS/SRK/{{key_name}} --cipherText={{input_file}} --plainText={{output_file}}",
+    "keywords": [
+      "tss",
+      "fapi",
+      "decrypt"
+    ]
+  },
+  {
+    "title": "tss2_delete",
+    "description": "Delete an FAPI object or hierarchy",
+    "command": "tss2_delete --path={{object_path}}",
+    "keywords": [
+      "tss",
+      "fapi",
+      "delete"
+    ]
+  },
+  {
+    "title": "tss2_encrypt",
+    "description": "Encrypt data with an FAPI key",
+    "command": "tss2_encrypt --keyPath=HS/SRK/{{key_name}} --plainText={{input_file}} --cipherText={{output_file}}",
+    "keywords": [
+      "tss",
+      "fapi",
+      "encrypt"
+    ]
+  },
+  {
+    "title": "tss2_exportkey",
+    "description": "Export an FAPI key for use by another TPM",
+    "command": "tss2_exportkey --pathOfKeyToDuplicate=HS/SRK/{{key_name}} --exportedData={{output_file}}",
+    "keywords": [
+      "tss",
+      "fapi",
+      "export"
+    ]
+  },
+  {
+    "title": "tss2_exportpolicy",
+    "description": "Export an FAPI policy as JSON",
+    "command": "tss2_exportpolicy --path=HS/SRK/{{object_name}} --jsonPolicy={{policy_file}}",
+    "keywords": [
+      "tss",
+      "fapi",
+      "policy"
+    ]
+  },
+  {
+    "title": "tss2_getappdata",
+    "description": "Read application data attached to an FAPI object",
+    "command": "tss2_getappdata --path=HS/SRK/{{object_name}} --appData={{output_file}}",
+    "keywords": [
+      "tss",
+      "fapi",
+      "metadata"
+    ]
+  },
+  {
+    "title": "tss2_getcertificate",
+    "description": "Read the certificate associated with an FAPI object",
+    "command": "tss2_getcertificate --path=HS/SRK/{{object_name}} --x509certData={{certificate_file}}",
+    "keywords": [
+      "tss",
+      "fapi",
+      "certificate"
+    ]
+  },
+  {
+    "title": "tss2_getdescription",
+    "description": "Read the description of an FAPI object",
+    "command": "tss2_getdescription --path=HS/SRK/{{object_name}} --description={{output_file}}",
+    "keywords": [
+      "tss",
+      "fapi",
+      "description"
+    ]
+  },
+  {
+    "title": "tss2_getinfo",
+    "description": "Read metadata and information for an FAPI object",
+    "command": "tss2_getinfo --info={{output_file}}",
+    "keywords": [
+      "tss",
+      "fapi",
+      "info"
+    ]
+  },
+  {
+    "title": "tss2_getplatformcertificates",
+    "description": "Retrieve platform certificates through FAPI",
+    "command": "tss2_getplatformcertificates --certificates={{certificate_file}}",
+    "keywords": [
+      "tss",
+      "fapi",
+      "platform"
+    ]
+  },
+  {
+    "title": "tss2_getrandom",
+    "description": "Generate random bytes through FAPI",
+    "command": "tss2_getrandom --numBytes=32 --data={{random_file}}",
+    "keywords": [
+      "tss",
+      "fapi",
+      "random"
+    ]
+  },
+  {
+    "title": "tss2_gettpm2object",
+    "description": "Export the TPM2 object data for an FAPI object",
+    "command": "tss2_gettpm2object --path=HS/SRK/{{object_name}} --context={{context_file}}",
+    "keywords": [
+      "tss",
+      "fapi",
+      "object"
+    ]
+  },
+  {
+    "title": "tss2_gettpmblobs",
+    "description": "Export TPM blobs for an FAPI object",
+    "command": "tss2_gettpmblobs --path=HS/SRK/{{object_name}} --tpm2bPublic={{public_file}} --tpm2bPrivate={{private_file}}",
+    "keywords": [
+      "tss",
+      "fapi",
+      "blobs"
+    ]
+  },
+  {
+    "title": "tss2_import",
+    "description": "Import an external object into an FAPI hierarchy",
+    "command": "tss2_import --path=/ext/{{object_name}} --importData={{file}}",
+    "keywords": [
+      "tss",
+      "fapi",
+      "import"
+    ]
+  },
+  {
+    "title": "tss2_list",
+    "description": "List objects in an FAPI hierarchy",
+    "command": "tss2_list --searchPath=HS --pathList={{output_file}}",
+    "keywords": [
+      "tss",
+      "fapi",
+      "list"
+    ]
+  },
+  {
+    "title": "tss2_nvextend",
+    "description": "Extend an FAPI NV index with data",
+    "command": "tss2_nvextend --nvPath=/nv/Owner/{{nv_name}} --data={{file}}",
+    "keywords": [
+      "tss",
+      "fapi",
+      "nv"
+    ]
+  },
+  {
+    "title": "tss2_nvincrement",
+    "description": "Increment an FAPI NV counter",
+    "command": "tss2_nvincrement --nvPath=/nv/Owner/{{nv_name}}",
+    "keywords": [
+      "tss",
+      "fapi",
+      "counter"
+    ]
+  },
+  {
+    "title": "tss2_nvread",
+    "description": "Read an FAPI NV index",
+    "command": "tss2_nvread --nvPath=/nv/Owner/{{nv_name}} --data={{output_file}}",
+    "keywords": [
+      "tss",
+      "fapi",
+      "nv"
+    ]
+  },
+  {
+    "title": "tss2_nvsetbits",
+    "description": "Set bits in an FAPI NV index",
+    "command": "tss2_nvsetbits --nvPath=/nv/Owner/{{nv_name}} --bitmap=0x1",
+    "keywords": [
+      "tss",
+      "fapi",
+      "bits"
+    ]
+  },
+  {
+    "title": "tss2_nvwrite",
+    "description": "Write data to an FAPI NV index",
+    "command": "tss2_nvwrite --nvPath=/nv/Owner/{{nv_name}} --data={{file}}",
+    "keywords": [
+      "tss",
+      "fapi",
+      "nv"
+    ]
+  },
+  {
+    "title": "tss2_pcrextend",
+    "description": "Extend an FAPI PCR with event data",
+    "command": "tss2_pcrextend --pcr=16 --data={{file}}",
+    "keywords": [
+      "tss",
+      "fapi",
+      "pcr"
+    ]
+  },
+  {
+    "title": "tss2_pcrread",
+    "description": "Read PCR values through FAPI",
+    "command": "tss2_pcrread --pcrIndex=16 --pcrValue={{output_file}}",
+    "keywords": [
+      "tss",
+      "fapi",
+      "pcr"
+    ]
+  },
+  {
+    "title": "tss2_provision",
+    "description": "Provision the FAPI keystore and hierarchies",
+    "command": "tss2_provision",
+    "keywords": [
+      "tss",
+      "fapi",
+      "provision"
+    ]
+  },
+  {
+    "title": "tss2_quote",
+    "description": "Generate an FAPI quote over selected PCRs",
+    "command": "tss2_quote --keyPath=HS/SRK/{{key_name}} --pcrList=\"0,1\" --signature={{signature_file}} --quoteInfo={{quote_info}}",
+    "keywords": [
+      "tss",
+      "fapi",
+      "quote"
+    ]
+  },
+  {
+    "title": "tss2_setappdata",
+    "description": "Set application data on an FAPI object",
+    "command": "tss2_setappdata --path=HS/SRK/{{object_name}} --appData={{file}}",
+    "keywords": [
+      "tss",
+      "fapi",
+      "metadata"
+    ]
+  },
+  {
+    "title": "tss2_setcertificate",
+    "description": "Set a certificate on an FAPI object",
+    "command": "tss2_setcertificate --path=HS/SRK/{{object_name}} --x509certData={{certificate_file}}",
+    "keywords": [
+      "tss",
+      "fapi",
+      "certificate"
+    ]
+  },
+  {
+    "title": "tss2_setdescription",
+    "description": "Set the description of an FAPI object",
+    "command": "tss2_setdescription --path=HS/SRK/{{object_name}} --description=\"{{description}}\"",
+    "keywords": [
+      "tss",
+      "fapi",
+      "description"
+    ]
+  },
+  {
+    "title": "tss2_sign",
+    "description": "Sign data with an FAPI key",
+    "command": "tss2_sign --keyPath=HS/SRK/{{key_name}} --data={{file}} --signature={{signature_file}}",
+    "keywords": [
+      "tss",
+      "fapi",
+      "sign"
+    ]
+  },
+  {
+    "title": "tss2_unseal",
+    "description": "Unseal data from an FAPI sealed object",
+    "command": "tss2_unseal --path=HS/SRK/{{seal_name}} --data={{output_file}}",
+    "keywords": [
+      "tss",
+      "fapi",
+      "unseal"
+    ]
+  },
+  {
+    "title": "tss2_verifyquote",
+    "description": "Verify an FAPI quote and signature",
+    "command": "tss2_verifyquote --publicKeyPath={{key_path}} --quoteInfo={{quote_info}} --signature={{signature_file}}",
+    "keywords": [
+      "tss",
+      "fapi",
+      "quote"
+    ]
+  },
+  {
+    "title": "tss2_verifysignature",
+    "description": "Verify a signature with an FAPI key",
+    "command": "tss2_verifysignature --keyPath={{key_path}} --digest={{digest_file}} --signature={{signature_file}}",
+    "keywords": [
+      "tss",
+      "fapi",
+      "verify"
+    ]
+  },
+  {
+    "title": "tss2_writeauthorizenv",
+    "description": "Write an authorization policy to an FAPI NV index",
+    "command": "tss2_writeauthorizenv --nvPath=/nv/Owner/{{nv_name}} --policyPath=/policy/{{policy_name}}",
+    "keywords": [
+      "tss",
+      "fapi",
+      "authorization"
     ]
   }
 ]

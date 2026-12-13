@@ -244,7 +244,8 @@
       "shell",
       "exits",
       "interrupted",
-      "term"
+      "term",
+      "temporary file cleanup on shell exit interrupt"
     ]
   },
   {

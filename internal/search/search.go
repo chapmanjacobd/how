@@ -67,13 +67,14 @@ type entryView struct {
 }
 
 type scoredEntry struct {
-	entryIx    int32
-	score      float64
-	semantic   float64
-	lexical    float64
-	coverage   int
-	action     float64
-	confidence string
+	entryIx         int32
+	score           float64
+	semantic        float64
+	lexical         float64
+	coverage        int
+	descriptionHits int
+	action          float64
+	confidence      string
 }
 
 // Searcher ranks entries from one reference index.
@@ -400,7 +401,9 @@ func (s *Searcher) SearchWithDiagnostics(query string, limit int) ([]Result, Sea
 	archiveFamilies := archiveFormatFamilies(queryLower)
 	genericFile := queryMentionsGenericFile(queryLower) && !queryMentionsFormat(queryLower)
 	wantsSingleContainer := queryWantsSingleContainer(queryLower)
-	wantsGenericDiskFormat := queryWantsGenericDiskFormat(queryLower)
+	wantsGenericDiskFormat := queryWantsGenericDiskFormat(queryLower) &&
+		!strings.Contains(queryLower, "scsi") &&
+		!strings.Contains(queryLower, "sector")
 	wantsPagerView := queryWantsPagerView(queryLower)
 	wantsGenericServiceLogs := queryWantsGenericServiceLogs(queryLower)
 	wantsBase64String := queryWantsBase64String(queryLower)
@@ -559,7 +562,11 @@ func (s *Searcher) SearchWithDiagnostics(query string, limit int) ([]Result, Sea
 			}
 		}
 		if descriptionHits > 0 {
-			score += math.Min(0.04, 0.02*float64(descriptionHits))
+			descriptionBoost := 0.04
+			if entry.Recipe {
+				descriptionBoost = 0.08
+			}
+			score += math.Min(descriptionBoost, 0.02*float64(descriptionHits))
 		}
 		if !queryNegative && !negatesQuery(description, queryWords) && coversQueryWords(view, queryWords) {
 			// When one entry mentions every meaningful word in the request,
@@ -588,8 +595,8 @@ func (s *Searcher) SearchWithDiagnostics(query string, limit int) ([]Result, Sea
 			score += 0.22
 		}
 		if wantsGenericDiskFormat {
-			if view.firstCommandWord == "mkfs" {
-				score += 0.30
+			if view.firstCommandWord == "mkfs" || commandUsesProgram(view.command, "mkfs") {
+				score += 0.50
 			}
 			if view.firstCommandWord == "sg_format" ||
 				strings.Contains(view.description, "scsi") {
@@ -1282,12 +1289,13 @@ func (s *Searcher) SearchWithDiagnostics(query string, limit int) ([]Result, Sea
 			score -= 0.20
 		}
 		scored = append(scored, scoredEntry{
-			entryIx:  c.entryIx,
-			score:    score,
-			semantic: semNorm,
-			lexical:  lexNorm,
-			coverage: coverage,
-			action:   affinity,
+			entryIx:         c.entryIx,
+			score:           score,
+			semantic:        semNorm,
+			lexical:         lexNorm,
+			coverage:        coverage,
+			descriptionHits: descriptionHits,
+			action:          affinity,
 			confidence: confidenceFor(
 				lexNorm,
 				semNorm,
@@ -1311,7 +1319,10 @@ func (s *Searcher) SearchWithDiagnostics(query string, limit int) ([]Result, Sea
 		}
 		// Scores and clamped lexical evidence can tie. Prefer the entry that
 		// mentions more of the request before falling back to table order.
-		return scored[i].coverage > scored[j].coverage
+		if scored[i].coverage != scored[j].coverage {
+			return scored[i].coverage > scored[j].coverage
+		}
+		return scored[i].descriptionHits > scored[j].descriptionHits
 	})
 
 	return s.topResults(scored, limit), diagnostics
