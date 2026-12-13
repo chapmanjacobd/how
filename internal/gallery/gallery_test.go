@@ -270,6 +270,35 @@ func TestNavigationClampsAndScrolls(t *testing.T) {
 	}
 }
 
+func TestHorizontalArrowsKeepSelection(t *testing.T) {
+	entries := make([]index.Entry, 30)
+	for i := range entries {
+		entries[i] = index.Entry{
+			Title:       fmt.Sprintf("Entry %02d", i),
+			Description: "command",
+			Command:     fmt.Sprintf("tool %02d", i),
+		}
+	}
+	m := New(entries, Options{Width: 60, Height: 10})
+	beforeCursor, beforeOffset := m.cursor, m.offset
+	before, ok := m.Selected()
+	if !ok {
+		t.Fatal("Selected() returned no initial entry")
+	}
+
+	for _, key := range []Key{KeyLeft, KeyRight} {
+		m.Handle(Event{Key: key})
+		after, ok := m.Selected()
+		if !ok || after.Command != before.Command {
+			t.Errorf("selection after %v = %+v, want %q", key, after, before.Command)
+		}
+		if m.cursor != beforeCursor || m.offset != beforeOffset {
+			t.Errorf("position after %v = cursor %d, offset %d; want cursor %d, offset %d",
+				key, m.cursor, m.offset, beforeCursor, beforeOffset)
+		}
+	}
+}
+
 func TestSearchEditingAndClear(t *testing.T) {
 	m := newTestModel(t, Options{})
 	m.Handle(Event{Key: KeyRune, Rune: '/'})

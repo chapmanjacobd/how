@@ -435,10 +435,6 @@ func (m *Model) Handle(event Event) Action {
 		m.move(-1)
 	case KeyDown:
 		m.move(1)
-	case KeyLeft:
-		m.move(-m.pageRows())
-	case KeyRight:
-		m.move(m.pageRows())
 	case KeyPageUp, KeyCtrlB, KeyCtrlU:
 		m.move(-m.pageRows())
 	case KeyPageDown, KeyCtrlF, KeyCtrlD:
