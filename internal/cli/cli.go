@@ -9,7 +9,6 @@ import (
 	"fmt"
 	"io"
 	"os"
-	"sort"
 	"strings"
 	"text/tabwriter"
 	"time"
@@ -17,11 +16,9 @@ import (
 	"golang.org/x/term"
 
 	"github.com/chapmanjacobd/how/internal/app"
-	"github.com/chapmanjacobd/how/internal/command"
 	"github.com/chapmanjacobd/how/internal/config"
 	"github.com/chapmanjacobd/how/internal/fetch"
 	"github.com/chapmanjacobd/how/internal/gallery"
-	"github.com/chapmanjacobd/how/internal/manifest"
 	"github.com/chapmanjacobd/how/internal/search"
 	"github.com/chapmanjacobd/how/internal/shell"
 	"github.com/chapmanjacobd/how/internal/xdg"
@@ -259,7 +256,7 @@ func (c *CLI) runDoctor(ctx context.Context, args []string) int {
 		c.println(c.Stderr, "how doctor: unexpected arguments:", strings.Join(fs.Args(), " "))
 		return 2
 	}
-	a, _, err := c.setup()
+	a, err := c.setup()
 	if err != nil {
 		c.println(c.Stderr, "how:", err)
 		return 1
@@ -282,30 +279,24 @@ func (c *CLI) runModel(ctx context.Context, args []string) int {
 		return 2
 	}
 	if list {
-		names := make([]string, 0, len(manifest.Models))
-		for name := range manifest.Models {
-			names = append(names, name)
-		}
-		sort.Strings(names)
-		for _, name := range names {
-			model := manifest.Models[name]
-			c.print(c.Stdout, "%-24s %s\n", name, model.Description)
+		for _, info := range app.ModelCatalog() {
+			c.print(c.Stdout, "%-24s %s\n", info.Name, info.Description)
 		}
 		return 0
 	}
 
-	a, _, err := c.setup()
+	a, err := c.setup()
 	if err != nil {
 		c.println(c.Stderr, "how:", err)
 		return 1
 	}
-	m, err := a.EnsureModel(ctx, force)
+	status, err := a.EnsureModelStatus(ctx, force)
 	if err != nil {
 		c.println(c.Stderr, "how model:", err)
 		return 1
 	}
-	c.print(c.Stdout, "%s\n", a.ModelDir())
-	c.print(c.Stdout, "%d rows x %d dimensions\n", m.Rows(), m.Dim())
+	c.print(c.Stdout, "%s\n", status.Dir)
+	c.print(c.Stdout, "%d rows x %d dimensions\n", status.Rows, status.Dim)
 	return 0
 }
 
@@ -325,32 +316,17 @@ func (c *CLI) runIndex(ctx context.Context, args []string) int {
 		return 2
 	}
 
-	a, _, err := c.setup()
+	a, err := c.setup()
 	if err != nil {
 		c.println(c.Stderr, "how:", err)
 		return 1
 	}
-
-	var idxPath string
-	var count int
-	if rebuild || tldrDir != "" || cheatDir != "" {
-		if tldrDir != "" || cheatDir != "" {
-			c.println(c.Stderr, "how: local sources replace the cached index; run how index --rebuild to restore pinned snapshots")
-		}
-		idxPath, count, err = a.BuildIndex(ctx, tldrDir, cheatDir)
-	} else {
-		idx, indexErr := a.EnsureIndex(ctx, nil, false, "", "")
-		if indexErr != nil {
-			c.println(c.Stderr, "how index:", indexErr)
-			return 1
-		}
-		idxPath, count = a.IndexFile(), idx.Count()
-	}
+	res, err := a.Index(ctx, app.IndexOptions{Rebuild: rebuild, TLDRDir: tldrDir, CheatDir: cheatDir})
 	if err != nil {
 		c.println(c.Stderr, "how index:", err)
 		return 1
 	}
-	c.print(c.Stdout, "%s\n%d commands indexed\n", idxPath, count)
+	c.print(c.Stdout, "%s\n%d commands indexed\n", res.Path, res.Count)
 	return 0
 }
 
@@ -388,17 +364,13 @@ func (c *CLI) runRandom(ctx context.Context, args []string) int {
 		return 2
 	}
 
-	a, cfg, err := c.setup()
+	a, err := c.setup()
 	if err != nil {
 		c.println(c.Stderr, "how:", err)
 		return 1
 	}
-	limit := cfg.Results
-	if results > 0 {
-		limit = results
-	}
 	res, err := a.Random(ctx, app.SearchOptions{
-		Limit:         limit,
+		Limit:         results,
 		Platform:      platform,
 		Shell:         shellName,
 		DisplayServer: displayServer,
@@ -446,7 +418,7 @@ func (c *CLI) runGallery(ctx context.Context, args []string) int {
 		return 2
 	}
 
-	a, _, err := c.setup()
+	a, err := c.setup()
 	if err != nil {
 		c.println(c.Stderr, "how:", err)
 		return 1
@@ -565,19 +537,14 @@ func (c *CLI) runQuery(ctx context.Context, args []string) int {
 		return 1
 	}
 
-	a, cfg, err := c.setup()
+	a, err := c.setup()
 	if err != nil {
 		c.println(c.Stderr, "how:", err)
 		return 1
 	}
-	limit := cfg.Results
-	if results > 0 {
-		limit = results
-	}
-
 	res, err := a.Search(ctx, app.SearchOptions{
 		Query:         query,
-		Limit:         limit,
+		Limit:         results,
 		Lexical:       lexical,
 		Platform:      platform,
 		Shell:         shellName,
@@ -744,31 +711,17 @@ func (c *CLI) printJSON(results []search.Result) int {
 	return 0
 }
 
-func (c *CLI) setup() (*app.App, config.Config, error) {
-	paths := c.Paths
-	if paths.ConfigHome == "" {
-		paths = xdg.FromEnv()
-	}
-	cfg, err := config.Load(paths.ConfigFile())
-	if err != nil {
-		return nil, cfg, err
-	}
-	if err := config.ApplyEnv(&cfg); err != nil {
-		return nil, cfg, err
-	}
-	a := &app.App{
-		Paths:   paths,
-		Config:  cfg,
-		Err:     c.Stderr,
+func (c *CLI) setup() (*app.App, error) {
+	opts := app.OpenOptions{
+		Paths:   c.Paths,
 		Version: versionOrDev(c.Version),
+		Err:     c.Stderr,
 	}
-	installed := command.Scan()
-	a.InstalledCommands = &installed
 	if c.stderrIsTerminal() {
-		a.Progress = c.newProgress(c.Stderr)
-		a.DocsProgress = c.docsProgress(c.Stderr)
+		opts.Progress = c.newProgress(c.Stderr)
+		opts.DocsProgress = c.docsProgress(c.Stderr)
 	}
-	return a, cfg, nil
+	return app.Open(opts)
 }
 
 func (c *CLI) stdinIsTerminal() bool {

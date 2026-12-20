@@ -397,6 +397,10 @@ func (a *App) resolveFilters(opts SearchOptions) (platform, shellName, displaySe
 
 // Search runs a query and returns ranked, placeholder-filled commands.
 func (a *App) Search(ctx context.Context, opts SearchOptions) ([]search.Result, error) {
+	limit, err := a.resolveLimit(opts.Limit)
+	if err != nil {
+		return nil, err
+	}
 	platform, shellName, displayServer, err := a.resolveFilters(opts)
 	if err != nil {
 		return nil, err
@@ -446,7 +450,7 @@ func (a *App) Search(ctx context.Context, opts SearchOptions) ([]search.Result, 
 	engine := search.New(referenceIndex, m, platform, shellName).
 		WithDisplayServer(displayServer).
 		WithInstalled(a.installedCommands())
-	results, diagnostics := engine.SearchWithDiagnostics(opts.Query, opts.Limit)
+	results, diagnostics := engine.SearchWithDiagnostics(opts.Query, limit)
 	if len(results) == 0 {
 		return nil, &NoMatchError{
 			Platform:      platform,
@@ -475,6 +479,10 @@ func (a *App) Search(ctx context.Context, opts SearchOptions) ([]search.Result, 
 // active platform, shell, and display environment. It never loads the model:
 // sampling the reference table does not use embeddings.
 func (a *App) Random(ctx context.Context, opts SearchOptions) ([]search.Result, error) {
+	limit, err := a.resolveLimit(opts.Limit)
+	if err != nil {
+		return nil, err
+	}
 	platform, shellName, displayServer, err := a.resolveFilters(opts)
 	if err != nil {
 		return nil, err
@@ -493,7 +501,7 @@ func (a *App) Random(ctx context.Context, opts SearchOptions) ([]search.Result, 
 			return nil, fmt.Errorf("user recipes unavailable: %w", err)
 		}
 	}
-	results := search.Random(referenceIndex, platform, shellName, displayServer, opts.Limit)
+	results := search.Random(referenceIndex, platform, shellName, displayServer, limit)
 	if len(results) == 0 {
 		return nil, errors.New("no matching command")
 	}
