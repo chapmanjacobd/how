@@ -1,0 +1,180 @@
+## remove an empty directory
+1. rmdir {{path}}
+2. find {{path}} -mindepth 1 -delete
+3. for _ in $(seq 0 5); do find {{path}} -type d -exec rmdir {} + 2>/dev/null; done
+
+## empty a directory
+1. find {{path}} -mindepth 1 -delete
+2. find {{path}} -type d -empty
+3. find {{path}} -type d -empty -delete
+
+## remove all files
+1. find {{path}} -mindepth 1 -delete
+2. podman rmi $(podman compose images -q)
+3. rm -r {{path}}
+
+## delete everything in a folder
+1. find {{path}} -mindepth 1 -delete
+2. rm -r {{path}}
+3. find {{path}} -type f -delete
+
+## delete a user and their home directory
+1. sudo userdel -r {{user}}
+2. sudo useradd -m -s /bin/bash {{user}}
+3. rm -r {{path}}
+
+## extract a tar.gz file
+1. tar xf {{path}}
+2. tar -xf {{archive}} --wildcards '{{pattern}}'
+3. tar xf {{path}} -C {{destination}}
+
+## compress a folder
+1. tar czf {{destination}} {{path}}
+2. gzip {{path}}
+3. unpigz -t {{archive}}
+
+## change file permissions
+1. chmod {{mode}} {{path}}
+2. find {{path}} -type f -exec chmod 664 {} +
+3. find {{path}} -type d -exec chmod g+rwx {} +
+
+## format a disk
+1. sudo mkfs {{device}}
+2. fdformat --from {{start_track}} --to {{end_track}} {{device}}
+3. qemu-img convert -f {{vmdk}} -O {{qcow2}} {{input}} {{output}}
+
+## format a usb drive
+1. sudo mkfs.vfat {{device}}
+2. sudo dd if={{path}} of={{device}} bs=4M status=progress oflag=sync
+3. printf '%(%Y-%m-%d %H:%M:%S)T\n' -1
+
+## create a filesystem
+1. sudo mkfs {{device}}
+2. mkfs.ext2 {{device}}
+3. mkfs.ext3 {{device}}
+
+## find which files changed today
+1. find {{path}} -type f -mtime 0
+2. find {{path}} -type f -exec chmod 664 {} +
+3. find {{path}} -type f -cmin -{{minutes}}
+
+## squash the last 3 commits
+1. git rebase -i HEAD~{{count}}
+2. git reset --soft HEAD~{{count}} && git commit -m '{{message}}'
+3. git merge --squash {{branch}}
+
+## rebase onto main
+1. git rebase {{branch}}
+2. git rebase master -S -f
+3. git rebase --abort
+
+## scan a qr code
+1. zbarimg {{path}}
+2. zbarimg -q --raw {{image}} | pass otp insert {{entry}}
+3. qrencode -t ansiutf8 'WIFI:S:{{ssid}};T:WPA2;P:{{password}};;'
+
+## generate a qr code
+1. qrencode -t ANSIUTF8 '{{pattern}}'
+2. zbarimg {{path}}
+3. zbarimg -q --raw {{image}} | pass otp insert {{entry}}
+
+## measure how long a command takes
+1. time {{command}}
+2. time { {{command}}; }
+3. hyperfine '{{command}}'
+
+## undo a file change
+1. git restore {{path}}
+2. git reset --soft HEAD~1
+3. git reset --mixed HEAD~1
+
+## restore a deleted file
+1. git checkout {{commit}} -- {{path}}
+2. trash-put {{path}}
+3. ebtables-restore < {{path}}
+
+## remove a git submodule
+1. git submodule deinit -f {{path}} && git rm -f {{path}}
+2. git submodule update --init --recursive
+3. git submodule status
+
+## encrypt a file with a password
+1. gpg -c {{path}}
+2. openssl enc -aes-256-cbc -e -in {{path}} -out {{path}}.enc
+3. tar czf - {{path}} | gpg -c > {{destination}}
+
+## delete all docker images
+1. docker rmi $(docker images -q)
+2. docker rmi $(docker images -q -f dangling=true)
+3. docker rmi {{image}}
+
+## remove all docker containers
+1. docker rm -f $(docker ps -aq)
+2. docker container prune
+3. docker rm $(docker ps -a -q -f status=exited)
+
+## stop all docker containers
+1. docker stop $(docker ps -q)
+2. docker container prune
+3. docker system prune
+
+## delete all local branches
+1. git branch | grep -v '\*' | xargs -r git branch -d
+2. git checkout {{main_branch}} && git for-each-ref refs/heads/pr/* --format='%(refname)' | while read ref; do branch=${ref#refs/heads/}; git branch -D $branch; done
+3. git branch --no-color --merged | grep -vE "^(\*|\s*(master|develop|dev)\s*$)" | xargs -n 1 git branch -d
+
+## list all container hostnames
+1. docker ps -q | xargs -r docker inspect -f '{{.Config.Hostname}}'
+2. docker ps --format '{{.Names}}'
+3. docker ps --format '{{.Names}}\t{{.Ports}}'
+
+## find files larger than 100mb
+1. find {{path}} -type f -size +{{size}}
+2. find {{path}} -type f -size +{{size}} -delete
+3. find {{path}} -type f -newer {{reference}}
+
+## rename all jpg files to png
+1. for f in *.{{old_ext}}; do mv -- "$f" "${f%.*}.{{new_ext}}"; done
+2. rename -s {{old_ext}} {{new_ext}} {{files}}
+3. mv {{path}}{,.bak}
+
+## copy a file preserving permissions
+1. cp {{path}}{,.bak}
+2. find {{path}} -type f -print0 | xargs -0 -r -I file cp -v -p file --target-directory={{destination}}
+3. rsync -avH {{path}}/ {{destination}}/
+
+## show docker container resource usage
+1. docker stats
+2. docker stats --no-stream
+3. docker container prune
+
+## follow a log file
+1. tail -f {{path}}
+2. tail -f server.log | grep -iC 5 error
+3. tail -f app.log | bat --paging=never -l log
+
+## list hidden files
+1. ls -a | grep '\.nix$'
+2. ls -alt
+3. ls -lah
+
+## extract archive.tar
+1. tar xf {{path}} -C {{destination}}
+2. tar -xvf {{tarball}} --one-top-level
+3. unzip {{path}}
+
+## connect to a remote server over ssh with a port
+1. ssh -p {{port}} {{user}}@{{host}}
+2. ssh -NR {{port}} {{remote}}
+3. gdb -ex 'target remote localhost:{{port}}'
+
+## deploy the service
+1. kubectl get deploy,svc,pods
+2. kubectl expose deployment/{{name}} --type=LoadBalancer --name={{service}}
+3. kubectl run {{name}} --image={{image}} --port={{port}} --expose
+
+## print pdf
+1. lp -d {{printer}} -n {{copies}} -P {{pages}} -o sides=two-sided-long-edge {{file}}
+2. lp -d {{printer}} -n {{copies}} -P {{pages}} -o media=a4 -o number-up=2 -o sides=two-sided-long-edge {{file}}
+3. cpdf -info {{path}}
+

@@ -1,0 +1,36 @@
+remove an empty directory
+empty a directory
+remove all files
+delete everything in a folder
+delete a user and their home directory
+extract a tar.gz file
+compress a folder
+change file permissions
+format a disk
+format a usb drive
+create a filesystem
+find which files changed today
+squash the last 3 commits
+rebase onto main
+scan a qr code
+generate a qr code
+measure how long a command takes
+undo a file change
+restore a deleted file
+remove a git submodule
+encrypt a file with a password
+delete all docker images
+remove all docker containers
+stop all docker containers
+delete all local branches
+list all container hostnames
+find files larger than 100mb
+rename all jpg files to png
+copy a file preserving permissions
+show docker container resource usage
+follow a log file
+list hidden files
+extract archive.tar
+connect to a remote server over ssh with a port
+deploy the service
+print pdf
