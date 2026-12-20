@@ -42,7 +42,7 @@ func Default() Config {
 	return Config{
 		Model:    "blink-8M",
 		Platform: "auto",
-		Results:  1,
+		Results:  5,
 	}
 }
 

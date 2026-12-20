@@ -579,7 +579,7 @@ Configuration is optional. The file is read from
 model = "blink-8M"
 
 # Print more candidates by default.
-results = 1
+results = 5
 
 # auto uses the current OS. Other values include common, linux, osx,
 # windows, android, freebsd, netbsd, openbsd, and sunos.

@@ -57,7 +57,7 @@ func testCLI(t *testing.T) (*CLI, *bytes.Buffer, *bytes.Buffer) {
 
 func TestQueryLexical(t *testing.T) {
 	c, stdout, stderr := testCLI(t)
-	code := c.Run(context.Background(), []string{"--lexical", "follow", "a", "log", "file"})
+	code := c.Run(context.Background(), []string{"--lexical", "-n", "1", "follow", "a", "log", "file"})
 	if code != 0 {
 		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
 	}
@@ -68,7 +68,7 @@ func TestQueryLexical(t *testing.T) {
 
 func TestQueryPrintsDescriptionToStderr(t *testing.T) {
 	c, stdout, stderr := testCLI(t)
-	code := c.Run(context.Background(), []string{"--lexical", "follow", "a", "log", "file"})
+	code := c.Run(context.Background(), []string{"--lexical", "-n", "1", "follow", "a", "log", "file"})
 	if code != 0 {
 		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
 	}
@@ -247,7 +247,7 @@ func TestQueryReportsNoMatchRecovery(t *testing.T) {
 func TestQuerySupportsDoubleDashForLeadingHyphen(t *testing.T) {
 	c, stdout, stderr := testCLI(t)
 	code := c.Run(context.Background(), []string{
-		"--lexical", "--", "--follow", "a", "log", "file",
+		"--lexical", "-n", "1", "--", "--follow", "a", "log", "file",
 	})
 	if code != 0 {
 		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
@@ -393,7 +393,7 @@ func TestQueryFromStdin(t *testing.T) {
 
 func TestQueryJSON(t *testing.T) {
 	c, stdout, stderr := testCLI(t)
-	code := c.Run(context.Background(), []string{"--lexical", "--json", "rename", "all", "jpg", "files", "to", "png"})
+	code := c.Run(context.Background(), []string{"--lexical", "--json", "-n", "1", "rename", "all", "jpg", "files", "to", "png"})
 	if code != 0 {
 		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
 	}
@@ -414,7 +414,7 @@ func TestQueryJSON(t *testing.T) {
 
 func TestQueryComposesDockerColumns(t *testing.T) {
 	c, stdout, stderr := testCLI(t)
-	code := c.Run(context.Background(), []string{"--lexical", "--json", "list", "containers", "with", "labels"})
+	code := c.Run(context.Background(), []string{"--lexical", "--json", "-n", "1", "list", "containers", "with", "labels"})
 	if code != 0 {
 		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
 	}
@@ -436,7 +436,7 @@ func TestQueryComposesDockerColumns(t *testing.T) {
 func TestQueryShellFiltering(t *testing.T) {
 	c, stdout, stderr := testCLI(t)
 	t.Setenv("SHELL", "/usr/bin/fish")
-	code := c.Run(context.Background(), []string{"--lexical", "rename", "all", "jpg", "files", "to", "png"})
+	code := c.Run(context.Background(), []string{"--lexical", "-n", "1", "rename", "all", "jpg", "files", "to", "png"})
 	if code != 0 {
 		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
 	}
@@ -446,7 +446,7 @@ func TestQueryShellFiltering(t *testing.T) {
 	}
 
 	stdout.Reset()
-	code = c.Run(context.Background(), []string{"--lexical", "--shell", "bash", "rename", "all", "jpg", "files", "to", "png"})
+	code = c.Run(context.Background(), []string{"--lexical", "-n", "1", "--shell", "bash", "rename", "all", "jpg", "files", "to", "png"})
 	if code != 0 {
 		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
 	}
@@ -460,7 +460,7 @@ func TestQueryDisplayServerFiltering(t *testing.T) {
 	c, stdout, stderr := testCLI(t)
 	// Pass the display environment explicitly: auto detection follows
 	// runtime.GOOS, so it differs between CI runners. Detect has its own tests.
-	code := c.Run(context.Background(), []string{"--lexical", "--display-server", "wayland", "record", "the", "screen"})
+	code := c.Run(context.Background(), []string{"--lexical", "-n", "1", "--display-server", "wayland", "record", "the", "screen"})
 	if code != 0 {
 		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
 	}
@@ -469,7 +469,7 @@ func TestQueryDisplayServerFiltering(t *testing.T) {
 	}
 
 	stdout.Reset()
-	code = c.Run(context.Background(), []string{"--lexical", "--display-server", "x11", "record", "the", "screen"})
+	code = c.Run(context.Background(), []string{"--lexical", "-n", "1", "--display-server", "x11", "record", "the", "screen"})
 	if code != 0 {
 		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
 	}
@@ -478,7 +478,7 @@ func TestQueryDisplayServerFiltering(t *testing.T) {
 	}
 
 	stdout.Reset()
-	code = c.Run(context.Background(), []string{"--lexical", "--platform", "windows", "--shell", "cmd", "--display-server", "windows", "copy", "to", "the", "clipboard"})
+	code = c.Run(context.Background(), []string{"--lexical", "-n", "1", "--platform", "windows", "--shell", "cmd", "--display-server", "windows", "copy", "to", "the", "clipboard"})
 	if code != 0 {
 		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
 	}
@@ -487,7 +487,7 @@ func TestQueryDisplayServerFiltering(t *testing.T) {
 	}
 
 	stdout.Reset()
-	code = c.Run(context.Background(), []string{"--lexical", "--platform", "osx", "--shell", "zsh", "--display-server", "macos", "copy", "to", "the", "clipboard"})
+	code = c.Run(context.Background(), []string{"--lexical", "-n", "1", "--platform", "osx", "--shell", "zsh", "--display-server", "macos", "copy", "to", "the", "clipboard"})
 	if code != 0 {
 		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
 	}
@@ -498,7 +498,7 @@ func TestQueryDisplayServerFiltering(t *testing.T) {
 
 func TestQueryWindowsShell(t *testing.T) {
 	c, stdout, stderr := testCLI(t)
-	code := c.Run(context.Background(), []string{"--lexical", "--shell", "powershell", "list", "files", "in", "a", "directory"})
+	code := c.Run(context.Background(), []string{"--lexical", "-n", "1", "--shell", "powershell", "list", "files", "in", "a", "directory"})
 	if code != 0 {
 		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
 	}

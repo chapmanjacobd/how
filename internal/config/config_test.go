@@ -18,7 +18,7 @@ func TestLoadMissingFileUsesDefaults(t *testing.T) {
 	if cfg.Platform != "auto" {
 		t.Errorf("Platform = %q", cfg.Platform)
 	}
-	if cfg.Results != 1 {
+	if cfg.Results != 5 {
 		t.Errorf("Results = %d", cfg.Results)
 	}
 }
