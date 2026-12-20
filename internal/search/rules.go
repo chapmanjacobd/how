@@ -1,34 +1,26 @@
 package search
 
-import "strings"
+import (
+	_ "embed"
+	"strings"
 
-var actionFamilyWords = map[string][]string{
-	"remove":   {"remove", "delete", "erase", "wipe", "clear", "empty", "prune", "clean", "uninstall", "purge"},
-	"stop":     {"stop", "kill", "terminate", "halt", "unload"},
-	"start":    {"start", "restart", "reload", "launch", "run", "enable", "boot"},
-	"compress": {"compress", "archive", "zip", "tar", "pack", "bundle"},
-	"extract":  {"extract", "unpack", "decompress", "untar", "unzip"},
-	"convert":  {"convert", "transcode", "transform", "resize", "scale"},
-	"change":   {"change", "modify", "set", "update", "edit", "replace", "rename", "chmod", "chown", "hide"},
-	"move":     {"move", "relocate"},
-	"copy":     {"copy", "duplicate", "clone", "backup", "sync"},
-	"create":   {"create", "make", "generate", "new", "init", "initialize", "add", "write"},
-	"measure":  {"measure", "time", "benchmark", "profile"},
-	"scan":     {"scan", "decode", "read", "parse"},
-	"undo":     {"undo", "revert", "restore", "discard", "recover"},
-	"encrypt":  {"encrypt", "cipher"},
-	"decrypt":  {"decrypt", "decipher"},
-	"format":   {"format", "mkfs"},
-	"squash":   {"squash"},
-	"rebase":   {"rebase", "merge", "cherry-pick"},
-	"install":  {"install"},
-	"download": {"download", "fetch"},
-	"upload":   {"upload", "push"},
-	"record":   {"record", "capture"},
-	"connect":  {"connect", "ssh", "login"},
-	"mount":    {"mount", "unmount"},
-	"inspect":  {"list", "show", "display", "print", "view", "preview", "see", "find", "search", "check", "inspect", "status", "count", "info"},
-}
+	"github.com/BurntSushi/toml"
+)
+
+//go:embed action_families.toml
+var actionFamilyTOML []byte
+
+// actionFamilyWords is loaded from action_families.toml. The data is static,
+// so a parse failure is a build-time bug and panics on package init.
+var actionFamilyWords = func() map[string][]string {
+	var doc struct {
+		Families map[string][]string `toml:"families"`
+	}
+	if _, err := toml.Decode(string(actionFamilyTOML), &doc); err != nil {
+		panic("search: action_families.toml: " + err.Error())
+	}
+	return doc.Families
+}()
 
 var actionWordFamily = func() map[string]string {
 	families := make(map[string]string)
