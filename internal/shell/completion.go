@@ -63,7 +63,7 @@ _how() {
       values=(auto common x11 wayland windows macos)
       ;;
     *)
-      values=(help init model index random gallery doctor version completions --help --version -n --results --json --table --explain -v --verbose --lexical --no-description --platform --shell --display-server)
+      values=(help init model index random gallery explain doctor version completions --help --version -n --results --json --table --explain -v --verbose --lexical --no-description --platform --shell --display-server)
       ;;
   esac
   _describe 'value' values
@@ -95,7 +95,7 @@ complete -F _how_completions how
 `
 
 const fishCompletion = `complete -c how -f
-complete -c how -n '__fish_use_subcommand' -a 'help init model index random gallery doctor version completions'
+complete -c how -n '__fish_use_subcommand' -a 'help init model index random gallery explain doctor version completions'
 complete -c how -n '__fish_seen_subcommand_from init' -a 'zsh bash fish powershell'
 complete -c how -n '__fish_seen_subcommand_from model' -l list -d 'List built-in models'
 complete -c how -n '__fish_seen_subcommand_from model' -l force -d 'Download again'
@@ -120,7 +120,7 @@ complete -c how -l display-server -r -a 'auto common x11 wayland windows macos'
 const powershellCompletion = `Register-ArgumentCompleter -Native -CommandName how -ScriptBlock {
     param($wordToComplete, $commandAst, $cursorPosition)
     $values = @(
-        'help', 'init', 'model', 'index', 'random', 'gallery', 'doctor', 'version', 'completions',
+        'help', 'init', 'model', 'index', 'random', 'gallery', 'explain', 'doctor', 'version', 'completions',
         '--help', '--version', '-n', '--results', '--json', '--table', '--explain',
         '-v', '--verbose', '--lexical', '--no-description', '--platform', '--shell', '--display-server', '--all', '--query', '--no-color'
     )
@@ -135,7 +135,7 @@ const cmdCompletion = `-- how completion for cmd.exe through Clink.
 -- Requires Clink 1.3.23 or newer for completion directories.
 local how = clink.argmatcher("how")
 how:addarg({
-    "help", "init", "model", "index", "random", "gallery",
+    "help", "init", "model", "index", "random", "gallery", "explain",
     "doctor", "version", "completions",
 })
 how:addflags({

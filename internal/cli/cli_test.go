@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/json"
 	"io"
+	"os"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -276,6 +277,74 @@ func TestExplainNamesEvidenceAndActiveFilters(t *testing.T) {
 		if !strings.Contains(out, want) {
 			t.Errorf("stderr = %q, want %q", out, want)
 		}
+	}
+}
+
+func writeFishCompletion(t *testing.T, c *CLI, command, body string) {
+	t.Helper()
+	dir := filepath.Join(c.Paths.DataHome, "fish", "vendor_completions.d")
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	path := filepath.Join(dir, command+".fish")
+	if err := os.WriteFile(path, []byte(body), 0o644); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestExplainCommandFlagsOnePerLine(t *testing.T) {
+	c, stdout, stderr := testCLI(t)
+	writeFishCompletion(t, c, "less", `complete -c less -s F -l quit-if-one-screen -d 'quit if one screen'
+complete -c less -s S -l chop-long-lines -d 'chop long lines'
+complete -c less -s R -l RAW-CONTROL-CHARS -d 'raw control characters'
+complete -c less -s X -l no-init -d 'no terminal initialization'
+`)
+	if code := c.Run(context.Background(), []string{"explain", "less", "-FSRX"}); code != 0 {
+		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
+	}
+	want := "-F, --quit-if-one-screen: quit if one screen\n" +
+		"-S, --chop-long-lines: chop long lines\n" +
+		"-R, --RAW-CONTROL-CHARS: raw control characters\n" +
+		"-X, --no-init: no terminal initialization\n"
+	if got := stdout.String(); got != want {
+		t.Errorf("stdout = %q, want %q", got, want)
+	}
+	if stderr.Len() != 0 {
+		t.Errorf("stderr = %q, want no diagnostics", stderr.String())
+	}
+}
+
+func TestExplainWithoutFlagsListsAllDocumentedFlags(t *testing.T) {
+	c, stdout, stderr := testCLI(t)
+	writeFishCompletion(t, c, "less", `complete -c less -s F -l quit-if-one-screen -d 'quit if one screen'
+complete -c less -s S -l chop-long-lines -d 'chop long lines'
+`)
+	if code := c.Run(context.Background(), []string{"explain", "less"}); code != 0 {
+		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
+	}
+	want := "-F, --quit-if-one-screen: quit if one screen\n" +
+		"-S, --chop-long-lines: chop long lines\n"
+	if got := stdout.String(); got != want {
+		t.Errorf("stdout = %q, want %q", got, want)
+	}
+}
+
+func TestExplainHelpAndMissingDocumentation(t *testing.T) {
+	c, stdout, stderr := testCLI(t)
+	if code := c.Run(context.Background(), []string{"explain", "--help"}); code != 0 {
+		t.Fatalf("explain --help code = %d, stderr = %s", code, stderr)
+	}
+	if got := stdout.String(); !strings.Contains(got, "Usage:") || !strings.Contains(got, "how explain <command>") {
+		t.Errorf("explain --help output = %q, want explain usage", got)
+	}
+
+	stdout.Reset()
+	stderr.Reset()
+	if code := c.Run(context.Background(), []string{"explain", "no-such-command", "-x"}); code != 1 {
+		t.Errorf("explain missing command code = %d, want 1", code)
+	}
+	if got := stderr.String(); !strings.Contains(got, "no local documentation found") {
+		t.Errorf("stderr = %q, want missing documentation error", got)
 	}
 }
 
@@ -614,6 +683,7 @@ func TestReservedWordsDoNotShadowQueries(t *testing.T) {
 		{"index", []string{"index", "a", "directory"}, "commands indexed"},
 		{"doctor", []string{"doctor", "my", "system"}, "os/arch:"},
 		{"gallery", []string{"gallery", "docker", "images"}, "read-only command browser"},
+		{"explain", []string{"explain", "list", "files", "in", "a", "directory"}, "how explain -"},
 		{"version", []string{"version", "control", "changes"}, "how v"},
 	}
 	for _, tt := range tests {
@@ -650,6 +720,24 @@ func TestInvocationClassifiers(t *testing.T) {
 	for _, tt := range initTests {
 		if got := isInitInvocation(tt.args); got != tt.want {
 			t.Errorf("isInitInvocation(%v) = %v, want %v", tt.args, got, tt.want)
+		}
+	}
+
+	explainTests := []struct {
+		args []string
+		want bool
+	}{
+		{nil, true},
+		{[]string{"--help"}, true},
+		{[]string{"less"}, true},
+		{[]string{"less", "-FSRX"}, true},
+		{[]string{"git", "log", "--graph"}, true},
+		{[]string{"list", "files", "in", "a", "directory"}, false},
+		{[]string{"how", "to", "list", "files"}, false},
+	}
+	for _, tt := range explainTests {
+		if got := isExplainInvocation(tt.args); got != tt.want {
+			t.Errorf("isExplainInvocation(%v) = %v, want %v", tt.args, got, tt.want)
 		}
 	}
 

@@ -337,6 +337,7 @@ receive the normal recipe boost. Both kinds appear in `how random`,
 how <description>                 print the best command
 how -n 3 <description>            print three candidates
 how --explain <description>       show the matched entry and score
+how explain <command> [flags...]  explain each command flag from local docs
 how -v, --verbose <description>   show detailed match diagnostics
 how --json <description>          print machine-readable results
 how --table <description>         print a description and command table
@@ -368,6 +369,19 @@ result as a low-confidence match. JSON results carry the same `"confidence"`
 field so scripts can decide how to handle it. If no relevant command is found,
 stderr suggests either relaxing exhausted platform, shell, or display filters
 or trying a shorter description.
+
+`how explain` reads local man pages or shell completion files and prints one
+line per flag in the command invocation:
+
+```console
+$ how explain ls -la
+-l: use a long listing format
+-a, --all: do not ignore entries starting with .
+```
+
+Combined short flags are split, so `how explain less -FSRX` explains `-F`,
+`-S`, `-R`, and `-X` on separate lines. With no flags, `how explain less`
+lists every documented flag for the command.
 
 Queries can also come from stdin:
 

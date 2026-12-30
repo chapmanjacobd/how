@@ -17,6 +17,8 @@ import (
 
 	"github.com/chapmanjacobd/how/internal/app"
 	"github.com/chapmanjacobd/how/internal/config"
+	"github.com/chapmanjacobd/how/internal/docs"
+	"github.com/chapmanjacobd/how/internal/explain"
 	"github.com/chapmanjacobd/how/internal/fetch"
 	"github.com/chapmanjacobd/how/internal/gallery"
 	"github.com/chapmanjacobd/how/internal/search"
@@ -146,6 +148,10 @@ func (c *CLI) run(ctx context.Context, args []string) int {
 		if isFlagInvocation(args[1:]) {
 			return c.runGallery(ctx, args[1:])
 		}
+	case "explain":
+		if isExplainInvocation(args[1:]) {
+			return c.runExplain(ctx, args[1:])
+		}
 	case "model":
 		if isFlagInvocation(args[1:]) {
 			return c.runModel(ctx, args[1:])
@@ -204,6 +210,25 @@ func isCompletionInvocation(args []string) bool {
 
 func isFlagInvocation(args []string) bool {
 	return len(args) == 0 || strings.HasPrefix(args[0], "-")
+}
+
+// isExplainInvocation reports whether explain's arguments name a command to
+// document instead of a natural-language query. A bare command or any flag
+// after the command selects explain; "how explain how to list files" remains
+// a query.
+func isExplainInvocation(args []string) bool {
+	if len(args) == 0 || strings.HasPrefix(args[0], "-") {
+		return true
+	}
+	if len(args) == 1 {
+		return true
+	}
+	for _, arg := range args[1:] {
+		if strings.HasPrefix(arg, "-") {
+			return true
+		}
+	}
+	return false
 }
 
 func (c *CLI) runInit(args []string) int {
@@ -484,6 +509,58 @@ Keys:
   Tab, f/F         next/prev library facet
   c                copy command    Enter            print command
   q, Ctrl+C        quit            Esc              clear filter
+`)
+}
+
+func (c *CLI) runExplain(ctx context.Context, args []string) int {
+	if len(args) == 0 {
+		c.explainUsage(c.Stderr)
+		return 1
+	}
+	if len(args) == 1 && (args[0] == "-h" || args[0] == "--help") {
+		c.explainUsage(c.Stdout)
+		return 0
+	}
+	command, err := explain.ParseCommand(args)
+	if err != nil {
+		c.println(c.Stderr, "how explain:", err)
+		c.explainUsage(c.Stderr)
+		return 2
+	}
+	doc, err := docs.Lookup(ctx, c.Paths, command.Base, command.Sub)
+	if err != nil {
+		if errors.Is(err, docs.ErrNotFound) {
+			c.print(c.Stderr, "how explain: no local documentation found for %s\n", command.Base)
+			return 1
+		}
+		c.println(c.Stderr, "how explain:", err)
+		return 1
+	}
+	for _, flag := range explain.Resolve(command, doc.Options) {
+		description := flag.Description
+		switch {
+		case !flag.Documented:
+			description = "no local documentation found"
+		case description == "":
+			description = "no description in local documentation"
+		}
+		c.print(c.Stdout, "%s: %s\n", flag.Name, description)
+	}
+	return 0
+}
+
+func (c *CLI) explainUsage(w io.Writer) {
+	c.print(w, "%s", `how explain - explain command-line flags from local documentation
+
+Usage:
+  how explain <command> [flags...]
+
+Prints one line per requested flag, using local man pages or shell completion
+files. With no flags, lists every documented flag for the command.
+
+Examples:
+  how explain less -FSRX
+  how explain git log --oneline
 `)
 }
 
@@ -864,6 +941,7 @@ Usage:
               [--display-server NAME] [--no-color]
                                        browse the reference table in a
                                        read-only terminal gallery
+  how explain <command> [flags...]     explain each command flag from local docs
   how init [zsh|bash|fish|powershell] [--pick]
                                        print shell integration; --pick uses fzf
   how completions [zsh|bash|fish|powershell]

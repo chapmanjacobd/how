@@ -62,6 +62,32 @@ OPTIONS
 	}
 }
 
+func TestParseManOptionAliasesSeparatedByOr(t *testing.T) {
+	text := `LESS(1)
+
+OPTIONS
+     -F or --quit-if-one-screen
+            Causes less to automatically exit if the entire file can be displayed on the first screen.
+
+     -R or --RAW-CONTROL-CHARS
+            Like -r, but only a limited set of escape sequences are output in "raw" form.
+`
+	options := ParseMan(text)
+	if len(options) != 2 {
+		t.Fatalf("len(options) = %d, want 2: %+v", len(options), options)
+	}
+	quit := options[0]
+	if quit.Short != "-F" || quit.Long != "--quit-if-one-screen" || quit.TakesValue ||
+		quit.Description != "Causes less to automatically exit if the entire file can be displayed on the first screen." {
+		t.Errorf("-F option = %+v, want aliases and description", quit)
+	}
+	raw := options[1]
+	if raw.Short != "-R" || raw.Long != "--RAW-CONTROL-CHARS" || raw.TakesValue ||
+		raw.Description != `Like -r, but only a limited set of escape sequences are output in "raw" form.` {
+		t.Errorf("-R option = %+v, want aliases and description", raw)
+	}
+}
+
 func TestParseManShortAttachedValue(t *testing.T) {
 	text := `FIND(1)
 
@@ -170,6 +196,33 @@ OPTIONS
 	options := ParseMan(text)
 	if len(options) != 0 {
 		t.Errorf("ParseMan() = %+v, want no options from prose", options)
+	}
+}
+
+func TestParseManKeepsWrappedLineStartingWithHyphen(t *testing.T) {
+	text := `LESS(1)
+
+OPTIONS
+     -S or --chop-long-lines
+            Causes lines longer than the screen width to be chopped rather than
+            wrapped. While the --header option is active, the
+            -S option is ignored, and lines longer than the screen width are truncated.
+
+     -X or --no-init
+            Disables sending the termcap initialization and deinitialization strings.
+`
+	options := ParseMan(text)
+	if len(options) != 2 {
+		t.Fatalf("len(options) = %d, want 2: %+v", len(options), options)
+	}
+	chop := options[0]
+	wantChop := "Causes lines longer than the screen width to be chopped rather than wrapped. " +
+		"While the --header option is active, the -S option is ignored, and lines longer than the screen width are truncated."
+	if chop.Description != wantChop {
+		t.Errorf("-S description = %q, want %q", chop.Description, wantChop)
+	}
+	if options[1].Long != "--no-init" || options[1].Short != "-X" {
+		t.Errorf("-X option = %+v, want parsed after -S description", options[1])
 	}
 }
 

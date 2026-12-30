@@ -305,7 +305,7 @@ func ParseMan(text string) []Option {
 			if nextTrimmed == "" {
 				continue
 			}
-			if hasIndent(next) && strings.HasPrefix(nextTrimmed, "-") {
+			if hasIndent(next) && strings.HasPrefix(nextTrimmed, "-") && isOptionStart(nextTrimmed) {
 				break
 			}
 			if !hasIndent(next) {
@@ -338,6 +338,15 @@ type specInfo struct {
 	attached    bool
 }
 
+func isOptionStart(trimmed string) bool {
+	spec := trimmed
+	if match := optionLineRE.FindStringSubmatch(trimmed); len(match) == 3 {
+		spec = match[1]
+	}
+	_, ok := parseSpec(spec)
+	return ok
+}
+
 func parseSpec(spec string) (specInfo, bool) {
 	var info specInfo
 	parts := strings.FieldsFunc(spec, func(r rune) bool {
@@ -353,6 +362,9 @@ func parseSpec(spec string) (specInfo, bool) {
 	for i := 0; i < len(parts); i++ {
 		part := strings.Trim(parts[i], "(),")
 		if part == "" || part == "..." {
+			continue
+		}
+		if flagParts > 0 && (strings.EqualFold(part, "or") || strings.EqualFold(part, "and")) {
 			continue
 		}
 		if strings.HasPrefix(part, "-") {
@@ -613,7 +625,7 @@ func splitLongSpec(part string) (long, valueName string, optional, hasValue bool
 
 func isValueNamePart(part string) bool {
 	part = strings.TrimSpace(part)
-	return part != "" && !strings.HasPrefix(part, "-")
+	return part != "" && !strings.HasPrefix(part, "-") && isPlausibleValueName(part)
 }
 
 func isOptionalSpec(part string) bool {
