@@ -161,6 +161,23 @@ OPTIONS
 	}
 }
 
+func TestParseManOptionalBracketValueName(t *testing.T) {
+	text := `HEAD(1)
+
+OPTIONS
+     -n, --lines=[-]NUM
+            print the first NUM lines instead of the first 10
+`
+	options := ParseMan(text)
+	if len(options) != 1 {
+		t.Fatalf("len(options) = %d, want 1: %+v", len(options), options)
+	}
+	got := options[0]
+	if !got.OptionalValue || got.TakesValue || got.ValueName != "NUM" {
+		t.Errorf("--lines = %+v, want optional NUM value", got)
+	}
+}
+
 func TestParseManSingleDashLongOptions(t *testing.T) {
 	text := `FIND(1)
 

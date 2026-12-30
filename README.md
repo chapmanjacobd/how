@@ -337,7 +337,9 @@ receive the normal recipe boost. Both kinds appear in `how random`,
 how <description>                 print the best command
 how -n 3 <description>            print three candidates
 how --explain <description>       show the matched entry and score
-how explain <command> [flags...]  explain each command flag from local docs
+how --explain <description> explain flags in each matched command
+how explain [--brief] [--json] <command> [flags...]
+                                  explain each command flag from local docs
 how -v, --verbose <description>   show detailed match diagnostics
 how --json <description>          print machine-readable results
 how --table <description>         print a description and command table
@@ -350,7 +352,7 @@ how --display-server x11 <description>
                                   show recipes for a specific display environment
 how -- <description beginning with a hyphen>
                                   search a query that starts with -
-how random [-n 3] [--json] [--table] [--verbose]
+how random [-n 3] [--json] [--table] [--explain] [--verbose]
                                   print random commands from the index
 how gallery [--all] [--query TEXT] [--platform NAME] [--shell NAME]
             [--display-server NAME] [--no-color]
@@ -379,9 +381,30 @@ $ how explain ls -la
 -a, --all: do not ignore entries starting with .
 ```
 
+Documented argument placeholders, choices, and value kinds are included. For
+example, `--color[=WHEN]: colorize output (choices: always, auto, never)`.
 Combined short flags are split, so `how explain less -FSRX` explains `-F`,
 `-S`, `-R`, and `-X` on separate lines. With no flags, `how explain less`
 lists every documented flag for the command.
+
+Quoted command lines and pipelines are parsed into their individual commands:
+
+```console
+$ how explain --brief 'ls -la | head -n 5'
+ls:
+  -l: use a long listing format
+  -a, --all: do not ignore entries starting with .
+
+head:
+  -n, --lines[=NUM]: print the first NUM lines instead of the first 10; with the leading '-', print all but the last NUM lines of each file
+```
+
+Add `--brief` for the first sentence of each explanation, or `--json` for
+machine-readable output.
+
+`--explain` explains flags in the commands returned by a query or
+`how random`, printing explanations on stderr so stdout stays commands-only.
+With `--json`, each result includes a `flag_explanations` field.
 
 Queries can also come from stdin:
 

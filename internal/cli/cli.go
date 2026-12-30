@@ -361,12 +361,13 @@ func (c *CLI) runRandom(ctx context.Context, args []string) int {
 	fs.Usage = func() { c.usage(c.Stderr) }
 
 	var results int
-	var asJSON, asTable, noDescription, verbose bool
+	var asJSON, asTable, explainFlags, noDescription, verbose bool
 	var platform, shellName, displayServer string
 	fs.IntVar(&results, "n", 0, "number of commands to print")
 	fs.IntVar(&results, "results", 0, "number of commands to print")
 	fs.BoolVar(&asJSON, "json", false, "print JSON")
 	fs.BoolVar(&asTable, "table", false, "print a table with description and command")
+	fs.BoolVar(&explainFlags, "explain", false, "show explanations for flags in matched commands")
 	fs.BoolVar(&noDescription, "no-description", false, "do not print descriptions to stderr")
 	fs.BoolVar(&verbose, "v", false, "show detailed match diagnostics")
 	fs.BoolVar(&verbose, "verbose", false, "show detailed match diagnostics")
@@ -404,11 +405,12 @@ func (c *CLI) runRandom(ctx context.Context, args []string) int {
 		c.println(c.Stderr, "how random:", err)
 		return 1
 	}
-	return c.printResults(res, resultOutput{
-		asJSON:   asJSON,
-		asTable:  asTable,
-		verbose:  verbose,
-		describe: !noDescription,
+	return c.printResults(ctx, res, resultOutput{
+		asJSON:       asJSON,
+		asTable:      asTable,
+		explainFlags: explainFlags,
+		verbose:      verbose,
+		describe:     !noDescription,
 	})
 }
 
@@ -513,54 +515,163 @@ Keys:
 }
 
 func (c *CLI) runExplain(ctx context.Context, args []string) int {
-	if len(args) == 0 {
-		c.explainUsage(c.Stderr)
-		return 1
+	fs := flag.NewFlagSet("explain", flag.ContinueOnError)
+	fs.SetOutput(c.Stderr)
+	fs.Usage = func() { c.explainUsage(c.Stderr) }
+	var brief, asJSON, help bool
+	fs.BoolVar(&brief, "brief", false, "show only the first sentence of each explanation")
+	fs.BoolVar(&asJSON, "json", false, "print JSON")
+	fs.BoolVar(&help, "h", false, "show explain help")
+	fs.BoolVar(&help, "help", false, "show explain help")
+	if err := fs.Parse(args); err != nil {
+		return 2
 	}
-	if len(args) == 1 && (args[0] == "-h" || args[0] == "--help") {
+	if help {
 		c.explainUsage(c.Stdout)
 		return 0
 	}
-	command, err := explain.ParseCommand(args)
+	if fs.NArg() == 0 {
+		c.explainUsage(c.Stderr)
+		return 1
+	}
+
+	commands, err := explain.ParseInvocation(fs.Args())
 	if err != nil {
 		c.println(c.Stderr, "how explain:", err)
 		c.explainUsage(c.Stderr)
 		return 2
 	}
-	doc, err := docs.Lookup(ctx, c.Paths, command.Base, command.Sub)
-	if err != nil {
-		if errors.Is(err, docs.ErrNotFound) {
-			c.print(c.Stderr, "how explain: no local documentation found for %s\n", command.Base)
+	explanations := make([]explain.CommandExplanation, 0, len(commands))
+	missing := false
+	for _, command := range commands {
+		doc, err := docs.Lookup(ctx, c.Paths, command.Base, command.Sub)
+		if err != nil {
+			if errors.Is(err, docs.ErrNotFound) {
+				c.print(c.Stderr, "how explain: no local documentation found for %s\n", command.Name())
+				if len(commands) == 1 {
+					return 1
+				}
+				missing = true
+				continue
+			}
+			c.println(c.Stderr, "how explain:", err)
 			return 1
 		}
-		c.println(c.Stderr, "how explain:", err)
+		explanations = append(explanations, explain.CommandExplanation{
+			Command: command.Name(),
+			Flags:   explain.Resolve(command, doc.Options),
+		})
+	}
+
+	if asJSON {
+		encoded := explanations
+		if brief {
+			encoded = briefExplanations(explanations)
+		}
+		enc := json.NewEncoder(c.Stdout)
+		enc.SetIndent("", "  ")
+		if err := enc.Encode(encoded); err != nil {
+			c.println(c.Stderr, "how explain:", err)
+			return 1
+		}
+	} else {
+		multiple := len(explanations) > 1
+		for i, group := range explanations {
+			if multiple {
+				if i > 0 {
+					c.println(c.Stdout)
+				}
+				c.println(c.Stdout, group.Command+":")
+			}
+			prefix := ""
+			if multiple {
+				prefix = "  "
+			}
+			for _, flag := range group.Flags {
+				c.print(c.Stdout, "%s%s\n", prefix, flag.Line(brief))
+			}
+		}
+	}
+	if missing {
 		return 1
 	}
-	for _, flag := range explain.Resolve(command, doc.Options) {
-		description := flag.Description
-		switch {
-		case !flag.Documented:
-			description = "no local documentation found"
-		case description == "":
-			description = "no description in local documentation"
-		}
-		c.print(c.Stdout, "%s: %s\n", flag.Name, description)
-	}
 	return 0
+}
+
+func briefExplanations(explanations []explain.CommandExplanation) []explain.CommandExplanation {
+	out := make([]explain.CommandExplanation, len(explanations))
+	for i, explanation := range explanations {
+		flags := make([]explain.Flag, len(explanation.Flags))
+		copy(flags, explanation.Flags)
+		for j := range flags {
+			flags[j].Description = explain.FirstSentence(flags[j].Description)
+		}
+		out[i] = explain.CommandExplanation{Command: explanation.Command, Flags: flags}
+	}
+	return out
+}
+
+func (c *CLI) generatedFlagExplanations(ctx context.Context, commandLine string) ([]explain.CommandExplanation, []string) {
+	commands, err := explain.ParseCommandLine(commandLine)
+	if err != nil {
+		cmd, parseErr := explain.ParseCommand(strings.Fields(commandLine))
+		if parseErr != nil {
+			return nil, nil
+		}
+		commands = []explain.Command{cmd}
+	}
+	var out []explain.CommandExplanation
+	var missing []string
+	for _, command := range commands {
+		doc, err := docs.Lookup(ctx, c.Paths, command.Base, command.Sub)
+		if err != nil {
+			missing = append(missing, command.Name())
+			continue
+		}
+		flags := explain.ResolvePresent(command, doc.Options)
+		if len(flags) == 0 {
+			continue
+		}
+		out = append(out, explain.CommandExplanation{Command: command.Name(), Flags: flags})
+	}
+	return out, missing
+}
+
+func (c *CLI) printGeneratedFlagExplanations(ctx context.Context, result search.Result) {
+	groups, missing := c.generatedFlagExplanations(ctx, renderedCommand(result))
+	multiple := len(groups) > 1
+	for _, group := range groups {
+		if multiple {
+			c.print(c.Stderr, "# %s:\n", group.Command)
+		}
+		for _, flag := range group.Flags {
+			c.print(c.Stderr, "# %s\n", flag.Line(false))
+		}
+	}
+	for _, name := range missing {
+		c.print(c.Stderr, "# no local documentation found for %s\n", name)
+	}
 }
 
 func (c *CLI) explainUsage(w io.Writer) {
 	c.print(w, "%s", `how explain - explain command-line flags from local documentation
 
 Usage:
-  how explain <command> [flags...]
+  how explain [--brief] [--json] <command> [flags...]
+  how explain [--brief] [--json] '<command> ... | <command> ...'
 
-Prints one line per requested flag, using local man pages or shell completion
-files. With no flags, lists every documented flag for the command.
+Prints one line per requested flag with documented argument placeholders,
+choices, and value kinds, using local man pages or shell completion files.
+With no flags, lists every documented flag for the command.
+
+Options:
+  --brief   print only the first sentence of each explanation
+  --json    print machine-readable explanations
 
 Examples:
   how explain less -FSRX
-  how explain git log --oneline
+  how explain --brief git log --oneline
+  how explain 'curl -fsSL https://example.com | jq -r .name'
 `)
 }
 
@@ -570,13 +681,14 @@ func (c *CLI) runQuery(ctx context.Context, args []string) int {
 	fs.Usage = func() { c.usage(c.Stderr) }
 
 	var results int
-	var asJSON, asTable, explain, lexical, noDescription, verbose bool
+	var asJSON, asTable, explain, explainFlags, lexical, noDescription, verbose bool
 	var platform, shellName, displayServer string
 	fs.IntVar(&results, "n", 0, "number of commands to print")
 	fs.IntVar(&results, "results", 0, "number of commands to print")
 	fs.BoolVar(&asJSON, "json", false, "print JSON")
 	fs.BoolVar(&asTable, "table", false, "print a table with description and command")
 	fs.BoolVar(&explain, "explain", false, "show the matched entry and score")
+	fs.BoolVar(&explainFlags, "explain", false, "show explanations for flags in matched commands")
 	fs.BoolVar(&lexical, "lexical", false, "rank with BM25 only")
 	fs.BoolVar(&noDescription, "no-description", false, "do not print descriptions to stderr")
 	fs.BoolVar(&verbose, "v", false, "show detailed match diagnostics")
@@ -638,33 +750,40 @@ func (c *CLI) runQuery(ctx context.Context, args []string) int {
 		return 1
 	}
 
-	return c.printResults(res, resultOutput{
-		asJSON:   asJSON,
-		asTable:  asTable,
-		explain:  explain,
-		verbose:  verbose,
-		describe: !noDescription,
+	return c.printResults(ctx, res, resultOutput{
+		asJSON:       asJSON,
+		asTable:      asTable,
+		explain:      explain,
+		explainFlags: explainFlags,
+		verbose:      verbose,
+		describe:     !noDescription,
 	})
 }
 
 // resultOutput controls how search results are rendered.
 type resultOutput struct {
-	asJSON   bool
-	asTable  bool
-	explain  bool
-	verbose  bool
-	describe bool
+	asJSON       bool
+	asTable      bool
+	explain      bool
+	explainFlags bool
+	verbose      bool
+	describe     bool
 }
 
-func (c *CLI) printResults(results []search.Result, opts resultOutput) int {
+func (c *CLI) printResults(ctx context.Context, results []search.Result, opts resultOutput) int {
 	if opts.asJSON {
-		return c.printJSON(results)
+		return c.printJSON(ctx, results, opts.explainFlags)
 	}
 	if opts.verbose && hasLowConfidence(results) {
 		c.println(c.Stderr, "# low-confidence match — verify the command or refine the query")
 	}
 	if opts.asTable {
 		c.printTable(results)
+		if opts.explainFlags {
+			for _, result := range results {
+				c.printGeneratedFlagExplanations(ctx, result)
+			}
+		}
 		return 0
 	}
 	if opts.explain && len(results) > 0 {
@@ -690,6 +809,9 @@ func (c *CLI) printResults(results []search.Result, opts resultOutput) int {
 			c.print(c.Stderr, "# confidence %s\n", filterValue(result.Confidence))
 			c.print(c.Stderr, "# rank score %.2f (semantic evidence %.2f, lexical evidence %.2f; rank includes boosts)\n",
 				result.Score, result.Semantic, result.Lexical)
+		}
+		if opts.explainFlags {
+			c.printGeneratedFlagExplanations(ctx, result)
 		}
 	}
 	return 0
@@ -747,24 +869,25 @@ func tableCell(value string) string {
 }
 
 type jsonResult struct {
-	Command     string  `json:"command"`
-	Title       string  `json:"title"`
-	Description string  `json:"description"`
-	Platform    string  `json:"platform"`
-	Source      string  `json:"source,omitempty"`
-	Recipe      bool    `json:"recipe"`
-	Project     bool    `json:"project"`
-	Generated   bool    `json:"generated"`
-	Confidence  string  `json:"confidence,omitempty"`
-	Score       float64 `json:"score"`
-	Semantic    float64 `json:"semantic"`
-	Lexical     float64 `json:"lexical"`
+	Command          string                       `json:"command"`
+	Title            string                       `json:"title"`
+	Description      string                       `json:"description"`
+	Platform         string                       `json:"platform"`
+	Source           string                       `json:"source,omitempty"`
+	Recipe           bool                         `json:"recipe"`
+	Project          bool                         `json:"project"`
+	Generated        bool                         `json:"generated"`
+	Confidence       string                       `json:"confidence,omitempty"`
+	Score            float64                      `json:"score"`
+	Semantic         float64                      `json:"semantic"`
+	Lexical          float64                      `json:"lexical"`
+	FlagExplanations []explain.CommandExplanation `json:"flag_explanations,omitempty"`
 }
 
-func (c *CLI) printJSON(results []search.Result) int {
+func (c *CLI) printJSON(ctx context.Context, results []search.Result, explainFlags bool) int {
 	out := make([]jsonResult, len(results))
 	for i, result := range results {
-		out[i] = jsonResult{
+		item := jsonResult{
 			Command:     renderedCommand(result),
 			Title:       result.Entry.Title,
 			Description: result.Entry.Description,
@@ -778,6 +901,11 @@ func (c *CLI) printJSON(results []search.Result) int {
 			Semantic:    result.Semantic,
 			Lexical:     result.Lexical,
 		}
+		if explainFlags {
+			groups, _ := c.generatedFlagExplanations(ctx, item.Command)
+			item.FlagExplanations = groups
+		}
+		out[i] = item
 	}
 	enc := json.NewEncoder(c.Stdout)
 	enc.SetIndent("", "  ")
@@ -926,6 +1054,7 @@ Usage:
   how --json <description>             print JSON
   how --table <description>            print a table with description and command
   how --explain <description>          show the matched entry and score
+  how --explain <description>    explain flags in each matched command
   how -v, --verbose <description>      show detailed match diagnostics
   how --lexical <description>          rank with BM25 only
   how --no-description <description>   do not print descriptions to stderr
@@ -935,13 +1064,14 @@ Usage:
                                        search a display environment (auto, common, x11, wayland, windows, macos)
   how -- <description beginning with a hyphen>
                                        use -- before a query that starts with -
-  how random [-n N] [--table] [--json] [--verbose]
+  how random [-n N] [--table] [--json] [--explain] [--verbose]
                                        print random commands from the index
   how gallery [--all] [--query TEXT] [--platform NAME] [--shell NAME]
               [--display-server NAME] [--no-color]
                                        browse the reference table in a
                                        read-only terminal gallery
-  how explain <command> [flags...]     explain each command flag from local docs
+  how explain [--brief] [--json] <command> [flags...]
+                                       explain each command flag from local docs
   how init [zsh|bash|fish|powershell] [--pick]
                                        print shell integration; --pick uses fzf
   how completions [zsh|bash|fish|powershell]

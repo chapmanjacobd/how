@@ -615,8 +615,15 @@ func splitLongSpec(part string) (long, valueName string, optional, hasValue bool
 		rest = strings.TrimPrefix(rest, "=")
 		if strings.HasPrefix(rest, "[") {
 			optional = true
-			rest = strings.Trim(rest, "[]")
+			if end := strings.Index(rest, "]"); end >= 0 {
+				rest = rest[1:end] + rest[end+1:]
+			} else {
+				rest = rest[1:]
+			}
 		}
+	}
+	if optional {
+		rest = strings.TrimPrefix(rest, "-")
 	}
 	valueName = cleanValueName(rest)
 	hasValue = valueName != ""

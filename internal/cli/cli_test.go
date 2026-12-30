@@ -7,11 +7,13 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"testing"
 	"time"
 
 	"github.com/chapmanjacobd/how/internal/config"
+	"github.com/chapmanjacobd/how/internal/explain"
 	"github.com/chapmanjacobd/how/internal/gallery"
 	"github.com/chapmanjacobd/how/internal/index"
 	"github.com/chapmanjacobd/how/internal/manifest"
@@ -183,7 +185,7 @@ func TestResultsExposeRenderedCommandAndLowConfidence(t *testing.T) {
 		Command:    "tool actual.txt",
 		Confidence: search.ConfidenceLow,
 	}
-	if code := c.printResults([]search.Result{result}, resultOutput{asTable: true}); code != 0 {
+	if code := c.printResults(context.Background(), []search.Result{result}, resultOutput{asTable: true}); code != 0 {
 		t.Fatalf("printResults(table) code = %d", code)
 	}
 	if !strings.Contains(stdout.String(), "tool actual.txt") ||
@@ -196,7 +198,7 @@ func TestResultsExposeRenderedCommandAndLowConfidence(t *testing.T) {
 
 	stdout.Reset()
 	stderr.Reset()
-	if code := c.printResults([]search.Result{result}, resultOutput{}); code != 0 {
+	if code := c.printResults(context.Background(), []search.Result{result}, resultOutput{}); code != 0 {
 		t.Fatalf("printResults(human) code = %d", code)
 	}
 	if strings.Contains(stderr.String(), "low-confidence match") {
@@ -208,7 +210,7 @@ func TestResultsExposeRenderedCommandAndLowConfidence(t *testing.T) {
 
 	stdout.Reset()
 	stderr.Reset()
-	if code := c.printResults([]search.Result{result}, resultOutput{verbose: true}); code != 0 {
+	if code := c.printResults(context.Background(), []search.Result{result}, resultOutput{verbose: true}); code != 0 {
 		t.Fatalf("printResults(verbose) code = %d", code)
 	}
 	if !strings.Contains(stderr.String(), "low-confidence match") {
@@ -217,7 +219,7 @@ func TestResultsExposeRenderedCommandAndLowConfidence(t *testing.T) {
 
 	stdout.Reset()
 	stderr.Reset()
-	if code := c.printResults([]search.Result{result}, resultOutput{asJSON: true}); code != 0 {
+	if code := c.printResults(context.Background(), []search.Result{result}, resultOutput{asJSON: true}); code != 0 {
 		t.Fatalf("printResults(json) code = %d", code)
 	}
 	var got []jsonResult
@@ -334,7 +336,7 @@ func TestExplainHelpAndMissingDocumentation(t *testing.T) {
 	if code := c.Run(context.Background(), []string{"explain", "--help"}); code != 0 {
 		t.Fatalf("explain --help code = %d, stderr = %s", code, stderr)
 	}
-	if got := stdout.String(); !strings.Contains(got, "Usage:") || !strings.Contains(got, "how explain <command>") {
+	if got := stdout.String(); !strings.Contains(got, "Usage:") || !strings.Contains(got, "how explain [--brief] [--json] <command>") {
 		t.Errorf("explain --help output = %q, want explain usage", got)
 	}
 
@@ -345,6 +347,143 @@ func TestExplainHelpAndMissingDocumentation(t *testing.T) {
 	}
 	if got := stderr.String(); !strings.Contains(got, "no local documentation found") {
 		t.Errorf("stderr = %q, want missing documentation error", got)
+	}
+}
+
+func TestExplainArgumentDetails(t *testing.T) {
+	c, stdout, stderr := testCLI(t)
+	writeFishCompletion(t, c, "tool", `complete -c tool -s c -l color -d 'Colorize output' -r -a 'always auto never'
+complete -c tool -s o -l output -d 'Write output' -r -a '(__fish_complete_path)'
+`)
+	if code := c.Run(context.Background(), []string{"explain", "tool", "--color=always", "--output=file"}); code != 0 {
+		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
+	}
+	want := "-c, --color=VALUE: Colorize output (choices: always, auto, never)\n" +
+		"-o, --output=<path>: Write output (accepts: path)\n"
+	if got := stdout.String(); got != want {
+		t.Errorf("stdout = %q, want %q", got, want)
+	}
+}
+
+func TestExplainBrief(t *testing.T) {
+	c, stdout, stderr := testCLI(t)
+	writeFishCompletion(t, c, "tool", `complete -c tool -s f -l force -d 'Force the operation. Use with care.'
+`)
+	if code := c.Run(context.Background(), []string{"explain", "--brief", "tool", "-f"}); code != 0 {
+		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
+	}
+	if got, want := stdout.String(), "-f, --force: Force the operation.\n"; got != want {
+		t.Errorf("stdout = %q, want %q", got, want)
+	}
+}
+
+func TestExplainJSON(t *testing.T) {
+	c, stdout, stderr := testCLI(t)
+	writeFishCompletion(t, c, "tool", `complete -c tool -s c -l color -d 'Colorize output. Use when needed.' -r -a 'always auto never'
+`)
+	if code := c.Run(context.Background(), []string{"explain", "--brief", "--json", "tool", "--color"}); code != 0 {
+		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
+	}
+	var got []explain.CommandExplanation
+	if err := json.Unmarshal(stdout.Bytes(), &got); err != nil {
+		t.Fatalf("invalid JSON: %v\n%s", err, stdout)
+	}
+	want := []explain.CommandExplanation{{
+		Command: "tool",
+		Flags: []explain.Flag{{
+			Name:        "-c, --color",
+			Description: "Colorize output.",
+			Documented:  true,
+			TakesValue:  true,
+			Values:      []string{"always", "auto", "never"},
+		}},
+	}}
+	if !reflect.DeepEqual(got, want) {
+		t.Errorf("JSON = %+v, want %+v", got, want)
+	}
+	if stderr.Len() != 0 {
+		t.Errorf("stderr = %q, want no diagnostics", stderr.String())
+	}
+}
+
+func TestExplainPipeline(t *testing.T) {
+	c, stdout, stderr := testCLI(t)
+	writeFishCompletion(t, c, "curl", `complete -c curl -s f -l fail -d 'Fail fast'
+complete -c curl -s s -l silent -d 'Silent mode'
+complete -c curl -s S -l show-error -d 'Show errors'
+complete -c curl -s L -l location -d 'Follow redirects'
+`)
+	writeFishCompletion(t, c, "jq", `complete -c jq -s r -l raw-output -d 'Output raw strings'
+`)
+	line := "curl -fsSL https://example.com | jq -r .name"
+	if code := c.Run(context.Background(), []string{"explain", line}); code != 0 {
+		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
+	}
+	want := "curl:\n" +
+		"  -f, --fail: Fail fast\n" +
+		"  -s, --silent: Silent mode\n" +
+		"  -S, --show-error: Show errors\n" +
+		"  -L, --location: Follow redirects\n" +
+		"\n" +
+		"jq:\n" +
+		"  -r, --raw-output: Output raw strings\n"
+	if got := stdout.String(); got != want {
+		t.Errorf("stdout = %q, want %q", got, want)
+	}
+
+	stdout.Reset()
+	stderr.Reset()
+	if code := c.Run(context.Background(), []string{"explain", "--json", line}); code != 0 {
+		t.Fatalf("Run(json) code = %d, stderr = %s", code, stderr)
+	}
+	var gotJSON []explain.CommandExplanation
+	if err := json.Unmarshal(stdout.Bytes(), &gotJSON); err != nil {
+		t.Fatalf("invalid JSON: %v\n%s", err, stdout)
+	}
+	if len(gotJSON) != 2 || gotJSON[0].Command != "curl" || gotJSON[1].Command != "jq" {
+		t.Errorf("pipeline JSON = %+v, want curl and jq groups", gotJSON)
+	}
+	if len(gotJSON[0].Flags) != 4 || gotJSON[1].Flags[0].Name != "-r, --raw-output" {
+		t.Errorf("pipeline JSON flags = %+v, want explained flags for both commands", gotJSON)
+	}
+}
+
+func TestQueryExplainFlags(t *testing.T) {
+	c, stdout, stderr := testCLI(t)
+	writeFishCompletion(t, c, "tail", `complete -c tail -s f -l follow -d 'Follow the file'
+`)
+	if code := c.Run(context.Background(), []string{
+		"--lexical", "-n", "1", "--explain", "follow", "a", "log", "file",
+	}); code != 0 {
+		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
+	}
+	if got := strings.TrimSpace(stdout.String()); got != "tail -f {{path}}" {
+		t.Errorf("stdout = %q, want tail command", got)
+	}
+	if got := stderr.String(); !strings.Contains(got, "# -f, --follow: Follow the file\n") {
+		t.Errorf("stderr = %q, want flag explanation", got)
+	}
+}
+
+func TestQueryExplainFlagsJSON(t *testing.T) {
+	c, stdout, stderr := testCLI(t)
+	writeFishCompletion(t, c, "tail", `complete -c tail -s f -l follow -d 'Follow the file'
+`)
+	if code := c.Run(context.Background(), []string{
+		"--lexical", "-n", "1", "--json", "--explain", "follow", "a", "log", "file",
+	}); code != 0 {
+		t.Fatalf("Run() code = %d, stderr = %s", code, stderr)
+	}
+	var results []jsonResult
+	if err := json.Unmarshal(stdout.Bytes(), &results); err != nil {
+		t.Fatalf("invalid JSON: %v\n%s", err, stdout)
+	}
+	if len(results) != 1 || len(results[0].FlagExplanations) != 1 {
+		t.Fatalf("JSON results = %+v, want one result with one explanation group", results)
+	}
+	flags := results[0].FlagExplanations[0].Flags
+	if len(flags) != 1 || flags[0].Name != "-f, --follow" || flags[0].Description != "Follow the file" {
+		t.Errorf("flag explanations = %+v, want -f, --follow", flags)
 	}
 }
 

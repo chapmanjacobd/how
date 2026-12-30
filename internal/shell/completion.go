@@ -48,7 +48,10 @@ _how() {
       values=(--rebuild --tldr --cheat)
       ;;
     random)
-      values=(-n --results --json --table --no-description -v --verbose --platform --shell --display-server)
+      values=(-n --results --json --table --explain --no-description -v --verbose --platform --shell --display-server)
+      ;;
+    explain)
+      values=(--brief --json --help)
       ;;
     gallery)
       values=(--all --query --no-color --platform --shell --display-server)
@@ -63,7 +66,7 @@ _how() {
       values=(auto common x11 wayland windows macos)
       ;;
     *)
-      values=(help init model index random gallery explain doctor version completions --help --version -n --results --json --table --explain -v --verbose --lexical --no-description --platform --shell --display-server)
+      values=(help init model index random gallery explain doctor version completions --help --version -n --results --json --table --explain --explain -v --verbose --lexical --no-description --platform --shell --display-server)
       ;;
   esac
   _describe 'value' values
@@ -82,11 +85,12 @@ const bashCompletion = `_how_completions() {
     init) COMPREPLY=( $(compgen -W "zsh bash fish powershell --pick" -- "$cur") ); return ;;
     model) COMPREPLY=( $(compgen -W "--list --force" -- "$cur") ); return ;;
     index) COMPREPLY=( $(compgen -W "--rebuild --tldr --cheat" -- "$cur") ); return ;;
-    random) COMPREPLY=( $(compgen -W "-n --results --json --table --no-description -v --verbose --platform --shell --display-server" -- "$cur") ); return ;;
+    random) COMPREPLY=( $(compgen -W "-n --results --json --table --explain --no-description -v --verbose --platform --shell --display-server" -- "$cur") ); return ;;
+    explain) COMPREPLY=( $(compgen -W "--brief --json --help" -- "$cur") ); return ;;
     gallery) COMPREPLY=( $(compgen -W "--all --query --no-color --platform --shell --display-server" -- "$cur") ); return ;;
   esac
   if [[ "$cur" == -* ]]; then
-    COMPREPLY=( $(compgen -W "--help --version -n --results --json --table --explain -v --verbose --lexical --no-description --platform --shell --display-server" -- "$cur") )
+    COMPREPLY=( $(compgen -W "--help --version -n --results --json --table --explain --explain -v --verbose --lexical --no-description --platform --shell --display-server" -- "$cur") )
   else
     COMPREPLY=( $(compgen -W "help init model index random gallery doctor version completions" -- "$cur") )
   fi
@@ -105,9 +109,12 @@ complete -c how -n '__fish_seen_subcommand_from index' -l cheat -r -d 'Local che
 complete -c how -n '__fish_seen_subcommand_from gallery' -l all -d 'Show commands whose program is not installed'
 complete -c how -n '__fish_seen_subcommand_from gallery' -l query -r -d 'Initial search filter'
 complete -c how -n '__fish_seen_subcommand_from gallery' -l no-color -d 'Disable color'
+complete -c how -n '__fish_seen_subcommand_from explain' -l brief -d 'Only print the first sentence'
+complete -c how -n '__fish_seen_subcommand_from explain' -l json -d 'Print JSON'
 complete -c how -l json -d 'Print JSON'
 complete -c how -l table -d 'Print a table with description and command'
 complete -c how -l explain -d 'Show the matched entry and score'
+complete -c how -l explain -d 'Explain flags in matched commands'
 complete -c how -s v -l verbose -d 'Show detailed match diagnostics'
 complete -c how -l lexical -d 'Rank with BM25 only'
 complete -c how -l no-description -d 'Do not print descriptions to stderr'
@@ -121,8 +128,8 @@ const powershellCompletion = `Register-ArgumentCompleter -Native -CommandName ho
     param($wordToComplete, $commandAst, $cursorPosition)
     $values = @(
         'help', 'init', 'model', 'index', 'random', 'gallery', 'explain', 'doctor', 'version', 'completions',
-        '--help', '--version', '-n', '--results', '--json', '--table', '--explain',
-        '-v', '--verbose', '--lexical', '--no-description', '--platform', '--shell', '--display-server', '--all', '--query', '--no-color'
+        '--help', '--version', '-n', '--results', '--json', '--table', '--explain', '--explain',
+        '-v', '--verbose', '--lexical', '--no-description', '--platform', '--shell', '--display-server', '--all', '--query', '--no-color', '--brief'
     )
     $values | Where-Object { $_ -like "$wordToComplete*" } | ForEach-Object {
         [System.Management.Automation.CompletionResult]::new($_, $_, 'ParameterValue', $_)
@@ -139,8 +146,8 @@ how:addarg({
     "doctor", "version", "completions",
 })
 how:addflags({
-    "-n", "--results", "--json", "--table", "--explain",
-    "-v", "--verbose", "--lexical", "--no-description",
+    "-n", "--results", "--json", "--table", "--explain", "--explain",
+    "--brief", "-v", "--verbose", "--lexical", "--no-description",
     "--platform", "--shell", "--display-server",
     "--all", "--query", "--no-color", "--help", "--version",
 })
